@@ -86,6 +86,48 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 ---
 
+## Defaults and error correction
+
+Decided deliberately; read before changing `codegen/Defaults.ml` or member optionality. The
+user-facing description is in `doc/smaws-clients/index.mld` ("Optional fields, defaults and
+missing values").
+
+- **Types:** generated field types follow `@required` only (required → plain field, otherwise
+  `option`). `@default` does not make a member non-optional, since that would break every SDK's
+  record construction.
+- **Serialisers never send defaults.** `None` is omitted, even with a `@default`, because sending
+  defaults the caller didn't choose can overwrite server state in update-style operations
+  (several AWS models put defaults on such shapes). Consequently
+  `AwsJson10ClientPopulatesDefaultValuesInInput` and
+  `AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing` are skipped in
+  `sdkgen/gen_protocol_tests.ml`.
+- **Deserialisers:**
+  - An absent or null optional member with an effective default becomes `Some default`.
+    `@clientOptional`, `@addedDefault` and members of `@input` structures have no effective
+    default.
+  - An absent `@required` member is error-corrected per the Smithy spec: its default, else a zero
+    value; structures are built from `{}` when possible.
+  - This matches the AWS SDK for Rust: smithy-rs `ErrorCorrection.kt`, applied to every client
+    response in `ClientBuilderInstantiator.kt`; the AWS SDK there uses nullability mode
+    `CLIENT_CAREFUL`.
+- **Known gap:** enums and unions have no unknown variant, unlike smithy-rs. Required ones can't
+  be error-corrected, and an unrecognised enum value fails deserialisation. Adding an unknown
+  variant was considered and deferred, because it changes every exhaustive match over these
+  types.
+- **Trade-off accepted:** corrected responses look valid (zero values), and nothing records which
+  members were filled.
+- **Compared with the AWS SDK for Rust (smithy-rs):**
+  - *Types:* there, a member with a `@default` is a plain, non-`Option` field, and `@addedDefault`
+    members are no exception. `build()` fills the default whenever the member is unset, both for
+    requests the user builds and for responses (`BuilderGenerator.kt`).
+  - *Requests:* the user can't express "unset". Numbers and booleans equal to their default are
+    not sent (`SerializerUtil.kt`, `ignoreDefaultsForNumbersAndBools`). Other types (strings,
+    enums, lists…) are sent with their default value. `@required`, `@clientOptional`,
+    `@addedDefault` and `@input` members, and values inside collections, are always sent.
+  - *Overall:* response filling matches smaws (except `@addedDefault`, which Rust fills), and
+    Rust sends more defaults than smaws on requests. In both SDKs, a filled default read from a
+    response and passed back into a request is sent as an explicit value.
+
 ## Adding a new SDK
 
 1. Confirm the service model exists:
