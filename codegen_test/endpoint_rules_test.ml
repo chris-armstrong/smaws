@@ -101,5 +101,46 @@ let expr_tests =
           ]);
   ]
 
+module Path = Codegen.Endpoint_params.Path
+
+let path = Alcotest.testable Path.pp Path.equal
+
+let path_tests =
+  let parses source expected =
+    Alcotest.test_case source `Quick (fun () ->
+        Alcotest.check path "parsed" expected (Path.parse source))
+  in
+  let rejects source =
+    Alcotest.test_case source `Quick (fun () ->
+        match Path.parse source with
+        | exception Codegen.Endpoint_params.Unsupported _ -> ()
+        | _ -> Alcotest.fail "expected the path to be rejected")
+  in
+  [
+    parses "TableCreationParameters.TableName"
+      [ Field "TableCreationParameters"; Field "TableName" ];
+    parses "keys(RequestItems)" [ Keys [ Field "RequestItems" ] ];
+    parses "TransactItems[*].Get.TableName"
+      [ Field "TransactItems"; Wildcard; Field "Get"; Field "TableName" ];
+    parses "TransactItems[*].[ConditionCheck.TableName, Put.TableName][]"
+      [
+        Field "TransactItems";
+        Wildcard;
+        Multi_select
+          [ [ Field "ConditionCheck"; Field "TableName" ]; [ Field "Put"; Field "TableName" ] ];
+        Flatten;
+      ];
+    rejects "Items[0]";
+    rejects "Items[?Name == 'x']";
+    rejects "length(Items)";
+    rejects "Items.*";
+    rejects "Items | [0]";
+  ]
+
 let () =
-  Alcotest.run "Endpoint rules" [ ("templates", template_tests); ("expressions", expr_tests) ]
+  Alcotest.run "Endpoint rules"
+    [
+      ("templates", template_tests);
+      ("expressions", expr_tests);
+      ("operationContextParams paths", path_tests);
+    ]

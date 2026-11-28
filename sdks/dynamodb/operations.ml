@@ -71,13 +71,21 @@ module BatchGetItem = struct
 
   let request context (request : batch_get_item_input) =
     let input = Json_serializers.batch_get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request
+      ~endpoint_params:
+        [
+          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
+        ]
       ~shape_name:"DynamoDB_20120810.BatchGetItem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_item_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : batch_get_item_input) =
     let input = Json_serializers.batch_get_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+      ~endpoint_params:
+        [
+          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
+        ]
       ~shape_name:"DynamoDB_20120810.BatchGetItem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_item_output_of_yojson ~error_deserializer
 end
@@ -127,13 +135,21 @@ module BatchWriteItem = struct
 
   let request context (request : batch_write_item_input) =
     let input = Json_serializers.batch_write_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request
+      ~endpoint_params:
+        [
+          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
+        ]
       ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : batch_write_item_input) =
     let input = Json_serializers.batch_write_item_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+      ~endpoint_params:
+        [
+          ("ResourceArnList", Smaws_Lib.Endpoints.String_array (List.map fst request.request_items));
+        ]
       ~shape_name:"DynamoDB_20120810.BatchWriteItem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_write_item_output_of_yojson ~error_deserializer
 end
@@ -1303,13 +1319,17 @@ module ImportTable = struct
 
   let request context (request : import_table_input) =
     let input = Json_serializers.import_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request
+      ~endpoint_params:
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_creation_parameters.table_name) ]
       ~shape_name:"DynamoDB_20120810.ImportTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_table_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : import_table_input) =
     let input = Json_serializers.import_table_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+      ~endpoint_params:
+        [ ("ResourceArn", Smaws_Lib.Endpoints.String request.table_creation_parameters.table_name) ]
       ~shape_name:"DynamoDB_20120810.ImportTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_table_output_of_yojson ~error_deserializer
 end
@@ -1974,14 +1994,30 @@ module TransactGetItems = struct
 
   let request context (request : transact_get_items_input) =
     let input = Json_serializers.transact_get_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request
+      ~endpoint_params:
+        [
+          ( "ResourceArnList",
+            Smaws_Lib.Endpoints.String_array
+              (List.map
+                 (fun (p__1 : transact_get_item) -> p__1.get.table_name)
+                 request.transact_items) );
+        ]
       ~shape_name:"DynamoDB_20120810.TransactGetItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transact_get_items_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : transact_get_items_input) =
     let input = Json_serializers.transact_get_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+      ~endpoint_params:
+        [
+          ( "ResourceArnList",
+            Smaws_Lib.Endpoints.String_array
+              (List.map
+                 (fun (p__1 : transact_get_item) -> p__1.get.table_name)
+                 request.transact_items) );
+        ]
       ~shape_name:"DynamoDB_20120810.TransactGetItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transact_get_items_output_of_yojson
       ~error_deserializer
@@ -2035,14 +2071,48 @@ module TransactWriteItems = struct
 
   let request context (request : transact_write_items_input) =
     let input = Json_serializers.transact_write_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request
+      ~endpoint_params:
+        [
+          ( "ResourceArnList",
+            Smaws_Lib.Endpoints.String_array
+              (List.concat_map (List.filter_map Fun.id)
+                 (List.map
+                    (fun (p__2 : transact_write_item) ->
+                      [
+                        Option.map
+                          (fun (p__3 : condition_check) -> p__3.table_name)
+                          p__2.condition_check;
+                        Option.map (fun (p__4 : put) -> p__4.table_name) p__2.put;
+                        Option.map (fun (p__5 : delete) -> p__5.table_name) p__2.delete;
+                        Option.map (fun (p__6 : update) -> p__6.table_name) p__2.update;
+                      ])
+                    request.transact_items)) );
+        ]
       ~shape_name:"DynamoDB_20120810.TransactWriteItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transact_write_items_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : transact_write_items_input) =
     let input = Json_serializers.transact_write_items_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+      ~endpoint_params:
+        [
+          ( "ResourceArnList",
+            Smaws_Lib.Endpoints.String_array
+              (List.concat_map (List.filter_map Fun.id)
+                 (List.map
+                    (fun (p__2 : transact_write_item) ->
+                      [
+                        Option.map
+                          (fun (p__3 : condition_check) -> p__3.table_name)
+                          p__2.condition_check;
+                        Option.map (fun (p__4 : put) -> p__4.table_name) p__2.put;
+                        Option.map (fun (p__5 : delete) -> p__5.table_name) p__2.delete;
+                        Option.map (fun (p__6 : update) -> p__6.table_name) p__2.update;
+                      ])
+                    request.transact_items)) );
+        ]
       ~shape_name:"DynamoDB_20120810.TransactWriteItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transact_write_items_output_of_yojson
       ~error_deserializer

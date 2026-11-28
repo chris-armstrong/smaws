@@ -27,7 +27,7 @@ Pipeline: Smithy JSON → parse → typed AST → code generation → OCaml sour
 | `smaws_lib/protocols_impl/` | Protocol wire implementations | `AwsJson.ml`, `AwsQuery.ml` |
 | `sdks/` | Generated SDK libraries (one dir per service) | `Smaws_Clients.ml` (aggregates all), `<svc>/types.ml`, `operations.ml`, `builders.ml`, `serializers.ml`, `deserializers.ml` |
 | `codegen_test/` | Codegen unit tests | `SafeNames_test.ml`, `docs_test.ml`, `parselib_tests.ml` |
-| `smaws_lib_test/` | Runtime library tests | `request_test_example.ml`, `endpoints_test.ml`, `endpoint_wiring_test.ml` |
+| `smaws_lib_test/` | Runtime library tests | `request_test_example.ml`, `endpoints_test.ml`, `endpoint_wiring_test.ml`, `endpoint_operation_test.ml`, `sign_test.ml`, `sigv4a_test.ml` (vectors in `sigv4a_vectors/`) |
 | `model_tests/` | Protocol conformance tests | `gen.ml`, `protocols/` |
 | `endpoint_tests/` | Runs every SDK model's `smithy.rules#endpointTests` | `endpoint_tests.ml`, `gen_registry.ml` |
 | `refactorings/` | In-progress design documents | `*.md` (read before touching named subsystems) |
@@ -85,13 +85,20 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 Each SDK's `smithy.rules#endpointRuleSet` is compiled (`codegen/Endpoint_resolver.ml`) into
 `Service_metadata.resolve_endpoint`, referenced by the service descriptor's `endpoint_resolver`.
-At request time `Service.request_endpoint` binds the built-ins from `Config.t` (region,
-`use_fips`, `use_dual_stack`, custom `endpoint`) plus the operation's `staticContextParams` and
-`contextParam` members, then signs with the `signingName`/`signingRegion` of the endpoint's sigv4
-auth scheme. Services without a rule set (the protocol-test models) keep the
-`https://<endpointPrefix>.<region>.amazonaws.com/` template. `operationContextParams` (JMESPath)
-and `clientContextParams` are not bound. The partition table is `smaws_lib/partitions.json`,
-vendored from smithy (source commit in `smaws_lib/dune`).
+At request time `Service.request_endpoint` resolves the credentials, then binds the built-ins
+from `Config.t` (region, `use_fips`, `use_dual_stack`, custom `endpoint`,
+`account_id_endpoint_mode`, `sts_use_global_endpoint`) and from the credentials (`account_id` →
+`AWS::Auth::AccountId`), plus the operation's parameters (`codegen/Endpoint_params.ml`):
+`staticContextParams`, `contextParam` members and `operationContextParams`, whose JMESPath subset
+(identifiers, sub-expressions, `[*]`, multi-select lists, `[]`, `keys`) is compiled to code over
+the input records. `Sign.sign_request` then signs with the first auth scheme of the endpoint's
+`authSchemes` that smaws supports: SigV4 (`signingName`/`signingRegion`) or SigV4a
+(`signingName`/`signingRegionSet`); an endpoint listing only unsupported schemes is an error.
+Services without a rule set (the protocol-test models) keep the
+`https://<endpointPrefix>.<region>.amazonaws.com/` template. `clientContextParams` are not bound,
+and configuration settings are read from the environment only (not from `~/.aws/config`). The
+partition table is `smaws_lib/partitions.json`, vendored from smithy (source commit in
+`smaws_lib/dune`).
 
 ## Adding a new SDK
 
@@ -126,7 +133,7 @@ The service's protocol must be implemented before generation will produce workin
 - **Naming**: functions and types `snake_case`; type constructors `CamelCase`; modules `Snake_case` (filename `snake_case.ml`, referenced in code as `Snake_case`)
 - **No new dependencies** without asking the developer first
 - **`base`** is available in `codegen/`, `sdkgen/`, `smaws_parse/`, `smithy_ast/` and must be opened at the top of those libraries and used
-* `smaws_lib` must use only the OCaml standard library
+* `smaws_lib` must use only the OCaml standard library and its existing dependencies (`mirage-crypto-ec` is there for SigV4a only)
 - **Comments**: only when the *why* is non-obvious; never restate what the code already says
 
 

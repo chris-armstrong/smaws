@@ -32,26 +32,40 @@ let () =
     | Endpoint_error message -> Some ("Endpoint resolution failed: " ^ message)
     | _ -> None)
 
-type sigv4 = { signing_name : string option; signing_region : string option }
+type auth_scheme =
+  | Sigv4 of { signing_name : string option; signing_region : string option }
+  | Sigv4a of { signing_name : string option; signing_region_set : string list option }
 
-(** The first [sigv4] entry of the endpoint's [authSchemes] property, if any. *)
-let sigv4 (endpoint : t) =
-  let string_field fields name =
-    match List.assoc_opt name fields with Some (`String s) -> Some s | _ -> None
+(** The first entry of the endpoint's [authSchemes] property that smaws supports, or [None] when it
+    lists none at all. *)
+let auth_scheme (endpoint : t) : (auth_scheme option, string) result =
+  let supported = function
+    | `Assoc fields -> (
+        let string name =
+          match List.assoc_opt name fields with Some (`String s) -> Some s | _ -> None
+        in
+        match string "name" with
+        | Some "sigv4" ->
+            Some
+              (Sigv4
+                 { signing_name = string "signingName"; signing_region = string "signingRegion" })
+        | Some "sigv4a" ->
+            let signing_region_set =
+              match List.assoc_opt "signingRegionSet" fields with
+              | Some (`List regions) ->
+                  Some (List.filter_map (function `String s -> Some s | _ -> None) regions)
+              | _ -> None
+            in
+            Some (Sigv4a { signing_name = string "signingName"; signing_region_set })
+        | _ -> None)
+    | _ -> None
   in
   match List.assoc_opt "authSchemes" endpoint.properties with
-  | Some (`List schemes) ->
-      List.find_map
-        (function
-          | `Assoc fields when string_field fields "name" = Some "sigv4" ->
-              Some
-                {
-                  signing_name = string_field fields "signingName";
-                  signing_region = string_field fields "signingRegion";
-                }
-          | _ -> None)
-        schemes
-  | _ -> None
+  | Some (`List (_ :: _ as schemes)) -> (
+      match List.find_map supported schemes with
+      | Some scheme -> Ok (Some scheme)
+      | None -> Error "None of the auth schemes of the endpoint is supported")
+  | _ -> Ok None
 
 module Partition = struct
   type t = {

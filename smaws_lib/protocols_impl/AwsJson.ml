@@ -153,11 +153,7 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
         @ [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ]
         @ if service.query_compatible then [ ("x-amzn-query-mode", "true") ] else []
       in
-      let headers =
-        Sign.sign_request_v4 ?signing_name:endpoint.signing_name
-          ?signing_region:endpoint.signing_region ~config ~service ~uri ~method_:`POST ~headers
-          ~body ()
-      in
+      let headers = Sign.sign_request ~endpoint ~config ~service ~method_:`POST ~headers ~body () in
       let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
       let http = Context.http context in
       match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with

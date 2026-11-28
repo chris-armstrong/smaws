@@ -801,7 +801,9 @@ module Operations = struct
   let generate_request_handler ~name ~operation_name
       ~(operation_shape : Ast.Shape.operationShapeDetails) ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
-    let endpoint_params = Endpoint_params.generate ~shape_resolver ~operation_shape in
+    let endpoint_params =
+      Endpoint_params.generate ~shape_resolver ~namespace_resolver ~operation_shape
+    in
     let shape_func_body ~with_metadata =
       let input =
         operation_shape.input

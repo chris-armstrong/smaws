@@ -1061,7 +1061,9 @@ module Operations = struct
       ~(operation_shape : Ast.Shape.operationShapeDetails) ~alias_context ~xml_namespace
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let action_name = Util.symbolName operation_name in
-    let endpoint_params = Endpoint_params.generate ~shape_resolver ~operation_shape in
+    let endpoint_params =
+      Endpoint_params.generate ~shape_resolver ~namespace_resolver ~operation_shape
+    in
     let input_serializer =
       operation_shape.input
       |> Option.value_map ~default:[%expr []] ~f:(fun input_name ->

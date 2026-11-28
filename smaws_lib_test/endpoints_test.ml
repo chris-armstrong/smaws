@@ -145,7 +145,7 @@ let resolver (params : Endpoints.params) =
               ( "authSchemes",
                 `List
                   [
-                    `Assoc [ ("name", `String "sigv4a"); ("signingName", `String "ignored") ];
+                    `Assoc [ ("name", `String "sigv4-s3express") ];
                     `Assoc
                       [
                         ("name", `String "sigv4");
@@ -167,13 +167,59 @@ let descriptor endpoint_resolver : Service.descriptor =
   }
 
 let config ?endpoint ?(use_fips = false) region =
-  Config.make ?endpoint ~use_fips ~use_dual_stack:false
+  Config.make ?endpoint ~use_fips ~use_dual_stack:false ~account_id_endpoint_mode:Preferred
+    ~sts_use_global_endpoint:false
     ~resolveRegion:(fun () -> region)
-    ~resolveAuth:(fun () -> { access_key_id = "a"; secret_access_key = "s"; session_token = None })
+    ~resolveAuth:(fun () ->
+      { access_key_id = "a"; secret_access_key = "s"; session_token = None; account_id = None })
     ()
 
 let request_endpoint ?(params = []) config service =
   Service.request_endpoint ~params ~config ~service () |> Result.get_ok
+
+let auth_scheme =
+  Alcotest.testable
+    (fun fmt -> function
+      | Endpoints.Sigv4 { signing_name; signing_region } ->
+          Fmt.pf fmt "sigv4 %a %a"
+            Fmt.(Dump.option string)
+            signing_name
+            Fmt.(Dump.option string)
+            signing_region
+      | Sigv4a { signing_name; signing_region_set } ->
+          Fmt.pf fmt "sigv4a %a %a"
+            Fmt.(Dump.option string)
+            signing_name
+            Fmt.(Dump.option (Dump.list string))
+            signing_region_set)
+    ( = )
+
+let auth_scheme_tests =
+  let schemes schemes : Endpoints.t =
+    { url = "https://x"; headers = []; properties = [ ("authSchemes", `List schemes) ] }
+  in
+  let sigv4a = `Assoc [ ("name", `String "sigv4a"); ("signingRegionSet", `List [ `String "*" ]) ] in
+  let sigv4 = `Assoc [ ("name", `String "sigv4"); ("signingRegion", `String "us-east-1") ] in
+  [
+    Alcotest.test_case "first supported scheme" `Quick (fun () ->
+        Alcotest.(check (result (option auth_scheme) string))
+          "sigv4a first"
+          (Ok (Some (Sigv4a { signing_name = None; signing_region_set = Some [ "*" ] })))
+          (Endpoints.auth_scheme (schemes [ `Assoc [ ("name", `String "other") ]; sigv4a; sigv4 ]));
+        Alcotest.(check (result (option auth_scheme) string))
+          "sigv4 first"
+          (Ok (Some (Sigv4 { signing_name = None; signing_region = Some "us-east-1" })))
+          (Endpoints.auth_scheme (schemes [ sigv4; sigv4a ])));
+    Alcotest.test_case "no supported scheme" `Quick (fun () ->
+        Alcotest.(check bool)
+          "error" true
+          (Result.is_error
+             (Endpoints.auth_scheme (schemes [ `Assoc [ ("name", `String "sigv4-s3express") ] ]))));
+    Alcotest.test_case "no scheme" `Quick (fun () ->
+        Alcotest.(check (result (option auth_scheme) string))
+          "none" (Ok None)
+          (Endpoints.auth_scheme { url = "https://x"; headers = []; properties = [] }));
+  ]
 
 let service_tests =
   [
@@ -181,8 +227,9 @@ let service_tests =
         let e = request_endpoint (config ~use_fips:true "eu-west-1") (descriptor (Some resolver)) in
         Alcotest.(check string)
           "uri" "https://svc-fips.eu-west-1.amazonaws.com/" (Uri.to_string e.uri);
-        Alcotest.(check (option string)) "signing name" (Some "signer") e.signing_name;
-        Alcotest.(check (option string)) "signing region" (Some "us-east-1") e.signing_region);
+        Alcotest.check auth_scheme "auth scheme"
+          (Sigv4 { signing_name = Some "signer"; signing_region = Some "us-east-1" })
+          e.auth_scheme);
     Alcotest.test_case "operation params" `Quick (fun () ->
         let e =
           request_endpoint
@@ -195,7 +242,7 @@ let service_tests =
         let e = request_endpoint (config ~endpoint "eu-west-1") (descriptor (Some resolver)) in
         Alcotest.(check string) "uri" "https://localhost:4566/" (Uri.to_string e.uri);
         Alcotest.(check (list (pair string string))) "headers" [ ("x-custom", "1") ] e.headers;
-        Alcotest.(check (option string)) "signing name" None e.signing_name);
+        Alcotest.check auth_scheme "auth scheme" Service.default_auth_scheme e.auth_scheme);
     Alcotest.test_case "no rule set" `Quick (fun () ->
         let e = request_endpoint (config "eu-west-1") (descriptor None) in
         Alcotest.(check string) "uri" "https://svc.eu-west-1.amazonaws.com/" (Uri.to_string e.uri));
@@ -208,5 +255,6 @@ let () =
       ("parseArn", arn_tests);
       ("host labels", host_label_tests);
       ("strings and urls", string_tests);
+      ("authSchemes", auth_scheme_tests);
       ("Service.request_endpoint", service_tests);
     ]

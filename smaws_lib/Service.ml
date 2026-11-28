@@ -29,12 +29,15 @@ let makeUri ~(config : Config.t) ~(service : descriptor) =
 type endpoint = {
   uri : Uri.t;
   headers : (string * string) list;
-  signing_name : string option;
-  signing_region : string option;
+  auth_scheme : Endpoints.auth_scheme;
+      (** The scheme the request must be signed with; SigV4 with the service's signing name and the
+          configured region by default *)
+  credentials : Auth.t;
+      (** Resolved before the endpoint, as the endpoint can depend on the account id *)
 }
 
-(** Values for the endpoint built-ins this SDK can supply from its configuration. *)
-let endpoint_built_ins (config : Config.t) : Endpoints.params =
+(** Values for the endpoint built-ins this SDK can supply from its configuration and credentials. *)
+let endpoint_built_ins (config : Config.t) (credentials : Auth.t) : Endpoints.params =
   let custom_endpoint =
     Option.bind config.endpoint (fun endpoint -> endpoint.uri)
     |> Option.map (fun uri ->
@@ -45,22 +48,33 @@ let endpoint_built_ins (config : Config.t) : Endpoints.params =
     ("AWS::Region", Endpoints.String (config.resolveRegion ()));
     ("AWS::UseFIPS", Endpoints.Bool config.use_fips);
     ("AWS::UseDualStack", Endpoints.Bool config.use_dual_stack);
+    ( "AWS::Auth::AccountIdEndpointMode",
+      Endpoints.String (Config.string_of_account_id_endpoint_mode config.account_id_endpoint_mode)
+    );
+    ("AWS::STS::UseGlobalEndpoint", Endpoints.Bool config.sts_use_global_endpoint);
   ]
   @ Option.to_list custom_endpoint
+  @ (credentials.account_id
+    |> Option.map (fun account_id -> ("AWS::Auth::AccountId", Endpoints.String account_id))
+    |> Option.to_list)
+
+let default_auth_scheme = Endpoints.Sigv4 { signing_name = None; signing_region = None }
 
 (** Resolve the endpoint of a request. [params] are the operation's context parameters; they take
     precedence over the built-ins derived from [config]. *)
 let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
+  let credentials = config.resolveAuth () in
   match service.endpoint_resolver with
   | None -> (
       let uri = makeUri ~config ~service in
       match Uri.host uri with
       | Some host when host <> "" ->
-          Ok { uri; headers = []; signing_name = None; signing_region = None }
+          Ok { uri; headers = []; auth_scheme = default_auth_scheme; credentials }
       | _ -> Error ("endpoint URI has no host: " ^ Uri.to_string uri))
   | Some resolver ->
       let ( let* ) = Result.bind in
-      let* endpoint = resolver (params @ endpoint_built_ins config) in
+      let* endpoint = resolver (params @ endpoint_built_ins config credentials) in
+      let* auth_scheme = Endpoints.auth_scheme endpoint in
       let* uri =
         match Uri.of_string endpoint.url with
         | exception Failure _ -> Error ("invalid endpoint URI: " ^ endpoint.url)
@@ -70,7 +84,6 @@ let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service
             | _ -> Error ("endpoint URI has no host: " ^ endpoint.url))
       in
       let uri = if Uri.path uri = "" then Uri.with_path uri "/" else uri in
-      let sigv4 = Endpoints.sigv4 endpoint in
       Ok
         {
           uri;
@@ -78,6 +91,6 @@ let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service
             List.concat_map
               (fun (name, values) -> List.map (fun value -> (name, value)) values)
               endpoint.headers;
-          signing_name = Option.bind sigv4 (fun s -> s.signing_name);
-          signing_region = Option.bind sigv4 (fun s -> s.signing_region);
+          auth_scheme = Option.value auth_scheme ~default:default_auth_scheme;
+          credentials;
         }

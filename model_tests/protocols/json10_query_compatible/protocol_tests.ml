@@ -2,7 +2,7 @@ open Alcotest
 open Smaws_Test_Support_Lib
 open Json10_query_compatible
 
-let query_compatible_aws_json10_cbor_sends_query_mode_header_request () =
+let query_compatible_aws_json10_cbor_sends_query_mode_header () =
   Eio.Switch.run ~name:"QueryCompatibleAwsJson10CborSendsQueryModeHeader" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -45,7 +45,7 @@ let query_compatible_aws_json10_cbor_sends_query_mode_header_request () =
       ()
   | Error error -> failwith (QueryCompatibleOperation.error_to_string error)
 
-let query_compatible_aws_json10_custom_code_error_error_response () =
+let query_compatible_aws_json10_custom_code_error () =
   Eio.Switch.run ~name:"QueryCompatibleAwsJson10CustomCodeError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -74,7 +74,7 @@ let query_compatible_aws_json10_custom_code_error_error_response () =
   | Error other -> failwith (QueryCompatibleOperation.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let query_compatible_aws_json10_no_custom_code_error_error_response () =
+let query_compatible_aws_json10_no_custom_code_error () =
   Eio.Switch.run ~name:"QueryCompatibleAwsJson10NoCustomCodeError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -106,13 +106,13 @@ let query_compatible_operation_test_suite : unit Alcotest.test =
     [
       ( "QueryCompatibleAwsJson10CborSendsQueryModeHeader",
         `Quick,
-        query_compatible_aws_json10_cbor_sends_query_mode_header_request );
+        query_compatible_aws_json10_cbor_sends_query_mode_header );
       ( "QueryCompatibleAwsJson10CustomCodeError",
         `Quick,
-        query_compatible_aws_json10_custom_code_error_error_response );
+        query_compatible_aws_json10_custom_code_error );
       ( "QueryCompatibleAwsJson10NoCustomCodeError",
         `Quick,
-        query_compatible_aws_json10_no_custom_code_error_error_response );
+        query_compatible_aws_json10_no_custom_code_error );
     ] )
 
 let () =

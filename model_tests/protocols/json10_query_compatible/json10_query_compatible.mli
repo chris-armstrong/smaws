@@ -1,4 +1,4 @@
-[@@@ocaml.text "Query Compatible JSON RPC 10 client library built on EIO."]
+(** Query Compatible JSON RPC 10 client library built on EIO. *)
 
 open Types
 
@@ -41,7 +41,7 @@ end
 
 module Service_metadata = Service_metadata
 
-(** {1:serialization Serialization and Deserialization} *)
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

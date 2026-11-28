@@ -50,6 +50,10 @@
   smaws-clients.dynamodb
   smaws-clients.acm
   smaws-clients.sts
+  smaws-clients.eventbridge
+  smaws-clients.partnercentral-channel
+  mirage-crypto-ec
+  digestif
   str
   alcotest
   Smaws_Test_Support_Lib))
@@ -68,3 +72,28 @@
   eio_main
   alcotest
   Smaws_Test_Support_Lib))
+
+(test
+ (name endpoint_operation_test)
+ (modules endpoint_operation_test)
+ (deps
+  ../api-models-aws/models/dynamodb/service/2012-08-10/dynamodb-2012-08-10.json
+  ../api-models-aws/models/sts/service/2011-06-15/sts-2011-06-15.json
+  ../api-models-aws/models/eventbridge/service/2015-10-07/eventbridge-2015-10-07.json)
+ (libraries
+  Smaws_Lib
+  smaws-clients.dynamodb
+  smaws-clients.sts
+  smaws-clients.eventbridge
+  yojson
+  str
+  unix
+  alcotest
+  Smaws_Test_Support_Lib))
+
+(test
+ (name sigv4a_test)
+ (modules sigv4a_test)
+ (deps
+  (source_tree sigv4a_vectors))
+ (libraries Smaws_Lib mirage-crypto-ec digestif yojson str uri alcotest))

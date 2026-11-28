@@ -325,11 +325,7 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
       let body_values = ("Action", [ action ]) :: ("Version", [ service.version ]) :: fields in
       let body = Uri.encoded_of_query body_values in
       let headers = endpoint.headers @ [ ("Content-Type", "application/x-www-form-urlencoded") ] in
-      let headers =
-        Sign.sign_request_v4 ?signing_name:endpoint.signing_name
-          ?signing_region:endpoint.signing_region ~config ~service ~uri ~method_:`POST ~headers
-          ~body ()
-      in
+      let headers = Sign.sign_request ~endpoint ~config ~service ~method_:`POST ~headers ~body () in
       let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
       let http = Context.http context in
       Logs.debug (fun m -> m "Action %s on %s\n" action (Uri.to_string uri));

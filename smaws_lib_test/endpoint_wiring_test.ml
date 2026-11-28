@@ -5,10 +5,16 @@
 open Smaws_Test_Support_Lib
 
 let config ?endpoint ?(use_fips = false) ?(use_dual_stack = false) region =
-  Smaws_Lib.Config.make ?endpoint ~use_fips ~use_dual_stack
+  Smaws_Lib.Config.make ?endpoint ~use_fips ~use_dual_stack ~account_id_endpoint_mode:Preferred
+    ~sts_use_global_endpoint:false
     ~resolveRegion:(fun () -> region)
     ~resolveAuth:(fun () ->
-      { access_key_id = "AKID"; secret_access_key = "secret"; session_token = None })
+      {
+        access_key_id = "AKID";
+        secret_access_key = "secret";
+        session_token = None;
+        account_id = None;
+      })
     ()
 
 module Mock = (val Http_mock.create_http_mock ())
@@ -30,6 +36,34 @@ let credential_scope (request : Mock.request) =
   let credential = Str.regexp "Credential=[^/]*/[0-9]*/\\([^,]*\\)/aws4_request" in
   ignore (Str.search_forward credential authorization 0);
   Str.matched_group 1 authorization
+
+(* A SigV4a signature is deterministic (RFC 6979 nonces), so it can be recomputed from the request
+   that was sent. *)
+let check_sigv4a ~signing_name ~region_set (request : Mock.request) =
+  let header name = List.assoc name request.headers in
+  Alcotest.(check string) "X-Amz-Region-Set" region_set (header "X-Amz-Region-Set");
+  let amz_date = header "X-Amz-Date" in
+  let scope = String.sub amz_date 0 8 ^ "/" ^ signing_name ^ "/aws4_request" in
+  let body = match request.body with Some (`String body) -> body | _ -> "" in
+  let canonical_request, signed_headers =
+    Smaws_Lib.Sign.canonical_request ~method_:request.method_ ~uri:request.uri
+      ~headers:(List.remove_assoc "Authorization" request.headers)
+      ~body
+  in
+  let digest =
+    Smaws_Lib.Sign.string_to_sign ~algorithm:"AWS4-ECDSA-P256-SHA256" ~amz_date ~scope
+      canonical_request
+    |> Digestif.SHA256.digest_string |> Digestif.SHA256.to_raw_string
+  in
+  let key = Smaws_Lib.Sign.Sigv4a.private_key ~access_key_id:"AKID" ~secret_access_key:"secret" in
+  let signature =
+    Smaws_Lib.Sign.Sigv4a.der_signature (Mirage_crypto_ec.P256.Dsa.sign ~mask:`No ~key digest)
+  in
+  Alcotest.(check string)
+    "Authorization"
+    (Printf.sprintf "AWS4-ECDSA-P256-SHA256 Credential=AKID/%s, SignedHeaders=%s, Signature=%s"
+       scope signed_headers signature)
+    (header "Authorization")
 
 let list_tables context =
   Smaws_Client_DynamoDB.ListTables.request context (Smaws_Client_DynamoDB.make_list_tables_input ())
@@ -77,6 +111,40 @@ let tests =
         in
         check_uri "https://sts.amazonaws.com/" request;
         Alcotest.(check string) "scope" "us-east-1/sts" (credential_scope request));
+    Alcotest.test_case "SigV4a for an EventBridge global endpoint" `Quick (fun () ->
+        let request =
+          last_request ~config:(config "eu-west-1") (fun context ->
+              Smaws_Client_EventBridge.PutEvents.request context
+                (Smaws_Client_EventBridge.make_put_events_request ~endpoint_id:"abc123.456def"
+                   ~entries:
+                     [
+                       Smaws_Client_EventBridge.make_put_events_request_entry ~detail_type:"t"
+                         ~detail:"{}" ~source:"s" ();
+                     ]
+                   ()))
+        in
+        check_uri "https://abc123.456def.endpoint.events.amazonaws.com/" request;
+        check_sigv4a ~signing_name:"events" ~region_set:"*" request);
+    Alcotest.test_case "SigV4 for a regional EventBridge endpoint" `Quick (fun () ->
+        let request =
+          last_request ~config:(config "eu-west-1") (fun context ->
+              Smaws_Client_EventBridge.PutEvents.request context
+                (Smaws_Client_EventBridge.make_put_events_request ~entries:[] ()))
+        in
+        check_uri "https://events.eu-west-1.amazonaws.com/" request;
+        Alcotest.(check string) "scope" "eu-west-1/events" (credential_scope request));
+    Alcotest.test_case "SigV4a preferred to SigV4 (partnercentral-channel)" `Quick (fun () ->
+        let request =
+          last_request ~config:(config "us-east-1") (fun context ->
+              Smaws_Client_PartnerCentralChannel.ListTagsForResource.request context
+                (Smaws_Client_PartnerCentralChannel.make_list_tags_for_resource_request
+                   ~resource_arn:"arn" ()))
+        in
+        check_uri "https://partnercentral-channel.global.api.aws/" request;
+        (* The scheme has no signing name: the service's is used. *)
+        check_sigv4a
+          ~signing_name:Smaws_Client_PartnerCentralChannel.Service_metadata.service.namespace
+          ~region_set:"*" request);
   ]
 
 let () = Alcotest.run "Endpoint wiring" [ ("operations", tests) ]
