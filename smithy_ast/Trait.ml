@@ -115,7 +115,9 @@ type t =
   | AwsProtocolsHttpChecksumTrait
   | BoxTrait
   | CorsTrait
-  | DefaultTrait
+  | DefaultTrait of Yojson.Safe.t
+  | AddedDefaultTrait
+  | ClientOptionalTrait
   | DeprecatedTrait
   | DocumentationTrait of string
   | EndpointTrait
@@ -188,6 +190,9 @@ let isErrorTrait trait = match trait with ErrorTrait _ -> true | _ -> false
 let isAwsApiServiceTrait trait = match trait with ServiceTrait _ -> true | _ -> false
 let isTimestampFormatTrait trait = match trait with TimestampFormatTrait _ -> true | _ -> false
 let isIdempotencyTokenTrait trait = match trait with IdempotencyTokenTrait -> true | _ -> false
+let isInputTrait trait = match trait with InputTrait -> true | _ -> false
+let isClientOptionalTrait trait = match trait with ClientOptionalTrait -> true | _ -> false
+let isAddedDefaultTrait trait = match trait with AddedDefaultTrait -> true | _ -> false
 
 let hasTrait traitsOption traitTest =
   Option.value ~default:false

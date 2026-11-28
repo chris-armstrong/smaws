@@ -16,20 +16,20 @@ let volume_configuration_of_yojson tree path =
   ({
      root_volume = option_of_yojson (value_for_key root_volume_of_yojson "rootVolume") _list path;
      volume_burst_throughput =
-       option_of_yojson
-         (value_for_key volume_burst_throughput_of_yojson "volumeBurstThroughput")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 volume_burst_throughput_of_yojson "volumeBurstThroughput"
+            _list path);
      volume_baseline_throughput =
-       option_of_yojson
-         (value_for_key volume_baseline_throughput_of_yojson "volumeBaselineThroughput")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 volume_baseline_throughput_of_yojson
+            "volumeBaselineThroughput" _list path);
      volume_burst_iop_s =
-       option_of_yojson (value_for_key volume_burst_iop_s_of_yojson "volumeBurstIOPS") _list path;
+       Some (value_for_key_or ~default:0 volume_burst_iop_s_of_yojson "volumeBurstIOPS" _list path);
      volume_baseline_iop_s =
-       option_of_yojson
-         (value_for_key volume_baseline_iop_s_of_yojson "volumeBaselineIOPS")
-         _list path;
-     volume_size = option_of_yojson (value_for_key volume_size_of_yojson "volumeSize") _list path;
+       Some
+         (value_for_key_or ~default:0 volume_baseline_iop_s_of_yojson "volumeBaselineIOPS" _list
+            path);
+     volume_size = Some (value_for_key_or ~default:0 volume_size_of_yojson "volumeSize" _list path);
      volume_type = option_of_yojson (value_for_key volume_type_of_yojson "volumeType") _list path;
    }
     : volume_configuration)
@@ -70,7 +70,7 @@ let metric_value_of_yojson = double_of_yojson
 let ebs_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic = option_of_yojson (value_for_key metric_statistic_of_yojson "statistic") _list path;
      name = option_of_yojson (value_for_key ebs_metric_name_of_yojson "name") _list path;
    }
@@ -98,7 +98,7 @@ let value_of_yojson = double_of_yojson
 let estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : estimated_monthly_savings)
@@ -111,16 +111,16 @@ let savings_opportunity_of_yojson tree path =
          (value_for_key estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : savings_opportunity)
 
 let ebs_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : ebs_estimated_monthly_savings)
@@ -133,9 +133,9 @@ let ebs_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key ebs_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : ebs_savings_opportunity_after_discounts)
 
@@ -151,9 +151,9 @@ let volume_recommendation_option_of_yojson tree path =
        option_of_yojson
          (value_for_key savings_opportunity_of_yojson "savingsOpportunity")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      performance_risk =
-       option_of_yojson (value_for_key performance_risk_of_yojson "performanceRisk") _list path;
+       Some (value_for_key_or ~default:0. performance_risk_of_yojson "performanceRisk" _list path);
      configuration =
        option_of_yojson (value_for_key volume_configuration_of_yojson "configuration") _list path;
    }
@@ -257,9 +257,9 @@ let volume_recommendation_of_yojson tree path =
          (value_for_key volume_recommendation_options_of_yojson "volumeRecommendationOptions")
          _list path;
      look_back_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookBackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookBackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key ebs_utilization_metrics_of_yojson "utilizationMetrics")
@@ -366,7 +366,7 @@ let metric_name_of_yojson (tree : t) path =
 let utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic = option_of_yojson (value_for_key metric_statistic_of_yojson "statistic") _list path;
      name = option_of_yojson (value_for_key metric_name_of_yojson "name") _list path;
    }
@@ -414,7 +414,8 @@ let error_message_of_yojson = string_of_yojson
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key error_message_of_yojson "message" _list path } : throttling_exception)
+  ({ message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path }
+    : throttling_exception)
 
 let service_unavailable_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -469,7 +470,7 @@ let finding_reason_code_of_yojson (tree : t) path =
 let reason_code_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key summary_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. summary_value_of_yojson "value" _list path);
      name = option_of_yojson (value_for_key finding_reason_code_of_yojson "name") _list path;
    }
     : reason_code_summary)
@@ -484,7 +485,7 @@ let summary_of_yojson tree path =
        option_of_yojson
          (value_for_key reason_code_summaries_of_yojson "reasonCodeSummaries")
          _list path;
-     value = option_of_yojson (value_for_key summary_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. summary_value_of_yojson "value" _list path);
      name = option_of_yojson (value_for_key finding_of_yojson "name") _list path;
    }
     : summary)
@@ -651,7 +652,7 @@ let recommended_option_projected_metric_of_yojson tree path =
   ({
      projected_metrics =
        option_of_yojson (value_for_key projected_metrics_of_yojson "projectedMetrics") _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      recommended_instance_type =
        option_of_yojson
          (value_for_key recommended_instance_type_of_yojson "recommendedInstanceType")
@@ -677,7 +678,7 @@ let idle_finding_of_yojson (tree : t) path =
 let idle_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key summary_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. summary_value_of_yojson "value" _list path);
      name = option_of_yojson (value_for_key idle_finding_of_yojson "name") _list path;
    }
     : idle_summary)
@@ -715,10 +716,10 @@ let low_of_yojson = long_of_yojson
 let current_performance_risk_ratings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     very_low = option_of_yojson (value_for_key very_low_of_yojson "veryLow") _list path;
-     low = option_of_yojson (value_for_key low_of_yojson "low") _list path;
-     medium = option_of_yojson (value_for_key medium_of_yojson "medium") _list path;
-     high = option_of_yojson (value_for_key high_of_yojson "high") _list path;
+     very_low = Some (value_for_key_or ~default:0L very_low_of_yojson "veryLow" _list path);
+     low = Some (value_for_key_or ~default:0L low_of_yojson "low" _list path);
+     medium = Some (value_for_key_or ~default:0L medium_of_yojson "medium" _list path);
+     high = Some (value_for_key_or ~default:0L high_of_yojson "high" _list path);
    }
     : current_performance_risk_ratings)
 
@@ -974,10 +975,10 @@ let gpu_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      gpu_memory_size_in_mi_b =
-       option_of_yojson
-         (value_for_key gpu_memory_size_in_mi_b_of_yojson "gpuMemorySizeInMiB")
-         _list path;
-     gpu_count = option_of_yojson (value_for_key gpu_count_of_yojson "gpuCount") _list path;
+       Some
+         (value_for_key_or ~default:0 gpu_memory_size_in_mi_b_of_yojson "gpuMemorySizeInMiB" _list
+            path);
+     gpu_count = Some (value_for_key_or ~default:0 gpu_count_of_yojson "gpuCount" _list path);
    }
     : gpu)
 
@@ -1009,7 +1010,7 @@ let platform_differences_of_yojson tree path =
 let instance_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : instance_estimated_monthly_savings)
@@ -1022,9 +1023,9 @@ let instance_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key instance_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : instance_savings_opportunity_after_discounts)
 
@@ -1053,9 +1054,9 @@ let instance_recommendation_option_of_yojson tree path =
        option_of_yojson
          (value_for_key savings_opportunity_of_yojson "savingsOpportunity")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      performance_risk =
-       option_of_yojson (value_for_key performance_risk_of_yojson "performanceRisk") _list path;
+       Some (value_for_key_or ~default:0. performance_risk_of_yojson "performanceRisk" _list path);
      platform_differences =
        option_of_yojson
          (value_for_key platform_differences_of_yojson "platformDifferences")
@@ -1122,7 +1123,7 @@ let recommendation_export_jobs_of_yojson tree path =
 let rds_storage_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : rds_storage_estimated_monthly_savings)
@@ -1135,9 +1136,9 @@ let rds_storage_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key rds_storage_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : rds_storage_savings_opportunity_after_discounts)
 
@@ -1195,7 +1196,7 @@ let rds_savings_estimation_mode_of_yojson tree path =
 let rds_instance_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : rds_instance_estimated_monthly_savings)
@@ -1208,9 +1209,9 @@ let rds_instance_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key rds_instance_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : rds_instance_savings_opportunity_after_discounts)
 
@@ -1334,7 +1335,7 @@ let rds_database_recommended_option_projected_metric_of_yojson tree path =
        option_of_yojson
          (value_for_key rds_database_projected_metrics_of_yojson "projectedMetrics")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      recommended_db_instance_class =
        option_of_yojson
          (value_for_key recommended_db_instance_class_of_yojson "recommendedDBInstanceClass")
@@ -1359,7 +1360,7 @@ let rdsdb_metric_statistic_of_yojson (tree : t) path =
 let rdsdb_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic =
        option_of_yojson (value_for_key rdsdb_metric_statistic_of_yojson "statistic") _list path;
      name = option_of_yojson (value_for_key rdsdb_metric_name_of_yojson "name") _list path;
@@ -1387,7 +1388,7 @@ let db_storage_configuration_of_yojson tree path =
          _list path;
      iops = option_of_yojson (value_for_key nullable_iop_s_of_yojson "iops") _list path;
      allocated_storage =
-       option_of_yojson (value_for_key allocated_storage_of_yojson "allocatedStorage") _list path;
+       Some (value_for_key_or ~default:0 allocated_storage_of_yojson "allocatedStorage" _list path);
      storage_type = option_of_yojson (value_for_key storage_type_of_yojson "storageType") _list path;
    }
     : db_storage_configuration)
@@ -1409,7 +1410,7 @@ let rdsdb_storage_recommendation_option_of_yojson tree path =
        option_of_yojson
          (value_for_key savings_opportunity_of_yojson "savingsOpportunity")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      storage_configuration =
        option_of_yojson
          (value_for_key db_storage_configuration_of_yojson "storageConfiguration")
@@ -1464,9 +1465,9 @@ let rdsdb_instance_recommendation_option_of_yojson tree path =
        option_of_yojson
          (value_for_key savings_opportunity_of_yojson "savingsOpportunity")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      performance_risk =
-       option_of_yojson (value_for_key performance_risk_of_yojson "performanceRisk") _list path;
+       Some (value_for_key_or ~default:0. performance_risk_of_yojson "performanceRisk" _list path);
      projected_utilization_metrics =
        option_of_yojson
          (value_for_key rdsdb_projected_utilization_metrics_of_yojson "projectedUtilizationMetrics")
@@ -1488,9 +1489,9 @@ let rdsdb_recommendation_of_yojson tree path =
          (value_for_key last_refresh_timestamp_of_yojson "lastRefreshTimestamp")
          _list path;
      lookback_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookbackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookbackPeriodInDays"
+            _list path);
      effective_recommendation_preferences =
        option_of_yojson
          (value_for_key rds_effective_recommendation_preferences_of_yojson
@@ -1767,7 +1768,7 @@ let license_configuration_of_yojson tree path =
      instance_type =
        option_of_yojson (value_for_key instance_type_of_yojson "instanceType") _list path;
      number_of_cores =
-       option_of_yojson (value_for_key number_of_cores_of_yojson "numberOfCores") _list path;
+       Some (value_for_key_or ~default:0 number_of_cores_of_yojson "numberOfCores" _list path);
    }
     : license_configuration)
 
@@ -1809,7 +1810,7 @@ let license_recommendation_option_of_yojson tree path =
        option_of_yojson (value_for_key license_edition_of_yojson "licenseEdition") _list path;
      operating_system =
        option_of_yojson (value_for_key operating_system_of_yojson "operatingSystem") _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
    }
     : license_recommendation_option)
 
@@ -1834,9 +1835,9 @@ let license_recommendation_of_yojson tree path =
          (value_for_key last_refresh_timestamp_of_yojson "lastRefreshTimestamp")
          _list path;
      lookback_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookbackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookbackPeriodInDays"
+            _list path);
      current_license_configuration =
        option_of_yojson
          (value_for_key license_configuration_of_yojson "currentLicenseConfiguration")
@@ -1877,7 +1878,7 @@ let license_recommendation_filters_of_yojson tree path =
 let lambda_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : lambda_estimated_monthly_savings)
@@ -1890,9 +1891,9 @@ let lambda_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key lambda_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : lambda_savings_opportunity_after_discounts)
 
@@ -1940,7 +1941,7 @@ let lambda_function_metric_statistic_of_yojson (tree : t) path =
 let lambda_function_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic =
        option_of_yojson
          (value_for_key lambda_function_metric_statistic_of_yojson "statistic")
@@ -2008,7 +2009,7 @@ let lambda_function_memory_metric_statistic_of_yojson (tree : t) path =
 let lambda_function_memory_projected_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic =
        option_of_yojson
          (value_for_key lambda_function_memory_metric_statistic_of_yojson "statistic")
@@ -2040,8 +2041,8 @@ let lambda_function_memory_recommendation_option_of_yojson tree path =
          (value_for_key lambda_function_memory_projected_metrics_of_yojson
             "projectedUtilizationMetrics")
          _list path;
-     memory_size = option_of_yojson (value_for_key memory_size_of_yojson "memorySize") _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     memory_size = Some (value_for_key_or ~default:0 memory_size_of_yojson "memorySize" _list path);
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
    }
     : lambda_function_memory_recommendation_option)
 
@@ -2090,19 +2091,19 @@ let lambda_function_recommendation_of_yojson tree path =
          (value_for_key last_refresh_timestamp_of_yojson "lastRefreshTimestamp")
          _list path;
      lookback_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookbackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookbackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key lambda_function_utilization_metrics_of_yojson "utilizationMetrics")
          _list path;
      number_of_invocations =
-       option_of_yojson
-         (value_for_key number_of_invocations_of_yojson "numberOfInvocations")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L number_of_invocations_of_yojson "numberOfInvocations" _list
+            path);
      current_memory_size =
-       option_of_yojson (value_for_key memory_size_of_yojson "currentMemorySize") _list path;
+       Some (value_for_key_or ~default:0 memory_size_of_yojson "currentMemorySize" _list path);
      account_id = option_of_yojson (value_for_key account_id_of_yojson "accountId") _list path;
      function_version =
        option_of_yojson (value_for_key function_version_of_yojson "functionVersion") _list path;
@@ -2350,9 +2351,9 @@ let instance_recommendation_of_yojson tree path =
          (value_for_key recommendation_options_of_yojson "recommendationOptions")
          _list path;
      look_back_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookBackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookBackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key utilization_metrics_of_yojson "utilizationMetrics")
@@ -2433,7 +2434,7 @@ let idle_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dimensions = option_of_yojson (value_for_key idle_dimensions_of_yojson "dimensions") _list path;
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic = option_of_yojson (value_for_key metric_statistic_of_yojson "statistic") _list path;
      name = option_of_yojson (value_for_key idle_metric_name_of_yojson "name") _list path;
    }
@@ -2445,7 +2446,7 @@ let idle_utilization_metrics_of_yojson tree path =
 let idle_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : idle_estimated_monthly_savings)
@@ -2458,9 +2459,9 @@ let idle_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key idle_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : idle_savings_opportunity_after_discounts)
 
@@ -2472,9 +2473,9 @@ let idle_savings_opportunity_of_yojson tree path =
          (value_for_key idle_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : idle_savings_opportunity)
 
@@ -2509,9 +2510,9 @@ let idle_recommendation_of_yojson tree path =
          (value_for_key last_refresh_timestamp_of_yojson "lastRefreshTimestamp")
          _list path;
      look_back_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookBackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookBackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key idle_utilization_metrics_of_yojson "utilizationMetrics")
@@ -2690,11 +2691,17 @@ let get_rds_database_recommendation_projected_metrics_request_of_yojson tree pat
        option_of_yojson
          (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
          _list path;
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
-     period = value_for_key period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : get_rds_database_recommendation_projected_metrics_request)
 
@@ -2850,9 +2857,9 @@ let get_enrollment_status_response_of_yojson tree path =
          (value_for_key last_updated_timestamp_of_yojson "lastUpdatedTimestamp")
          _list path;
      member_accounts_enrolled =
-       option_of_yojson
-         (value_for_key member_accounts_enrolled_of_yojson "memberAccountsEnrolled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false member_accounts_enrolled_of_yojson
+            "memberAccountsEnrolled" _list path);
      status_reason =
        option_of_yojson (value_for_key status_reason_of_yojson "statusReason") _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
@@ -2891,7 +2898,7 @@ let get_effective_recommendation_preferences_response_of_yojson tree path =
 
 let get_effective_recommendation_preferences_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
     : get_effective_recommendation_preferences_request)
 
 let ecs_service_metric_name_of_yojson (tree : t) path =
@@ -2917,7 +2924,7 @@ let ecs_service_metric_statistic_of_yojson (tree : t) path =
 let ecs_service_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key metric_value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. metric_value_of_yojson "value" _list path);
      statistic =
        option_of_yojson
          (value_for_key ecs_service_metric_statistic_of_yojson "statistic")
@@ -2970,7 +2977,7 @@ let ecs_service_recommendation_finding_reason_codes_of_yojson tree path =
 let ecs_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : ecs_estimated_monthly_savings)
@@ -2983,9 +2990,9 @@ let ecs_savings_opportunity_after_discounts_of_yojson tree path =
          (value_for_key ecs_estimated_monthly_savings_of_yojson "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : ecs_savings_opportunity_after_discounts)
 
@@ -2993,9 +3000,9 @@ let ecs_service_projected_utilization_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      upper_bound_value =
-       option_of_yojson (value_for_key upper_bound_value_of_yojson "upperBoundValue") _list path;
+       Some (value_for_key_or ~default:0. upper_bound_value_of_yojson "upperBoundValue" _list path);
      lower_bound_value =
-       option_of_yojson (value_for_key lower_bound_value_of_yojson "lowerBoundValue") _list path;
+       Some (value_for_key_or ~default:0. lower_bound_value_of_yojson "lowerBoundValue" _list path);
      statistic =
        option_of_yojson
          (value_for_key ecs_service_metric_statistic_of_yojson "statistic")
@@ -3120,9 +3127,9 @@ let ecs_service_recommendation_of_yojson tree path =
      launch_type =
        option_of_yojson (value_for_key ecs_service_launch_type_of_yojson "launchType") _list path;
      lookback_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookbackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookbackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key ecs_service_utilization_metrics_of_yojson "utilizationMetrics")
@@ -3215,9 +3222,9 @@ let ecs_service_recommended_option_projected_metric_of_yojson tree path =
          (value_for_key ecs_service_projected_metrics_of_yojson "projectedMetrics")
          _list path;
      recommended_memory_size =
-       option_of_yojson (value_for_key memory_size_of_yojson "recommendedMemorySize") _list path;
+       Some (value_for_key_or ~default:0 memory_size_of_yojson "recommendedMemorySize" _list path);
      recommended_cpu_units =
-       option_of_yojson (value_for_key cpu_size_of_yojson "recommendedCpuUnits") _list path;
+       Some (value_for_key_or ~default:0 cpu_size_of_yojson "recommendedCpuUnits" _list path);
    }
     : ecs_service_recommended_option_projected_metric)
 
@@ -3238,11 +3245,17 @@ let get_ecs_service_recommendation_projected_metrics_response_of_yojson tree pat
 let get_ecs_service_recommendation_projected_metrics_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
-     period = value_for_key period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     service_arn = value_for_key service_arn_of_yojson "serviceArn" _list path;
+     service_arn = value_for_key_or ~default:"" service_arn_of_yojson "serviceArn" _list path;
    }
     : get_ecs_service_recommendation_projected_metrics_request)
 
@@ -3264,11 +3277,17 @@ let get_ec2_recommendation_projected_metrics_request_of_yojson tree path =
        option_of_yojson
          (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
          _list path;
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
-     period = value_for_key period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     instance_arn = value_for_key instance_arn_of_yojson "instanceArn" _list path;
+     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "instanceArn" _list path;
    }
     : get_ec2_recommendation_projected_metrics_request)
 
@@ -3405,17 +3424,17 @@ let auto_scaling_group_configuration_of_yojson tree path =
          _list path;
      instance_type =
        option_of_yojson (value_for_key nullable_instance_type_of_yojson "instanceType") _list path;
-     max_size = option_of_yojson (value_for_key max_size_of_yojson "maxSize") _list path;
-     min_size = option_of_yojson (value_for_key min_size_of_yojson "minSize") _list path;
+     max_size = Some (value_for_key_or ~default:0 max_size_of_yojson "maxSize" _list path);
+     min_size = Some (value_for_key_or ~default:0 min_size_of_yojson "minSize" _list path);
      desired_capacity =
-       option_of_yojson (value_for_key desired_capacity_of_yojson "desiredCapacity") _list path;
+       Some (value_for_key_or ~default:0 desired_capacity_of_yojson "desiredCapacity" _list path);
    }
     : auto_scaling_group_configuration)
 
 let auto_scaling_group_estimated_monthly_savings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key value_of_yojson "value") _list path;
+     value = Some (value_for_key_or ~default:0. value_of_yojson "value" _list path);
      currency = option_of_yojson (value_for_key currency_of_yojson "currency") _list path;
    }
     : auto_scaling_group_estimated_monthly_savings)
@@ -3429,9 +3448,9 @@ let auto_scaling_group_savings_opportunity_after_discounts_of_yojson tree path =
             "estimatedMonthlySavings")
          _list path;
      savings_opportunity_percentage =
-       option_of_yojson
-         (value_for_key savings_opportunity_percentage_of_yojson "savingsOpportunityPercentage")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. savings_opportunity_percentage_of_yojson
+            "savingsOpportunityPercentage" _list path);
    }
     : auto_scaling_group_savings_opportunity_after_discounts)
 
@@ -3449,9 +3468,9 @@ let auto_scaling_group_recommendation_option_of_yojson tree path =
        option_of_yojson
          (value_for_key savings_opportunity_of_yojson "savingsOpportunity")
          _list path;
-     rank = option_of_yojson (value_for_key rank_of_yojson "rank") _list path;
+     rank = Some (value_for_key_or ~default:0 rank_of_yojson "rank" _list path);
      performance_risk =
-       option_of_yojson (value_for_key performance_risk_of_yojson "performanceRisk") _list path;
+       Some (value_for_key_or ~default:0. performance_risk_of_yojson "performanceRisk" _list path);
      projected_utilization_metrics =
        option_of_yojson
          (value_for_key projected_utilization_metrics_of_yojson "projectedUtilizationMetrics")
@@ -3499,9 +3518,9 @@ let auto_scaling_group_recommendation_of_yojson tree path =
          (value_for_key auto_scaling_group_configuration_of_yojson "currentConfiguration")
          _list path;
      look_back_period_in_days =
-       option_of_yojson
-         (value_for_key look_back_period_in_days_of_yojson "lookBackPeriodInDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0. look_back_period_in_days_of_yojson "lookBackPeriodInDays"
+            _list path);
      utilization_metrics =
        option_of_yojson
          (value_for_key utilization_metrics_of_yojson "utilizationMetrics")
@@ -4262,7 +4281,9 @@ let export_rds_database_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_rdsdb_fields_of_yojson "fieldsToExport")
@@ -4291,7 +4312,9 @@ let export_license_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_license_fields_of_yojson "fieldsToExport")
@@ -4322,7 +4345,9 @@ let export_lambda_function_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_lambda_function_fields_of_yojson "fieldsToExport")
@@ -4353,7 +4378,9 @@ let export_idle_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson (value_for_key exportable_idle_fields_of_yojson "fieldsToExport") _list path;
      filters =
@@ -4380,7 +4407,9 @@ let export_ecs_service_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_ecs_service_fields_of_yojson "fieldsToExport")
@@ -4415,7 +4444,9 @@ let export_ec2_instance_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_instance_fields_of_yojson "fieldsToExport")
@@ -4443,7 +4474,9 @@ let export_ebs_volume_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_volume_fields_of_yojson "fieldsToExport")
@@ -4475,7 +4508,9 @@ let export_auto_scaling_group_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key_or
+         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
+         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_auto_scaling_group_fields_of_yojson "fieldsToExport")
@@ -4514,8 +4549,8 @@ let delete_recommendation_preferences_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      recommendation_preference_names =
-       value_for_key recommendation_preference_names_of_yojson "recommendationPreferenceNames" _list
-         path;
+       value_for_key_or ~default:[] recommendation_preference_names_of_yojson
+         "recommendationPreferenceNames" _list path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
      resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
    }

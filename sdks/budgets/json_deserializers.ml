@@ -60,7 +60,8 @@ let notification_of_yojson tree path =
        option_of_yojson (value_for_key notification_state_of_yojson "NotificationState") _list path;
      threshold_type =
        option_of_yojson (value_for_key threshold_type_of_yojson "ThresholdType") _list path;
-     threshold = value_for_key notification_threshold_of_yojson "Threshold" _list path;
+     threshold =
+       value_for_key_or ~default:0. notification_threshold_of_yojson "Threshold" _list path;
      comparison_operator =
        value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
      notification_type = value_for_key notification_type_of_yojson "NotificationType" _list path;
@@ -81,7 +82,7 @@ let subscriber_address_of_yojson = string_of_yojson
 let subscriber_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     address = value_for_key subscriber_address_of_yojson "Address" _list path;
+     address = value_for_key_or ~default:"" subscriber_address_of_yojson "Address" _list path;
      subscription_type = value_for_key subscription_type_of_yojson "SubscriptionType" _list path;
    }
     : subscriber)
@@ -92,8 +93,8 @@ let update_subscriber_request_of_yojson tree path =
      new_subscriber = value_for_key subscriber_of_yojson "NewSubscriber" _list path;
      old_subscriber = value_for_key subscriber_of_yojson "OldSubscriber" _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : update_subscriber_request)
 
@@ -136,8 +137,8 @@ let update_notification_request_of_yojson tree path =
   ({
      new_notification = value_for_key notification_of_yojson "NewNotification" _list path;
      old_notification = value_for_key notification_of_yojson "OldNotification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : update_notification_request)
 
@@ -151,8 +152,8 @@ let unit_value_of_yojson = string_of_yojson
 let spend_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unit_ = value_for_key unit_value_of_yojson "Unit" _list path;
-     amount = value_for_key numeric_value_of_yojson "Amount" _list path;
+     unit_ = value_for_key_or ~default:"" unit_value_of_yojson "Unit" _list path;
+     amount = value_for_key_or ~default:"" numeric_value_of_yojson "Amount" _list path;
    }
     : spend)
 
@@ -226,7 +227,10 @@ let calculated_spend_of_yojson tree path =
   ({
      forecasted_spend =
        option_of_yojson (value_for_key spend_of_yojson "ForecastedSpend") _list path;
-     actual_spend = value_for_key spend_of_yojson "ActualSpend" _list path;
+     actual_spend =
+       value_for_key_or
+         ~default:({ unit_ = ""; amount = "" } : spend)
+         spend_of_yojson "ActualSpend" _list path;
    }
     : calculated_spend)
 
@@ -262,7 +266,7 @@ let historical_options_of_yojson tree path =
          (value_for_key adjustment_period_of_yojson "LookBackAvailablePeriods")
          _list path;
      budget_adjustment_period =
-       value_for_key adjustment_period_of_yojson "BudgetAdjustmentPeriod" _list path;
+       value_for_key_or ~default:0 adjustment_period_of_yojson "BudgetAdjustmentPeriod" _list path;
    }
     : historical_options)
 
@@ -339,7 +343,7 @@ let expression_dimension_values_of_yojson tree path =
   ({
      match_options =
        option_of_yojson (value_for_key match_options_of_yojson "MatchOptions") _list path;
-     values = value_for_key values_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
      key = value_for_key dimension_of_yojson "Key" _list path;
    }
     : expression_dimension_values)
@@ -461,7 +465,7 @@ let budget_of_yojson tree path =
          (value_for_key planned_budget_limits_of_yojson "PlannedBudgetLimits")
          _list path;
      budget_limit = option_of_yojson (value_for_key spend_of_yojson "BudgetLimit") _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
    }
     : budget)
 
@@ -469,7 +473,7 @@ let update_budget_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      new_budget = value_for_key budget_of_yojson "NewBudget" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : update_budget_request)
 
@@ -490,7 +494,8 @@ let action_threshold_of_yojson tree path =
   ({
      action_threshold_type = value_for_key threshold_type_of_yojson "ActionThresholdType" _list path;
      action_threshold_value =
-       value_for_key notification_threshold_of_yojson "ActionThresholdValue" _list path;
+       value_for_key_or ~default:0. notification_threshold_of_yojson "ActionThresholdValue" _list
+         path;
    }
     : action_threshold)
 
@@ -506,7 +511,7 @@ let iam_action_definition_of_yojson tree path =
      users = option_of_yojson (value_for_key users_of_yojson "Users") _list path;
      groups = option_of_yojson (value_for_key groups_of_yojson "Groups") _list path;
      roles = option_of_yojson (value_for_key roles_of_yojson "Roles") _list path;
-     policy_arn = value_for_key policy_arn_of_yojson "PolicyArn" _list path;
+     policy_arn = value_for_key_or ~default:"" policy_arn_of_yojson "PolicyArn" _list path;
    }
     : iam_action_definition)
 
@@ -517,8 +522,8 @@ let target_ids_of_yojson tree path = list_of_yojson target_id_of_yojson tree pat
 let scp_action_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_ids = value_for_key target_ids_of_yojson "TargetIds" _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
+     target_ids = value_for_key_or ~default:[] target_ids_of_yojson "TargetIds" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
    }
     : scp_action_definition)
 
@@ -538,8 +543,8 @@ let instance_ids_of_yojson tree path = list_of_yojson instance_id_of_yojson tree
 let ssm_action_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_ids = value_for_key instance_ids_of_yojson "InstanceIds" _list path;
-     region = value_for_key region_of_yojson "Region" _list path;
+     instance_ids = value_for_key_or ~default:[] instance_ids_of_yojson "InstanceIds" _list path;
+     region = value_for_key_or ~default:"" region_of_yojson "Region" _list path;
      action_sub_type = value_for_key action_sub_type_of_yojson "ActionSubType" _list path;
    }
     : ssm_action_definition)
@@ -595,16 +600,26 @@ let subscribers_of_yojson tree path = list_of_yojson subscriber_of_yojson tree p
 let action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subscribers = value_for_key subscribers_of_yojson "Subscribers" _list path;
+     subscribers = value_for_key_or ~default:[] subscribers_of_yojson "Subscribers" _list path;
      status = value_for_key action_status_of_yojson "Status" _list path;
      approval_model = value_for_key approval_model_of_yojson "ApprovalModel" _list path;
-     execution_role_arn = value_for_key role_arn_of_yojson "ExecutionRoleArn" _list path;
-     definition = value_for_key definition_of_yojson "Definition" _list path;
+     execution_role_arn =
+       value_for_key_or ~default:"" role_arn_of_yojson "ExecutionRoleArn" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({
+              ssm_action_definition = None;
+              scp_action_definition = None;
+              iam_action_definition = None;
+            }
+             : definition)
+         definition_of_yojson "Definition" _list path;
      action_threshold = value_for_key action_threshold_of_yojson "ActionThreshold" _list path;
      action_type = value_for_key action_type_of_yojson "ActionType" _list path;
      notification_type = value_for_key notification_type_of_yojson "NotificationType" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
    }
     : action)
 
@@ -613,8 +628,8 @@ let update_budget_action_response_of_yojson tree path =
   ({
      new_action = value_for_key action_of_yojson "NewAction" _list path;
      old_action = value_for_key action_of_yojson "OldAction" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : update_budget_action_response)
 
@@ -631,9 +646,9 @@ let update_budget_action_request_of_yojson tree path =
        option_of_yojson (value_for_key action_threshold_of_yojson "ActionThreshold") _list path;
      notification_type =
        option_of_yojson (value_for_key notification_type_of_yojson "NotificationType") _list path;
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : update_budget_action_request)
 
@@ -663,8 +678,10 @@ let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_tag_keys = value_for_key resource_tag_key_list_of_yojson "ResourceTagKeys" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     resource_tag_keys =
+       value_for_key_or ~default:[] resource_tag_key_list_of_yojson "ResourceTagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -677,8 +694,8 @@ let resource_tag_value_of_yojson = string_of_yojson
 let resource_tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key resource_tag_value_of_yojson "Value" _list path;
-     key = value_for_key resource_tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" resource_tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" resource_tag_key_of_yojson "Key" _list path;
    }
     : resource_tag)
 
@@ -687,8 +704,10 @@ let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojso
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_tags = value_for_key resource_tag_list_of_yojson "ResourceTags" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     resource_tags =
+       value_for_key_or ~default:[] resource_tag_list_of_yojson "ResourceTags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -697,7 +716,7 @@ let notifications_of_yojson tree path = list_of_yojson notification_of_yojson tr
 let notification_with_subscribers_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subscribers = value_for_key subscribers_of_yojson "Subscribers" _list path;
+     subscribers = value_for_key_or ~default:[] subscribers_of_yojson "Subscribers" _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
    }
     : notification_with_subscribers)
@@ -719,7 +738,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
+  ({
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+   }
     : list_tags_for_resource_request)
 
 let invalid_next_token_exception_of_yojson tree path =
@@ -747,9 +769,9 @@ let execute_budget_action_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_type = value_for_key execution_type_of_yojson "ExecutionType" _list path;
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : execute_budget_action_response)
 
@@ -757,9 +779,9 @@ let execute_budget_action_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_type = value_for_key execution_type_of_yojson "ExecutionType" _list path;
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : execute_budget_action_request)
 
@@ -789,8 +811,8 @@ let describe_subscribers_for_notification_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_subscribers_for_notification_request)
 
@@ -808,8 +830,8 @@ let describe_notifications_for_budget_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_notifications_for_budget_request)
 
@@ -833,7 +855,7 @@ let describe_budgets_request_of_yojson tree path =
        option_of_yojson
          (value_for_key max_results_describe_budgets_of_yojson "MaxResults")
          _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budgets_request)
 
@@ -847,8 +869,8 @@ let describe_budget_request_of_yojson tree path =
   ({
      show_filter_expression =
        option_of_yojson (value_for_key nullable_boolean_of_yojson "ShowFilterExpression") _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_request)
 
@@ -901,8 +923,8 @@ let describe_budget_performance_history_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      time_period = option_of_yojson (value_for_key time_period_of_yojson "TimePeriod") _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_performance_history_request)
 
@@ -938,7 +960,7 @@ let describe_budget_notifications_for_account_request_of_yojson tree path =
        option_of_yojson
          (value_for_key max_results_budget_notifications_of_yojson "MaxResults")
          _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_notifications_for_account_request)
 
@@ -948,7 +970,7 @@ let describe_budget_actions_for_budget_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
-     actions = value_for_key actions_of_yojson "Actions" _list path;
+     actions = value_for_key_or ~default:[] actions_of_yojson "Actions" _list path;
    }
     : describe_budget_actions_for_budget_response)
 
@@ -957,8 +979,8 @@ let describe_budget_actions_for_budget_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_actions_for_budget_request)
 
@@ -966,7 +988,7 @@ let describe_budget_actions_for_account_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
-     actions = value_for_key actions_of_yojson "Actions" _list path;
+     actions = value_for_key_or ~default:[] actions_of_yojson "Actions" _list path;
    }
     : describe_budget_actions_for_account_response)
 
@@ -975,7 +997,7 @@ let describe_budget_actions_for_account_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_actions_for_account_request)
 
@@ -983,17 +1005,17 @@ let describe_budget_action_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      action = value_for_key action_of_yojson "Action" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_action_response)
 
 let describe_budget_action_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_action_request)
 
@@ -1001,7 +1023,7 @@ let action_history_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      action = value_for_key action_of_yojson "Action" _list path;
-     message = value_for_key generic_string_of_yojson "Message" _list path;
+     message = value_for_key_or ~default:"" generic_string_of_yojson "Message" _list path;
    }
     : action_history_details)
 
@@ -1012,7 +1034,10 @@ let action_history_of_yojson tree path =
        value_for_key action_history_details_of_yojson "ActionHistoryDetails" _list path;
      event_type = value_for_key event_type_of_yojson "EventType" _list path;
      status = value_for_key action_status_of_yojson "Status" _list path;
-     timestamp = value_for_key generic_timestamp_of_yojson "Timestamp" _list path;
+     timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         generic_timestamp_of_yojson "Timestamp" _list path;
    }
     : action_history)
 
@@ -1022,7 +1047,8 @@ let describe_budget_action_histories_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
-     action_histories = value_for_key action_histories_of_yojson "ActionHistories" _list path;
+     action_histories =
+       value_for_key_or ~default:[] action_histories_of_yojson "ActionHistories" _list path;
    }
     : describe_budget_action_histories_response)
 
@@ -1032,9 +1058,9 @@ let describe_budget_action_histories_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      time_period = option_of_yojson (value_for_key time_period_of_yojson "TimePeriod") _list path;
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : describe_budget_action_histories_request)
 
@@ -1047,8 +1073,8 @@ let delete_subscriber_request_of_yojson tree path =
   ({
      subscriber = value_for_key subscriber_of_yojson "Subscriber" _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : delete_subscriber_request)
 
@@ -1060,8 +1086,8 @@ let delete_notification_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : delete_notification_request)
 
@@ -1072,8 +1098,8 @@ let delete_budget_response_of_yojson tree path =
 let delete_budget_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : delete_budget_request)
 
@@ -1081,17 +1107,17 @@ let delete_budget_action_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      action = value_for_key action_of_yojson "Action" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : delete_budget_action_response)
 
 let delete_budget_action_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : delete_budget_action_request)
 
@@ -1109,8 +1135,8 @@ let create_subscriber_request_of_yojson tree path =
   ({
      subscriber = value_for_key subscriber_of_yojson "Subscriber" _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : create_subscriber_request)
 
@@ -1121,10 +1147,10 @@ let create_notification_response_of_yojson tree path =
 let create_notification_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subscribers = value_for_key subscribers_of_yojson "Subscribers" _list path;
+     subscribers = value_for_key_or ~default:[] subscribers_of_yojson "Subscribers" _list path;
      notification = value_for_key notification_of_yojson "Notification" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : create_notification_request)
 
@@ -1142,16 +1168,16 @@ let create_budget_request_of_yojson tree path =
          (value_for_key notification_with_subscribers_list_of_yojson "NotificationsWithSubscribers")
          _list path;
      budget = value_for_key budget_of_yojson "Budget" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : create_budget_request)
 
 let create_budget_action_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action_id = value_for_key action_id_of_yojson "ActionId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     action_id = value_for_key_or ~default:"" action_id_of_yojson "ActionId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : create_budget_action_response)
 
@@ -1160,14 +1186,24 @@ let create_budget_action_request_of_yojson tree path =
   ({
      resource_tags =
        option_of_yojson (value_for_key resource_tag_list_of_yojson "ResourceTags") _list path;
-     subscribers = value_for_key subscribers_of_yojson "Subscribers" _list path;
+     subscribers = value_for_key_or ~default:[] subscribers_of_yojson "Subscribers" _list path;
      approval_model = value_for_key approval_model_of_yojson "ApprovalModel" _list path;
-     execution_role_arn = value_for_key role_arn_of_yojson "ExecutionRoleArn" _list path;
-     definition = value_for_key definition_of_yojson "Definition" _list path;
+     execution_role_arn =
+       value_for_key_or ~default:"" role_arn_of_yojson "ExecutionRoleArn" _list path;
+     definition =
+       value_for_key_or
+         ~default:
+           ({
+              ssm_action_definition = None;
+              scp_action_definition = None;
+              iam_action_definition = None;
+            }
+             : definition)
+         definition_of_yojson "Definition" _list path;
      action_threshold = value_for_key action_threshold_of_yojson "ActionThreshold" _list path;
      action_type = value_for_key action_type_of_yojson "ActionType" _list path;
      notification_type = value_for_key notification_type_of_yojson "NotificationType" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : create_budget_action_request)

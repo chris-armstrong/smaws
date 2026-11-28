@@ -695,24 +695,32 @@ module Deserialiser = struct
                (B.pexp_match (exp_ident "tag") (cases @ [ wildcard_case ]))) );
       ]
 
-  (* (field_name, !r_field) record fields, wrapping required fields in Xml.Parse.required
-     so a missing element raises rather than silently producing None. *)
-  let structure_record_fields (members : Shape.member list) =
-    List.map members ~f:(fun (mem : Shape.member) ->
+  (* (field_name, !r_field) record fields. A missing element takes the member's default or, if
+     required, its error-correction value (see [Defaults.absent_value]); a required member with
+     neither goes through Xml.Parse.required so it raises rather than silently producing None. *)
+  let structure_record_fields ~namespace_resolver ~shape_resolver
+      (structure : Shape.structureShapeDetails) =
+    List.map structure.members ~f:(fun (mem : Shape.member) ->
         let is_required = Trait.hasTrait mem.traits Trait.isRequiredTrait in
         let field_key = lident_noloc (SafeNames.safeMemberName mem.name) in
         let deref =
           B.pexp_apply (exp_ident "( ! )") [ (Nolabel, exp_ident (member_ref_name mem)) ]
         in
         let field_val =
-          if is_required then
-            xml_call [ "Smaws_Lib"; "Xml"; "Parse" ] "required"
-              [
-                (Nolabel, const_str (xml_name mem.traits mem.name));
-                (Nolabel, deref);
-                (Nolabel, exp_ident "i");
-              ]
-          else deref
+          match
+            (is_required, Defaults.absent_value ~shape_resolver ~namespace_resolver ~structure mem)
+          with
+          | true, None ->
+              xml_call [ "Smaws_Lib"; "Xml"; "Parse" ] "required"
+                [
+                  (Nolabel, const_str (xml_name mem.traits mem.name));
+                  (Nolabel, deref);
+                  (Nolabel, exp_ident "i");
+                ]
+          | false, None -> deref
+          | true, Some default -> [%expr Stdlib.Option.value [%e deref] ~default:[%e default]]
+          | false, Some default ->
+              [%expr Some (Stdlib.Option.value [%e deref] ~default:[%e default])]
         in
         (field_key, field_val))
 
@@ -725,7 +733,9 @@ module Deserialiser = struct
     else begin
       let ref_bindings = structure_ref_bindings members in
       let scan_call = structure_scan_call ~namespace_resolver ~shape_resolver members in
-      let record_expr = B.pexp_record (structure_record_fields members) None in
+      let record_expr =
+        B.pexp_record (structure_record_fields ~namespace_resolver ~shape_resolver descriptor) None
+      in
       let typed_record = B.pexp_constraint record_expr type_name in
       let body =
         List.fold_right ref_bindings ~init:(B.pexp_sequence scan_call typed_record)

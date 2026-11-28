@@ -35,8 +35,9 @@ let subnets_of_yojson tree path = list_of_yojson subnet_id_of_yojson tree path
 let vpc_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subnets = value_for_key subnets_of_yojson "Subnets" _list path;
-     security_group_ids = value_for_key security_group_ids_of_yojson "SecurityGroupIds" _list path;
+     subnets = value_for_key_or ~default:[] subnets_of_yojson "Subnets" _list path;
+     security_group_ids =
+       value_for_key_or ~default:[] security_group_ids_of_yojson "SecurityGroupIds" _list path;
    }
     : vpc_config)
 
@@ -89,14 +90,18 @@ let entity_type_name_of_yojson = string_of_yojson
 
 let entity_types_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ type_ = value_for_key entity_type_name_of_yojson "Type" _list path } : entity_types_list_item)
+  ({ type_ = value_for_key_or ~default:"" entity_type_name_of_yojson "Type" _list path }
+    : entity_types_list_item)
 
 let entity_types_list_of_yojson tree path =
   list_of_yojson entity_types_list_item_of_yojson tree path
 
 let entity_recognition_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ entity_types = value_for_key entity_types_list_of_yojson "EntityTypes" _list path }
+  ({
+     entity_types =
+       value_for_key_or ~default:[] entity_types_list_of_yojson "EntityTypes" _list path;
+   }
     : entity_recognition_config)
 
 let task_config_of_yojson tree path =
@@ -215,7 +220,8 @@ let update_flywheel_request_of_yojson tree path =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "DataAccessRoleArn") _list path;
      active_model_arn =
        option_of_yojson (value_for_key comprehend_model_arn_of_yojson "ActiveModelArn") _list path;
-     flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
    }
     : update_flywheel_request)
 
@@ -301,7 +307,8 @@ let update_endpoint_request_of_yojson tree path =
          _list path;
      desired_model_arn =
        option_of_yojson (value_for_key comprehend_model_arn_of_yojson "DesiredModelArn") _list path;
-     endpoint_arn = value_for_key comprehend_endpoint_arn_of_yojson "EndpointArn" _list path;
+     endpoint_arn =
+       value_for_key_or ~default:"" comprehend_endpoint_arn_of_yojson "EndpointArn" _list path;
    }
     : update_endpoint_request)
 
@@ -331,8 +338,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key comprehend_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" comprehend_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -463,7 +470,7 @@ let input_data_config_of_yojson tree path =
          (value_for_key document_reader_config_of_yojson "DocumentReaderConfig")
          _list path;
      input_format = option_of_yojson (value_for_key input_format_of_yojson "InputFormat") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : input_data_config)
 
@@ -471,7 +478,7 @@ let output_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KmsKeyId") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : output_data_config)
 
@@ -528,7 +535,8 @@ let customer_input_string_of_yojson = string_of_yojson
 
 let text_segment_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ text = value_for_key customer_input_string_of_yojson "Text" _list path } : text_segment)
+  ({ text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path }
+    : text_segment)
 
 let targeted_sentiment_entity_type_of_yojson (tree : t) path =
   ((match tree with
@@ -668,7 +676,7 @@ let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key tag_value_of_yojson "Value") _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -677,8 +685,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key comprehend_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" comprehend_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -752,7 +760,7 @@ let stop_training_entity_recognizer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      entity_recognizer_arn =
-       value_for_key entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
+       value_for_key_or ~default:"" entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
    }
     : stop_training_entity_recognizer_request)
 
@@ -766,7 +774,8 @@ let stop_training_document_classifier_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      document_classifier_arn =
-       value_for_key document_classifier_arn_of_yojson "DocumentClassifierArn" _list path;
+       value_for_key_or ~default:"" document_classifier_arn_of_yojson "DocumentClassifierArn" _list
+         path;
    }
     : stop_training_document_classifier_request)
 
@@ -780,7 +789,7 @@ let stop_targeted_sentiment_detection_job_response_of_yojson tree path =
 
 let stop_targeted_sentiment_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_targeted_sentiment_detection_job_request)
 
 let job_not_found_exception_of_yojson tree path =
@@ -798,7 +807,7 @@ let stop_sentiment_detection_job_response_of_yojson tree path =
 
 let stop_sentiment_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_sentiment_detection_job_request)
 
 let stop_pii_entities_detection_job_response_of_yojson tree path =
@@ -811,7 +820,7 @@ let stop_pii_entities_detection_job_response_of_yojson tree path =
 
 let stop_pii_entities_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_pii_entities_detection_job_request)
 
 let stop_key_phrases_detection_job_response_of_yojson tree path =
@@ -824,7 +833,7 @@ let stop_key_phrases_detection_job_response_of_yojson tree path =
 
 let stop_key_phrases_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_key_phrases_detection_job_request)
 
 let stop_events_detection_job_response_of_yojson tree path =
@@ -837,7 +846,7 @@ let stop_events_detection_job_response_of_yojson tree path =
 
 let stop_events_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_events_detection_job_request)
 
 let stop_entities_detection_job_response_of_yojson tree path =
@@ -850,7 +859,7 @@ let stop_entities_detection_job_response_of_yojson tree path =
 
 let stop_entities_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_entities_detection_job_request)
 
 let stop_dominant_language_detection_job_response_of_yojson tree path =
@@ -863,7 +872,7 @@ let stop_dominant_language_detection_job_response_of_yojson tree path =
 
 let stop_dominant_language_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_dominant_language_detection_job_request)
 
 let start_topics_detection_job_response_of_yojson tree path =
@@ -894,9 +903,17 @@ let start_topics_detection_job_request_of_yojson tree path =
          (value_for_key number_of_topics_integer_of_yojson "NumberOfTopics")
          _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_topics_detection_job_request)
 
@@ -922,9 +939,17 @@ let start_targeted_sentiment_detection_job_request_of_yojson tree path =
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_targeted_sentiment_detection_job_request)
 
@@ -950,9 +975,17 @@ let start_sentiment_detection_job_request_of_yojson tree path =
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_sentiment_detection_job_request)
 
@@ -1060,12 +1093,20 @@ let start_pii_entities_detection_job_request_of_yojson tree path =
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      redaction_config =
        option_of_yojson (value_for_key redaction_config_of_yojson "RedactionConfig") _list path;
      mode = value_for_key pii_entities_detection_mode_of_yojson "Mode" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_pii_entities_detection_job_request)
 
@@ -1091,9 +1132,17 @@ let start_key_phrases_detection_job_request_of_yojson tree path =
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_key_phrases_detection_job_request)
 
@@ -1116,7 +1165,8 @@ let start_flywheel_iteration_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
-     flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
    }
     : start_flywheel_iteration_request)
 
@@ -1133,16 +1183,25 @@ let start_events_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     target_event_types = value_for_key target_event_types_of_yojson "TargetEventTypes" _list path;
+     target_event_types =
+       value_for_key_or ~default:[] target_event_types_of_yojson "TargetEventTypes" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_events_detection_job_request)
 
@@ -1178,9 +1237,17 @@ let start_entities_detection_job_request_of_yojson tree path =
          (value_for_key entity_recognizer_arn_of_yojson "EntityRecognizerArn")
          _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_entities_detection_job_request)
 
@@ -1205,9 +1272,17 @@ let start_dominant_language_detection_job_request_of_yojson tree path =
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
    }
     : start_dominant_language_detection_job_request)
 
@@ -1237,9 +1312,17 @@ let start_document_classification_job_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ kms_key_id = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:
+           ({ document_reader_config = None; input_format = None; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
      document_classifier_arn =
        option_of_yojson
          (value_for_key document_classifier_arn_of_yojson "DocumentClassifierArn")
@@ -1331,8 +1414,9 @@ let put_resource_policy_request_of_yojson tree path =
   ({
      policy_revision_id =
        option_of_yojson (value_for_key policy_revision_id_of_yojson "PolicyRevisionId") _list path;
-     resource_policy = value_for_key policy_of_yojson "ResourcePolicy" _list path;
-     resource_arn = value_for_key comprehend_model_arn_of_yojson "ResourceArn" _list path;
+     resource_policy = value_for_key_or ~default:"" policy_of_yojson "ResourcePolicy" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" comprehend_model_arn_of_yojson "ResourceArn" _list path;
    }
     : put_resource_policy_request)
 
@@ -1350,7 +1434,7 @@ let pii_output_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KmsKeyId") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : pii_output_data_config)
 
@@ -1500,7 +1584,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key comprehend_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" comprehend_arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_sentiment_detection_jobs_response_of_yojson tree path =
@@ -2056,7 +2140,8 @@ let list_flywheel_iteration_history_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      filter =
        option_of_yojson (value_for_key flywheel_iteration_filter_of_yojson "Filter") _list path;
-     flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
    }
     : list_flywheel_iteration_history_request)
 
@@ -2136,7 +2221,7 @@ let entity_recognizer_documents_of_yojson tree path =
   ({
      input_format = option_of_yojson (value_for_key input_format_of_yojson "InputFormat") _list path;
      test_s3_uri = option_of_yojson (value_for_key s3_uri_of_yojson "TestS3Uri") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : entity_recognizer_documents)
 
@@ -2144,13 +2229,14 @@ let entity_recognizer_annotations_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      test_s3_uri = option_of_yojson (value_for_key s3_uri_of_yojson "TestS3Uri") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : entity_recognizer_annotations)
 
 let entity_recognizer_entity_list_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path } : entity_recognizer_entity_list)
+  ({ s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path }
+    : entity_recognizer_entity_list)
 
 let attribute_names_list_item_of_yojson = string_of_yojson
 
@@ -2179,9 +2265,10 @@ let augmented_manifests_list_item_of_yojson tree path =
        option_of_yojson (value_for_key s3_uri_of_yojson "SourceDocumentsS3Uri") _list path;
      annotation_data_s3_uri =
        option_of_yojson (value_for_key s3_uri_of_yojson "AnnotationDataS3Uri") _list path;
-     attribute_names = value_for_key attribute_names_list_of_yojson "AttributeNames" _list path;
+     attribute_names =
+       value_for_key_or ~default:[] attribute_names_list_of_yojson "AttributeNames" _list path;
      split = option_of_yojson (value_for_key split_of_yojson "Split") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : augmented_manifests_list_item)
 
@@ -2205,7 +2292,8 @@ let entity_recognizer_input_data_config_of_yojson tree path =
          _list path;
      documents =
        option_of_yojson (value_for_key entity_recognizer_documents_of_yojson "Documents") _list path;
-     entity_types = value_for_key entity_types_list_of_yojson "EntityTypes" _list path;
+     entity_types =
+       value_for_key_or ~default:[] entity_types_list_of_yojson "EntityTypes" _list path;
      data_format =
        option_of_yojson
          (value_for_key entity_recognizer_data_format_of_yojson "DataFormat")
@@ -2636,7 +2724,7 @@ let document_classifier_documents_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      test_s3_uri = option_of_yojson (value_for_key s3_uri_of_yojson "TestS3Uri") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : document_classifier_documents)
 
@@ -3007,7 +3095,8 @@ let import_model_request_of_yojson tree path =
      version_name = option_of_yojson (value_for_key version_name_of_yojson "VersionName") _list path;
      model_name =
        option_of_yojson (value_for_key comprehend_arn_name_of_yojson "ModelName") _list path;
-     source_model_arn = value_for_key comprehend_model_arn_of_yojson "SourceModelArn" _list path;
+     source_model_arn =
+       value_for_key_or ~default:"" comprehend_model_arn_of_yojson "SourceModelArn" _list path;
    }
     : import_model_request)
 
@@ -3039,7 +3128,8 @@ let detect_toxic_content_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text_segments = value_for_key list_of_text_segments_of_yojson "TextSegments" _list path;
+     text_segments =
+       value_for_key_or ~default:[] list_of_text_segments_of_yojson "TextSegments" _list path;
    }
     : detect_toxic_content_request)
 
@@ -3057,7 +3147,7 @@ let detect_targeted_sentiment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key customer_input_string_of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path;
    }
     : detect_targeted_sentiment_request)
 
@@ -3073,7 +3163,7 @@ let detect_syntax_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key syntax_language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key customer_input_string_of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path;
    }
     : detect_syntax_request)
 
@@ -3090,7 +3180,7 @@ let detect_sentiment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key customer_input_string_of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path;
    }
     : detect_sentiment_request)
 
@@ -3106,7 +3196,7 @@ let detect_pii_entities_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key string__of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" string__of_yojson "Text" _list path;
    }
     : detect_pii_entities_request)
 
@@ -3122,7 +3212,7 @@ let detect_key_phrases_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key customer_input_string_of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path;
    }
     : detect_key_phrases_request)
 
@@ -3168,7 +3258,7 @@ let detect_dominant_language_response_of_yojson tree path =
 
 let detect_dominant_language_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ text = value_for_key customer_input_string_of_yojson "Text" _list path }
+  ({ text = value_for_key_or ~default:"" customer_input_string_of_yojson "Text" _list path }
     : detect_dominant_language_request)
 
 let describe_topics_detection_job_response_of_yojson tree path =
@@ -3183,7 +3273,7 @@ let describe_topics_detection_job_response_of_yojson tree path =
 
 let describe_topics_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_topics_detection_job_request)
 
 let describe_targeted_sentiment_detection_job_response_of_yojson tree path =
@@ -3199,7 +3289,7 @@ let describe_targeted_sentiment_detection_job_response_of_yojson tree path =
 
 let describe_targeted_sentiment_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_targeted_sentiment_detection_job_request)
 
 let describe_sentiment_detection_job_response_of_yojson tree path =
@@ -3215,7 +3305,7 @@ let describe_sentiment_detection_job_response_of_yojson tree path =
 
 let describe_sentiment_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_sentiment_detection_job_request)
 
 let describe_resource_policy_response_of_yojson tree path =
@@ -3232,7 +3322,10 @@ let describe_resource_policy_response_of_yojson tree path =
 
 let describe_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key comprehend_model_arn_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" comprehend_model_arn_of_yojson "ResourceArn" _list path;
+   }
     : describe_resource_policy_request)
 
 let describe_pii_entities_detection_job_response_of_yojson tree path =
@@ -3248,7 +3341,7 @@ let describe_pii_entities_detection_job_response_of_yojson tree path =
 
 let describe_pii_entities_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_pii_entities_detection_job_request)
 
 let describe_key_phrases_detection_job_response_of_yojson tree path =
@@ -3264,7 +3357,7 @@ let describe_key_phrases_detection_job_response_of_yojson tree path =
 
 let describe_key_phrases_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_key_phrases_detection_job_request)
 
 let describe_flywheel_response_of_yojson tree path =
@@ -3279,7 +3372,10 @@ let describe_flywheel_response_of_yojson tree path =
 
 let describe_flywheel_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path }
+  ({
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+   }
     : describe_flywheel_request)
 
 let describe_flywheel_iteration_response_of_yojson tree path =
@@ -3296,8 +3392,9 @@ let describe_flywheel_iteration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      flywheel_iteration_id =
-       value_for_key flywheel_iteration_id_of_yojson "FlywheelIterationId" _list path;
-     flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+       value_for_key_or ~default:"" flywheel_iteration_id_of_yojson "FlywheelIterationId" _list path;
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
    }
     : describe_flywheel_iteration_request)
 
@@ -3313,7 +3410,7 @@ let describe_events_detection_job_response_of_yojson tree path =
 
 let describe_events_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_events_detection_job_request)
 
 let describe_entity_recognizer_response_of_yojson tree path =
@@ -3330,7 +3427,7 @@ let describe_entity_recognizer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      entity_recognizer_arn =
-       value_for_key entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
+       value_for_key_or ~default:"" entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
    }
     : describe_entity_recognizer_request)
 
@@ -3346,7 +3443,7 @@ let describe_entities_detection_job_response_of_yojson tree path =
 
 let describe_entities_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_entities_detection_job_request)
 
 let describe_endpoint_response_of_yojson tree path =
@@ -3361,7 +3458,10 @@ let describe_endpoint_response_of_yojson tree path =
 
 let describe_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ endpoint_arn = value_for_key comprehend_endpoint_arn_of_yojson "EndpointArn" _list path }
+  ({
+     endpoint_arn =
+       value_for_key_or ~default:"" comprehend_endpoint_arn_of_yojson "EndpointArn" _list path;
+   }
     : describe_endpoint_request)
 
 let describe_dominant_language_detection_job_response_of_yojson tree path =
@@ -3377,7 +3477,7 @@ let describe_dominant_language_detection_job_response_of_yojson tree path =
 
 let describe_dominant_language_detection_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_dominant_language_detection_job_request)
 
 let describe_document_classifier_response_of_yojson tree path =
@@ -3394,7 +3494,8 @@ let describe_document_classifier_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      document_classifier_arn =
-       value_for_key document_classifier_arn_of_yojson "DocumentClassifierArn" _list path;
+       value_for_key_or ~default:"" document_classifier_arn_of_yojson "DocumentClassifierArn" _list
+         path;
    }
     : describe_document_classifier_request)
 
@@ -3411,7 +3512,7 @@ let describe_document_classification_job_response_of_yojson tree path =
 
 let describe_document_classification_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_document_classification_job_request)
 
 let describe_dataset_response_of_yojson tree path =
@@ -3424,7 +3525,10 @@ let describe_dataset_response_of_yojson tree path =
 
 let describe_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_arn = value_for_key comprehend_dataset_arn_of_yojson "DatasetArn" _list path }
+  ({
+     dataset_arn =
+       value_for_key_or ~default:"" comprehend_dataset_arn_of_yojson "DatasetArn" _list path;
+   }
     : describe_dataset_request)
 
 let delete_resource_policy_response_of_yojson tree path =
@@ -3436,7 +3540,8 @@ let delete_resource_policy_request_of_yojson tree path =
   ({
      policy_revision_id =
        option_of_yojson (value_for_key policy_revision_id_of_yojson "PolicyRevisionId") _list path;
-     resource_arn = value_for_key comprehend_model_arn_of_yojson "ResourceArn" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" comprehend_model_arn_of_yojson "ResourceArn" _list path;
    }
     : delete_resource_policy_request)
 
@@ -3446,7 +3551,10 @@ let delete_flywheel_response_of_yojson tree path =
 
 let delete_flywheel_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path }
+  ({
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+   }
     : delete_flywheel_request)
 
 let delete_entity_recognizer_response_of_yojson tree path =
@@ -3457,7 +3565,7 @@ let delete_entity_recognizer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      entity_recognizer_arn =
-       value_for_key entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
+       value_for_key_or ~default:"" entity_recognizer_arn_of_yojson "EntityRecognizerArn" _list path;
    }
     : delete_entity_recognizer_request)
 
@@ -3467,7 +3575,10 @@ let delete_endpoint_response_of_yojson tree path =
 
 let delete_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ endpoint_arn = value_for_key comprehend_endpoint_arn_of_yojson "EndpointArn" _list path }
+  ({
+     endpoint_arn =
+       value_for_key_or ~default:"" comprehend_endpoint_arn_of_yojson "EndpointArn" _list path;
+   }
     : delete_endpoint_request)
 
 let delete_document_classifier_response_of_yojson tree path =
@@ -3478,7 +3589,8 @@ let delete_document_classifier_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      document_classifier_arn =
-       value_for_key document_classifier_arn_of_yojson "DocumentClassifierArn" _list path;
+       value_for_key_or ~default:"" document_classifier_arn_of_yojson "DocumentClassifierArn" _list
+         path;
    }
     : delete_document_classifier_request)
 
@@ -3493,8 +3605,9 @@ let dataset_augmented_manifests_list_item_of_yojson tree path =
        option_of_yojson (value_for_key s3_uri_of_yojson "SourceDocumentsS3Uri") _list path;
      annotation_data_s3_uri =
        option_of_yojson (value_for_key s3_uri_of_yojson "AnnotationDataS3Uri") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
-     attribute_names = value_for_key attribute_names_list_of_yojson "AttributeNames" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
+     attribute_names =
+       value_for_key_or ~default:[] attribute_names_list_of_yojson "AttributeNames" _list path;
    }
     : dataset_augmented_manifests_list_item)
 
@@ -3515,26 +3628,26 @@ let dataset_document_classifier_input_data_config_of_yojson tree path =
   ({
      label_delimiter =
        option_of_yojson (value_for_key label_delimiter_of_yojson "LabelDelimiter") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : dataset_document_classifier_input_data_config)
 
 let dataset_entity_recognizer_annotations_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path }
+  ({ s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path }
     : dataset_entity_recognizer_annotations)
 
 let dataset_entity_recognizer_documents_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      input_format = option_of_yojson (value_for_key input_format_of_yojson "InputFormat") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : dataset_entity_recognizer_documents)
 
 let dataset_entity_recognizer_entity_list_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path }
+  ({ s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path }
     : dataset_entity_recognizer_entity_list)
 
 let dataset_entity_recognizer_input_data_config_of_yojson tree path =
@@ -3544,7 +3657,10 @@ let dataset_entity_recognizer_input_data_config_of_yojson tree path =
        option_of_yojson
          (value_for_key dataset_entity_recognizer_entity_list_of_yojson "EntityList")
          _list path;
-     documents = value_for_key dataset_entity_recognizer_documents_of_yojson "Documents" _list path;
+     documents =
+       value_for_key_or
+         ~default:({ input_format = None; s3_uri = "" } : dataset_entity_recognizer_documents)
+         dataset_entity_recognizer_documents_of_yojson "Documents" _list path;
      annotations =
        option_of_yojson
          (value_for_key dataset_entity_recognizer_annotations_of_yojson "Annotations")
@@ -3599,13 +3715,16 @@ let create_flywheel_request_of_yojson tree path =
        option_of_yojson
          (value_for_key data_security_config_of_yojson "DataSecurityConfig")
          _list path;
-     data_lake_s3_uri = value_for_key flywheel_s3_uri_of_yojson "DataLakeS3Uri" _list path;
+     data_lake_s3_uri =
+       value_for_key_or ~default:"" flywheel_s3_uri_of_yojson "DataLakeS3Uri" _list path;
      model_type = option_of_yojson (value_for_key model_type_of_yojson "ModelType") _list path;
      task_config = option_of_yojson (value_for_key task_config_of_yojson "TaskConfig") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      active_model_arn =
        option_of_yojson (value_for_key comprehend_model_arn_of_yojson "ActiveModelArn") _list path;
-     flywheel_name = value_for_key comprehend_arn_name_of_yojson "FlywheelName" _list path;
+     flywheel_name =
+       value_for_key_or ~default:"" comprehend_arn_name_of_yojson "FlywheelName" _list path;
    }
     : create_flywheel_request)
 
@@ -3634,11 +3753,24 @@ let create_entity_recognizer_request_of_yojson tree path =
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
      input_data_config =
-       value_for_key entity_recognizer_input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              augmented_manifests = None;
+              entity_list = None;
+              annotations = None;
+              documents = None;
+              entity_types = [];
+              data_format = None;
+            }
+             : entity_recognizer_input_data_config)
+         entity_recognizer_input_data_config_of_yojson "InputDataConfig" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      version_name = option_of_yojson (value_for_key version_name_of_yojson "VersionName") _list path;
-     recognizer_name = value_for_key comprehend_arn_name_of_yojson "RecognizerName" _list path;
+     recognizer_name =
+       value_for_key_or ~default:"" comprehend_arn_name_of_yojson "RecognizerName" _list path;
    }
     : create_entity_recognizer_request)
 
@@ -3667,10 +3799,12 @@ let create_endpoint_request_of_yojson tree path =
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
      desired_inference_units =
-       value_for_key inference_units_integer_of_yojson "DesiredInferenceUnits" _list path;
+       value_for_key_or ~default:0 inference_units_integer_of_yojson "DesiredInferenceUnits" _list
+         path;
      model_arn =
        option_of_yojson (value_for_key comprehend_model_arn_of_yojson "ModelArn") _list path;
-     endpoint_name = value_for_key comprehend_endpoint_name_of_yojson "EndpointName" _list path;
+     endpoint_name =
+       value_for_key_or ~default:"" comprehend_endpoint_name_of_yojson "EndpointName" _list path;
    }
     : create_endpoint_request)
 
@@ -3704,12 +3838,27 @@ let create_document_classifier_request_of_yojson tree path =
          (value_for_key document_classifier_output_data_config_of_yojson "OutputDataConfig")
          _list path;
      input_data_config =
-       value_for_key document_classifier_input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              document_reader_config = None;
+              documents = None;
+              document_type = None;
+              augmented_manifests = None;
+              label_delimiter = None;
+              test_s3_uri = None;
+              s3_uri = None;
+              data_format = None;
+            }
+             : document_classifier_input_data_config)
+         document_classifier_input_data_config_of_yojson "InputDataConfig" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
      version_name = option_of_yojson (value_for_key version_name_of_yojson "VersionName") _list path;
      document_classifier_name =
-       value_for_key comprehend_arn_name_of_yojson "DocumentClassifierName" _list path;
+       value_for_key_or ~default:"" comprehend_arn_name_of_yojson "DocumentClassifierName" _list
+         path;
    }
     : create_document_classifier_request)
 
@@ -3730,11 +3879,22 @@ let create_dataset_request_of_yojson tree path =
          (value_for_key client_request_token_string_of_yojson "ClientRequestToken")
          _list path;
      input_data_config =
-       value_for_key dataset_input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              entity_recognizer_input_data_config = None;
+              document_classifier_input_data_config = None;
+              data_format = None;
+              augmented_manifests = None;
+            }
+             : dataset_input_data_config)
+         dataset_input_data_config_of_yojson "InputDataConfig" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      dataset_type = option_of_yojson (value_for_key dataset_type_of_yojson "DatasetType") _list path;
-     dataset_name = value_for_key comprehend_arn_name_of_yojson "DatasetName" _list path;
-     flywheel_arn = value_for_key comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
+     dataset_name =
+       value_for_key_or ~default:"" comprehend_arn_name_of_yojson "DatasetName" _list path;
+     flywheel_arn =
+       value_for_key_or ~default:"" comprehend_flywheel_arn_of_yojson "FlywheelArn" _list path;
    }
     : create_dataset_request)
 
@@ -3747,7 +3907,7 @@ let contains_pii_entities_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text = value_for_key string__of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" string__of_yojson "Text" _list path;
    }
     : contains_pii_entities_request)
 
@@ -3775,7 +3935,8 @@ let classify_document_request_of_yojson tree path =
      bytes =
        option_of_yojson (value_for_key semi_structured_document_blob_of_yojson "Bytes") _list path;
      endpoint_arn =
-       value_for_key document_classifier_endpoint_arn_of_yojson "EndpointArn" _list path;
+       value_for_key_or ~default:"" document_classifier_endpoint_arn_of_yojson "EndpointArn" _list
+         path;
      text = option_of_yojson (value_for_key customer_input_string_of_yojson "Text") _list path;
    }
     : classify_document_request)
@@ -3799,9 +3960,11 @@ let batch_item_error_list_of_yojson tree path = list_of_yojson batch_item_error_
 let batch_detect_targeted_sentiment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
      result_list =
-       value_for_key list_of_detect_targeted_sentiment_result_of_yojson "ResultList" _list path;
+       value_for_key_or ~default:[] list_of_detect_targeted_sentiment_result_of_yojson "ResultList"
+         _list path;
    }
     : batch_detect_targeted_sentiment_response)
 
@@ -3809,15 +3972,18 @@ let batch_detect_targeted_sentiment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path;
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
    }
     : batch_detect_targeted_sentiment_request)
 
 let batch_detect_syntax_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
-     result_list = value_for_key list_of_detect_syntax_result_of_yojson "ResultList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
+     result_list =
+       value_for_key_or ~default:[] list_of_detect_syntax_result_of_yojson "ResultList" _list path;
    }
     : batch_detect_syntax_response)
 
@@ -3825,15 +3991,19 @@ let batch_detect_syntax_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key syntax_language_code_of_yojson "LanguageCode" _list path;
-     text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path;
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
    }
     : batch_detect_syntax_request)
 
 let batch_detect_sentiment_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
-     result_list = value_for_key list_of_detect_sentiment_result_of_yojson "ResultList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
+     result_list =
+       value_for_key_or ~default:[] list_of_detect_sentiment_result_of_yojson "ResultList" _list
+         path;
    }
     : batch_detect_sentiment_response)
 
@@ -3841,15 +4011,19 @@ let batch_detect_sentiment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path;
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
    }
     : batch_detect_sentiment_request)
 
 let batch_detect_key_phrases_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
-     result_list = value_for_key list_of_detect_key_phrases_result_of_yojson "ResultList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
+     result_list =
+       value_for_key_or ~default:[] list_of_detect_key_phrases_result_of_yojson "ResultList" _list
+         path;
    }
     : batch_detect_key_phrases_response)
 
@@ -3857,15 +4031,18 @@ let batch_detect_key_phrases_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path;
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
    }
     : batch_detect_key_phrases_request)
 
 let batch_detect_entities_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
-     result_list = value_for_key list_of_detect_entities_result_of_yojson "ResultList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
+     result_list =
+       value_for_key_or ~default:[] list_of_detect_entities_result_of_yojson "ResultList" _list path;
    }
     : batch_detect_entities_response)
 
@@ -3873,20 +4050,26 @@ let batch_detect_entities_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path;
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
    }
     : batch_detect_entities_request)
 
 let batch_detect_dominant_language_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     error_list = value_for_key batch_item_error_list_of_yojson "ErrorList" _list path;
+     error_list =
+       value_for_key_or ~default:[] batch_item_error_list_of_yojson "ErrorList" _list path;
      result_list =
-       value_for_key list_of_detect_dominant_language_result_of_yojson "ResultList" _list path;
+       value_for_key_or ~default:[] list_of_detect_dominant_language_result_of_yojson "ResultList"
+         _list path;
    }
     : batch_detect_dominant_language_response)
 
 let batch_detect_dominant_language_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ text_list = value_for_key customer_input_string_list_of_yojson "TextList" _list path }
+  ({
+     text_list =
+       value_for_key_or ~default:[] customer_input_string_list_of_yojson "TextList" _list path;
+   }
     : batch_detect_dominant_language_request)

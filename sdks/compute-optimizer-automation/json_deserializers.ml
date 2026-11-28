@@ -16,7 +16,9 @@ let update_enrollment_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      last_updated_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "lastUpdatedTimestamp" _list path;
      status_reason =
        option_of_yojson
@@ -422,9 +424,9 @@ let update_automation_rule_request_of_yojson tree path =
        option_of_yojson (value_for_key rule_description_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key rule_name_of_yojson "name") _list path;
      rule_revision =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "ruleRevision" _list
-         path;
-     rule_arn = value_for_key rule_arn_of_yojson "ruleArn" _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "ruleRevision" _list path;
+     rule_arn = value_for_key_or ~default:"" rule_arn_of_yojson "ruleArn" _list path;
    }
     : update_automation_rule_request)
 
@@ -439,11 +441,11 @@ let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
      rule_revision =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "ruleRevision" _list
-         path;
-     resource_arn = value_for_key rule_arn_of_yojson "resourceArn" _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "ruleRevision" _list path;
+     resource_arn = value_for_key_or ~default:"" rule_arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -474,8 +476,8 @@ let tag_key_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -485,11 +487,11 @@ let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
      rule_revision =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "ruleRevision" _list
-         path;
-     resource_arn = value_for_key rule_arn_of_yojson "resourceArn" _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "ruleRevision" _list path;
+     resource_arn = value_for_key_or ~default:"" rule_arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -509,13 +511,14 @@ let estimated_monthly_savings_of_yojson tree path =
      savings_estimation_mode =
        value_for_key savings_estimation_mode_of_yojson "savingsEstimationMode" _list path;
      after_discount_savings =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "afterDiscountSavings"
-         _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+         "afterDiscountSavings" _list path;
      before_discount_savings =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
          "beforeDiscountSavings" _list path;
      currency =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "currency" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "currency" _list path;
    }
     : estimated_monthly_savings)
 
@@ -546,7 +549,8 @@ let summary_dimension_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "value" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "value" _list path;
      key = value_for_key summary_dimension_key_of_yojson "key" _list path;
    }
     : summary_dimension)
@@ -615,7 +619,7 @@ let start_automation_event_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      recommended_action_id =
-       value_for_key recommended_action_id_of_yojson "recommendedActionId" _list path;
+       value_for_key_or ~default:"" recommended_action_id_of_yojson "recommendedActionId" _list path;
    }
     : start_automation_event_request)
 
@@ -635,7 +639,7 @@ let rule_preview_total_of_yojson tree path =
      estimated_monthly_savings =
        value_for_key estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
      recommended_action_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "recommendedActionCount" _list path;
    }
     : rule_preview_total)
@@ -654,7 +658,7 @@ let rollback_automation_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     event_id = value_for_key event_id_of_yojson "eventId" _list path;
+     event_id = value_for_key_or ~default:"" event_id_of_yojson "eventId" _list path;
    }
     : rollback_automation_event_request)
 
@@ -772,7 +776,7 @@ let recommended_action_total_of_yojson tree path =
      estimated_monthly_savings =
        value_for_key estimated_monthly_savings_of_yojson "estimatedMonthlySavings" _list path;
      recommended_action_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "recommendedActionCount" _list path;
    }
     : recommended_action_total)
@@ -781,7 +785,9 @@ let recommended_action_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total = value_for_key recommended_action_total_of_yojson "total" _list path;
-     key = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key" _list path;
+     key =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key"
+         _list path;
    }
     : recommended_action_summary)
 
@@ -811,7 +817,7 @@ let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tr
 let recommended_action_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
      name = value_for_key recommended_action_filter_name_of_yojson "name" _list path;
    }
     : recommended_action_filter)
@@ -880,7 +886,9 @@ let preview_result_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total = value_for_key rule_preview_total_of_yojson "total" _list path;
-     key = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key" _list path;
+     key =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key"
+         _list path;
    }
     : preview_result_summary)
 
@@ -916,7 +924,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key rule_arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" rule_arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_recommended_actions_response_of_yojson tree path =
@@ -1043,7 +1051,7 @@ let automation_rule_filter_name_of_yojson (tree : t) path =
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
      name = value_for_key automation_rule_filter_name_of_yojson "name" _list path;
    }
     : filter)
@@ -1083,7 +1091,8 @@ let list_automation_rule_preview_summaries_request_of_yojson tree path =
          _list path;
      criteria = option_of_yojson (value_for_key criteria_of_yojson "criteria") _list path;
      recommended_action_types =
-       value_for_key recommended_action_type_list_of_yojson "recommendedActionTypes" _list path;
+       value_for_key_or ~default:[] recommended_action_type_list_of_yojson "recommendedActionTypes"
+         _list path;
      organization_scope =
        option_of_yojson (value_for_key organization_scope_of_yojson "organizationScope") _list path;
      rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
@@ -1109,7 +1118,8 @@ let list_automation_rule_preview_request_of_yojson tree path =
          _list path;
      criteria = option_of_yojson (value_for_key criteria_of_yojson "criteria") _list path;
      recommended_action_types =
-       value_for_key recommended_action_type_list_of_yojson "recommendedActionTypes" _list path;
+       value_for_key_or ~default:[] recommended_action_type_list_of_yojson "recommendedActionTypes"
+         _list path;
      organization_scope =
        option_of_yojson (value_for_key organization_scope_of_yojson "organizationScope") _list path;
      rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
@@ -1197,7 +1207,7 @@ let automation_event_filter_name_of_yojson (tree : t) path =
 let automation_event_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
      name = value_for_key automation_event_filter_name_of_yojson "name" _list path;
    }
     : automation_event_filter)
@@ -1325,7 +1335,7 @@ let list_automation_event_steps_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     event_id = value_for_key event_id_of_yojson "eventId" _list path;
+     event_id = value_for_key_or ~default:"" event_id_of_yojson "eventId" _list path;
    }
     : list_automation_event_steps_request)
 
@@ -1333,7 +1343,9 @@ let account_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      last_updated_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "lastUpdatedTimestamp" _list path;
      status_reason =
        option_of_yojson
@@ -1342,7 +1354,7 @@ let account_info_of_yojson tree path =
      organization_rule_mode =
        value_for_key organization_rule_mode_of_yojson "organizationRuleMode" _list path;
      status = value_for_key enrollment_status_of_yojson "status" _list path;
-     account_id = value_for_key account_id_of_yojson "accountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : account_info)
 
@@ -1352,7 +1364,7 @@ let list_accounts_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     accounts = value_for_key account_info_list_of_yojson "accounts" _list path;
+     accounts = value_for_key_or ~default:[] account_info_list_of_yojson "accounts" _list path;
    }
     : list_accounts_response)
 
@@ -1438,7 +1450,7 @@ let get_automation_rule_response_of_yojson tree path =
 
 let get_automation_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rule_arn = value_for_key rule_arn_of_yojson "ruleArn" _list path }
+  ({ rule_arn = value_for_key_or ~default:"" rule_arn_of_yojson "ruleArn" _list path }
     : get_automation_rule_request)
 
 let get_automation_event_response_of_yojson tree path =
@@ -1489,7 +1501,7 @@ let get_automation_event_response_of_yojson tree path =
 
 let get_automation_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ event_id = value_for_key event_id_of_yojson "eventId" _list path }
+  ({ event_id = value_for_key_or ~default:"" event_id_of_yojson "eventId" _list path }
     : get_automation_event_request)
 
 let account_id_list_of_yojson tree path = list_of_yojson account_id_of_yojson tree path
@@ -1507,7 +1519,7 @@ let disassociate_accounts_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     account_ids = value_for_key account_id_list_of_yojson "accountIds" _list path;
+     account_ids = value_for_key_or ~default:[] account_id_list_of_yojson "accountIds" _list path;
    }
     : disassociate_accounts_request)
 
@@ -1520,9 +1532,9 @@ let delete_automation_rule_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      rule_revision =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "ruleRevision" _list
-         path;
-     rule_arn = value_for_key rule_arn_of_yojson "ruleArn" _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "ruleRevision" _list path;
+     rule_arn = value_for_key_or ~default:"" rule_arn_of_yojson "ruleArn" _list path;
    }
     : delete_automation_rule_request)
 
@@ -1571,10 +1583,20 @@ let create_automation_rule_request_of_yojson tree path =
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      status = value_for_key rule_status_of_yojson "status" _list path;
-     schedule = value_for_key schedule_of_yojson "schedule" _list path;
+     schedule =
+       value_for_key_or
+         ~default:
+           ({
+              execution_window_in_minutes = None;
+              schedule_expression_timezone = None;
+              schedule_expression = None;
+            }
+             : schedule)
+         schedule_of_yojson "schedule" _list path;
      criteria = option_of_yojson (value_for_key criteria_of_yojson "criteria") _list path;
      recommended_action_types =
-       value_for_key recommended_action_type_list_of_yojson "recommendedActionTypes" _list path;
+       value_for_key_or ~default:[] recommended_action_type_list_of_yojson "recommendedActionTypes"
+         _list path;
      priority =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "priority")
@@ -1586,7 +1608,7 @@ let create_automation_rule_request_of_yojson tree path =
      rule_type = value_for_key rule_type_of_yojson "ruleType" _list path;
      description =
        option_of_yojson (value_for_key rule_description_of_yojson "description") _list path;
-     name = value_for_key rule_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" rule_name_of_yojson "name" _list path;
    }
     : create_automation_rule_request)
 
@@ -1603,6 +1625,6 @@ let associate_accounts_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     account_ids = value_for_key account_id_list_of_yojson "accountIds" _list path;
+     account_ids = value_for_key_or ~default:[] account_id_list_of_yojson "accountIds" _list path;
    }
     : associate_accounts_request)

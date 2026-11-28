@@ -336,6 +336,12 @@ module DeserializeHelpers = struct
     | Some `Null | None -> raise (JsonDeserializeError (NoValueError (path_to_string path)))
     | Some value -> convert_member converter value path
 
+  (* Like [value_for_key], with [default] for an absent or null member. *)
+  let value_for_key_or ~default converter key (l : (string * t) list) path =
+    match List.assoc_opt key l with
+    | Some `Null | None -> default
+    | Some value -> converter value (key :: path)
+
   (* The set member of a union object. Clients must ignore a [__type] tag and
      members explicitly set to null. *)
   let union_member_of_yojson (tree : t) path =

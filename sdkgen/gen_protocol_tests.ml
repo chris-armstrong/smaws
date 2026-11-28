@@ -38,24 +38,15 @@ let unit_expr = B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None
    CI stays green; remove an entry once the underlying gap is fixed. Keyed by
    kind as well as id because request and response tests can share an id. *)
 let skipped_tests =
-  let defaults =
-    "@default values are not modelled: members with a default are generated as options, unset \
-     members are not serialised and absent ones are not populated on deserialisation"
-  in
-  let error_correction =
-    "client error correction of @required members missing from a response is not implemented (the \
-     deserialiser fails instead of filling zero/default values)"
-  in
   [
-    ((`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"), defaults);
-    ((`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"), defaults);
-    ((`Response, "AwsJson10ClientPopulatesDefaultsValuesWhenMissingInResponse"), defaults);
-    ((`Response, "AwsJson10ClientPopulatesNestedDefaultsWhenMissingInResponseBody"), defaults);
-    ( (`Response, "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues"),
-      error_correction );
-    ( ( `Response,
-        "AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues" ),
-      error_correction );
+    ( (`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"),
+      "by design, an unset (None) member is omitted rather than sent with its @default value: \
+       sending defaults the caller did not choose can overwrite server state in update-style \
+       requests" );
+    ( (`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"),
+      "by design, an unset (None) member is omitted rather than sent with its @default value: \
+       sending defaults the caller did not choose can overwrite server state in update-style \
+       requests" );
     ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
       "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
        to a second service of the namespace while smaws generates one service per namespace" );

@@ -19,8 +19,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     report_name = value_for_key report_name_of_yojson "ReportName" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : untag_resource_request)
 
@@ -53,8 +53,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -63,8 +63,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     report_name = value_for_key report_name_of_yojson "ReportName" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : tag_resource_request)
 
@@ -205,14 +205,15 @@ let report_definition_of_yojson tree path =
          (value_for_key additional_artifact_list_of_yojson "AdditionalArtifacts")
          _list path;
      s3_region = value_for_key aws_region_of_yojson "S3Region" _list path;
-     s3_prefix = value_for_key s3_prefix_of_yojson "S3Prefix" _list path;
-     s3_bucket = value_for_key s3_bucket_of_yojson "S3Bucket" _list path;
+     s3_prefix = value_for_key_or ~default:"" s3_prefix_of_yojson "S3Prefix" _list path;
+     s3_bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "S3Bucket" _list path;
      additional_schema_elements =
-       value_for_key schema_element_list_of_yojson "AdditionalSchemaElements" _list path;
+       value_for_key_or ~default:[] schema_element_list_of_yojson "AdditionalSchemaElements" _list
+         path;
      compression = value_for_key compression_format_of_yojson "Compression" _list path;
      format = value_for_key report_format_of_yojson "Format" _list path;
      time_unit = value_for_key time_unit_of_yojson "TimeUnit" _list path;
-     report_name = value_for_key report_name_of_yojson "ReportName" _list path;
+     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : report_definition)
 
@@ -244,7 +245,7 @@ let modify_report_definition_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      report_definition = value_for_key report_definition_of_yojson "ReportDefinition" _list path;
-     report_name = value_for_key report_name_of_yojson "ReportName" _list path;
+     report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path;
    }
     : modify_report_definition_request)
 
@@ -257,7 +258,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ report_name = value_for_key report_name_of_yojson "ReportName" _list path }
+  ({ report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path }
     : list_tags_for_resource_request)
 
 let generic_string_of_yojson = string_of_yojson
@@ -295,5 +296,5 @@ let delete_report_definition_response_of_yojson tree path =
 
 let delete_report_definition_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ report_name = value_for_key report_name_of_yojson "ReportName" _list path }
+  ({ report_name = value_for_key_or ~default:"" report_name_of_yojson "ReportName" _list path }
     : delete_report_definition_request)

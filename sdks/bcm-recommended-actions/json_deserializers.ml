@@ -17,9 +17,11 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -35,7 +37,8 @@ let validation_exception_of_yojson tree path =
          _list path;
      reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : validation_exception)
 
@@ -43,7 +46,8 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : throttling_exception)
 
@@ -82,7 +86,7 @@ let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tr
 let action_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
      match_option = value_for_key match_option_of_yojson "matchOption" _list path;
      key = value_for_key filter_name_of_yojson "key" _list path;
    }
@@ -179,7 +183,7 @@ let list_recommended_actions_response_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      recommended_actions =
-       value_for_key recommended_actions_of_yojson "recommendedActions" _list path;
+       value_for_key_or ~default:[] recommended_actions_of_yojson "recommendedActions" _list path;
    }
     : list_recommended_actions_response)
 
@@ -196,7 +200,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -204,6 +209,7 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)

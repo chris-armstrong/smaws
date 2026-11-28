@@ -58,20 +58,24 @@ let connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path;
-     activation_key = value_for_key activation_key_of_yojson "activationKey" _list path;
-     owner_account = value_for_key owner_account_id_of_yojson "ownerAccount" _list path;
+     activation_key =
+       value_for_key_or ~default:"" activation_key_of_yojson "activationKey" _list path;
+     owner_account =
+       value_for_key_or ~default:"" owner_account_id_of_yojson "ownerAccount" _list path;
      billing_tier = option_of_yojson (value_for_key billing_tier_of_yojson "billingTier") _list path;
-     shared_id = value_for_key connection_shared_id_of_yojson "sharedId" _list path;
+     shared_id = value_for_key_or ~default:"" connection_shared_id_of_yojson "sharedId" _list path;
      state = value_for_key connection_state_of_yojson "state" _list path;
-     type_ = value_for_key product_type_of_yojson "type" _list path;
-     location = value_for_key location_of_yojson "location" _list path;
+     type_ = value_for_key_or ~default:"" product_type_of_yojson "type" _list path;
+     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
      provider = value_for_key provider_of_yojson "provider" _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
-     bandwidth = value_for_key connection_bandwidth_of_yojson "bandwidth" _list path;
-     description = value_for_key connection_description_of_yojson "description" _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
-     id = value_for_key connection_id_of_yojson "id" _list path;
+     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
+     description =
+       value_for_key_or ~default:"" connection_description_of_yojson "description" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
+     id = value_for_key_or ~default:"" connection_id_of_yojson "id" _list path;
    }
     : connection)
 
@@ -91,7 +95,7 @@ let update_connection_request_of_yojson tree path =
        option_of_yojson (value_for_key connection_bandwidth_of_yojson "bandwidth") _list path;
      description =
        option_of_yojson (value_for_key connection_description_of_yojson "description") _list path;
-     identifier = value_for_key connection_id_of_yojson "identifier" _list path;
+     identifier = value_for_key_or ~default:"" connection_id_of_yojson "identifier" _list path;
    }
     : update_connection_request)
 
@@ -104,8 +108,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : untag_resource_request)
 
@@ -126,8 +130,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_map_of_yojson "tags" _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     tags = value_for_key_or ~default:[] tag_map_of_yojson "tags" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : tag_resource_request)
 
@@ -181,7 +185,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : list_tags_for_resource_request)
 
 let environment_state_of_yojson (tree : t) path =
@@ -216,11 +220,15 @@ let environment_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
             "activationPageUrl")
          _list path;
-     type_ = value_for_key product_type_of_yojson "type" _list path;
-     bandwidths = value_for_key bandwidths_of_yojson "bandwidths" _list path;
+     type_ = value_for_key_or ~default:"" product_type_of_yojson "type" _list path;
+     bandwidths =
+       value_for_key_or
+         ~default:({ supported = None; available = None } : bandwidths)
+         bandwidths_of_yojson "bandwidths" _list path;
      state = value_for_key environment_state_of_yojson "state" _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
-     location = value_for_key location_of_yojson "location" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
      provider = value_for_key provider_of_yojson "provider" _list path;
    }
     : environment)
@@ -234,7 +242,8 @@ let list_environments_response_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
          _list path;
-     environments = value_for_key environment_list_of_yojson "environments" _list path;
+     environments =
+       value_for_key_or ~default:[] environment_list_of_yojson "environments" _list path;
    }
     : list_environments_response)
 
@@ -252,17 +261,19 @@ let connection_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      billing_tier = option_of_yojson (value_for_key billing_tier_of_yojson "billingTier") _list path;
-     shared_id = value_for_key connection_shared_id_of_yojson "sharedId" _list path;
+     shared_id = value_for_key_or ~default:"" connection_shared_id_of_yojson "sharedId" _list path;
      state = value_for_key connection_state_of_yojson "state" _list path;
-     type_ = value_for_key product_type_of_yojson "type" _list path;
-     location = value_for_key location_of_yojson "location" _list path;
+     type_ = value_for_key_or ~default:"" product_type_of_yojson "type" _list path;
+     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
      provider = value_for_key provider_of_yojson "provider" _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
-     bandwidth = value_for_key connection_bandwidth_of_yojson "bandwidth" _list path;
-     description = value_for_key connection_description_of_yojson "description" _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
-     id = value_for_key connection_id_of_yojson "id" _list path;
+     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
+     description =
+       value_for_key_or ~default:"" connection_description_of_yojson "description" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
+     id = value_for_key_or ~default:"" connection_id_of_yojson "id" _list path;
    }
     : connection_summary)
 
@@ -303,10 +314,11 @@ let attach_point_descriptor_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
      identifier =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "identifier" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "identifier" _list path;
      type_ = value_for_key attach_point_type_of_yojson "type" _list path;
    }
     : attach_point_descriptor)
@@ -318,7 +330,8 @@ let list_attach_points_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     attach_points = value_for_key attach_point_descriptor_list_of_yojson "attachPoints" _list path;
+     attach_points =
+       value_for_key_or ~default:[] attach_point_descriptor_list_of_yojson "attachPoints" _list path;
    }
     : list_attach_points_response)
 
@@ -327,7 +340,8 @@ let list_attach_points_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
    }
     : list_attach_points_request)
 
@@ -335,7 +349,8 @@ let interconnect_validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : interconnect_validation_exception)
 
@@ -343,7 +358,8 @@ let interconnect_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : interconnect_server_exception)
 
@@ -351,23 +367,28 @@ let interconnect_client_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : interconnect_client_exception)
 
 let describe_connection_proposal_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     location = value_for_key location_of_yojson "location" _list path;
+     location = value_for_key_or ~default:"" location_of_yojson "location" _list path;
      provider = value_for_key provider_of_yojson "provider" _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
-     bandwidth = value_for_key connection_bandwidth_of_yojson "bandwidth" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
    }
     : describe_connection_proposal_response)
 
 let describe_connection_proposal_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ activation_key = value_for_key activation_key_of_yojson "activationKey" _list path }
+  ({
+     activation_key =
+       value_for_key_or ~default:"" activation_key_of_yojson "activationKey" _list path;
+   }
     : describe_connection_proposal_request)
 
 let accept_connection_proposal_response_of_yojson tree path =
@@ -385,7 +406,8 @@ let accept_connection_proposal_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_map_of_yojson "tags") _list path;
      description =
        option_of_yojson (value_for_key connection_description_of_yojson "description") _list path;
-     activation_key = value_for_key activation_key_of_yojson "activationKey" _list path;
+     activation_key =
+       value_for_key_or ~default:"" activation_key_of_yojson "activationKey" _list path;
      attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
    }
     : accept_connection_proposal_request)
@@ -397,7 +419,8 @@ let get_environment_response_of_yojson tree path =
 
 let get_environment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key environment_id_of_yojson "id" _list path } : get_environment_request)
+  ({ id = value_for_key_or ~default:"" environment_id_of_yojson "id" _list path }
+    : get_environment_request)
 
 let get_connection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -406,7 +429,7 @@ let get_connection_response_of_yojson tree path =
 
 let get_connection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key connection_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" connection_id_of_yojson "identifier" _list path }
     : get_connection_request)
 
 let delete_connection_response_of_yojson tree path =
@@ -421,7 +444,7 @@ let delete_connection_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "clientToken")
          _list path;
-     identifier = value_for_key connection_id_of_yojson "identifier" _list path;
+     identifier = value_for_key_or ~default:"" connection_id_of_yojson "identifier" _list path;
    }
     : delete_connection_request)
 
@@ -442,9 +465,10 @@ let create_connection_request_of_yojson tree path =
        option_of_yojson
          (value_for_key remote_account_identifier_of_yojson "remoteAccount")
          _list path;
-     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
+     environment_id =
+       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
      attach_point = value_for_key attach_point_of_yojson "attachPoint" _list path;
-     bandwidth = value_for_key connection_bandwidth_of_yojson "bandwidth" _list path;
+     bandwidth = value_for_key_or ~default:"" connection_bandwidth_of_yojson "bandwidth" _list path;
      description =
        option_of_yojson (value_for_key connection_description_of_yojson "description") _list path;
    }

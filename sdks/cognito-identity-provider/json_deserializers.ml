@@ -24,7 +24,7 @@ let boolean_type_of_yojson = bool_of_yojson
 
 let web_authn_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path) }
     : web_authn_mfa_settings_type)
 
 let web_authn_factor_configuration_type_of_yojson (tree : t) path =
@@ -56,18 +56,22 @@ let date_type_of_yojson = timestamp_epoch_seconds_of_yojson
 let web_authn_credential_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     created_at = value_for_key date_type_of_yojson "CreatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_type_of_yojson "CreatedAt" _list path;
      authenticator_transports =
-       value_for_key web_authn_authenticator_transports_list_of_yojson "AuthenticatorTransports"
-         _list path;
+       value_for_key_or ~default:[] web_authn_authenticator_transports_list_of_yojson
+         "AuthenticatorTransports" _list path;
      authenticator_attachment =
        option_of_yojson
          (value_for_key web_authn_authenticator_attachment_type_of_yojson "AuthenticatorAttachment")
          _list path;
-     relying_party_id = value_for_key string_type_of_yojson "RelyingPartyId" _list path;
+     relying_party_id =
+       value_for_key_or ~default:"" string_type_of_yojson "RelyingPartyId" _list path;
      friendly_credential_name =
-       value_for_key string_type_of_yojson "FriendlyCredentialName" _list path;
-     credential_id = value_for_key string_type_of_yojson "CredentialId" _list path;
+       value_for_key_or ~default:"" string_type_of_yojson "FriendlyCredentialName" _list path;
+     credential_id = value_for_key_or ~default:"" string_type_of_yojson "CredentialId" _list path;
    }
     : web_authn_credential_description)
 
@@ -128,9 +132,10 @@ let confirmation_code_type_of_yojson = string_of_yojson
 let verify_user_attribute_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = value_for_key confirmation_code_type_of_yojson "Code" _list path;
-     attribute_name = value_for_key attribute_name_type_of_yojson "AttributeName" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     code = value_for_key_or ~default:"" confirmation_code_type_of_yojson "Code" _list path;
+     attribute_name =
+       value_for_key_or ~default:"" attribute_name_type_of_yojson "AttributeName" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : verify_user_attribute_request)
 
@@ -242,7 +247,9 @@ let verify_software_token_request_of_yojson tree path =
   ({
      friendly_device_name =
        option_of_yojson (value_for_key string_type_of_yojson "FriendlyDeviceName") _list path;
-     user_code = value_for_key software_token_mfa_user_code_type_of_yojson "UserCode" _list path;
+     user_code =
+       value_for_key_or ~default:"" software_token_mfa_user_code_type_of_yojson "UserCode" _list
+         path;
      session = option_of_yojson (value_for_key session_type_of_yojson "Session") _list path;
      access_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "AccessToken") _list path;
@@ -330,7 +337,7 @@ let attribute_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key attribute_value_type_of_yojson "Value") _list path;
-     name = value_for_key attribute_name_type_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" attribute_name_type_of_yojson "Name" _list path;
    }
     : attribute_type)
 
@@ -379,7 +386,7 @@ let user_type_of_yojson tree path =
        option_of_yojson (value_for_key mfa_option_list_type_of_yojson "MFAOptions") _list path;
      user_status =
        option_of_yojson (value_for_key user_status_type_of_yojson "UserStatus") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      user_last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "UserLastModifiedDate") _list path;
      user_create_date =
@@ -399,7 +406,10 @@ let username_exists_exception_of_yojson tree path =
 
 let username_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ case_sensitive = value_for_key wrapped_boolean_type_of_yojson "CaseSensitive" _list path }
+  ({
+     case_sensitive =
+       value_for_key_or ~default:false wrapped_boolean_type_of_yojson "CaseSensitive" _list path;
+   }
     : username_configuration_type)
 
 let username_attribute_type_of_yojson (tree : t) path =
@@ -425,22 +435,21 @@ let password_policy_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      temporary_password_validity_days =
-       option_of_yojson
-         (value_for_key temporary_password_validity_days_type_of_yojson
-            "TemporaryPasswordValidityDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 temporary_password_validity_days_type_of_yojson
+            "TemporaryPasswordValidityDays" _list path);
      password_history_size =
        option_of_yojson
          (value_for_key password_history_size_type_of_yojson "PasswordHistorySize")
          _list path;
      require_symbols =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireSymbols") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireSymbols" _list path);
      require_numbers =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireNumbers") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireNumbers" _list path);
      require_lowercase =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireLowercase") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireLowercase" _list path);
      require_uppercase =
-       option_of_yojson (value_for_key boolean_type_of_yojson "RequireUppercase") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "RequireUppercase" _list path);
      minimum_length =
        option_of_yojson
          (value_for_key password_policy_min_length_type_of_yojson "MinimumLength")
@@ -509,7 +518,7 @@ let pre_token_generation_lambda_version_type_of_yojson (tree : t) path =
 let pre_token_generation_version_config_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     lambda_arn = value_for_key arn_type_of_yojson "LambdaArn" _list path;
+     lambda_arn = value_for_key_or ~default:"" arn_type_of_yojson "LambdaArn" _list path;
      lambda_version =
        value_for_key pre_token_generation_lambda_version_type_of_yojson "LambdaVersion" _list path;
    }
@@ -527,7 +536,7 @@ let custom_sms_sender_lambda_version_type_of_yojson (tree : t) path =
 let custom_sms_lambda_version_config_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     lambda_arn = value_for_key arn_type_of_yojson "LambdaArn" _list path;
+     lambda_arn = value_for_key_or ~default:"" arn_type_of_yojson "LambdaArn" _list path;
      lambda_version =
        value_for_key custom_sms_sender_lambda_version_type_of_yojson "LambdaVersion" _list path;
    }
@@ -545,7 +554,7 @@ let custom_email_sender_lambda_version_type_of_yojson (tree : t) path =
 let custom_email_lambda_version_config_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     lambda_arn = value_for_key arn_type_of_yojson "LambdaArn" _list path;
+     lambda_arn = value_for_key_or ~default:"" arn_type_of_yojson "LambdaArn" _list path;
      lambda_version =
        value_for_key custom_email_sender_lambda_version_type_of_yojson "LambdaVersion" _list path;
    }
@@ -563,7 +572,7 @@ let inbound_federation_lambda_version_type_of_yojson (tree : t) path =
 let inbound_federation_lambda_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     lambda_arn = value_for_key arn_type_of_yojson "LambdaArn" _list path;
+     lambda_arn = value_for_key_or ~default:"" arn_type_of_yojson "LambdaArn" _list path;
      lambda_version =
        value_for_key inbound_federation_lambda_version_type_of_yojson "LambdaVersion" _list path;
    }
@@ -713,13 +722,13 @@ let device_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      device_only_remembered_on_user_prompt =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "DeviceOnlyRememberedOnUserPrompt")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "DeviceOnlyRememberedOnUserPrompt"
+            _list path);
      challenge_required_on_new_device =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "ChallengeRequiredOnNewDevice")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "ChallengeRequiredOnNewDevice"
+            _list path);
    }
     : device_configuration_type)
 
@@ -765,7 +774,7 @@ let sms_configuration_type_of_yojson tree path =
   ({
      sns_region = option_of_yojson (value_for_key region_code_type_of_yojson "SnsRegion") _list path;
      external_id = option_of_yojson (value_for_key string_type_of_yojson "ExternalId") _list path;
-     sns_caller_arn = value_for_key arn_type_of_yojson "SnsCallerArn" _list path;
+     sns_caller_arn = value_for_key_or ~default:"" arn_type_of_yojson "SnsCallerArn" _list path;
    }
     : sms_configuration_type)
 
@@ -804,12 +813,13 @@ let admin_create_user_config_type_of_yojson tree path =
          (value_for_key message_template_type_of_yojson "InviteMessageTemplate")
          _list path;
      unused_account_validity_days =
-       option_of_yojson
-         (value_for_key admin_create_user_unused_account_validity_days_type_of_yojson
-            "UnusedAccountValidityDays")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 admin_create_user_unused_account_validity_days_type_of_yojson
+            "UnusedAccountValidityDays" _list path);
      allow_admin_create_user_only =
-       option_of_yojson (value_for_key boolean_type_of_yojson "AllowAdminCreateUserOnly") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "AllowAdminCreateUserOnly" _list
+            path);
    }
     : admin_create_user_config_type)
 
@@ -874,7 +884,7 @@ let recovery_option_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      name = value_for_key recovery_option_name_type_of_yojson "Name" _list path;
-     priority = value_for_key priority_type_of_yojson "Priority" _list path;
+     priority = value_for_key_or ~default:0 priority_type_of_yojson "Priority" _list path;
    }
     : recovery_option_type)
 
@@ -981,7 +991,7 @@ let user_pool_type_of_yojson tree path =
          (value_for_key email_configuration_type_of_yojson "EmailConfiguration")
          _list path;
      estimated_number_of_users =
-       option_of_yojson (value_for_key integer_type_of_yojson "EstimatedNumberOfUsers") _list path;
+       Some (value_for_key_or ~default:0 integer_type_of_yojson "EstimatedNumberOfUsers" _list path);
      device_configuration =
        option_of_yojson
          (value_for_key device_configuration_type_of_yojson "DeviceConfiguration")
@@ -1195,7 +1205,7 @@ let analytics_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_data_shared =
-       option_of_yojson (value_for_key boolean_type_of_yojson "UserDataShared") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "UserDataShared" _list path);
      external_id = option_of_yojson (value_for_key string_type_of_yojson "ExternalId") _list path;
      role_arn = option_of_yojson (value_for_key arn_type_of_yojson "RoleArn") _list path;
      application_arn =
@@ -1310,9 +1320,9 @@ let user_pool_client_type_of_yojson tree path =
          (value_for_key access_token_validity_type_of_yojson "AccessTokenValidity")
          _list path;
      refresh_token_validity =
-       option_of_yojson
-         (value_for_key refresh_token_validity_type_of_yojson "RefreshTokenValidity")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 refresh_token_validity_type_of_yojson "RefreshTokenValidity"
+            _list path);
      creation_date = option_of_yojson (value_for_key date_type_of_yojson "CreationDate") _list path;
      last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "LastModifiedDate") _list path;
@@ -1382,10 +1392,11 @@ let user_import_job_type_of_yojson tree path =
        option_of_yojson
          (value_for_key completion_message_type_of_yojson "CompletionMessage")
          _list path;
-     failed_users = option_of_yojson (value_for_key long_type_of_yojson "FailedUsers") _list path;
-     skipped_users = option_of_yojson (value_for_key long_type_of_yojson "SkippedUsers") _list path;
+     failed_users = Some (value_for_key_or ~default:0L long_type_of_yojson "FailedUsers" _list path);
+     skipped_users =
+       Some (value_for_key_or ~default:0L long_type_of_yojson "SkippedUsers" _list path);
      imported_users =
-       option_of_yojson (value_for_key long_type_of_yojson "ImportedUsers") _list path;
+       Some (value_for_key_or ~default:0L long_type_of_yojson "ImportedUsers" _list path);
      cloud_watch_logs_role_arn =
        option_of_yojson (value_for_key arn_type_of_yojson "CloudWatchLogsRoleArn") _list path;
      status =
@@ -1503,7 +1514,7 @@ let update_user_pool_request_of_yojson tree path =
          _list path;
      policies =
        option_of_yojson (value_for_key user_pool_policy_type_of_yojson "Policies") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_user_pool_request)
 
@@ -1531,8 +1542,8 @@ let update_user_pool_replica_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      status = value_for_key update_replica_status_type_of_yojson "Status" _list path;
-     region_name = value_for_key region_name_type_of_yojson "RegionName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     region_name = value_for_key_or ~default:"" region_name_type_of_yojson "RegionName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_user_pool_replica_request)
 
@@ -1542,8 +1553,10 @@ let failover_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      primary_route53_health_check_id =
-       value_for_key health_check_id_type_of_yojson "PrimaryRoute53HealthCheckId" _list path;
-     secondary_region = value_for_key region_name_type_of_yojson "SecondaryRegion" _list path;
+       value_for_key_or ~default:"" health_check_id_type_of_yojson "PrimaryRoute53HealthCheckId"
+         _list path;
+     secondary_region =
+       value_for_key_or ~default:"" region_name_type_of_yojson "SecondaryRegion" _list path;
    }
     : failover_type)
 
@@ -1580,7 +1593,7 @@ let custom_domain_config_type_of_yojson tree path =
   ({
      security_policy =
        option_of_yojson (value_for_key security_policy_type_of_yojson "SecurityPolicy") _list path;
-     certificate_arn = value_for_key arn_type_of_yojson "CertificateArn" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_type_of_yojson "CertificateArn" _list path;
    }
     : custom_domain_config_type)
 
@@ -1596,8 +1609,8 @@ let update_user_pool_domain_request_of_yojson tree path =
        option_of_yojson
          (value_for_key wrapped_integer_type_of_yojson "ManagedLoginVersion")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     domain = value_for_key domain_type_of_yojson "Domain" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     domain = value_for_key_or ~default:"" domain_type_of_yojson "Domain" _list path;
    }
     : update_user_pool_domain_request)
 
@@ -1695,8 +1708,8 @@ let update_user_pool_client_request_of_yojson tree path =
          _list path;
      client_name =
        option_of_yojson (value_for_key client_name_type_of_yojson "ClientName") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_user_pool_client_request)
 
@@ -1762,8 +1775,9 @@ let update_user_attributes_request_of_yojson tree path =
   ({
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
-     user_attributes = value_for_key attribute_list_type_of_yojson "UserAttributes" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+     user_attributes =
+       value_for_key_or ~default:[] attribute_list_type_of_yojson "UserAttributes" _list path;
    }
     : update_user_attributes_request)
 
@@ -1811,15 +1825,21 @@ let links_type_of_yojson tree path =
 let terms_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modified_date = value_for_key date_type_of_yojson "LastModifiedDate" _list path;
-     creation_date = value_for_key date_type_of_yojson "CreationDate" _list path;
-     links = value_for_key links_type_of_yojson "Links" _list path;
+     last_modified_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_type_of_yojson "LastModifiedDate" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_type_of_yojson "CreationDate" _list path;
+     links = value_for_key_or ~default:[] links_type_of_yojson "Links" _list path;
      enforcement = value_for_key terms_enforcement_type_of_yojson "Enforcement" _list path;
      terms_source = value_for_key terms_source_type_of_yojson "TermsSource" _list path;
-     terms_name = value_for_key terms_name_type_of_yojson "TermsName" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     terms_id = value_for_key terms_id_type_of_yojson "TermsId" _list path;
+     terms_name = value_for_key_or ~default:"" terms_name_type_of_yojson "TermsName" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     terms_id = value_for_key_or ~default:"" terms_id_type_of_yojson "TermsId" _list path;
    }
     : terms_type)
 
@@ -1837,8 +1857,8 @@ let update_terms_request_of_yojson tree path =
      terms_source =
        option_of_yojson (value_for_key terms_source_type_of_yojson "TermsSource") _list path;
      terms_name = option_of_yojson (value_for_key terms_name_type_of_yojson "TermsName") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     terms_id = value_for_key terms_id_type_of_yojson "TermsId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     terms_id = value_for_key_or ~default:"" terms_id_type_of_yojson "TermsId" _list path;
    }
     : update_terms_request)
 
@@ -1856,8 +1876,10 @@ let resource_server_scope_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scope_description =
-       value_for_key resource_server_scope_description_type_of_yojson "ScopeDescription" _list path;
-     scope_name = value_for_key resource_server_scope_name_type_of_yojson "ScopeName" _list path;
+       value_for_key_or ~default:"" resource_server_scope_description_type_of_yojson
+         "ScopeDescription" _list path;
+     scope_name =
+       value_for_key_or ~default:"" resource_server_scope_name_type_of_yojson "ScopeName" _list path;
    }
     : resource_server_scope_type)
 
@@ -1883,7 +1905,14 @@ let resource_server_type_of_yojson tree path =
 
 let update_resource_server_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_server = value_for_key resource_server_type_of_yojson "ResourceServer" _list path }
+  ({
+     resource_server =
+       value_for_key_or
+         ~default:
+           ({ scopes = None; name = None; identifier = None; user_pool_id = None }
+             : resource_server_type)
+         resource_server_type_of_yojson "ResourceServer" _list path;
+   }
     : update_resource_server_response)
 
 let update_resource_server_request_of_yojson tree path =
@@ -1893,9 +1922,11 @@ let update_resource_server_request_of_yojson tree path =
        option_of_yojson
          (value_for_key resource_server_scope_list_type_of_yojson "Scopes")
          _list path;
-     name = value_for_key resource_server_name_type_of_yojson "Name" _list path;
-     identifier = value_for_key resource_server_identifier_type_of_yojson "Identifier" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     name = value_for_key_or ~default:"" resource_server_name_type_of_yojson "Name" _list path;
+     identifier =
+       value_for_key_or ~default:"" resource_server_identifier_type_of_yojson "Identifier" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_resource_server_request)
 
@@ -1913,7 +1944,8 @@ let string_to_string_map_type_of_yojson tree path =
 let limit_definition_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attributes = value_for_key string_to_string_map_type_of_yojson "Attributes" _list path;
+     attributes =
+       value_for_key_or ~default:[] string_to_string_map_type_of_yojson "Attributes" _list path;
      limit_class = value_for_key limit_class_of_yojson "LimitClass" _list path;
    }
     : limit_definition_type)
@@ -1921,9 +1953,10 @@ let limit_definition_type_of_yojson tree path =
 let limit_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     free_limit_value = value_for_key integer_type_of_yojson "FreeLimitValue" _list path;
+     free_limit_value =
+       value_for_key_or ~default:0 integer_type_of_yojson "FreeLimitValue" _list path;
      provisioned_limit_value =
-       value_for_key integer_type_of_yojson "ProvisionedLimitValue" _list path;
+       value_for_key_or ~default:0 integer_type_of_yojson "ProvisionedLimitValue" _list path;
      limit_definition = value_for_key limit_definition_type_of_yojson "LimitDefinition" _list path;
    }
     : limit_type)
@@ -1936,7 +1969,8 @@ let update_provisioned_limit_response_of_yojson tree path =
 let update_provisioned_limit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     requested_limit_value = value_for_key integer_type_of_yojson "RequestedLimitValue" _list path;
+     requested_limit_value =
+       value_for_key_or ~default:0 integer_type_of_yojson "RequestedLimitValue" _list path;
      limit_definition = value_for_key limit_definition_type_of_yojson "LimitDefinition" _list path;
    }
     : update_provisioned_limit_request)
@@ -2019,7 +2053,9 @@ let managed_login_branding_type_of_yojson tree path =
      assets = option_of_yojson (value_for_key asset_list_type_of_yojson "Assets") _list path;
      settings = option_of_yojson (value_for_key document_of_yojson "Settings") _list path;
      use_cognito_provided_values =
-       option_of_yojson (value_for_key boolean_type_of_yojson "UseCognitoProvidedValues") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "UseCognitoProvidedValues" _list
+            path);
      user_pool_id =
        option_of_yojson (value_for_key user_pool_id_type_of_yojson "UserPoolId") _list path;
      managed_login_branding_id =
@@ -2113,7 +2149,20 @@ let update_identity_provider_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_provider =
-       value_for_key identity_provider_type_of_yojson "IdentityProvider" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              idp_identifiers = None;
+              attribute_mapping = None;
+              provider_details = None;
+              provider_type = None;
+              provider_name = None;
+              user_pool_id = None;
+            }
+             : identity_provider_type)
+         identity_provider_type_of_yojson "IdentityProvider" _list path;
    }
     : update_identity_provider_response)
 
@@ -2130,8 +2179,9 @@ let update_identity_provider_request_of_yojson tree path =
          _list path;
      provider_details =
        option_of_yojson (value_for_key provider_details_type_of_yojson "ProviderDetails") _list path;
-     provider_name = value_for_key provider_name_type_of_yojson "ProviderName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     provider_name =
+       value_for_key_or ~default:"" provider_name_type_of_yojson "ProviderName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_identity_provider_request)
 
@@ -2172,8 +2222,8 @@ let update_group_request_of_yojson tree path =
      role_arn = option_of_yojson (value_for_key arn_type_of_yojson "RoleArn") _list path;
      description =
        option_of_yojson (value_for_key description_type_of_yojson "Description") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
    }
     : update_group_request)
 
@@ -2200,8 +2250,8 @@ let update_device_status_request_of_yojson tree path =
        option_of_yojson
          (value_for_key device_remembered_status_type_of_yojson "DeviceRememberedStatus")
          _list path;
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : update_device_status_request)
 
@@ -2224,10 +2274,11 @@ let update_auth_event_feedback_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      feedback_value = value_for_key feedback_value_type_of_yojson "FeedbackValue" _list path;
-     feedback_token = value_for_key token_model_type_of_yojson "FeedbackToken" _list path;
-     event_id = value_for_key event_id_type_of_yojson "EventId" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     feedback_token =
+       value_for_key_or ~default:"" token_model_type_of_yojson "FeedbackToken" _list path;
+     event_id = value_for_key_or ~default:"" event_id_type_of_yojson "EventId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : update_auth_event_feedback_request)
 
@@ -2238,8 +2289,8 @@ let untag_resource_response_of_yojson tree path =
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key user_pool_tags_list_type_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key arn_type_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] user_pool_tags_list_type_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_type_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -2291,11 +2342,17 @@ let too_many_failed_attempts_exception_of_yojson tree path =
 let terms_description_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modified_date = value_for_key date_type_of_yojson "LastModifiedDate" _list path;
-     creation_date = value_for_key date_type_of_yojson "CreationDate" _list path;
+     last_modified_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_type_of_yojson "LastModifiedDate" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_type_of_yojson "CreationDate" _list path;
      enforcement = value_for_key terms_enforcement_type_of_yojson "Enforcement" _list path;
-     terms_name = value_for_key terms_name_type_of_yojson "TermsName" _list path;
-     terms_id = value_for_key terms_id_type_of_yojson "TermsId" _list path;
+     terms_name = value_for_key_or ~default:"" terms_name_type_of_yojson "TermsName" _list path;
+     terms_id = value_for_key_or ~default:"" terms_id_type_of_yojson "TermsId" _list path;
    }
     : terms_description_type)
 
@@ -2309,8 +2366,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key user_pool_tags_type_of_yojson "Tags" _list path;
-     resource_arn = value_for_key arn_type_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] user_pool_tags_type_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_type_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -2325,8 +2382,8 @@ let stop_user_import_job_response_of_yojson tree path =
 let stop_user_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     job_id = value_for_key user_import_job_id_type_of_yojson "JobId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     job_id = value_for_key_or ~default:"" user_import_job_id_type_of_yojson "JobId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : stop_user_import_job_request)
 
@@ -2339,13 +2396,15 @@ let start_web_authn_registration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      credential_creation_options =
-       value_for_key document_of_yojson "CredentialCreationOptions" _list path;
+       value_for_key_or ~default:`Null document_of_yojson "CredentialCreationOptions" _list path;
    }
     : start_web_authn_registration_response)
 
 let start_web_authn_registration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path }
+  ({
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+   }
     : start_web_authn_registration_request)
 
 let start_user_import_job_response_of_yojson tree path =
@@ -2359,8 +2418,8 @@ let start_user_import_job_response_of_yojson tree path =
 let start_user_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     job_id = value_for_key user_import_job_id_type_of_yojson "JobId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     job_id = value_for_key_or ~default:"" user_import_job_id_type_of_yojson "JobId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : start_user_import_job_request)
 
@@ -2368,14 +2427,14 @@ let software_token_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : software_token_mfa_settings_type)
 
 let software_token_mfa_config_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path) }
     : software_token_mfa_config_type)
 
 let sms_mfa_config_type_of_yojson tree path =
@@ -2398,12 +2457,13 @@ let sign_up_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      session = option_of_yojson (value_for_key session_type_of_yojson "Session") _list path;
-     user_sub = value_for_key string_type_of_yojson "UserSub" _list path;
+     user_sub = value_for_key_or ~default:"" string_type_of_yojson "UserSub" _list path;
      code_delivery_details =
        option_of_yojson
          (value_for_key code_delivery_details_type_of_yojson "CodeDeliveryDetails")
          _list path;
-     user_confirmed = value_for_key boolean_type_of_yojson "UserConfirmed" _list path;
+     user_confirmed =
+       value_for_key_or ~default:false boolean_type_of_yojson "UserConfirmed" _list path;
    }
     : sign_up_response)
 
@@ -2436,10 +2496,10 @@ let sign_up_request_of_yojson tree path =
      user_attributes =
        option_of_yojson (value_for_key attribute_list_type_of_yojson "UserAttributes") _list path;
      password = option_of_yojson (value_for_key password_type_of_yojson "Password") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      secret_hash =
        option_of_yojson (value_for_key secret_hash_type_of_yojson "SecretHash") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : sign_up_request)
 
@@ -2455,8 +2515,9 @@ let set_user_settings_response_of_yojson tree path =
 let set_user_settings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mfa_options = value_for_key mfa_option_list_type_of_yojson "MFAOptions" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     mfa_options =
+       value_for_key_or ~default:[] mfa_option_list_type_of_yojson "MFAOptions" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : set_user_settings_request)
 
@@ -2518,7 +2579,7 @@ let set_user_pool_mfa_config_request_of_yojson tree path =
        option_of_yojson
          (value_for_key sms_mfa_config_type_of_yojson "SmsMfaConfiguration")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : set_user_pool_mfa_config_request)
 
@@ -2530,8 +2591,8 @@ let sms_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : sms_mfa_settings_type)
 
@@ -2539,15 +2600,15 @@ let email_mfa_settings_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_mfa =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PreferredMfa") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "PreferredMfa" _list path);
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
    }
     : email_mfa_settings_type)
 
 let set_user_mfa_preference_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
      web_authn_mfa_settings =
        option_of_yojson
          (value_for_key web_authn_mfa_settings_type_of_yojson "WebAuthnMfaSettings")
@@ -2567,7 +2628,22 @@ let set_user_mfa_preference_request_of_yojson tree path =
 
 let set_ui_customization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ui_customization = value_for_key ui_customization_type_of_yojson "UICustomization" _list path }
+  ({
+     ui_customization =
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              css_version = None;
+              cs_s = None;
+              image_url = None;
+              client_id = None;
+              user_pool_id = None;
+            }
+             : ui_customization_type)
+         ui_customization_type_of_yojson "UICustomization" _list path;
+   }
     : set_ui_customization_response)
 
 let image_file_type_of_yojson = blob_of_yojson
@@ -2578,7 +2654,7 @@ let set_ui_customization_request_of_yojson tree path =
      image_file = option_of_yojson (value_for_key image_file_type_of_yojson "ImageFile") _list path;
      cs_s = option_of_yojson (value_for_key css_type_of_yojson "CSS") _list path;
      client_id = option_of_yojson (value_for_key client_id_type_of_yojson "ClientId") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : set_ui_customization_request)
 
@@ -2632,7 +2708,8 @@ let notify_email_type_of_yojson tree path =
        option_of_yojson (value_for_key email_notification_body_type_of_yojson "TextBody") _list path;
      html_body =
        option_of_yojson (value_for_key email_notification_body_type_of_yojson "HtmlBody") _list path;
-     subject = value_for_key email_notification_subject_type_of_yojson "Subject" _list path;
+     subject =
+       value_for_key_or ~default:"" email_notification_subject_type_of_yojson "Subject" _list path;
    }
     : notify_email_type)
 
@@ -2644,7 +2721,7 @@ let notify_configuration_type_of_yojson tree path =
        option_of_yojson (value_for_key notify_email_type_of_yojson "NoActionEmail") _list path;
      block_email =
        option_of_yojson (value_for_key notify_email_type_of_yojson "BlockEmail") _list path;
-     source_arn = value_for_key arn_type_of_yojson "SourceArn" _list path;
+     source_arn = value_for_key_or ~default:"" arn_type_of_yojson "SourceArn" _list path;
      reply_to = option_of_yojson (value_for_key string_type_of_yojson "ReplyTo") _list path;
      from_ = option_of_yojson (value_for_key string_type_of_yojson "From") _list path;
    }
@@ -2669,7 +2746,9 @@ let account_takeover_action_type_of_yojson tree path =
   ({
      event_action =
        value_for_key account_takeover_event_action_type_of_yojson "EventAction" _list path;
-     notify = value_for_key account_takeover_action_notify_type_of_yojson "Notify" _list path;
+     notify =
+       value_for_key_or ~default:false account_takeover_action_notify_type_of_yojson "Notify" _list
+         path;
    }
     : account_takeover_action_type)
 
@@ -2694,7 +2773,12 @@ let account_takeover_actions_type_of_yojson tree path =
 let account_takeover_risk_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     actions = value_for_key account_takeover_actions_type_of_yojson "Actions" _list path;
+     actions =
+       value_for_key_or
+         ~default:
+           ({ high_action = None; medium_action = None; low_action = None }
+             : account_takeover_actions_type)
+         account_takeover_actions_type_of_yojson "Actions" _list path;
      notify_configuration =
        option_of_yojson
          (value_for_key notify_configuration_type_of_yojson "NotifyConfiguration")
@@ -2747,7 +2831,18 @@ let set_risk_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      risk_configuration =
-       value_for_key risk_configuration_type_of_yojson "RiskConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_date = None;
+              risk_exception_configuration = None;
+              account_takeover_risk_configuration = None;
+              compromised_credentials_risk_configuration = None;
+              client_id = None;
+              user_pool_id = None;
+            }
+             : risk_configuration_type)
+         risk_configuration_type_of_yojson "RiskConfiguration" _list path;
    }
     : set_risk_configuration_response)
 
@@ -2769,7 +2864,7 @@ let set_risk_configuration_request_of_yojson tree path =
             "CompromisedCredentialsRiskConfiguration")
          _list path;
      client_id = option_of_yojson (value_for_key client_id_type_of_yojson "ClientId") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : set_risk_configuration_request)
 
@@ -2833,8 +2928,9 @@ let log_delivery_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      log_configurations =
-       value_for_key log_configuration_list_type_of_yojson "LogConfigurations" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or ~default:[] log_configuration_list_type_of_yojson "LogConfigurations" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : log_delivery_configuration_type)
 
@@ -2852,8 +2948,9 @@ let set_log_delivery_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      log_configurations =
-       value_for_key log_configuration_list_type_of_yojson "LogConfigurations" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or ~default:[] log_configuration_list_type_of_yojson "LogConfigurations" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : set_log_delivery_configuration_request)
 
@@ -2894,8 +2991,8 @@ let revoke_token_request_of_yojson tree path =
   ({
      client_secret =
        option_of_yojson (value_for_key client_secret_type_of_yojson "ClientSecret") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     token = value_for_key token_model_type_of_yojson "Token" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     token = value_for_key_or ~default:"" token_model_type_of_yojson "Token" _list path;
    }
     : revoke_token_request)
 
@@ -2945,7 +3042,7 @@ let authentication_result_type_of_yojson tree path =
      refresh_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "RefreshToken") _list path;
      token_type = option_of_yojson (value_for_key string_type_of_yojson "TokenType") _list path;
-     expires_in = option_of_yojson (value_for_key integer_type_of_yojson "ExpiresIn") _list path;
+     expires_in = Some (value_for_key_or ~default:0 integer_type_of_yojson "ExpiresIn" _list path);
      access_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "AccessToken") _list path;
    }
@@ -2990,7 +3087,7 @@ let respond_to_auth_challenge_request_of_yojson tree path =
          _list path;
      session = option_of_yojson (value_for_key session_type_of_yojson "Session") _list path;
      challenge_name = value_for_key challenge_name_type_of_yojson "ChallengeName" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : respond_to_auth_challenge_request)
 
@@ -3026,14 +3123,14 @@ let resend_confirmation_code_request_of_yojson tree path =
        option_of_yojson
          (value_for_key analytics_metadata_type_of_yojson "AnalyticsMetadata")
          _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      user_context_data =
        option_of_yojson
          (value_for_key user_context_data_type_of_yojson "UserContextData")
          _list path;
      secret_hash =
        option_of_yojson (value_for_key secret_hash_type_of_yojson "SecretHash") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : resend_confirmation_code_request)
 
@@ -3099,7 +3196,8 @@ let list_web_authn_credentials_response_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      credentials =
-       value_for_key web_authn_credential_description_list_type_of_yojson "Credentials" _list path;
+       value_for_key_or ~default:[] web_authn_credential_description_list_type_of_yojson
+         "Credentials" _list path;
    }
     : list_web_authn_credentials_response)
 
@@ -3111,7 +3209,7 @@ let list_web_authn_credentials_request_of_yojson tree path =
          (value_for_key web_authn_credentials_query_limit_type_of_yojson "MaxResults")
          _list path;
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : list_web_authn_credentials_request)
 
@@ -3139,7 +3237,7 @@ let list_users_request_of_yojson tree path =
        option_of_yojson
          (value_for_key searched_attribute_names_list_type_of_yojson "AttributesToGet")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_users_request)
 
@@ -3156,8 +3254,8 @@ let list_users_in_group_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      limit = option_of_yojson (value_for_key query_limit_type_of_yojson "Limit") _list path;
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_users_in_group_request)
 
@@ -3174,7 +3272,8 @@ let list_user_pools_response_of_yojson tree path =
 let list_user_pools_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max_results = value_for_key pool_query_limit_type_of_yojson "MaxResults" _list path;
+     max_results =
+       value_for_key_or ~default:0 pool_query_limit_type_of_yojson "MaxResults" _list path;
      next_token =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "NextToken") _list path;
    }
@@ -3197,7 +3296,7 @@ let list_user_pool_replicas_request_of_yojson tree path =
   ({
      next_token =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "NextToken") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_user_pool_replicas_request)
 
@@ -3217,7 +3316,7 @@ let list_user_pool_clients_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key query_limit_of_yojson "MaxResults") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_user_pool_clients_request)
 
@@ -3253,8 +3352,8 @@ let list_user_pool_client_secrets_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_user_pool_client_secrets_request)
 
@@ -3280,8 +3379,9 @@ let list_user_import_jobs_request_of_yojson tree path =
   ({
      pagination_token =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "PaginationToken") _list path;
-     max_results = value_for_key pool_query_limit_type_of_yojson "MaxResults" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     max_results =
+       value_for_key_or ~default:0 pool_query_limit_type_of_yojson "MaxResults" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_user_import_jobs_request)
 
@@ -3289,7 +3389,7 @@ let list_terms_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key string_type_of_yojson "NextToken") _list path;
-     terms = value_for_key terms_description_list_type_of_yojson "Terms" _list path;
+     terms = value_for_key_or ~default:[] terms_description_list_type_of_yojson "Terms" _list path;
    }
     : list_terms_response)
 
@@ -3303,7 +3403,7 @@ let list_terms_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_terms_request_max_results_integer_of_yojson "MaxResults")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_terms_request)
 
@@ -3314,7 +3414,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_type_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_type_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_resource_servers_response_of_yojson tree path =
@@ -3323,7 +3423,8 @@ let list_resource_servers_response_of_yojson tree path =
      next_token =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "NextToken") _list path;
      resource_servers =
-       value_for_key resource_servers_list_type_of_yojson "ResourceServers" _list path;
+       value_for_key_or ~default:[] resource_servers_list_type_of_yojson "ResourceServers" _list
+         path;
    }
     : list_resource_servers_response)
 
@@ -3338,7 +3439,7 @@ let list_resource_servers_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_resource_servers_limit_type_of_yojson "MaxResults")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_resource_servers_request)
 
@@ -3350,7 +3451,7 @@ let list_identity_providers_response_of_yojson tree path =
   ({
      next_token =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "NextToken") _list path;
-     providers = value_for_key providers_list_type_of_yojson "Providers" _list path;
+     providers = value_for_key_or ~default:[] providers_list_type_of_yojson "Providers" _list path;
    }
     : list_identity_providers_response)
 
@@ -3361,7 +3462,7 @@ let list_identity_providers_request_of_yojson tree path =
        option_of_yojson (value_for_key pagination_key_type_of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key list_providers_limit_type_of_yojson "MaxResults") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_identity_providers_request)
 
@@ -3380,7 +3481,7 @@ let list_groups_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      limit = option_of_yojson (value_for_key query_limit_type_of_yojson "Limit") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : list_groups_request)
 
@@ -3420,7 +3521,7 @@ let list_devices_request_of_yojson tree path =
          (value_for_key search_pagination_token_type_of_yojson "PaginationToken")
          _list path;
      limit = option_of_yojson (value_for_key query_limit_type_of_yojson "Limit") _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : list_devices_request)
 
@@ -3478,7 +3579,7 @@ let initiate_auth_request_of_yojson tree path =
        option_of_yojson
          (value_for_key analytics_metadata_type_of_yojson "AnalyticsMetadata")
          _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
      auth_parameters =
@@ -3508,7 +3609,9 @@ let global_sign_out_response_of_yojson tree path =
 
 let global_sign_out_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path }
+  ({
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+   }
     : global_sign_out_request)
 
 let get_user_response_of_yojson tree path =
@@ -3522,14 +3625,17 @@ let get_user_response_of_yojson tree path =
        option_of_yojson (value_for_key string_type_of_yojson "PreferredMfaSetting") _list path;
      mfa_options =
        option_of_yojson (value_for_key mfa_option_list_type_of_yojson "MFAOptions") _list path;
-     user_attributes = value_for_key attribute_list_type_of_yojson "UserAttributes" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     user_attributes =
+       value_for_key_or ~default:[] attribute_list_type_of_yojson "UserAttributes" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
    }
     : get_user_response)
 
 let get_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path }
+  ({
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+   }
     : get_user_request)
 
 let get_user_pool_mfa_config_response_of_yojson tree path =
@@ -3558,7 +3664,9 @@ let get_user_pool_mfa_config_response_of_yojson tree path =
 
 let get_user_pool_mfa_config_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : get_user_pool_mfa_config_request)
 
 let configured_user_auth_factors_list_type_of_yojson tree path =
@@ -3577,13 +3685,15 @@ let get_user_auth_factors_response_of_yojson tree path =
          _list path;
      preferred_mfa_setting =
        option_of_yojson (value_for_key string_type_of_yojson "PreferredMfaSetting") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
    }
     : get_user_auth_factors_response)
 
 let get_user_auth_factors_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path }
+  ({
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+   }
     : get_user_auth_factors_request)
 
 let get_user_attribute_verification_code_response_of_yojson tree path =
@@ -3601,21 +3711,37 @@ let get_user_attribute_verification_code_request_of_yojson tree path =
   ({
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
-     attribute_name = value_for_key attribute_name_type_of_yojson "AttributeName" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     attribute_name =
+       value_for_key_or ~default:"" attribute_name_type_of_yojson "AttributeName" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : get_user_attribute_verification_code_request)
 
 let get_ui_customization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ui_customization = value_for_key ui_customization_type_of_yojson "UICustomization" _list path }
+  ({
+     ui_customization =
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              css_version = None;
+              cs_s = None;
+              image_url = None;
+              client_id = None;
+              user_pool_id = None;
+            }
+             : ui_customization_type)
+         ui_customization_type_of_yojson "UICustomization" _list path;
+   }
     : get_ui_customization_response)
 
 let get_ui_customization_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_id = option_of_yojson (value_for_key client_id_type_of_yojson "ClientId") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : get_ui_customization_request)
 
@@ -3637,8 +3763,9 @@ let get_tokens_from_refresh_token_request_of_yojson tree path =
      device_key = option_of_yojson (value_for_key device_key_type_of_yojson "DeviceKey") _list path;
      client_secret =
        option_of_yojson (value_for_key client_secret_type_of_yojson "ClientSecret") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     refresh_token = value_for_key token_model_type_of_yojson "RefreshToken" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     refresh_token =
+       value_for_key_or ~default:"" token_model_type_of_yojson "RefreshToken" _list path;
    }
     : get_tokens_from_refresh_token_request)
 
@@ -3649,7 +3776,9 @@ let get_signing_certificate_response_of_yojson tree path =
 
 let get_signing_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : get_signing_certificate_request)
 
 let get_provisioned_limit_response_of_yojson tree path =
@@ -3674,22 +3803,38 @@ let get_log_delivery_configuration_response_of_yojson tree path =
 
 let get_log_delivery_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : get_log_delivery_configuration_request)
 
 let get_identity_provider_by_identifier_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_provider =
-       value_for_key identity_provider_type_of_yojson "IdentityProvider" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              idp_identifiers = None;
+              attribute_mapping = None;
+              provider_details = None;
+              provider_type = None;
+              provider_name = None;
+              user_pool_id = None;
+            }
+             : identity_provider_type)
+         identity_provider_type_of_yojson "IdentityProvider" _list path;
    }
     : get_identity_provider_by_identifier_response)
 
 let get_identity_provider_by_identifier_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idp_identifier = value_for_key idp_identifier_type_of_yojson "IdpIdentifier" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     idp_identifier =
+       value_for_key_or ~default:"" idp_identifier_type_of_yojson "IdpIdentifier" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : get_identity_provider_by_identifier_request)
 
@@ -3701,21 +3846,35 @@ let get_group_response_of_yojson tree path =
 let get_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
    }
     : get_group_request)
 
 let get_device_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ device = value_for_key device_type_of_yojson "Device" _list path } : get_device_response)
+  ({
+     device =
+       value_for_key_or
+         ~default:
+           ({
+              device_last_authenticated_date = None;
+              device_last_modified_date = None;
+              device_create_date = None;
+              device_attributes = None;
+              device_key = None;
+            }
+             : device_type)
+         device_type_of_yojson "Device" _list path;
+   }
+    : get_device_response)
 
 let get_device_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      access_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "AccessToken") _list path;
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
    }
     : get_device_request)
 
@@ -3731,7 +3890,9 @@ let get_csv_header_response_of_yojson tree path =
 
 let get_csv_header_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : get_csv_header_request)
 
 let generate_secret_of_yojson = bool_of_yojson
@@ -3755,21 +3916,21 @@ let forgot_password_request_of_yojson tree path =
        option_of_yojson
          (value_for_key analytics_metadata_type_of_yojson "AnalyticsMetadata")
          _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      user_context_data =
        option_of_yojson
          (value_for_key user_context_data_type_of_yojson "UserContextData")
          _list path;
      secret_hash =
        option_of_yojson (value_for_key secret_hash_type_of_yojson "SecretHash") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : forgot_password_request)
 
 let forget_device_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
      access_token =
        option_of_yojson (value_for_key token_model_type_of_yojson "AccessToken") _list path;
    }
@@ -3816,7 +3977,7 @@ let event_feedback_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      feedback_date = option_of_yojson (value_for_key date_type_of_yojson "FeedbackDate") _list path;
-     provider = value_for_key string_type_of_yojson "Provider" _list path;
+     provider = value_for_key_or ~default:"" string_type_of_yojson "Provider" _list path;
      feedback_value = value_for_key feedback_value_type_of_yojson "FeedbackValue" _list path;
    }
     : event_feedback_type)
@@ -3901,7 +4062,9 @@ let describe_user_pool_response_of_yojson tree path =
 
 let describe_user_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : describe_user_pool_request)
 
 let describe_user_pool_domain_response_of_yojson tree path =
@@ -3916,7 +4079,7 @@ let describe_user_pool_domain_response_of_yojson tree path =
 
 let describe_user_pool_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ domain = value_for_key domain_type_of_yojson "Domain" _list path }
+  ({ domain = value_for_key_or ~default:"" domain_type_of_yojson "Domain" _list path }
     : describe_user_pool_domain_request)
 
 let describe_user_pool_client_response_of_yojson tree path =
@@ -3930,8 +4093,8 @@ let describe_user_pool_client_response_of_yojson tree path =
 let describe_user_pool_client_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_user_pool_client_request)
 
@@ -3946,8 +4109,8 @@ let describe_user_import_job_response_of_yojson tree path =
 let describe_user_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     job_id = value_for_key user_import_job_id_type_of_yojson "JobId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     job_id = value_for_key_or ~default:"" user_import_job_id_type_of_yojson "JobId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_user_import_job_request)
 
@@ -3959,8 +4122,8 @@ let describe_terms_response_of_yojson tree path =
 let describe_terms_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     terms_id = value_for_key terms_id_type_of_yojson "TermsId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     terms_id = value_for_key_or ~default:"" terms_id_type_of_yojson "TermsId" _list path;
    }
     : describe_terms_request)
 
@@ -3968,7 +4131,18 @@ let describe_risk_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      risk_configuration =
-       value_for_key risk_configuration_type_of_yojson "RiskConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_date = None;
+              risk_exception_configuration = None;
+              account_takeover_risk_configuration = None;
+              compromised_credentials_risk_configuration = None;
+              client_id = None;
+              user_pool_id = None;
+            }
+             : risk_configuration_type)
+         risk_configuration_type_of_yojson "RiskConfiguration" _list path;
    }
     : describe_risk_configuration_response)
 
@@ -3976,20 +4150,29 @@ let describe_risk_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_id = option_of_yojson (value_for_key client_id_type_of_yojson "ClientId") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_risk_configuration_request)
 
 let describe_resource_server_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_server = value_for_key resource_server_type_of_yojson "ResourceServer" _list path }
+  ({
+     resource_server =
+       value_for_key_or
+         ~default:
+           ({ scopes = None; name = None; identifier = None; user_pool_id = None }
+             : resource_server_type)
+         resource_server_type_of_yojson "ResourceServer" _list path;
+   }
     : describe_resource_server_response)
 
 let describe_resource_server_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key resource_server_identifier_type_of_yojson "Identifier" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     identifier =
+       value_for_key_or ~default:"" resource_server_identifier_type_of_yojson "Identifier" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_resource_server_request)
 
@@ -4009,8 +4192,9 @@ let describe_managed_login_branding_request_of_yojson tree path =
      return_merged_resources =
        option_of_yojson (value_for_key boolean_type_of_yojson "ReturnMergedResources") _list path;
      managed_login_branding_id =
-       value_for_key managed_login_branding_id_type_of_yojson "ManagedLoginBrandingId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or ~default:"" managed_login_branding_id_type_of_yojson
+         "ManagedLoginBrandingId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_managed_login_branding_request)
 
@@ -4029,8 +4213,8 @@ let describe_managed_login_branding_by_client_request_of_yojson tree path =
   ({
      return_merged_resources =
        option_of_yojson (value_for_key boolean_type_of_yojson "ReturnMergedResources") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_managed_login_branding_by_client_request)
 
@@ -4038,15 +4222,29 @@ let describe_identity_provider_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_provider =
-       value_for_key identity_provider_type_of_yojson "IdentityProvider" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              idp_identifiers = None;
+              attribute_mapping = None;
+              provider_details = None;
+              provider_type = None;
+              provider_name = None;
+              user_pool_id = None;
+            }
+             : identity_provider_type)
+         identity_provider_type_of_yojson "IdentityProvider" _list path;
    }
     : describe_identity_provider_response)
 
 let describe_identity_provider_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     provider_name = value_for_key provider_name_type_of_yojson "ProviderName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     provider_name =
+       value_for_key_or ~default:"" provider_name_type_of_yojson "ProviderName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : describe_identity_provider_request)
 
@@ -4060,19 +4258,23 @@ let delete_web_authn_credential_response_of_yojson tree path =
 let delete_web_authn_credential_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     credential_id = value_for_key string_type_of_yojson "CredentialId" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     credential_id = value_for_key_or ~default:"" string_type_of_yojson "CredentialId" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : delete_web_authn_credential_request)
 
 let delete_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path }
+  ({
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+   }
     : delete_user_request)
 
 let delete_user_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path }
+  ({
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+   }
     : delete_user_pool_request)
 
 let delete_user_pool_replica_response_of_yojson tree path =
@@ -4088,8 +4290,8 @@ let delete_user_pool_replica_response_of_yojson tree path =
 let delete_user_pool_replica_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     region_name = value_for_key region_name_type_of_yojson "RegionName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     region_name = value_for_key_or ~default:"" region_name_type_of_yojson "RegionName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : delete_user_pool_replica_request)
 
@@ -4100,8 +4302,8 @@ let delete_user_pool_domain_response_of_yojson tree path =
 let delete_user_pool_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     domain = value_for_key domain_type_of_yojson "Domain" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     domain = value_for_key_or ~default:"" domain_type_of_yojson "Domain" _list path;
    }
     : delete_user_pool_domain_request)
 
@@ -4112,17 +4314,18 @@ let delete_user_pool_client_secret_response_of_yojson tree path =
 let delete_user_pool_client_secret_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_secret_id = value_for_key client_secret_id_type_of_yojson "ClientSecretId" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_secret_id =
+       value_for_key_or ~default:"" client_secret_id_type_of_yojson "ClientSecretId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : delete_user_pool_client_secret_request)
 
 let delete_user_pool_client_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : delete_user_pool_client_request)
 
@@ -4136,50 +4339,55 @@ let attribute_name_list_type_of_yojson tree path =
 let delete_user_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
      user_attribute_names =
-       value_for_key attribute_name_list_type_of_yojson "UserAttributeNames" _list path;
+       value_for_key_or ~default:[] attribute_name_list_type_of_yojson "UserAttributeNames" _list
+         path;
    }
     : delete_user_attributes_request)
 
 let delete_terms_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     terms_id = value_for_key terms_id_type_of_yojson "TermsId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     terms_id = value_for_key_or ~default:"" terms_id_type_of_yojson "TermsId" _list path;
    }
     : delete_terms_request)
 
 let delete_resource_server_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key resource_server_identifier_type_of_yojson "Identifier" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     identifier =
+       value_for_key_or ~default:"" resource_server_identifier_type_of_yojson "Identifier" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : delete_resource_server_request)
 
 let delete_managed_login_branding_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
      managed_login_branding_id =
-       value_for_key managed_login_branding_id_type_of_yojson "ManagedLoginBrandingId" _list path;
+       value_for_key_or ~default:"" managed_login_branding_id_type_of_yojson
+         "ManagedLoginBrandingId" _list path;
    }
     : delete_managed_login_branding_request)
 
 let delete_identity_provider_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     provider_name = value_for_key provider_name_type_of_yojson "ProviderName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     provider_name =
+       value_for_key_or ~default:"" provider_name_type_of_yojson "ProviderName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : delete_identity_provider_request)
 
 let delete_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
    }
     : delete_group_request)
 
@@ -4280,7 +4488,7 @@ let create_user_pool_request_of_yojson tree path =
          _list path;
      policies =
        option_of_yojson (value_for_key user_pool_policy_type_of_yojson "Policies") _list path;
-     pool_name = value_for_key user_pool_name_type_of_yojson "PoolName" _list path;
+     pool_name = value_for_key_or ~default:"" user_pool_name_type_of_yojson "PoolName" _list path;
    }
     : create_user_pool_request)
 
@@ -4299,8 +4507,8 @@ let create_user_pool_replica_request_of_yojson tree path =
   ({
      user_pool_tags =
        option_of_yojson (value_for_key user_pool_tags_type_of_yojson "UserPoolTags") _list path;
-     region_name = value_for_key region_name_type_of_yojson "RegionName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     region_name = value_for_key_or ~default:"" region_name_type_of_yojson "RegionName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_user_pool_replica_request)
 
@@ -4329,8 +4537,8 @@ let create_user_pool_domain_request_of_yojson tree path =
        option_of_yojson
          (value_for_key wrapped_integer_type_of_yojson "ManagedLoginVersion")
          _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     domain = value_for_key domain_type_of_yojson "Domain" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     domain = value_for_key_or ~default:"" domain_type_of_yojson "Domain" _list path;
    }
     : create_user_pool_domain_request)
 
@@ -4420,8 +4628,8 @@ let create_user_pool_client_request_of_yojson tree path =
        option_of_yojson (value_for_key client_secret_type_of_yojson "ClientSecret") _list path;
      generate_secret =
        option_of_yojson (value_for_key generate_secret_of_yojson "GenerateSecret") _list path;
-     client_name = value_for_key client_name_type_of_yojson "ClientName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_name = value_for_key_or ~default:"" client_name_type_of_yojson "ClientName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_user_pool_client_request)
 
@@ -4436,9 +4644,11 @@ let create_user_import_job_response_of_yojson tree path =
 let create_user_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cloud_watch_logs_role_arn = value_for_key arn_type_of_yojson "CloudWatchLogsRoleArn" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     job_name = value_for_key user_import_job_name_type_of_yojson "JobName" _list path;
+     cloud_watch_logs_role_arn =
+       value_for_key_or ~default:"" arn_type_of_yojson "CloudWatchLogsRoleArn" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     job_name =
+       value_for_key_or ~default:"" user_import_job_name_type_of_yojson "JobName" _list path;
    }
     : create_user_import_job_request)
 
@@ -4453,15 +4663,22 @@ let create_terms_request_of_yojson tree path =
      links = option_of_yojson (value_for_key links_type_of_yojson "Links") _list path;
      enforcement = value_for_key terms_enforcement_type_of_yojson "Enforcement" _list path;
      terms_source = value_for_key terms_source_type_of_yojson "TermsSource" _list path;
-     terms_name = value_for_key terms_name_type_of_yojson "TermsName" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     terms_name = value_for_key_or ~default:"" terms_name_type_of_yojson "TermsName" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_terms_request)
 
 let create_resource_server_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_server = value_for_key resource_server_type_of_yojson "ResourceServer" _list path }
+  ({
+     resource_server =
+       value_for_key_or
+         ~default:
+           ({ scopes = None; name = None; identifier = None; user_pool_id = None }
+             : resource_server_type)
+         resource_server_type_of_yojson "ResourceServer" _list path;
+   }
     : create_resource_server_response)
 
 let create_resource_server_request_of_yojson tree path =
@@ -4471,9 +4688,11 @@ let create_resource_server_request_of_yojson tree path =
        option_of_yojson
          (value_for_key resource_server_scope_list_type_of_yojson "Scopes")
          _list path;
-     name = value_for_key resource_server_name_type_of_yojson "Name" _list path;
-     identifier = value_for_key resource_server_identifier_type_of_yojson "Identifier" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     name = value_for_key_or ~default:"" resource_server_name_type_of_yojson "Name" _list path;
+     identifier =
+       value_for_key_or ~default:"" resource_server_identifier_type_of_yojson "Identifier" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_resource_server_request)
 
@@ -4494,8 +4713,8 @@ let create_managed_login_branding_request_of_yojson tree path =
      settings = option_of_yojson (value_for_key document_of_yojson "Settings") _list path;
      use_cognito_provided_values =
        option_of_yojson (value_for_key boolean_type_of_yojson "UseCognitoProvidedValues") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_managed_login_branding_request)
 
@@ -4503,7 +4722,20 @@ let create_identity_provider_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_provider =
-       value_for_key identity_provider_type_of_yojson "IdentityProvider" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              creation_date = None;
+              last_modified_date = None;
+              idp_identifiers = None;
+              attribute_mapping = None;
+              provider_details = None;
+              provider_type = None;
+              provider_name = None;
+              user_pool_id = None;
+            }
+             : identity_provider_type)
+         identity_provider_type_of_yojson "IdentityProvider" _list path;
    }
     : create_identity_provider_response)
 
@@ -4518,10 +4750,12 @@ let create_identity_provider_request_of_yojson tree path =
        option_of_yojson
          (value_for_key attribute_mapping_type_of_yojson "AttributeMapping")
          _list path;
-     provider_details = value_for_key provider_details_type_of_yojson "ProviderDetails" _list path;
+     provider_details =
+       value_for_key_or ~default:[] provider_details_type_of_yojson "ProviderDetails" _list path;
      provider_type = value_for_key identity_provider_type_type_of_yojson "ProviderType" _list path;
-     provider_name = value_for_key provider_name_type_v2_of_yojson "ProviderName" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     provider_name =
+       value_for_key_or ~default:"" provider_name_type_v2_of_yojson "ProviderName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : create_identity_provider_request)
 
@@ -4537,8 +4771,8 @@ let create_group_request_of_yojson tree path =
      role_arn = option_of_yojson (value_for_key arn_type_of_yojson "RoleArn") _list path;
      description =
        option_of_yojson (value_for_key description_type_of_yojson "Description") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
    }
     : create_group_request)
 
@@ -4546,10 +4780,10 @@ let context_data_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      encoded_data = option_of_yojson (value_for_key string_type_of_yojson "EncodedData") _list path;
-     http_headers = value_for_key http_header_list_of_yojson "HttpHeaders" _list path;
-     server_path = value_for_key string_type_of_yojson "ServerPath" _list path;
-     server_name = value_for_key string_type_of_yojson "ServerName" _list path;
-     ip_address = value_for_key string_type_of_yojson "IpAddress" _list path;
+     http_headers = value_for_key_or ~default:[] http_header_list_of_yojson "HttpHeaders" _list path;
+     server_path = value_for_key_or ~default:"" string_type_of_yojson "ServerPath" _list path;
+     server_name = value_for_key_or ~default:"" string_type_of_yojson "ServerName" _list path;
+     ip_address = value_for_key_or ~default:"" string_type_of_yojson "IpAddress" _list path;
    }
     : context_data_type)
 
@@ -4577,11 +4811,11 @@ let confirm_sign_up_request_of_yojson tree path =
          (value_for_key force_alias_creation_of_yojson "ForceAliasCreation")
          _list path;
      confirmation_code =
-       value_for_key confirmation_code_type_of_yojson "ConfirmationCode" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+       value_for_key_or ~default:"" confirmation_code_type_of_yojson "ConfirmationCode" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      secret_hash =
        option_of_yojson (value_for_key secret_hash_type_of_yojson "SecretHash") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : confirm_sign_up_request)
 
@@ -4602,13 +4836,13 @@ let confirm_forgot_password_request_of_yojson tree path =
        option_of_yojson
          (value_for_key analytics_metadata_type_of_yojson "AnalyticsMetadata")
          _list path;
-     password = value_for_key password_type_of_yojson "Password" _list path;
+     password = value_for_key_or ~default:"" password_type_of_yojson "Password" _list path;
      confirmation_code =
-       value_for_key confirmation_code_type_of_yojson "ConfirmationCode" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+       value_for_key_or ~default:"" confirmation_code_type_of_yojson "ConfirmationCode" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      secret_hash =
        option_of_yojson (value_for_key secret_hash_type_of_yojson "SecretHash") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
    }
     : confirm_forgot_password_request)
 
@@ -4616,9 +4850,9 @@ let confirm_device_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_confirmation_necessary =
-       option_of_yojson
-         (value_for_key boolean_type_of_yojson "UserConfirmationNecessary")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "UserConfirmationNecessary" _list
+            path);
    }
     : confirm_device_response)
 
@@ -4631,8 +4865,8 @@ let confirm_device_request_of_yojson tree path =
        option_of_yojson
          (value_for_key device_secret_verifier_config_type_of_yojson "DeviceSecretVerifierConfig")
          _list path;
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : confirm_device_request)
 
@@ -4643,8 +4877,8 @@ let complete_web_authn_registration_response_of_yojson tree path =
 let complete_web_authn_registration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     credential = value_for_key document_of_yojson "Credential" _list path;
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
+     credential = value_for_key_or ~default:`Null document_of_yojson "Credential" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
    }
     : complete_web_authn_registration_request)
 
@@ -4655,8 +4889,9 @@ let change_password_response_of_yojson tree path =
 let change_password_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     access_token = value_for_key token_model_type_of_yojson "AccessToken" _list path;
-     proposed_password = value_for_key password_type_of_yojson "ProposedPassword" _list path;
+     access_token = value_for_key_or ~default:"" token_model_type_of_yojson "AccessToken" _list path;
+     proposed_password =
+       value_for_key_or ~default:"" password_type_of_yojson "ProposedPassword" _list path;
      previous_password =
        option_of_yojson (value_for_key password_type_of_yojson "PreviousPassword") _list path;
    }
@@ -4742,8 +4977,8 @@ let admin_user_global_sign_out_response_of_yojson tree path =
 let admin_user_global_sign_out_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_user_global_sign_out_request)
 
@@ -4756,9 +4991,10 @@ let admin_update_user_attributes_request_of_yojson tree path =
   ({
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
-     user_attributes = value_for_key attribute_list_type_of_yojson "UserAttributes" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     user_attributes =
+       value_for_key_or ~default:[] attribute_list_type_of_yojson "UserAttributes" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_update_user_attributes_request)
 
@@ -4773,9 +5009,9 @@ let admin_update_device_status_request_of_yojson tree path =
        option_of_yojson
          (value_for_key device_remembered_status_type_of_yojson "DeviceRememberedStatus")
          _list path;
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_update_device_status_request)
 
@@ -4787,9 +5023,9 @@ let admin_update_auth_event_feedback_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      feedback_value = value_for_key feedback_value_type_of_yojson "FeedbackValue" _list path;
-     event_id = value_for_key event_id_type_of_yojson "EventId" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     event_id = value_for_key_or ~default:"" event_id_type_of_yojson "EventId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_update_auth_event_feedback_request)
 
@@ -4800,9 +5036,10 @@ let admin_set_user_settings_response_of_yojson tree path =
 let admin_set_user_settings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mfa_options = value_for_key mfa_option_list_type_of_yojson "MFAOptions" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     mfa_options =
+       value_for_key_or ~default:[] mfa_option_list_type_of_yojson "MFAOptions" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_set_user_settings_request)
 
@@ -4814,9 +5051,9 @@ let admin_set_user_password_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      permanent = option_of_yojson (value_for_key boolean_type_of_yojson "Permanent") _list path;
-     password = value_for_key password_type_of_yojson "Password" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     password = value_for_key_or ~default:"" password_type_of_yojson "Password" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_set_user_password_request)
 
@@ -4827,8 +5064,8 @@ let admin_set_user_mfa_preference_response_of_yojson tree path =
 let admin_set_user_mfa_preference_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
      web_authn_mfa_settings =
        option_of_yojson
          (value_for_key web_authn_mfa_settings_type_of_yojson "WebAuthnMfaSettings")
@@ -4880,8 +5117,8 @@ let admin_respond_to_auth_challenge_request_of_yojson tree path =
          (value_for_key challenge_responses_type_of_yojson "ChallengeResponses")
          _list path;
      challenge_name = value_for_key challenge_name_type_of_yojson "ChallengeName" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_respond_to_auth_challenge_request)
 
@@ -4894,17 +5131,17 @@ let admin_reset_user_password_request_of_yojson tree path =
   ({
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_reset_user_password_request)
 
 let admin_remove_user_from_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_remove_user_from_group_request)
 
@@ -4923,8 +5160,8 @@ let admin_list_user_auth_events_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key query_limit_type_of_yojson "MaxResults") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_list_user_auth_events_request)
 
@@ -4941,8 +5178,8 @@ let admin_list_groups_for_user_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
      limit = option_of_yojson (value_for_key query_limit_type_of_yojson "Limit") _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
    }
     : admin_list_groups_for_user_request)
 
@@ -4965,8 +5202,8 @@ let admin_list_devices_request_of_yojson tree path =
          (value_for_key search_pagination_token_type_of_yojson "PaginationToken")
          _list path;
      limit = option_of_yojson (value_for_key query_limit_type_of_yojson "Limit") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_list_devices_request)
 
@@ -4977,10 +5214,27 @@ let admin_link_provider_for_user_response_of_yojson tree path =
 let admin_link_provider_for_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     source_user = value_for_key provider_user_identifier_type_of_yojson "SourceUser" _list path;
+     source_user =
+       value_for_key_or
+         ~default:
+           ({
+              provider_attribute_value = None;
+              provider_attribute_name = None;
+              provider_name = None;
+            }
+             : provider_user_identifier_type)
+         provider_user_identifier_type_of_yojson "SourceUser" _list path;
      destination_user =
-       value_for_key provider_user_identifier_type_of_yojson "DestinationUser" _list path;
-     user_pool_id = value_for_key string_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              provider_attribute_value = None;
+              provider_attribute_name = None;
+              provider_name = None;
+            }
+             : provider_user_identifier_type)
+         provider_user_identifier_type_of_yojson "DestinationUser" _list path;
+     user_pool_id = value_for_key_or ~default:"" string_type_of_yojson "UserPoolId" _list path;
    }
     : admin_link_provider_for_user_request)
 
@@ -5020,8 +5274,8 @@ let admin_initiate_auth_request_of_yojson tree path =
      auth_parameters =
        option_of_yojson (value_for_key auth_parameters_type_of_yojson "AuthParameters") _list path;
      auth_flow = value_for_key auth_flow_type_of_yojson "AuthFlow" _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_initiate_auth_request)
 
@@ -5038,44 +5292,58 @@ let admin_get_user_response_of_yojson tree path =
        option_of_yojson (value_for_key mfa_option_list_type_of_yojson "MFAOptions") _list path;
      user_status =
        option_of_yojson (value_for_key user_status_type_of_yojson "UserStatus") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      user_last_modified_date =
        option_of_yojson (value_for_key date_type_of_yojson "UserLastModifiedDate") _list path;
      user_create_date =
        option_of_yojson (value_for_key date_type_of_yojson "UserCreateDate") _list path;
      user_attributes =
        option_of_yojson (value_for_key attribute_list_type_of_yojson "UserAttributes") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
    }
     : admin_get_user_response)
 
 let admin_get_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_get_user_request)
 
 let admin_get_device_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ device = value_for_key device_type_of_yojson "Device" _list path } : admin_get_device_response)
+  ({
+     device =
+       value_for_key_or
+         ~default:
+           ({
+              device_last_authenticated_date = None;
+              device_last_modified_date = None;
+              device_create_date = None;
+              device_attributes = None;
+              device_key = None;
+            }
+             : device_type)
+         device_type_of_yojson "Device" _list path;
+   }
+    : admin_get_device_response)
 
 let admin_get_device_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
    }
     : admin_get_device_request)
 
 let admin_forget_device_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     device_key = value_for_key device_key_type_of_yojson "DeviceKey" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     device_key = value_for_key_or ~default:"" device_key_type_of_yojson "DeviceKey" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_forget_device_request)
 
@@ -5086,8 +5354,8 @@ let admin_enable_user_response_of_yojson tree path =
 let admin_enable_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_enable_user_request)
 
@@ -5098,8 +5366,8 @@ let admin_disable_user_response_of_yojson tree path =
 let admin_disable_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_disable_user_request)
 
@@ -5110,16 +5378,25 @@ let admin_disable_provider_for_user_response_of_yojson tree path =
 let admin_disable_provider_for_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user = value_for_key provider_user_identifier_type_of_yojson "User" _list path;
-     user_pool_id = value_for_key string_type_of_yojson "UserPoolId" _list path;
+     user =
+       value_for_key_or
+         ~default:
+           ({
+              provider_attribute_value = None;
+              provider_attribute_name = None;
+              provider_name = None;
+            }
+             : provider_user_identifier_type)
+         provider_user_identifier_type_of_yojson "User" _list path;
+     user_pool_id = value_for_key_or ~default:"" string_type_of_yojson "UserPoolId" _list path;
    }
     : admin_disable_provider_for_user_request)
 
 let admin_delete_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_delete_user_request)
 
@@ -5131,9 +5408,10 @@ let admin_delete_user_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_attribute_names =
-       value_for_key attribute_name_list_type_of_yojson "UserAttributeNames" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or ~default:[] attribute_name_list_type_of_yojson "UserAttributeNames" _list
+         path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_delete_user_attributes_request)
 
@@ -5163,8 +5441,8 @@ let admin_create_user_request_of_yojson tree path =
        option_of_yojson (value_for_key attribute_list_type_of_yojson "ValidationData") _list path;
      user_attributes =
        option_of_yojson (value_for_key attribute_list_type_of_yojson "UserAttributes") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_create_user_request)
 
@@ -5177,17 +5455,17 @@ let admin_confirm_sign_up_request_of_yojson tree path =
   ({
      client_metadata =
        option_of_yojson (value_for_key client_metadata_type_of_yojson "ClientMetadata") _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_confirm_sign_up_request)
 
 let admin_add_user_to_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     group_name = value_for_key group_name_type_of_yojson "GroupName" _list path;
-     username = value_for_key username_type_of_yojson "Username" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     group_name = value_for_key_or ~default:"" group_name_type_of_yojson "GroupName" _list path;
+     username = value_for_key_or ~default:"" username_type_of_yojson "Username" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : admin_add_user_to_group_request)
 
@@ -5206,8 +5484,8 @@ let add_user_pool_client_secret_request_of_yojson tree path =
   ({
      client_secret =
        option_of_yojson (value_for_key client_secret_type_of_yojson "ClientSecret") _list path;
-     client_id = value_for_key client_id_type_of_yojson "ClientId" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+     client_id = value_for_key_or ~default:"" client_id_type_of_yojson "ClientId" _list path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : add_user_pool_client_secret_request)
 
@@ -5224,7 +5502,8 @@ let add_custom_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      custom_attributes =
-       value_for_key custom_attributes_list_type_of_yojson "CustomAttributes" _list path;
-     user_pool_id = value_for_key user_pool_id_type_of_yojson "UserPoolId" _list path;
+       value_for_key_or ~default:[] custom_attributes_list_type_of_yojson "CustomAttributes" _list
+         path;
+     user_pool_id = value_for_key_or ~default:"" user_pool_id_type_of_yojson "UserPoolId" _list path;
    }
     : add_custom_attributes_request)

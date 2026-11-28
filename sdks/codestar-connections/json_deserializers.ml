@@ -13,9 +13,10 @@ let vpc_configuration_of_yojson tree path =
   ({
      tls_certificate =
        option_of_yojson (value_for_key tls_certificate_of_yojson "TlsCertificate") _list path;
-     security_group_ids = value_for_key security_group_ids_of_yojson "SecurityGroupIds" _list path;
-     subnet_ids = value_for_key subnet_ids_of_yojson "SubnetIds" _list path;
-     vpc_id = value_for_key vpc_id_of_yojson "VpcId" _list path;
+     security_group_ids =
+       value_for_key_or ~default:[] security_group_ids_of_yojson "SecurityGroupIds" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_ids_of_yojson "SubnetIds" _list path;
+     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "VpcId" _list path;
    }
     : vpc_configuration)
 
@@ -82,15 +83,17 @@ let sync_configuration_of_yojson tree path =
          (value_for_key publish_deployment_status_of_yojson "PublishDeploymentStatus")
          _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     role_arn = value_for_key iam_role_arn_of_yojson "RoleArn" _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
-     repository_name = value_for_key repository_name_of_yojson "RepositoryName" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
+     repository_name =
+       value_for_key_or ~default:"" repository_name_of_yojson "RepositoryName" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
      provider_type = value_for_key provider_type_of_yojson "ProviderType" _list path;
-     owner_id = value_for_key owner_id_of_yojson "OwnerId" _list path;
+     owner_id = value_for_key_or ~default:"" owner_id_of_yojson "OwnerId" _list path;
      config_file =
        option_of_yojson (value_for_key deployment_file_path_of_yojson "ConfigFile") _list path;
-     branch = value_for_key branch_name_of_yojson "Branch" _list path;
+     branch = value_for_key_or ~default:"" branch_name_of_yojson "Branch" _list path;
    }
     : sync_configuration)
 
@@ -114,7 +117,7 @@ let update_sync_configuration_input_of_yojson tree path =
          _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
      role_arn = option_of_yojson (value_for_key iam_role_arn_of_yojson "RoleArn") _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
      repository_link_id =
        option_of_yojson (value_for_key repository_link_id_of_yojson "RepositoryLinkId") _list path;
      config_file =
@@ -187,8 +190,8 @@ let sync_blocker_context_value_of_yojson = string_of_yojson
 let sync_blocker_context_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key sync_blocker_context_value_of_yojson "Value" _list path;
-     key = value_for_key sync_blocker_context_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" sync_blocker_context_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" sync_blocker_context_key_of_yojson "Key" _list path;
    }
     : sync_blocker_context)
 
@@ -205,11 +208,15 @@ let sync_blocker_of_yojson tree path =
        option_of_yojson (value_for_key resolved_reason_of_yojson "ResolvedReason") _list path;
      contexts =
        option_of_yojson (value_for_key sync_blocker_context_list_of_yojson "Contexts") _list path;
-     created_at = value_for_key timestamp_of_yojson "CreatedAt" _list path;
-     created_reason = value_for_key created_reason_of_yojson "CreatedReason" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "CreatedAt" _list path;
+     created_reason =
+       value_for_key_or ~default:"" created_reason_of_yojson "CreatedReason" _list path;
      status = value_for_key blocker_status_of_yojson "Status" _list path;
      type_ = value_for_key blocker_type_of_yojson "Type" _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
    }
     : sync_blocker)
 
@@ -219,17 +226,18 @@ let update_sync_blocker_output_of_yojson tree path =
      sync_blocker = value_for_key sync_blocker_of_yojson "SyncBlocker" _list path;
      parent_resource_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ParentResourceName") _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
    }
     : update_sync_blocker_output)
 
 let update_sync_blocker_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resolved_reason = value_for_key resolved_reason_of_yojson "ResolvedReason" _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resolved_reason =
+       value_for_key_or ~default:"" resolved_reason_of_yojson "ResolvedReason" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
    }
     : update_sync_blocker_input)
 
@@ -250,15 +258,18 @@ let repository_link_arn_of_yojson = string_of_yojson
 let repository_link_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name = value_for_key repository_name_of_yojson "RepositoryName" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     repository_name =
+       value_for_key_or ~default:"" repository_name_of_yojson "RepositoryName" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
      repository_link_arn =
-       value_for_key repository_link_arn_of_yojson "RepositoryLinkArn" _list path;
+       value_for_key_or ~default:"" repository_link_arn_of_yojson "RepositoryLinkArn" _list path;
      provider_type = value_for_key provider_type_of_yojson "ProviderType" _list path;
-     owner_id = value_for_key owner_id_of_yojson "OwnerId" _list path;
+     owner_id = value_for_key_or ~default:"" owner_id_of_yojson "OwnerId" _list path;
      encryption_key_arn =
        option_of_yojson (value_for_key kms_key_arn_of_yojson "EncryptionKeyArn") _list path;
-     connection_arn = value_for_key connection_arn_of_yojson "ConnectionArn" _list path;
+     connection_arn =
+       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
    }
     : repository_link_info)
 
@@ -273,7 +284,8 @@ let update_repository_link_output_of_yojson tree path =
 let update_repository_link_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
      encryption_key_arn =
        option_of_yojson (value_for_key kms_key_arn_of_yojson "EncryptionKeyArn") _list path;
      connection_arn =
@@ -299,7 +311,7 @@ let update_host_input_of_yojson tree path =
        option_of_yojson (value_for_key vpc_configuration_of_yojson "VpcConfiguration") _list path;
      provider_endpoint =
        option_of_yojson (value_for_key url_of_yojson "ProviderEndpoint") _list path;
-     host_arn = value_for_key host_arn_of_yojson "HostArn" _list path;
+     host_arn = value_for_key_or ~default:"" host_arn_of_yojson "HostArn" _list path;
    }
     : update_host_input)
 
@@ -329,8 +341,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_input)
 
@@ -350,8 +363,8 @@ let tag_resource_output_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -360,8 +373,9 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_input)
 
@@ -389,7 +403,7 @@ let sync_blocker_summary_of_yojson tree path =
          _list path;
      parent_resource_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ParentResourceName") _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
    }
     : sync_blocker_summary)
 
@@ -400,12 +414,13 @@ let directory_of_yojson = string_of_yojson
 let revision_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sha = value_for_key sh_a_of_yojson "Sha" _list path;
+     sha = value_for_key_or ~default:"" sh_a_of_yojson "Sha" _list path;
      provider_type = value_for_key provider_type_of_yojson "ProviderType" _list path;
-     repository_name = value_for_key repository_name_of_yojson "RepositoryName" _list path;
-     owner_id = value_for_key owner_id_of_yojson "OwnerId" _list path;
-     directory = value_for_key directory_of_yojson "Directory" _list path;
-     branch = value_for_key branch_name_of_yojson "Branch" _list path;
+     repository_name =
+       value_for_key_or ~default:"" repository_name_of_yojson "RepositoryName" _list path;
+     owner_id = value_for_key_or ~default:"" owner_id_of_yojson "OwnerId" _list path;
+     directory = value_for_key_or ~default:"" directory_of_yojson "Directory" _list path;
+     branch = value_for_key_or ~default:"" branch_name_of_yojson "Branch" _list path;
    }
     : revision)
 
@@ -426,10 +441,13 @@ let external_id_of_yojson = string_of_yojson
 let resource_sync_event_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key type__of_yojson "Type" _list path;
-     time = value_for_key timestamp_of_yojson "Time" _list path;
+     type_ = value_for_key_or ~default:"" type__of_yojson "Type" _list path;
+     time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "Time" _list path;
      external_id = option_of_yojson (value_for_key external_id_of_yojson "ExternalId") _list path;
-     event = value_for_key event_of_yojson "Event" _list path;
+     event = value_for_key_or ~default:"" event_of_yojson "Event" _list path;
    }
     : resource_sync_event)
 
@@ -439,12 +457,15 @@ let resource_sync_event_list_of_yojson tree path =
 let resource_sync_attempt_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target = value_for_key target_of_yojson "Target" _list path;
+     target = value_for_key_or ~default:"" target_of_yojson "Target" _list path;
      target_revision = value_for_key revision_of_yojson "TargetRevision" _list path;
      status = value_for_key resource_sync_status_of_yojson "Status" _list path;
-     started_at = value_for_key timestamp_of_yojson "StartedAt" _list path;
+     started_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "StartedAt" _list path;
      initial_revision = value_for_key revision_of_yojson "InitialRevision" _list path;
-     events = value_for_key resource_sync_event_list_of_yojson "Events" _list path;
+     events = value_for_key_or ~default:[] resource_sync_event_list_of_yojson "Events" _list path;
    }
     : resource_sync_attempt)
 
@@ -469,10 +490,13 @@ let repository_sync_status_of_yojson (tree : t) path =
 let repository_sync_event_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key type__of_yojson "Type" _list path;
-     time = value_for_key timestamp_of_yojson "Time" _list path;
+     type_ = value_for_key_or ~default:"" type__of_yojson "Type" _list path;
+     time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "Time" _list path;
      external_id = option_of_yojson (value_for_key external_id_of_yojson "ExternalId") _list path;
-     event = value_for_key event_of_yojson "Event" _list path;
+     event = value_for_key_or ~default:"" event_of_yojson "Event" _list path;
    }
     : repository_sync_event)
 
@@ -484,10 +508,10 @@ let parent_of_yojson = string_of_yojson
 let repository_sync_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target = value_for_key target_of_yojson "Target" _list path;
-     parent = value_for_key parent_of_yojson "Parent" _list path;
-     directory = value_for_key directory_of_yojson "Directory" _list path;
-     branch = value_for_key branch_name_of_yojson "Branch" _list path;
+     target = value_for_key_or ~default:"" target_of_yojson "Target" _list path;
+     parent = value_for_key_or ~default:"" parent_of_yojson "Parent" _list path;
+     directory = value_for_key_or ~default:"" directory_of_yojson "Directory" _list path;
+     branch = value_for_key_or ~default:"" branch_name_of_yojson "Branch" _list path;
    }
     : repository_sync_definition)
 
@@ -497,9 +521,12 @@ let repository_sync_definition_list_of_yojson tree path =
 let repository_sync_attempt_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     events = value_for_key repository_sync_event_list_of_yojson "Events" _list path;
+     events = value_for_key_or ~default:[] repository_sync_event_list_of_yojson "Events" _list path;
      status = value_for_key repository_sync_status_of_yojson "Status" _list path;
-     started_at = value_for_key timestamp_of_yojson "StartedAt" _list path;
+     started_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "StartedAt" _list path;
    }
     : repository_sync_attempt)
 
@@ -516,7 +543,10 @@ let list_tags_for_resource_output_of_yojson tree path =
 
 let list_tags_for_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
+   }
     : list_tags_for_resource_input)
 
 let list_sync_configurations_output_of_yojson tree path =
@@ -524,7 +554,8 @@ let list_sync_configurations_output_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key sharp_next_token_of_yojson "NextToken") _list path;
      sync_configurations =
-       value_for_key sync_configuration_list_of_yojson "SyncConfigurations" _list path;
+       value_for_key_or ~default:[] sync_configuration_list_of_yojson "SyncConfigurations" _list
+         path;
    }
     : list_sync_configurations_output)
 
@@ -532,7 +563,8 @@ let list_sync_configurations_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
      next_token = option_of_yojson (value_for_key sharp_next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
    }
@@ -543,8 +575,8 @@ let list_repository_sync_definitions_output_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key sharp_next_token_of_yojson "NextToken") _list path;
      repository_sync_definitions =
-       value_for_key repository_sync_definition_list_of_yojson "RepositorySyncDefinitions" _list
-         path;
+       value_for_key_or ~default:[] repository_sync_definition_list_of_yojson
+         "RepositorySyncDefinitions" _list path;
    }
     : list_repository_sync_definitions_output)
 
@@ -552,7 +584,8 @@ let list_repository_sync_definitions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
    }
     : list_repository_sync_definitions_input)
 
@@ -560,7 +593,8 @@ let list_repository_links_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key sharp_next_token_of_yojson "NextToken") _list path;
-     repository_links = value_for_key repository_link_list_of_yojson "RepositoryLinks" _list path;
+     repository_links =
+       value_for_key_or ~default:[] repository_link_list_of_yojson "RepositoryLinks" _list path;
    }
     : list_repository_links_output)
 
@@ -674,7 +708,7 @@ let get_sync_configuration_output_of_yojson tree path =
 let get_sync_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
    }
     : get_sync_configuration_input)
@@ -683,14 +717,18 @@ let get_sync_blocker_summary_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sync_blocker_summary =
-       value_for_key sync_blocker_summary_of_yojson "SyncBlockerSummary" _list path;
+       value_for_key_or
+         ~default:
+           ({ latest_blockers = None; parent_resource_name = None; resource_name = "" }
+             : sync_blocker_summary)
+         sync_blocker_summary_of_yojson "SyncBlockerSummary" _list path;
    }
     : get_sync_blocker_summary_output)
 
 let get_sync_blocker_summary_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
    }
     : get_sync_blocker_summary_input)
@@ -711,7 +749,7 @@ let get_resource_sync_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
    }
     : get_resource_sync_status_input)
 
@@ -724,8 +762,9 @@ let get_repository_sync_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
-     branch = value_for_key branch_name_of_yojson "Branch" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     branch = value_for_key_or ~default:"" branch_name_of_yojson "Branch" _list path;
    }
     : get_repository_sync_status_input)
 
@@ -739,7 +778,10 @@ let get_repository_link_output_of_yojson tree path =
 
 let get_repository_link_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path }
+  ({
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
+   }
     : get_repository_link_input)
 
 let get_host_output_of_yojson tree path =
@@ -758,7 +800,8 @@ let get_host_output_of_yojson tree path =
 
 let get_host_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ host_arn = value_for_key host_arn_of_yojson "HostArn" _list path } : get_host_input)
+  ({ host_arn = value_for_key_or ~default:"" host_arn_of_yojson "HostArn" _list path }
+    : get_host_input)
 
 let get_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -767,7 +810,10 @@ let get_connection_output_of_yojson tree path =
 
 let get_connection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ connection_arn = value_for_key connection_arn_of_yojson "ConnectionArn" _list path }
+  ({
+     connection_arn =
+       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
+   }
     : get_connection_input)
 
 let delete_sync_configuration_output_of_yojson tree path =
@@ -777,7 +823,7 @@ let delete_sync_configuration_output_of_yojson tree path =
 let delete_sync_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
    }
     : delete_sync_configuration_input)
@@ -788,7 +834,10 @@ let delete_repository_link_output_of_yojson tree path =
 
 let delete_repository_link_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path }
+  ({
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
+   }
     : delete_repository_link_input)
 
 let delete_host_output_of_yojson tree path =
@@ -797,7 +846,8 @@ let delete_host_output_of_yojson tree path =
 
 let delete_host_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ host_arn = value_for_key host_arn_of_yojson "HostArn" _list path } : delete_host_input)
+  ({ host_arn = value_for_key_or ~default:"" host_arn_of_yojson "HostArn" _list path }
+    : delete_host_input)
 
 let delete_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -805,7 +855,10 @@ let delete_connection_output_of_yojson tree path =
 
 let delete_connection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ connection_arn = value_for_key connection_arn_of_yojson "ConnectionArn" _list path }
+  ({
+     connection_arn =
+       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
+   }
     : delete_connection_input)
 
 let create_sync_configuration_output_of_yojson tree path =
@@ -827,11 +880,13 @@ let create_sync_configuration_input_of_yojson tree path =
          (value_for_key publish_deployment_status_of_yojson "PublishDeploymentStatus")
          _list path;
      sync_type = value_for_key sync_configuration_type_of_yojson "SyncType" _list path;
-     role_arn = value_for_key iam_role_arn_of_yojson "RoleArn" _list path;
-     resource_name = value_for_key resource_name_of_yojson "ResourceName" _list path;
-     repository_link_id = value_for_key repository_link_id_of_yojson "RepositoryLinkId" _list path;
-     config_file = value_for_key deployment_file_path_of_yojson "ConfigFile" _list path;
-     branch = value_for_key branch_name_of_yojson "Branch" _list path;
+     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "ResourceName" _list path;
+     repository_link_id =
+       value_for_key_or ~default:"" repository_link_id_of_yojson "RepositoryLinkId" _list path;
+     config_file =
+       value_for_key_or ~default:"" deployment_file_path_of_yojson "ConfigFile" _list path;
+     branch = value_for_key_or ~default:"" branch_name_of_yojson "Branch" _list path;
    }
     : create_sync_configuration_input)
 
@@ -849,9 +904,11 @@ let create_repository_link_input_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      encryption_key_arn =
        option_of_yojson (value_for_key kms_key_arn_of_yojson "EncryptionKeyArn") _list path;
-     repository_name = value_for_key repository_name_of_yojson "RepositoryName" _list path;
-     owner_id = value_for_key owner_id_of_yojson "OwnerId" _list path;
-     connection_arn = value_for_key connection_arn_of_yojson "ConnectionArn" _list path;
+     repository_name =
+       value_for_key_or ~default:"" repository_name_of_yojson "RepositoryName" _list path;
+     owner_id = value_for_key_or ~default:"" owner_id_of_yojson "OwnerId" _list path;
+     connection_arn =
+       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
    }
     : create_repository_link_input)
 
@@ -869,9 +926,9 @@ let create_host_input_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      vpc_configuration =
        option_of_yojson (value_for_key vpc_configuration_of_yojson "VpcConfiguration") _list path;
-     provider_endpoint = value_for_key url_of_yojson "ProviderEndpoint" _list path;
+     provider_endpoint = value_for_key_or ~default:"" url_of_yojson "ProviderEndpoint" _list path;
      provider_type = value_for_key provider_type_of_yojson "ProviderType" _list path;
-     name = value_for_key host_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" host_name_of_yojson "Name" _list path;
    }
     : create_host_input)
 
@@ -879,7 +936,8 @@ let create_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     connection_arn = value_for_key connection_arn_of_yojson "ConnectionArn" _list path;
+     connection_arn =
+       value_for_key_or ~default:"" connection_arn_of_yojson "ConnectionArn" _list path;
    }
     : create_connection_output)
 
@@ -888,7 +946,8 @@ let create_connection_input_of_yojson tree path =
   ({
      host_arn = option_of_yojson (value_for_key host_arn_of_yojson "HostArn") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     connection_name = value_for_key connection_name_of_yojson "ConnectionName" _list path;
+     connection_name =
+       value_for_key_or ~default:"" connection_name_of_yojson "ConnectionName" _list path;
      provider_type =
        option_of_yojson (value_for_key provider_type_of_yojson "ProviderType") _list path;
    }

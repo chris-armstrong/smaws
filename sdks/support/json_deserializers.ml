@@ -13,10 +13,12 @@ let long_of_yojson = long_of_yojson
 let trusted_advisor_resources_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resources_suppressed = value_for_key long_of_yojson "resourcesSuppressed" _list path;
-     resources_ignored = value_for_key long_of_yojson "resourcesIgnored" _list path;
-     resources_flagged = value_for_key long_of_yojson "resourcesFlagged" _list path;
-     resources_processed = value_for_key long_of_yojson "resourcesProcessed" _list path;
+     resources_suppressed =
+       value_for_key_or ~default:0L long_of_yojson "resourcesSuppressed" _list path;
+     resources_ignored = value_for_key_or ~default:0L long_of_yojson "resourcesIgnored" _list path;
+     resources_flagged = value_for_key_or ~default:0L long_of_yojson "resourcesFlagged" _list path;
+     resources_processed =
+       value_for_key_or ~default:0L long_of_yojson "resourcesProcessed" _list path;
    }
     : trusted_advisor_resources_summary)
 
@@ -29,11 +31,12 @@ let string_list_of_yojson tree path =
 let trusted_advisor_resource_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     metadata = value_for_key string_list_of_yojson "metadata" _list path;
-     is_suppressed = option_of_yojson (value_for_key boolean__of_yojson "isSuppressed") _list path;
-     resource_id = value_for_key string__of_yojson "resourceId" _list path;
+     metadata = value_for_key_or ~default:[] string_list_of_yojson "metadata" _list path;
+     is_suppressed =
+       Some (value_for_key_or ~default:false boolean__of_yojson "isSuppressed" _list path);
+     resource_id = value_for_key_or ~default:"" string__of_yojson "resourceId" _list path;
      region = option_of_yojson (value_for_key string__of_yojson "region") _list path;
-     status = value_for_key string__of_yojson "status" _list path;
+     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
    }
     : trusted_advisor_resource_detail)
 
@@ -46,8 +49,9 @@ let trusted_advisor_cost_optimizing_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      estimated_percent_monthly_savings =
-       value_for_key double_of_yojson "estimatedPercentMonthlySavings" _list path;
-     estimated_monthly_savings = value_for_key double_of_yojson "estimatedMonthlySavings" _list path;
+       value_for_key_or ~default:0. double_of_yojson "estimatedPercentMonthlySavings" _list path;
+     estimated_monthly_savings =
+       value_for_key_or ~default:0. double_of_yojson "estimatedMonthlySavings" _list path;
    }
     : trusted_advisor_cost_optimizing_summary)
 
@@ -65,15 +69,25 @@ let trusted_advisor_check_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      category_specific_summary =
-       value_for_key trusted_advisor_category_specific_summary_of_yojson "categorySpecificSummary"
-         _list path;
+       value_for_key_or
+         ~default:({ cost_optimizing = None } : trusted_advisor_category_specific_summary)
+         trusted_advisor_category_specific_summary_of_yojson "categorySpecificSummary" _list path;
      resources_summary =
-       value_for_key trusted_advisor_resources_summary_of_yojson "resourcesSummary" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              resources_suppressed = 0L;
+              resources_ignored = 0L;
+              resources_flagged = 0L;
+              resources_processed = 0L;
+            }
+             : trusted_advisor_resources_summary)
+         trusted_advisor_resources_summary_of_yojson "resourcesSummary" _list path;
      has_flagged_resources =
-       option_of_yojson (value_for_key boolean__of_yojson "hasFlaggedResources") _list path;
-     status = value_for_key string__of_yojson "status" _list path;
-     timestamp = value_for_key string__of_yojson "timestamp" _list path;
-     check_id = value_for_key string__of_yojson "checkId" _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "hasFlaggedResources" _list path);
+     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
+     timestamp = value_for_key_or ~default:"" string__of_yojson "timestamp" _list path;
+     check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path;
    }
     : trusted_advisor_check_summary)
 
@@ -84,15 +98,26 @@ let trusted_advisor_check_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      flagged_resources =
-       value_for_key trusted_advisor_resource_detail_list_of_yojson "flaggedResources" _list path;
+       value_for_key_or ~default:[] trusted_advisor_resource_detail_list_of_yojson
+         "flaggedResources" _list path;
      category_specific_summary =
-       value_for_key trusted_advisor_category_specific_summary_of_yojson "categorySpecificSummary"
-         _list path;
+       value_for_key_or
+         ~default:({ cost_optimizing = None } : trusted_advisor_category_specific_summary)
+         trusted_advisor_category_specific_summary_of_yojson "categorySpecificSummary" _list path;
      resources_summary =
-       value_for_key trusted_advisor_resources_summary_of_yojson "resourcesSummary" _list path;
-     status = value_for_key string__of_yojson "status" _list path;
-     timestamp = value_for_key string__of_yojson "timestamp" _list path;
-     check_id = value_for_key string__of_yojson "checkId" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              resources_suppressed = 0L;
+              resources_ignored = 0L;
+              resources_flagged = 0L;
+              resources_processed = 0L;
+            }
+             : trusted_advisor_resources_summary)
+         trusted_advisor_resources_summary_of_yojson "resourcesSummary" _list path;
+     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
+     timestamp = value_for_key_or ~default:"" string__of_yojson "timestamp" _list path;
+     check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path;
    }
     : trusted_advisor_check_result)
 
@@ -100,9 +125,9 @@ let trusted_advisor_check_refresh_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      millis_until_next_refreshable =
-       value_for_key long_of_yojson "millisUntilNextRefreshable" _list path;
-     status = value_for_key string__of_yojson "status" _list path;
-     check_id = value_for_key string__of_yojson "checkId" _list path;
+       value_for_key_or ~default:0L long_of_yojson "millisUntilNextRefreshable" _list path;
+     status = value_for_key_or ~default:"" string__of_yojson "status" _list path;
+     check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path;
    }
     : trusted_advisor_check_refresh_status)
 
@@ -112,11 +137,11 @@ let trusted_advisor_check_refresh_status_list_of_yojson tree path =
 let trusted_advisor_check_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     metadata = value_for_key string_list_of_yojson "metadata" _list path;
-     category = value_for_key string__of_yojson "category" _list path;
-     description = value_for_key string__of_yojson "description" _list path;
-     name = value_for_key string__of_yojson "name" _list path;
-     id = value_for_key string__of_yojson "id" _list path;
+     metadata = value_for_key_or ~default:[] string_list_of_yojson "metadata" _list path;
+     category = value_for_key_or ~default:"" string__of_yojson "category" _list path;
+     description = value_for_key_or ~default:"" string__of_yojson "description" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" string__of_yojson "id" _list path;
    }
     : trusted_advisor_check_description)
 
@@ -239,12 +264,19 @@ let case_id_not_found_of_yojson tree path =
 
 let refresh_trusted_advisor_check_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ status = value_for_key trusted_advisor_check_refresh_status_of_yojson "status" _list path }
+  ({
+     status =
+       value_for_key_or
+         ~default:
+           ({ millis_until_next_refreshable = 0L; status = ""; check_id = "" }
+             : trusted_advisor_check_refresh_status)
+         trusted_advisor_check_refresh_status_of_yojson "status" _list path;
+   }
     : refresh_trusted_advisor_check_response)
 
 let refresh_trusted_advisor_check_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ check_id = value_for_key string__of_yojson "checkId" _list path }
+  ({ check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path }
     : refresh_trusted_advisor_check_request)
 
 let attachment_id_of_yojson = string_of_yojson
@@ -295,22 +327,28 @@ let display_id_of_yojson = string_of_yojson
 
 let describe_trusted_advisor_checks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ checks = value_for_key trusted_advisor_check_list_of_yojson "checks" _list path }
+  ({
+     checks = value_for_key_or ~default:[] trusted_advisor_check_list_of_yojson "checks" _list path;
+   }
     : describe_trusted_advisor_checks_response)
 
 let describe_trusted_advisor_checks_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ language = value_for_key string__of_yojson "language" _list path }
+  ({ language = value_for_key_or ~default:"" string__of_yojson "language" _list path }
     : describe_trusted_advisor_checks_request)
 
 let describe_trusted_advisor_check_summaries_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ summaries = value_for_key trusted_advisor_check_summary_list_of_yojson "summaries" _list path }
+  ({
+     summaries =
+       value_for_key_or ~default:[] trusted_advisor_check_summary_list_of_yojson "summaries" _list
+         path;
+   }
     : describe_trusted_advisor_check_summaries_response)
 
 let describe_trusted_advisor_check_summaries_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ check_ids = value_for_key string_list_of_yojson "checkIds" _list path }
+  ({ check_ids = value_for_key_or ~default:[] string_list_of_yojson "checkIds" _list path }
     : describe_trusted_advisor_check_summaries_request)
 
 let describe_trusted_advisor_check_result_response_of_yojson tree path =
@@ -325,7 +363,7 @@ let describe_trusted_advisor_check_result_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      language = option_of_yojson (value_for_key string__of_yojson "language") _list path;
-     check_id = value_for_key string__of_yojson "checkId" _list path;
+     check_id = value_for_key_or ~default:"" string__of_yojson "checkId" _list path;
    }
     : describe_trusted_advisor_check_result_request)
 
@@ -333,13 +371,14 @@ let describe_trusted_advisor_check_refresh_statuses_response_of_yojson tree path
   let _list = assoc_of_yojson tree path in
   ({
      statuses =
-       value_for_key trusted_advisor_check_refresh_status_list_of_yojson "statuses" _list path;
+       value_for_key_or ~default:[] trusted_advisor_check_refresh_status_list_of_yojson "statuses"
+         _list path;
    }
     : describe_trusted_advisor_check_refresh_statuses_response)
 
 let describe_trusted_advisor_check_refresh_statuses_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ check_ids = value_for_key string_list_of_yojson "checkIds" _list path }
+  ({ check_ids = value_for_key_or ~default:[] string_list_of_yojson "checkIds" _list path }
     : describe_trusted_advisor_check_refresh_statuses_request)
 
 let describe_supported_languages_response_of_yojson tree path =
@@ -355,9 +394,12 @@ let describe_supported_languages_response_of_yojson tree path =
 let describe_supported_languages_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     category_code = value_for_key validated_category_code_of_yojson "categoryCode" _list path;
-     service_code = value_for_key validated_service_code_of_yojson "serviceCode" _list path;
-     issue_type = value_for_key validated_issue_type_string_of_yojson "issueType" _list path;
+     category_code =
+       value_for_key_or ~default:"" validated_category_code_of_yojson "categoryCode" _list path;
+     service_code =
+       value_for_key_or ~default:"" validated_service_code_of_yojson "serviceCode" _list path;
+     issue_type =
+       value_for_key_or ~default:"" validated_issue_type_string_of_yojson "issueType" _list path;
    }
     : describe_supported_languages_request)
 
@@ -434,10 +476,10 @@ let describe_create_case_options_response_of_yojson tree path =
 let describe_create_case_options_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     category_code = value_for_key category_code_of_yojson "categoryCode" _list path;
-     language = value_for_key language_of_yojson "language" _list path;
-     service_code = value_for_key service_code2_of_yojson "serviceCode" _list path;
-     issue_type = value_for_key issue_type_of_yojson "issueType" _list path;
+     category_code = value_for_key_or ~default:"" category_code_of_yojson "categoryCode" _list path;
+     language = value_for_key_or ~default:"" language_of_yojson "language" _list path;
+     service_code = value_for_key_or ~default:"" service_code2_of_yojson "serviceCode" _list path;
+     issue_type = value_for_key_or ~default:"" issue_type_of_yojson "issueType" _list path;
    }
     : describe_create_case_options_request)
 
@@ -460,7 +502,7 @@ let describe_communications_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      after_time = option_of_yojson (value_for_key after_time_of_yojson "afterTime") _list path;
      before_time = option_of_yojson (value_for_key before_time_of_yojson "beforeTime") _list path;
-     case_id = value_for_key case_id_of_yojson "caseId" _list path;
+     case_id = value_for_key_or ~default:"" case_id_of_yojson "caseId" _list path;
    }
     : describe_communications_request)
 
@@ -543,7 +585,9 @@ let describe_attachment_response_of_yojson tree path =
 
 let describe_attachment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ attachment_id = value_for_key attachment_id_of_yojson "attachmentId" _list path }
+  ({
+     attachment_id = value_for_key_or ~default:"" attachment_id_of_yojson "attachmentId" _list path;
+   }
     : describe_attachment_request)
 
 let describe_attachment_limit_exceeded_of_yojson tree path =
@@ -575,14 +619,15 @@ let create_case_request_of_yojson tree path =
        option_of_yojson
          (value_for_key cc_email_address_list_of_yojson "ccEmailAddresses")
          _list path;
-     communication_body = value_for_key communication_body_of_yojson "communicationBody" _list path;
+     communication_body =
+       value_for_key_or ~default:"" communication_body_of_yojson "communicationBody" _list path;
      category_code =
        option_of_yojson (value_for_key category_code_of_yojson "categoryCode") _list path;
      severity_code =
        option_of_yojson (value_for_key severity_code_of_yojson "severityCode") _list path;
      service_code =
        option_of_yojson (value_for_key service_code2_of_yojson "serviceCode") _list path;
-     subject = value_for_key subject_of_yojson "subject" _list path;
+     subject = value_for_key_or ~default:"" subject_of_yojson "subject" _list path;
    }
     : create_case_request)
 
@@ -615,7 +660,7 @@ let attachment_limit_exceeded_of_yojson tree path =
 
 let add_communication_to_case_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ result_ = option_of_yojson (value_for_key result__of_yojson "result") _list path }
+  ({ result_ = Some (value_for_key_or ~default:false result__of_yojson "result" _list path) }
     : add_communication_to_case_response)
 
 let add_communication_to_case_request_of_yojson tree path =
@@ -627,7 +672,8 @@ let add_communication_to_case_request_of_yojson tree path =
        option_of_yojson
          (value_for_key cc_email_address_list_of_yojson "ccEmailAddresses")
          _list path;
-     communication_body = value_for_key communication_body_of_yojson "communicationBody" _list path;
+     communication_body =
+       value_for_key_or ~default:"" communication_body_of_yojson "communicationBody" _list path;
      case_id = option_of_yojson (value_for_key case_id_of_yojson "caseId") _list path;
    }
     : add_communication_to_case_request)
@@ -644,7 +690,7 @@ let add_attachments_to_set_response_of_yojson tree path =
 let add_attachments_to_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attachments = value_for_key attachments_of_yojson "attachments" _list path;
+     attachments = value_for_key_or ~default:[] attachments_of_yojson "attachments" _list path;
      attachment_set_id =
        option_of_yojson (value_for_key attachment_set_id_of_yojson "attachmentSetId") _list path;
    }

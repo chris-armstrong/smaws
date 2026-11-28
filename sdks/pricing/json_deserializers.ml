@@ -18,7 +18,7 @@ let service_of_yojson tree path =
   ({
      attribute_names =
        option_of_yojson (value_for_key attribute_name_list_of_yojson "AttributeNames") _list path;
-     service_code = value_for_key string__of_yojson "ServiceCode" _list path;
+     service_code = value_for_key_or ~default:"" string__of_yojson "ServiceCode" _list path;
    }
     : service)
 
@@ -75,10 +75,13 @@ let list_price_lists_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     currency_code = value_for_key currency_code_of_yojson "CurrencyCode" _list path;
+     currency_code = value_for_key_or ~default:"" currency_code_of_yojson "CurrencyCode" _list path;
      region_code = option_of_yojson (value_for_key region_code_of_yojson "RegionCode") _list path;
-     effective_date = value_for_key effective_date_of_yojson "EffectiveDate" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     effective_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         effective_date_of_yojson "EffectiveDate" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : list_price_lists_request)
 
@@ -137,8 +140,8 @@ let field_of_yojson = string_of_yojson
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key value_of_yojson "Value" _list path;
-     field = value_for_key field_of_yojson "Field" _list path;
+     value = value_for_key_or ~default:"" value_of_yojson "Value" _list path;
+     field = value_for_key_or ~default:"" field_of_yojson "Field" _list path;
      type_ = value_for_key filter_type_of_yojson "Type" _list path;
    }
     : filter)
@@ -155,7 +158,7 @@ let get_products_request_of_yojson tree path =
      format_version =
        option_of_yojson (value_for_key format_version_of_yojson "FormatVersion") _list path;
      filters = option_of_yojson (value_for_key filters_of_yojson "Filters") _list path;
-     service_code = value_for_key string__of_yojson "ServiceCode" _list path;
+     service_code = value_for_key_or ~default:"" string__of_yojson "ServiceCode" _list path;
    }
     : get_products_request)
 
@@ -167,8 +170,9 @@ let get_price_list_file_url_response_of_yojson tree path =
 let get_price_list_file_url_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     file_format = value_for_key file_format_of_yojson "FileFormat" _list path;
-     price_list_arn = value_for_key price_list_arn_of_yojson "PriceListArn" _list path;
+     file_format = value_for_key_or ~default:"" file_format_of_yojson "FileFormat" _list path;
+     price_list_arn =
+       value_for_key_or ~default:"" price_list_arn_of_yojson "PriceListArn" _list path;
    }
     : get_price_list_file_url_request)
 
@@ -198,8 +202,8 @@ let get_attribute_values_request_of_yojson tree path =
          (value_for_key get_attribute_values_max_results_of_yojson "MaxResults")
          _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     attribute_name = value_for_key string__of_yojson "AttributeName" _list path;
-     service_code = value_for_key string__of_yojson "ServiceCode" _list path;
+     attribute_name = value_for_key_or ~default:"" string__of_yojson "AttributeName" _list path;
+     service_code = value_for_key_or ~default:"" string__of_yojson "ServiceCode" _list path;
    }
     : get_attribute_values_request)
 

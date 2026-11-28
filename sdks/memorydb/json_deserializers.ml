@@ -100,7 +100,7 @@ let update_user_request_of_yojson tree path =
        option_of_yojson
          (value_for_key authentication_mode_of_yojson "AuthenticationMode")
          _list path;
-     user_name = value_for_key user_name_of_yojson "UserName" _list path;
+     user_name = value_for_key_or ~default:"" user_name_of_yojson "UserName" _list path;
    }
     : update_user_request)
 
@@ -189,7 +189,7 @@ let update_subnet_group_request_of_yojson tree path =
      subnet_ids =
        option_of_yojson (value_for_key subnet_identifier_list_of_yojson "SubnetIds") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     subnet_group_name = value_for_key string__of_yojson "SubnetGroupName" _list path;
+     subnet_group_name = value_for_key_or ~default:"" string__of_yojson "SubnetGroupName" _list path;
    }
     : update_subnet_group_request)
 
@@ -266,8 +266,10 @@ let update_parameter_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      parameter_name_values =
-       value_for_key parameter_name_value_list_of_yojson "ParameterNameValues" _list path;
-     parameter_group_name = value_for_key string__of_yojson "ParameterGroupName" _list path;
+       value_for_key_or ~default:[] parameter_name_value_list_of_yojson "ParameterNameValues" _list
+         path;
+     parameter_group_name =
+       value_for_key_or ~default:"" string__of_yojson "ParameterGroupName" _list path;
    }
     : update_parameter_group_request)
 
@@ -330,7 +332,7 @@ let integer_of_yojson = int_of_yojson
 
 let shard_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ shard_count = option_of_yojson (value_for_key integer_of_yojson "ShardCount") _list path }
+  ({ shard_count = Some (value_for_key_or ~default:0 integer_of_yojson "ShardCount" _list path) }
     : shard_configuration_request)
 
 let update_multi_region_cluster_request_of_yojson tree path =
@@ -347,7 +349,8 @@ let update_multi_region_cluster_request_of_yojson tree path =
      engine_version = option_of_yojson (value_for_key string__of_yojson "EngineVersion") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      node_type = option_of_yojson (value_for_key string__of_yojson "NodeType") _list path;
-     multi_region_cluster_name = value_for_key string__of_yojson "MultiRegionClusterName" _list path;
+     multi_region_cluster_name =
+       value_for_key_or ~default:"" string__of_yojson "MultiRegionClusterName" _list path;
    }
     : update_multi_region_cluster_request)
 
@@ -372,7 +375,7 @@ let slot_migration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      progress_percentage =
-       option_of_yojson (value_for_key double_of_yojson "ProgressPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "ProgressPercentage" _list path);
    }
     : slot_migration)
 
@@ -430,7 +433,7 @@ let t_stamp_of_yojson = timestamp_epoch_seconds_of_yojson
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     port = option_of_yojson (value_for_key integer_of_yojson "Port") _list path;
+     port = Some (value_for_key_or ~default:0 integer_of_yojson "Port" _list path);
      address = option_of_yojson (value_for_key string__of_yojson "Address") _list path;
    }
     : endpoint)
@@ -572,7 +575,9 @@ let security_group_ids_list_of_yojson tree path = list_of_yojson string__of_yojs
 
 let replica_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ replica_count = option_of_yojson (value_for_key integer_of_yojson "ReplicaCount") _list path }
+  ({
+     replica_count = Some (value_for_key_or ~default:0 integer_of_yojson "ReplicaCount" _list path);
+   }
     : replica_configuration_request)
 
 let update_cluster_request_of_yojson tree path =
@@ -609,7 +614,7 @@ let update_cluster_request_of_yojson tree path =
          (value_for_key security_group_ids_list_of_yojson "SecurityGroupIds")
          _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
+     cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path;
    }
     : update_cluster_request)
 
@@ -715,7 +720,7 @@ let update_acl_request_of_yojson tree path =
          _list path;
      user_names_to_add =
        option_of_yojson (value_for_key user_name_list_input_of_yojson "UserNamesToAdd") _list path;
-     acl_name = value_for_key string__of_yojson "ACLName" _list path;
+     acl_name = value_for_key_or ~default:"" string__of_yojson "ACLName" _list path;
    }
     : update_acl_request)
 
@@ -749,8 +754,8 @@ let key_list_of_yojson tree path = list_of_yojson string__of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -796,8 +801,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -986,7 +991,8 @@ let reset_parameter_group_request_of_yojson tree path =
      parameter_names =
        option_of_yojson (value_for_key parameter_name_list_of_yojson "ParameterNames") _list path;
      all_parameters = option_of_yojson (value_for_key boolean__of_yojson "AllParameters") _list path;
-     parameter_group_name = value_for_key string__of_yojson "ParameterGroupName" _list path;
+     parameter_group_name =
+       value_for_key_or ~default:"" string__of_yojson "ParameterGroupName" _list path;
    }
     : reset_parameter_group_request)
 
@@ -1001,7 +1007,7 @@ let recurring_charge_of_yojson tree path =
      recurring_charge_frequency =
        option_of_yojson (value_for_key string__of_yojson "RecurringChargeFrequency") _list path;
      recurring_charge_amount =
-       option_of_yojson (value_for_key double_of_yojson "RecurringChargeAmount") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "RecurringChargeAmount" _list path);
    }
     : recurring_charge)
 
@@ -1015,8 +1021,8 @@ let reserved_nodes_offering_of_yojson tree path =
          (value_for_key recurring_charge_list_of_yojson "RecurringCharges")
          _list path;
      offering_type = option_of_yojson (value_for_key string__of_yojson "OfferingType") _list path;
-     fixed_price = option_of_yojson (value_for_key double_of_yojson "FixedPrice") _list path;
-     duration = option_of_yojson (value_for_key integer_of_yojson "Duration") _list path;
+     fixed_price = Some (value_for_key_or ~default:0. double_of_yojson "FixedPrice" _list path);
+     duration = Some (value_for_key_or ~default:0 integer_of_yojson "Duration" _list path);
      node_type = option_of_yojson (value_for_key string__of_yojson "NodeType") _list path;
      reserved_nodes_offering_id =
        option_of_yojson (value_for_key string__of_yojson "ReservedNodesOfferingId") _list path;
@@ -1046,9 +1052,9 @@ let reserved_node_of_yojson tree path =
          _list path;
      state = option_of_yojson (value_for_key string__of_yojson "State") _list path;
      offering_type = option_of_yojson (value_for_key string__of_yojson "OfferingType") _list path;
-     node_count = option_of_yojson (value_for_key integer_of_yojson "NodeCount") _list path;
-     fixed_price = option_of_yojson (value_for_key double_of_yojson "FixedPrice") _list path;
-     duration = option_of_yojson (value_for_key integer_of_yojson "Duration") _list path;
+     node_count = Some (value_for_key_or ~default:0 integer_of_yojson "NodeCount" _list path);
+     fixed_price = Some (value_for_key_or ~default:0. double_of_yojson "FixedPrice" _list path);
+     duration = Some (value_for_key_or ~default:0 integer_of_yojson "Duration" _list path);
      start_time = option_of_yojson (value_for_key t_stamp_of_yojson "StartTime") _list path;
      node_type = option_of_yojson (value_for_key string__of_yojson "NodeType") _list path;
      reserved_nodes_offering_id =
@@ -1079,7 +1085,7 @@ let purchase_reserved_nodes_offering_request_of_yojson tree path =
      node_count = option_of_yojson (value_for_key integer_optional_of_yojson "NodeCount") _list path;
      reservation_id = option_of_yojson (value_for_key string__of_yojson "ReservationId") _list path;
      reserved_nodes_offering_id =
-       value_for_key string__of_yojson "ReservedNodesOfferingId" _list path;
+       value_for_key_or ~default:"" string__of_yojson "ReservedNodesOfferingId" _list path;
    }
     : purchase_reserved_nodes_offering_request)
 
@@ -1157,7 +1163,8 @@ let list_tags_response_of_yojson tree path =
 
 let list_tags_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key string__of_yojson "ResourceArn" _list path } : list_tags_request)
+  ({ resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path }
+    : list_tags_request)
 
 let list_allowed_node_type_updates_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1171,7 +1178,7 @@ let list_allowed_node_type_updates_response_of_yojson tree path =
 
 let list_allowed_node_type_updates_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_name = value_for_key string__of_yojson "ClusterName" _list path }
+  ({ cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path }
     : list_allowed_node_type_updates_request)
 
 let list_allowed_multi_region_cluster_updates_response_of_yojson tree path =
@@ -1187,7 +1194,8 @@ let list_allowed_multi_region_cluster_updates_response_of_yojson tree path =
 let list_allowed_multi_region_cluster_updates_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     multi_region_cluster_name = value_for_key string__of_yojson "MultiRegionClusterName" _list path;
+     multi_region_cluster_name =
+       value_for_key_or ~default:"" string__of_yojson "MultiRegionClusterName" _list path;
    }
     : list_allowed_multi_region_cluster_updates_request)
 
@@ -1215,8 +1223,8 @@ let filter_name_of_yojson = string_of_yojson
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
-     name = value_for_key filter_name_of_yojson "Name" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
+     name = value_for_key_or ~default:"" filter_name_of_yojson "Name" _list path;
    }
     : filter)
 
@@ -1230,8 +1238,8 @@ let failover_shard_response_of_yojson tree path =
 let failover_shard_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     shard_name = value_for_key string__of_yojson "ShardName" _list path;
-     cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
+     shard_name = value_for_key_or ~default:"" string__of_yojson "ShardName" _list path;
+     cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path;
    }
     : failover_shard_request)
 
@@ -1417,7 +1425,8 @@ let describe_parameters_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key integer_optional_of_yojson "MaxResults") _list path;
-     parameter_group_name = value_for_key string__of_yojson "ParameterGroupName" _list path;
+     parameter_group_name =
+       value_for_key_or ~default:"" string__of_yojson "ParameterGroupName" _list path;
    }
     : describe_parameters_request)
 
@@ -1460,7 +1469,7 @@ let describe_multi_region_parameters_request_of_yojson tree path =
        option_of_yojson (value_for_key integer_optional_of_yojson "MaxResults") _list path;
      source = option_of_yojson (value_for_key string__of_yojson "Source") _list path;
      multi_region_parameter_group_name =
-       value_for_key string__of_yojson "MultiRegionParameterGroupName" _list path;
+       value_for_key_or ~default:"" string__of_yojson "MultiRegionParameterGroupName" _list path;
    }
     : describe_multi_region_parameters_request)
 
@@ -1606,7 +1615,8 @@ let delete_user_response_of_yojson tree path =
 
 let delete_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ user_name = value_for_key user_name_of_yojson "UserName" _list path } : delete_user_request)
+  ({ user_name = value_for_key_or ~default:"" user_name_of_yojson "UserName" _list path }
+    : delete_user_request)
 
 let delete_subnet_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1617,7 +1627,9 @@ let delete_subnet_group_response_of_yojson tree path =
 
 let delete_subnet_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ subnet_group_name = value_for_key string__of_yojson "SubnetGroupName" _list path }
+  ({
+     subnet_group_name = value_for_key_or ~default:"" string__of_yojson "SubnetGroupName" _list path;
+   }
     : delete_subnet_group_request)
 
 let delete_snapshot_response_of_yojson tree path =
@@ -1627,7 +1639,7 @@ let delete_snapshot_response_of_yojson tree path =
 
 let delete_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ snapshot_name = value_for_key string__of_yojson "SnapshotName" _list path }
+  ({ snapshot_name = value_for_key_or ~default:"" string__of_yojson "SnapshotName" _list path }
     : delete_snapshot_request)
 
 let delete_parameter_group_response_of_yojson tree path =
@@ -1640,7 +1652,10 @@ let delete_parameter_group_response_of_yojson tree path =
 
 let delete_parameter_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ parameter_group_name = value_for_key string__of_yojson "ParameterGroupName" _list path }
+  ({
+     parameter_group_name =
+       value_for_key_or ~default:"" string__of_yojson "ParameterGroupName" _list path;
+   }
     : delete_parameter_group_request)
 
 let delete_multi_region_cluster_response_of_yojson tree path =
@@ -1656,7 +1671,8 @@ let delete_multi_region_cluster_response_of_yojson tree path =
 let delete_multi_region_cluster_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     multi_region_cluster_name = value_for_key string__of_yojson "MultiRegionClusterName" _list path;
+     multi_region_cluster_name =
+       value_for_key_or ~default:"" string__of_yojson "MultiRegionClusterName" _list path;
    }
     : delete_multi_region_cluster_request)
 
@@ -1672,7 +1688,7 @@ let delete_cluster_request_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "FinalSnapshotName") _list path;
      multi_region_cluster_name =
        option_of_yojson (value_for_key string__of_yojson "MultiRegionClusterName") _list path;
-     cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
+     cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path;
    }
     : delete_cluster_request)
 
@@ -1683,7 +1699,8 @@ let delete_acl_response_of_yojson tree path =
 
 let delete_acl_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ acl_name = value_for_key string__of_yojson "ACLName" _list path } : delete_acl_request)
+  ({ acl_name = value_for_key_or ~default:"" string__of_yojson "ACLName" _list path }
+    : delete_acl_request)
 
 let create_user_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1694,10 +1711,12 @@ let create_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     access_string = value_for_key access_string_of_yojson "AccessString" _list path;
+     access_string = value_for_key_or ~default:"" access_string_of_yojson "AccessString" _list path;
      authentication_mode =
-       value_for_key authentication_mode_of_yojson "AuthenticationMode" _list path;
-     user_name = value_for_key user_name_of_yojson "UserName" _list path;
+       value_for_key_or
+         ~default:({ passwords = None; type_ = None } : authentication_mode)
+         authentication_mode_of_yojson "AuthenticationMode" _list path;
+     user_name = value_for_key_or ~default:"" user_name_of_yojson "UserName" _list path;
    }
     : create_user_request)
 
@@ -1712,9 +1731,10 @@ let create_subnet_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     subnet_ids = value_for_key subnet_identifier_list_of_yojson "SubnetIds" _list path;
+     subnet_ids =
+       value_for_key_or ~default:[] subnet_identifier_list_of_yojson "SubnetIds" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     subnet_group_name = value_for_key string__of_yojson "SubnetGroupName" _list path;
+     subnet_group_name = value_for_key_or ~default:"" string__of_yojson "SubnetGroupName" _list path;
    }
     : create_subnet_group_request)
 
@@ -1728,8 +1748,8 @@ let create_snapshot_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      kms_key_id = option_of_yojson (value_for_key string__of_yojson "KmsKeyId") _list path;
-     snapshot_name = value_for_key string__of_yojson "SnapshotName" _list path;
-     cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
+     snapshot_name = value_for_key_or ~default:"" string__of_yojson "SnapshotName" _list path;
+     cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path;
    }
     : create_snapshot_request)
 
@@ -1746,8 +1766,9 @@ let create_parameter_group_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     family = value_for_key string__of_yojson "Family" _list path;
-     parameter_group_name = value_for_key string__of_yojson "ParameterGroupName" _list path;
+     family = value_for_key_or ~default:"" string__of_yojson "Family" _list path;
+     parameter_group_name =
+       value_for_key_or ~default:"" string__of_yojson "ParameterGroupName" _list path;
    }
     : create_parameter_group_request)
 
@@ -1770,12 +1791,12 @@ let create_multi_region_cluster_request_of_yojson tree path =
      num_shards = option_of_yojson (value_for_key integer_optional_of_yojson "NumShards") _list path;
      multi_region_parameter_group_name =
        option_of_yojson (value_for_key string__of_yojson "MultiRegionParameterGroupName") _list path;
-     node_type = value_for_key string__of_yojson "NodeType" _list path;
+     node_type = value_for_key_or ~default:"" string__of_yojson "NodeType" _list path;
      engine_version = option_of_yojson (value_for_key string__of_yojson "EngineVersion") _list path;
      engine = option_of_yojson (value_for_key string__of_yojson "Engine") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      multi_region_cluster_name_suffix =
-       value_for_key string__of_yojson "MultiRegionClusterNameSuffix" _list path;
+       value_for_key_or ~default:"" string__of_yojson "MultiRegionClusterNameSuffix" _list path;
    }
     : create_multi_region_cluster_request)
 
@@ -1797,7 +1818,7 @@ let create_cluster_request_of_yojson tree path =
          _list path;
      engine_version = option_of_yojson (value_for_key string__of_yojson "EngineVersion") _list path;
      engine = option_of_yojson (value_for_key string__of_yojson "Engine") _list path;
-     acl_name = value_for_key acl_name_of_yojson "ACLName" _list path;
+     acl_name = value_for_key_or ~default:"" acl_name_of_yojson "ACLName" _list path;
      snapshot_window =
        option_of_yojson (value_for_key string__of_yojson "SnapshotWindow") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
@@ -1829,8 +1850,8 @@ let create_cluster_request_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "ParameterGroupName") _list path;
      multi_region_cluster_name =
        option_of_yojson (value_for_key string__of_yojson "MultiRegionClusterName") _list path;
-     node_type = value_for_key string__of_yojson "NodeType" _list path;
-     cluster_name = value_for_key string__of_yojson "ClusterName" _list path;
+     node_type = value_for_key_or ~default:"" string__of_yojson "NodeType" _list path;
+     cluster_name = value_for_key_or ~default:"" string__of_yojson "ClusterName" _list path;
    }
     : create_cluster_request)
 
@@ -1850,7 +1871,7 @@ let create_acl_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      user_names =
        option_of_yojson (value_for_key user_name_list_input_of_yojson "UserNames") _list path;
-     acl_name = value_for_key string__of_yojson "ACLName" _list path;
+     acl_name = value_for_key_or ~default:"" string__of_yojson "ACLName" _list path;
    }
     : create_acl_request)
 
@@ -1876,8 +1897,10 @@ let copy_snapshot_request_of_yojson tree path =
      kms_key_id = option_of_yojson (value_for_key kms_key_id_of_yojson "KmsKeyId") _list path;
      target_bucket =
        option_of_yojson (value_for_key target_bucket_of_yojson "TargetBucket") _list path;
-     target_snapshot_name = value_for_key string__of_yojson "TargetSnapshotName" _list path;
-     source_snapshot_name = value_for_key string__of_yojson "SourceSnapshotName" _list path;
+     target_snapshot_name =
+       value_for_key_or ~default:"" string__of_yojson "TargetSnapshotName" _list path;
+     source_snapshot_name =
+       value_for_key_or ~default:"" string__of_yojson "SourceSnapshotName" _list path;
    }
     : copy_snapshot_request)
 
@@ -1898,6 +1921,7 @@ let batch_update_cluster_request_of_yojson tree path =
   ({
      service_update =
        option_of_yojson (value_for_key service_update_request_of_yojson "ServiceUpdate") _list path;
-     cluster_names = value_for_key cluster_name_list_of_yojson "ClusterNames" _list path;
+     cluster_names =
+       value_for_key_or ~default:[] cluster_name_list_of_yojson "ClusterNames" _list path;
    }
     : batch_update_cluster_request)

@@ -43,7 +43,8 @@ let update_application_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key application_description_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key application_name_of_yojson "name") _list path;
-     configuration_id = value_for_key application_id_of_yojson "configurationId" _list path;
+     configuration_id =
+       value_for_key_or ~default:"" application_id_of_yojson "configurationId" _list path;
    }
     : update_application_request)
 
@@ -106,8 +107,8 @@ let tag_key_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -119,8 +120,8 @@ let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tr
 let tag_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_values_of_yojson "values" _list path;
-     name = value_for_key filter_name_of_yojson "name" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
+     name = value_for_key_or ~default:"" filter_name_of_yojson "name" _list path;
    }
     : tag_filter)
 
@@ -134,7 +135,7 @@ let agent_configuration_status_of_yojson tree path =
   ({
      description = option_of_yojson (value_for_key string__of_yojson "description") _list path;
      operation_succeeded =
-       option_of_yojson (value_for_key boolean__of_yojson "operationSucceeded") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "operationSucceeded" _list path);
      agent_id = option_of_yojson (value_for_key string__of_yojson "agentId") _list path;
    }
     : agent_configuration_status)
@@ -157,7 +158,7 @@ let agent_ids_of_yojson tree path = list_of_yojson agent_id_of_yojson tree path
 
 let stop_data_collection_by_agent_ids_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ agent_ids = value_for_key agent_ids_of_yojson "agentIds" _list path }
+  ({ agent_ids = value_for_key_or ~default:[] agent_ids_of_yojson "agentIds" _list path }
     : stop_data_collection_by_agent_ids_request)
 
 let stop_continuous_export_response_of_yojson tree path =
@@ -172,7 +173,10 @@ let configurations_export_id_of_yojson = string_of_yojson
 
 let stop_continuous_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ export_id = value_for_key configurations_export_id_of_yojson "exportId" _list path }
+  ({
+     export_id =
+       value_for_key_or ~default:"" configurations_export_id_of_yojson "exportId" _list path;
+   }
     : stop_continuous_export_request)
 
 let resource_not_found_exception_of_yojson tree path =
@@ -235,13 +239,13 @@ let import_task_of_yojson tree path =
          (value_for_key s3_presigned_url_of_yojson "errorsAndFailedEntriesZip")
          _list path;
      application_import_failure =
-       option_of_yojson (value_for_key integer_of_yojson "applicationImportFailure") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "applicationImportFailure" _list path);
      application_import_success =
-       option_of_yojson (value_for_key integer_of_yojson "applicationImportSuccess") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "applicationImportSuccess" _list path);
      server_import_failure =
-       option_of_yojson (value_for_key integer_of_yojson "serverImportFailure") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "serverImportFailure" _list path);
      server_import_success =
-       option_of_yojson (value_for_key integer_of_yojson "serverImportSuccess") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "serverImportSuccess" _list path);
      file_classification =
        option_of_yojson
          (value_for_key file_classification_of_yojson "fileClassification")
@@ -272,8 +276,8 @@ let start_import_task_response_of_yojson tree path =
 let start_import_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     import_url = value_for_key import_ur_l_of_yojson "importUrl" _list path;
-     name = value_for_key import_task_name_of_yojson "name" _list path;
+     import_url = value_for_key_or ~default:"" import_ur_l_of_yojson "importUrl" _list path;
+     name = value_for_key_or ~default:"" import_task_name_of_yojson "name" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "clientRequestToken")
@@ -303,9 +307,9 @@ let condition_of_yojson = string_of_yojson
 let export_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     condition = value_for_key condition_of_yojson "condition" _list path;
-     values = value_for_key filter_values_of_yojson "values" _list path;
-     name = value_for_key filter_name_of_yojson "name" _list path;
+     condition = value_for_key_or ~default:"" condition_of_yojson "condition" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
+     name = value_for_key_or ~default:"" filter_name_of_yojson "name" _list path;
    }
     : export_filter)
 
@@ -366,7 +370,7 @@ let ec2_recommendations_export_preferences_of_yojson tree path =
        option_of_yojson
          (value_for_key usage_metric_basis_of_yojson "cpuPerformanceMetricBasis")
          _list path;
-     enabled = option_of_yojson (value_for_key export_enabled_of_yojson "enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false export_enabled_of_yojson "enabled" _list path);
    }
     : ec2_recommendations_export_preferences)
 
@@ -403,7 +407,7 @@ let start_data_collection_by_agent_ids_response_of_yojson tree path =
 
 let start_data_collection_by_agent_ids_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ agent_ids = value_for_key agent_ids_of_yojson "agentIds" _list path }
+  ({ agent_ids = value_for_key_or ~default:[] agent_ids_of_yojson "agentIds" _list path }
     : start_data_collection_by_agent_ids_request)
 
 let s3_bucket_of_yojson = string_of_yojson
@@ -465,7 +469,8 @@ let configuration_id_list_of_yojson tree path = list_of_yojson configuration_id_
 let start_batch_delete_configuration_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
      configuration_type =
        value_for_key deletion_configuration_item_type_of_yojson "configurationType" _list path;
    }
@@ -482,7 +487,8 @@ let order_by_element_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sort_order = option_of_yojson (value_for_key order_string_of_yojson "sortOrder") _list path;
-     field_name = value_for_key order_by_element_field_name_of_yojson "fieldName" _list path;
+     field_name =
+       value_for_key_or ~default:"" order_by_element_field_name_of_yojson "fieldName" _list path;
    }
     : order_by_element)
 
@@ -494,14 +500,15 @@ let long_of_yojson = long_of_yojson
 let neighbor_connection_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     connections_count = value_for_key long_of_yojson "connectionsCount" _list path;
+     connections_count = value_for_key_or ~default:0L long_of_yojson "connectionsCount" _list path;
      transport_protocol =
        option_of_yojson (value_for_key string__of_yojson "transportProtocol") _list path;
      destination_port =
        option_of_yojson (value_for_key boxed_integer_of_yojson "destinationPort") _list path;
      destination_server_id =
-       value_for_key configuration_id_of_yojson "destinationServerId" _list path;
-     source_server_id = value_for_key configuration_id_of_yojson "sourceServerId" _list path;
+       value_for_key_or ~default:"" configuration_id_of_yojson "destinationServerId" _list path;
+     source_server_id =
+       value_for_key_or ~default:"" configuration_id_of_yojson "sourceServerId" _list path;
    }
     : neighbor_connection_detail)
 
@@ -512,9 +519,9 @@ let list_server_neighbors_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      known_dependency_count =
-       option_of_yojson (value_for_key long_of_yojson "knownDependencyCount") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "knownDependencyCount" _list path);
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     neighbors = value_for_key neighbor_details_list_of_yojson "neighbors" _list path;
+     neighbors = value_for_key_or ~default:[] neighbor_details_list_of_yojson "neighbors" _list path;
    }
     : list_server_neighbors_response)
 
@@ -529,7 +536,8 @@ let list_server_neighbors_request_of_yojson tree path =
          _list path;
      port_information_needed =
        option_of_yojson (value_for_key boolean__of_yojson "portInformationNeeded") _list path;
-     configuration_id = value_for_key configuration_id_of_yojson "configurationId" _list path;
+     configuration_id =
+       value_for_key_or ~default:"" configuration_id_of_yojson "configurationId" _list path;
    }
     : list_server_neighbors_request)
 
@@ -560,9 +568,9 @@ let configuration_item_type_of_yojson (tree : t) path =
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     condition = value_for_key condition_of_yojson "condition" _list path;
-     values = value_for_key filter_values_of_yojson "values" _list path;
-     name = value_for_key string__of_yojson "name" _list path;
+     condition = value_for_key_or ~default:"" condition_of_yojson "condition" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "values" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
    }
     : filter)
 
@@ -610,39 +618,52 @@ let import_task_filter_of_yojson tree path =
 let customer_agent_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unknown_agents = value_for_key integer_of_yojson "unknownAgents" _list path;
-     total_agents = value_for_key integer_of_yojson "totalAgents" _list path;
-     unhealthy_agents = value_for_key integer_of_yojson "unhealthyAgents" _list path;
-     shutdown_agents = value_for_key integer_of_yojson "shutdownAgents" _list path;
-     black_listed_agents = value_for_key integer_of_yojson "blackListedAgents" _list path;
-     healthy_agents = value_for_key integer_of_yojson "healthyAgents" _list path;
-     active_agents = value_for_key integer_of_yojson "activeAgents" _list path;
+     unknown_agents = value_for_key_or ~default:0 integer_of_yojson "unknownAgents" _list path;
+     total_agents = value_for_key_or ~default:0 integer_of_yojson "totalAgents" _list path;
+     unhealthy_agents = value_for_key_or ~default:0 integer_of_yojson "unhealthyAgents" _list path;
+     shutdown_agents = value_for_key_or ~default:0 integer_of_yojson "shutdownAgents" _list path;
+     black_listed_agents =
+       value_for_key_or ~default:0 integer_of_yojson "blackListedAgents" _list path;
+     healthy_agents = value_for_key_or ~default:0 integer_of_yojson "healthyAgents" _list path;
+     active_agents = value_for_key_or ~default:0 integer_of_yojson "activeAgents" _list path;
    }
     : customer_agent_info)
 
 let customer_connector_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unknown_connectors = value_for_key integer_of_yojson "unknownConnectors" _list path;
-     total_connectors = value_for_key integer_of_yojson "totalConnectors" _list path;
-     unhealthy_connectors = value_for_key integer_of_yojson "unhealthyConnectors" _list path;
-     shutdown_connectors = value_for_key integer_of_yojson "shutdownConnectors" _list path;
-     black_listed_connectors = value_for_key integer_of_yojson "blackListedConnectors" _list path;
-     healthy_connectors = value_for_key integer_of_yojson "healthyConnectors" _list path;
-     active_connectors = value_for_key integer_of_yojson "activeConnectors" _list path;
+     unknown_connectors =
+       value_for_key_or ~default:0 integer_of_yojson "unknownConnectors" _list path;
+     total_connectors = value_for_key_or ~default:0 integer_of_yojson "totalConnectors" _list path;
+     unhealthy_connectors =
+       value_for_key_or ~default:0 integer_of_yojson "unhealthyConnectors" _list path;
+     shutdown_connectors =
+       value_for_key_or ~default:0 integer_of_yojson "shutdownConnectors" _list path;
+     black_listed_connectors =
+       value_for_key_or ~default:0 integer_of_yojson "blackListedConnectors" _list path;
+     healthy_connectors =
+       value_for_key_or ~default:0 integer_of_yojson "healthyConnectors" _list path;
+     active_connectors = value_for_key_or ~default:0 integer_of_yojson "activeConnectors" _list path;
    }
     : customer_connector_info)
 
 let customer_me_collector_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     unknown_me_collectors = value_for_key integer_of_yojson "unknownMeCollectors" _list path;
-     total_me_collectors = value_for_key integer_of_yojson "totalMeCollectors" _list path;
-     unhealthy_me_collectors = value_for_key integer_of_yojson "unhealthyMeCollectors" _list path;
-     shutdown_me_collectors = value_for_key integer_of_yojson "shutdownMeCollectors" _list path;
-     deny_listed_me_collectors = value_for_key integer_of_yojson "denyListedMeCollectors" _list path;
-     healthy_me_collectors = value_for_key integer_of_yojson "healthyMeCollectors" _list path;
-     active_me_collectors = value_for_key integer_of_yojson "activeMeCollectors" _list path;
+     unknown_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "unknownMeCollectors" _list path;
+     total_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "totalMeCollectors" _list path;
+     unhealthy_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "unhealthyMeCollectors" _list path;
+     shutdown_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "shutdownMeCollectors" _list path;
+     deny_listed_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "denyListedMeCollectors" _list path;
+     healthy_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "healthyMeCollectors" _list path;
+     active_me_collectors =
+       value_for_key_or ~default:0 integer_of_yojson "activeMeCollectors" _list path;
    }
     : customer_me_collector_info)
 
@@ -650,19 +671,19 @@ let customer_agentless_collector_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unknown_agentless_collectors =
-       value_for_key integer_of_yojson "unknownAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "unknownAgentlessCollectors" _list path;
      total_agentless_collectors =
-       value_for_key integer_of_yojson "totalAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "totalAgentlessCollectors" _list path;
      unhealthy_agentless_collectors =
-       value_for_key integer_of_yojson "unhealthyAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "unhealthyAgentlessCollectors" _list path;
      shutdown_agentless_collectors =
-       value_for_key integer_of_yojson "shutdownAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "shutdownAgentlessCollectors" _list path;
      deny_listed_agentless_collectors =
-       value_for_key integer_of_yojson "denyListedAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "denyListedAgentlessCollectors" _list path;
      healthy_agentless_collectors =
-       value_for_key integer_of_yojson "healthyAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "healthyAgentlessCollectors" _list path;
      active_agentless_collectors =
-       value_for_key integer_of_yojson "activeAgentlessCollectors" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "activeAgentlessCollectors" _list path;
    }
     : customer_agentless_collector_info)
 
@@ -684,11 +705,11 @@ let get_discovery_summary_response_of_yojson tree path =
      agent_summary =
        option_of_yojson (value_for_key customer_agent_info_of_yojson "agentSummary") _list path;
      servers_mappedto_tags =
-       option_of_yojson (value_for_key long_of_yojson "serversMappedtoTags") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "serversMappedtoTags" _list path);
      servers_mapped_to_applications =
-       option_of_yojson (value_for_key long_of_yojson "serversMappedToApplications") _list path;
-     applications = option_of_yojson (value_for_key long_of_yojson "applications") _list path;
-     servers = option_of_yojson (value_for_key long_of_yojson "servers") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "serversMappedToApplications" _list path);
+     applications = Some (value_for_key_or ~default:0L long_of_yojson "applications" _list path);
+     servers = Some (value_for_key_or ~default:0L long_of_yojson "servers" _list path);
    }
     : get_discovery_summary_response)
 
@@ -705,7 +726,7 @@ let failed_configuration_of_yojson tree path =
      error_message =
        option_of_yojson (value_for_key error_message_of_yojson "errorMessage") _list path;
      error_status_code =
-       option_of_yojson (value_for_key error_status_code_of_yojson "errorStatusCode") _list path;
+       Some (value_for_key_or ~default:0 error_status_code_of_yojson "errorStatusCode" _list path);
      configuration_id =
        option_of_yojson (value_for_key configuration_id_of_yojson "configurationId") _list path;
    }
@@ -735,16 +756,21 @@ let export_info_of_yojson tree path =
        option_of_yojson (value_for_key time_stamp_of_yojson "requestedEndTime") _list path;
      requested_start_time =
        option_of_yojson (value_for_key time_stamp_of_yojson "requestedStartTime") _list path;
-     is_truncated = option_of_yojson (value_for_key boolean__of_yojson "isTruncated") _list path;
+     is_truncated =
+       Some (value_for_key_or ~default:false boolean__of_yojson "isTruncated" _list path);
      export_request_time =
-       value_for_key export_request_time_of_yojson "exportRequestTime" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         export_request_time_of_yojson "exportRequestTime" _list path;
      configurations_download_url =
        option_of_yojson
          (value_for_key configurations_download_url_of_yojson "configurationsDownloadUrl")
          _list path;
-     status_message = value_for_key export_status_message_of_yojson "statusMessage" _list path;
+     status_message =
+       value_for_key_or ~default:"" export_status_message_of_yojson "statusMessage" _list path;
      export_status = value_for_key export_status_of_yojson "exportStatus" _list path;
-     export_id = value_for_key configurations_export_id_of_yojson "exportId" _list path;
+     export_id =
+       value_for_key_or ~default:"" configurations_export_id_of_yojson "exportId" _list path;
    }
     : export_info)
 
@@ -766,9 +792,10 @@ let disassociate_configuration_items_from_application_response_of_yojson tree pa
 let disassociate_configuration_items_from_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
      application_configuration_id =
-       value_for_key application_id_of_yojson "applicationConfigurationId" _list path;
+       value_for_key_or ~default:"" application_id_of_yojson "applicationConfigurationId" _list path;
    }
     : disassociate_configuration_items_from_application_request)
 
@@ -956,7 +983,8 @@ let describe_configurations_response_of_yojson tree path =
 let describe_configurations_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
    }
     : describe_configurations_request)
 
@@ -977,7 +1005,8 @@ let deletion_warning_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      warning_text = option_of_yojson (value_for_key warning_text_of_yojson "warningText") _list path;
-     warning_code = option_of_yojson (value_for_key warning_code_of_yojson "warningCode") _list path;
+     warning_code =
+       Some (value_for_key_or ~default:0 warning_code_of_yojson "warningCode" _list path);
      configuration_id =
        option_of_yojson (value_for_key configuration_id_of_yojson "configurationId") _list path;
    }
@@ -1028,7 +1057,7 @@ let describe_batch_delete_configuration_task_response_of_yojson tree path =
 
 let describe_batch_delete_configuration_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ task_id = value_for_key uui_d_of_yojson "taskId" _list path }
+  ({ task_id = value_for_key_or ~default:"" uui_d_of_yojson "taskId" _list path }
     : describe_batch_delete_configuration_task_request)
 
 let agent_network_info_of_yojson tree path =
@@ -1105,7 +1134,8 @@ let delete_tags_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_set_of_yojson "tags") _list path;
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
    }
     : delete_tags_request)
 
@@ -1118,15 +1148,16 @@ let application_ids_list_of_yojson tree path = list_of_yojson application_id_of_
 let delete_applications_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration_ids = value_for_key application_ids_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] application_ids_list_of_yojson "configurationIds" _list path;
    }
     : delete_applications_request)
 
 let delete_agent_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     force = option_of_yojson (value_for_key boolean__of_yojson "force") _list path;
-     agent_id = value_for_key agent_id_of_yojson "agentId" _list path;
+     force = Some (value_for_key_or ~default:false boolean__of_yojson "force" _list path);
+     agent_id = value_for_key_or ~default:"" agent_id_of_yojson "agentId" _list path;
    }
     : delete_agent)
 
@@ -1150,8 +1181,9 @@ let create_tags_response_of_yojson tree path =
 let create_tags_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_set_of_yojson "tags" _list path;
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     tags = value_for_key_or ~default:[] tag_set_of_yojson "tags" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
    }
     : create_tags_request)
 
@@ -1169,7 +1201,7 @@ let create_application_request_of_yojson tree path =
      wave = option_of_yojson (value_for_key application_wave_of_yojson "wave") _list path;
      description =
        option_of_yojson (value_for_key application_description_of_yojson "description") _list path;
-     name = value_for_key application_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" application_name_of_yojson "name" _list path;
    }
     : create_application_request)
 
@@ -1219,7 +1251,8 @@ let batch_delete_import_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delete_history = option_of_yojson (value_for_key boolean__of_yojson "deleteHistory") _list path;
-     import_task_ids = value_for_key to_delete_identifier_list_of_yojson "importTaskIds" _list path;
+     import_task_ids =
+       value_for_key_or ~default:[] to_delete_identifier_list_of_yojson "importTaskIds" _list path;
    }
     : batch_delete_import_data_request)
 
@@ -1227,8 +1260,8 @@ let batch_delete_agent_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      error_code = value_for_key delete_agent_error_code_of_yojson "errorCode" _list path;
-     error_message = value_for_key string__of_yojson "errorMessage" _list path;
-     agent_id = value_for_key agent_id_of_yojson "agentId" _list path;
+     error_message = value_for_key_or ~default:"" string__of_yojson "errorMessage" _list path;
+     agent_id = value_for_key_or ~default:"" agent_id_of_yojson "agentId" _list path;
    }
     : batch_delete_agent_error)
 
@@ -1245,7 +1278,9 @@ let batch_delete_agents_response_of_yojson tree path =
 
 let batch_delete_agents_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ delete_agents = value_for_key delete_agents_of_yojson "deleteAgents" _list path }
+  ({
+     delete_agents = value_for_key_or ~default:[] delete_agents_of_yojson "deleteAgents" _list path;
+   }
     : batch_delete_agents_request)
 
 let associate_configuration_items_to_application_response_of_yojson tree path =
@@ -1255,8 +1290,9 @@ let associate_configuration_items_to_application_response_of_yojson tree path =
 let associate_configuration_items_to_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration_ids = value_for_key configuration_id_list_of_yojson "configurationIds" _list path;
+     configuration_ids =
+       value_for_key_or ~default:[] configuration_id_list_of_yojson "configurationIds" _list path;
      application_configuration_id =
-       value_for_key application_id_of_yojson "applicationConfigurationId" _list path;
+       value_for_key_or ~default:"" application_id_of_yojson "applicationConfigurationId" _list path;
    }
     : associate_configuration_items_to_application_request)

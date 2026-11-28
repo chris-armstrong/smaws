@@ -21,8 +21,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : untag_resource_request)
@@ -62,8 +63,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -72,8 +73,9 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : tag_resource_request)
@@ -115,13 +117,13 @@ let response_resource_metric_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dimensions = option_of_yojson (value_for_key dimension_map_of_yojson "Dimensions") _list path;
-     metric = value_for_key string__of_yojson "Metric" _list path;
+     metric = value_for_key_or ~default:"" string__of_yojson "Metric" _list path;
    }
     : response_resource_metric_key)
 
 let response_partition_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dimensions = value_for_key dimension_map_of_yojson "Dimensions" _list path }
+  ({ dimensions = value_for_key_or ~default:[] dimension_map_of_yojson "Dimensions" _list path }
     : response_partition_key)
 
 let response_partition_key_list_of_yojson tree path =
@@ -166,7 +168,8 @@ let list_tags_for_resource_response_of_yojson tree path =
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : list_tags_for_resource_request)
@@ -222,7 +225,7 @@ let list_performance_analysis_reports_request_of_yojson tree path =
      list_tags = option_of_yojson (value_for_key boolean__of_yojson "ListTags") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : list_performance_analysis_reports_request)
@@ -247,8 +250,9 @@ let list_performance_analysis_report_recommendations_request_of_yojson tree path
        option_of_yojson
          (value_for_key recommendation_id_list_of_yojson "RecommendationIds")
          _list path;
-     analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : list_performance_analysis_report_recommendations_request)
@@ -269,8 +273,8 @@ let list_available_resource_metrics_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     metric_types = value_for_key metric_type_list_of_yojson "MetricTypes" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     metric_types = value_for_key_or ~default:[] metric_type_list_of_yojson "MetricTypes" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : list_available_resource_metrics_request)
@@ -341,8 +345,8 @@ let list_available_resource_dimensions_request_of_yojson tree path =
          _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     metrics = value_for_key dimensions_metric_list_of_yojson "Metrics" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     metrics = value_for_key_or ~default:[] dimensions_metric_list_of_yojson "Metrics" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : list_available_resource_dimensions_request)
@@ -352,8 +356,11 @@ let double_of_yojson = double_of_yojson
 let data_point_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key double_of_yojson "Value" _list path;
-     timestamp = value_for_key iso_timestamp_of_yojson "Timestamp" _list path;
+     value = value_for_key_or ~default:0. double_of_yojson "Value" _list path;
+     timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "Timestamp" _list path;
    }
     : data_point)
 
@@ -395,7 +402,7 @@ let dimension_group_of_yojson tree path =
      limit = option_of_yojson (value_for_key limit_of_yojson "Limit") _list path;
      dimensions =
        option_of_yojson (value_for_key sanitized_string_list_of_yojson "Dimensions") _list path;
-     group = value_for_key sanitized_string_of_yojson "Group" _list path;
+     group = value_for_key_or ~default:"" sanitized_string_of_yojson "Group" _list path;
    }
     : dimension_group)
 
@@ -407,7 +414,7 @@ let metric_query_of_yojson tree path =
   ({
      filter = option_of_yojson (value_for_key metric_query_filter_map_of_yojson "Filter") _list path;
      group_by = option_of_yojson (value_for_key dimension_group_of_yojson "GroupBy") _list path;
-     metric = value_for_key sanitized_string_of_yojson "Metric" _list path;
+     metric = value_for_key_or ~default:"" sanitized_string_of_yojson "Metric" _list path;
    }
     : metric_query)
 
@@ -423,10 +430,17 @@ let get_resource_metrics_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      period_in_seconds =
        option_of_yojson (value_for_key integer_of_yojson "PeriodInSeconds") _list path;
-     end_time = value_for_key iso_timestamp_of_yojson "EndTime" _list path;
-     start_time = value_for_key iso_timestamp_of_yojson "StartTime" _list path;
-     metric_queries = value_for_key metric_query_list_of_yojson "MetricQueries" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "EndTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "StartTime" _list path;
+     metric_queries =
+       value_for_key_or ~default:[] metric_query_list_of_yojson "MetricQueries" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : get_resource_metrics_request)
@@ -464,7 +478,7 @@ let get_resource_metadata_response_of_yojson tree path =
 let get_resource_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : get_resource_metadata_request)
@@ -523,7 +537,7 @@ let rec insight_of_yojson tree path =
      start_time = option_of_yojson (value_for_key iso_timestamp_of_yojson "StartTime") _list path;
      context = option_of_yojson (value_for_key context_type_of_yojson "Context") _list path;
      insight_type = option_of_yojson (value_for_key string__of_yojson "InsightType") _list path;
-     insight_id = value_for_key string__of_yojson "InsightId" _list path;
+     insight_id = value_for_key_or ~default:"" string__of_yojson "InsightId" _list path;
    }
     : insight)
 
@@ -540,7 +554,8 @@ let analysis_report_of_yojson tree path =
      service_type = option_of_yojson (value_for_key service_type_of_yojson "ServiceType") _list path;
      identifier =
        option_of_yojson (value_for_key identifier_string_of_yojson "Identifier") _list path;
-     analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path;
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
    }
     : analysis_report)
 
@@ -566,8 +581,9 @@ let get_performance_analysis_report_request_of_yojson tree path =
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      text_format = option_of_yojson (value_for_key text_format_of_yojson "TextFormat") _list path;
-     analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : get_performance_analysis_report_request)
@@ -609,9 +625,10 @@ let get_dimension_key_details_request_of_yojson tree path =
        option_of_yojson
          (value_for_key requested_dimension_list_of_yojson "RequestedDimensions")
          _list path;
-     group_identifier = value_for_key request_string_of_yojson "GroupIdentifier" _list path;
-     group = value_for_key request_string_of_yojson "Group" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     group_identifier =
+       value_for_key_or ~default:"" request_string_of_yojson "GroupIdentifier" _list path;
+     group = value_for_key_or ~default:"" request_string_of_yojson "Group" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : get_dimension_key_details_request)
@@ -670,13 +687,22 @@ let describe_dimension_keys_request_of_yojson tree path =
        option_of_yojson
          (value_for_key additional_metrics_list_of_yojson "AdditionalMetrics")
          _list path;
-     group_by = value_for_key dimension_group_of_yojson "GroupBy" _list path;
+     group_by =
+       value_for_key_or
+         ~default:({ limit = None; dimensions = None; group = "" } : dimension_group)
+         dimension_group_of_yojson "GroupBy" _list path;
      period_in_seconds =
        option_of_yojson (value_for_key integer_of_yojson "PeriodInSeconds") _list path;
-     metric = value_for_key request_string_of_yojson "Metric" _list path;
-     end_time = value_for_key iso_timestamp_of_yojson "EndTime" _list path;
-     start_time = value_for_key iso_timestamp_of_yojson "StartTime" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     metric = value_for_key_or ~default:"" request_string_of_yojson "Metric" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "EndTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "StartTime" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : describe_dimension_keys_request)
@@ -688,8 +714,9 @@ let delete_performance_analysis_report_response_of_yojson tree path =
 let delete_performance_analysis_report_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : delete_performance_analysis_report_request)
@@ -707,8 +734,11 @@ let create_performance_analysis_report_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      end_time = option_of_yojson (value_for_key iso_timestamp_of_yojson "EndTime") _list path;
-     start_time = value_for_key iso_timestamp_of_yojson "StartTime" _list path;
-     identifier = value_for_key identifier_string_of_yojson "Identifier" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_timestamp_of_yojson "StartTime" _list path;
+     identifier = value_for_key_or ~default:"" identifier_string_of_yojson "Identifier" _list path;
      service_type = value_for_key service_type_of_yojson "ServiceType" _list path;
    }
     : create_performance_analysis_report_request)

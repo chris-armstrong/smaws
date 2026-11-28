@@ -101,10 +101,11 @@ let xks_proxy_authentication_credential_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      raw_secret_access_key =
-       value_for_key xks_proxy_authentication_raw_secret_access_key_type_of_yojson
+       value_for_key_or ~default:"" xks_proxy_authentication_raw_secret_access_key_type_of_yojson
          "RawSecretAccessKey" _list path;
      access_key_id =
-       value_for_key xks_proxy_authentication_access_key_id_type_of_yojson "AccessKeyId" _list path;
+       value_for_key_or ~default:"" xks_proxy_authentication_access_key_id_type_of_yojson
+         "AccessKeyId" _list path;
    }
     : xks_proxy_authentication_credential_type)
 
@@ -173,7 +174,7 @@ let verify_response_of_yojson tree path =
          (value_for_key signing_algorithm_spec_of_yojson "SigningAlgorithm")
          _list path;
      signature_valid =
-       option_of_yojson (value_for_key boolean_type_of_yojson "SignatureValid") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "SignatureValid" _list path);
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
    }
     : verify_response)
@@ -203,10 +204,12 @@ let verify_request_of_yojson tree path =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      signing_algorithm =
        value_for_key signing_algorithm_spec_of_yojson "SigningAlgorithm" _list path;
-     signature = value_for_key ciphertext_type_of_yojson "Signature" _list path;
+     signature =
+       value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "Signature" _list path;
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
-     message = value_for_key plaintext_type_of_yojson "Message" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     message =
+       value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : verify_request)
 
@@ -226,7 +229,7 @@ let verify_mac_response_of_yojson tree path =
   ({
      mac_algorithm =
        option_of_yojson (value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm") _list path;
-     mac_valid = option_of_yojson (value_for_key boolean_type_of_yojson "MacValid") _list path;
+     mac_valid = Some (value_for_key_or ~default:false boolean_type_of_yojson "MacValid" _list path);
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
    }
     : verify_mac_response)
@@ -237,10 +240,11 @@ let verify_mac_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     mac = value_for_key ciphertext_type_of_yojson "Mac" _list path;
+     mac = value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "Mac" _list path;
      mac_algorithm = value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
-     message = value_for_key plaintext_type_of_yojson "Message" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
+     message =
+       value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
    }
     : verify_mac_request)
 
@@ -304,8 +308,8 @@ let region_type_of_yojson = string_of_yojson
 let update_primary_region_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary_region = value_for_key region_type_of_yojson "PrimaryRegion" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     primary_region = value_for_key_or ~default:"" region_type_of_yojson "PrimaryRegion" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : update_primary_region_request)
 
@@ -324,8 +328,8 @@ let description_type_of_yojson = string_of_yojson
 let update_key_description_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     description = value_for_key description_type_of_yojson "Description" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     description = value_for_key_or ~default:"" description_type_of_yojson "Description" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : update_key_description_request)
 
@@ -380,7 +384,7 @@ let update_custom_key_store_request_of_yojson tree path =
          (value_for_key custom_key_store_name_type_of_yojson "NewCustomKeyStoreName")
          _list path;
      custom_key_store_id =
-       value_for_key custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
+       value_for_key_or ~default:"" custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
    }
     : update_custom_key_store_request)
 
@@ -424,8 +428,8 @@ let alias_name_type_of_yojson = string_of_yojson
 let update_alias_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_key_id = value_for_key key_id_type_of_yojson "TargetKeyId" _list path;
-     alias_name = value_for_key alias_name_type_of_yojson "AliasName" _list path;
+     target_key_id = value_for_key_or ~default:"" key_id_type_of_yojson "TargetKeyId" _list path;
+     alias_name = value_for_key_or ~default:"" alias_name_type_of_yojson "AliasName" _list path;
    }
     : update_alias_request)
 
@@ -440,8 +444,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_type_of_yojson tre
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : untag_resource_request)
 
@@ -456,8 +460,8 @@ let tag_value_type_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_value = value_for_key tag_value_type_of_yojson "TagValue" _list path;
-     tag_key = value_for_key tag_key_type_of_yojson "TagKey" _list path;
+     tag_value = value_for_key_or ~default:"" tag_value_type_of_yojson "TagValue" _list path;
+     tag_key = value_for_key_or ~default:"" tag_key_type_of_yojson "TagKey" _list path;
    }
     : tag)
 
@@ -466,8 +470,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : tag_resource_request)
 
@@ -492,8 +496,9 @@ let sign_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
-     message = value_for_key plaintext_type_of_yojson "Message" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     message =
+       value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : sign_request)
 
@@ -536,7 +541,7 @@ let schedule_key_deletion_request_of_yojson tree path =
        option_of_yojson
          (value_for_key pending_window_in_days_type_of_yojson "PendingWindowInDays")
          _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : schedule_key_deletion_request)
 
@@ -552,7 +557,7 @@ let rotate_key_on_demand_response_of_yojson tree path =
 
 let rotate_key_on_demand_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path }
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
     : rotate_key_on_demand_request)
 
 let invalid_grant_id_exception_of_yojson tree path =
@@ -566,8 +571,8 @@ let revoke_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
-     grant_id = value_for_key grant_id_type_of_yojson "GrantId" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     grant_id = value_for_key_or ~default:"" grant_id_type_of_yojson "GrantId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : revoke_grant_request)
 
@@ -807,10 +812,10 @@ let key_metadata_of_yojson tree path =
      key_usage = option_of_yojson (value_for_key key_usage_type_of_yojson "KeyUsage") _list path;
      description =
        option_of_yojson (value_for_key description_type_of_yojson "Description") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      creation_date = option_of_yojson (value_for_key date_type_of_yojson "CreationDate") _list path;
      arn = option_of_yojson (value_for_key arn_type_of_yojson "Arn") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      aws_account_id =
        option_of_yojson (value_for_key aws_account_id_type_of_yojson "AWSAccountId") _list path;
    }
@@ -840,8 +845,8 @@ let replicate_key_request_of_yojson tree path =
          (value_for_key boolean_type_of_yojson "BypassPolicyLockoutSafetyCheck")
          _list path;
      policy = option_of_yojson (value_for_key policy_type_of_yojson "Policy") _list path;
-     replica_region = value_for_key region_type_of_yojson "ReplicaRegion" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     replica_region = value_for_key_or ~default:"" region_type_of_yojson "ReplicaRegion" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : replicate_key_request)
 
@@ -918,7 +923,8 @@ let re_encrypt_request_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "DestinationEncryptionContext")
          _list path;
-     destination_key_id = value_for_key key_id_type_of_yojson "DestinationKeyId" _list path;
+     destination_key_id =
+       value_for_key_or ~default:"" key_id_type_of_yojson "DestinationKeyId" _list path;
      source_key_id = option_of_yojson (value_for_key key_id_type_of_yojson "SourceKeyId") _list path;
      source_encryption_context =
        option_of_yojson
@@ -938,10 +944,10 @@ let put_key_policy_request_of_yojson tree path =
        option_of_yojson
          (value_for_key boolean_type_of_yojson "BypassPolicyLockoutSafetyCheck")
          _list path;
-     policy = value_for_key policy_type_of_yojson "Policy" _list path;
+     policy = value_for_key_or ~default:"" policy_type_of_yojson "Policy" _list path;
      policy_name =
        option_of_yojson (value_for_key policy_name_type_of_yojson "PolicyName") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : put_key_policy_request)
 
@@ -1034,7 +1040,8 @@ let marker_type_of_yojson = string_of_yojson
 let list_grants_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      grants = option_of_yojson (value_for_key grant_list_of_yojson "Grants") _list path;
    }
@@ -1059,7 +1066,8 @@ let list_retirable_grants_request_of_yojson tree path =
 let list_resource_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
    }
@@ -1070,7 +1078,7 @@ let list_resource_tags_request_of_yojson tree path =
   ({
      marker = option_of_yojson (value_for_key marker_type_of_yojson "Marker") _list path;
      limit = option_of_yojson (value_for_key limit_type_of_yojson "Limit") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : list_resource_tags_request)
 
@@ -1087,7 +1095,8 @@ let key_list_of_yojson tree path = list_of_yojson key_list_entry_of_yojson tree 
 let list_keys_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      keys = option_of_yojson (value_for_key key_list_of_yojson "Keys") _list path;
    }
@@ -1159,7 +1168,8 @@ let rotations_list_of_yojson tree path = list_of_yojson rotations_list_entry_of_
 let list_key_rotations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      rotations = option_of_yojson (value_for_key rotations_list_of_yojson "Rotations") _list path;
    }
@@ -1183,7 +1193,7 @@ let list_key_rotations_request_of_yojson tree path =
        option_of_yojson
          (value_for_key include_key_material_of_yojson "IncludeKeyMaterial")
          _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : list_key_rotations_request)
 
@@ -1192,7 +1202,8 @@ let policy_name_list_of_yojson tree path = list_of_yojson policy_name_type_of_yo
 let list_key_policies_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      policy_names =
        option_of_yojson (value_for_key policy_name_list_of_yojson "PolicyNames") _list path;
@@ -1204,7 +1215,7 @@ let list_key_policies_request_of_yojson tree path =
   ({
      marker = option_of_yojson (value_for_key marker_type_of_yojson "Marker") _list path;
      limit = option_of_yojson (value_for_key limit_type_of_yojson "Limit") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : list_key_policies_request)
 
@@ -1218,7 +1229,7 @@ let list_grants_request_of_yojson tree path =
      grantee_principal =
        option_of_yojson (value_for_key principal_id_type_of_yojson "GranteePrincipal") _list path;
      grant_id = option_of_yojson (value_for_key grant_id_type_of_yojson "GrantId") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      marker = option_of_yojson (value_for_key marker_type_of_yojson "Marker") _list path;
      limit = option_of_yojson (value_for_key limit_type_of_yojson "Limit") _list path;
    }
@@ -1241,7 +1252,8 @@ let alias_list_of_yojson tree path = list_of_yojson alias_list_entry_of_yojson t
 let list_aliases_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      aliases = option_of_yojson (value_for_key alias_list_of_yojson "Aliases") _list path;
    }
@@ -1303,9 +1315,12 @@ let import_key_material_request_of_yojson tree path =
        option_of_yojson (value_for_key expiration_model_type_of_yojson "ExpirationModel") _list path;
      valid_to = option_of_yojson (value_for_key date_type_of_yojson "ValidTo") _list path;
      encrypted_key_material =
-       value_for_key ciphertext_type_of_yojson "EncryptedKeyMaterial" _list path;
-     import_token = value_for_key ciphertext_type_of_yojson "ImportToken" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+       value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "EncryptedKeyMaterial"
+         _list path;
+     import_token =
+       value_for_key_or ~default:Stdlib.Bytes.empty ciphertext_type_of_yojson "ImportToken" _list
+         path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : import_key_material_request)
 
@@ -1342,7 +1357,7 @@ let get_public_key_request_of_yojson tree path =
   ({
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : get_public_key_request)
 
@@ -1376,7 +1391,7 @@ let get_parameters_for_import_request_of_yojson tree path =
   ({
      wrapping_key_spec = value_for_key wrapping_key_spec_of_yojson "WrappingKeySpec" _list path;
      wrapping_algorithm = value_for_key algorithm_spec_of_yojson "WrappingAlgorithm" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : get_parameters_for_import_request)
 
@@ -1395,13 +1410,13 @@ let get_key_rotation_status_response_of_yojson tree path =
          _list path;
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
      key_rotation_enabled =
-       option_of_yojson (value_for_key boolean_type_of_yojson "KeyRotationEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "KeyRotationEnabled" _list path);
    }
     : get_key_rotation_status_response)
 
 let get_key_rotation_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path }
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
     : get_key_rotation_status_request)
 
 let get_key_policy_response_of_yojson tree path =
@@ -1418,7 +1433,7 @@ let get_key_policy_request_of_yojson tree path =
   ({
      policy_name =
        option_of_yojson (value_for_key policy_name_type_of_yojson "PolicyName") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : get_key_policy_request)
 
@@ -1477,7 +1492,8 @@ let get_key_last_usage_response_of_yojson tree path =
 
 let get_key_last_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path } : get_key_last_usage_request)
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
+    : get_key_last_usage_request)
 
 let generate_random_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1547,8 +1563,9 @@ let generate_mac_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      mac_algorithm = value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
-     message = value_for_key plaintext_type_of_yojson "Message" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
+     message =
+       value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Message" _list path;
    }
     : generate_mac_request)
 
@@ -1585,7 +1602,7 @@ let generate_data_key_without_plaintext_request_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "EncryptionContext")
          _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : generate_data_key_without_plaintext_request)
 
@@ -1628,7 +1645,7 @@ let generate_data_key_pair_without_plaintext_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      key_pair_spec = value_for_key data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      encryption_context =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "EncryptionContext")
@@ -1666,7 +1683,7 @@ let generate_data_key_pair_request_of_yojson tree path =
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      key_pair_spec = value_for_key data_key_pair_spec_of_yojson "KeyPairSpec" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
      encryption_context =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "EncryptionContext")
@@ -1704,7 +1721,7 @@ let generate_data_key_request_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "EncryptionContext")
          _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : generate_data_key_request)
 
@@ -1735,8 +1752,9 @@ let encrypt_request_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_context_type_of_yojson "EncryptionContext")
          _list path;
-     plaintext = value_for_key plaintext_type_of_yojson "Plaintext" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     plaintext =
+       value_for_key_or ~default:Stdlib.Bytes.empty plaintext_type_of_yojson "Plaintext" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : encrypt_request)
 
@@ -1747,13 +1765,14 @@ let enable_key_rotation_request_of_yojson tree path =
        option_of_yojson
          (value_for_key rotation_period_in_days_type_of_yojson "RotationPeriodInDays")
          _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : enable_key_rotation_request)
 
 let enable_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path } : enable_key_request)
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
+    : enable_key_request)
 
 let disconnect_custom_key_store_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1763,18 +1782,19 @@ let disconnect_custom_key_store_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      custom_key_store_id =
-       value_for_key custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
+       value_for_key_or ~default:"" custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
    }
     : disconnect_custom_key_store_request)
 
 let disable_key_rotation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path }
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
     : disable_key_rotation_request)
 
 let disable_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path } : disable_key_request)
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
+    : disable_key_request)
 
 let describe_key_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1788,7 +1808,7 @@ let describe_key_request_of_yojson tree path =
   ({
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : describe_key_request)
 
@@ -1883,7 +1903,8 @@ let custom_key_stores_list_of_yojson tree path =
 let describe_custom_key_stores_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      custom_key_stores =
        option_of_yojson
@@ -1933,10 +1954,11 @@ let derive_shared_secret_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key nullable_boolean_type_of_yojson "DryRun") _list path;
      grant_tokens =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
-     public_key = value_for_key public_key_type_of_yojson "PublicKey" _list path;
+     public_key =
+       value_for_key_or ~default:Stdlib.Bytes.empty public_key_type_of_yojson "PublicKey" _list path;
      key_agreement_algorithm =
        value_for_key key_agreement_algorithm_spec_of_yojson "KeyAgreementAlgorithm" _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : derive_shared_secret_request)
 
@@ -1958,7 +1980,7 @@ let delete_imported_key_material_request_of_yojson tree path =
   ({
      key_material_id =
        option_of_yojson (value_for_key backing_key_id_type_of_yojson "KeyMaterialId") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : delete_imported_key_material_request)
 
@@ -1975,13 +1997,13 @@ let delete_custom_key_store_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      custom_key_store_id =
-       value_for_key custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
+       value_for_key_or ~default:"" custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
    }
     : delete_custom_key_store_request)
 
 let delete_alias_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ alias_name = value_for_key alias_name_type_of_yojson "AliasName" _list path }
+  ({ alias_name = value_for_key_or ~default:"" alias_name_type_of_yojson "AliasName" _list path }
     : delete_alias_request)
 
 let decrypt_response_of_yojson tree path =
@@ -2086,12 +2108,13 @@ let create_grant_request_of_yojson tree path =
        option_of_yojson (value_for_key grant_token_list_of_yojson "GrantTokens") _list path;
      constraints =
        option_of_yojson (value_for_key grant_constraints_of_yojson "Constraints") _list path;
-     operations = value_for_key grant_operation_list_of_yojson "Operations" _list path;
+     operations =
+       value_for_key_or ~default:[] grant_operation_list_of_yojson "Operations" _list path;
      retiring_principal =
        option_of_yojson (value_for_key principal_id_type_of_yojson "RetiringPrincipal") _list path;
      grantee_principal =
        option_of_yojson (value_for_key principal_id_type_of_yojson "GranteePrincipal") _list path;
-     key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
+     key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path;
    }
     : create_grant_request)
 
@@ -2161,7 +2184,8 @@ let create_custom_key_store_request_of_yojson tree path =
          (value_for_key cloud_hsm_cluster_id_type_of_yojson "CloudHsmClusterId")
          _list path;
      custom_key_store_name =
-       value_for_key custom_key_store_name_type_of_yojson "CustomKeyStoreName" _list path;
+       value_for_key_or ~default:"" custom_key_store_name_type_of_yojson "CustomKeyStoreName" _list
+         path;
    }
     : create_custom_key_store_request)
 
@@ -2173,8 +2197,8 @@ let invalid_alias_name_exception_of_yojson tree path =
 let create_alias_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_key_id = value_for_key key_id_type_of_yojson "TargetKeyId" _list path;
-     alias_name = value_for_key alias_name_type_of_yojson "AliasName" _list path;
+     target_key_id = value_for_key_or ~default:"" key_id_type_of_yojson "TargetKeyId" _list path;
+     alias_name = value_for_key_or ~default:"" alias_name_type_of_yojson "AliasName" _list path;
    }
     : create_alias_request)
 
@@ -2186,7 +2210,7 @@ let connect_custom_key_store_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      custom_key_store_id =
-       value_for_key custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
+       value_for_key_or ~default:"" custom_key_store_id_type_of_yojson "CustomKeyStoreId" _list path;
    }
     : connect_custom_key_store_request)
 
@@ -2197,5 +2221,5 @@ let cancel_key_deletion_response_of_yojson tree path =
 
 let cancel_key_deletion_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_id = value_for_key key_id_type_of_yojson "KeyId" _list path }
+  ({ key_id = value_for_key_or ~default:"" key_id_type_of_yojson "KeyId" _list path }
     : cancel_key_deletion_request)

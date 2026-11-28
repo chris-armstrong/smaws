@@ -19,7 +19,7 @@ let upload_id_of_yojson = string_of_yojson
 
 let upload_entity_definitions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ upload_id = value_for_key upload_id_of_yojson "uploadId" _list path }
+  ({ upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path }
     : upload_entity_definitions_response)
 
 let definition_language_of_yojson (tree : t) path =
@@ -35,7 +35,7 @@ let definition_text_of_yojson = string_of_yojson
 let definition_document_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     text = value_for_key definition_text_of_yojson "text" _list path;
+     text = value_for_key_or ~default:"" definition_text_of_yojson "text" _list path;
      language = value_for_key definition_language_of_yojson "language" _list path;
    }
     : definition_document)
@@ -103,7 +103,7 @@ let update_system_template_request_of_yojson tree path =
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
      definition = value_for_key definition_document_of_yojson "definition" _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : update_system_template_request)
 
@@ -136,7 +136,7 @@ let update_flow_template_request_of_yojson tree path =
      compatible_namespace_version =
        option_of_yojson (value_for_key version_of_yojson "compatibleNamespaceVersion") _list path;
      definition = value_for_key definition_document_of_yojson "definition" _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : update_flow_template_request)
 
@@ -151,8 +151,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -252,8 +252,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -262,8 +262,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -287,7 +287,7 @@ let system_template_filter_values_of_yojson tree path =
 let system_template_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key system_template_filter_values_of_yojson "value" _list path;
+     value = value_for_key_or ~default:[] system_template_filter_values_of_yojson "value" _list path;
      name = value_for_key system_template_filter_name_of_yojson "name" _list path;
    }
     : system_template_filter)
@@ -348,7 +348,7 @@ let metrics_configuration_of_yojson tree path =
      metric_rule_role_arn =
        option_of_yojson (value_for_key role_arn_of_yojson "metricRuleRoleArn") _list path;
      cloud_metric_enabled =
-       option_of_yojson (value_for_key enabled_of_yojson "cloudMetricEnabled") _list path;
+       Some (value_for_key_or ~default:false enabled_of_yojson "cloudMetricEnabled" _list path);
    }
     : metrics_configuration)
 
@@ -409,7 +409,7 @@ let search_things_request_of_yojson tree path =
        option_of_yojson (value_for_key version_of_yojson "namespaceVersion") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     entity_id = value_for_key urn_of_yojson "entityId" _list path;
+     entity_id = value_for_key_or ~default:"" urn_of_yojson "entityId" _list path;
    }
     : search_things_request)
 
@@ -480,7 +480,7 @@ let flow_template_filter_values_of_yojson tree path =
 let flow_template_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key flow_template_filter_values_of_yojson "value" _list path;
+     value = value_for_key_or ~default:[] flow_template_filter_values_of_yojson "value" _list path;
      name = value_for_key flow_template_filter_name_of_yojson "name" _list path;
    }
     : flow_template_filter)
@@ -545,7 +545,7 @@ let search_flow_executions_request_of_yojson tree path =
      start_time = option_of_yojson (value_for_key timestamp_of_yojson "startTime") _list path;
      flow_execution_id =
        option_of_yojson (value_for_key flow_execution_id_of_yojson "flowExecutionId") _list path;
-     system_instance_id = value_for_key urn_of_yojson "systemInstanceId" _list path;
+     system_instance_id = value_for_key_or ~default:"" urn_of_yojson "systemInstanceId" _list path;
    }
     : search_flow_executions_request)
 
@@ -625,7 +625,7 @@ let search_entities_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      filters = option_of_yojson (value_for_key entity_filters_of_yojson "filters") _list path;
-     entity_types = value_for_key entity_types_of_yojson "entityTypes" _list path;
+     entity_types = value_for_key_or ~default:[] entity_types_of_yojson "entityTypes" _list path;
    }
     : search_entities_request)
 
@@ -663,7 +663,7 @@ let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
    }
     : list_tags_for_resource_request)
@@ -729,7 +729,8 @@ let list_flow_execution_messages_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     flow_execution_id = value_for_key flow_execution_id_of_yojson "flowExecutionId" _list path;
+     flow_execution_id =
+       value_for_key_or ~default:"" flow_execution_id_of_yojson "flowExecutionId" _list path;
    }
     : list_flow_execution_messages_request)
 
@@ -741,7 +742,10 @@ let limit_exceeded_exception_of_yojson tree path =
 let get_upload_status_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     created_date = value_for_key timestamp_of_yojson "createdDate" _list path;
+     created_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "createdDate" _list path;
      failure_reason =
        option_of_yojson (value_for_key string_list_of_yojson "failureReason") _list path;
      namespace_version =
@@ -750,13 +754,13 @@ let get_upload_status_response_of_yojson tree path =
        option_of_yojson (value_for_key namespace_name_of_yojson "namespaceName") _list path;
      namespace_arn = option_of_yojson (value_for_key arn_of_yojson "namespaceArn") _list path;
      upload_status = value_for_key upload_status_of_yojson "uploadStatus" _list path;
-     upload_id = value_for_key upload_id_of_yojson "uploadId" _list path;
+     upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path;
    }
     : get_upload_status_response)
 
 let get_upload_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ upload_id = value_for_key upload_id_of_yojson "uploadId" _list path }
+  ({ upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path }
     : get_upload_status_request)
 
 let get_system_template_revisions_response_of_yojson tree path =
@@ -773,7 +777,7 @@ let get_system_template_revisions_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : get_system_template_revisions_request)
 
@@ -792,7 +796,7 @@ let get_system_template_request_of_yojson tree path =
   ({
      revision_number =
        option_of_yojson (value_for_key version_of_yojson "revisionNumber") _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : get_system_template_request)
 
@@ -808,7 +812,8 @@ let get_system_instance_response_of_yojson tree path =
 
 let get_system_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key urn_of_yojson "id" _list path } : get_system_instance_request)
+  ({ id = value_for_key_or ~default:"" urn_of_yojson "id" _list path }
+    : get_system_instance_request)
 
 let get_namespace_deletion_status_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -844,7 +849,7 @@ let get_flow_template_revisions_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : get_flow_template_revisions_request)
 
@@ -872,7 +877,7 @@ let get_flow_template_request_of_yojson tree path =
   ({
      revision_number =
        option_of_yojson (value_for_key version_of_yojson "revisionNumber") _list path;
-     id = value_for_key urn_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" urn_of_yojson "id" _list path;
    }
     : get_flow_template_request)
 
@@ -889,7 +894,7 @@ let get_entities_request_of_yojson tree path =
   ({
      namespace_version =
        option_of_yojson (value_for_key version_of_yojson "namespaceVersion") _list path;
-     ids = value_for_key urns_of_yojson "ids" _list path;
+     ids = value_for_key_or ~default:[] urns_of_yojson "ids" _list path;
    }
     : get_entities_request)
 
@@ -901,7 +906,7 @@ let dissociate_entity_from_thing_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      entity_type = value_for_key entity_type_of_yojson "entityType" _list path;
-     thing_name = value_for_key thing_name_of_yojson "thingName" _list path;
+     thing_name = value_for_key_or ~default:"" thing_name_of_yojson "thingName" _list path;
    }
     : dissociate_entity_from_thing_request)
 
@@ -934,7 +939,8 @@ let deprecate_system_template_response_of_yojson tree path =
 
 let deprecate_system_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key urn_of_yojson "id" _list path } : deprecate_system_template_request)
+  ({ id = value_for_key_or ~default:"" urn_of_yojson "id" _list path }
+    : deprecate_system_template_request)
 
 let deprecate_flow_template_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -942,7 +948,8 @@ let deprecate_flow_template_response_of_yojson tree path =
 
 let deprecate_flow_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key urn_of_yojson "id" _list path } : deprecate_flow_template_request)
+  ({ id = value_for_key_or ~default:"" urn_of_yojson "id" _list path }
+    : deprecate_flow_template_request)
 
 let greengrass_deployment_id_of_yojson = string_of_yojson
 
@@ -953,7 +960,22 @@ let deploy_system_instance_response_of_yojson tree path =
        option_of_yojson
          (value_for_key greengrass_deployment_id_of_yojson "greengrassDeploymentId")
          _list path;
-     summary = value_for_key system_instance_summary_of_yojson "summary" _list path;
+     summary =
+       value_for_key_or
+         ~default:
+           ({
+              greengrass_group_version_id = None;
+              greengrass_group_id = None;
+              updated_at = None;
+              created_at = None;
+              greengrass_group_name = None;
+              target = None;
+              status = None;
+              arn = None;
+              id = None;
+            }
+             : system_instance_summary)
+         system_instance_summary_of_yojson "summary" _list path;
    }
     : deploy_system_instance_response)
 
@@ -968,7 +990,8 @@ let delete_system_template_response_of_yojson tree path =
 
 let delete_system_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key urn_of_yojson "id" _list path } : delete_system_template_request)
+  ({ id = value_for_key_or ~default:"" urn_of_yojson "id" _list path }
+    : delete_system_template_request)
 
 let delete_system_instance_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -998,7 +1021,8 @@ let delete_flow_template_response_of_yojson tree path =
 
 let delete_flow_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key urn_of_yojson "id" _list path } : delete_flow_template_request)
+  ({ id = value_for_key_or ~default:"" urn_of_yojson "id" _list path }
+    : delete_flow_template_request)
 
 let create_system_template_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1069,7 +1093,7 @@ let associate_entity_to_thing_request_of_yojson tree path =
   ({
      namespace_version =
        option_of_yojson (value_for_key version_of_yojson "namespaceVersion") _list path;
-     entity_id = value_for_key urn_of_yojson "entityId" _list path;
-     thing_name = value_for_key thing_name_of_yojson "thingName" _list path;
+     entity_id = value_for_key_or ~default:"" urn_of_yojson "entityId" _list path;
+     thing_name = value_for_key_or ~default:"" thing_name_of_yojson "thingName" _list path;
    }
     : associate_entity_to_thing_request)

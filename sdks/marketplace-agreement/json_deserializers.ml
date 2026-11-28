@@ -158,8 +158,8 @@ let validation_exception_reason_of_yojson (tree : t) path =
 let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     message = value_for_key bounded_string_of_yojson "message" _list path;
-     name = value_for_key bounded_string_of_yojson "name" _list path;
+     message = value_for_key_or ~default:"" bounded_string_of_yojson "message" _list path;
+     name = value_for_key_or ~default:"" bounded_string_of_yojson "name" _list path;
    }
     : validation_exception_field)
 
@@ -232,7 +232,7 @@ let purchase_order_of_yojson tree path =
      agreement_id = option_of_yojson (value_for_key resource_id_of_yojson "agreementId") _list path;
      charge_revision =
        option_of_yojson (value_for_key charge_revision_of_yojson "chargeRevision") _list path;
-     charge_id = value_for_key resource_id_of_yojson "chargeId" _list path;
+     charge_id = value_for_key_or ~default:"" resource_id_of_yojson "chargeId" _list path;
    }
     : purchase_order)
 
@@ -240,7 +240,10 @@ let purchase_orders_of_yojson tree path = list_of_yojson purchase_order_of_yojso
 
 let update_purchase_orders_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ purchase_orders = value_for_key purchase_orders_of_yojson "purchaseOrders" _list path }
+  ({
+     purchase_orders =
+       value_for_key_or ~default:[] purchase_orders_of_yojson "purchaseOrders" _list path;
+   }
     : update_purchase_orders_input)
 
 let throttling_exception_of_yojson tree path =
@@ -342,7 +345,10 @@ let tax_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tax_estimation =
-       option_of_yojson (value_for_key tax_estimation_of_yojson "taxEstimation") _list path;
+       Some
+         (value_for_key_or
+            ~default:(DISABLED : tax_estimation)
+            tax_estimation_of_yojson "taxEstimation" _list path);
    }
     : tax_configuration)
 
@@ -453,10 +459,11 @@ let send_agreement_payment_request_input_of_yojson tree path =
          (value_for_key payment_request_description_of_yojson "description")
          _list path;
      charge_amount =
-       value_for_key positive_amount_upto8_decimals_of_yojson "chargeAmount" _list path;
-     name = value_for_key payment_request_name_of_yojson "name" _list path;
-     term_id = value_for_key term_id_of_yojson "termId" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "chargeAmount" _list
+         path;
+     name = value_for_key_or ~default:"" payment_request_name_of_yojson "name" _list path;
+     term_id = value_for_key_or ~default:"" term_id_of_yojson "termId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
    }
     : send_agreement_payment_request_input)
@@ -530,7 +537,7 @@ let send_agreement_cancellation_request_input_of_yojson tree path =
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      reason_code =
        value_for_key agreement_cancellation_request_reason_code_of_yojson "reasonCode" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : send_agreement_cancellation_request_input)
 
@@ -683,8 +690,9 @@ let schedule_list_of_yojson tree path = list_of_yojson schedule_item_of_yojson t
 let dimension_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     dimension_value = value_for_key zero_value_integer_of_yojson "dimensionValue" _list path;
-     dimension_key = value_for_key bounded_string_of_yojson "dimensionKey" _list path;
+     dimension_value =
+       value_for_key_or ~default:0 zero_value_integer_of_yojson "dimensionValue" _list path;
+     dimension_key = value_for_key_or ~default:"" bounded_string_of_yojson "dimensionKey" _list path;
    }
     : dimension)
 
@@ -693,8 +701,9 @@ let dimension_list_of_yojson tree path = list_of_yojson dimension_of_yojson tree
 let configurable_upfront_pricing_term_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     dimensions = value_for_key dimension_list_of_yojson "dimensions" _list path;
-     selector_value = value_for_key bounded_string_of_yojson "selectorValue" _list path;
+     dimensions = value_for_key_or ~default:[] dimension_list_of_yojson "dimensions" _list path;
+     selector_value =
+       value_for_key_or ~default:"" bounded_string_of_yojson "selectorValue" _list path;
    }
     : configurable_upfront_pricing_term_configuration)
 
@@ -702,7 +711,10 @@ let boolean__of_yojson = bool_of_yojson
 
 let renewal_term_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enable_auto_renew = value_for_key boolean__of_yojson "enableAutoRenew" _list path }
+  ({
+     enable_auto_renew =
+       value_for_key_or ~default:false boolean__of_yojson "enableAutoRenew" _list path;
+   }
     : renewal_term_configuration)
 
 let requested_term_configuration_of_yojson (tree : t) path =
@@ -726,7 +738,7 @@ let requested_term_of_yojson tree path =
        option_of_yojson
          (value_for_key requested_term_configuration_of_yojson "configuration")
          _list path;
-     id = value_for_key term_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" term_id_of_yojson "id" _list path;
    }
     : requested_term)
 
@@ -790,8 +802,9 @@ let reject_agreement_payment_request_input_of_yojson tree path =
        option_of_yojson
          (value_for_key payment_request_rejection_reason_of_yojson "rejectionReason")
          _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
-     payment_request_id = value_for_key payment_request_id_of_yojson "paymentRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
+     payment_request_id =
+       value_for_key_or ~default:"" payment_request_id_of_yojson "paymentRequestId" _list path;
    }
     : reject_agreement_payment_request_input)
 
@@ -832,12 +845,12 @@ let reject_agreement_cancellation_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rejection_reason =
-       value_for_key agreement_cancellation_request_rejection_reason_of_yojson "rejectionReason"
-         _list path;
+       value_for_key_or ~default:"" agreement_cancellation_request_rejection_reason_of_yojson
+         "rejectionReason" _list path;
      agreement_cancellation_request_id =
-       value_for_key agreement_cancellation_request_id_of_yojson "agreementCancellationRequestId"
-         _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" agreement_cancellation_request_id_of_yojson
+         "agreementCancellationRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : reject_agreement_cancellation_request_input)
 
@@ -931,18 +944,28 @@ let billing_adjustment_status_of_yojson (tree : t) path =
 let billing_adjustment_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
-     agreement_type = value_for_key agreement_type_of_yojson "agreementType" _list path;
-     updated_at = value_for_key timestamp_of_yojson "updatedAt" _list path;
-     created_at = value_for_key timestamp_of_yojson "createdAt" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
+     agreement_type =
+       value_for_key_or ~default:"" agreement_type_of_yojson "agreementType" _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "updatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "createdAt" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
      status = value_for_key billing_adjustment_status_of_yojson "status" _list path;
-     currency_code = value_for_key currency_code_of_yojson "currencyCode" _list path;
+     currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
-       value_for_key positive_amount_upto8_decimals_of_yojson "adjustmentAmount" _list path;
-     original_invoice_id = value_for_key invoice_id_of_yojson "originalInvoiceId" _list path;
+       value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"
+         _list path;
+     original_invoice_id =
+       value_for_key_or ~default:"" invoice_id_of_yojson "originalInvoiceId" _list path;
      billing_adjustment_request_id =
-       value_for_key billing_adjustment_request_id_of_yojson "billingAdjustmentRequestId" _list path;
+       value_for_key_or ~default:"" billing_adjustment_request_id_of_yojson
+         "billingAdjustmentRequestId" _list path;
    }
     : billing_adjustment_summary)
 
@@ -952,7 +975,8 @@ let billing_adjustment_summary_list_of_yojson tree path =
 let list_billing_adjustment_requests_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     items = value_for_key billing_adjustment_summary_list_of_yojson "items" _list path;
+     items =
+       value_for_key_or ~default:[] billing_adjustment_summary_list_of_yojson "items" _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : list_billing_adjustment_requests_output)
@@ -977,7 +1001,7 @@ let list_billing_adjustment_requests_input_of_yojson tree path =
 let list_agreement_payment_requests_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     items = value_for_key payment_request_summary_list_of_yojson "items" _list path;
+     items = value_for_key_or ~default:[] payment_request_summary_list_of_yojson "items" _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : list_agreement_payment_requests_output)
@@ -992,7 +1016,7 @@ let list_agreement_payment_requests_input_of_yojson tree path =
      catalog = option_of_yojson (value_for_key catalog_of_yojson "catalog") _list path;
      agreement_type =
        option_of_yojson (value_for_key agreement_type_of_yojson "agreementType") _list path;
-     party_type = value_for_key party_type_of_yojson "partyType" _list path;
+     party_type = value_for_key_or ~default:"" party_type_of_yojson "partyType" _list path;
    }
     : list_agreement_payment_requests_input)
 
@@ -1000,9 +1024,11 @@ let invoice_billing_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      year =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "year" _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "year"
+         _list path;
      month =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "month" _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "month"
+         _list path;
    }
     : invoice_billing_period)
 
@@ -1082,7 +1108,7 @@ let list_agreement_invoice_line_items_input_of_yojson tree path =
      invoice_type = option_of_yojson (value_for_key invoice_type_of_yojson "invoiceType") _list path;
      invoice_id = option_of_yojson (value_for_key resource_id_of_yojson "invoiceId") _list path;
      group_by = value_for_key line_item_group_by_of_yojson "groupBy" _list path;
-     agreement_id = value_for_key resource_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path;
    }
     : list_agreement_invoice_line_items_input)
 
@@ -1178,7 +1204,7 @@ let list_agreement_cancellation_requests_input_of_yojson tree path =
          (value_for_key agreement_cancellation_request_status_of_yojson "status")
          _list path;
      agreement_id = option_of_yojson (value_for_key agreement_id_of_yojson "agreementId") _list path;
-     party_type = value_for_key party_type_of_yojson "partyType" _list path;
+     party_type = value_for_key_or ~default:"" party_type_of_yojson "partyType" _list path;
    }
     : list_agreement_cancellation_requests_input)
 
@@ -1240,9 +1266,9 @@ let grant_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_quantity =
-       option_of_yojson
-         (value_for_key positive_integer_with_default_value_one_of_yojson "maxQuantity")
-         _list path;
+       Some
+         (value_for_key_or ~default:1 positive_integer_with_default_value_one_of_yojson
+            "maxQuantity" _list path);
      dimension_key =
        option_of_yojson (value_for_key bounded_string_of_yojson "dimensionKey") _list path;
    }
@@ -1270,26 +1296,35 @@ let billing_adjustment_status_message_of_yojson = string_of_yojson
 let get_billing_adjustment_request_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     updated_at = value_for_key timestamp_of_yojson "updatedAt" _list path;
-     created_at = value_for_key timestamp_of_yojson "createdAt" _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "updatedAt" _list path;
+     created_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "createdAt" _list path;
      status_message =
        option_of_yojson
          (value_for_key billing_adjustment_status_message_of_yojson "statusMessage")
          _list path;
      status = value_for_key billing_adjustment_status_of_yojson "status" _list path;
-     currency_code = value_for_key currency_code_of_yojson "currencyCode" _list path;
+     currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
-       value_for_key positive_amount_upto8_decimals_of_yojson "adjustmentAmount" _list path;
-     original_invoice_id = value_for_key invoice_id_of_yojson "originalInvoiceId" _list path;
+       value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"
+         _list path;
+     original_invoice_id =
+       value_for_key_or ~default:"" invoice_id_of_yojson "originalInvoiceId" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
      adjustment_reason_code =
        value_for_key billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
      billing_adjustment_request_id =
-       value_for_key billing_adjustment_request_id_of_yojson "billingAdjustmentRequestId" _list path;
+       value_for_key_or ~default:"" billing_adjustment_request_id_of_yojson
+         "billingAdjustmentRequestId" _list path;
    }
     : get_billing_adjustment_request_output)
 
@@ -1297,8 +1332,9 @@ let get_billing_adjustment_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      billing_adjustment_request_id =
-       value_for_key billing_adjustment_request_id_of_yojson "billingAdjustmentRequestId" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" billing_adjustment_request_id_of_yojson
+         "billingAdjustmentRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : get_billing_adjustment_request_input)
 
@@ -1412,7 +1448,7 @@ let get_agreement_terms_input_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     agreement_id = value_for_key resource_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path;
    }
     : get_agreement_terms_input)
 
@@ -1455,8 +1491,9 @@ let get_agreement_payment_request_output_of_yojson tree path =
 let get_agreement_payment_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
-     payment_request_id = value_for_key payment_request_id_of_yojson "paymentRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
+     payment_request_id =
+       value_for_key_or ~default:"" payment_request_id_of_yojson "paymentRequestId" _list path;
    }
     : get_agreement_payment_request_input)
 
@@ -1531,7 +1568,7 @@ let get_agreement_entitlements_input_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     agreement_id = value_for_key resource_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path;
    }
     : get_agreement_entitlements_input)
 
@@ -1567,10 +1604,10 @@ let get_agreement_cancellation_request_output_of_yojson tree path =
 let get_agreement_cancellation_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
      agreement_cancellation_request_id =
-       value_for_key agreement_cancellation_request_id_of_yojson "agreementCancellationRequestId"
-         _list path;
+       value_for_key_or ~default:"" agreement_cancellation_request_id_of_yojson
+         "agreementCancellationRequestId" _list path;
    }
     : get_agreement_cancellation_request_input)
 
@@ -1631,7 +1668,7 @@ let describe_agreement_output_of_yojson tree path =
 
 let describe_agreement_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ agreement_id = value_for_key resource_id_of_yojson "agreementId" _list path }
+  ({ agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path }
     : describe_agreement_input)
 
 let agreement_request_id_of_yojson = string_of_yojson
@@ -1683,7 +1720,8 @@ let create_agreement_request_input_of_yojson tree path =
          _list path;
      source_agreement_identifier =
        option_of_yojson (value_for_key resource_id_of_yojson "sourceAgreementIdentifier") _list path;
-     requested_terms = value_for_key requested_term_list_of_yojson "requestedTerms" _list path;
+     requested_terms =
+       value_for_key_or ~default:[] requested_term_list_of_yojson "requestedTerms" _list path;
      intent = value_for_key intent_of_yojson "intent" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
    }
@@ -1715,8 +1753,9 @@ let cancel_agreement_payment_request_output_of_yojson tree path =
 let cancel_agreement_payment_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
-     payment_request_id = value_for_key payment_request_id_of_yojson "paymentRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
+     payment_request_id =
+       value_for_key_or ~default:"" payment_request_id_of_yojson "paymentRequestId" _list path;
    }
     : cancel_agreement_payment_request_input)
 
@@ -1726,7 +1765,7 @@ let cancel_agreement_output_of_yojson tree path =
 
 let cancel_agreement_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ agreement_id = value_for_key resource_id_of_yojson "agreementId" _list path }
+  ({ agreement_id = value_for_key_or ~default:"" resource_id_of_yojson "agreementId" _list path }
     : cancel_agreement_input)
 
 let cancel_agreement_cancellation_request_output_of_yojson tree path =
@@ -1764,12 +1803,12 @@ let cancel_agreement_cancellation_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cancellation_reason =
-       value_for_key agreement_cancellation_request_cancellation_reason_of_yojson
+       value_for_key_or ~default:"" agreement_cancellation_request_cancellation_reason_of_yojson
          "cancellationReason" _list path;
      agreement_cancellation_request_id =
-       value_for_key agreement_cancellation_request_id_of_yojson "agreementCancellationRequestId"
-         _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" agreement_cancellation_request_id_of_yojson
+         "agreementCancellationRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : cancel_agreement_cancellation_request_input)
 
@@ -1790,9 +1829,10 @@ let billing_adjustment_description_of_yojson = string_of_yojson
 let batch_create_billing_adjustment_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
      billing_adjustment_request_id =
-       value_for_key billing_adjustment_request_id_of_yojson "billingAdjustmentRequestId" _list path;
+       value_for_key_or ~default:"" billing_adjustment_request_id_of_yojson
+         "billingAdjustmentRequestId" _list path;
    }
     : batch_create_billing_adjustment_item)
 
@@ -1802,9 +1842,10 @@ let batch_create_billing_adjustment_item_list_of_yojson tree path =
 let batch_create_billing_adjustment_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
      code = value_for_key billing_adjustment_error_code_of_yojson "code" _list path;
    }
     : batch_create_billing_adjustment_error)
@@ -1815,26 +1856,32 @@ let batch_create_billing_adjustment_error_list_of_yojson tree path =
 let batch_create_billing_adjustment_request_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     errors = value_for_key batch_create_billing_adjustment_error_list_of_yojson "errors" _list path;
-     items = value_for_key batch_create_billing_adjustment_item_list_of_yojson "items" _list path;
+     errors =
+       value_for_key_or ~default:[] batch_create_billing_adjustment_error_list_of_yojson "errors"
+         _list path;
+     items =
+       value_for_key_or ~default:[] batch_create_billing_adjustment_item_list_of_yojson "items"
+         _list path;
    }
     : batch_create_billing_adjustment_request_output)
 
 let batch_create_billing_adjustment_request_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
      description =
        option_of_yojson
          (value_for_key billing_adjustment_description_of_yojson "description")
          _list path;
      adjustment_reason_code =
        value_for_key billing_adjustment_reason_code_of_yojson "adjustmentReasonCode" _list path;
-     currency_code = value_for_key currency_code_of_yojson "currencyCode" _list path;
+     currency_code = value_for_key_or ~default:"" currency_code_of_yojson "currencyCode" _list path;
      adjustment_amount =
-       value_for_key positive_amount_upto8_decimals_of_yojson "adjustmentAmount" _list path;
-     original_invoice_id = value_for_key invoice_id_of_yojson "originalInvoiceId" _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" positive_amount_upto8_decimals_of_yojson "adjustmentAmount"
+         _list path;
+     original_invoice_id =
+       value_for_key_or ~default:"" invoice_id_of_yojson "originalInvoiceId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : batch_create_billing_adjustment_request_entry)
 
@@ -1845,7 +1892,7 @@ let batch_create_billing_adjustment_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      billing_adjustment_request_entries =
-       value_for_key batch_create_billing_adjustment_request_entry_list_of_yojson
+       value_for_key_or ~default:[] batch_create_billing_adjustment_request_entry_list_of_yojson
          "billingAdjustmentRequestEntries" _list path;
    }
     : batch_create_billing_adjustment_request_input)
@@ -1863,7 +1910,7 @@ let accept_agreement_request_input_of_yojson tree path =
      purchase_orders =
        option_of_yojson (value_for_key purchase_orders_of_yojson "purchaseOrders") _list path;
      agreement_request_id =
-       value_for_key agreement_request_id_of_yojson "agreementRequestId" _list path;
+       value_for_key_or ~default:"" agreement_request_id_of_yojson "agreementRequestId" _list path;
    }
     : accept_agreement_request_input)
 
@@ -1905,8 +1952,9 @@ let accept_agreement_payment_request_input_of_yojson tree path =
        option_of_yojson
          (value_for_key purchase_order_reference_of_yojson "purchaseOrderReference")
          _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
-     payment_request_id = value_for_key payment_request_id_of_yojson "paymentRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
+     payment_request_id =
+       value_for_key_or ~default:"" payment_request_id_of_yojson "paymentRequestId" _list path;
    }
     : accept_agreement_payment_request_input)
 
@@ -1939,8 +1987,8 @@ let accept_agreement_cancellation_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      agreement_cancellation_request_id =
-       value_for_key agreement_cancellation_request_id_of_yojson "agreementCancellationRequestId"
-         _list path;
-     agreement_id = value_for_key agreement_id_of_yojson "agreementId" _list path;
+       value_for_key_or ~default:"" agreement_cancellation_request_id_of_yojson
+         "agreementCancellationRequestId" _list path;
+     agreement_id = value_for_key_or ~default:"" agreement_id_of_yojson "agreementId" _list path;
    }
     : accept_agreement_cancellation_request_input)

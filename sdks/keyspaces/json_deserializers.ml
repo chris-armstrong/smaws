@@ -28,11 +28,11 @@ let warm_throughput_specification_summary_of_yojson tree path =
   ({
      status = value_for_key warm_throughput_status_of_yojson "status" _list path;
      write_units_per_second =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "writeUnitsPerSecond"
-         _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "writeUnitsPerSecond" _list path;
      read_units_per_second =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "readUnitsPerSecond"
-         _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
+         "readUnitsPerSecond" _list path;
    }
     : warm_throughput_specification_summary)
 
@@ -75,7 +75,8 @@ let ar_n_of_yojson = string_of_yojson
 
 let update_table_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path } : update_table_response)
+  ({ resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path }
+    : update_table_response)
 
 let keyspace_name_of_yojson = string_of_yojson
 let table_name_of_yojson = string_of_yojson
@@ -84,8 +85,8 @@ let generic_string_of_yojson = string_of_yojson
 let column_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key generic_string_of_yojson "type" _list path;
-     name = value_for_key generic_string_of_yojson "name" _list path;
+     type_ = value_for_key_or ~default:"" generic_string_of_yojson "type" _list path;
+     name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path;
    }
     : column_definition)
 
@@ -182,13 +183,13 @@ let double_object_of_yojson = double_of_yojson
 let target_tracking_scaling_policy_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_value = value_for_key double_object_of_yojson "targetValue" _list path;
+     target_value = value_for_key_or ~default:0. double_object_of_yojson "targetValue" _list path;
      scale_out_cooldown =
-       option_of_yojson (value_for_key integer_object_of_yojson "scaleOutCooldown") _list path;
+       Some (value_for_key_or ~default:0 integer_object_of_yojson "scaleOutCooldown" _list path);
      scale_in_cooldown =
-       option_of_yojson (value_for_key integer_object_of_yojson "scaleInCooldown") _list path;
+       Some (value_for_key_or ~default:0 integer_object_of_yojson "scaleInCooldown" _list path);
      disable_scale_in =
-       option_of_yojson (value_for_key boolean_object_of_yojson "disableScaleIn") _list path;
+       Some (value_for_key_or ~default:false boolean_object_of_yojson "disableScaleIn" _list path);
    }
     : target_tracking_scaling_policy_configuration)
 
@@ -213,7 +214,8 @@ let auto_scaling_settings_of_yojson tree path =
      minimum_units =
        option_of_yojson (value_for_key capacity_units_of_yojson "minimumUnits") _list path;
      auto_scaling_disabled =
-       option_of_yojson (value_for_key boolean_object_of_yojson "autoScalingDisabled") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_object_of_yojson "autoScalingDisabled" _list path);
    }
     : auto_scaling_settings)
 
@@ -240,7 +242,7 @@ let replica_specification_of_yojson tree path =
          _list path;
      read_capacity_units =
        option_of_yojson (value_for_key capacity_units_of_yojson "readCapacityUnits") _list path;
-     region = value_for_key region_of_yojson "region" _list path;
+     region = value_for_key_or ~default:"" region_of_yojson "region" _list path;
    }
     : replica_specification)
 
@@ -264,8 +266,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -331,8 +333,8 @@ let update_table_request_of_yojson tree path =
          _list path;
      add_columns =
        option_of_yojson (value_for_key column_definition_list_of_yojson "addColumns") _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : update_table_request)
 
@@ -389,7 +391,7 @@ let access_denied_exception_of_yojson tree path =
 
 let update_keyspace_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path }
     : update_keyspace_response)
 
 let region_list_of_yojson tree path = list_of_yojson region_of_yojson tree path
@@ -411,7 +413,7 @@ let update_keyspace_request_of_yojson tree path =
          _list path;
      replication_specification =
        value_for_key replication_specification_of_yojson "replicationSpecification" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : update_keyspace_request)
 
@@ -422,8 +424,8 @@ let untag_resource_response_of_yojson tree path =
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -449,8 +451,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -459,9 +461,9 @@ let tables_replication_progress_of_yojson = string_of_yojson
 let table_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : table_summary)
 
@@ -486,7 +488,8 @@ let stream_arn_of_yojson = string_of_yojson
 
 let static_column_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key generic_string_of_yojson "name" _list path } : static_column)
+  ({ name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path }
+    : static_column)
 
 let static_column_list_of_yojson tree path = list_of_yojson static_column_of_yojson tree path
 
@@ -501,7 +504,8 @@ let sort_order_of_yojson (tree : t) path =
 
 let partition_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key generic_string_of_yojson "name" _list path } : partition_key)
+  ({ name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path }
+    : partition_key)
 
 let partition_key_list_of_yojson tree path = list_of_yojson partition_key_of_yojson tree path
 
@@ -509,7 +513,7 @@ let clustering_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      order_by = value_for_key sort_order_of_yojson "orderBy" _list path;
-     name = value_for_key generic_string_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path;
    }
     : clustering_key)
 
@@ -522,14 +526,18 @@ let schema_definition_of_yojson tree path =
        option_of_yojson (value_for_key static_column_list_of_yojson "staticColumns") _list path;
      clustering_keys =
        option_of_yojson (value_for_key clustering_key_list_of_yojson "clusteringKeys") _list path;
-     partition_keys = value_for_key partition_key_list_of_yojson "partitionKeys" _list path;
-     all_columns = value_for_key column_definition_list_of_yojson "allColumns" _list path;
+     partition_keys =
+       value_for_key_or ~default:[] partition_key_list_of_yojson "partitionKeys" _list path;
+     all_columns =
+       value_for_key_or ~default:[] column_definition_list_of_yojson "allColumns" _list path;
    }
     : schema_definition)
 
 let restore_table_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ restored_table_ar_n = value_for_key ar_n_of_yojson "restoredTableARN" _list path }
+  ({
+     restored_table_ar_n = value_for_key_or ~default:"" ar_n_of_yojson "restoredTableARN" _list path;
+   }
     : restore_table_response)
 
 let restore_table_request_of_yojson tree path =
@@ -558,10 +566,14 @@ let restore_table_request_of_yojson tree path =
          _list path;
      restore_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "restoreTimestamp") _list path;
-     target_table_name = value_for_key table_name_of_yojson "targetTableName" _list path;
-     target_keyspace_name = value_for_key keyspace_name_of_yojson "targetKeyspaceName" _list path;
-     source_table_name = value_for_key table_name_of_yojson "sourceTableName" _list path;
-     source_keyspace_name = value_for_key keyspace_name_of_yojson "sourceKeyspaceName" _list path;
+     target_table_name =
+       value_for_key_or ~default:"" table_name_of_yojson "targetTableName" _list path;
+     target_keyspace_name =
+       value_for_key_or ~default:"" keyspace_name_of_yojson "targetKeyspaceName" _list path;
+     source_table_name =
+       value_for_key_or ~default:"" table_name_of_yojson "sourceTableName" _list path;
+     source_keyspace_name =
+       value_for_key_or ~default:"" keyspace_name_of_yojson "sourceKeyspaceName" _list path;
    }
     : restore_table_request)
 
@@ -584,7 +596,7 @@ let replication_group_status_of_yojson tree path =
          (value_for_key tables_replication_progress_of_yojson "tablesReplicationProgress")
          _list path;
      keyspace_status = value_for_key keyspace_status_of_yojson "keyspaceStatus" _list path;
-     region = value_for_key region_of_yojson "region" _list path;
+     region = value_for_key_or ~default:"" region_of_yojson "region" _list path;
    }
     : replication_group_status)
 
@@ -655,7 +667,7 @@ let max_results_of_yojson = int_of_yojson
 let list_types_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     types = value_for_key type_name_list_of_yojson "types" _list path;
+     types = value_for_key_or ~default:[] type_name_list_of_yojson "types" _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : list_types_response)
@@ -663,7 +675,7 @@ let list_types_response_of_yojson tree path =
 let list_types_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
@@ -682,7 +694,7 @@ let list_tags_for_resource_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -697,7 +709,7 @@ let list_tables_response_of_yojson tree path =
 let list_tables_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
@@ -709,8 +721,8 @@ let keyspace_summary_of_yojson tree path =
      replication_regions =
        option_of_yojson (value_for_key region_list_of_yojson "replicationRegions") _list path;
      replication_strategy = value_for_key rs_of_yojson "replicationStrategy" _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : keyspace_summary)
 
@@ -719,7 +731,7 @@ let keyspace_summary_list_of_yojson tree path = list_of_yojson keyspace_summary_
 let list_keyspaces_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     keyspaces = value_for_key keyspace_summary_list_of_yojson "keyspaces" _list path;
+     keyspaces = value_for_key_or ~default:[] keyspace_summary_list_of_yojson "keyspaces" _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
     : list_keyspaces_response)
@@ -735,8 +747,8 @@ let list_keyspaces_request_of_yojson tree path =
 let field_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = value_for_key generic_string_of_yojson "type" _list path;
-     name = value_for_key generic_string_of_yojson "name" _list path;
+     type_ = value_for_key_or ~default:"" generic_string_of_yojson "type" _list path;
+     name = value_for_key_or ~default:"" generic_string_of_yojson "name" _list path;
    }
     : field_definition)
 
@@ -746,9 +758,9 @@ let depth_of_yojson = int_of_yojson
 let get_type_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     keyspace_arn = value_for_key ar_n_of_yojson "keyspaceArn" _list path;
+     keyspace_arn = value_for_key_or ~default:"" ar_n_of_yojson "keyspaceArn" _list path;
      max_nesting_depth =
-       option_of_yojson (value_for_key depth_of_yojson "maxNestingDepth") _list path;
+       Some (value_for_key_or ~default:0 depth_of_yojson "maxNestingDepth" _list path);
      direct_parent_types =
        option_of_yojson (value_for_key type_name_list_of_yojson "directParentTypes") _list path;
      direct_referring_tables =
@@ -758,16 +770,16 @@ let get_type_response_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_of_yojson "lastModifiedTimestamp") _list path;
      field_definitions =
        option_of_yojson (value_for_key field_list_of_yojson "fieldDefinitions") _list path;
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_type_response)
 
 let get_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_type_request)
 
@@ -782,17 +794,17 @@ let get_table_auto_scaling_settings_response_of_yojson tree path =
        option_of_yojson
          (value_for_key auto_scaling_specification_of_yojson "autoScalingSpecification")
          _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_table_auto_scaling_settings_response)
 
 let get_table_auto_scaling_settings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_table_auto_scaling_settings_request)
 
@@ -800,7 +812,8 @@ let comment_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : comment)
 
@@ -857,17 +870,17 @@ let get_table_response_of_yojson tree path =
      status = option_of_yojson (value_for_key table_status_of_yojson "status") _list path;
      creation_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "creationTimestamp") _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_table_response)
 
 let get_table_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_table_request)
 
@@ -881,29 +894,31 @@ let get_keyspace_response_of_yojson tree path =
      replication_regions =
        option_of_yojson (value_for_key region_list_of_yojson "replicationRegions") _list path;
      replication_strategy = value_for_key rs_of_yojson "replicationStrategy" _list path;
-     resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : get_keyspace_response)
 
 let get_keyspace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path }
+  ({
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
+   }
     : get_keyspace_request)
 
 let delete_type_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_arn = value_for_key ar_n_of_yojson "keyspaceArn" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_arn = value_for_key_or ~default:"" ar_n_of_yojson "keyspaceArn" _list path;
    }
     : delete_type_response)
 
 let delete_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : delete_type_request)
 
@@ -914,8 +929,8 @@ let delete_table_response_of_yojson tree path =
 let delete_table_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : delete_table_request)
 
@@ -925,29 +940,33 @@ let delete_keyspace_response_of_yojson tree path =
 
 let delete_keyspace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path }
+  ({
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
+   }
     : delete_keyspace_request)
 
 let create_type_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_arn = value_for_key ar_n_of_yojson "keyspaceArn" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_arn = value_for_key_or ~default:"" ar_n_of_yojson "keyspaceArn" _list path;
    }
     : create_type_response)
 
 let create_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     field_definitions = value_for_key field_list_of_yojson "fieldDefinitions" _list path;
-     type_name = value_for_key type_name_of_yojson "typeName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     field_definitions =
+       value_for_key_or ~default:[] field_list_of_yojson "fieldDefinitions" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "typeName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : create_type_request)
 
 let create_table_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path } : create_table_response)
+  ({ resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path }
+    : create_table_response)
 
 let create_table_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -989,15 +1008,20 @@ let create_table_request_of_yojson tree path =
          (value_for_key capacity_specification_of_yojson "capacitySpecification")
          _list path;
      comment = option_of_yojson (value_for_key comment_of_yojson "comment") _list path;
-     schema_definition = value_for_key schema_definition_of_yojson "schemaDefinition" _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     schema_definition =
+       value_for_key_or
+         ~default:
+           ({ static_columns = None; clustering_keys = None; partition_keys = []; all_columns = [] }
+             : schema_definition)
+         schema_definition_of_yojson "schemaDefinition" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : create_table_request)
 
 let create_keyspace_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key ar_n_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" ar_n_of_yojson "resourceArn" _list path }
     : create_keyspace_response)
 
 let create_keyspace_request_of_yojson tree path =
@@ -1008,6 +1032,6 @@ let create_keyspace_request_of_yojson tree path =
          (value_for_key replication_specification_of_yojson "replicationSpecification")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
    }
     : create_keyspace_request)

@@ -12,8 +12,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -79,7 +80,7 @@ let service_list_of_yojson tree path = list_of_yojson service_of_yojson tree pat
 let destination_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     services = value_for_key service_list_of_yojson "services" _list path;
+     services = value_for_key_or ~default:[] service_list_of_yojson "services" _list path;
      thing_name = option_of_yojson (value_for_key thing_name_of_yojson "thingName") _list path;
    }
     : destination_config)
@@ -101,8 +102,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -141,8 +142,9 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -177,7 +179,7 @@ let rotate_tunnel_access_token_request_of_yojson tree path =
      destination_config =
        option_of_yojson (value_for_key destination_config_of_yojson "destinationConfig") _list path;
      client_mode = value_for_key client_mode_of_yojson "clientMode" _list path;
-     tunnel_id = value_for_key tunnel_id_of_yojson "tunnelId" _list path;
+     tunnel_id = value_for_key_or ~default:"" tunnel_id_of_yojson "tunnelId" _list path;
    }
     : rotate_tunnel_access_token_request)
 
@@ -240,7 +242,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_name_of_yojson "resourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "resourceArn" _list path;
+   }
     : list_tags_for_resource_request)
 
 let describe_tunnel_response_of_yojson tree path =
@@ -250,7 +255,7 @@ let describe_tunnel_response_of_yojson tree path =
 
 let describe_tunnel_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ tunnel_id = value_for_key tunnel_id_of_yojson "tunnelId" _list path }
+  ({ tunnel_id = value_for_key_or ~default:"" tunnel_id_of_yojson "tunnelId" _list path }
     : describe_tunnel_request)
 
 let close_tunnel_response_of_yojson tree path =
@@ -263,6 +268,6 @@ let close_tunnel_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delete = option_of_yojson (value_for_key delete_flag_of_yojson "delete") _list path;
-     tunnel_id = value_for_key tunnel_id_of_yojson "tunnelId" _list path;
+     tunnel_id = value_for_key_or ~default:"" tunnel_id_of_yojson "tunnelId" _list path;
    }
     : close_tunnel_request)

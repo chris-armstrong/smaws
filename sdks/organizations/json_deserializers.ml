@@ -78,8 +78,8 @@ let update_responsibility_transfer_response_of_yojson tree path =
 let update_responsibility_transfer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = value_for_key responsibility_transfer_name_of_yojson "Name" _list path;
-     id = value_for_key responsibility_transfer_id_of_yojson "Id" _list path;
+     name = value_for_key_or ~default:"" responsibility_transfer_name_of_yojson "Name" _list path;
+     id = value_for_key_or ~default:"" responsibility_transfer_id_of_yojson "Id" _list path;
    }
     : update_responsibility_transfer_request)
 
@@ -293,7 +293,7 @@ let policy_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      aws_managed =
-       option_of_yojson (value_for_key aws_managed_policy_of_yojson "AwsManaged") _list path;
+       Some (value_for_key_or ~default:false aws_managed_policy_of_yojson "AwsManaged" _list path);
      type_ = option_of_yojson (value_for_key policy_type_of_yojson "Type") _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "Description") _list path;
@@ -326,7 +326,7 @@ let update_policy_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key policy_name_of_yojson "Name") _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
    }
     : update_policy_request)
 
@@ -385,7 +385,8 @@ let update_organizational_unit_request_of_yojson tree path =
   ({
      name = option_of_yojson (value_for_key organizational_unit_name_of_yojson "Name") _list path;
      organizational_unit_id =
-       value_for_key organizational_unit_id_of_yojson "OrganizationalUnitId" _list path;
+       value_for_key_or ~default:"" organizational_unit_id_of_yojson "OrganizationalUnitId" _list
+         path;
    }
     : update_organizational_unit_request)
 
@@ -406,8 +407,9 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_keys_of_yojson "TagKeys" _list path;
-     resource_id = value_for_key taggable_resource_id_of_yojson "ResourceId" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "TagKeys" _list path;
+     resource_id =
+       value_for_key_or ~default:"" taggable_resource_id_of_yojson "ResourceId" _list path;
    }
     : untag_resource_request)
 
@@ -430,7 +432,7 @@ let terminate_responsibility_transfer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_timestamp = option_of_yojson (value_for_key timestamp_of_yojson "EndTimestamp") _list path;
-     id = value_for_key responsibility_transfer_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" responsibility_transfer_id_of_yojson "Id" _list path;
    }
     : terminate_responsibility_transfer_request)
 
@@ -460,8 +462,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -470,8 +472,9 @@ let tags_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tags_of_yojson "Tags" _list path;
-     resource_id = value_for_key taggable_resource_id_of_yojson "ResourceId" _list path;
+     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
+     resource_id =
+       value_for_key_or ~default:"" taggable_resource_id_of_yojson "ResourceId" _list path;
    }
     : tag_resource_request)
 
@@ -559,7 +562,7 @@ let resource_policy_of_yojson tree path =
 
 let remove_account_from_organization_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ account_id = value_for_key account_id_of_yojson "AccountId" _list path }
+  ({ account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path }
     : remove_account_from_organization_request)
 
 let master_cannot_leave_organization_exception_of_yojson tree path =
@@ -575,8 +578,9 @@ let account_not_found_exception_of_yojson tree path =
 let register_delegated_administrator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     service_principal = value_for_key service_principal_of_yojson "ServicePrincipal" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     service_principal =
+       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : register_delegated_administrator_request)
 
@@ -597,7 +601,7 @@ let put_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     content = value_for_key resource_policy_content_of_yojson "Content" _list path;
+     content = value_for_key_or ~default:"" resource_policy_content_of_yojson "Content" _list path;
    }
     : put_resource_policy_request)
 
@@ -722,9 +726,10 @@ let next_token_of_yojson = string_of_yojson
 let move_account_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     destination_parent_id = value_for_key parent_id_of_yojson "DestinationParentId" _list path;
-     source_parent_id = value_for_key parent_id_of_yojson "SourceParentId" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     destination_parent_id =
+       value_for_key_or ~default:"" parent_id_of_yojson "DestinationParentId" _list path;
+     source_parent_id = value_for_key_or ~default:"" parent_id_of_yojson "SourceParentId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : move_account_request)
 
@@ -753,7 +758,7 @@ let list_targets_for_policy_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
    }
     : list_targets_for_policy_request)
 
@@ -769,7 +774,8 @@ let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     resource_id = value_for_key taggable_resource_id_of_yojson "ResourceId" _list path;
+     resource_id =
+       value_for_key_or ~default:"" taggable_resource_id_of_yojson "ResourceId" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -820,7 +826,7 @@ let list_policies_for_target_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      filter = value_for_key policy_type_of_yojson "Filter" _list path;
-     target_id = value_for_key policy_target_id_of_yojson "TargetId" _list path;
+     target_id = value_for_key_or ~default:"" policy_target_id_of_yojson "TargetId" _list path;
    }
     : list_policies_for_target_request)
 
@@ -839,7 +845,7 @@ let list_parents_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     child_id = value_for_key child_id_of_yojson "ChildId" _list path;
+     child_id = value_for_key_or ~default:"" child_id_of_yojson "ChildId" _list path;
    }
     : list_parents_request)
 
@@ -884,7 +890,7 @@ let list_organizational_units_for_parent_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     parent_id = value_for_key parent_id_of_yojson "ParentId" _list path;
+     parent_id = value_for_key_or ~default:"" parent_id_of_yojson "ParentId" _list path;
    }
     : list_organizational_units_for_parent_request)
 
@@ -926,7 +932,7 @@ let handshake_party_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key handshake_party_type_of_yojson "Type" _list path;
-     id = value_for_key handshake_party_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" handshake_party_id_of_yojson "Id" _list path;
    }
     : handshake_party)
 
@@ -1116,7 +1122,7 @@ let list_effective_policy_validation_errors_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      policy_type = value_for_key effective_policy_type_of_yojson "PolicyType" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : list_effective_policy_validation_errors_request)
 
@@ -1151,7 +1157,7 @@ let list_delegated_services_for_account_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : list_delegated_services_for_account_request)
 
@@ -1352,7 +1358,7 @@ let list_children_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      child_type = value_for_key child_type_of_yojson "ChildType" _list path;
-     parent_id = value_for_key parent_id_of_yojson "ParentId" _list path;
+     parent_id = value_for_key_or ~default:"" parent_id_of_yojson "ParentId" _list path;
    }
     : list_children_request)
 
@@ -1423,7 +1429,7 @@ let list_accounts_for_parent_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     parent_id = value_for_key parent_id_of_yojson "ParentId" _list path;
+     parent_id = value_for_key_or ~default:"" parent_id_of_yojson "ParentId" _list path;
    }
     : list_accounts_for_parent_request)
 
@@ -1469,8 +1475,12 @@ let invite_organization_to_transfer_responsibility_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     source_name = value_for_key responsibility_transfer_name_of_yojson "SourceName" _list path;
-     start_timestamp = value_for_key timestamp_of_yojson "StartTimestamp" _list path;
+     source_name =
+       value_for_key_or ~default:"" responsibility_transfer_name_of_yojson "SourceName" _list path;
+     start_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "StartTimestamp" _list path;
      notes = option_of_yojson (value_for_key handshake_notes_of_yojson "Notes") _list path;
      target = value_for_key handshake_party_of_yojson "Target" _list path;
      type_ = value_for_key responsibility_transfer_type_of_yojson "Type" _list path;
@@ -1579,7 +1589,7 @@ let enable_policy_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
-     root_id = value_for_key root_id_of_yojson "RootId" _list path;
+     root_id = value_for_key_or ~default:"" root_id_of_yojson "RootId" _list path;
    }
     : enable_policy_type_request)
 
@@ -1594,7 +1604,10 @@ let enable_all_features_request_of_yojson tree path =
 
 let enable_aws_service_access_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_principal = value_for_key service_principal_of_yojson "ServicePrincipal" _list path }
+  ({
+     service_principal =
+       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
+   }
     : enable_aws_service_access_request)
 
 let effective_policy_of_yojson tree path =
@@ -1624,20 +1637,23 @@ let disable_policy_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      policy_type = value_for_key policy_type_of_yojson "PolicyType" _list path;
-     root_id = value_for_key root_id_of_yojson "RootId" _list path;
+     root_id = value_for_key_or ~default:"" root_id_of_yojson "RootId" _list path;
    }
     : disable_policy_type_request)
 
 let disable_aws_service_access_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_principal = value_for_key service_principal_of_yojson "ServicePrincipal" _list path }
+  ({
+     service_principal =
+       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
+   }
     : disable_aws_service_access_request)
 
 let detach_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_id = value_for_key policy_target_id_of_yojson "TargetId" _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
+     target_id = value_for_key_or ~default:"" policy_target_id_of_yojson "TargetId" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
    }
     : detach_policy_request)
 
@@ -1653,7 +1669,7 @@ let describe_responsibility_transfer_response_of_yojson tree path =
 
 let describe_responsibility_transfer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key responsibility_transfer_id_of_yojson "Id" _list path }
+  ({ id = value_for_key_or ~default:"" responsibility_transfer_id_of_yojson "Id" _list path }
     : describe_responsibility_transfer_request)
 
 let describe_resource_policy_response_of_yojson tree path =
@@ -1671,7 +1687,7 @@ let describe_policy_response_of_yojson tree path =
 
 let describe_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path }
+  ({ policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path }
     : describe_policy_request)
 
 let describe_organizational_unit_response_of_yojson tree path =
@@ -1688,7 +1704,8 @@ let describe_organizational_unit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      organizational_unit_id =
-       value_for_key organizational_unit_id_of_yojson "OrganizationalUnitId" _list path;
+       value_for_key_or ~default:"" organizational_unit_id_of_yojson "OrganizationalUnitId" _list
+         path;
    }
     : describe_organizational_unit_request)
 
@@ -1707,7 +1724,7 @@ let describe_handshake_response_of_yojson tree path =
 
 let describe_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ handshake_id = value_for_key handshake_id_of_yojson "HandshakeId" _list path }
+  ({ handshake_id = value_for_key_or ~default:"" handshake_id_of_yojson "HandshakeId" _list path }
     : describe_handshake_request)
 
 let describe_effective_policy_response_of_yojson tree path =
@@ -1740,7 +1757,8 @@ let describe_create_account_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      create_account_request_id =
-       value_for_key create_account_request_id_of_yojson "CreateAccountRequestId" _list path;
+       value_for_key_or ~default:"" create_account_request_id_of_yojson "CreateAccountRequestId"
+         _list path;
    }
     : describe_create_account_status_request)
 
@@ -1756,26 +1774,29 @@ let describe_account_response_of_yojson tree path =
 
 let describe_account_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ account_id = value_for_key account_id_of_yojson "AccountId" _list path }
+  ({ account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path }
     : describe_account_request)
 
 let deregister_delegated_administrator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     service_principal = value_for_key service_principal_of_yojson "ServicePrincipal" _list path;
-     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     service_principal =
+       value_for_key_or ~default:"" service_principal_of_yojson "ServicePrincipal" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
    }
     : deregister_delegated_administrator_request)
 
 let delete_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path } : delete_policy_request)
+  ({ policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path }
+    : delete_policy_request)
 
 let delete_organizational_unit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      organizational_unit_id =
-       value_for_key organizational_unit_id_of_yojson "OrganizationalUnitId" _list path;
+       value_for_key_or ~default:"" organizational_unit_id_of_yojson "OrganizationalUnitId" _list
+         path;
    }
     : delete_organizational_unit_request)
 
@@ -1786,7 +1807,7 @@ let decline_handshake_response_of_yojson tree path =
 
 let decline_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ handshake_id = value_for_key handshake_id_of_yojson "HandshakeId" _list path }
+  ({ handshake_id = value_for_key_or ~default:"" handshake_id_of_yojson "HandshakeId" _list path }
     : decline_handshake_request)
 
 let create_policy_response_of_yojson tree path =
@@ -1799,9 +1820,10 @@ let create_policy_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      type_ = value_for_key policy_type_of_yojson "Type" _list path;
-     name = value_for_key policy_name_of_yojson "Name" _list path;
-     description = value_for_key policy_description_of_yojson "Description" _list path;
-     content = value_for_key policy_content_of_yojson "Content" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "Name" _list path;
+     description =
+       value_for_key_or ~default:"" policy_description_of_yojson "Description" _list path;
+     content = value_for_key_or ~default:"" policy_content_of_yojson "Content" _list path;
    }
     : create_policy_request)
 
@@ -1819,8 +1841,8 @@ let create_organizational_unit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     name = value_for_key organizational_unit_name_of_yojson "Name" _list path;
-     parent_id = value_for_key parent_id_of_yojson "ParentId" _list path;
+     name = value_for_key_or ~default:"" organizational_unit_name_of_yojson "Name" _list path;
+     parent_id = value_for_key_or ~default:"" parent_id_of_yojson "ParentId" _list path;
    }
     : create_organizational_unit_request)
 
@@ -1887,8 +1909,9 @@ let create_gov_cloud_account_request_of_yojson tree path =
          (value_for_key iam_user_access_to_billing_of_yojson "IamUserAccessToBilling")
          _list path;
      role_name = option_of_yojson (value_for_key role_name_of_yojson "RoleName") _list path;
-     account_name = value_for_key create_account_name_of_yojson "AccountName" _list path;
-     email = value_for_key email_of_yojson "Email" _list path;
+     account_name =
+       value_for_key_or ~default:"" create_account_name_of_yojson "AccountName" _list path;
+     email = value_for_key_or ~default:"" email_of_yojson "Email" _list path;
    }
     : create_gov_cloud_account_request)
 
@@ -1911,8 +1934,9 @@ let create_account_request_of_yojson tree path =
          (value_for_key iam_user_access_to_billing_of_yojson "IamUserAccessToBilling")
          _list path;
      role_name = option_of_yojson (value_for_key role_name_of_yojson "RoleName") _list path;
-     account_name = value_for_key create_account_name_of_yojson "AccountName" _list path;
-     email = value_for_key email_of_yojson "Email" _list path;
+     account_name =
+       value_for_key_or ~default:"" create_account_name_of_yojson "AccountName" _list path;
+     email = value_for_key_or ~default:"" email_of_yojson "Email" _list path;
    }
     : create_account_request)
 
@@ -1923,7 +1947,7 @@ let conflict_exception_of_yojson tree path =
 
 let close_account_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ account_id = value_for_key account_id_of_yojson "AccountId" _list path }
+  ({ account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path }
     : close_account_request)
 
 let account_already_closed_exception_of_yojson tree path =
@@ -1938,14 +1962,14 @@ let cancel_handshake_response_of_yojson tree path =
 
 let cancel_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ handshake_id = value_for_key handshake_id_of_yojson "HandshakeId" _list path }
+  ({ handshake_id = value_for_key_or ~default:"" handshake_id_of_yojson "HandshakeId" _list path }
     : cancel_handshake_request)
 
 let attach_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_id = value_for_key policy_target_id_of_yojson "TargetId" _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
+     target_id = value_for_key_or ~default:"" policy_target_id_of_yojson "TargetId" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
    }
     : attach_policy_request)
 
@@ -1956,5 +1980,5 @@ let accept_handshake_response_of_yojson tree path =
 
 let accept_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ handshake_id = value_for_key handshake_id_of_yojson "HandshakeId" _list path }
+  ({ handshake_id = value_for_key_or ~default:"" handshake_id_of_yojson "HandshakeId" _list path }
     : accept_handshake_request)

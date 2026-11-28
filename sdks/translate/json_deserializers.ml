@@ -57,11 +57,14 @@ let client_token_string_of_yojson = string_of_yojson
 let update_parallel_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_string_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" client_token_string_of_yojson "ClientToken" _list path;
      parallel_data_config =
-       value_for_key parallel_data_config_of_yojson "ParallelDataConfig" _list path;
+       value_for_key_or
+         ~default:({ format = None; s3_uri = None } : parallel_data_config)
+         parallel_data_config_of_yojson "ParallelDataConfig" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
     : update_parallel_data_request)
 
@@ -118,8 +121,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -192,7 +195,11 @@ let translated_document_content_of_yojson = blob_of_yojson
 
 let translated_document_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ content = value_for_key translated_document_content_of_yojson "Content" _list path }
+  ({
+     content =
+       value_for_key_or ~default:Stdlib.Bytes.empty translated_document_content_of_yojson "Content"
+         _list path;
+   }
     : translated_document)
 
 let term_of_yojson tree path =
@@ -226,10 +233,11 @@ let translate_text_response_of_yojson tree path =
          (value_for_key applied_terminology_list_of_yojson "AppliedTerminologies")
          _list path;
      target_language_code =
-       value_for_key language_code_string_of_yojson "TargetLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "TargetLanguageCode" _list path;
      source_language_code =
-       value_for_key language_code_string_of_yojson "SourceLanguageCode" _list path;
-     translated_text = value_for_key translated_text_string_of_yojson "TranslatedText" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "SourceLanguageCode" _list path;
+     translated_text =
+       value_for_key_or ~default:"" translated_text_string_of_yojson "TranslatedText" _list path;
    }
     : translate_text_response)
 
@@ -242,12 +250,12 @@ let translate_text_request_of_yojson tree path =
      settings =
        option_of_yojson (value_for_key translation_settings_of_yojson "Settings") _list path;
      target_language_code =
-       value_for_key language_code_string_of_yojson "TargetLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "TargetLanguageCode" _list path;
      source_language_code =
-       value_for_key language_code_string_of_yojson "SourceLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "SourceLanguageCode" _list path;
      terminology_names =
        option_of_yojson (value_for_key resource_name_list_of_yojson "TerminologyNames") _list path;
-     text = value_for_key bounded_length_string_of_yojson "Text" _list path;
+     text = value_for_key_or ~default:"" bounded_length_string_of_yojson "Text" _list path;
    }
     : translate_text_request)
 
@@ -282,11 +290,13 @@ let translate_document_response_of_yojson tree path =
          (value_for_key applied_terminology_list_of_yojson "AppliedTerminologies")
          _list path;
      target_language_code =
-       value_for_key language_code_string_of_yojson "TargetLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "TargetLanguageCode" _list path;
      source_language_code =
-       value_for_key language_code_string_of_yojson "SourceLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "SourceLanguageCode" _list path;
      translated_document =
-       value_for_key translated_document_of_yojson "TranslatedDocument" _list path;
+       value_for_key_or
+         ~default:({ content = Stdlib.Bytes.empty } : translated_document)
+         translated_document_of_yojson "TranslatedDocument" _list path;
    }
     : translate_document_response)
 
@@ -296,8 +306,9 @@ let content_type_of_yojson = string_of_yojson
 let document_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     content_type = value_for_key content_type_of_yojson "ContentType" _list path;
-     content = value_for_key document_content_of_yojson "Content" _list path;
+     content_type = value_for_key_or ~default:"" content_type_of_yojson "ContentType" _list path;
+     content =
+       value_for_key_or ~default:Stdlib.Bytes.empty document_content_of_yojson "Content" _list path;
    }
     : document)
 
@@ -307,12 +318,15 @@ let translate_document_request_of_yojson tree path =
      settings =
        option_of_yojson (value_for_key translation_settings_of_yojson "Settings") _list path;
      target_language_code =
-       value_for_key language_code_string_of_yojson "TargetLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "TargetLanguageCode" _list path;
      source_language_code =
-       value_for_key language_code_string_of_yojson "SourceLanguageCode" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "SourceLanguageCode" _list path;
      terminology_names =
        option_of_yojson (value_for_key resource_name_list_of_yojson "TerminologyNames") _list path;
-     document = value_for_key document_of_yojson "Document" _list path;
+     document =
+       value_for_key_or
+         ~default:({ content_type = ""; content = Stdlib.Bytes.empty } : document)
+         document_of_yojson "Document" _list path;
    }
     : translate_document_request)
 
@@ -361,8 +375,8 @@ let target_language_code_string_list_of_yojson tree path =
 let input_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     content_type = value_for_key content_type_of_yojson "ContentType" _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     content_type = value_for_key_or ~default:"" content_type_of_yojson "ContentType" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : input_data_config)
 
@@ -379,7 +393,7 @@ let encryption_key_i_d_of_yojson = string_of_yojson
 let encryption_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key encryption_key_i_d_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" encryption_key_i_d_of_yojson "Id" _list path;
      type_ = value_for_key encryption_key_type_of_yojson "Type" _list path;
    }
     : encryption_key)
@@ -389,7 +403,7 @@ let output_data_config_of_yojson tree path =
   ({
      encryption_key =
        option_of_yojson (value_for_key encryption_key_of_yojson "EncryptionKey") _list path;
-     s3_uri = value_for_key s3_uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key_or ~default:"" s3_uri_of_yojson "S3Uri" _list path;
    }
     : output_data_config)
 
@@ -509,8 +523,8 @@ let terminology_file_of_yojson = blob_of_yojson
 let terminology_data_location_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     location = value_for_key string__of_yojson "Location" _list path;
-     repository_type = value_for_key string__of_yojson "RepositoryType" _list path;
+     location = value_for_key_or ~default:"" string__of_yojson "Location" _list path;
+     repository_type = value_for_key_or ~default:"" string__of_yojson "RepositoryType" _list path;
    }
     : terminology_data_location)
 
@@ -520,7 +534,8 @@ let terminology_data_of_yojson tree path =
      directionality =
        option_of_yojson (value_for_key directionality_of_yojson "Directionality") _list path;
      format = value_for_key terminology_data_format_of_yojson "Format" _list path;
-     file = value_for_key terminology_file_of_yojson "File" _list path;
+     file =
+       value_for_key_or ~default:Stdlib.Bytes.empty terminology_file_of_yojson "File" _list path;
    }
     : terminology_data)
 
@@ -533,8 +548,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -543,8 +558,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -558,7 +573,7 @@ let stop_text_translation_job_response_of_yojson tree path =
 
 let stop_text_translation_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : stop_text_translation_job_request)
 
 let start_text_translation_job_response_of_yojson tree path =
@@ -574,18 +589,27 @@ let start_text_translation_job_request_of_yojson tree path =
   ({
      settings =
        option_of_yojson (value_for_key translation_settings_of_yojson "Settings") _list path;
-     client_token = value_for_key client_token_string_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" client_token_string_of_yojson "ClientToken" _list path;
      parallel_data_names =
        option_of_yojson (value_for_key resource_name_list_of_yojson "ParallelDataNames") _list path;
      terminology_names =
        option_of_yojson (value_for_key resource_name_list_of_yojson "TerminologyNames") _list path;
      target_language_codes =
-       value_for_key target_language_code_string_list_of_yojson "TargetLanguageCodes" _list path;
+       value_for_key_or ~default:[] target_language_code_string_list_of_yojson "TargetLanguageCodes"
+         _list path;
      source_language_code =
-       value_for_key language_code_string_of_yojson "SourceLanguageCode" _list path;
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
-     output_data_config = value_for_key output_data_config_of_yojson "OutputDataConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or ~default:"" language_code_string_of_yojson "SourceLanguageCode" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "DataAccessRoleArn" _list path;
+     output_data_config =
+       value_for_key_or
+         ~default:({ encryption_key = None; s3_uri = "" } : output_data_config)
+         output_data_config_of_yojson "OutputDataConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:({ content_type = ""; s3_uri = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
      job_name = option_of_yojson (value_for_key job_name_of_yojson "JobName") _list path;
    }
     : start_text_translation_job_request)
@@ -642,8 +666,8 @@ let parallel_data_properties_list_of_yojson tree path =
 let parallel_data_data_location_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     location = value_for_key string__of_yojson "Location" _list path;
-     repository_type = value_for_key string__of_yojson "RepositoryType" _list path;
+     location = value_for_key_or ~default:"" string__of_yojson "Location" _list path;
+     repository_type = value_for_key_or ~default:"" string__of_yojson "RepositoryType" _list path;
    }
     : parallel_data_data_location)
 
@@ -715,7 +739,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_parallel_data_response_of_yojson tree path =
@@ -741,8 +765,10 @@ let list_parallel_data_request_of_yojson tree path =
 let language_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     language_code = value_for_key language_code_string_of_yojson "LanguageCode" _list path;
-     language_name = value_for_key localized_name_string_of_yojson "LanguageName" _list path;
+     language_code =
+       value_for_key_or ~default:"" language_code_string_of_yojson "LanguageCode" _list path;
+     language_name =
+       value_for_key_or ~default:"" localized_name_string_of_yojson "LanguageName" _list path;
    }
     : language)
 
@@ -813,7 +839,7 @@ let import_terminology_request_of_yojson tree path =
      terminology_data = value_for_key terminology_data_of_yojson "TerminologyData" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      merge_strategy = value_for_key merge_strategy_of_yojson "MergeStrategy" _list path;
-     name = value_for_key resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
     : import_terminology_request)
 
@@ -842,7 +868,7 @@ let get_terminology_request_of_yojson tree path =
        option_of_yojson
          (value_for_key terminology_data_format_of_yojson "TerminologyDataFormat")
          _list path;
-     name = value_for_key resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
     : get_terminology_request)
 
@@ -871,7 +897,8 @@ let get_parallel_data_response_of_yojson tree path =
 
 let get_parallel_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key resource_name_of_yojson "Name" _list path } : get_parallel_data_request)
+  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path }
+    : get_parallel_data_request)
 
 let describe_text_translation_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -885,12 +912,13 @@ let describe_text_translation_job_response_of_yojson tree path =
 
 let describe_text_translation_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
     : describe_text_translation_job_request)
 
 let delete_terminology_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key resource_name_of_yojson "Name" _list path } : delete_terminology_request)
+  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path }
+    : delete_terminology_request)
 
 let delete_parallel_data_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -902,7 +930,7 @@ let delete_parallel_data_response_of_yojson tree path =
 
 let delete_parallel_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key resource_name_of_yojson "Name" _list path }
+  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path }
     : delete_parallel_data_request)
 
 let create_parallel_data_response_of_yojson tree path =
@@ -917,12 +945,15 @@ let create_parallel_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = value_for_key client_token_string_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" client_token_string_of_yojson "ClientToken" _list path;
      encryption_key =
        option_of_yojson (value_for_key encryption_key_of_yojson "EncryptionKey") _list path;
      parallel_data_config =
-       value_for_key parallel_data_config_of_yojson "ParallelDataConfig" _list path;
+       value_for_key_or
+         ~default:({ format = None; s3_uri = None } : parallel_data_config)
+         parallel_data_config_of_yojson "ParallelDataConfig" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
    }
     : create_parallel_data_request)

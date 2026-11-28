@@ -45,9 +45,8 @@ let verify_sms_sandbox_phone_number_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     one_time_password =
-       Smaws_Lib.Xml.Parse.required "OneTimePassword" (( ! ) r_one_time_password) i;
-     phone_number = Smaws_Lib.Xml.Parse.required "PhoneNumber" (( ! ) r_phone_number) i;
+     one_time_password = Stdlib.Option.value (( ! ) r_one_time_password) ~default:"";
+     phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"";
    }
     : verify_sms_sandbox_phone_number_input)
 
@@ -66,8 +65,8 @@ let verification_exception_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i;
+     status = Stdlib.Option.value (( ! ) r_status) ~default:"";
+     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
    }
     : verification_exception)
 
@@ -129,7 +128,7 @@ let validation_exception_of_xml i =
           r_message :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i } : validation_exception)
+  ({ message = Stdlib.Option.value (( ! ) r_message) ~default:"" } : validation_exception)
 
 let user_error_exception_of_xml i =
   let r_message = ref None in
@@ -168,8 +167,8 @@ let untag_resource_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
-     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
+     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
+     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
    }
     : untag_resource_request)
 
@@ -224,9 +223,7 @@ let unsubscribe_input_of_xml i =
                  (fun i _ -> subscription_ar_n_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     subscription_arn = Smaws_Lib.Xml.Parse.required "SubscriptionArn" (( ! ) r_subscription_arn) i;
-   }
+  ({ subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"" }
     : unsubscribe_input)
 
 let not_found_exception_of_xml i =
@@ -311,8 +308,8 @@ let tag_of_xml i =
           r_key := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
-     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
+     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
+     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
    }
     : tag)
 
@@ -338,8 +335,8 @@ let tag_resource_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
-     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
+     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
    }
     : tag_resource_request)
 
@@ -469,8 +466,8 @@ let subscribe_input_of_xml i =
      return_subscription_arn = ( ! ) r_return_subscription_arn;
      attributes = ( ! ) r_attributes;
      endpoint = ( ! ) r_endpoint;
-     protocol = Smaws_Lib.Xml.Parse.required "Protocol" (( ! ) r_protocol) i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     protocol = Stdlib.Option.value (( ! ) r_protocol) ~default:"";
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : subscribe_input)
 
@@ -520,8 +517,8 @@ let set_topic_attributes_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      attribute_value = ( ! ) r_attribute_value;
-     attribute_name = Smaws_Lib.Xml.Parse.required "AttributeName" (( ! ) r_attribute_name) i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : set_topic_attributes_input)
 
@@ -553,8 +550,8 @@ let set_subscription_attributes_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      attribute_value = ( ! ) r_attribute_value;
-     attribute_name = Smaws_Lib.Xml.Parse.required "AttributeName" (( ! ) r_attribute_name) i;
-     subscription_arn = Smaws_Lib.Xml.Parse.required "SubscriptionArn" (( ! ) r_subscription_arn) i;
+     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
+     subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"";
    }
     : set_subscription_attributes_input)
 
@@ -591,8 +588,7 @@ let set_sms_attributes_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ attributes = Smaws_Lib.Xml.Parse.required "attributes" (( ! ) r_attributes) i }
-    : set_sms_attributes_input)
+  ({ attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[] } : set_sms_attributes_input)
 
 let set_platform_application_attributes_input_of_xml i =
   let r_attributes = ref None in
@@ -626,9 +622,8 @@ let set_platform_application_attributes_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     attributes = Smaws_Lib.Xml.Parse.required "Attributes" (( ! ) r_attributes) i;
-     platform_application_arn =
-       Smaws_Lib.Xml.Parse.required "PlatformApplicationArn" (( ! ) r_platform_application_arn) i;
+     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
+     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
    }
     : set_platform_application_attributes_input)
 
@@ -661,8 +656,8 @@ let set_endpoint_attributes_input_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     attributes = Smaws_Lib.Xml.Parse.required "Attributes" (( ! ) r_attributes) i;
-     endpoint_arn = Smaws_Lib.Xml.Parse.required "EndpointArn" (( ! ) r_endpoint_arn) i;
+     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
+     endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"";
    }
     : set_endpoint_attributes_input)
 
@@ -717,8 +712,8 @@ let remove_permission_input_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     label = Smaws_Lib.Xml.Parse.required "Label" (( ! ) r_label) i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     label = Stdlib.Option.value (( ! ) r_label) ~default:"";
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : remove_permission_input)
 
@@ -742,9 +737,8 @@ let put_data_protection_policy_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     data_protection_policy =
-       Smaws_Lib.Xml.Parse.required "DataProtectionPolicy" (( ! ) r_data_protection_policy) i;
-     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
+     data_protection_policy = Stdlib.Option.value (( ! ) r_data_protection_policy) ~default:"";
+     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
    }
     : put_data_protection_policy_input)
 
@@ -793,7 +787,7 @@ let message_attribute_value_of_xml i =
   ({
      binary_value = ( ! ) r_binary_value;
      string_value = ( ! ) r_string_value;
-     data_type = Smaws_Lib.Xml.Parse.required "DataType" (( ! ) r_data_type) i;
+     data_type = Stdlib.Option.value (( ! ) r_data_type) ~default:"";
    }
     : message_attribute_value)
 
@@ -892,7 +886,7 @@ let publish_input_of_xml i =
      message_attributes = ( ! ) r_message_attributes;
      message_structure = ( ! ) r_message_structure;
      subject = ( ! ) r_subject;
-     message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i;
+     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
      phone_number = ( ! ) r_phone_number;
      target_arn = ( ! ) r_target_arn;
      topic_arn = ( ! ) r_topic_arn;
@@ -946,10 +940,10 @@ let batch_result_error_entry_of_xml i =
           r_id := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Id" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     sender_fault = Smaws_Lib.Xml.Parse.required "SenderFault" (( ! ) r_sender_fault) i;
+     sender_fault = Stdlib.Option.value (( ! ) r_sender_fault) ~default:false;
      message = ( ! ) r_message;
-     code = Smaws_Lib.Xml.Parse.required "Code" (( ! ) r_code) i;
-     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
+     code = Stdlib.Option.value (( ! ) r_code) ~default:"";
+     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
    }
     : batch_result_error_entry)
 
@@ -1052,8 +1046,8 @@ let publish_batch_request_entry_of_xml i =
      message_attributes = ( ! ) r_message_attributes;
      message_structure = ( ! ) r_message_structure;
      subject = ( ! ) r_subject;
-     message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i;
-     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
+     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
+     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
    }
     : publish_batch_request_entry)
 
@@ -1082,10 +1076,8 @@ let publish_batch_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      publish_batch_request_entries =
-       Smaws_Lib.Xml.Parse.required "PublishBatchRequestEntries"
-         (( ! ) r_publish_batch_request_entries)
-         i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+       Stdlib.Option.value (( ! ) r_publish_batch_request_entries) ~default:[];
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : publish_batch_input)
 
@@ -1350,7 +1342,7 @@ let opt_in_phone_number_input_of_xml i =
                  (fun i _ -> phone_number_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Smaws_Lib.Xml.Parse.required "phoneNumber" (( ! ) r_phone_number) i }
+  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
     : opt_in_phone_number_input)
 
 let max_items_list_origination_numbers_of_xml i =
@@ -1414,7 +1406,7 @@ let list_tags_for_resource_request_of_xml i =
                  (fun i _ -> amazon_resource_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i }
+  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
     : list_tags_for_resource_request)
 
 let list_subscriptions_response_of_xml i =
@@ -1488,7 +1480,7 @@ let list_subscriptions_by_topic_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : list_subscriptions_by_topic_input)
 
@@ -1515,7 +1507,7 @@ let list_sms_sandbox_phone_numbers_result_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     phone_numbers = Smaws_Lib.Xml.Parse.required "PhoneNumbers" (( ! ) r_phone_numbers) i;
+     phone_numbers = Stdlib.Option.value (( ! ) r_phone_numbers) ~default:[];
    }
     : list_sms_sandbox_phone_numbers_result)
 
@@ -1712,8 +1704,7 @@ let list_endpoints_by_platform_application_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     platform_application_arn =
-       Smaws_Lib.Xml.Parse.required "PlatformApplicationArn" (( ! ) r_platform_application_arn) i;
+     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
    }
     : list_endpoints_by_platform_application_input)
 
@@ -1782,8 +1773,7 @@ let get_topic_attributes_input_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i }
-    : get_topic_attributes_input)
+  ({ topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"" } : get_topic_attributes_input)
 
 let get_subscription_attributes_response_of_xml i =
   let r_attributes = ref None in
@@ -1823,9 +1813,7 @@ let get_subscription_attributes_input_of_xml i =
                  (fun i _ -> subscription_ar_n_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     subscription_arn = Smaws_Lib.Xml.Parse.required "SubscriptionArn" (( ! ) r_subscription_arn) i;
-   }
+  ({ subscription_arn = Stdlib.Option.value (( ! ) r_subscription_arn) ~default:"" }
     : get_subscription_attributes_input)
 
 let get_sms_sandbox_account_status_result_of_xml i =
@@ -1837,7 +1825,7 @@ let get_sms_sandbox_account_status_result_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "IsInSandbox" (fun i _ -> boolean__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ is_in_sandbox = Smaws_Lib.Xml.Parse.required "IsInSandbox" (( ! ) r_is_in_sandbox) i }
+  ({ is_in_sandbox = Stdlib.Option.value (( ! ) r_is_in_sandbox) ~default:false }
     : get_sms_sandbox_account_status_result)
 
 let get_sms_sandbox_account_status_input_of_xml i = ()
@@ -1917,10 +1905,7 @@ let get_platform_application_attributes_input_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     platform_application_arn =
-       Smaws_Lib.Xml.Parse.required "PlatformApplicationArn" (( ! ) r_platform_application_arn) i;
-   }
+  ({ platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"" }
     : get_platform_application_attributes_input)
 
 let get_endpoint_attributes_response_of_xml i =
@@ -1957,7 +1942,7 @@ let get_endpoint_attributes_input_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ endpoint_arn = Smaws_Lib.Xml.Parse.required "EndpointArn" (( ! ) r_endpoint_arn) i }
+  ({ endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"" }
     : get_endpoint_attributes_input)
 
 let get_data_protection_policy_response_of_xml i =
@@ -1985,7 +1970,7 @@ let get_data_protection_policy_input_of_xml i =
                  (fun i _ -> topic_ar_n_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i }
+  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
     : get_data_protection_policy_input)
 
 let delete_topic_input_of_xml i =
@@ -1997,8 +1982,7 @@ let delete_topic_input_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i }
-    : delete_topic_input)
+  ({ topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"" } : delete_topic_input)
 
 let delete_sms_sandbox_phone_number_result_of_xml i = ()
 
@@ -2013,7 +1997,7 @@ let delete_sms_sandbox_phone_number_input_of_xml i =
                  (fun i _ -> phone_number_string_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Smaws_Lib.Xml.Parse.required "PhoneNumber" (( ! ) r_phone_number) i }
+  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
     : delete_sms_sandbox_phone_number_input)
 
 let delete_platform_application_input_of_xml i =
@@ -2027,10 +2011,7 @@ let delete_platform_application_input_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     platform_application_arn =
-       Smaws_Lib.Xml.Parse.required "PlatformApplicationArn" (( ! ) r_platform_application_arn) i;
-   }
+  ({ platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"" }
     : delete_platform_application_input)
 
 let delete_endpoint_input_of_xml i =
@@ -2042,7 +2023,7 @@ let delete_endpoint_input_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "EndpointArn" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ endpoint_arn = Smaws_Lib.Xml.Parse.required "EndpointArn" (( ! ) r_endpoint_arn) i }
+  ({ endpoint_arn = Stdlib.Option.value (( ! ) r_endpoint_arn) ~default:"" }
     : delete_endpoint_input)
 
 let delegates_list_of_xml i =
@@ -2108,7 +2089,7 @@ let create_topic_input_of_xml i =
      data_protection_policy = ( ! ) r_data_protection_policy;
      tags = ( ! ) r_tags;
      attributes = ( ! ) r_attributes;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : create_topic_input)
 
@@ -2134,7 +2115,7 @@ let create_sms_sandbox_phone_number_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      language_code = ( ! ) r_language_code;
-     phone_number = Smaws_Lib.Xml.Parse.required "PhoneNumber" (( ! ) r_phone_number) i;
+     phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"";
    }
     : create_sms_sandbox_phone_number_input)
 
@@ -2183,9 +2164,8 @@ let create_platform_endpoint_input_of_xml i =
   ({
      attributes = ( ! ) r_attributes;
      custom_user_data = ( ! ) r_custom_user_data;
-     token = Smaws_Lib.Xml.Parse.required "Token" (( ! ) r_token) i;
-     platform_application_arn =
-       Smaws_Lib.Xml.Parse.required "PlatformApplicationArn" (( ! ) r_platform_application_arn) i;
+     token = Stdlib.Option.value (( ! ) r_token) ~default:"";
+     platform_application_arn = Stdlib.Option.value (( ! ) r_platform_application_arn) ~default:"";
    }
     : create_platform_endpoint_input)
 
@@ -2246,9 +2226,9 @@ let create_platform_application_input_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     attributes = Smaws_Lib.Xml.Parse.required "Attributes" (( ! ) r_attributes) i;
-     platform = Smaws_Lib.Xml.Parse.required "Platform" (( ! ) r_platform) i;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     attributes = Stdlib.Option.value (( ! ) r_attributes) ~default:[];
+     platform = Stdlib.Option.value (( ! ) r_platform) ~default:"";
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : create_platform_application_input)
 
@@ -2288,8 +2268,8 @@ let confirm_subscription_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      authenticate_on_unsubscribe = ( ! ) r_authenticate_on_unsubscribe;
-     token = Smaws_Lib.Xml.Parse.required "Token" (( ! ) r_token) i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     token = Stdlib.Option.value (( ! ) r_token) ~default:"";
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : confirm_subscription_input)
 
@@ -2302,7 +2282,8 @@ let check_if_phone_number_is_opted_out_response_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "isOptedOut" (fun i _ -> boolean__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ is_opted_out = ( ! ) r_is_opted_out } : check_if_phone_number_is_opted_out_response)
+  ({ is_opted_out = Some (Stdlib.Option.value (( ! ) r_is_opted_out) ~default:false) }
+    : check_if_phone_number_is_opted_out_response)
 
 let check_if_phone_number_is_opted_out_input_of_xml i =
   let r_phone_number = ref None in
@@ -2315,7 +2296,7 @@ let check_if_phone_number_is_opted_out_input_of_xml i =
                  (fun i _ -> phone_number_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ phone_number = Smaws_Lib.Xml.Parse.required "phoneNumber" (( ! ) r_phone_number) i }
+  ({ phone_number = Stdlib.Option.value (( ! ) r_phone_number) ~default:"" }
     : check_if_phone_number_is_opted_out_input)
 
 let actions_list_of_xml i =
@@ -2352,9 +2333,9 @@ let add_permission_input_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "TopicArn" (fun i _ -> topic_ar_n_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     action_name = Smaws_Lib.Xml.Parse.required "ActionName" (( ! ) r_action_name) i;
-     aws_account_id = Smaws_Lib.Xml.Parse.required "AWSAccountId" (( ! ) r_aws_account_id) i;
-     label = Smaws_Lib.Xml.Parse.required "Label" (( ! ) r_label) i;
-     topic_arn = Smaws_Lib.Xml.Parse.required "TopicArn" (( ! ) r_topic_arn) i;
+     action_name = Stdlib.Option.value (( ! ) r_action_name) ~default:[];
+     aws_account_id = Stdlib.Option.value (( ! ) r_aws_account_id) ~default:[];
+     label = Stdlib.Option.value (( ! ) r_label) ~default:"";
+     topic_arn = Stdlib.Option.value (( ! ) r_topic_arn) ~default:"";
    }
     : add_permission_input)

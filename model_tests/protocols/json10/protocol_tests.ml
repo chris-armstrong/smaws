@@ -2173,9 +2173,9 @@ let operation_with_defaults_test_suite : unit Alcotest.test =
         `Quick,
         fun () ->
           print_endline
-            "skipped: @default values are not modelled: members with a default are generated as \
-             options, unset members are not serialised and absent ones are not populated on \
-             deserialisation";
+            "skipped: by design, an unset (None) member is omitted rather than sent with its \
+             @default value: sending defaults the caller did not choose can overwrite server state \
+             in update-style requests";
           Alcotest.skip () );
       ( "AwsJson10ClientSkipsTopLevelDefaultValuesInInput",
         `Quick,
@@ -2191,12 +2191,7 @@ let operation_with_defaults_test_suite : unit Alcotest.test =
         aws_json10_client_ignores_non_top_level_defaults_on_members_with_client_optional_request );
       ( "AwsJson10ClientPopulatesDefaultsValuesWhenMissingInResponse",
         `Quick,
-        fun () ->
-          print_endline
-            "skipped: @default values are not modelled: members with a default are generated as \
-             options, unset members are not serialised and absent ones are not populated on \
-             deserialisation";
-          Alcotest.skip () );
+        aws_json10_client_populates_defaults_values_when_missing_in_response_response );
       ( "AwsJson10ClientIgnoresDefaultValuesIfMemberValuesArePresentInResponse",
         `Quick,
         aws_json10_client_ignores_default_values_if_member_values_are_present_in_response_response
@@ -2471,18 +2466,13 @@ let operation_with_nested_structure_test_suite : unit Alcotest.test =
         `Quick,
         fun () ->
           print_endline
-            "skipped: @default values are not modelled: members with a default are generated as \
-             options, unset members are not serialised and absent ones are not populated on \
-             deserialisation";
+            "skipped: by design, an unset (None) member is omitted rather than sent with its \
+             @default value: sending defaults the caller did not choose can overwrite server state \
+             in update-style requests";
           Alcotest.skip () );
       ( "AwsJson10ClientPopulatesNestedDefaultsWhenMissingInResponseBody",
         `Quick,
-        fun () ->
-          print_endline
-            "skipped: @default values are not modelled: members with a default are generated as \
-             options, unset members are not serialised and absent ones are not populated on \
-             deserialisation";
-          Alcotest.skip () );
+        aws_json10_client_populates_nested_defaults_when_missing_in_response_body_response );
     ] )
 
 let aws_json10_client_error_corrects_when_server_fails_to_serialize_required_values_response () =
@@ -2526,11 +2516,7 @@ let operation_with_required_members_test_suite : unit Alcotest.test =
     [
       ( "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues",
         `Quick,
-        fun () ->
-          print_endline
-            "skipped: client error correction of @required members missing from a response is not \
-             implemented (the deserialiser fails instead of filling zero/default values)";
-          Alcotest.skip () );
+        aws_json10_client_error_corrects_when_server_fails_to_serialize_required_values_response );
     ] )
 
 let aws_json10_client_error_corrects_with_default_values_when_server_fails_to_serialize_required_values_response
@@ -2579,11 +2565,8 @@ let operation_with_required_members_with_defaults_test_suite : unit Alcotest.tes
     [
       ( "AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues",
         `Quick,
-        fun () ->
-          print_endline
-            "skipped: client error correction of @required members missing from a response is not \
-             implemented (the deserialiser fails instead of filling zero/default values)";
-          Alcotest.skip () );
+        aws_json10_client_error_corrects_with_default_values_when_server_fails_to_serialize_required_values_response
+      );
     ] )
 
 let put_with_content_encoding_test_suite : unit Alcotest.test =
