@@ -28,9 +28,9 @@ module BatchUpdateCluster : sig
 end
 [@@ocaml.doc
   "Apply the service update to a list of clusters supplied. For more information on service \
-   updates and applying them, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/managing-updates.html#applying-updates}Applying \
-   the service updates}.\n"]
+   updates and applying them, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/managing-updates.html#applying-updates \
+   }Applying the service updates}."]
 
 module CopySnapshot : sig
   val error_to_string :
@@ -76,7 +76,7 @@ module CopySnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Makes a copy of an existing snapshot.\n"]
+[@@ocaml.doc "Makes a copy of an existing snapshot."]
 
 module CreateACL : sig
   val error_to_string :
@@ -120,9 +120,9 @@ module CreateACL : sig
     result
 end
 [@@ocaml.doc
-  "Creates an Access Control List. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html}Authenticating users \
-   with Access Contol Lists (ACLs)}.\n"]
+  "Creates an Access Control List. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html }Authenticating users \
+   with Access Contol Lists (ACLs)}."]
 
 module CreateCluster : sig
   val error_to_string :
@@ -199,7 +199,7 @@ module CreateCluster : sig
     result
 end
 [@@ocaml.doc
-  "Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software.\n"]
+  "Creates a cluster. All nodes in the cluster run the same protocol-compliant engine software."]
 
 module CreateMultiRegionCluster : sig
   val error_to_string :
@@ -239,7 +239,7 @@ module CreateMultiRegionCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new multi-Region cluster.\n"]
+[@@ocaml.doc "Creates a new multi-Region cluster."]
 
 module CreateParameterGroup : sig
   val error_to_string :
@@ -284,9 +284,9 @@ module CreateParameterGroup : sig
 end
 [@@ocaml.doc
   "Creates a new MemoryDB parameter group. A parameter group is a collection of parameters and \
-   their values that are applied to all of the nodes in any cluster. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/parametergroups.html}Configuring engine \
-   parameters using parameter groups}. \n"]
+   their values that are applied to all of the nodes in any cluster. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/parametergroups.html }Configuring engine \
+   parameters using parameter groups}."]
 
 module CreateSnapshot : sig
   val error_to_string :
@@ -332,7 +332,7 @@ module CreateSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a copy of an entire cluster at a specific moment in time.\n"]
+[@@ocaml.doc "Creates a copy of an entire cluster at a specific moment in time."]
 
 module CreateSubnetGroup : sig
   val error_to_string :
@@ -380,9 +380,9 @@ end
    can designate for your clusters running in an Amazon Virtual Private Cloud (VPC) environment. \
    When you create a cluster in an Amazon VPC, you must specify a subnet group. MemoryDB uses that \
    subnet group to choose a subnet and IP addresses within that subnet to associate with your \
-   nodes. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/subnetgroups.html}Subnets and subnet \
-   groups}.\n"]
+   nodes. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/subnetgroups.html }Subnets and subnet \
+   groups}."]
 
 module CreateUser : sig
   val error_to_string :
@@ -423,9 +423,9 @@ module CreateUser : sig
     result
 end
 [@@ocaml.doc
-  "Creates a MemoryDB user. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html}Authenticating users \
-   with Access Contol Lists (ACLs)}.\n"]
+  "Creates a MemoryDB user. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html }Authenticating users \
+   with Access Contol Lists (ACLs)}."]
 
 module DeleteACL : sig
   val error_to_string :
@@ -458,9 +458,9 @@ module DeleteACL : sig
 end
 [@@ocaml.doc
   "Deletes an Access Control List. The ACL must first be disassociated from the cluster before it \
-   can be deleted. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html}Authenticating users \
-   with Access Contol Lists (ACLs)}.\n"]
+   can be deleted. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/clusters.acls.html }Authenticating users \
+   with Access Contol Lists (ACLs)}."]
 
 module DeleteCluster : sig
   val error_to_string :
@@ -502,10 +502,8 @@ module DeleteCluster : sig
 end
 [@@ocaml.doc
   "Deletes a cluster. It also deletes all associated nodes and node endpoints.\n\n\
-  \   [CreateSnapshot] permission is required to create a final snapshot. Without this permission, \
-   the API call will fail with an [Access Denied] exception.\n\
-  \  \n\
-  \   "]
+  \   {!module-CreateSnapshot} permission is required to create a final snapshot. Without this \
+   permission, the API call will fail with an [Access Denied] exception."]
 
 module DeleteMultiRegionCluster : sig
   val error_to_string :
@@ -536,7 +534,7 @@ module DeleteMultiRegionCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an existing multi-Region cluster.\n"]
+[@@ocaml.doc "Deletes an existing multi-Region cluster."]
 
 module DeleteParameterGroup : sig
   val error_to_string :
@@ -575,7 +573,7 @@ module DeleteParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes the specified parameter group. You cannot delete a parameter group if it is associated \
-   with any clusters. You cannot delete the default parameter groups in your account.\n"]
+   with any clusters. You cannot delete the default parameter groups in your account."]
 
 module DeleteSnapshot : sig
   val error_to_string :
@@ -614,7 +612,7 @@ module DeleteSnapshot : sig
 end
 [@@ocaml.doc
   "Deletes an existing snapshot. When you receive a successful response from this operation, \
-   MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation.\n"]
+   MemoryDB immediately begins deleting the snapshot; you cannot cancel or revert this operation."]
 
 module DeleteSubnetGroup : sig
   val error_to_string :
@@ -647,7 +645,7 @@ module DeleteSubnetGroup : sig
 end
 [@@ocaml.doc
   "Deletes a subnet group. You cannot delete a default subnet group or one that is associated with \
-   any clusters.\n"]
+   any clusters."]
 
 module DeleteUser : sig
   val error_to_string :
@@ -679,7 +677,7 @@ module DeleteUser : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters.\n"]
+  "Deletes a user. The user will be removed from all ACLs and in turn removed from all clusters."]
 
 module DescribeACLs : sig
   val error_to_string :
@@ -707,7 +705,7 @@ module DescribeACLs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of ACLs.\n"]
+[@@ocaml.doc "Returns a list of ACLs."]
 
 module DescribeClusters : sig
   val error_to_string :
@@ -743,7 +741,7 @@ module DescribeClusters : sig
 end
 [@@ocaml.doc
   "Returns information about all provisioned clusters if no cluster identifier is specified, or \
-   about a specific cluster if a cluster name is supplied.\n"]
+   about a specific cluster if a cluster name is supplied."]
 
 module DescribeEngineVersions : sig
   val error_to_string :
@@ -774,7 +772,7 @@ module DescribeEngineVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the available Redis OSS engine versions.\n"]
+[@@ocaml.doc "Returns a list of the available Redis OSS engine versions."]
 
 module DescribeEvents : sig
   val error_to_string :
@@ -809,7 +807,7 @@ end
   "Returns events related to clusters, security groups, and parameter groups. You can obtain \
    events specific to a particular cluster, security group, or parameter group by providing the \
    name as a parameter. By default, only the events occurring within the last hour are returned; \
-   however, you can retrieve up to 14 days' worth of events if necessary.\n"]
+   however, you can retrieve up to 14 days' worth of events if necessary."]
 
 module DescribeMultiRegionClusters : sig
   val error_to_string :
@@ -843,7 +841,7 @@ module DescribeMultiRegionClusters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns details about one or more multi-Region clusters.\n"]
+[@@ocaml.doc "Returns details about one or more multi-Region clusters."]
 
 module DescribeMultiRegionParameterGroups : sig
   val error_to_string :
@@ -877,7 +875,7 @@ module DescribeMultiRegionParameterGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of multi-region parameter groups.\n"]
+[@@ocaml.doc "Returns a list of multi-region parameter groups."]
 
 module DescribeMultiRegionParameters : sig
   val error_to_string :
@@ -911,7 +909,7 @@ module DescribeMultiRegionParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular multi-region parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular multi-region parameter group."]
 
 module DescribeParameterGroups : sig
   val error_to_string :
@@ -947,7 +945,7 @@ module DescribeParameterGroups : sig
 end
 [@@ocaml.doc
   "Returns a list of parameter group descriptions. If a parameter group name is specified, the \
-   list contains only the descriptions for that group.\n"]
+   list contains only the descriptions for that group."]
 
 module DescribeParameters : sig
   val error_to_string :
@@ -981,7 +979,7 @@ module DescribeParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular parameter group."]
 
 module DescribeReservedNodes : sig
   val error_to_string :
@@ -1016,7 +1014,7 @@ module DescribeReservedNodes : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about reserved nodes for this account, or about a specified reserved node.\n"]
+  "Returns information about reserved nodes for this account, or about a specified reserved node."]
 
 module DescribeReservedNodesOfferings : sig
   val error_to_string :
@@ -1050,7 +1048,7 @@ module DescribeReservedNodesOfferings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists available reserved node offerings.\n"]
+[@@ocaml.doc "Lists available reserved node offerings."]
 
 module DescribeServiceUpdates : sig
   val error_to_string :
@@ -1078,7 +1076,7 @@ module DescribeServiceUpdates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns details of the service updates.\n"]
+[@@ocaml.doc "Returns details of the service updates."]
 
 module DescribeSnapshots : sig
   val error_to_string :
@@ -1115,7 +1113,7 @@ end
 [@@ocaml.doc
   "Returns information about cluster snapshots. By default, DescribeSnapshots lists all of your \
    snapshots; it can optionally describe a single snapshot, or just the snapshots associated with \
-   a particular cluster.\n"]
+   a particular cluster."]
 
 module DescribeSubnetGroups : sig
   val error_to_string :
@@ -1145,7 +1143,7 @@ module DescribeSubnetGroups : sig
 end
 [@@ocaml.doc
   "Returns a list of subnet group descriptions. If a subnet group name is specified, the list \
-   contains only the description of that group.\n"]
+   contains only the description of that group."]
 
 module DescribeUsers : sig
   val error_to_string :
@@ -1173,7 +1171,7 @@ module DescribeUsers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of users.\n"]
+[@@ocaml.doc "Returns a list of users."]
 
 module FailoverShard : sig
   val error_to_string :
@@ -1223,7 +1221,7 @@ end
   "Used to failover a shard. This API is designed for testing the behavior of your application in \
    case of MemoryDB failover. It is not designed to be used as a production-level tool for \
    initiating a failover to overcome a problem you may have with the cluster. Moreover, in certain \
-   conditions such as large scale operational events, Amazon may block this API. \n"]
+   conditions such as large scale operational events, Amazon may block this API."]
 
 module ListAllowedMultiRegionClusterUpdates : sig
   val error_to_string :
@@ -1254,7 +1252,7 @@ module ListAllowedMultiRegionClusterUpdates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the allowed updates for a multi-Region cluster.\n"]
+[@@ocaml.doc "Lists the allowed updates for a multi-Region cluster."]
 
 module ListAllowedNodeTypeUpdates : sig
   val error_to_string :
@@ -1291,7 +1289,7 @@ end
 [@@ocaml.doc
   "Lists all available node types that you can scale to from your cluster's current node type. \
    When you use the UpdateCluster operation to scale your cluster, the value of the NodeType \
-   parameter must be one of the node types returned by this operation.\n"]
+   parameter must be one of the node types returned by this operation."]
 
 module ListTags : sig
   val error_to_string :
@@ -1349,17 +1347,14 @@ end
 [@@ocaml.doc
   "Lists all tags currently on a named resource. A tag is a key-value pair where the key and value \
    are case-sensitive. You can use tags to categorize and track your MemoryDB resources. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
+   information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
    MemoryDB resources}.\n\n\
   \ When you add or remove tags from multi region clusters, you might not immediately see the \
    latest effective tags in the ListTags API response due to it being eventually consistent \
-   specifically for multi region clusters. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
-   MemoryDB resources}.\n\
-  \ \n\
-  \  \n\
-  \  "]
+   specifically for multi region clusters. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
+   MemoryDB resources}."]
 
 module PurchaseReservedNodesOffering : sig
   val error_to_string :
@@ -1404,7 +1399,7 @@ module PurchaseReservedNodesOffering : sig
 end
 [@@ocaml.doc
   "Allows you to purchase a reserved node offering. Reserved nodes are not eligible for \
-   cancellation and are non-refundable.\n"]
+   cancellation and are non-refundable."]
 
 module ResetParameterGroup : sig
   val error_to_string :
@@ -1444,7 +1439,7 @@ end
 [@@ocaml.doc
   "Modifies the parameters of a parameter group to the engine or system default value. You can \
    reset specific parameters by submitting a list of parameter names. To reset the entire \
-   parameter group, specify the AllParameters and ParameterGroupName parameters.\n"]
+   parameter group, specify the AllParameters and ParameterGroupName parameters."]
 
 module TagResource : sig
   val error_to_string :
@@ -1506,24 +1501,22 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  " Use this operation to add tags to a resource. A tag is a key-value pair where the key and \
-   value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
+  "Use this operation to add tags to a resource. A tag is a key-value pair where the key and value \
+   are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. For \
+   more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
    MemoryDB resources}.\n\n\
   \ When you add tags to multi region clusters, you might not immediately see the latest effective \
    tags in the ListTags API response due to it being eventually consistent specifically for multi \
-   region clusters. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
-   MemoryDB resources}.\n\
-  \ \n\
-  \  You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost \
+   region clusters. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
+   MemoryDB resources}.\n\n\
+  \ You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost \
    allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by \
    your tags. You can apply tags that represent business categories (such as cost centers, \
    application names, or owners) to organize your costs across multiple services. For more \
-   information, see {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html}Using \
-   Cost Allocation Tags}.\n\
-  \  "]
+   information, see {{: https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html }Using \
+   Cost Allocation Tags}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1587,22 +1580,20 @@ end
 [@@ocaml.doc
   "Use this operation to remove tags on a resource. A tag is a key-value pair where the key and \
    value are case-sensitive. You can use tags to categorize and track all your MemoryDB resources. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
    MemoryDB resources}.\n\n\
   \ When you remove tags from multi region clusters, you might not immediately see the latest \
    effective tags in the ListTags API response due to it being eventually consistent specifically \
-   for multi region clusters. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html}Tagging your \
-   MemoryDB resources}.\n\
-  \ \n\
-  \  You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost \
+   for multi region clusters. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/Tagging-Resources.html }Tagging your \
+   MemoryDB resources}.\n\n\
+  \ You can specify cost-allocation tags for your MemoryDB resources, Amazon generates a cost \
    allocation report as a comma-separated value (CSV) file with your usage and costs aggregated by \
    your tags. You can apply tags that represent business categories (such as cost centers, \
    application names, or owners) to organize your costs across multiple services. For more \
-   information, see {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html}Using \
-   Cost Allocation Tags}.\n\
-  \  "]
+   information, see {{: https://docs.aws.amazon.com/MemoryDB/latest/devguide/tagging.html }Using \
+   Cost Allocation Tags}."]
 
 module UpdateACL : sig
   val error_to_string :
@@ -1645,7 +1636,7 @@ module UpdateACL : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes the list of users that belong to the Access Control List.\n"]
+[@@ocaml.doc "Changes the list of users that belong to the Access Control List."]
 
 module UpdateCluster : sig
   val error_to_string :
@@ -1717,7 +1708,7 @@ module UpdateCluster : sig
 end
 [@@ocaml.doc
   "Modifies the settings for a cluster. You can use this operation to change one or more cluster \
-   configuration settings by specifying the settings and the new values.\n"]
+   configuration settings by specifying the settings and the new values."]
 
 module UpdateMultiRegionCluster : sig
   val error_to_string :
@@ -1755,7 +1746,7 @@ module UpdateMultiRegionCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the configuration of an existing multi-Region cluster.\n"]
+[@@ocaml.doc "Updates the configuration of an existing multi-Region cluster."]
 
 module UpdateParameterGroup : sig
   val error_to_string :
@@ -1794,7 +1785,7 @@ module UpdateParameterGroup : sig
 end
 [@@ocaml.doc
   "Updates the parameters of a parameter group. You can modify up to 20 parameters in a single \
-   request by submitting a list parameter name and value pairs.\n"]
+   request by submitting a list parameter name and value pairs."]
 
 module UpdateSubnetGroup : sig
   val error_to_string :
@@ -1835,9 +1826,9 @@ module UpdateSubnetGroup : sig
     result
 end
 [@@ocaml.doc
-  "Updates a subnet group. For more information, see \
-   {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/ubnetGroups.Modifying.html}Updating a \
-   subnet group} \n"]
+  "Updates a subnet group. For more information, see {{: \
+   https://docs.aws.amazon.com/MemoryDB/latest/devguide/ubnetGroups.Modifying.html }Updating a \
+   subnet group}"]
 
 module UpdateUser : sig
   val error_to_string :
@@ -1871,4 +1862,4 @@ module UpdateUser : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes user password(s) and/or access string.\n"]
+[@@ocaml.doc "Changes user password(s) and/or access string."]

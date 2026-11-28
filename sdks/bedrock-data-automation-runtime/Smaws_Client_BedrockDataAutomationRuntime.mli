@@ -1,4 +1,6 @@
-(** Bedrock Data Automation Runtime client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Bedrock Data Automation Runtime\n\n\
+ Bedrock Data Automation Runtime client library built on EIO."]
 
 open Types
 
@@ -315,7 +317,7 @@ module TagResource : sig
 end
 [@@ocaml.doc "Tag an Amazon Bedrock Data Automation resource"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error

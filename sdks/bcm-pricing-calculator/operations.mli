@@ -30,13 +30,11 @@ module BatchCreateBillScenarioCommitmentModification : sig
     result
 end
 [@@ocaml.doc
-  " Create Compute Savings Plans, EC2 Instance Savings Plans, or EC2 Reserved Instances \
-   commitments that you want to model in a Bill Scenario. \n\n\
-  \  The [BatchCreateBillScenarioCommitmentModification] operation doesn't have its own IAM \
-   permission. To authorize this operation for Amazon Web Services principals, include the \
-   permission [bcm-pricing-calculator:CreateBillScenarioCommitmentModification] in your policies.\n\
-  \  \n\
-  \   "]
+  "Create Compute Savings Plans, EC2 Instance Savings Plans, or EC2 Reserved Instances commitments \
+   that you want to model in a Bill Scenario. \n\n\
+  \  The {!module-BatchCreateBillScenarioCommitmentModification} operation doesn't have its own \
+   IAM permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:CreateBillScenarioCommitmentModification] in your policies."]
 
 module BatchCreateBillScenarioUsageModification : sig
   val error_to_string :
@@ -71,12 +69,10 @@ module BatchCreateBillScenarioUsageModification : sig
     result
 end
 [@@ocaml.doc
-  " Create Amazon Web Services service usage that you want to model in a Bill Scenario. \n\n\
-  \  The [BatchCreateBillScenarioUsageModification] operation doesn't have its own IAM permission. \
-   To authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:CreateBillScenarioUsageModification] in your policies.\n\
-  \  \n\
-  \   "]
+  "Create Amazon Web Services service usage that you want to model in a Bill Scenario. \n\n\
+  \  The {!module-BatchCreateBillScenarioUsageModification} operation doesn't have its own IAM \
+   permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:CreateBillScenarioUsageModification] in your policies."]
 
 module BatchCreateWorkloadEstimateUsage : sig
   val error_to_string :
@@ -111,12 +107,10 @@ module BatchCreateWorkloadEstimateUsage : sig
     result
 end
 [@@ocaml.doc
-  " Create Amazon Web Services service usage that you want to model in a Workload Estimate. \n\n\
-  \  The [BatchCreateWorkloadEstimateUsage] operation doesn't have its own IAM permission. To \
-   authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:CreateWorkloadEstimateUsage] in your policies.\n\
-  \  \n\
-  \   "]
+  "Create Amazon Web Services service usage that you want to model in a Workload Estimate. \n\n\
+  \  The {!module-BatchCreateWorkloadEstimateUsage} operation doesn't have its own IAM permission. \
+   To authorize this operation for Amazon Web Services principals, include the permission \
+   [bcm-pricing-calculator:CreateWorkloadEstimateUsage] in your policies."]
 
 module BatchDeleteBillScenarioCommitmentModification : sig
   val error_to_string :
@@ -148,18 +142,16 @@ module BatchDeleteBillScenarioCommitmentModification : sig
     result
 end
 [@@ocaml.doc
-  " Delete commitment that you have created in a Bill Scenario. You can only delete a commitment \
+  "Delete commitment that you have created in a Bill Scenario. You can only delete a commitment \
    that you had added and cannot model deletion (or removal) of a existing commitment. If you want \
-   model deletion of an existing commitment, see the negate \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html} \
-   BillScenarioCommitmentModificationAction} of \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html} \
-   BatchCreateBillScenarioCommitmentModification} operation. \n\n\
-  \  The [BatchDeleteBillScenarioCommitmentModification] operation doesn't have its own IAM \
-   permission. To authorize this operation for Amazon Web Services principals, include the \
-   permission [bcm-pricing-calculator:DeleteBillScenarioCommitmentModification] in your policies.\n\
-  \  \n\
-  \   "]
+   model deletion of an existing commitment, see the negate {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html \
+   } BillScenarioCommitmentModificationAction} of {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html \
+   } BatchCreateBillScenarioCommitmentModification} operation. \n\n\
+  \  The {!module-BatchDeleteBillScenarioCommitmentModification} operation doesn't have its own \
+   IAM permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:DeleteBillScenarioCommitmentModification] in your policies."]
 
 module BatchDeleteBillScenarioUsageModification : sig
   val error_to_string :
@@ -194,16 +186,14 @@ module BatchDeleteBillScenarioUsageModification : sig
     result
 end
 [@@ocaml.doc
-  " Delete usage that you have created in a Bill Scenario. You can only delete usage that you had \
+  "Delete usage that you have created in a Bill Scenario. You can only delete usage that you had \
    added and cannot model deletion (or removal) of a existing usage. If you want model removal of \
-   an existing usage, see \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateBillScenarioUsageModification.html} \
-   BatchUpdateBillScenarioUsageModification}. \n\n\
-  \  The [BatchDeleteBillScenarioUsageModification] operation doesn't have its own IAM permission. \
-   To authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:DeleteBillScenarioUsageModification] in your policies.\n\
-  \  \n\
-  \   "]
+   an existing usage, see {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateBillScenarioUsageModification.html \
+   } BatchUpdateBillScenarioUsageModification}. \n\n\
+  \  The {!module-BatchDeleteBillScenarioUsageModification} operation doesn't have its own IAM \
+   permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:DeleteBillScenarioUsageModification] in your policies."]
 
 module BatchDeleteWorkloadEstimateUsage : sig
   val error_to_string :
@@ -235,16 +225,14 @@ module BatchDeleteWorkloadEstimateUsage : sig
     result
 end
 [@@ocaml.doc
-  " Delete usage that you have created in a Workload estimate. You can only delete usage that you \
+  "Delete usage that you have created in a Workload estimate. You can only delete usage that you \
    had added and cannot model deletion (or removal) of a existing usage. If you want model removal \
-   of an existing usage, see \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html} \
-   BatchUpdateWorkloadEstimateUsage}. \n\n\
-  \  The [BatchDeleteWorkloadEstimateUsage] operation doesn't have its own IAM permission. To \
-   authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:DeleteWorkloadEstimateUsage] in your policies.\n\
-  \  \n\
-  \   "]
+   of an existing usage, see {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html \
+   } BatchUpdateWorkloadEstimateUsage}. \n\n\
+  \  The {!module-BatchDeleteWorkloadEstimateUsage} operation doesn't have its own IAM permission. \
+   To authorize this operation for Amazon Web Services principals, include the permission \
+   [bcm-pricing-calculator:DeleteWorkloadEstimateUsage] in your policies."]
 
 module BatchUpdateBillScenarioCommitmentModification : sig
   val error_to_string :
@@ -276,13 +264,11 @@ module BatchUpdateBillScenarioCommitmentModification : sig
     result
 end
 [@@ocaml.doc
-  " Update a newly added or existing commitment. You can update the commitment group based on a \
+  "Update a newly added or existing commitment. You can update the commitment group based on a \
    commitment ID and a Bill scenario ID. \n\n\
-  \  The [BatchUpdateBillScenarioCommitmentModification] operation doesn't have its own IAM \
-   permission. To authorize this operation for Amazon Web Services principals, include the \
-   permission [bcm-pricing-calculator:UpdateBillScenarioCommitmentModification] in your policies.\n\
-  \  \n\
-  \   "]
+  \  The {!module-BatchUpdateBillScenarioCommitmentModification} operation doesn't have its own \
+   IAM permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:UpdateBillScenarioCommitmentModification] in your policies."]
 
 module BatchUpdateBillScenarioUsageModification : sig
   val error_to_string :
@@ -317,13 +303,11 @@ module BatchUpdateBillScenarioUsageModification : sig
     result
 end
 [@@ocaml.doc
-  " Update a newly added or existing usage lines. You can update the usage amounts, usage hour, \
-   and usage group based on a usage ID and a Bill scenario ID. \n\n\
-  \  The [BatchUpdateBillScenarioUsageModification] operation doesn't have its own IAM permission. \
-   To authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:UpdateBillScenarioUsageModification] in your policies.\n\
-  \  \n\
-  \   "]
+  "Update a newly added or existing usage lines. You can update the usage amounts, usage hour, and \
+   usage group based on a usage ID and a Bill scenario ID. \n\n\
+  \  The {!module-BatchUpdateBillScenarioUsageModification} operation doesn't have its own IAM \
+   permission. To authorize this operation for Amazon Web Services principals, include the \
+   permission [bcm-pricing-calculator:UpdateBillScenarioUsageModification] in your policies."]
 
 module BatchUpdateWorkloadEstimateUsage : sig
   val error_to_string :
@@ -355,13 +339,11 @@ module BatchUpdateWorkloadEstimateUsage : sig
     result
 end
 [@@ocaml.doc
-  " Update a newly added or existing usage lines. You can update the usage amounts and usage group \
+  "Update a newly added or existing usage lines. You can update the usage amounts and usage group \
    based on a usage ID and a Workload estimate ID. \n\n\
-  \  The [BatchUpdateWorkloadEstimateUsage] operation doesn't have its own IAM permission. To \
-   authorize this operation for Amazon Web Services principals, include the permission \
-   [bcm-pricing-calculator:UpdateWorkloadEstimateUsage] in your policies.\n\
-  \  \n\
-  \   "]
+  \  The {!module-BatchUpdateWorkloadEstimateUsage} operation doesn't have its own IAM permission. \
+   To authorize this operation for Amazon Web Services principals, include the permission \
+   [bcm-pricing-calculator:UpdateWorkloadEstimateUsage] in your policies."]
 
 module CreateBillEstimate : sig
   val error_to_string :
@@ -393,13 +375,13 @@ module CreateBillEstimate : sig
     result
 end
 [@@ocaml.doc
-  " Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage \
-   addition, usage changes, and usage removal. You can also model commitment addition and \
-   commitment removal. After all changes in a Bill scenario is made satisfactorily, you can call \
-   this API with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the \
-   pre-tax cost for your consolidated billing family, incorporating all modeled usage and \
-   commitments alongside existing usage and commitments from your most recent completed \
-   anniversary bill, with any applicable discounts applied. \n"]
+  "Create a Bill estimate from a Bill scenario. In the Bill scenario you can model usage addition, \
+   usage changes, and usage removal. You can also model commitment addition and commitment \
+   removal. After all changes in a Bill scenario is made satisfactorily, you can call this API \
+   with a Bill scenario ID to generate the Bill estimate. Bill estimate calculates the pre-tax \
+   cost for your consolidated billing family, incorporating all modeled usage and commitments \
+   alongside existing usage and commitments from your most recent completed anniversary bill, with \
+   any applicable discounts applied."]
 
 module CreateBillScenario : sig
   val error_to_string :
@@ -431,7 +413,7 @@ module CreateBillScenario : sig
     result
 end
 [@@ocaml.doc
-  " Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs. \n"]
+  "Creates a new bill scenario to model potential changes to Amazon Web Services usage and costs."]
 
 module CreateWorkloadEstimate : sig
   val error_to_string :
@@ -462,7 +444,7 @@ module CreateWorkloadEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Creates a new workload estimate to model costs for a specific workload. \n"]
+[@@ocaml.doc "Creates a new workload estimate to model costs for a specific workload."]
 
 module DeleteBillEstimate : sig
   val error_to_string :
@@ -490,7 +472,7 @@ module DeleteBillEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes an existing bill estimate. \n"]
+[@@ocaml.doc "Deletes an existing bill estimate."]
 
 module DeleteBillScenario : sig
   val error_to_string :
@@ -518,7 +500,7 @@ module DeleteBillScenario : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes an existing bill scenario. \n"]
+[@@ocaml.doc "Deletes an existing bill scenario."]
 
 module DeleteWorkloadEstimate : sig
   val error_to_string :
@@ -542,7 +524,7 @@ module DeleteWorkloadEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes an existing workload estimate. \n"]
+[@@ocaml.doc "Deletes an existing workload estimate."]
 
 module GetBillEstimate : sig
   val error_to_string :
@@ -570,7 +552,7 @@ module GetBillEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves details of a specific bill estimate. \n"]
+[@@ocaml.doc "Retrieves details of a specific bill estimate."]
 
 module GetBillScenario : sig
   val error_to_string :
@@ -598,7 +580,7 @@ module GetBillScenario : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves details of a specific bill scenario. \n"]
+[@@ocaml.doc "Retrieves details of a specific bill scenario."]
 
 module GetPreferences : sig
   val error_to_string :
@@ -622,7 +604,7 @@ module GetPreferences : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves the current preferences for Pricing Calculator. \n"]
+[@@ocaml.doc "Retrieves the current preferences for Pricing Calculator."]
 
 module GetWorkloadEstimate : sig
   val error_to_string :
@@ -650,7 +632,7 @@ module GetWorkloadEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves details of a specific workload estimate. \n"]
+[@@ocaml.doc "Retrieves details of a specific workload estimate."]
 
 module ListBillEstimateCommitments : sig
   val error_to_string :
@@ -678,7 +660,7 @@ module ListBillEstimateCommitments : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the commitments associated with a bill estimate. \n"]
+[@@ocaml.doc "Lists the commitments associated with a bill estimate."]
 
 module ListBillEstimateInputCommitmentModifications : sig
   val error_to_string :
@@ -706,7 +688,7 @@ module ListBillEstimateInputCommitmentModifications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the input commitment modifications associated with a bill estimate. \n"]
+[@@ocaml.doc "Lists the input commitment modifications associated with a bill estimate."]
 
 module ListBillEstimateInputUsageModifications : sig
   val error_to_string :
@@ -734,7 +716,7 @@ module ListBillEstimateInputUsageModifications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the input usage modifications associated with a bill estimate. \n"]
+[@@ocaml.doc "Lists the input usage modifications associated with a bill estimate."]
 
 module ListBillEstimateLineItems : sig
   val error_to_string :
@@ -762,7 +744,7 @@ module ListBillEstimateLineItems : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the line items associated with a bill estimate. \n"]
+[@@ocaml.doc "Lists the line items associated with a bill estimate."]
 
 module ListBillEstimates : sig
   val error_to_string :
@@ -786,7 +768,7 @@ module ListBillEstimates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists all bill estimates for the account. \n"]
+[@@ocaml.doc "Lists all bill estimates for the account."]
 
 module ListBillScenarioCommitmentModifications : sig
   val error_to_string :
@@ -814,7 +796,7 @@ module ListBillScenarioCommitmentModifications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the commitment modifications associated with a bill scenario. \n"]
+[@@ocaml.doc "Lists the commitment modifications associated with a bill scenario."]
 
 module ListBillScenarioUsageModifications : sig
   val error_to_string :
@@ -842,7 +824,7 @@ module ListBillScenarioUsageModifications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the usage modifications associated with a bill scenario. \n"]
+[@@ocaml.doc "Lists the usage modifications associated with a bill scenario."]
 
 module ListBillScenarios : sig
   val error_to_string :
@@ -866,7 +848,7 @@ module ListBillScenarios : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists all bill scenarios for the account. \n"]
+[@@ocaml.doc "Lists all bill scenarios for the account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -891,7 +873,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists all tags associated with a specified resource. \n"]
+[@@ocaml.doc "Lists all tags associated with a specified resource."]
 
 module ListWorkloadEstimateUsage : sig
   val error_to_string :
@@ -919,7 +901,7 @@ module ListWorkloadEstimateUsage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the usage associated with a workload estimate. \n"]
+[@@ocaml.doc "Lists the usage associated with a workload estimate."]
 
 module ListWorkloadEstimates : sig
   val error_to_string :
@@ -943,7 +925,7 @@ module ListWorkloadEstimates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists all workload estimates for the account. \n"]
+[@@ocaml.doc "Lists all workload estimates for the account."]
 
 module TagResource : sig
   val error_to_string :
@@ -971,7 +953,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Adds one or more tags to a specified resource. \n"]
+[@@ocaml.doc "Adds one or more tags to a specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -996,7 +978,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Removes one or more tags from a specified resource. \n"]
+[@@ocaml.doc "Removes one or more tags from a specified resource."]
 
 module UpdateBillEstimate : sig
   val error_to_string :
@@ -1027,7 +1009,7 @@ module UpdateBillEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates an existing bill estimate. \n"]
+[@@ocaml.doc "Updates an existing bill estimate."]
 
 module UpdateBillScenario : sig
   val error_to_string :
@@ -1058,7 +1040,7 @@ module UpdateBillScenario : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates an existing bill scenario. \n"]
+[@@ocaml.doc "Updates an existing bill scenario."]
 
 module UpdatePreferences : sig
   val error_to_string :
@@ -1086,7 +1068,7 @@ module UpdatePreferences : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates the preferences for Pricing Calculator. \n"]
+[@@ocaml.doc "Updates the preferences for Pricing Calculator."]
 
 module UpdateWorkloadEstimate : sig
   val error_to_string :
@@ -1117,4 +1099,4 @@ module UpdateWorkloadEstimate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates an existing workload estimate. \n"]
+[@@ocaml.doc "Updates an existing workload estimate."]

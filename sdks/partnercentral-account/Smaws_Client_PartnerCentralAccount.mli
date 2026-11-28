@@ -1,4 +1,9 @@
-(** PartnerCentral Account client library built on EIO. *)
+[@@@ocaml.text
+"AWS Partner Central Account service provides APIs for managing partner accounts, connections, and \
+ profiles within the AWS Partner Network. This service enables partners to create and manage their \
+ partner profiles, establish connections with other partners, and maintain their account \
+ information.\n\n\
+ PartnerCentral Account client library built on EIO."]
 
 open Types
 
@@ -646,7 +651,7 @@ module AcceptConnectionInvitation : sig
 end
 [@@ocaml.doc
   "Accepts a connection invitation from another partner, establishing a formal partnership \
-   connection between the two parties.\n"]
+   connection between the two parties."]
 
 module AssociateAwsTrainingCertificationEmailDomain : sig
   val error_to_string :
@@ -688,7 +693,7 @@ module AssociateAwsTrainingCertificationEmailDomain : sig
 end
 [@@ocaml.doc
   "Associates an email domain with AWS training and certification for the partner account, \
-   enabling automatic verification of employee certifications.\n"]
+   enabling automatic verification of employee certifications."]
 
 module CancelConnection : sig
   val error_to_string :
@@ -729,7 +734,7 @@ module CancelConnection : sig
     result
 end
 [@@ocaml.doc
-  "Cancels an existing connection between partners, terminating the partnership relationship.\n"]
+  "Cancels an existing connection between partners, terminating the partnership relationship."]
 
 module CancelConnectionInvitation : sig
   val error_to_string :
@@ -769,7 +774,7 @@ module CancelConnectionInvitation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Cancels a pending connection invitation before it has been accepted or rejected.\n"]
+[@@ocaml.doc "Cancels a pending connection invitation before it has been accepted or rejected."]
 
 module CancelProfileUpdateTask : sig
   val error_to_string :
@@ -810,7 +815,7 @@ module CancelProfileUpdateTask : sig
     result
 end
 [@@ocaml.doc
-  "Cancels an in-progress profile update task, stopping any pending changes to the partner profile.\n"]
+  "Cancels an in-progress profile update task, stopping any pending changes to the partner profile."]
 
 module CreateConnectionInvitation : sig
   val error_to_string :
@@ -854,7 +859,7 @@ module CreateConnectionInvitation : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new connection invitation to establish a partnership with another organization.\n"]
+  "Creates a new connection invitation to establish a partnership with another organization."]
 
 module CreatePartner : sig
   val error_to_string :
@@ -893,7 +898,7 @@ module CreatePartner : sig
 end
 [@@ocaml.doc
   "Creates a new partner account in the AWS Partner Network with the specified details and \
-   configuration.\n"]
+   configuration."]
 
 module DisassociateAwsTrainingCertificationEmailDomain : sig
   val error_to_string :
@@ -932,7 +937,7 @@ module DisassociateAwsTrainingCertificationEmailDomain : sig
 end
 [@@ocaml.doc
   "Removes the association between an email domain and AWS training and certification for the \
-   partner account.\n"]
+   partner account."]
 
 module GetAllianceLeadContact : sig
   val error_to_string :
@@ -969,7 +974,7 @@ module GetAllianceLeadContact : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the alliance lead contact information for a partner account.\n"]
+[@@ocaml.doc "Retrieves the alliance lead contact information for a partner account."]
 
 module GetConnection : sig
   val error_to_string :
@@ -1006,7 +1011,7 @@ module GetConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves detailed information about a specific connection between partners.\n"]
+[@@ocaml.doc "Retrieves detailed information about a specific connection between partners."]
 
 module GetConnectionInvitation : sig
   val error_to_string :
@@ -1043,7 +1048,7 @@ module GetConnectionInvitation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves detailed information about a specific connection invitation.\n"]
+[@@ocaml.doc "Retrieves detailed information about a specific connection invitation."]
 
 module GetConnectionPreferences : sig
   val error_to_string :
@@ -1079,7 +1084,7 @@ module GetConnectionPreferences : sig
 end
 [@@ocaml.doc
   "Retrieves the connection preferences for a partner account, including access settings and \
-   exclusions.\n"]
+   exclusions."]
 
 module GetPartner : sig
   val error_to_string :
@@ -1116,7 +1121,7 @@ module GetPartner : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves detailed information about a specific partner account.\n"]
+[@@ocaml.doc "Retrieves detailed information about a specific partner account."]
 
 module GetProfileUpdateTask : sig
   val error_to_string :
@@ -1153,7 +1158,7 @@ module GetProfileUpdateTask : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about a specific profile update task.\n"]
+[@@ocaml.doc "Retrieves information about a specific profile update task."]
 
 module GetProfileVisibility : sig
   val error_to_string :
@@ -1192,7 +1197,7 @@ module GetProfileVisibility : sig
 end
 [@@ocaml.doc
   "Retrieves the visibility settings for a partner profile, determining who can see the profile \
-   information.\n"]
+   information."]
 
 module ListConnectionInvitations : sig
   val error_to_string :
@@ -1228,7 +1233,7 @@ module ListConnectionInvitations : sig
 end
 [@@ocaml.doc
   "Lists connection invitations for the partner account, with optional filtering by status, type, \
-   and other criteria.\n"]
+   and other criteria."]
 
 module ListConnections : sig
   val error_to_string :
@@ -1264,7 +1269,7 @@ module ListConnections : sig
 end
 [@@ocaml.doc
   "Lists active connections for the partner account, with optional filtering by connection type \
-   and participant.\n"]
+   and participant."]
 
 module ListPartners : sig
   val error_to_string :
@@ -1298,7 +1303,7 @@ module ListPartners : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists partner accounts in the catalog, providing a summary view of all partners.\n"]
+[@@ocaml.doc "Lists partner accounts in the catalog, providing a summary view of all partners."]
 
 module GetVerification : sig
   val error_to_string :
@@ -1338,7 +1343,7 @@ end
 [@@ocaml.doc
   "Retrieves the current status and details of a verification process for a partner account. This \
    operation allows partners to check the progress and results of business or registrant \
-   verification processes.\n"]
+   verification processes."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1375,7 +1380,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags associated with a specific AWS Partner Central Account resource.\n"]
+[@@ocaml.doc "Lists all tags associated with a specific AWS Partner Central Account resource."]
 
 module PutAllianceLeadContact : sig
   val error_to_string :
@@ -1412,7 +1417,7 @@ module PutAllianceLeadContact : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates the alliance lead contact information for a partner account.\n"]
+[@@ocaml.doc "Creates or updates the alliance lead contact information for a partner account."]
 
 module PutProfileVisibility : sig
   val error_to_string :
@@ -1454,7 +1459,7 @@ module PutProfileVisibility : sig
 end
 [@@ocaml.doc
   "Sets the visibility level for a partner profile, controlling who can view the profile \
-   information.\n"]
+   information."]
 
 module RejectConnectionInvitation : sig
   val error_to_string :
@@ -1495,7 +1500,7 @@ module RejectConnectionInvitation : sig
     result
 end
 [@@ocaml.doc
-  "Rejects a connection invitation from another partner, declining the partnership request.\n"]
+  "Rejects a connection invitation from another partner, declining the partnership request."]
 
 module SendEmailVerificationCode : sig
   val error_to_string :
@@ -1534,7 +1539,7 @@ module SendEmailVerificationCode : sig
 end
 [@@ocaml.doc
   "Sends an email verification code to the specified email address for account verification \
-   purposes.\n"]
+   purposes."]
 
 module StartProfileUpdateTask : sig
   val error_to_string :
@@ -1578,7 +1583,7 @@ module StartProfileUpdateTask : sig
     result
 end
 [@@ocaml.doc
-  "Initiates a profile update task to modify partner profile information asynchronously.\n"]
+  "Initiates a profile update task to modify partner profile information asynchronously."]
 
 module StartVerification : sig
   val error_to_string :
@@ -1621,7 +1626,7 @@ end
 [@@ocaml.doc
   "Initiates a new verification process for a partner account. This operation begins the \
    verification workflow for either business registration or individual registrant identity \
-   verification as required by AWS Partner Central.\n"]
+   verification as required by AWS Partner Central."]
 
 module TagResource : sig
   val error_to_string :
@@ -1661,7 +1666,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds or updates tags for a specified AWS Partner Central Account resource.\n"]
+[@@ocaml.doc "Adds or updates tags for a specified AWS Partner Central Account resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1701,9 +1706,9 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes specified tags from an AWS Partner Central Account resource.\n"]
+[@@ocaml.doc "Removes specified tags from an AWS Partner Central Account resource."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateConnectionPreferences : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1741,7 +1746,7 @@ module UpdateConnectionPreferences : sig
 end
 [@@ocaml.doc
   "Updates the connection preferences for a partner account, modifying access settings and \
-   exclusions.\n"]
+   exclusions."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

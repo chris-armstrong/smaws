@@ -41,7 +41,7 @@ module CreateAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new Autonomous Database.\n"]
+[@@ocaml.doc "Creates a new Autonomous Database."]
 
 module CreateAutonomousDatabaseBackup : sig
   val error_to_string :
@@ -84,7 +84,7 @@ module CreateAutonomousDatabaseBackup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new backup of the specified Autonomous Database.\n"]
+[@@ocaml.doc "Creates a new backup of the specified Autonomous Database."]
 
 module CreateAutonomousDatabaseWallet : sig
   val error_to_string :
@@ -121,7 +121,7 @@ module CreateAutonomousDatabaseWallet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new wallet for the specified Autonomous Database.\n"]
+[@@ocaml.doc "Creates a new wallet for the specified Autonomous Database."]
 
 module CreateCloudAutonomousVmCluster : sig
   val error_to_string :
@@ -164,7 +164,7 @@ module CreateCloudAutonomousVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new Autonomous VM cluster in the specified Exadata infrastructure.\n"]
+[@@ocaml.doc "Creates a new Autonomous VM cluster in the specified Exadata infrastructure."]
 
 module CreateCloudExadataInfrastructure : sig
   val error_to_string :
@@ -204,7 +204,7 @@ module CreateCloudExadataInfrastructure : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an Exadata infrastructure.\n"]
+[@@ocaml.doc "Creates an Exadata infrastructure."]
 
 module CreateCloudVmCluster : sig
   val error_to_string :
@@ -247,7 +247,7 @@ module CreateCloudVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a VM cluster on the specified Exadata infrastructure.\n"]
+[@@ocaml.doc "Creates a VM cluster on the specified Exadata infrastructure."]
 
 module CreateOdbNetwork : sig
   val error_to_string :
@@ -287,7 +287,7 @@ module CreateOdbNetwork : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an ODB network.\n"]
+[@@ocaml.doc "Creates an ODB network."]
 
 module CreateOdbPeeringConnection : sig
   val error_to_string :
@@ -330,8 +330,7 @@ end
 [@@ocaml.doc
   "Creates a peering connection between an ODB network and a VPC.\n\n\
   \ A peering connection enables private connectivity between the networks for application-tier \
-   communication.\n\
-  \ "]
+   communication."]
 
 module DeleteAutonomousDatabase : sig
   val error_to_string :
@@ -371,7 +370,7 @@ module DeleteAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified Autonomous Database.\n"]
+[@@ocaml.doc "Deletes the specified Autonomous Database."]
 
 module DeleteAutonomousDatabaseBackup : sig
   val error_to_string :
@@ -411,7 +410,7 @@ module DeleteAutonomousDatabaseBackup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified Autonomous Database backup.\n"]
+[@@ocaml.doc "Deletes the specified Autonomous Database backup."]
 
 module DeleteCloudAutonomousVmCluster : sig
   val error_to_string :
@@ -448,7 +447,7 @@ module DeleteCloudAutonomousVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Autonomous VM cluster.\n"]
+[@@ocaml.doc "Deletes an Autonomous VM cluster."]
 
 module DeleteCloudExadataInfrastructure : sig
   val error_to_string :
@@ -490,7 +489,7 @@ module DeleteCloudExadataInfrastructure : sig
 end
 [@@ocaml.doc
   "Deletes the specified Exadata infrastructure. Before you use this operation, make sure to \
-   delete all of the VM clusters that are hosted on this Exadata infrastructure.\n"]
+   delete all of the VM clusters that are hosted on this Exadata infrastructure."]
 
 module DeleteCloudVmCluster : sig
   val error_to_string :
@@ -527,7 +526,7 @@ module DeleteCloudVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified VM cluster.\n"]
+[@@ocaml.doc "Deletes the specified VM cluster."]
 
 module DeleteOdbNetwork : sig
   val error_to_string :
@@ -564,7 +563,7 @@ module DeleteOdbNetwork : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified ODB network.\n"]
+[@@ocaml.doc "Deletes the specified ODB network."]
 
 module DeleteOdbPeeringConnection : sig
   val error_to_string :
@@ -604,8 +603,7 @@ end
 [@@ocaml.doc
   "Deletes an ODB peering connection.\n\n\
   \ When you delete an ODB peering connection, the underlying VPC peering connection is also \
-   deleted.\n\
-  \ "]
+   deleted."]
 
 module FailoverAutonomousDatabase : sig
   val error_to_string :
@@ -646,7 +644,7 @@ module FailoverAutonomousDatabase : sig
     result
 end
 [@@ocaml.doc
-  "Initiates a failover of the specified Autonomous Database to a standby peer database.\n"]
+  "Initiates a failover of the specified Autonomous Database to a standby peer database."]
 
 module GetAutonomousDatabase : sig
   val error_to_string :
@@ -683,7 +681,7 @@ module GetAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a specific Autonomous Database.\n"]
+[@@ocaml.doc "Gets information about a specific Autonomous Database."]
 
 module GetAutonomousDatabaseBackup : sig
   val error_to_string :
@@ -720,7 +718,7 @@ module GetAutonomousDatabaseBackup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a specific Autonomous Database backup.\n"]
+[@@ocaml.doc "Gets information about a specific Autonomous Database backup."]
 
 module GetAutonomousDatabaseWalletDetails : sig
   val error_to_string :
@@ -757,7 +755,7 @@ module GetAutonomousDatabaseWalletDetails : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the wallet details for the specified Autonomous Database.\n"]
+[@@ocaml.doc "Gets the wallet details for the specified Autonomous Database."]
 
 module GetCloudAutonomousVmCluster : sig
   val error_to_string :
@@ -794,7 +792,7 @@ module GetCloudAutonomousVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a specific Autonomous VM cluster.\n"]
+[@@ocaml.doc "Gets information about a specific Autonomous VM cluster."]
 
 module GetCloudExadataInfrastructure : sig
   val error_to_string :
@@ -831,7 +829,7 @@ module GetCloudExadataInfrastructure : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified Exadata infrastructure.\n"]
+[@@ocaml.doc "Returns information about the specified Exadata infrastructure."]
 
 module GetCloudExadataInfrastructureUnallocatedResources : sig
   val error_to_string :
@@ -869,7 +867,7 @@ module GetCloudExadataInfrastructureUnallocatedResources : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure.\n"]
+  "Retrieves information about unallocated resources in a specified Cloud Exadata Infrastructure."]
 
 module GetCloudVmCluster : sig
   val error_to_string :
@@ -906,7 +904,7 @@ module GetCloudVmCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified VM cluster.\n"]
+[@@ocaml.doc "Returns information about the specified VM cluster."]
 
 module GetDbNode : sig
   val error_to_string :
@@ -943,7 +941,7 @@ module GetDbNode : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified DB node.\n"]
+[@@ocaml.doc "Returns information about the specified DB node."]
 
 module GetDbServer : sig
   val error_to_string :
@@ -980,7 +978,7 @@ module GetDbServer : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified database server.\n"]
+[@@ocaml.doc "Returns information about the specified database server."]
 
 module GetOdbNetwork : sig
   val error_to_string :
@@ -1017,7 +1015,7 @@ module GetOdbNetwork : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the specified ODB network.\n"]
+[@@ocaml.doc "Returns information about the specified ODB network."]
 
 module GetOdbPeeringConnection : sig
   val error_to_string :
@@ -1054,7 +1052,7 @@ module GetOdbPeeringConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about an ODB peering connection.\n"]
+[@@ocaml.doc "Retrieves information about an ODB peering connection."]
 
 module ListAutonomousDatabaseBackups : sig
   val error_to_string :
@@ -1091,7 +1089,7 @@ module ListAutonomousDatabaseBackups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the backups of the specified Autonomous Database.\n"]
+[@@ocaml.doc "Lists the backups of the specified Autonomous Database."]
 
 module ListAutonomousDatabaseClones : sig
   val error_to_string :
@@ -1128,7 +1126,7 @@ module ListAutonomousDatabaseClones : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the clones of the specified Autonomous Database.\n"]
+[@@ocaml.doc "Lists the clones of the specified Autonomous Database."]
 
 module ListAutonomousDatabasePeers : sig
   val error_to_string :
@@ -1165,7 +1163,7 @@ module ListAutonomousDatabasePeers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the peer databases of the specified Autonomous Database.\n"]
+[@@ocaml.doc "Lists the peer databases of the specified Autonomous Database."]
 
 module ListAutonomousDatabases : sig
   val error_to_string :
@@ -1201,7 +1199,7 @@ module ListAutonomousDatabases : sig
 end
 [@@ocaml.doc
   "Returns information about the Autonomous Databases owned by your Amazon Web Services account in \
-   the current Amazon Web Services Region.\n"]
+   the current Amazon Web Services Region."]
 
 module ListAutonomousVirtualMachines : sig
   val error_to_string :
@@ -1238,7 +1236,7 @@ module ListAutonomousVirtualMachines : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all Autonomous VMs in an Autonomous VM cluster.\n"]
+[@@ocaml.doc "Lists all Autonomous VMs in an Autonomous VM cluster."]
 
 module ListCloudAutonomousVmClusters : sig
   val error_to_string :
@@ -1275,7 +1273,7 @@ module ListCloudAutonomousVmClusters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure.\n"]
+[@@ocaml.doc "Lists all Autonomous VM clusters in a specified Cloud Exadata infrastructure."]
 
 module ListCloudExadataInfrastructures : sig
   val error_to_string :
@@ -1310,7 +1308,7 @@ module ListCloudExadataInfrastructures : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the Exadata infrastructures owned by your Amazon Web Services account.\n"]
+  "Returns information about the Exadata infrastructures owned by your Amazon Web Services account."]
 
 module ListCloudVmClusters : sig
   val error_to_string :
@@ -1349,7 +1347,7 @@ module ListCloudVmClusters : sig
 end
 [@@ocaml.doc
   "Returns information about the VM clusters owned by your Amazon Web Services account or only the \
-   ones on the specified Exadata infrastructure.\n"]
+   ones on the specified Exadata infrastructure."]
 
 module ListDbNodes : sig
   val error_to_string :
@@ -1386,7 +1384,7 @@ module ListDbNodes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the DB nodes for the specified VM cluster.\n"]
+[@@ocaml.doc "Returns information about the DB nodes for the specified VM cluster."]
 
 module ListDbServers : sig
   val error_to_string :
@@ -1425,7 +1423,7 @@ module ListDbServers : sig
 end
 [@@ocaml.doc
   "Returns information about the database servers that belong to the specified Exadata \
-   infrastructure.\n"]
+   infrastructure."]
 
 module ListOdbNetworks : sig
   val error_to_string :
@@ -1460,7 +1458,7 @@ module ListOdbNetworks : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the ODB networks owned by your Amazon Web Services account.\n"]
+  "Returns information about the ODB networks owned by your Amazon Web Services account."]
 
 module ListOdbPeeringConnections : sig
   val error_to_string :
@@ -1497,7 +1495,7 @@ module ListOdbPeeringConnections : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all ODB peering connections or those associated with a specific ODB network.\n"]
+[@@ocaml.doc "Lists all ODB peering connections or those associated with a specific ODB network."]
 
 module AcceptMarketplaceRegistration : sig
   val error_to_string :
@@ -1536,7 +1534,7 @@ module AcceptMarketplaceRegistration : sig
 end
 [@@ocaml.doc
   "Registers the Amazon Web Services Marketplace token for your Amazon Web Services account to \
-   activate your Oracle Database\\@Amazon Web Services subscription.\n"]
+   activate your Oracle Database\\@Amazon Web Services subscription."]
 
 module AssociateIamRoleToResource : sig
   val error_to_string :
@@ -1578,7 +1576,7 @@ module AssociateIamRoleToResource : sig
 end
 [@@ocaml.doc
   "Associates an Amazon Web Services Identity and Access Management (IAM) service role with a \
-   specified resource to enable Amazon Web Services service integration.\n"]
+   specified resource to enable Amazon Web Services service integration."]
 
 module DisassociateIamRoleFromResource : sig
   val error_to_string :
@@ -1620,7 +1618,7 @@ module DisassociateIamRoleFromResource : sig
 end
 [@@ocaml.doc
   "Disassociates an Amazon Web Services Identity and Access Management (IAM) service role from a \
-   specified resource to disable Amazon Web Services service integration.\n"]
+   specified resource to disable Amazon Web Services service integration."]
 
 module GetOciOnboardingStatus : sig
   val error_to_string :
@@ -1655,7 +1653,7 @@ module GetOciOnboardingStatus : sig
     result
 end
 [@@ocaml.doc
-  "Returns the tenancy activation link and onboarding status for your Amazon Web Services account.\n"]
+  "Returns the tenancy activation link and onboarding status for your Amazon Web Services account."]
 
 module InitializeService : sig
   val error_to_string :
@@ -1689,7 +1687,7 @@ module InitializeService : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Initializes the ODB service for the first time in an account.\n"]
+[@@ocaml.doc "Initializes the ODB service for the first time in an account."]
 
 module ListAutonomousDatabaseCharacterSets : sig
   val error_to_string :
@@ -1723,7 +1721,7 @@ module ListAutonomousDatabaseCharacterSets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the available character sets for Autonomous Databases.\n"]
+[@@ocaml.doc "Lists the available character sets for Autonomous Databases."]
 
 module ListAutonomousDatabaseVersions : sig
   val error_to_string :
@@ -1757,7 +1755,7 @@ module ListAutonomousDatabaseVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the available Oracle Database software versions for Autonomous Databases.\n"]
+[@@ocaml.doc "Lists the available Oracle Database software versions for Autonomous Databases."]
 
 module ListDbSystemShapes : sig
   val error_to_string :
@@ -1792,7 +1790,7 @@ module ListDbSystemShapes : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about the shapes that are available for an Exadata infrastructure.\n"]
+  "Returns information about the shapes that are available for an Exadata infrastructure."]
 
 module ListGiVersions : sig
   val error_to_string :
@@ -1828,7 +1826,7 @@ module ListGiVersions : sig
 end
 [@@ocaml.doc
   "Returns information about Oracle Grid Infrastructure (GI) software versions that are available \
-   for a VM cluster for the specified shape.\n"]
+   for a VM cluster for the specified shape."]
 
 module ListSystemVersions : sig
   val error_to_string :
@@ -1867,7 +1865,8 @@ module ListSystemVersions : sig
 end
 [@@ocaml.doc
   "Returns information about the system versions that are available for a VM cluster for the \
-   specified [giVersion] and [shape].\n"]
+   specified {!Types.type-list_system_versions_input.gi_version} and \
+   {!Types.type-list_system_versions_input.shape}."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1892,7 +1891,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the tags applied to this resource.\n"]
+[@@ocaml.doc "Returns information about the tags applied to this resource."]
 
 module RebootAutonomousDatabase : sig
   val error_to_string :
@@ -1932,7 +1931,7 @@ module RebootAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Reboots the specified Autonomous Database.\n"]
+[@@ocaml.doc "Reboots the specified Autonomous Database."]
 
 module RebootDbNode : sig
   val error_to_string :
@@ -1969,7 +1968,7 @@ module RebootDbNode : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Reboots the specified DB node in a VM cluster.\n"]
+[@@ocaml.doc "Reboots the specified DB node in a VM cluster."]
 
 module RestoreAutonomousDatabase : sig
   val error_to_string :
@@ -2009,7 +2008,7 @@ module RestoreAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Restores the specified Autonomous Database to a point in time.\n"]
+[@@ocaml.doc "Restores the specified Autonomous Database to a point in time."]
 
 module ShrinkAutonomousDatabase : sig
   val error_to_string :
@@ -2049,7 +2048,7 @@ module ShrinkAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Shrinks the storage of the specified Autonomous Database to reclaim unused space.\n"]
+[@@ocaml.doc "Shrinks the storage of the specified Autonomous Database to reclaim unused space."]
 
 module StartAutonomousDatabase : sig
   val error_to_string :
@@ -2089,7 +2088,7 @@ module StartAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts the specified Autonomous Database.\n"]
+[@@ocaml.doc "Starts the specified Autonomous Database."]
 
 module StartDbNode : sig
   val error_to_string :
@@ -2126,7 +2125,7 @@ module StartDbNode : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts the specified DB node in a VM cluster.\n"]
+[@@ocaml.doc "Starts the specified DB node in a VM cluster."]
 
 module StopAutonomousDatabase : sig
   val error_to_string :
@@ -2166,7 +2165,7 @@ module StopAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the specified Autonomous Database.\n"]
+[@@ocaml.doc "Stops the specified Autonomous Database."]
 
 module StopDbNode : sig
   val error_to_string :
@@ -2203,7 +2202,7 @@ module StopDbNode : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the specified DB node in a VM cluster.\n"]
+[@@ocaml.doc "Stops the specified DB node in a VM cluster."]
 
 module SwitchoverAutonomousDatabase : sig
   val error_to_string :
@@ -2244,7 +2243,7 @@ module SwitchoverAutonomousDatabase : sig
     result
 end
 [@@ocaml.doc
-  "Performs a switchover of the specified Autonomous Database to a standby peer database.\n"]
+  "Performs a switchover of the specified Autonomous Database to a standby peer database."]
 
 module TagResource : sig
   val error_to_string :
@@ -2272,7 +2271,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Applies tags to the specified resource.\n"]
+[@@ocaml.doc "Applies tags to the specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2297,7 +2296,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from the specified resource.\n"]
+[@@ocaml.doc "Removes tags from the specified resource."]
 
 module UpdateAutonomousDatabase : sig
   val error_to_string :
@@ -2337,7 +2336,7 @@ module UpdateAutonomousDatabase : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the properties of an Autonomous Database.\n"]
+[@@ocaml.doc "Updates the properties of an Autonomous Database."]
 
 module UpdateAutonomousDatabaseBackup : sig
   val error_to_string :
@@ -2377,7 +2376,7 @@ module UpdateAutonomousDatabaseBackup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the properties of an Autonomous Database backup.\n"]
+[@@ocaml.doc "Updates the properties of an Autonomous Database backup."]
 
 module UpdateCloudExadataInfrastructure : sig
   val error_to_string :
@@ -2417,7 +2416,7 @@ module UpdateCloudExadataInfrastructure : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the properties of an Exadata infrastructure resource.\n"]
+[@@ocaml.doc "Updates the properties of an Exadata infrastructure resource."]
 
 module UpdateOdbNetwork : sig
   val error_to_string :
@@ -2457,7 +2456,7 @@ module UpdateOdbNetwork : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates properties of a specified ODB network.\n"]
+[@@ocaml.doc "Updates properties of a specified ODB network."]
 
 module UpdateOdbPeeringConnection : sig
   val error_to_string :
@@ -2499,4 +2498,4 @@ module UpdateOdbPeeringConnection : sig
 end
 [@@ocaml.doc
   "Modifies the settings of an Oracle Database\\@Amazon Web Services peering connection. You can \
-   update the display name and add or remove CIDR blocks from the peering connection.\n"]
+   update the display name and add or remove CIDR blocks from the peering connection."]

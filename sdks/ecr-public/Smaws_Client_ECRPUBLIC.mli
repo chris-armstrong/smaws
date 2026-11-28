@@ -1,4 +1,13 @@
-(** ECR PUBLIC client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Elastic Container Registry Public (Amazon ECR Public) is a managed container image \
+ registry service. Amazon ECR provides both public and private registries to host your container \
+ images. You can use the Docker CLI or your preferred client to push, pull, and manage images. \
+ Amazon ECR provides a secure, scalable, and reliable registry for your Docker or Open Container \
+ Initiative (OCI) images. Amazon ECR supports public repositories with this API. For information \
+ about the Amazon ECR API for private repositories, see {{: \
+ https://docs.aws.amazon.com/AmazonECR/latest/APIReference/Welcome.html }Amazon Elastic Container \
+ Registry API Reference}.\n\n\
+ ECR PUBLIC client library built on EIO."]
 
 open Types
 
@@ -399,9 +408,7 @@ end
    has been uploaded before. If it has been uploaded, then the image layer is skipped.\n\n\
   \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \  \n\
-  \   "]
+   push images."]
 
 module BatchDeleteImage : sig
   val error_to_string :
@@ -439,11 +446,9 @@ end
   "Deletes a list of specified images that are within a repository in a public registry. Images \
    are specified with either an [imageTag] or [imageDigest].\n\n\
   \ You can remove a tag from an image by specifying the image's tag in your request. When you \
-   remove the last tag from an image, the image is deleted from your repository.\n\
-  \ \n\
-  \  You can completely delete an image (and all of its tags) by specifying the digest of the \
-   image in your request.\n\
-  \  "]
+   remove the last tag from an image, the image is deleted from your repository.\n\n\
+  \ You can completely delete an image (and all of its tags) by specifying the digest of the image \
+   in your request."]
 
 module CompleteLayerUpload : sig
   val error_to_string :
@@ -500,13 +505,10 @@ end
    repository name, and upload ID. You can optionally provide a [sha256] digest of the image layer \
    for data validation purposes.\n\n\
   \ When an image is pushed, the CompleteLayerUpload API is called once for each new image layer \
-   to verify that the upload is complete.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   to verify that the upload is complete.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module CreateRepository : sig
   val error_to_string :
@@ -550,9 +552,9 @@ module CreateRepository : sig
     result
 end
 [@@ocaml.doc
-  "Creates a repository in a public registry. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html}Amazon ECR \
-   repositories} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+  "Creates a repository in a public registry. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html }Amazon ECR \
+   repositories} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module DeleteRepository : sig
   val error_to_string :
@@ -591,8 +593,9 @@ module DeleteRepository : sig
 end
 [@@ocaml.doc
   "Deletes a repository in a public registry. If the repository contains images, you must either \
-   manually delete all images in the repository or use the [force] option. This option deletes all \
-   images on your behalf before deleting the repository.\n"]
+   manually delete all images in the repository or use the \
+   {!Types.type-delete_repository_request.force} option. This option deletes all images on your \
+   behalf before deleting the repository."]
 
 module DeleteRepositoryPolicy : sig
   val error_to_string :
@@ -629,7 +632,7 @@ module DeleteRepositoryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the repository policy that's associated with the specified repository.\n"]
+[@@ocaml.doc "Deletes the repository policy that's associated with the specified repository."]
 
 module DescribeImages : sig
   val error_to_string :
@@ -671,9 +674,7 @@ end
   \  Beginning with Docker version 1.9, the Docker client compresses image layers before pushing \
    them to a V2 Docker registry. The output of the [docker images] command shows the uncompressed \
    image size. Therefore, it might return a larger image size than the image sizes that are \
-   returned by [DescribeImages].\n\
-  \  \n\
-  \   "]
+   returned by {!module-DescribeImages}."]
 
 module DescribeImageTags : sig
   val error_to_string :
@@ -707,7 +708,7 @@ module DescribeImageTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the image tag details for a repository in a public registry.\n"]
+[@@ocaml.doc "Returns the image tag details for a repository in a public registry."]
 
 module DescribeRegistries : sig
   val error_to_string :
@@ -738,7 +739,7 @@ module DescribeRegistries : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns details for a public registry.\n"]
+[@@ocaml.doc "Returns details for a public registry."]
 
 module DescribeRepositories : sig
   val error_to_string :
@@ -772,7 +773,7 @@ module DescribeRepositories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes repositories that are in a public registry.\n"]
+[@@ocaml.doc "Describes repositories that are in a public registry."]
 
 module GetAuthorizationToken : sig
   val error_to_string :
@@ -807,7 +808,7 @@ end
   "Retrieves an authorization token. An authorization token represents your IAM authentication \
    credentials. You can use it to access any Amazon ECR registry that your IAM principal has \
    access to. The authorization token is valid for 12 hours. This API requires the \
-   [ecr-public:GetAuthorizationToken] and [sts:GetServiceBearerToken] permissions.\n"]
+   [ecr-public:GetAuthorizationToken] and [sts:GetServiceBearerToken] permissions."]
 
 module GetRegistryCatalogData : sig
   val error_to_string :
@@ -835,7 +836,7 @@ module GetRegistryCatalogData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves catalog metadata for a public registry.\n"]
+[@@ocaml.doc "Retrieves catalog metadata for a public registry."]
 
 module GetRepositoryCatalogData : sig
   val error_to_string :
@@ -874,7 +875,7 @@ module GetRepositoryCatalogData : sig
 end
 [@@ocaml.doc
   "Retrieve catalog metadata for a repository in a public registry. This metadata is displayed \
-   publicly in the Amazon ECR Public Gallery.\n"]
+   publicly in the Amazon ECR Public Gallery."]
 
 module GetRepositoryPolicy : sig
   val error_to_string :
@@ -911,7 +912,7 @@ module GetRepositoryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the repository policy for the specified repository.\n"]
+[@@ocaml.doc "Retrieves the repository policy for the specified repository."]
 
 module InitiateLayerUpload : sig
   val error_to_string :
@@ -952,13 +953,10 @@ end
   "Notifies Amazon ECR that you intend to upload an image layer.\n\n\
   \ When an image is pushed, the InitiateLayerUpload API is called once for each image layer that \
    hasn't already been uploaded. Whether an image layer uploads is determined by the \
-   BatchCheckLayerAvailability API action.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   BatchCheckLayerAvailability API action.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -992,7 +990,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the tags for an Amazon ECR Public resource.\n"]
+[@@ocaml.doc "List the tags for an Amazon ECR Public resource."]
 
 module PutImage : sig
   val error_to_string :
@@ -1051,13 +1049,10 @@ end
   "Creates or updates the image manifest and tags that are associated with an image.\n\n\
   \ When an image is pushed and all new image layers have been uploaded, the PutImage API is \
    called once to create or update the image manifest and the tags that are associated with the \
-   image.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   image.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module PutRegistryCatalogData : sig
   val error_to_string :
@@ -1088,7 +1083,7 @@ module PutRegistryCatalogData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Create or update the catalog data for a public registry.\n"]
+[@@ocaml.doc "Create or update the catalog data for a public registry."]
 
 module PutRepositoryCatalogData : sig
   val error_to_string :
@@ -1122,7 +1117,7 @@ module PutRepositoryCatalogData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates the catalog data for a repository in a public registry.\n"]
+[@@ocaml.doc "Creates or updates the catalog data for a repository in a public registry."]
 
 module SetRepositoryPolicy : sig
   val error_to_string :
@@ -1158,9 +1153,9 @@ module SetRepositoryPolicy : sig
 end
 [@@ocaml.doc
   "Applies a repository policy to the specified public repository to control access permissions. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html}Amazon ECR \
-   Repository Policies} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+   For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html }Amazon ECR \
+   Repository Policies} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module TagResource : sig
   val error_to_string :
@@ -1201,9 +1196,10 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  "Associates the specified tags to a resource with the specified [resourceArn]. If existing tags \
-   on a resource aren't specified in the request parameters, they aren't changed. When a resource \
-   is deleted, the tags associated with that resource are also deleted.\n"]
+  "Associates the specified tags to a resource with the specified \
+   {!Types.type-tag_resource_request.resource_arn}. If existing tags on a resource aren't \
+   specified in the request parameters, they aren't changed. When a resource is deleted, the tags \
+   associated with that resource are also deleted."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1243,9 +1239,9 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes specified tags from a resource.\n"]
+[@@ocaml.doc "Deletes specified tags from a resource."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UploadLayerPart : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1294,13 +1290,10 @@ end
   "Uploads an image layer part to Amazon ECR.\n\n\
   \ When an image is pushed, each new image layer is uploaded in parts. The maximum size of each \
    image layer part can be 20971520 bytes (about 20MB). The UploadLayerPart API is called once for \
-   each new image layer part.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   each new image layer part.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

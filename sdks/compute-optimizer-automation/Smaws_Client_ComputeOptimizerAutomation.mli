@@ -1,4 +1,14 @@
-(** Compute Optimizer Automation client library built on EIO. *)
+[@@@ocaml.text
+"Automation is a feature within Amazon Web Services Compute Optimizer that enables you to apply \
+ optimization recommendations to your Amazon Web Services resources, reducing costs and improving \
+ performance. You can apply recommended actions directly or create automation rules that implement \
+ recommendations on a recurring schedule when they match your specified criteria. With automation \
+ rules, set criteria such as Amazon Web Services Region and Resource Tags to target specific \
+ geographies and workloads. Configure rules to run daily, weekly, or monthly, and Compute \
+ Optimizer continuously evaluates new recommendations against your criteria. Track automation \
+ events over time, examine detailed step history, estimate savings achieved, and reverse actions \
+ directly from Compute Optimizer when needed.\n\n\
+ Compute Optimizer Automation client library built on EIO."]
 
 open Types
 
@@ -585,9 +595,7 @@ end
    to \"Any allowed,\" which permits the management account to create Automation rules that \
    automatically apply actions to that account. If the member account has not previously enabled \
    the Automation feature, the association process automatically enables it.\n\n\
-  \  Only the management account or a delegated administrator can perform this action.\n\
-  \  \n\
-  \   "]
+  \  Only the management account or a delegated administrator can perform this action."]
 
 module CreateAutomationRule : sig
   val error_to_string :
@@ -643,8 +651,8 @@ module CreateAutomationRule : sig
     result
 end
 [@@ocaml.doc
-  " Creates a new automation rule to apply recommended actions to resources based on specified \
-   criteria. \n"]
+  "Creates a new automation rule to apply recommended actions to resources based on specified \
+   criteria."]
 
 module DeleteAutomationRule : sig
   val error_to_string :
@@ -696,7 +704,7 @@ module DeleteAutomationRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes an existing automation rule. \n"]
+[@@ocaml.doc "Deletes an existing automation rule."]
 
 module DisassociateAccounts : sig
   val error_to_string :
@@ -749,13 +757,11 @@ module DisassociateAccounts : sig
     result
 end
 [@@ocaml.doc
-  " Disassociates member accounts from your organization's management account, removing \
-   centralized automation capabilities. Once disassociated, organization rules no longer apply to \
-   the member account, and the management account (or delegated administrator) cannot create \
-   Automation rules for that account. \n\n\
-  \  Only the management account or a delegated administrator can perform this action.\n\
-  \  \n\
-  \   "]
+  "Disassociates member accounts from your organization's management account, removing centralized \
+   automation capabilities. Once disassociated, organization rules no longer apply to the member \
+   account, and the management account (or delegated administrator) cannot create Automation rules \
+   for that account. \n\n\
+  \  Only the management account or a delegated administrator can perform this action."]
 
 module GetAutomationEvent : sig
   val error_to_string :
@@ -801,7 +807,7 @@ module GetAutomationEvent : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves details about a specific automation event. \n"]
+[@@ocaml.doc "Retrieves details about a specific automation event."]
 
 module GetAutomationRule : sig
   val error_to_string :
@@ -847,7 +853,7 @@ module GetAutomationRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves details about a specific automation rule. \n"]
+[@@ocaml.doc "Retrieves details about a specific automation rule."]
 
 module GetEnrollmentConfiguration : sig
   val error_to_string :
@@ -893,7 +899,7 @@ module GetEnrollmentConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves the current enrollment configuration for Compute Optimizer Automation. \n"]
+[@@ocaml.doc "Retrieves the current enrollment configuration for Compute Optimizer Automation."]
 
 module ListAccounts : sig
   val error_to_string :
@@ -940,11 +946,9 @@ module ListAccounts : sig
     result
 end
 [@@ocaml.doc
-  " Lists the accounts in your organization that are enrolled in Compute Optimizer and whether \
-   they have enabled Automation. \n\n\
-  \  Only the management account or a delegated administrator can perform this action.\n\
-  \  \n\
-  \   "]
+  "Lists the accounts in your organization that are enrolled in Compute Optimizer and whether they \
+   have enabled Automation. \n\n\
+  \  Only the management account or a delegated administrator can perform this action."]
 
 module ListAutomationEventSteps : sig
   val error_to_string :
@@ -992,7 +996,7 @@ module ListAutomationEventSteps : sig
 end
 [@@ocaml.doc
   "Lists the steps for a specific automation event. You can only list steps for events created \
-   within the past year. \n"]
+   within the past year."]
 
 module ListAutomationEventSummaries : sig
   val error_to_string :
@@ -1037,7 +1041,7 @@ module ListAutomationEventSummaries : sig
 end
 [@@ocaml.doc
   "Provides a summary of automation events based on specified filters. Only events created within \
-   the past year will be included in the summary. \n"]
+   the past year will be included in the summary."]
 
 module ListAutomationEvents : sig
   val error_to_string :
@@ -1082,7 +1086,7 @@ module ListAutomationEvents : sig
 end
 [@@ocaml.doc
   "Lists automation events based on specified filters. You can retrieve events that were created \
-   within the past year. \n"]
+   within the past year."]
 
 module ListAutomationRulePreview : sig
   val error_to_string :
@@ -1127,7 +1131,7 @@ module ListAutomationRulePreview : sig
 end
 [@@ocaml.doc
   "Returns a preview of the recommended actions that match your Automation rule's configuration \
-   and criteria. \n"]
+   and criteria."]
 
 module ListAutomationRulePreviewSummaries : sig
   val error_to_string :
@@ -1172,7 +1176,7 @@ module ListAutomationRulePreviewSummaries : sig
 end
 [@@ocaml.doc
   "Returns a summary of the recommended actions that match your rule preview configuration and \
-   criteria. \n"]
+   criteria."]
 
 module ListAutomationRules : sig
   val error_to_string :
@@ -1215,7 +1219,7 @@ module ListAutomationRules : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the automation rules that match specified filters. \n"]
+[@@ocaml.doc "Lists the automation rules that match specified filters."]
 
 module ListRecommendedActionSummaries : sig
   val error_to_string :
@@ -1259,12 +1263,10 @@ module ListRecommendedActionSummaries : sig
     result
 end
 [@@ocaml.doc
-  " Provides a summary of recommended actions based on specified filters. \n\n\
+  "Provides a summary of recommended actions based on specified filters. \n\n\
   \  Management accounts and delegated administrators can retrieve recommended actions that \
    include associated member accounts. You can associate a member account using \
-   [AssociateAccounts].\n\
-  \  \n\
-  \   "]
+   {!module-AssociateAccounts}."]
 
 module ListRecommendedActions : sig
   val error_to_string :
@@ -1308,12 +1310,10 @@ module ListRecommendedActions : sig
     result
 end
 [@@ocaml.doc
-  " Lists the recommended actions based that match specified filters. \n\n\
+  "Lists the recommended actions based that match specified filters. \n\n\
   \  Management accounts and delegated administrators can retrieve recommended actions that \
    include associated member accounts. You can associate a member account using \
-   [AssociateAccounts].\n\
-  \  \n\
-  \   "]
+   {!module-AssociateAccounts}."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1359,7 +1359,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists the tags for a specified resource. \n"]
+[@@ocaml.doc "Lists the tags for a specified resource."]
 
 module RollbackAutomationEvent : sig
   val error_to_string :
@@ -1412,12 +1412,10 @@ module RollbackAutomationEvent : sig
     result
 end
 [@@ocaml.doc
-  " Initiates a rollback for a completed automation event. \n\n\
+  "Initiates a rollback for a completed automation event. \n\n\
   \  Management accounts and delegated administrators can only initiate a rollback for events \
    belonging to associated member accounts. You can associate a member account using \
-   [AssociateAccounts].\n\
-  \  \n\
-  \   "]
+   {!module-AssociateAccounts}."]
 
 module StartAutomationEvent : sig
   val error_to_string :
@@ -1473,11 +1471,10 @@ module StartAutomationEvent : sig
     result
 end
 [@@ocaml.doc
-  " Initiates a one-time, on-demand automation for the specified recommended action. \n\n\
+  "Initiates a one-time, on-demand automation for the specified recommended action. \n\n\
   \  Management accounts and delegated administrators can only initiate recommended actions for \
-   associated member accounts. You can associate a member account using [AssociateAccounts].\n\
-  \  \n\
-  \   "]
+   associated member accounts. You can associate a member account using \
+   {!module-AssociateAccounts}."]
 
 module TagResource : sig
   val error_to_string :
@@ -1529,7 +1526,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Adds tags to the specified resource. \n"]
+[@@ocaml.doc "Adds tags to the specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1581,7 +1578,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Removes tags from the specified resource. \n"]
+[@@ocaml.doc "Removes tags from the specified resource."]
 
 module UpdateAutomationRule : sig
   val error_to_string :
@@ -1633,9 +1630,9 @@ module UpdateAutomationRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates an existing automation rule. \n"]
+[@@ocaml.doc "Updates an existing automation rule."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateEnrollmentConfiguration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1690,7 +1687,7 @@ module UpdateEnrollmentConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Updates your account\226\128\153s Compute Optimizer Automation enrollment configuration. \n"]
+  "Updates your account\226\128\153s Compute Optimizer Automation enrollment configuration."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

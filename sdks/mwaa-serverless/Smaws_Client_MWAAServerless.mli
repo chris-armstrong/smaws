@@ -1,4 +1,12 @@
-(** MWAA Serverless client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Managed Workflows for Apache Airflow Serverless provides a managed workflow orchestration \
+ platform for running Apache Airflow workflows in a serverless environment. You can use Amazon \
+ Managed Workflows for Apache Airflow Serverless to create, manage, and run data processing \
+ workflows without managing the underlying infrastructure, Airflow clusters, metadata databases, \
+ or scheduling overhead. The service provides secure multi-tenant run environments with automatic \
+ scaling, comprehensive logging, and integration with multiple Amazon Web Services services for \
+ orchestrating complex analytics workloads.\n\n\
+ MWAA Serverless client library built on EIO."]
 
 open Types
 
@@ -364,7 +372,7 @@ end
    must provide the workflow definition as a YAML file stored in Amazon S3 that defines the DAG \
    structure using supported Amazon Web Services operators. Amazon Managed Workflows for Apache \
    Airflow Serverless automatically creates the first version of the workflow and sets up the \
-   necessary execution environment with multi-tenant isolation and security controls.\n"]
+   necessary execution environment with multi-tenant isolation and security controls."]
 
 module DeleteWorkflow : sig
   val error_to_string :
@@ -410,7 +418,7 @@ end
    associated resources are properly cleaned up, including stopping any running executions, \
    removing scheduled triggers, and cleaning up execution history. The deletion process respects \
    the multi-tenant isolation boundaries and ensures that no residual data or configurations \
-   remain that could affect other customers or workflows.\n"]
+   remain that could affect other customers or workflows."]
 
 module GetTaskInstance : sig
   val error_to_string :
@@ -456,7 +464,7 @@ end
    Managed Workflows for Apache Airflow Serverless environment. Each task instance runs in an \
    isolated ECS container with dedicated resources and security boundaries. The service tracks \
    task execution state, retry attempts, and provides detailed timing and error information for \
-   troubleshooting and monitoring purposes.\n"]
+   troubleshooting and monitoring purposes."]
 
 module GetWorkflow : sig
   val error_to_string :
@@ -498,7 +506,7 @@ module GetWorkflow : sig
 end
 [@@ocaml.doc
   "Retrieves detailed information about a workflow, including its configuration, status, and \
-   metadata.\n"]
+   metadata."]
 
 module GetWorkflowRun : sig
   val error_to_string :
@@ -540,7 +548,7 @@ module GetWorkflowRun : sig
 end
 [@@ocaml.doc
   "Retrieves detailed information about a specific workflow run, including its status, execution \
-   details, and task instances.\n"]
+   details, and task instances."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -582,7 +590,7 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Lists all tags that are associated with a specified Amazon Managed Workflows for Apache Airflow \
-   Serverless resource.\n"]
+   Serverless resource."]
 
 module ListTaskInstances : sig
   val error_to_string :
@@ -620,7 +628,7 @@ module ListTaskInstances : sig
     result
 end
 [@@ocaml.doc
-  "Lists all task instances for a specific workflow run, with optional pagination support.\n"]
+  "Lists all task instances for a specific workflow run, with optional pagination support."]
 
 module ListWorkflowRuns : sig
   val error_to_string :
@@ -658,7 +666,7 @@ module ListWorkflowRuns : sig
     result
 end
 [@@ocaml.doc
-  "Lists all runs for a specified workflow, with optional pagination and filtering support.\n"]
+  "Lists all runs for a specified workflow, with optional pagination and filtering support."]
 
 module ListWorkflowVersions : sig
   val error_to_string :
@@ -695,7 +703,7 @@ module ListWorkflowVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all versions of a specified workflow, with optional pagination support.\n"]
+[@@ocaml.doc "Lists all versions of a specified workflow, with optional pagination support."]
 
 module ListWorkflows : sig
   val error_to_string :
@@ -739,7 +747,7 @@ end
    a highly available, distributed storage system that enables efficient querying and filtering. \
    The service implements proper access controls to ensure you can only view workflows that you \
    have permissions to access, supporting both individual and team-based workflow management \
-   scenarios.\n"]
+   scenarios."]
 
 module StartWorkflowRun : sig
   val error_to_string :
@@ -791,7 +799,7 @@ end
    schedules the workflow execution across its managed Airflow environment, automatically scaling \
    ECS worker tasks based on the workload. The service handles task isolation, dependency \
    resolution, and provides comprehensive monitoring and logging throughout the execution \
-   lifecycle.\n"]
+   lifecycle."]
 
 module StopWorkflowRun : sig
   val error_to_string :
@@ -837,7 +845,7 @@ end
    shuts down the workflow execution by stopping task scheduling and terminating active ECS worker \
    containers. The operation transitions the workflow run to a [STOPPING] state and then to \
    [STOPPED] once all cleanup is complete. In-flight tasks may complete or be terminated depending \
-   on their current execution state.\n"]
+   on their current execution state."]
 
 module TagResource : sig
   val error_to_string :
@@ -879,7 +887,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds tags to an Amazon Managed Workflows for Apache Airflow Serverless resource. Tags are \
-   key-value pairs that help you organize and categorize your resources.\n"]
+   key-value pairs that help you organize and categorize your resources."]
 
 module UntagResource : sig
   val error_to_string :
@@ -921,9 +929,9 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes tags from an Amazon Managed Workflows for Apache Airflow Serverless resource. This \
-   operation removes the specified tags from the resource.\n"]
+   operation removes the specified tags from the resource."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateWorkflow : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -974,7 +982,7 @@ end
    Managed Workflows for Apache Airflow Serverless automatically creates a new version with the \
    updated configuration and disables scheduling on all previous versions to ensure only one \
    version is actively scheduled at a time. The update operation maintains workflow history while \
-   providing a clean transition to the new configuration.\n"]
+   providing a clean transition to the new configuration."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

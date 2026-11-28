@@ -1,4 +1,7 @@
-(** PartnerCentral Channel client library built on EIO. *)
+[@@@ocaml.text
+"AWS Partner Central Channel service for managing partner relationships, handshakes, and program \
+ management accounts.\n\n\
+ PartnerCentral Channel client library built on EIO."]
 
 open Types
 
@@ -461,7 +464,7 @@ module AcceptChannelHandshake : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Accepts a pending channel handshake request from another AWS account.\n"]
+[@@ocaml.doc "Accepts a pending channel handshake request from another AWS account."]
 
 module CancelChannelHandshake : sig
   val error_to_string :
@@ -498,7 +501,7 @@ module CancelChannelHandshake : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Cancels a pending channel handshake request.\n"]
+[@@ocaml.doc "Cancels a pending channel handshake request."]
 
 module CreateChannelHandshake : sig
   val error_to_string :
@@ -542,7 +545,7 @@ module CreateChannelHandshake : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new channel handshake request to establish a partnership with another AWS account.\n"]
+  "Creates a new channel handshake request to establish a partnership with another AWS account."]
 
 module CreateProgramManagementAccount : sig
   val error_to_string :
@@ -585,7 +588,7 @@ module CreateProgramManagementAccount : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new program management account for managing partner relationships.\n"]
+[@@ocaml.doc "Creates a new program management account for managing partner relationships."]
 
 module CreateRelationship : sig
   val error_to_string :
@@ -628,7 +631,7 @@ module CreateRelationship : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new partner relationship between accounts.\n"]
+[@@ocaml.doc "Creates a new partner relationship between accounts."]
 
 module DeleteProgramManagementAccount : sig
   val error_to_string :
@@ -668,7 +671,7 @@ module DeleteProgramManagementAccount : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a program management account.\n"]
+[@@ocaml.doc "Deletes a program management account."]
 
 module DeleteRelationship : sig
   val error_to_string :
@@ -708,7 +711,7 @@ module DeleteRelationship : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a partner relationship.\n"]
+[@@ocaml.doc "Deletes a partner relationship."]
 
 module GetRelationship : sig
   val error_to_string :
@@ -745,7 +748,7 @@ module GetRelationship : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves details of a specific partner relationship.\n"]
+[@@ocaml.doc "Retrieves details of a specific partner relationship."]
 
 module ListChannelHandshakes : sig
   val error_to_string :
@@ -782,7 +785,7 @@ module ListChannelHandshakes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists channel handshakes based on specified criteria.\n"]
+[@@ocaml.doc "Lists channel handshakes based on specified criteria."]
 
 module ListProgramManagementAccounts : sig
   val error_to_string :
@@ -819,7 +822,7 @@ module ListProgramManagementAccounts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists program management accounts based on specified criteria.\n"]
+[@@ocaml.doc "Lists program management accounts based on specified criteria."]
 
 module ListRelationships : sig
   val error_to_string :
@@ -856,7 +859,7 @@ module ListRelationships : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists partner relationships based on specified criteria.\n"]
+[@@ocaml.doc "Lists partner relationships based on specified criteria."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -893,7 +896,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists tags associated with a specific resource.\n"]
+[@@ocaml.doc "Lists tags associated with a specific resource."]
 
 module RejectChannelHandshake : sig
   val error_to_string :
@@ -930,7 +933,7 @@ module RejectChannelHandshake : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Rejects a pending channel handshake request.\n"]
+[@@ocaml.doc "Rejects a pending channel handshake request."]
 
 module TagResource : sig
   val error_to_string :
@@ -970,7 +973,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds or updates tags for a specified resource.\n"]
+[@@ocaml.doc "Adds or updates tags for a specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1010,7 +1013,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from a specified resource.\n"]
+[@@ocaml.doc "Removes tags from a specified resource."]
 
 module UpdateProgramManagementAccount : sig
   val error_to_string :
@@ -1050,9 +1053,9 @@ module UpdateProgramManagementAccount : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the properties of a program management account.\n"]
+[@@ocaml.doc "Updates the properties of a program management account."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateRelationship : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1091,7 +1094,7 @@ module UpdateRelationship : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the properties of a partner relationship.\n"]
+[@@ocaml.doc "Updates the properties of a partner relationship."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -44,10 +44,9 @@ end
    subnets and security groups for the cluster must already exist before you use this API action.\n\n\
   \  It takes time for PCS to create the cluster. The cluster is in a [Creating] state until it is \
    ready to use. There can only be 1 cluster in a [Creating] state per Amazon Web Services Region \
-   per Amazon Web Services account. [CreateCluster] fails with a [ServiceQuotaExceededException] \
-   if there is already a cluster in a [Creating] state.\n\
-  \  \n\
-  \   "]
+   per Amazon Web Services account. {!module-CreateCluster} fails with a \
+   {!Types.type-service_quota_exceeded_exception} if there is already a cluster in a [Creating] \
+   state."]
 
 module CreateComputeNodeGroup : sig
   val error_to_string :
@@ -97,10 +96,10 @@ end
    provide to this API action to launch compute nodes in your account. You can only specify \
    subnets in the same Amazon VPC as your cluster. You receive billing charges for the compute \
    nodes that PCS launches in your account. You must already have a launch template before you \
-   call this API. For more information, see \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html}Launch an \
+   call this API. For more information, see {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html }Launch an \
    instance from a launch template} in the {i Amazon Elastic Compute Cloud User Guide for Linux \
-   Instances}.\n"]
+   Instances}."]
 
 module CreateQueue : sig
   val error_to_string :
@@ -145,7 +144,7 @@ module CreateQueue : sig
 end
 [@@ocaml.doc
   "Creates a job queue. You must associate 1 or more compute node groups with the queue. You can \
-   associate 1 compute node group with multiple queues.\n"]
+   associate 1 compute node group with multiple queues."]
 
 module DeleteCluster : sig
   val error_to_string :
@@ -187,7 +186,7 @@ module DeleteCluster : sig
 end
 [@@ocaml.doc
   "Deletes a cluster and all its linked resources. You must delete all queues and compute node \
-   groups associated with the cluster before you can delete the cluster.\n"]
+   groups associated with the cluster before you can delete the cluster."]
 
 module DeleteComputeNodeGroup : sig
   val error_to_string :
@@ -229,7 +228,7 @@ module DeleteComputeNodeGroup : sig
 end
 [@@ocaml.doc
   "Deletes a compute node group. You must delete all queues associated with the compute node group \
-   first.\n"]
+   first."]
 
 module DeleteQueue : sig
   val error_to_string :
@@ -271,7 +270,7 @@ module DeleteQueue : sig
 end
 [@@ocaml.doc
   "Deletes a job queue. If the compute node group associated with this queue isn't associated with \
-   any other queues, PCS terminates all the compute nodes for this queue.\n"]
+   any other queues, PCS terminates all the compute nodes for this queue."]
 
 module GetCluster : sig
   val error_to_string :
@@ -314,7 +313,7 @@ end
 [@@ocaml.doc
   "Returns detailed information about a running cluster in your account. This API action provides \
    networking information, endpoint information for communication with the scheduler, and \
-   provisioning status.\n"]
+   provisioning status."]
 
 module GetComputeNodeGroup : sig
   val error_to_string :
@@ -357,7 +356,7 @@ end
 [@@ocaml.doc
   "Returns detailed information about a compute node group. This API action provides networking \
    information, EC2 instance type, compute node group status, and scheduler (such as Slurm) \
-   configuration.\n"]
+   configuration."]
 
 module GetQueue : sig
   val error_to_string :
@@ -399,7 +398,7 @@ module GetQueue : sig
 end
 [@@ocaml.doc
   "Returns detailed information about a queue. The information includes the compute node groups \
-   that the queue uses to schedule jobs.\n"]
+   that the queue uses to schedule jobs."]
 
 module ListClusters : sig
   val error_to_string :
@@ -439,7 +438,7 @@ module ListClusters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of running clusters in your account.\n"]
+[@@ocaml.doc "Returns a list of running clusters in your account."]
 
 module ListComputeNodeGroups : sig
   val error_to_string :
@@ -479,7 +478,7 @@ module ListComputeNodeGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all compute node groups associated with a cluster.\n"]
+[@@ocaml.doc "Returns a list of all compute node groups associated with a cluster."]
 
 module ListQueues : sig
   val error_to_string :
@@ -519,7 +518,7 @@ module ListQueues : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all queues associated with a cluster.\n"]
+[@@ocaml.doc "Returns a list of all queues associated with a cluster."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -544,7 +543,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all tags on an PCS resource.\n"]
+[@@ocaml.doc "Returns a list of all tags on an PCS resource."]
 
 module RegisterComputeNodeGroupInstance : sig
   val error_to_string :
@@ -573,10 +572,8 @@ module RegisterComputeNodeGroupInstance : sig
     result
 end
 [@@ocaml.doc
-  " This API action isn't intended for you to use.\n\
-  \ \n\
-  \   PCS uses this API action to register the compute nodes it launches in your account.\n\
-  \   "]
+  "This API action isn't intended for you to use.\n\n\
+  \  PCS uses this API action to register the compute nodes it launches in your account."]
 
 module TagResource : sig
   val error_to_string :
@@ -608,7 +605,7 @@ end
   "Adds or edits tags on an PCS resource. Each tag consists of a tag key and a tag value. The tag \
    key and tag value are case-sensitive strings. The tag value can be an empty (null) string. To \
    add a tag, specify a new tag key and a tag value. To edit a tag, specify an existing tag key \
-   and a new tag value.\n"]
+   and a new tag value."]
 
 module UntagResource : sig
   val error_to_string :
@@ -635,7 +632,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Deletes tags from an PCS resource. To delete a tag, specify the tag key and the Amazon Resource \
-   Name (ARN) of the PCS resource.\n"]
+   Name (ARN) of the PCS resource."]
 
 module UpdateCluster : sig
   val error_to_string :
@@ -678,14 +675,12 @@ end
 [@@ocaml.doc
   "Updates a cluster configuration. You can upgrade the Slurm version, modify scheduler settings, \
    and update accounting configuration for an existing cluster. For more information about \
-   upgrading the Slurm version, see \
-   {{:https://docs.aws.amazon.com/pcs/latest/userguide/working-with_clusters_upgrade.html}Upgrading \
+   upgrading the Slurm version, see {{: \
+   https://docs.aws.amazon.com/pcs/latest/userguide/working-with_clusters_upgrade.html }Upgrading \
    the Slurm version on a cluster} in the {i PCS User Guide}. \n\n\
   \  You can only update clusters that are in [ACTIVE], [UPDATE_FAILED], or [SUSPENDED] state. All \
    associated resources (queues and compute node groups) must be in [ACTIVE] state before you can \
-   update the cluster.\n\
-  \  \n\
-  \   "]
+   update the cluster."]
 
 module UpdateComputeNodeGroup : sig
   val error_to_string :
@@ -731,7 +726,7 @@ end
 [@@ocaml.doc
   "Updates a compute node group. You can update many of the fields related to your compute node \
    group including the configurations for networking, compute nodes, and settings specific to your \
-   scheduler (such as Slurm).\n"]
+   scheduler (such as Slurm)."]
 
 module UpdateQueue : sig
   val error_to_string :
@@ -776,4 +771,4 @@ module UpdateQueue : sig
 end
 [@@ocaml.doc
   "Updates the compute node group configuration of a queue. Use this API to change the compute \
-   node groups that the queue can send jobs to.\n"]
+   node groups that the queue can send jobs to."]

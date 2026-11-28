@@ -21,7 +21,7 @@ module AssociateGatewayToServer : sig
 end
 [@@ocaml.doc
   "Associates a backup gateway with your server. After you complete the association process, you \
-   can back up and restore your VMs through the gateway.\n"]
+   can back up and restore your VMs through the gateway."]
 
 module CreateGateway : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -40,7 +40,7 @@ module CreateGateway : sig
 end
 [@@ocaml.doc
   "Creates a backup gateway. After you create a gateway, you can associate it with a server using \
-   the [AssociateGatewayToServer] operation.\n"]
+   the {!module-AssociateGatewayToServer} operation."]
 
 module DeleteGateway : sig
   val error_to_string :
@@ -65,7 +65,7 @@ module DeleteGateway : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a backup gateway.\n"]
+[@@ocaml.doc "Deletes a backup gateway."]
 
 module DeleteHypervisor : sig
   val error_to_string :
@@ -96,7 +96,7 @@ module DeleteHypervisor : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a hypervisor.\n"]
+[@@ocaml.doc "Deletes a hypervisor."]
 
 module DisassociateGatewayFromServer : sig
   val error_to_string :
@@ -126,7 +126,7 @@ module DisassociateGatewayFromServer : sig
 end
 [@@ocaml.doc
   "Disassociates a backup gateway from the specified server. After the disassociation process \
-   finishes, the gateway can no longer access the virtual machines on the server.\n"]
+   finishes, the gateway can no longer access the virtual machines on the server."]
 
 module GetBandwidthRateLimitSchedule : sig
   val error_to_string :
@@ -154,7 +154,7 @@ end
 [@@ocaml.doc
   "Retrieves the bandwidth rate limit schedule for a specified gateway. By default, gateways do \
    not have bandwidth rate limit schedules, which means no bandwidth rate limiting is in effect. \
-   Use this to get a gateway's bandwidth rate limit schedule.\n"]
+   Use this to get a gateway's bandwidth rate limit schedule."]
 
 module GetGateway : sig
   val error_to_string :
@@ -179,7 +179,7 @@ module GetGateway : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "By providing the ARN (Amazon Resource Name), this API returns the gateway.\n"]
+[@@ocaml.doc "By providing the ARN (Amazon Resource Name), this API returns the gateway."]
 
 module GetHypervisor : sig
   val error_to_string :
@@ -207,7 +207,7 @@ end
 [@@ocaml.doc
   "This action requests information about the specified hypervisor to which the gateway will \
    connect. A hypervisor is hardware, software, or firmware that creates and manages virtual \
-   machines, and allocates resources to them.\n"]
+   machines, and allocates resources to them."]
 
 module GetHypervisorPropertyMappings : sig
   val error_to_string :
@@ -235,7 +235,7 @@ end
 [@@ocaml.doc
   "This action retrieves the property mappings for the specified hypervisor. A hypervisor property \
    mapping displays the relationship of entity properties available from the hypervisor to the \
-   properties available in Amazon Web Services.\n"]
+   properties available in Amazon Web Services."]
 
 module GetVirtualMachine : sig
   val error_to_string :
@@ -260,7 +260,7 @@ module GetVirtualMachine : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "By providing the ARN (Amazon Resource Name), this API returns the virtual machine.\n"]
+[@@ocaml.doc "By providing the ARN (Amazon Resource Name), this API returns the virtual machine."]
 
 module ImportHypervisorConfiguration : sig
   val error_to_string :
@@ -288,7 +288,7 @@ module ImportHypervisorConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Connect to a hypervisor by importing its configuration.\n"]
+[@@ocaml.doc "Connect to a hypervisor by importing its configuration."]
 
 module ListGateways : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -307,7 +307,7 @@ module ListGateways : sig
 end
 [@@ocaml.doc
   "Lists backup gateways owned by an Amazon Web Services account in an Amazon Web Services Region. \
-   The returned list is ordered by gateway Amazon Resource Name (ARN).\n"]
+   The returned list is ordered by gateway Amazon Resource Name (ARN)."]
 
 module ListHypervisors : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -324,7 +324,7 @@ module ListHypervisors : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists your hypervisors.\n"]
+[@@ocaml.doc "Lists your hypervisors."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -349,8 +349,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Lists the tags applied to the resource identified by its Amazon Resource Name (ARN).\n"]
+[@@ocaml.doc "Lists the tags applied to the resource identified by its Amazon Resource Name (ARN)."]
 
 module ListVirtualMachines : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -367,7 +366,7 @@ module ListVirtualMachines : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists your virtual machines.\n"]
+[@@ocaml.doc "Lists your virtual machines."]
 
 module PutBandwidthRateLimitSchedule : sig
   val error_to_string :
@@ -395,7 +394,7 @@ end
 [@@ocaml.doc
   "This action sets the bandwidth rate limit schedule for a specified gateway. By default, \
    gateways do not have a bandwidth rate limit schedule, which means no bandwidth rate limiting is \
-   in effect. Use this to initiate a gateway's bandwidth rate limit schedule.\n"]
+   in effect. Use this to initiate a gateway's bandwidth rate limit schedule."]
 
 module PutHypervisorPropertyMappings : sig
   val error_to_string :
@@ -429,7 +428,7 @@ end
 [@@ocaml.doc
   "This action sets the property mappings for the specified hypervisor. A hypervisor property \
    mapping displays the relationship of entity properties available from the hypervisor to the \
-   properties available in Amazon Web Services.\n"]
+   properties available in Amazon Web Services."]
 
 module PutMaintenanceStartTime : sig
   val error_to_string :
@@ -457,7 +456,7 @@ module PutMaintenanceStartTime : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Set the maintenance start time for a gateway.\n"]
+[@@ocaml.doc "Set the maintenance start time for a gateway."]
 
 module StartVirtualMachinesMetadataSync : sig
   val error_to_string :
@@ -485,8 +484,7 @@ module StartVirtualMachinesMetadataSync : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "This action sends a request to sync metadata across the specified virtual machines.\n"]
+[@@ocaml.doc "This action sends a request to sync metadata across the specified virtual machines."]
 
 module TagResource : sig
   val error_to_string :
@@ -511,7 +509,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Tag the resource.\n"]
+[@@ocaml.doc "Tag the resource."]
 
 module TestHypervisorConfiguration : sig
   val error_to_string :
@@ -541,7 +539,7 @@ module TestHypervisorConfiguration : sig
 end
 [@@ocaml.doc
   "Tests your hypervisor configuration to validate that backup gateway can connect with the \
-   hypervisor and its resources.\n"]
+   hypervisor and its resources."]
 
 module UntagResource : sig
   val error_to_string :
@@ -566,7 +564,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from the resource.\n"]
+[@@ocaml.doc "Removes tags from the resource."]
 
 module UpdateGatewayInformation : sig
   val error_to_string :
@@ -596,7 +594,7 @@ module UpdateGatewayInformation : sig
 end
 [@@ocaml.doc
   "Updates a gateway's name. Specify which gateway to update using the Amazon Resource Name (ARN) \
-   of the gateway in your request.\n"]
+   of the gateway in your request."]
 
 module UpdateGatewaySoftwareNow : sig
   val error_to_string :
@@ -625,9 +623,7 @@ end
   "Updates the gateway virtual machine (VM) software. The request immediately triggers the \
    software update.\n\n\
   \  When you make this request, you get a [200 OK] success response immediately. However, it \
-   might take some time for the update to complete.\n\
-  \  \n\
-  \   "]
+   might take some time for the update to complete."]
 
 module UpdateHypervisor : sig
   val error_to_string :
@@ -660,4 +656,4 @@ module UpdateHypervisor : sig
 end
 [@@ocaml.doc
   "Updates a hypervisor metadata, including its host, username, and password. Specify which \
-   hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request.\n"]
+   hypervisor to update using the Amazon Resource Name (ARN) of the hypervisor in your request."]

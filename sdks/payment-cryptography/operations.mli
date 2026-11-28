@@ -45,39 +45,28 @@ end
   "Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment \
    Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon \
    Web Services Regions.\n\n\
-  \  \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication} allow you to use the same key material across multiple Amazon Web Services \
-   Regions, providing lower latency for applications distributed across regions. When you add \
-   Replication Regions, Amazon Web Services Payment Cryptography securely replicates the key \
-   material to the specified Amazon Web Services Regions.\n\
+  \  {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} allow you to use the same key material across multiple Amazon \
+   Web Services Regions, providing lower latency for applications distributed across regions. When \
+   you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the \
+   key material to the specified Amazon Web Services Regions.\n\n\
+  \ The key must be in an active state to add Replication Regions. You can add multiple regions in \
+   a single operation, and the key will be available for use in those regions once replication is \
+   complete.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  The key must be in an active state to add Replication Regions. You can add multiple regions \
-   in a single operation, and the key will be available for use in those regions once replication \
-   is complete.\n\
-  \  \n\
-  \    {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html}RemoveKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html}EnableDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html}GetDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html \
+   }RemoveKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
+   }EnableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
+   }GetDefaultKeyReplicationRegions}}}"]
 
 module CreateAlias : sig
   val error_to_string :
@@ -126,46 +115,36 @@ end
 [@@ocaml.doc
   "Creates an {i alias}, or a friendly name, for an Amazon Web Services Payment Cryptography key. \
    You can use an alias to identify a key in the console and when you call cryptographic \
-   operations such as \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_EncryptData.html}EncryptData} \
-   or \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_DecryptData.html}DecryptData}.\n\n\
+   operations such as {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_EncryptData.html \
+   }EncryptData} or {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_DecryptData.html \
+   }DecryptData}.\n\n\
   \ You can associate the alias with any key in the same Amazon Web Services Region. Each alias is \
    associated with only one key at a time, but a key can have multiple aliases. You can't create \
    an alias without a key. The alias must be unique in the account and Amazon Web Services Region, \
-   but you can create another alias with the same name in a different Amazon Web Services Region.\n\
+   but you can create another alias with the same name in a different Amazon Web Services Region.\n\n\
+  \ To change the key that's associated with the alias, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}. To delete the alias, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}. These operations don't affect the underlying key. To get the alias that you \
+   created, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}.\n\n\
+  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  To change the key that's associated with the alias, call \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias}. \
-   To delete the alias, call \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias}. \
-   These operations don't affect the underlying key. To get the alias that you created, call \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html}ListAliases}.\n\
-  \  \n\
-  \    {b Cross-account use}: This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html}GetAlias} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html}ListAliases} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
 
 module CreateKey : sig
   val error_to_string :
@@ -217,55 +196,42 @@ end
    for cryptographic functions such as encryption and decryption. \n\n\
   \ In addition to the key material used in cryptographic operations, an Amazon Web Services \
    Payment Cryptography key includes metadata such as the key ARN, key usage, key origin, creation \
-   date, description, and key state.\n\
-  \ \n\
-  \  When you create a key, you specify both immutable and mutable data about the key. The \
+   date, description, and key state.\n\n\
+  \ When you create a key, you specify both immutable and mutable data about the key. The \
    immutable data contains key attributes that define the scope and cryptographic operations that \
    you can perform using the key, for example key class (example: [SYMMETRIC_KEY]), key algorithm \
    (example: [TDES_2KEY]), key usage (example: [TR31_P0_PIN_ENCRYPTION_KEY]) and key modes of use \
    (example: [Encrypt]). Amazon Web Services Payment Cryptography binds key attributes to keys \
    using key blocks when you store or export them. Amazon Web Services Payment Cryptography stores \
-   the key contents wrapped and never stores or transmits them in the clear.\n\
-  \  \n\
-  \   For information about valid combinations of key attributes, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html}Understanding \
-   key attributes} in the {i Amazon Web Services Payment Cryptography User Guide}. The mutable \
-   data contained within a key includes usage timestamp and key deletion timestamp and can be \
-   modified after creation.\n\
-  \   \n\
-  \    You can use the [CreateKey] operation to generate an ECC (Elliptic Curve Cryptography) key \
-   pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between two \
-   parties. In the ECDH key agreement process, both parties generate their own ECC key pair with \
-   key usage K3 and exchange the public keys. Each party then use their private key, the received \
-   public key from the other party, and the key derivation parameters including key derivation \
-   function, hash algorithm, derivation data, and key algorithm to derive a shared key.\n\
-  \    \n\
-  \     To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys \
+   the key contents wrapped and never stores or transmits them in the clear.\n\n\
+  \ For information about valid combinations of key attributes, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html \
+   }Understanding key attributes} in the {i Amazon Web Services Payment Cryptography User Guide}. \
+   The mutable data contained within a key includes usage timestamp and key deletion timestamp and \
+   can be modified after creation.\n\n\
+  \ You can use the {!module-CreateKey} operation to generate an ECC (Elliptic Curve Cryptography) \
+   key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between \
+   two parties. In the ECDH key agreement process, both parties generate their own ECC key pair \
+   with key usage K3 and exchange the public keys. Each party then use their private key, the \
+   received public key from the other party, and the key derivation parameters including key \
+   derivation function, hash algorithm, derivation data, and key algorithm to derive a shared \
+   key.\n\n\
+  \ To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys \
    should not be used for multiple purposes, such as a [TR31_P0_PIN_ENCRYPTION_KEY] and \
    [TR31_K1_KEY_BLOCK_PROTECTION_KEY]. When creating ECC key pairs in Amazon Web Services Payment \
-   Cryptography you can optionally set the [DeriveKeyUsage] parameter, which defines the key usage \
-   bound to the symmetric key that will be derived using the ECC key pair.\n\
-  \     \n\
-  \       {b Cross-account use}: This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \      \n\
-  \        {b Related operations:} \n\
-  \       \n\
-  \        {ul\n\
-  \              {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html}GetKey} \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html}ListKeys} \n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \  "]
+   Cryptography you can optionally set the {!Types.type-create_key_input.derive_key_usage} \
+   parameter, which defines the key usage bound to the symmetric key that will be derived using \
+   the ECC key pair.\n\n\
+  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}} \
+   {- {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
+   }ListKeys}}}"]
 
 module DeleteAlias : sig
   val error_to_string :
@@ -310,39 +276,28 @@ module DeleteAlias : sig
 end
 [@@ocaml.doc
   "Deletes the alias, but doesn't affect the underlying key.\n\n\
-  \ Each key can have multiple aliases. To get the aliases of all keys, use the \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias} \
-   operation. To change the alias of a key, first use \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias} \
-   to delete the current alias and then use \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html}CreateAlias} \
-   to create a new alias. To associate an existing alias with a different key, call \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias}.\n\
+  \ Each key can have multiple aliases. To get the aliases of all keys, use the {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias} operation. To change the alias of a key, first use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias} to delete the current alias and then use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias} to create a new alias. To associate an existing alias with a different key, call \
+   {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html}CreateAlias} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html}GetAlias} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html}ListAliases} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
 
 module DeleteKey : sig
   val error_to_string :
@@ -394,36 +349,27 @@ end
    key deletion is destructive, Amazon Web Services Payment Cryptography has a safety mechanism to \
    prevent accidental deletion of a key. When you call this operation, Amazon Web Services Payment \
    Cryptography disables the specified key but doesn't delete it until after a waiting period set \
-   using [DeleteKeyInDays]. The default waiting period is 7 days. During the waiting period, the \
-   [KeyState] is [DELETE_PENDING]. After the key is deleted, the [KeyState] is [DELETE_COMPLETE].\n\
-  \ \n\
-  \  You should delete a key only when you are sure that you don't need to use it anymore and no \
+   using {!Types.type-delete_key_input.delete_key_in_days}. The default waiting period is 7 days. \
+   During the waiting period, the {!Types.type-key_state} is [DELETE_PENDING]. After the key is \
+   deleted, the {!Types.type-key_state} is [DELETE_COMPLETE].\n\n\
+  \ You should delete a key only when you are sure that you don't need to use it anymore and no \
    other parties are utilizing this key. If you aren't sure, consider deactivating it instead by \
-   calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html}StopKeyUsage}.\n\
-  \  \n\
-  \    {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RestoreKey.html}RestoreKey} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html}StartKeyUsage} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html}StopKeyUsage} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RestoreKey.html \
+   }RestoreKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
+   }StartKeyUsage}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}}}"]
 
 module GetAlias : sig
   val error_to_string :
@@ -466,29 +412,18 @@ end
 [@@ocaml.doc
   "Gets the Amazon Web Services Payment Cryptography key associated with the alias.\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html}CreateAlias} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html}ListAliases} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
 
 module GetKey : sig
   val error_to_string :
@@ -534,27 +469,18 @@ end
    including attributes, state, and timestamps, but does not return the actual cryptographic key \
    material.\n\n\
   \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html}CreateKey} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html}ListKeys} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
+   }ListKeys}}}"]
 
 module ListAliases : sig
   val error_to_string :
@@ -596,39 +522,27 @@ module ListAliases : sig
 end
 [@@ocaml.doc
   "Lists the aliases for all keys in the caller's Amazon Web Services account and Amazon Web \
-   Services Region. You can filter the aliases by [keyARN]. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-managealias.html}Using \
+   Services Region. You can filter the aliases by [keyARN]. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-managealias.html }Using \
    aliases} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
   \ This is a paginated operation, which means that each response might contain only a subset of \
-   all the aliases. When the response contains only a subset of aliases, it includes a [NextToken] \
-   value. Use this value in a subsequent [ListAliases] request to get more aliases. When you \
-   receive a response with no NextToken (or an empty or null value), that means there are no more \
-   aliases to get.\n\
+   all the aliases. When the response contains only a subset of aliases, it includes a \
+   {!Types.type-list_aliases_input.next_token} value. Use this value in a subsequent \
+   {!module-ListAliases} request to get more aliases. When you receive a response with no \
+   NextToken (or an empty or null value), that means there are no more aliases to get.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html}CreateAlias} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html}GetAlias} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html}UpdateAlias} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
 
 module ListKeys : sig
   val error_to_string :
@@ -672,31 +586,20 @@ end
   "Lists the keys in the caller's Amazon Web Services account and Amazon Web Services Region. You \
    can filter the list of keys.\n\n\
   \ This is a paginated operation, which means that each response might contain only a subset of \
-   all the keys. When the response contains only a subset of keys, it includes a [NextToken] \
-   value. Use this value in a subsequent [ListKeys] request to get more keys. When you receive a \
-   response with no NextToken (or an empty or null value), that means there are no more keys to \
-   get.\n\
+   all the keys. When the response contains only a subset of keys, it includes a \
+   {!Types.type-list_keys_input.next_token} value. Use this value in a subsequent \
+   {!module-ListKeys} request to get more keys. When you receive a response with no NextToken (or \
+   an empty or null value), that means there are no more keys to get.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html}CreateKey} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html}GetKey} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}}}"]
 
 module AssociateMpaTeam : sig
   val error_to_string :
@@ -744,24 +647,17 @@ module AssociateMpaTeam : sig
 end
 [@@ocaml.doc
   "Associates a Multi-Party Approval (MPA) team with a protected operation. For more information, \
-   see {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/mpa.html}Multi-Party \
+   see {{: https://docs.aws.amazon.com/payment-cryptography/latest/userguide/mpa.html }Multi-Party \
    Approval} in the {i Amazon Web Services Payment Cryptography User Guide.} \n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisassociateMpaTeam.html}DisassociateMpaTeam} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetMpaTeamAssociation.html}GetMpaTeamAssociation} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisassociateMpaTeam.html \
+   }DisassociateMpaTeam}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetMpaTeamAssociation.html \
+   }GetMpaTeamAssociation}}}"]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -807,21 +703,14 @@ end
 [@@ocaml.doc
   "Removes the resource-based policy attached to an Amazon Web Services Payment Cryptography key.\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html}PutResourcePolicy} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html}GetResourcePolicy} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html \
+   }PutResourcePolicy}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html \
+   }GetResourcePolicy}}}"]
 
 module DisableDefaultKeyReplicationRegions : sig
   val error_to_string :
@@ -865,34 +754,26 @@ module DisableDefaultKeyReplicationRegions : sig
     result
 end
 [@@ocaml.doc
-  "Disables \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication} settings for the specified Amazon Web Services Regions in your Amazon Web \
-   Services account, preventing new keys from being automatically replicated to those regions.\n\n\
+  "Disables {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} settings for the specified Amazon Web Services Regions in your \
+   Amazon Web Services account, preventing new keys from being automatically replicated to those \
+   regions.\n\n\
   \ After disabling Multi-Region key replication for specific regions, new keys created in your \
    account will not be automatically replicated to those regions. You can still manually add \
-   replication to those regions for individual keys using the \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html}AddKeyReplicationRegions} \
-   operation.\n\
+   replication to those regions for individual keys using the {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html \
+   }AddKeyReplicationRegions} operation.\n\n\
+  \ This operation does not affect existing keys or their current replication configuration.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  This operation does not affect existing keys or their current replication configuration.\n\
-  \  \n\
-  \    {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html}EnableDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html}GetDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
+   }EnableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
+   }GetDefaultKeyReplicationRegions}}}"]
 
 module DisassociateMpaTeam : sig
   val error_to_string :
@@ -941,21 +822,14 @@ end
 [@@ocaml.doc
   "Removes the association between a Multi-Party Approval (MPA) team and a protected operation.\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AssociateMpaTeam.html}AssociateMpaTeam} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetMpaTeamAssociation.html}GetMpaTeamAssociation} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AssociateMpaTeam.html \
+   }AssociateMpaTeam}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetMpaTeamAssociation.html \
+   }GetMpaTeamAssociation}}}"]
 
 module EnableDefaultKeyReplicationRegions : sig
   val error_to_string :
@@ -999,34 +873,25 @@ module EnableDefaultKeyReplicationRegions : sig
     result
 end
 [@@ocaml.doc
-  "Enables \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication} settings for your Amazon Web Services account, causing new keys to be \
-   automatically replicated to the specified Amazon Web Services Regions when created.\n\n\
+  "Enables {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} settings for your Amazon Web Services account, causing new keys \
+   to be automatically replicated to the specified Amazon Web Services Regions when created.\n\n\
   \ When Multi-Region key replication are enabled, any new keys created in your account will \
    automatically be replicated to these regions unless you explicitly override this behavior \
    during key creation. This simplifies key management for applications that operate across \
-   multiple regions.\n\
+   multiple regions.\n\n\
+  \ Existing keys are not affected by this operation - only keys created after enabling default \
+   replication will be automatically replicated.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  Existing keys are not affected by this operation - only keys created after enabling default \
-   replication will be automatically replicated.\n\
-  \  \n\
-  \    {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html}DisableDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html}GetDefaultKeyReplicationRegions} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html \
+   }DisableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
+   }GetDefaultKeyReplicationRegions}}}"]
 
 module ExportKey : sig
   val error_to_string :
@@ -1072,221 +937,152 @@ end
 [@@ocaml.doc
   "Exports a key from Amazon Web Services Payment Cryptography.\n\n\
   \ Amazon Web Services Payment Cryptography simplifies key exchange by replacing the existing \
-   paper-based approach with a modern electronic approach. With [ExportKey] you can export \
+   paper-based approach with a modern electronic approach. With {!module-ExportKey} you can export \
    symmetric keys using either symmetric and asymmetric key exchange mechanisms. Using this \
    operation, you can share your Amazon Web Services Payment Cryptography generated keys with \
    other service partners to perform cryptographic operations outside of Amazon Web Services \
-   Payment Cryptography \n\
-  \ \n\
-  \  For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 \
+   Payment Cryptography \n\n\
+  \ For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 \
    norm in accordance with PCI PIN guidelines. And for asymmetric key exchange, Amazon Web \
    Services Payment Cryptography supports ANSI X9 TR-34 norm, RSA unwrap, and ECDH (Elliptic Curve \
    Diffie-Hellman) key exchange mechanisms. Asymmetric key exchange methods are typically used to \
    establish bi-directional trust between the two parties exhanging keys and are used for initial \
    key exchange such as Key Encryption Key (KEK). After which you can export working keys using \
    symmetric method to perform various cryptographic operations within Amazon Web Services Payment \
-   Cryptography.\n\
-  \  \n\
-  \   PCI requires specific minimum key strength of wrapping keys used to protect the keys being \
+   Cryptography.\n\n\
+  \ PCI requires specific minimum key strength of wrapping keys used to protect the keys being \
    exchanged electronically. These requirements can change when PCI standards are revised. The \
    rules specify that wrapping keys used for transport must be at least as strong as the key being \
    protected. For more information on recommended key strength of wrapping keys and key exchange \
-   mechanism, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html}Importing \
-   and exporting keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\
-  \   \n\
-  \    You can also use [ExportKey] functionality to generate and export an IPEK (Initial Pin \
+   mechanism, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html \
+   }Importing and exporting keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
+  \ You can also use {!module-ExportKey} functionality to generate and export an IPEK (Initial Pin \
    Encryption Key) from Amazon Web Services Payment Cryptography using either TR-31 or TR-34 \
    export key exchange. IPEK is generated from BDK (Base Derivation Key) and \
-   [ExportDukptInitialKey] attribute KSN ([KeySerialNumber]). The generated IPEK does not persist \
-   within Amazon Web Services Payment Cryptography and has to be re-generated each time during \
-   export.\n\
-  \    \n\
-  \     For key exchange using TR-31 or TR-34 key blocks, you can also export optional blocks \
-   within the key block header which contain additional attribute information about the key. The \
-   [KeyVersion] within [KeyBlockHeaders] indicates the version of the key within the key block. \
-   Furthermore, [KeyExportability] within [KeyBlockHeaders] can be used to further restrict \
-   exportability of the key after export from Amazon Web Services Payment Cryptography.\n\
-  \     \n\
-  \      The [OptionalBlocks] contain the additional data related to the key. For information on \
-   data type that can be included within optional blocks, refer to \
-   {{:https://webstore.ansi.org/standards/ascx9/ansix91432022}ASC X9.143-2022}.\n\
-  \      \n\
-  \        Data included in key block headers is signed but transmitted in clear text. Sensitive \
-   or confidential information should not be included in optional blocks. Refer to ASC X9.143-2022 \
-   standard for information on allowed data type.\n\
-  \        \n\
-  \           {b To export initial keys (KEK) or IPEK using TR-34} \n\
-  \          \n\
-  \           Using this operation, you can export initial key using TR-34 asymmetric key \
-   exchange. You can only export KEK generated within Amazon Web Services Payment Cryptography. In \
-   TR-34 terminology, the sending party of the key is called Key Distribution Host (KDH) and the \
+   {!Types.type-export_dukpt_initial_key} attribute KSN ([KeySerialNumber]). The generated IPEK \
+   does not persist within Amazon Web Services Payment Cryptography and has to be re-generated \
+   each time during export.\n\n\
+  \ For key exchange using TR-31 or TR-34 key blocks, you can also export optional blocks within \
+   the key block header which contain additional attribute information about the key. The \
+   {!Types.type-key_version} within {!Types.type-key_block_headers} indicates the version of the \
+   key within the key block. Furthermore, {!Types.type-key_exportability} within \
+   {!Types.type-key_block_headers} can be used to further restrict exportability of the key after \
+   export from Amazon Web Services Payment Cryptography.\n\n\
+  \ The {!Types.type-optional_blocks} contain the additional data related to the key. For \
+   information on data type that can be included within optional blocks, refer to {{: \
+   https://webstore.ansi.org/standards/ascx9/ansix91432022 }ASC X9.143-2022}.\n\n\
+  \  Data included in key block headers is signed but transmitted in clear text. Sensitive or \
+   confidential information should not be included in optional blocks. Refer to ASC X9.143-2022 \
+   standard for information on allowed data type.\n\n\
+  \   {b To export initial keys (KEK) or IPEK using TR-34} \n\n\
+  \ Using this operation, you can export initial key using TR-34 asymmetric key exchange. You can \
+   only export KEK generated within Amazon Web Services Payment Cryptography. In TR-34 \
+   terminology, the sending party of the key is called Key Distribution Host (KDH) and the \
    receiving party of the key is called Key Receiving Device (KRD). During key export process, KDH \
    is Amazon Web Services Payment Cryptography which initiates key export and KRD is the user \
-   receiving the key.\n\
-  \           \n\
-  \            To initiate TR-34 key export, the KRD must obtain an export token by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html}GetParametersForExport}. \
-   This operation also generates a key pair for the purpose of key export, signs the key and \
-   returns back the signing public key certificate (also known as KDH signing certificate) and \
-   root certificate chain. The KDH uses the private key to sign the the export payload and the \
-   signing public key certificate is provided to KRD to verify the signature. The KRD can import \
-   the root certificate into its Hardware Security Module (HSM), as required. The export token and \
-   the associated KDH signing certificate expires after 30 days. \n\
-  \            \n\
-  \             Next the KRD generates a key pair for the the purpose of encrypting the KDH key \
-   and provides the public key cerificate (also known as KRD wrapping certificate) back to KDH. \
-   The KRD will also import the root cerificate chain into Amazon Web Services Payment \
-   Cryptography by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey} \
-   for [RootCertificatePublicKey]. The KDH, Amazon Web Services Payment Cryptography, will use the \
-   KRD wrapping cerificate to encrypt (wrap) the key under export and signs it with signing \
-   private key to generate a TR-34 WrappedKeyBlock. For more information on TR-34 key export, see \
-   section \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-export.html}Exporting \
-   symmetric keys} in the {i Amazon Web Services Payment Cryptography User Guide}. \n\
-  \             \n\
-  \              Set the following parameters:\n\
-  \              \n\
-  \               {ul\n\
-  \                     {-   [ExportAttributes]: Specify export attributes in case of IPEK export. \
-   This parameter is optional for KEK export.\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-   [ExportKeyIdentifier]: The [KeyARN] of the KEK or BDK (in case of \
-   IPEK) under export.\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-   [KeyMaterial]: Use [Tr34KeyBlock] parameters.\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-   [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the \
-   certificate chain that signed the KRD wrapping key certificate.\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-   [ExportToken]: Obtained from KDH by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport}.\n\
-  \                         \n\
-  \                          }\n\
-  \                     {-   [WrappingKeyCertificate]: The public key certificate in PEM format \
-   (base64 encoded) of the KRD wrapping key Amazon Web Services Payment Cryptography uses for \
-   encryption of the TR-34 export payload. This certificate must be signed by the root certificate \
-   (CertificateAuthorityPublicKeyIdentifier) imported into Amazon Web Services Payment \
-   Cryptography.\n\
-  \                         \n\
-  \                          }\n\
-  \                     }\n\
-  \   When this operation is successful, Amazon Web Services Payment Cryptography returns the KEK \
-   or IPEK as a TR-34 WrappedKeyBlock. \n\
-  \   \n\
-  \     {b To export initial keys (KEK) or IPEK using RSA Wrap and Unwrap} \n\
-  \    \n\
-  \     Using this operation, you can export initial key using asymmetric RSA wrap and unwrap key \
+   receiving the key.\n\n\
+  \ To initiate TR-34 key export, the KRD must obtain an export token by calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html \
+   }GetParametersForExport}. This operation also generates a key pair for the purpose of key \
+   export, signs the key and returns back the signing public key certificate (also known as KDH \
+   signing certificate) and root certificate chain. The KDH uses the private key to sign the the \
+   export payload and the signing public key certificate is provided to KRD to verify the \
+   signature. The KRD can import the root certificate into its Hardware Security Module (HSM), as \
+   required. The export token and the associated KDH signing certificate expires after 30 days. \n\n\
+  \ Next the KRD generates a key pair for the the purpose of encrypting the KDH key and provides \
+   the public key cerificate (also known as KRD wrapping certificate) back to KDH. The KRD will \
+   also import the root cerificate chain into Amazon Web Services Payment Cryptography by calling \
+   {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey} for {!Types.type-root_certificate_public_key}. The KDH, Amazon Web Services Payment \
+   Cryptography, will use the KRD wrapping cerificate to encrypt (wrap) the key under export and \
+   signs it with signing private key to generate a TR-34 WrappedKeyBlock. For more information on \
+   TR-34 key export, see section {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-export.html }Exporting \
+   symmetric keys} in the {i Amazon Web Services Payment Cryptography User Guide}. \n\n\
+  \ Set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-export_key_input.export_attributes}: Specify export attributes in case of \
+   IPEK export. This parameter is optional for KEK export.} {- \
+   {!Types.type-export_key_input.export_key_identifier}: The [KeyARN] of the KEK or BDK (in case \
+   of IPEK) under export.} {- {!Types.type-export_key_input.key_material}: Use [Tr34KeyBlock] \
+   parameters.} {- [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the certificate \
+   chain that signed the KRD wrapping key certificate.} {- [ExportToken]: Obtained from KDH by \
+   calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport}.} {- [WrappingKeyCertificate]: The public key certificate in PEM \
+   format (base64 encoded) of the KRD wrapping key Amazon Web Services Payment Cryptography uses \
+   for encryption of the TR-34 export payload. This certificate must be signed by the root \
+   certificate (CertificateAuthorityPublicKeyIdentifier) imported into Amazon Web Services Payment \
+   Cryptography.}}\n\
+  \ When this operation is successful, Amazon Web Services Payment Cryptography returns the KEK or \
+   IPEK as a TR-34 WrappedKeyBlock. \n\n\
+  \  {b To export initial keys (KEK) or IPEK using RSA Wrap and Unwrap} \n\n\
+  \ Using this operation, you can export initial key using asymmetric RSA wrap and unwrap key \
    exchange method. To initiate export, generate an asymmetric key pair on the receiving HSM and \
    obtain the public key certificate in PEM format (base64 encoded) for the purpose of wrapping \
    and the root certifiate chain. Import the root certificate into Amazon Web Services Payment \
-   Cryptography by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey} \
-   for [RootCertificatePublicKey].\n\
-  \     \n\
-  \      Next call [ExportKey] and set the following parameters:\n\
-  \      \n\
-  \       {ul\n\
-  \             {-   [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the certificate \
-   chain that signed wrapping key certificate.\n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [KeyMaterial]: Set to [KeyCryptogram].\n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [WrappingKeyCertificate]: The public key certificate in PEM format (base64 \
+   Cryptography by calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey} for {!Types.type-root_certificate_public_key}.\n\n\
+  \ Next call {!module-ExportKey} and set the following parameters:\n\n\
+  \ \n\
+   {ul {- [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the certificate chain that \
+   signed wrapping key certificate.} {- {!Types.type-export_key_input.key_material}: Set to \
+   [KeyCryptogram].} {- [WrappingKeyCertificate]: The public key certificate in PEM format (base64 \
    encoded) obtained by the receiving HSM and signed by the root certificate \
    (CertificateAuthorityPublicKeyIdentifier) imported into Amazon Web Services Payment \
    Cryptography. The receiving HSM uses its private key component to unwrap the \
-   WrappedKeyCryptogram.\n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \   When this operation is successful, Amazon Web Services Payment Cryptography returns the \
-   WrappedKeyCryptogram. \n\
-  \   \n\
-  \     {b To export working keys or IPEK using TR-31} \n\
-  \    \n\
-  \     Using this operation, you can export working keys or IPEK using TR-31 symmetric key \
-   exchange. In TR-31, you must use an initial key such as KEK to encrypt or wrap the key under \
-   export. To establish a KEK, you can use \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html}CreateKey} \
-   or \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey}. \n\
-  \     \n\
-  \      Set the following parameters:\n\
-  \      \n\
-  \       {ul\n\
-  \             {-   [ExportAttributes]: Specify export attributes in case of IPEK export. This \
-   parameter is optional for KEK export.\n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [ExportKeyIdentifier]: The [KeyARN] of the KEK or BDK (in case of IPEK) under \
-   export.\n\
-  \                 \n\
-  \                  }\n\
-  \             {-   [KeyMaterial]: Use [Tr31KeyBlock] parameters.\n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \    {b To export working keys using ECDH} \n\
-  \   \n\
-  \    You can also use ECDH key agreement to export working keys in a TR-31 keyblock, where the \
-   wrapping key is an ECDH derived key.\n\
-  \    \n\
-  \     To initiate a TR-31 key export using ECDH, both sides must create an ECC key pair with key \
+   WrappedKeyCryptogram.}}\n\
+  \ When this operation is successful, Amazon Web Services Payment Cryptography returns the \
+   WrappedKeyCryptogram. \n\n\
+  \  {b To export working keys or IPEK using TR-31} \n\n\
+  \ Using this operation, you can export working keys or IPEK using TR-31 symmetric key exchange. \
+   In TR-31, you must use an initial key such as KEK to encrypt or wrap the key under export. To \
+   establish a KEK, you can use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey} or {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey}. \n\n\
+  \ Set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-export_key_input.export_attributes}: Specify export attributes in case of \
+   IPEK export. This parameter is optional for KEK export.} {- \
+   {!Types.type-export_key_input.export_key_identifier}: The [KeyARN] of the KEK or BDK (in case \
+   of IPEK) under export.} {- {!Types.type-export_key_input.key_material}: Use [Tr31KeyBlock] \
+   parameters.}}\n\
+  \  {b To export working keys using ECDH} \n\n\
+  \ You can also use ECDH key agreement to export working keys in a TR-31 keyblock, where the \
+   wrapping key is an ECDH derived key.\n\n\
+  \ To initiate a TR-31 key export using ECDH, both sides must create an ECC key pair with key \
    usage K3 and exchange public key certificates. In Amazon Web Services Payment Cryptography, you \
-   can do this by calling [CreateKey]. If you have not already done so, you must import the CA \
-   chain that issued the receiving public key certificate by calling [ImportKey] with input \
-   [RootCertificatePublicKey] for root CA or [TrustedPublicKey] for intermediate CA. You can then \
-   complete a TR-31 key export by deriving a shared wrapping key using the service ECC key pair, \
-   public certificate of your ECC key pair outside of Amazon Web Services Payment Cryptography, \
-   and the key derivation parameters including key derivation function, hash algorithm, derivation \
-   data, key algorithm.\n\
-  \     \n\
-  \      {ul\n\
-  \            {-   [KeyMaterial]: Use [DiffieHellmanTr31KeyBlock] parameters.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [PrivateKeyIdentifier]: The [KeyArn] of the ECC key pair created within Amazon \
-   Web Services Payment Cryptography to derive a shared KEK.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [PublicKeyCertificate]: The public key certificate of the receiving ECC key \
-   pair in PEM format (base64 encoded) to derive a shared KEK.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [CertificateAuthorityPublicKeyIdentifier]: The [keyARN] of the CA that signed \
-   the public key certificate of the receiving ECC key pair.\n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \   When this operation is successful, Amazon Web Services Payment Cryptography returns the \
-   working key as a TR-31 WrappedKeyBlock, where the wrapping key is the ECDH derived key.\n\
-  \   \n\
-  \     {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \    \n\
-  \      {b Related operations:} \n\
-  \     \n\
-  \      {ul\n\
-  \            {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html}GetParametersForExport} \n\
-  \                \n\
-  \                 }\n\
-  \            {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey} \n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \  "]
+   can do this by calling {!module-CreateKey}. If you have not already done so, you must import \
+   the CA chain that issued the receiving public key certificate by calling {!module-ImportKey} \
+   with input {!Types.type-root_certificate_public_key} for root CA or [TrustedPublicKey] for \
+   intermediate CA. You can then complete a TR-31 key export by deriving a shared wrapping key \
+   using the service ECC key pair, public certificate of your ECC key pair outside of Amazon Web \
+   Services Payment Cryptography, and the key derivation parameters including key derivation \
+   function, hash algorithm, derivation data, key algorithm.\n\n\
+  \ \n\
+   {ul {- {!Types.type-export_key_input.key_material}: Use [DiffieHellmanTr31KeyBlock] \
+   parameters.} {- [PrivateKeyIdentifier]: The {!Types.type-key_arn} of the ECC key pair created \
+   within Amazon Web Services Payment Cryptography to derive a shared KEK.} {- \
+   [PublicKeyCertificate]: The public key certificate of the receiving ECC key pair in PEM format \
+   (base64 encoded) to derive a shared KEK.} {- [CertificateAuthorityPublicKeyIdentifier]: The \
+   [keyARN] of the CA that signed the public key certificate of the receiving ECC key pair.}}\n\
+  \ When this operation is successful, Amazon Web Services Payment Cryptography returns the \
+   working key as a TR-31 WrappedKeyBlock, where the wrapping key is the ECDH derived key.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html \
+   }GetParametersForExport}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey}}}"]
 
 module GetCertificateSigningRequest : sig
   val error_to_string :
@@ -1326,7 +1122,7 @@ module GetCertificateSigningRequest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a certificate signing request (CSR) from a key pair.\n"]
+[@@ocaml.doc "Creates a certificate signing request (CSR) from a key pair."]
 
 module GetDefaultKeyReplicationRegions : sig
   val error_to_string :
@@ -1370,29 +1166,21 @@ module GetDefaultKeyReplicationRegions : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the list of Amazon Web Services Regions where \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication} is currently enabled for your Amazon Web Services account.\n\n\
+  "Retrieves the list of Amazon Web Services Regions where {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} is currently enabled for your Amazon Web Services account.\n\n\
   \ This operation returns the current Multi-Region key replication configuration. New keys \
    created in your account will be automatically replicated to these regions unless explicitly \
-   overridden during key creation.\n\
+   overridden during key creation.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html}EnableDefaultKeyReplicationRegions} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html}DisableDefaultKeyReplicationRegions} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
+   }EnableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html \
+   }DisableDefaultKeyReplicationRegions}}}"]
 
 module GetMpaTeamAssociation : sig
   val error_to_string :
@@ -1441,21 +1229,14 @@ end
 [@@ocaml.doc
   "Returns the Multi-Party Approval (MPA) team association for a protected operation.\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AssociateMpaTeam.html}AssociateMpaTeam} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisassociateMpaTeam.html}DisassociateMpaTeam} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AssociateMpaTeam.html \
+   }AssociateMpaTeam}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisassociateMpaTeam.html \
+   }DisassociateMpaTeam}}}"]
 
 module GetParametersForExport : sig
   val error_to_string :
@@ -1506,29 +1287,21 @@ end
    Amazon Web Services Payment Cryptography.\n\n\
   \ The signing key certificate signs the wrapped key under export within the TR-34 key payload. \
    The export token and signing key certificate must be in place and operational before calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html}ExportKey}. \
-   The export token expires in 30 days. You can use the same export token to export multiple keys \
-   from your service account.\n\
+   {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html \
+   }ExportKey}. The export token expires in 30 days. You can use the same export token to export \
+   multiple keys from your service account.\n\n\
+  \ To return a previously generated export token and signing key certificate instead of \
+   generating new ones, set \
+   {!Types.type-get_parameters_for_export_input.reuse_last_generated_token} to [true].\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  To return a previously generated export token and signing key certificate instead of \
-   generating new ones, set [ReuseLastGeneratedToken] to [true].\n\
-  \  \n\
-  \    {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html}ExportKey} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html \
+   }ExportKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport}}}"]
 
 module GetParametersForImport : sig
   val error_to_string :
@@ -1579,30 +1352,22 @@ end
    initiate a TR-34 WrappedKeyBlock or a RSA WrappedKeyCryptogram import into Amazon Web Services \
    Payment Cryptography.\n\n\
   \ The wrapping key certificate wraps the key under import. The import token and wrapping key \
-   certificate must be in place and operational before calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey}. \
-   The import token expires in 30 days. You can use the same import token to import multiple keys \
-   into your service account.\n\
+   certificate must be in place and operational before calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey}. The import token expires in 30 days. You can use the same import token to import \
+   multiple keys into your service account.\n\n\
+  \ To return a previously generated import token and wrapping key certificate instead of \
+   generating new ones, set \
+   {!Types.type-get_parameters_for_import_input.reuse_last_generated_token} to [true].\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  To return a previously generated import token and wrapping key certificate instead of \
-   generating new ones, set [ReuseLastGeneratedToken] to [true].\n\
-  \  \n\
-  \    {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html}GetParametersForExport} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html}ImportKey} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html \
+   }GetParametersForExport}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ImportKey.html \
+   }ImportKey}}}"]
 
 module GetPublicKeyCertificate : sig
   val error_to_string :
@@ -1646,16 +1411,14 @@ end
   "Gets the public key certificate of the asymmetric key pair that exists within Amazon Web \
    Services Payment Cryptography.\n\n\
   \ Unlike the private key of an asymmetric key, which never leaves Amazon Web Services Payment \
-   Cryptography unencrypted, callers with [GetPublicKeyCertificate] permission can download the \
-   public key certificate of the asymmetric key. You can share the public key certificate to allow \
-   others to encrypt messages and verify signatures outside of Amazon Web Services Payment \
-   Cryptography\n\
-  \ \n\
-  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \  "]
+   Cryptography unencrypted, callers with {!module-GetPublicKeyCertificate} permission can \
+   download the public key certificate of the asymmetric key. You can share the public key \
+   certificate to allow others to encrypt messages and verify signatures outside of Amazon Web \
+   Services Payment Cryptography\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -1698,21 +1461,14 @@ end
 [@@ocaml.doc
   "Returns the resource-based policy attached to an Amazon Web Services Payment Cryptography key.\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html}PutResourcePolicy} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html}DeleteResourcePolicy} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_PutResourcePolicy.html \
+   }PutResourcePolicy}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html \
+   }DeleteResourcePolicy}}}"]
 
 module ImportKey : sig
   val error_to_string :
@@ -1762,220 +1518,140 @@ end
   "Imports symmetric keys and public key certificates in PEM format (base64 encoded) into Amazon \
    Web Services Payment Cryptography.\n\n\
   \ Amazon Web Services Payment Cryptography simplifies key exchange by replacing the existing \
-   paper-based approach with a modern electronic approach. With [ImportKey] you can import \
-   symmetric keys using either symmetric and asymmetric key exchange mechanisms.\n\
-  \ \n\
-  \  For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 \
+   paper-based approach with a modern electronic approach. With {!module-ImportKey} you can import \
+   symmetric keys using either symmetric and asymmetric key exchange mechanisms.\n\n\
+  \ For symmetric key exchange, Amazon Web Services Payment Cryptography uses the ANSI X9 TR-31 \
    norm in accordance with PCI PIN guidelines. And for asymmetric key exchange, Amazon Web \
    Services Payment Cryptography supports ANSI X9 TR-34 norm, RSA unwrap, and ECDH (Elliptic Curve \
    Diffie-Hellman) key exchange mechanisms. Asymmetric key exchange methods are typically used to \
    establish bi-directional trust between the two parties exhanging keys and are used for initial \
    key exchange such as Key Encryption Key (KEK) or Zone Master Key (ZMK). After which you can \
    import working keys using symmetric method to perform various cryptographic operations within \
-   Amazon Web Services Payment Cryptography.\n\
-  \  \n\
-  \   PCI requires specific minimum key strength of wrapping keys used to protect the keys being \
+   Amazon Web Services Payment Cryptography.\n\n\
+  \ PCI requires specific minimum key strength of wrapping keys used to protect the keys being \
    exchanged electronically. These requirements can change when PCI standards are revised. The \
    rules specify that wrapping keys used for transport must be at least as strong as the key being \
    protected. For more information on recommended key strength of wrapping keys and key exchange \
-   mechanism, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html}Importing \
-   and exporting keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\
-  \   \n\
-  \    You can also import a {i root public key certificate}, used to sign other public key \
+   mechanism, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-importexport.html \
+   }Importing and exporting keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
+  \ You can also import a {i root public key certificate}, used to sign other public key \
    certificates, or a {i trusted public key certificate} under an already established root public \
-   key certificate.\n\
-  \    \n\
-  \      {b To import a public root key certificate} \n\
-  \     \n\
-  \      Using this operation, you can import the public component (in PEM cerificate format) of \
-   your private root key. You can use the imported public root key certificate for digital \
-   signatures, for example signing wrapping key or signing key in TR-34, within your Amazon Web \
-   Services Payment Cryptography account.\n\
-  \      \n\
-  \       Set the following parameters:\n\
-  \       \n\
-  \        {ul\n\
-  \              {-   [KeyMaterial]: [RootCertificatePublicKey] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [KeyClass]: [PUBLIC_KEY] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [KeyModesOfUse]: [Verify] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [KeyUsage]: [TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [PublicKeyCertificate]: The public key certificate in PEM format (base64 \
-   encoded) of the private root key under import.\n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \    {b To import a trusted public key certificate} \n\
-  \   \n\
-  \    The root public key certificate must be in place and operational before you import a \
-   trusted public key certificate. Set the following parameters:\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   [KeyMaterial]: [TrustedCertificatePublicKey] \n\
-  \               \n\
-  \                }\n\
-  \           {-   [CertificateAuthorityPublicKeyIdentifier]: [KeyArn] of the \
-   [RootCertificatePublicKey].\n\
-  \               \n\
-  \                }\n\
-  \           {-   [KeyModesOfUse] and [KeyUsage]: Corresponding to the cryptographic operations \
-   such as wrap, sign, or encrypt that you will allow the trusted public key certificate to \
-   perform.\n\
-  \               \n\
-  \                }\n\
-  \           {-   [PublicKeyCertificate]: The trusted public key certificate in PEM format \
-   (base64 encoded) under import.\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \    {b To import initial keys (KEK or ZMK or similar) using TR-34} \n\
-  \   \n\
-  \    Using this operation, you can import initial key using TR-34 asymmetric key exchange. In \
-   TR-34 terminology, the sending party of the key is called Key Distribution Host (KDH) and the \
+   key certificate.\n\n\
+  \  {b To import a public root key certificate} \n\n\
+  \ Using this operation, you can import the public component (in PEM cerificate format) of your \
+   private root key. You can use the imported public root key certificate for digital signatures, \
+   for example signing wrapping key or signing key in TR-34, within your Amazon Web Services \
+   Payment Cryptography account.\n\n\
+  \ Set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-import_key_input.key_material}: {!Types.type-root_certificate_public_key}} \
+   {- {!Types.type-key_class}: [PUBLIC_KEY]} {- {!Types.type-key_modes_of_use}: [Verify]} {- \
+   {!Types.type-key_usage}: [TR31_S0_ASYMMETRIC_KEY_FOR_DIGITAL_SIGNATURE]} {- \
+   [PublicKeyCertificate]: The public key certificate in PEM format (base64 encoded) of the \
+   private root key under import.}}\n\
+  \  {b To import a trusted public key certificate} \n\n\
+  \ The root public key certificate must be in place and operational before you import a trusted \
+   public key certificate. Set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-import_key_input.key_material}: \
+   {!Types.type-trusted_certificate_public_key}} {- [CertificateAuthorityPublicKeyIdentifier]: \
+   {!Types.type-key_arn} of the {!Types.type-root_certificate_public_key}.} {- \
+   {!Types.type-key_modes_of_use} and {!Types.type-key_usage}: Corresponding to the cryptographic \
+   operations such as wrap, sign, or encrypt that you will allow the trusted public key \
+   certificate to perform.} {- [PublicKeyCertificate]: The trusted public key certificate in PEM \
+   format (base64 encoded) under import.}}\n\
+  \  {b To import initial keys (KEK or ZMK or similar) using TR-34} \n\n\
+  \ Using this operation, you can import initial key using TR-34 asymmetric key exchange. In TR-34 \
+   terminology, the sending party of the key is called Key Distribution Host (KDH) and the \
    receiving party of the key is called Key Receiving Device (KRD). During the key import process, \
    KDH is the user who initiates the key import and KRD is Amazon Web Services Payment \
-   Cryptography who receives the key.\n\
-  \    \n\
-  \     To initiate TR-34 key import, the KDH must obtain an import token by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport}. \
-   This operation generates an encryption keypair for the purpose of key import, signs the key and \
-   returns back the wrapping key certificate (also known as KRD wrapping certificate) and the root \
-   certificate chain. The KDH must trust and install the KRD wrapping certificate on its HSM and \
-   use it to encrypt (wrap) the KDH key during TR-34 WrappedKeyBlock generation. The import token \
-   and associated KRD wrapping certificate expires after 30 days.\n\
-  \     \n\
-  \      Next the KDH generates a key pair for the purpose of signing the encrypted KDH key and \
+   Cryptography who receives the key.\n\n\
+  \ To initiate TR-34 key import, the KDH must obtain an import token by calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport}. This operation generates an encryption keypair for the purpose of key \
+   import, signs the key and returns back the wrapping key certificate (also known as KRD wrapping \
+   certificate) and the root certificate chain. The KDH must trust and install the KRD wrapping \
+   certificate on its HSM and use it to encrypt (wrap) the KDH key during TR-34 WrappedKeyBlock \
+   generation. The import token and associated KRD wrapping certificate expires after 30 days.\n\n\
+  \ Next the KDH generates a key pair for the purpose of signing the encrypted KDH key and \
    provides the public certificate of the signing key to Amazon Web Services Payment Cryptography. \
    The KDH will also need to import the root certificate chain of the KDH signing certificate by \
-   calling [ImportKey] for [RootCertificatePublicKey]. For more information on TR-34 key import, \
-   see section \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-import.html}Importing \
-   symmetric keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\
-  \      \n\
-  \       Set the following parameters:\n\
-  \       \n\
-  \        {ul\n\
-  \              {-   [KeyMaterial]: Use [Tr34KeyBlock] parameters.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the certificate \
-   chain that signed the KDH signing key certificate.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [ImportToken]: Obtained from KRD by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport}.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [WrappedKeyBlock]: The TR-34 wrapped key material from KDH. It contains the \
-   KDH key under import, wrapped with KRD wrapping certificate and signed by KDH signing private \
-   key. This TR-34 key block is typically generated by the KDH Hardware Security Module (HSM) \
-   outside of Amazon Web Services Payment Cryptography.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [SigningKeyCertificate]: The public key certificate in PEM format (base64 \
-   encoded) of the KDH signing key generated under the root certificate \
-   (CertificateAuthorityPublicKeyIdentifier) imported in Amazon Web Services Payment Cryptography.\n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \    {b To import initial keys (KEK or ZMK or similar) using RSA Wrap and Unwrap} \n\
-  \   \n\
-  \    Using this operation, you can import initial key using asymmetric RSA wrap and unwrap key \
-   exchange method. To initiate import, call \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport} \
-   with [KeyMaterial] set to [KEY_CRYPTOGRAM] to generate an import token. This operation also \
-   generates an encryption keypair for the purpose of key import, signs the key and returns back \
-   the wrapping key certificate in PEM format (base64 encoded) and its root certificate chain. The \
-   import token and associated KRD wrapping certificate expires after 30 days. \n\
-  \    \n\
-  \     You must trust and install the wrapping certificate and its certificate chain on the \
-   sending HSM and use it to wrap the key under export for WrappedKeyCryptogram generation. Next \
-   call [ImportKey] with [KeyMaterial] set to [KEY_CRYPTOGRAM] and provide the [ImportToken] and \
-   [KeyAttributes] for the key under import.\n\
-  \     \n\
-  \       {b To import working keys using TR-31} \n\
-  \      \n\
-  \       Amazon Web Services Payment Cryptography uses TR-31 symmetric key exchange norm to \
-   import working keys. A KEK must be established within Amazon Web Services Payment Cryptography \
-   by using TR-34 key import or by using \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html}CreateKey}. \
-   To initiate a TR-31 key import, set the following parameters:\n\
-  \       \n\
-  \        {ul\n\
-  \              {-   [KeyMaterial]: Use [Tr31KeyBlock] parameters.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [WrappedKeyBlock]: The TR-31 wrapped key material. It contains the key under \
-   import, encrypted using KEK. The TR-31 key block is typically generated by a HSM outside of \
-   Amazon Web Services Payment Cryptography. \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [WrappingKeyIdentifier]: The [KeyArn] of the KEK that Amazon Web Services \
-   Payment Cryptography uses to decrypt or unwrap the key under import.\n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \    {b To import working keys using ECDH} \n\
-  \   \n\
-  \    You can also use ECDH key agreement to import working keys as a TR-31 keyblock, where the \
-   wrapping key is an ECDH derived key.\n\
-  \    \n\
-  \     To initiate a TR-31 key import using ECDH, both sides must create an ECC key pair with key \
+   calling {!module-ImportKey} for {!Types.type-root_certificate_public_key}. For more information \
+   on TR-34 key import, see section {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-import.html }Importing \
+   symmetric keys} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
+  \ Set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-import_key_input.key_material}: Use [Tr34KeyBlock] parameters.} {- \
+   [CertificateAuthorityPublicKeyIdentifier]: The [KeyARN] of the certificate chain that signed \
+   the KDH signing key certificate.} {- [ImportToken]: Obtained from KRD by calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport}.} {- [WrappedKeyBlock]: The TR-34 wrapped key material from KDH. It \
+   contains the KDH key under import, wrapped with KRD wrapping certificate and signed by KDH \
+   signing private key. This TR-34 key block is typically generated by the KDH Hardware Security \
+   Module (HSM) outside of Amazon Web Services Payment Cryptography.} {- [SigningKeyCertificate]: \
+   The public key certificate in PEM format (base64 encoded) of the KDH signing key generated \
+   under the root certificate (CertificateAuthorityPublicKeyIdentifier) imported in Amazon Web \
+   Services Payment Cryptography.}}\n\
+  \  {b To import initial keys (KEK or ZMK or similar) using RSA Wrap and Unwrap} \n\n\
+  \ Using this operation, you can import initial key using asymmetric RSA wrap and unwrap key \
+   exchange method. To initiate import, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport} with {!Types.type-import_key_input.key_material} set to \
+   [KEY_CRYPTOGRAM] to generate an import token. This operation also generates an encryption \
+   keypair for the purpose of key import, signs the key and returns back the wrapping key \
+   certificate in PEM format (base64 encoded) and its root certificate chain. The import token and \
+   associated KRD wrapping certificate expires after 30 days. \n\n\
+  \ You must trust and install the wrapping certificate and its certificate chain on the sending \
+   HSM and use it to wrap the key under export for WrappedKeyCryptogram generation. Next call \
+   {!module-ImportKey} with {!Types.type-import_key_input.key_material} set to [KEY_CRYPTOGRAM] \
+   and provide the [ImportToken] and {!Types.type-key_attributes} for the key under import.\n\n\
+  \  {b To import working keys using TR-31} \n\n\
+  \ Amazon Web Services Payment Cryptography uses TR-31 symmetric key exchange norm to import \
+   working keys. A KEK must be established within Amazon Web Services Payment Cryptography by \
+   using TR-34 key import or by using {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}. To initiate a TR-31 key import, set the following parameters:\n\n\
+  \ \n\
+   {ul {- {!Types.type-import_key_input.key_material}: Use [Tr31KeyBlock] parameters.} {- \
+   [WrappedKeyBlock]: The TR-31 wrapped key material. It contains the key under import, encrypted \
+   using KEK. The TR-31 key block is typically generated by a HSM outside of Amazon Web Services \
+   Payment Cryptography.} {- [WrappingKeyIdentifier]: The {!Types.type-key_arn} of the KEK that \
+   Amazon Web Services Payment Cryptography uses to decrypt or unwrap the key under import.}}\n\
+  \  {b To import working keys using ECDH} \n\n\
+  \ You can also use ECDH key agreement to import working keys as a TR-31 keyblock, where the \
+   wrapping key is an ECDH derived key.\n\n\
+  \ To initiate a TR-31 key import using ECDH, both sides must create an ECC key pair with key \
    usage K3 and exchange public key certificates. In Amazon Web Services Payment Cryptography, you \
-   can do this by calling [CreateKey] and then [GetPublicKeyCertificate] to retrieve its public \
-   key certificate. Next, you can then generate a TR-31 WrappedKeyBlock using your own ECC key \
-   pair, the public certificate of the service's ECC key pair, and the key derivation parameters \
-   including key derivation function, hash algorithm, derivation data, and key algorithm. If you \
-   have not already done so, you must import the CA chain that issued the receiving public key \
-   certificate by calling [ImportKey] with input [RootCertificatePublicKey] for root CA or \
-   [TrustedPublicKey] for intermediate CA. To complete the TR-31 key import, you can use the \
-   following parameters. It is important that the ECDH key derivation parameters you use should \
-   match those used during import to derive the same shared wrapping key within Amazon Web \
-   Services Payment Cryptography.\n\
-  \     \n\
-  \      {ul\n\
-  \            {-   [KeyMaterial]: Use [DiffieHellmanTr31KeyBlock] parameters.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [PrivateKeyIdentifier]: The [KeyArn] of the ECC key pair created within Amazon \
-   Web Services Payment Cryptography to derive a shared KEK.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [PublicKeyCertificate]: The public key certificate of the receiving ECC key \
-   pair in PEM format (base64 encoded) to derive a shared KEK.\n\
-  \                \n\
-  \                 }\n\
-  \            {-   [CertificateAuthorityPublicKeyIdentifier]: The [keyARN] of the CA that signed \
-   the public key certificate of the receiving ECC key pair.\n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \    {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html}ExportKey} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html}GetParametersForImport} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   can do this by calling {!module-CreateKey} and then {!module-GetPublicKeyCertificate} to \
+   retrieve its public key certificate. Next, you can then generate a TR-31 WrappedKeyBlock using \
+   your own ECC key pair, the public certificate of the service's ECC key pair, and the key \
+   derivation parameters including key derivation function, hash algorithm, derivation data, and \
+   key algorithm. If you have not already done so, you must import the CA chain that issued the \
+   receiving public key certificate by calling {!module-ImportKey} with input \
+   {!Types.type-root_certificate_public_key} for root CA or [TrustedPublicKey] for intermediate \
+   CA. To complete the TR-31 key import, you can use the following parameters. It is important \
+   that the ECDH key derivation parameters you use should match those used during import to derive \
+   the same shared wrapping key within Amazon Web Services Payment Cryptography.\n\n\
+  \ \n\
+   {ul {- {!Types.type-import_key_input.key_material}: Use [DiffieHellmanTr31KeyBlock] \
+   parameters.} {- [PrivateKeyIdentifier]: The {!Types.type-key_arn} of the ECC key pair created \
+   within Amazon Web Services Payment Cryptography to derive a shared KEK.} {- \
+   [PublicKeyCertificate]: The public key certificate of the receiving ECC key pair in PEM format \
+   (base64 encoded) to derive a shared KEK.} {- [CertificateAuthorityPublicKeyIdentifier]: The \
+   [keyARN] of the CA that signed the public key certificate of the receiving ECC key pair.}}\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ExportKey.html \
+   }ExportKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForImport.html \
+   }GetParametersForImport}}}"]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2018,29 +1694,21 @@ end
 [@@ocaml.doc
   "Lists the tags for an Amazon Web Services resource.\n\n\
   \ This is a paginated operation, which means that each response might contain only a subset of \
-   all the tags. When the response contains only a subset of tags, it includes a [NextToken] \
-   value. Use this value in a subsequent [ListTagsForResource] request to get more tags. When you \
-   receive a response with no NextToken (or an empty or null value), that means there are no more \
-   tags to get.\n\
+   all the tags. When the response contains only a subset of tags, it includes a \
+   {!Types.type-list_tags_for_resource_input.next_token} value. Use this value in a subsequent \
+   {!module-ListTagsForResource} request to get more tags. When you receive a response with no \
+   NextToken (or an empty or null value), that means there are no more tags to get.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html}TagResource} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html}UntagResource} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+   }TagResource}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html \
+   }UntagResource}}}"]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -2092,27 +1760,20 @@ end
 [@@ocaml.doc
   "Attaches or replaces a resource-based policy on an Amazon Web Services Payment Cryptography \
    key. A resource-based policy can grant cross-account access to your key.\n\n\
-  \ If the policy would grant public access, the request fails with a [PublicPolicyException].\n\
+  \ If the policy would grant public access, the request fails with a \
+   {!Types.type-public_policy_exception}.\n\n\
+  \ To remove a resource-based policy from a key, use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html \
+   }DeleteResourcePolicy}.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  To remove a resource-based policy from a key, use \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html}DeleteResourcePolicy}.\n\
-  \  \n\
-  \    {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
-  \   \n\
-  \     {b Related operations:} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html}GetResourcePolicy} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html}DeleteResourcePolicy} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetResourcePolicy.html \
+   }GetResourcePolicy}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html \
+   }DeleteResourcePolicy}}}"]
 
 module RemoveKeyReplicationRegions : sig
   val error_to_string :
@@ -2161,31 +1822,22 @@ end
    Services Regions.\n\n\
   \ When you remove Replication Regions, the key material is securely deleted from those regions \
    and can no longer be used for cryptographic operations there. This operation is irreversible \
-   for the specified Amazon Web Services Regions. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication}.\n\
+   for the specified Amazon Web Services Regions. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication}.\n\n\
+  \  Ensure that no active cryptographic operations or applications depend on the key in the \
+   regions you're removing before performing this operation.\n\n\
+  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   Ensure that no active cryptographic operations or applications depend on the key in the \
-   regions you're removing before performing this operation.\n\
-  \   \n\
-  \      {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \     \n\
-  \       {b Related operations:} \n\
-  \      \n\
-  \       {ul\n\
-  \             {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html}AddKeyReplicationRegions} \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html}DisableDefaultKeyReplicationRegions} \n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_AddKeyReplicationRegions.html \
+   }AddKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DisableDefaultKeyReplicationRegions.html \
+   }DisableDefaultKeyReplicationRegions}}}"]
 
 module RestoreKey : sig
   val error_to_string :
@@ -2233,33 +1885,25 @@ module RestoreKey : sig
 end
 [@@ocaml.doc
   "Cancels a scheduled key deletion during the waiting period. Use this operation to restore a \
-   [Key] that is scheduled for deletion.\n\n\
-  \ During the waiting period, the [KeyState] is [DELETE_PENDING] and [deletePendingTimestamp] \
-   contains the date and time after which the [Key] will be deleted. After [Key] is restored, the \
-   [KeyState] is [CREATE_COMPLETE], and the value for [deletePendingTimestamp] is removed.\n\
+   {!Types.type-restore_key_output.key} that is scheduled for deletion.\n\n\
+  \ During the waiting period, the {!Types.type-key_state} is [DELETE_PENDING] and \
+   [deletePendingTimestamp] contains the date and time after which the \
+   {!Types.type-restore_key_output.key} will be deleted. After \
+   {!Types.type-restore_key_output.key} is restored, the {!Types.type-key_state} is \
+   [CREATE_COMPLETE], and the value for [deletePendingTimestamp] is removed.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html}StartKeyUsage} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html}StopKeyUsage} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
+   }StartKeyUsage}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}}}"]
 
 module StartKeyUsage : sig
   val error_to_string :
@@ -2309,19 +1953,14 @@ end
   "Enables an Amazon Web Services Payment Cryptography key, which makes it active for \
    cryptographic operations within Amazon Web Services Payment Cryptography\n\n\
   \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html}StopKeyUsage} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}}}"]
 
 module StopKeyUsage : sig
   val error_to_string :
@@ -2370,29 +2009,22 @@ end
 [@@ocaml.doc
   "Disables an Amazon Web Services Payment Cryptography key, which makes it inactive within Amazon \
    Web Services Payment Cryptography.\n\n\
-  \ You can use this operation instead of \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \
-   to deactivate a key. You can enable the key in the future by calling \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html}StartKeyUsage}.\n\
+  \ You can use this operation instead of {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey} to deactivate a key. You can enable the key in the future by calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
+   }StartKeyUsage}.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html}DeleteKey} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html}StartKeyUsage} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
+   }StartKeyUsage}}}"]
 
 module TagResource : sig
   val error_to_string :
@@ -2441,32 +2073,24 @@ end
 [@@ocaml.doc
   "Adds or edits tags on an Amazon Web Services Payment Cryptography key.\n\n\
   \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
-   permission to the key.\n\
-  \  \n\
-  \    Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. \
-   The tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag \
-   value. To edit a tag, specify an existing tag key and a new tag value. You can also add tags to \
-   an Amazon Web Services Payment Cryptography key when you create it with \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html}CreateKey}.\n\
-  \    \n\
-  \      {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \     \n\
-  \       {b Related operations:} \n\
-  \      \n\
-  \       {ul\n\
-  \             {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html}ListTagsForResource} \n\
-  \                 \n\
-  \                  }\n\
-  \             {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html}UntagResource} \n\
-  \                 \n\
-  \                  }\n\
-  \             }\n\
-  \  "]
+   permission to the key.\n\n\
+  \  Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. The \
+   tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. \
+   To edit a tag, specify an existing tag key and a new tag value. You can also add tags to an \
+   Amazon Web Services Payment Cryptography key when you create it with {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
+   }ListTagsForResource}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html \
+   }UntagResource}}}"]
 
 module UntagResource : sig
   val error_to_string :
@@ -2512,26 +2136,18 @@ end
 [@@ocaml.doc
   "Deletes a tag from an Amazon Web Services Payment Cryptography key.\n\n\
   \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
-   permission to the key.\n\
-  \  \n\
-  \     {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html}Resource-based \
-   policies}.\n\
-  \    \n\
-  \      {b Related operations:} \n\
-  \     \n\
-  \      {ul\n\
-  \            {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html}ListTagsForResource} \n\
-  \                \n\
-  \                 }\n\
-  \            {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html}TagResource} \n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \  "]
+   permission to the key.\n\n\
+  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
+   }ListTagsForResource}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+   }TagResource}}}"]
 
 module UpdateAlias : sig
   val error_to_string :
@@ -2581,26 +2197,15 @@ end
    Cryptography key must be in the same Amazon Web Services account and Amazon Web Services \
    Region\n\n\
   \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html}CreateAlias} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html}DeleteAlias} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html}GetAlias} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html}ListAliases} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}}}"]

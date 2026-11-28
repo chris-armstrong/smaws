@@ -1,4 +1,20 @@
-(** SFN client library built on EIO. *)
+[@@@ocaml.text
+"With Step Functions, you can create workflows, also called {i state machines}, to build \
+ distributed applications, automate processes, orchestrate microservices, and create data and \
+ machine learning pipelines.\n\n\
+\ Through the Step Functions API, you can create, list, update, and delete state machines, \
+ activities, and other data types. You can start, stop, and redrive your state machines. Your \
+ activity workers can send task success, heartbeat, and failure responses.\n\n\
+\ With API calls, you can also manage other aspects of your workflow, such as tags, versions, and \
+ aliases.\n\n\
+\ For more information about developing solutions with Step Functions, see the {i  {{: \
+ https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html }Step Functions Developer \
+ Guide} }.\n\n\
+\  If you use the Step Functions API actions using Amazon Web Services SDK integrations, make sure \
+ the API actions are in camel case and parameter names are in Pascal case. For example, you might \
+ use Step Functions API action [startSyncExecution] and specify its parameter as \
+ [StateMachineArn].\n\n\
+ SFN client library built on EIO."]
 
 open Types
 
@@ -899,19 +915,17 @@ end
 [@@ocaml.doc
   "Creates an activity. An activity is a task that you write in any programming language and host \
    on any machine that has access to Step Functions. Activities must poll Step Functions using the \
-   [GetActivityTask] API action and respond using [SendTask*] API actions. This function lets Step \
-   Functions know the existence of your activity and returns an identifier for use in a state \
-   machine and when polling from the activity.\n\n\
+   {!module-GetActivityTask} API action and respond using [SendTask*] API actions. This function \
+   lets Step Functions know the existence of your activity and returns an identifier for use in a \
+   state machine and when polling from the activity.\n\n\
   \  This operation is eventually consistent. The results are best effort and may not reflect very \
-   recent updates and changes.\n\
-  \  \n\
-  \      [CreateActivity] is an idempotent API. Subsequent requests won\226\128\153t create a \
-   duplicate resource if it was already created. [CreateActivity]'s idempotency check is based on \
-   the activity [name]. If a following request has different [tags] values, Step Functions will \
-   ignore these differences and treat it as an idempotent request of the previous. In this case, \
-   [tags] will not be updated, even if they are different.\n\
-  \     \n\
-  \      "]
+   recent updates and changes.\n\n\
+  \    {!module-CreateActivity} is an idempotent API. Subsequent requests won\226\128\153t create \
+   a duplicate resource if it was already created. {!module-CreateActivity}'s idempotency check is \
+   based on the activity {!Types.type-create_activity_input.name}. If a following request has \
+   different {!Types.type-create_activity_input.tags} values, Step Functions will ignore these \
+   differences and treat it as an idempotent request of the previous. In this case, \
+   {!Types.type-create_activity_input.tags} will not be updated, even if they are different."]
 
 module CreateStateMachine : sig
   val error_to_string :
@@ -982,30 +996,30 @@ end
   "Creates a state machine. A state machine consists of a collection of states that can do work \
    ([Task] states), determine to which states to transition next ([Choice] states), stop an \
    execution with an error ([Fail] states), and so on. State machines are specified using a \
-   JSON-based, structured language. For more information, see \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html}Amazon \
-   States Language} in the Step Functions User Guide.\n\n\
-  \ If you set the [publish] parameter of this API action to [true], it publishes version [1] as \
-   the first revision of the state machine.\n\
-  \ \n\
-  \   For additional control over security, you can encrypt your data using a {b customer-managed \
+   JSON-based, structured language. For more information, see {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html \
+   }Amazon States Language} in the Step Functions User Guide.\n\n\
+  \ If you set the {!Types.type-create_state_machine_input.publish} parameter of this API action \
+   to [true], it publishes version [1] as the first revision of the state machine.\n\n\
+  \  For additional control over security, you can encrypt your data using a {b customer-managed \
    key} for Step Functions state machines. You can configure a symmetric KMS key and data key \
    reuse period when creating or updating a {b State Machine}. The execution history and state \
-   machine definition will be encrypted with the key applied to the State Machine. \n\
-  \  \n\
-  \    This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \    \n\
-  \        [CreateStateMachine] is an idempotent API. Subsequent requests won\226\128\153t create \
-   a duplicate resource if it was already created. [CreateStateMachine]'s idempotency check is \
-   based on the state machine [name], [definition], [type], [LoggingConfiguration], \
-   [TracingConfiguration], and [EncryptionConfiguration] The check is also based on the [publish] \
-   and [versionDescription] parameters. If a following request has a different [roleArn] or \
-   [tags], Step Functions will ignore these differences and treat it as an idempotent request of \
-   the previous. In this case, [roleArn] and [tags] will not be updated, even if they are \
-   different.\n\
-  \       \n\
-  \        "]
+   machine definition will be encrypted with the key applied to the State Machine. \n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes.\n\n\
+  \    {!module-CreateStateMachine} is an idempotent API. Subsequent requests won\226\128\153t \
+   create a duplicate resource if it was already created. {!module-CreateStateMachine}'s \
+   idempotency check is based on the state machine {!Types.type-create_state_machine_input.name}, \
+   {!Types.type-create_state_machine_input.definition}, \
+   {!Types.type-create_state_machine_input.type_}, {!Types.type-logging_configuration}, \
+   {!Types.type-tracing_configuration}, and {!Types.type-encryption_configuration} The check is \
+   also based on the {!Types.type-create_state_machine_input.publish} and \
+   {!Types.type-create_state_machine_input.version_description} parameters. If a following request \
+   has a different {!Types.type-create_state_machine_input.role_arn} or \
+   {!Types.type-create_state_machine_input.tags}, Step Functions will ignore these differences and \
+   treat it as an idempotent request of the previous. In this case, \
+   {!Types.type-create_state_machine_input.role_arn} and \
+   {!Types.type-create_state_machine_input.tags} will not be updated, even if they are different."]
 
 module CreateStateMachineAlias : sig
   val error_to_string :
@@ -1049,46 +1063,33 @@ module CreateStateMachineAlias : sig
     result
 end
 [@@ocaml.doc
-  "Creates an \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias} \
-   for a state machine that points to one or two \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}versions} \
-   of the same state machine. You can set your application to call [StartExecution] with an alias \
-   and update the version the alias uses without changing the client's code.\n\n\
-  \ You can also map an alias to split [StartExecution] requests between two versions of a state \
-   machine. To do this, add a second [RoutingConfig] object in the [routingConfiguration] \
-   parameter. You must also specify the percentage of execution run requests each version should \
-   receive in both [RoutingConfig] objects. Step Functions randomly chooses which version runs a \
-   given execution based on the percentage you specify.\n\
+  "Creates an {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html }alias} \
+   for a state machine that points to one or two {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }versions} of the same state machine. You can set your application to call \
+   {!module-StartExecution} with an alias and update the version the alias uses without changing \
+   the client's code.\n\n\
+  \ You can also map an alias to split {!module-StartExecution} requests between two versions of a \
+   state machine. To do this, add a second [RoutingConfig] object in the \
+   {!Types.type-create_state_machine_alias_input.routing_configuration} parameter. You must also \
+   specify the percentage of execution run requests each version should receive in both \
+   [RoutingConfig] objects. Step Functions randomly chooses which version runs a given execution \
+   based on the percentage you specify.\n\n\
+  \ To create an alias that points to a single version, specify a single [RoutingConfig] object \
+   with a [weight] set to 100.\n\n\
+  \ You can create up to 100 aliases for each state machine. You must delete unused aliases using \
+   the {!module-DeleteStateMachineAlias} API action.\n\n\
+  \  {!module-CreateStateMachineAlias} is an idempotent API. Step Functions bases the idempotency \
+   check on the [stateMachineArn], {!Types.type-create_state_machine_alias_input.description}, \
+   {!Types.type-create_state_machine_alias_input.name}, and \
+   {!Types.type-create_state_machine_alias_input.routing_configuration} parameters. Requests that \
+   contain the same values for these parameters return a successful idempotent response without \
+   creating a duplicate resource.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  To create an alias that points to a single version, specify a single [RoutingConfig] object \
-   with a [weight] set to 100.\n\
-  \  \n\
-  \   You can create up to 100 aliases for each state machine. You must delete unused aliases \
-   using the [DeleteStateMachineAlias] API action.\n\
-  \   \n\
-  \     [CreateStateMachineAlias] is an idempotent API. Step Functions bases the idempotency check \
-   on the [stateMachineArn], [description], [name], and [routingConfiguration] parameters. \
-   Requests that contain the same values for these parameters return a successful idempotent \
-   response without creating a duplicate resource.\n\
-  \    \n\
-  \      {b Related operations:} \n\
-  \     \n\
-  \      {ul\n\
-  \            {-   [DescribeStateMachineAlias] \n\
-  \                \n\
-  \                 }\n\
-  \            {-   [ListStateMachineAliases] \n\
-  \                \n\
-  \                 }\n\
-  \            {-   [UpdateStateMachineAlias] \n\
-  \                \n\
-  \                 }\n\
-  \            {-   [DeleteStateMachineAlias] \n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \  "]
+   {ul {- {!module-DescribeStateMachineAlias}} {- {!module-ListStateMachineAliases}} {- \
+   {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module DeleteActivity : sig
   val error_to_string : [ Smaws_Lib.Protocols.AwsJson.error | `InvalidArn of invalid_arn ] -> string
@@ -1108,7 +1109,7 @@ module DeleteActivity : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an activity.\n"]
+[@@ocaml.doc "Deletes an activity."]
 
 module DeleteStateMachine : sig
   val error_to_string :
@@ -1142,38 +1143,23 @@ end
    executions are completed. On the next state transition, the state machine's executions are \
    terminated.\n\n\
   \ A qualified state machine ARN can either refer to a {i Distributed Map state} defined within a \
-   state machine, a version ARN, or an alias ARN.\n\
+   state machine, a version ARN, or an alias ARN.\n\n\
+  \ The following are some examples of qualified and unqualified state machine ARNs:\n\n\
   \ \n\
-  \  The following are some examples of qualified and unqualified state machine ARNs:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  The following qualified state machine ARN refers to a {i Distributed Map state} \
-   with a label [mapStateLabel] in a state machine named [myStateMachine].\n\
-  \             \n\
-  \               \
-   [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\
-  \              \n\
-  \                If you provide a qualified state machine ARN that refers to a {i Distributed \
-   Map state}, the request fails with [ValidationException].\n\
-  \                \n\
-  \                  }\n\
-  \         {-  The following unqualified state machine ARN refers to a state machine named \
-   [myStateMachine].\n\
-  \             \n\
-  \               [arn:partition:states:region:account-id:stateMachine:myStateMachine] \n\
-  \              \n\
-  \               }\n\
-  \         }\n\
-  \   This API action also deletes all \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}versions} \
-   and \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}aliases} \
-   associated with a state machine.\n\
-  \   \n\
-  \     For [EXPRESS] state machines, the deletion happens eventually (usually in less than a \
-   minute). Running executions may emit logs after [DeleteStateMachine] API is called.\n\
-  \     \n\
-  \      "]
+   {ul {- The following qualified state machine ARN refers to a {i Distributed Map state} with a \
+   label [mapStateLabel] in a state machine named [myStateMachine].\n\n\
+  \  [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a {i Distributed Map state}, the \
+   request fails with {!Types.type-validation_exception}.} {- The following unqualified state \
+   machine ARN refers to a state machine named [myStateMachine].\n\n\
+  \  [arn:partition:states:region:account-id:stateMachine:myStateMachine]}}\n\
+  \ This API action also deletes all {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }versions} and {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html \
+   }aliases} associated with a state machine.\n\n\
+  \  For [EXPRESS] state machines, the deletion happens eventually (usually in less than a \
+   minute). Running executions may emit logs after {!module-DeleteStateMachine} API is called."]
 
 module DeleteStateMachineAlias : sig
   val error_to_string :
@@ -1208,29 +1194,16 @@ module DeleteStateMachineAlias : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias}.\n\n\
+  "Deletes a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html \
+   }alias}.\n\n\
   \ After you delete a state machine alias, you can't use it to start executions. When you delete \
    a state machine alias, Step Functions doesn't delete the state machine versions that alias \
-   references.\n\
+   references.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   {b Related operations:} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-   [CreateStateMachineAlias] \n\
-  \             \n\
-  \              }\n\
-  \         {-   [DescribeStateMachineAlias] \n\
-  \             \n\
-  \              }\n\
-  \         {-   [ListStateMachineAliases] \n\
-  \             \n\
-  \              }\n\
-  \         {-   [UpdateStateMachineAlias] \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {!module-CreateStateMachineAlias}} {- {!module-DescribeStateMachineAlias}} {- \
+   {!module-ListStateMachineAliases}} {- {!module-UpdateStateMachineAlias}}}"]
 
 module DeleteStateMachineVersion : sig
   val error_to_string :
@@ -1262,28 +1235,19 @@ module DeleteStateMachineVersion : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version}. \
-   After you delete a version, you can't call [StartExecution] using that version's ARN or use the \
-   version with a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias}.\n\n\
-  \  Deleting a state machine version won't terminate its in-progress executions.\n\
-  \  \n\
-  \     You can't delete a state machine version currently referenced by one or more aliases. \
-   Before you delete a version, you must either delete the aliases or update them to point to \
-   another state machine version.\n\
-  \     \n\
-  \        {b Related operations:} \n\
-  \       \n\
-  \        {ul\n\
-  \              {-   [PublishStateMachineVersion] \n\
-  \                  \n\
-  \                   }\n\
-  \              {-   [ListStateMachineVersions] \n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \  "]
+  "Deletes a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version}. After you delete a version, you can't call {!module-StartExecution} using that \
+   version's ARN or use the version with a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html \
+   }alias}.\n\n\
+  \  Deleting a state machine version won't terminate its in-progress executions.\n\n\
+  \   You can't delete a state machine version currently referenced by one or more aliases. Before \
+   you delete a version, you must either delete the aliases or update them to point to another \
+   state machine version.\n\n\
+  \   {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {!module-PublishStateMachineVersion}} {- {!module-ListStateMachineVersions}}}"]
 
 module DescribeActivity : sig
   val error_to_string :
@@ -1314,9 +1278,7 @@ end
 [@@ocaml.doc
   "Describes an activity.\n\n\
   \  This operation is eventually consistent. The results are best effort and may not reflect very \
-   recent updates and changes.\n\
-  \  \n\
-  \   "]
+   recent updates and changes."]
 
 module DescribeExecution : sig
   val error_to_string :
@@ -1355,20 +1317,17 @@ module DescribeExecution : sig
 end
 [@@ocaml.doc
   "Provides information about a state machine execution, such as the state machine associated with \
-   the execution, the execution input and output, and relevant execution metadata. If you've \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html}redriven} an \
+   the execution, the execution input and output, and relevant execution metadata. If you've {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html }redriven} an \
    execution, you can use this API action to return information about the redrives of that \
    execution. In addition, you can use this API action to return the Map Run Amazon Resource Name \
    (ARN) if the execution was dispatched by a Map Run.\n\n\
-  \ If you specify a version or alias ARN when you call the [StartExecution] API action, \
-   [DescribeExecution] returns that ARN.\n\
-  \ \n\
-  \   This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \   \n\
-  \     Executions of an [EXPRESS] state machine aren't supported by [DescribeExecution] unless a \
-   Map Run dispatched them.\n\
-  \     "]
+  \ If you specify a version or alias ARN when you call the {!module-StartExecution} API action, \
+   {!module-DescribeExecution} returns that ARN.\n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes.\n\n\
+  \  Executions of an [EXPRESS] state machine aren't supported by {!module-DescribeExecution} \
+   unless a Map Run dispatched them."]
 
 module DescribeMapRun : sig
   val error_to_string :
@@ -1397,12 +1356,12 @@ module DescribeMapRun : sig
     result
 end
 [@@ocaml.doc
-  "Provides information about a Map Run's configuration, progress, and results. If you've \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html}redriven} a Map \
-   Run, this API action also returns information about the redrives of that Map Run. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-examine-map-run.html}Examining \
-   Map Run} in the {i Step Functions Developer Guide}.\n"]
+  "Provides information about a Map Run's configuration, progress, and results. If you've {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html }redriven} a Map Run, \
+   this API action also returns information about the redrives of that Map Run. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-examine-map-run.html }Examining \
+   Map Run} in the {i Step Functions Developer Guide}."]
 
 module DescribeStateMachine : sig
   val error_to_string :
@@ -1443,51 +1402,25 @@ end
   "Provides information about a state machine's definition, its IAM role Amazon Resource Name \
    (ARN), and configuration.\n\n\
   \ A qualified state machine ARN can either refer to a {i Distributed Map state} defined within a \
-   state machine, a version ARN, or an alias ARN.\n\
+   state machine, a version ARN, or an alias ARN.\n\n\
+  \ The following are some examples of qualified and unqualified state machine ARNs:\n\n\
   \ \n\
-  \  The following are some examples of qualified and unqualified state machine ARNs:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  The following qualified state machine ARN refers to a {i Distributed Map state} \
-   with a label [mapStateLabel] in a state machine named [myStateMachine].\n\
-  \             \n\
-  \               \
-   [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\
-  \              \n\
-  \                If you provide a qualified state machine ARN that refers to a {i Distributed \
-   Map state}, the request fails with [ValidationException].\n\
-  \                \n\
-  \                  }\n\
-  \         {-  The following qualified state machine ARN refers to an alias named [PROD].\n\
-  \             \n\
-  \               \n\
-  \              {[\n\
-  \              arn::states:::stateMachine:\n\
-  \              ]}\n\
-  \               \n\
-  \              \n\
-  \                If you provide a qualified state machine ARN that refers to a version ARN or an \
-   alias ARN, the request starts execution for that version or alias.\n\
-  \                \n\
-  \                  }\n\
-  \         {-  The following unqualified state machine ARN refers to a state machine named \
-   [myStateMachine].\n\
-  \             \n\
-  \               \n\
-  \              {[\n\
-  \              arn::states:::stateMachine:\n\
-  \              ]}\n\
-  \               \n\
-  \              \n\
-  \               }\n\
-  \         }\n\
-  \   This API action returns the details for a state machine version if the [stateMachineArn] you \
-   specify is a state machine version ARN.\n\
-  \   \n\
-  \     This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \     \n\
-  \      "]
+   {ul {- The following qualified state machine ARN refers to a {i Distributed Map state} with a \
+   label [mapStateLabel] in a state machine named [myStateMachine].\n\n\
+  \  [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a {i Distributed Map state}, the \
+   request fails with {!Types.type-validation_exception}.} {- The following qualified state \
+   machine ARN refers to an alias named [PROD].\n\n\
+  \  [arn::states:::stateMachine:] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a version ARN or an alias ARN, \
+   the request starts execution for that version or alias.} {- The following unqualified state \
+   machine ARN refers to a state machine named [myStateMachine].\n\n\
+  \  [arn::states:::stateMachine:]}}\n\
+  \ This API action returns the details for a state machine version if the \
+   {!Types.type-describe_state_machine_input.state_machine_arn} you specify is a state machine \
+   version ARN.\n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes."]
 
 module DescribeStateMachineAlias : sig
   val error_to_string :
@@ -1519,25 +1452,13 @@ module DescribeStateMachineAlias : sig
     result
 end
 [@@ocaml.doc
-  "Returns details about a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias}.\n\n\
-  \  {b Related operations:} \n\
+  "Returns details about a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html \
+   }alias}.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [CreateStateMachineAlias] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [ListStateMachineAliases] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [UpdateStateMachineAlias] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [DeleteStateMachineAlias] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {!module-CreateStateMachineAlias}} {- {!module-ListStateMachineAliases}} {- \
+   {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module DescribeStateMachineForExecution : sig
   val error_to_string :
@@ -1580,10 +1501,8 @@ end
    Resource Name (ARN) in the response. The state machine returned is the state machine associated \
    with the Map Run.\n\n\
   \  This operation is eventually consistent. The results are best effort and may not reflect very \
-   recent updates and changes.\n\
-  \  \n\
-  \    This API action is not supported by [EXPRESS] state machines.\n\
-  \    "]
+   recent updates and changes.\n\n\
+  \  This API action is not supported by [EXPRESS] state machines."]
 
 module GetActivityTask : sig
   val error_to_string :
@@ -1629,17 +1548,13 @@ end
    the HTTP connection open and responds as soon as a task becomes available (i.e. an execution of \
    a task of this type is needed.) The maximum time the service holds on to the request before \
    responding is 60 seconds. If no task is available within 60 seconds, the poll returns a \
-   [taskToken] with a null string.\n\n\
-  \  This API action isn't logged in CloudTrail.\n\
-  \  \n\
-  \     Workers should set their client side socket timeout to at least 65 seconds (5 seconds \
-   higher than the maximum time the service may hold the poll request).\n\
-  \     \n\
-  \      Polling with [GetActivityTask] can cause latency in some implementations. See \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/bp-activity-pollers.html}Avoid Latency \
-   When Polling for Activity Tasks} in the Step Functions Developer Guide.\n\
-  \      \n\
-  \       "]
+   {!Types.type-get_activity_task_output.task_token} with a null string.\n\n\
+  \  This API action isn't logged in CloudTrail.\n\n\
+  \   Workers should set their client side socket timeout to at least 65 seconds (5 seconds higher \
+   than the maximum time the service may hold the poll request).\n\n\
+  \ Polling with {!module-GetActivityTask} can cause latency in some implementations. See {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/bp-activity-pollers.html }Avoid Latency \
+   When Polling for Activity Tasks} in the Step Functions Developer Guide."]
 
 module GetExecutionHistory : sig
   val error_to_string :
@@ -1681,15 +1596,15 @@ module GetExecutionHistory : sig
 end
 [@@ocaml.doc
   "Returns the history of the specified execution as a list of events. By default, the results are \
-   returned in ascending order of the [timeStamp] of the events. Use the [reverseOrder] parameter \
-   to get the latest events first.\n\n\
-  \ If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
-   unique pagination token for each page. Make the call again using the returned token to retrieve \
-   the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \ \n\
-  \  This API action is not supported by [EXPRESS] state machines.\n\
-  \  "]
+   returned in ascending order of the [timeStamp] of the events. Use the \
+   {!Types.type-get_execution_history_input.reverse_order} parameter to get the latest events \
+   first.\n\n\
+  \ If {!Types.type-get_execution_history_input.next_token} is returned, there are more results \
+   available. The value of {!Types.type-get_execution_history_input.next_token} is a unique \
+   pagination token for each page. Make the call again using the returned token to retrieve the \
+   next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. \
+   Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \ This API action is not supported by [EXPRESS] state machines."]
 
 module ListActivities : sig
   val error_to_string :
@@ -1712,15 +1627,13 @@ module ListActivities : sig
 end
 [@@ocaml.doc
   "Lists the existing activities.\n\n\
-  \ If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
-   unique pagination token for each page. Make the call again using the returned token to retrieve \
-   the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \ \n\
-  \   This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \   \n\
-  \    "]
+  \ If {!Types.type-list_activities_input.next_token} is returned, there are more results \
+   available. The value of {!Types.type-list_activities_input.next_token} is a unique pagination \
+   token for each page. Make the call again using the returned token to retrieve the next page. \
+   Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an \
+   expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes."]
 
 module ListExecutions : sig
   val error_to_string :
@@ -1763,27 +1676,23 @@ end
 [@@ocaml.doc
   "Lists all executions of a state machine or a Map Run. You can list all executions related to a \
    state machine by specifying a state machine Amazon Resource Name (ARN), or those related to a \
-   Map Run by specifying a Map Run ARN. Using this API action, you can also list all \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html}redriven} \
+   Map Run by specifying a Map Run ARN. Using this API action, you can also list all {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html }redriven} \
    executions.\n\n\
-  \ You can also provide a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias} \
-   ARN or \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version} \
-   ARN to list the executions associated with a specific alias or version.\n\
-  \ \n\
-  \  Results are sorted by time, with the most recent execution first.\n\
-  \  \n\
-  \   If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
-   unique pagination token for each page. Make the call again using the returned token to retrieve \
-   the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \   \n\
-  \     This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \     \n\
-  \       This API action is not supported by [EXPRESS] state machines.\n\
-  \       "]
+  \ You can also provide a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html }alias} \
+   ARN or {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version} ARN to list the executions associated with a specific alias or version.\n\n\
+  \ Results are sorted by time, with the most recent execution first.\n\n\
+  \ If {!Types.type-list_executions_input.next_token} is returned, there are more results \
+   available. The value of {!Types.type-list_executions_input.next_token} is a unique pagination \
+   token for each page. Make the call again using the returned token to retrieve the next page. \
+   Keep all other arguments unchanged. Each pagination token expires after 24 hours. Using an \
+   expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes.\n\n\
+  \  This API action is not supported by [EXPRESS] state machines."]
 
 module ListMapRuns : sig
   val error_to_string :
@@ -1816,7 +1725,8 @@ module ListMapRuns : sig
 end
 [@@ocaml.doc
   "Lists all Map Runs that were started by a given state machine execution. Use this API action to \
-   obtain Map Run ARNs, and then call [DescribeMapRun] to obtain more information, if needed.\n"]
+   obtain Map Run ARNs, and then call {!module-DescribeMapRun} to obtain more information, if \
+   needed."]
 
 module ListStateMachineAliases : sig
   val error_to_string :
@@ -1854,36 +1764,23 @@ module ListStateMachineAliases : sig
     result
 end
 [@@ocaml.doc
-  "Lists \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}aliases} \
-   for a specified state machine ARN. Results are sorted by time, with the most recently created \
-   aliases listed first. \n\n\
-  \ To list aliases that reference a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version}, \
-   you can specify the version ARN in the [stateMachineArn] parameter.\n\
-  \ \n\
-  \  If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
+  "Lists {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html \
+   }aliases} for a specified state machine ARN. Results are sorted by time, with the most recently \
+   created aliases listed first. \n\n\
+  \ To list aliases that reference a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version}, you can specify the version ARN in the \
+   {!Types.type-list_state_machine_aliases_input.state_machine_arn} parameter.\n\n\
+  \ If {!Types.type-list_state_machine_aliases_input.next_token} is returned, there are more \
+   results available. The value of {!Types.type-list_state_machine_aliases_input.next_token} is a \
    unique pagination token for each page. Make the call again using the returned token to retrieve \
    the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   [CreateStateMachineAlias] \n\
-  \              \n\
-  \               }\n\
-  \          {-   [DescribeStateMachineAlias] \n\
-  \              \n\
-  \               }\n\
-  \          {-   [UpdateStateMachineAlias] \n\
-  \              \n\
-  \               }\n\
-  \          {-   [DeleteStateMachineAlias] \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {!module-CreateStateMachineAlias}} {- {!module-DescribeStateMachineAlias}} {- \
+   {!module-UpdateStateMachineAlias}} {- {!module-DeleteStateMachineAlias}}}"]
 
 module ListStateMachineVersions : sig
   val error_to_string :
@@ -1915,27 +1812,18 @@ module ListStateMachineVersions : sig
     result
 end
 [@@ocaml.doc
-  "Lists \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}versions} \
-   for the specified state machine Amazon Resource Name (ARN).\n\n\
-  \ The results are sorted in descending order of the version creation time.\n\
-  \ \n\
-  \  If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
+  "Lists {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }versions} for the specified state machine Amazon Resource Name (ARN).\n\n\
+  \ The results are sorted in descending order of the version creation time.\n\n\
+  \ If {!Types.type-list_state_machine_versions_input.next_token} is returned, there are more \
+   results available. The value of {!Types.type-list_state_machine_versions_input.next_token} is a \
    unique pagination token for each page. Make the call again using the returned token to retrieve \
    the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   [PublishStateMachineVersion] \n\
-  \              \n\
-  \               }\n\
-  \          {-   [DeleteStateMachineVersion] \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {!module-PublishStateMachineVersion}} {- {!module-DeleteStateMachineVersion}}}"]
 
 module ListStateMachines : sig
   val error_to_string :
@@ -1958,15 +1846,13 @@ module ListStateMachines : sig
 end
 [@@ocaml.doc
   "Lists the existing state machines.\n\n\
-  \ If [nextToken] is returned, there are more results available. The value of [nextToken] is a \
-   unique pagination token for each page. Make the call again using the returned token to retrieve \
-   the next page. Keep all other arguments unchanged. Each pagination token expires after 24 \
-   hours. Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\
-  \ \n\
-  \   This operation is eventually consistent. The results are best effort and may not reflect \
-   very recent updates and changes.\n\
-  \   \n\
-  \    "]
+  \ If {!Types.type-list_state_machines_input.next_token} is returned, there are more results \
+   available. The value of {!Types.type-list_state_machines_input.next_token} is a unique \
+   pagination token for each page. Make the call again using the returned token to retrieve the \
+   next page. Keep all other arguments unchanged. Each pagination token expires after 24 hours. \
+   Using an expired pagination token will return an {i HTTP 400 InvalidToken} error.\n\n\
+  \  This operation is eventually consistent. The results are best effort and may not reflect very \
+   recent updates and changes."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1996,8 +1882,8 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "List tags for a given resource.\n\n\
-  \ Tags may only contain Unicode letters, digits, white space, or these symbols: [_ . : / = + - @].\n\
-  \ "]
+  \ Tags may only contain Unicode letters, digits, white space, or these symbols: [_ . : / = + - \
+   @]."]
 
 module PublishStateMachineVersion : sig
   val error_to_string :
@@ -2038,32 +1924,24 @@ module PublishStateMachineVersion : sig
     result
 end
 [@@ocaml.doc
-  "Creates a \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version} \
-   from the current revision of a state machine. Use versions to create immutable snapshots of \
-   your state machine. You can start executions from versions either directly or with an alias. To \
-   create an alias, use [CreateStateMachineAlias].\n\n\
+  "Creates a {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version} from the current revision of a state machine. Use versions to create immutable \
+   snapshots of your state machine. You can start executions from versions either directly or with \
+   an alias. To create an alias, use {!module-CreateStateMachineAlias}.\n\n\
   \ You can publish up to 1000 versions for each state machine. You must manually delete unused \
-   versions using the [DeleteStateMachineVersion] API action.\n\
+   versions using the {!module-DeleteStateMachineVersion} API action.\n\n\
+  \  {!module-PublishStateMachineVersion} is an idempotent API. It doesn't create a duplicate \
+   state machine version if it already exists for the current revision. Step Functions bases \
+   {!module-PublishStateMachineVersion}'s idempotency check on the \
+   {!Types.type-publish_state_machine_version_input.state_machine_arn}, [name], and \
+   {!Types.type-publish_state_machine_version_input.revision_id} parameters. Requests with the \
+   same parameters return a successful idempotent response. If you don't specify a \
+   {!Types.type-publish_state_machine_version_input.revision_id}, Step Functions checks for a \
+   previously published version of the state machine's current revision.\n\n\
+  \  {b Related operations:} \n\n\
   \ \n\
-  \   [PublishStateMachineVersion] is an idempotent API. It doesn't create a duplicate state \
-   machine version if it already exists for the current revision. Step Functions bases \
-   [PublishStateMachineVersion]'s idempotency check on the [stateMachineArn], [name], and \
-   [revisionId] parameters. Requests with the same parameters return a successful idempotent \
-   response. If you don't specify a [revisionId], Step Functions checks for a previously published \
-   version of the state machine's current revision.\n\
-  \  \n\
-  \    {b Related operations:} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-   [DeleteStateMachineVersion] \n\
-  \              \n\
-  \               }\n\
-  \          {-   [ListStateMachineVersions] \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- {!module-DeleteStateMachineVersion}} {- {!module-ListStateMachineVersions}}}"]
 
 module RedriveExecution : sig
   val error_to_string :
@@ -2102,59 +1980,42 @@ module RedriveExecution : sig
 end
 [@@ocaml.doc
   "Restarts unsuccessful executions of Standard workflows that didn't complete successfully in the \
-   last 14 days. These include failed, aborted, or timed out executions. When you \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html}redrive} an \
+   last 14 days. These include failed, aborted, or timed out executions. When you {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/redrive-executions.html }redrive} an \
    execution, it continues the failed execution from the unsuccessful step and uses the same \
    input. Step Functions preserves the results and execution history of the successful steps, and \
    doesn't rerun these steps when you redrive an execution. Redriven executions use the same state \
    machine definition and execution ARN as the original execution attempt.\n\n\
-  \ For workflows that include an \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html}Inline \
-   Map} or \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html}Parallel} \
-   state, [RedriveExecution] API action reschedules and redrives only the iterations and branches \
-   that failed or aborted.\n\
-  \ \n\
-  \  To redrive a workflow that includes a Distributed Map state whose Map Run failed, you must \
-   redrive the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/use-dist-map-orchestrate-large-scale-parallel-workloads.html#dist-map-orchestrate-parallel-workloads-key-terms}parent \
-   workflow}. The parent workflow redrives all the unsuccessful states, including a failed Map \
-   Run. If a Map Run was not started in the original execution attempt, the redriven parent \
-   workflow starts the Map Run.\n\
-  \  \n\
-  \    This API action is not supported by [EXPRESS] state machines.\n\
-  \    \n\
-  \     However, you can restart the unsuccessful executions of Express child workflows in a \
+  \ For workflows that include an {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html \
+   }Inline Map} or {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html \
+   }Parallel} state, {!module-RedriveExecution} API action reschedules and redrives only the \
+   iterations and branches that failed or aborted.\n\n\
+  \ To redrive a workflow that includes a Distributed Map state whose Map Run failed, you must \
+   redrive the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/use-dist-map-orchestrate-large-scale-parallel-workloads.html#dist-map-orchestrate-parallel-workloads-key-terms \
+   }parent workflow}. The parent workflow redrives all the unsuccessful states, including a failed \
+   Map Run. If a Map Run was not started in the original execution attempt, the redriven parent \
+   workflow starts the Map Run.\n\n\
+  \  This API action is not supported by [EXPRESS] state machines.\n\n\
+  \ However, you can restart the unsuccessful executions of Express child workflows in a \
    Distributed Map by redriving its Map Run. When you redrive a Map Run, the Express child \
-   workflows are rerun using the [StartExecution] API action. For more information, see \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html}Redriving Map \
-   Runs}.\n\
-  \     \n\
-  \       You can redrive executions if your original execution meets the following conditions:\n\
-  \       \n\
-  \        {ul\n\
-  \              {-  The execution status isn't [SUCCEEDED].\n\
-  \                  \n\
-  \                   }\n\
-  \              {-  Your workflow execution has not exceeded the redrivable period of 14 days. \
-   Redrivable period refers to the time during which you can redrive a given execution. This \
-   period starts from the day a state machine completes its execution.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-  The workflow execution has not exceeded the maximum open time of one year. \
-   For more information about state machine quotas, see \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/limits-overview.html#service-limits-state-machine-executions}Quotas \
-   related to state machine executions}.\n\
-  \                  \n\
-  \                   }\n\
-  \              {-  The execution event history count is less than 24,999. Redriven executions \
-   append their event history to the existing event history. Make sure your workflow execution \
-   contains less than 24,999 events to accommodate the [ExecutionRedriven] history event and at \
-   least one other history event.\n\
-  \                  \n\
-  \                   }\n\
-  \              }\n\
-  \  "]
+   workflows are rerun using the {!module-StartExecution} API action. For more information, see \
+   {{: https://docs.aws.amazon.com/step-functions/latest/dg/redrive-map-run.html }Redriving Map \
+   Runs}.\n\n\
+  \  You can redrive executions if your original execution meets the following conditions:\n\n\
+  \ \n\
+   {ul {- The execution status isn't [SUCCEEDED].} {- Your workflow execution has not exceeded the \
+   redrivable period of 14 days. Redrivable period refers to the time during which you can redrive \
+   a given execution. This period starts from the day a state machine completes its execution.} {- \
+   The workflow execution has not exceeded the maximum open time of one year. For more information \
+   about state machine quotas, see {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/limits-overview.html#service-limits-state-machine-executions \
+   }Quotas related to state machine executions}.} {- The execution event history count is less \
+   than 24,999. Redriven executions append their event history to the existing event history. Make \
+   sure your workflow execution contains less than 24,999 events to accommodate the \
+   [ExecutionRedriven] history event and at least one other history event.}}"]
 
 module SendTaskFailure : sig
   val error_to_string :
@@ -2195,18 +2056,17 @@ module SendTaskFailure : sig
     result
 end
 [@@ocaml.doc
-  "Used by activity workers, Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token}callback} \
-   pattern, and optionally Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync}job \
-   run} pattern to report that the task identified by the [taskToken] failed.\n\n\
+  "Used by activity workers, Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token \
+   }callback} pattern, and optionally Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync }job \
+   run} pattern to report that the task identified by the \
+   {!Types.type-send_task_failure_input.task_token} failed.\n\n\
   \ For an execution with encryption enabled, Step Functions will encrypt the error and cause \
-   fields using the KMS key for the execution role.\n\
-  \ \n\
-  \  A caller can mark a task as fail without using any KMS permissions in the execution role if \
-   the caller provides a null value for both [error] and [cause] fields because no data needs to \
-   be encrypted.\n\
-  \  "]
+   fields using the KMS key for the execution role.\n\n\
+  \ A caller can mark a task as fail without using any KMS permissions in the execution role if \
+   the caller provides a null value for both {!Types.type-send_task_failure_input.error} and \
+   {!Types.type-send_task_failure_input.cause} fields because no data needs to be encrypted."]
 
 module SendTaskHeartbeat : sig
   val error_to_string :
@@ -2238,25 +2098,24 @@ module SendTaskHeartbeat : sig
     result
 end
 [@@ocaml.doc
-  "Used by activity workers and Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token}callback} \
-   pattern, and optionally Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync}job \
-   run} pattern to report to Step Functions that the task represented by the specified [taskToken] \
-   is still making progress. This action resets the [Heartbeat] clock. The [Heartbeat] threshold \
-   is specified in the state machine's Amazon States Language definition ([HeartbeatSeconds]). \
-   This action does not in itself create an event in the execution history. However, if the task \
-   times out, the execution history contains an [ActivityTimedOut] entry for activities, or a \
-   [TaskTimedOut] entry for tasks using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync}job \
-   run} or \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token}callback} \
-   pattern.\n\n\
+  "Used by activity workers and Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token \
+   }callback} pattern, and optionally Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync }job \
+   run} pattern to report to Step Functions that the task represented by the specified \
+   {!Types.type-send_task_heartbeat_input.task_token} is still making progress. This action resets \
+   the [Heartbeat] clock. The [Heartbeat] threshold is specified in the state machine's Amazon \
+   States Language definition ([HeartbeatSeconds]). This action does not in itself create an event \
+   in the execution history. However, if the task times out, the execution history contains an \
+   [ActivityTimedOut] entry for activities, or a {!Types.type-task_timed_out} entry for tasks \
+   using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync }job \
+   run} or {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token \
+   }callback} pattern.\n\n\
   \  The [Timeout] of a task, defined in the state machine's Amazon States Language definition, is \
-   its maximum allowed duration, regardless of the number of [SendTaskHeartbeat] requests \
-   received. Use [HeartbeatSeconds] to configure the timeout interval for heartbeats.\n\
-  \  \n\
-  \   "]
+   its maximum allowed duration, regardless of the number of {!module-SendTaskHeartbeat} requests \
+   received. Use [HeartbeatSeconds] to configure the timeout interval for heartbeats."]
 
 module SendTaskSuccess : sig
   val error_to_string :
@@ -2300,11 +2159,12 @@ module SendTaskSuccess : sig
     result
 end
 [@@ocaml.doc
-  "Used by activity workers, Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token}callback} \
-   pattern, and optionally Task states using the \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync}job \
-   run} pattern to report that the task identified by the [taskToken] completed successfully.\n"]
+  "Used by activity workers, Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-wait-token \
+   }callback} pattern, and optionally Task states using the {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html#connect-sync }job \
+   run} pattern to report that the task identified by the \
+   {!Types.type-send_task_success_input.task_token} completed successfully."]
 
 module StartExecution : sig
   val error_to_string :
@@ -2362,62 +2222,33 @@ end
 [@@ocaml.doc
   "Starts a state machine execution.\n\n\
   \ A qualified state machine ARN can either refer to a {i Distributed Map state} defined within a \
-   state machine, a version ARN, or an alias ARN.\n\
+   state machine, a version ARN, or an alias ARN.\n\n\
+  \ The following are some examples of qualified and unqualified state machine ARNs:\n\n\
   \ \n\
-  \  The following are some examples of qualified and unqualified state machine ARNs:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  The following qualified state machine ARN refers to a {i Distributed Map state} \
-   with a label [mapStateLabel] in a state machine named [myStateMachine].\n\
-  \             \n\
-  \               \
-   [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\
-  \              \n\
-  \                If you provide a qualified state machine ARN that refers to a {i Distributed \
-   Map state}, the request fails with [ValidationException].\n\
-  \                \n\
-  \                  }\n\
-  \         {-  The following qualified state machine ARN refers to an alias named [PROD].\n\
-  \             \n\
-  \               \n\
-  \              {[\n\
-  \              arn::states:::stateMachine:\n\
-  \              ]}\n\
-  \               \n\
-  \              \n\
-  \                If you provide a qualified state machine ARN that refers to a version ARN or an \
-   alias ARN, the request starts execution for that version or alias.\n\
-  \                \n\
-  \                  }\n\
-  \         {-  The following unqualified state machine ARN refers to a state machine named \
-   [myStateMachine].\n\
-  \             \n\
-  \               \n\
-  \              {[\n\
-  \              arn::states:::stateMachine:\n\
-  \              ]}\n\
-  \               \n\
-  \              \n\
-  \               }\n\
-  \         }\n\
-  \   If you start an execution with an unqualified state machine ARN, Step Functions uses the \
-   latest revision of the state machine for the execution.\n\
-  \   \n\
-  \    To start executions of a state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version}, \
-   call [StartExecution] and provide the version ARN or the ARN of an \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias} \
-   that points to the version.\n\
-  \    \n\
-  \       [StartExecution] is idempotent for [STANDARD] workflows. For a [STANDARD] workflow, if \
-   you call [StartExecution] with the same name and input as a running execution, the call \
-   succeeds and return the same response as the original request. If the execution is closed or if \
-   the input is different, it returns a [400 ExecutionAlreadyExists] error. You can reuse names \
-   after 90 days. \n\
-  \      \n\
-  \        [StartExecution] isn't idempotent for [EXPRESS] workflows. \n\
-  \       \n\
-  \        "]
+   {ul {- The following qualified state machine ARN refers to a {i Distributed Map state} with a \
+   label [mapStateLabel] in a state machine named [myStateMachine].\n\n\
+  \  [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a {i Distributed Map state}, the \
+   request fails with {!Types.type-validation_exception}.} {- The following qualified state \
+   machine ARN refers to an alias named [PROD].\n\n\
+  \  [arn::states:::stateMachine:] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a version ARN or an alias ARN, \
+   the request starts execution for that version or alias.} {- The following unqualified state \
+   machine ARN refers to a state machine named [myStateMachine].\n\n\
+  \  [arn::states:::stateMachine:]}}\n\
+  \ If you start an execution with an unqualified state machine ARN, Step Functions uses the \
+   latest revision of the state machine for the execution.\n\n\
+  \ To start executions of a state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version}, call {!module-StartExecution} and provide the version ARN or the ARN of an {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html }alias} \
+   that points to the version.\n\n\
+  \   {!module-StartExecution} is idempotent for [STANDARD] workflows. For a [STANDARD] workflow, \
+   if you call {!module-StartExecution} with the same name and input as a running execution, the \
+   call succeeds and return the same response as the original request. If the execution is closed \
+   or if the input is different, it returns a [400 ExecutionAlreadyExists] error. You can reuse \
+   names after 90 days. \n\n\
+  \  {!module-StartExecution} isn't idempotent for [EXPRESS] workflows."]
 
 module StartSyncExecution : sig
   val error_to_string :
@@ -2467,16 +2298,13 @@ module StartSyncExecution : sig
     result
 end
 [@@ocaml.doc
-  "Starts a Synchronous Express state machine execution. [StartSyncExecution] is not available for \
-   [STANDARD] workflows.\n\n\
-  \   [StartSyncExecution] will return a [200 OK] response, even if your execution fails, because \
-   the status code in the API response doesn't reflect function errors. Error codes are reserved \
-   for errors that prevent your execution from running, such as permissions errors, limit errors, \
-   or issues with your state machine code and configuration. \n\
-  \  \n\
-  \     This API action isn't logged in CloudTrail.\n\
-  \     \n\
-  \      "]
+  "Starts a Synchronous Express state machine execution. {!module-StartSyncExecution} is not \
+   available for [STANDARD] workflows.\n\n\
+  \   {!module-StartSyncExecution} will return a [200 OK] response, even if your execution fails, \
+   because the status code in the API response doesn't reflect function errors. Error codes are \
+   reserved for errors that prevent your execution from running, such as permissions errors, limit \
+   errors, or issues with your state machine code and configuration. \n\n\
+  \   This API action isn't logged in CloudTrail."]
 
 module StopExecution : sig
   val error_to_string :
@@ -2518,15 +2346,12 @@ module StopExecution : sig
 end
 [@@ocaml.doc
   "Stops an execution.\n\n\
-  \ This API action is not supported by [EXPRESS] state machines.\n\
-  \ \n\
-  \  For an execution with encryption enabled, Step Functions will encrypt the error and cause \
-   fields using the KMS key for the execution role.\n\
-  \  \n\
-  \   A caller can stop an execution without using any KMS permissions in the execution role if \
-   the caller provides a null value for both [error] and [cause] fields because no data needs to \
-   be encrypted.\n\
-  \   "]
+  \ This API action is not supported by [EXPRESS] state machines.\n\n\
+  \ For an execution with encryption enabled, Step Functions will encrypt the error and cause \
+   fields using the KMS key for the execution role.\n\n\
+  \ A caller can stop an execution without using any KMS permissions in the execution role if the \
+   caller provides a null value for both {!Types.type-stop_execution_input.error} and \
+   {!Types.type-stop_execution_input.cause} fields because no data needs to be encrypted."]
 
 module TagResource : sig
   val error_to_string :
@@ -2559,15 +2384,13 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Add a tag to a Step Functions resource.\n\n\
-  \ An array of key-value pairs. For more information, see \
-   {{:https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html}Using Cost \
-   Allocation Tags} in the {i Amazon Web Services Billing and Cost Management User Guide}, and \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html}Controlling Access \
-   Using IAM Tags}.\n\
-  \ \n\
-  \  Tags may only contain Unicode letters, digits, white space, or these symbols: [_ . : / = + - \
-   @].\n\
-  \  "]
+  \ An array of key-value pairs. For more information, see {{: \
+   https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html }Using Cost \
+   Allocation Tags} in the {i Amazon Web Services Billing and Cost Management User Guide}, and {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html }Controlling Access Using \
+   IAM Tags}.\n\n\
+  \ Tags may only contain Unicode letters, digits, white space, or these symbols: [_ . : / = + - \
+   @]."]
 
 module TestState : sig
   val error_to_string :
@@ -2605,72 +2428,47 @@ end
   "Accepts the definition of a single state and executes it. You can test a state without creating \
    a state machine or updating an existing state machine. Using this API, you can test the \
    following:\n\n\
-  \ {ul\n\
-  \       {-  A state's \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-input-output-dataflow}input \
-   and output processing} data flow\n\
-  \           \n\
-  \            }\n\
-  \       {-  An \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-services.html}Amazon Web \
-   Services service integration} request and response\n\
-  \           \n\
-  \            }\n\
-  \       {-  An {{:https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html}HTTP \
-   Task} request and response\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   You can call this API on only one state at a time. The states that you can test include the \
-   following:\n\
-  \   \n\
-  \    {ul\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-task-state.html#task-types}All \
-   Task types} except \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html}Activity} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-pass-state.html}Pass} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-wait-state.html}Wait} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-choice-state.html}Choice} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-succeed-state.html}Succeed} \n\
-  \              \n\
-  \               }\n\
-  \          {-   \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-fail-state.html}Fail} \n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \   The [TestState] API assumes an IAM role which must contain the required IAM permissions for \
-   the resources your state is accessing. For information about the permissions a state might \
-   need, see \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-permissions}IAM \
-   permissions to test a state}.\n\
-  \   \n\
-  \    The [TestState] API can run for up to five minutes. If the execution of a state exceeds \
-   this duration, it fails with the [States.Timeout] error.\n\
-  \    \n\
-  \      [TestState] only supports the following when a mock is specified: \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html}Activity \
-   tasks}, [.sync] or [.waitForTaskToken] \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html}service \
-   integration patterns}, \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html}Parallel}, \
-   or \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html}Map} \
-   states.\n\
-  \     "]
+  \ \n\
+   {ul {- A state's {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-input-output-dataflow \
+   }input and output processing} data flow} {- An {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-services.html }Amazon Web \
+   Services service integration} request and response} {- An {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/call-https-apis.html }HTTP Task} request \
+   and response}}\n\
+  \ You can call this API on only one state at a time. The states that you can test include the \
+   following:\n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-task-state.html#task-types \
+   }All Task types} except {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html }Activity}} {- \
+   {{: https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-pass-state.html \
+   }Pass}} {- {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-wait-state.html \
+   }Wait}} {- {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-choice-state.html \
+   }Choice}} {- {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-succeed-state.html \
+   }Succeed}} {- {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-fail-state.html \
+   }Fail}}}\n\
+  \ The {!module-TestState} API assumes an IAM role which must contain the required IAM \
+   permissions for the resources your state is accessing. For information about the permissions a \
+   state might need, see {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/test-state-isolation.html#test-state-permissions \
+   }IAM permissions to test a state}.\n\n\
+  \ The {!module-TestState} API can run for up to five minutes. If the execution of a state \
+   exceeds this duration, it fails with the [States.Timeout] error.\n\n\
+  \  {!module-TestState} only supports the following when a mock is specified: {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-activities.html }Activity tasks}, \
+   [.sync] or [.waitForTaskToken] {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/connect-to-resource.html }service \
+   integration patterns}, {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-parallel-state.html \
+   }Parallel}, or {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/amazon-states-language-map-state.html \
+   }Map} states."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2698,7 +2496,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove a tag from a Step Functions resource\n"]
+[@@ocaml.doc "Remove a tag from a Step Functions resource"]
 
 module UpdateMapRun : sig
   val error_to_string :
@@ -2731,7 +2529,7 @@ module UpdateMapRun : sig
 end
 [@@ocaml.doc
   "Updates an in-progress Map Run's configuration to include changes to the settings that control \
-   maximum concurrency and Map Run failure.\n"]
+   maximum concurrency and Map Run failure."]
 
 module UpdateStateMachine : sig
   val error_to_string :
@@ -2793,68 +2591,49 @@ module UpdateStateMachine : sig
     result
 end
 [@@ocaml.doc
-  "Updates an existing state machine by modifying its [definition], [roleArn], \
-   [loggingConfiguration], or [EncryptionConfiguration]. Running executions will continue to use \
-   the previous [definition] and [roleArn]. You must include at least one of [definition] or \
-   [roleArn] or you will receive a [MissingRequiredParameter] error.\n\n\
+  "Updates an existing state machine by modifying its \
+   {!Types.type-update_state_machine_input.definition}, \
+   {!Types.type-update_state_machine_input.role_arn}, \
+   {!Types.type-update_state_machine_input.logging_configuration}, or \
+   {!Types.type-encryption_configuration}. Running executions will continue to use the previous \
+   {!Types.type-update_state_machine_input.definition} and \
+   {!Types.type-update_state_machine_input.role_arn}. You must include at least one of \
+   {!Types.type-update_state_machine_input.definition} or \
+   {!Types.type-update_state_machine_input.role_arn} or you will receive a \
+   {!Types.type-missing_required_parameter} error.\n\n\
   \ A qualified state machine ARN refers to a {i Distributed Map state} defined within a state \
    machine. For example, the qualified state machine ARN \
    [arn:partition:states:region:account-id:stateMachine:stateMachineName/mapStateLabel] refers to \
    a {i Distributed Map state} with a label [mapStateLabel] in the state machine named \
-   [stateMachineName].\n\
+   [stateMachineName].\n\n\
+  \ A qualified state machine ARN can either refer to a {i Distributed Map state} defined within a \
+   state machine, a version ARN, or an alias ARN.\n\n\
+  \ The following are some examples of qualified and unqualified state machine ARNs:\n\n\
   \ \n\
-  \  A qualified state machine ARN can either refer to a {i Distributed Map state} defined within \
-   a state machine, a version ARN, or an alias ARN.\n\
-  \  \n\
-  \   The following are some examples of qualified and unqualified state machine ARNs:\n\
-  \   \n\
-  \    {ul\n\
-  \          {-  The following qualified state machine ARN refers to a {i Distributed Map state} \
-   with a label [mapStateLabel] in a state machine named [myStateMachine].\n\
-  \              \n\
-  \                \
-   [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\
-  \               \n\
-  \                 If you provide a qualified state machine ARN that refers to a {i Distributed \
-   Map state}, the request fails with [ValidationException].\n\
-  \                 \n\
-  \                   }\n\
-  \          {-  The following qualified state machine ARN refers to an alias named [PROD].\n\
-  \              \n\
-  \                \n\
-  \               {[\n\
-  \               arn::states:::stateMachine:\n\
-  \               ]}\n\
-  \                \n\
-  \               \n\
-  \                 If you provide a qualified state machine ARN that refers to a version ARN or \
-   an alias ARN, the request starts execution for that version or alias.\n\
-  \                 \n\
-  \                   }\n\
-  \          {-  The following unqualified state machine ARN refers to a state machine named \
-   [myStateMachine].\n\
-  \              \n\
-  \                \n\
-  \               {[\n\
-  \               arn::states:::stateMachine:\n\
-  \               ]}\n\
-  \                \n\
-  \               \n\
-  \                }\n\
-  \          }\n\
-  \   After you update your state machine, you can set the [publish] parameter to [true] in the \
-   same action to publish a new \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html}version}. \
-   This way, you can opt-in to strict versioning of your state machine.\n\
-  \   \n\
-  \     Step Functions assigns monotonically increasing integers for state machine versions, \
-   starting at version number 1.\n\
-  \     \n\
-  \        All [StartExecution] calls within a few seconds use the updated [definition] and \
-   [roleArn]. Executions started immediately after you call [UpdateStateMachine] may use the \
-   previous state machine [definition] and [roleArn]. \n\
-  \        \n\
-  \         "]
+   {ul {- The following qualified state machine ARN refers to a {i Distributed Map state} with a \
+   label [mapStateLabel] in a state machine named [myStateMachine].\n\n\
+  \  [arn:partition:states:region:account-id:stateMachine:myStateMachine/mapStateLabel] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a {i Distributed Map state}, the \
+   request fails with {!Types.type-validation_exception}.} {- The following qualified state \
+   machine ARN refers to an alias named [PROD].\n\n\
+  \  [arn::states:::stateMachine:] \n\n\
+  \  If you provide a qualified state machine ARN that refers to a version ARN or an alias ARN, \
+   the request starts execution for that version or alias.} {- The following unqualified state \
+   machine ARN refers to a state machine named [myStateMachine].\n\n\
+  \  [arn::states:::stateMachine:]}}\n\
+  \ After you update your state machine, you can set the \
+   {!Types.type-update_state_machine_input.publish} parameter to [true] in the same action to \
+   publish a new {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-version.html \
+   }version}. This way, you can opt-in to strict versioning of your state machine.\n\n\
+  \  Step Functions assigns monotonically increasing integers for state machine versions, starting \
+   at version number 1.\n\n\
+  \   All {!module-StartExecution} calls within a few seconds use the updated \
+   {!Types.type-update_state_machine_input.definition} and \
+   {!Types.type-update_state_machine_input.role_arn}. Executions started immediately after you \
+   call {!module-UpdateStateMachine} may use the previous state machine \
+   {!Types.type-update_state_machine_input.definition} and \
+   {!Types.type-update_state_machine_input.role_arn}."]
 
 module UpdateStateMachineAlias : sig
   val error_to_string :
@@ -2892,39 +2671,28 @@ module UpdateStateMachineAlias : sig
     result
 end
 [@@ocaml.doc
-  "Updates the configuration of an existing state machine \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html}alias} \
-   by modifying its [description] or [routingConfiguration].\n\n\
-  \ You must specify at least one of the [description] or [routingConfiguration] parameters to \
-   update a state machine alias.\n\
+  "Updates the configuration of an existing state machine {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-state-machine-alias.html }alias} \
+   by modifying its {!Types.type-update_state_machine_alias_input.description} or \
+   {!Types.type-update_state_machine_alias_input.routing_configuration}.\n\n\
+  \ You must specify at least one of the \
+   {!Types.type-update_state_machine_alias_input.description} or \
+   {!Types.type-update_state_machine_alias_input.routing_configuration} parameters to update a \
+   state machine alias.\n\n\
+  \   {!module-UpdateStateMachineAlias} is an idempotent API. Step Functions bases the idempotency \
+   check on the {!Types.type-update_state_machine_alias_input.state_machine_alias_arn}, \
+   {!Types.type-update_state_machine_alias_input.description}, and \
+   {!Types.type-update_state_machine_alias_input.routing_configuration} parameters. Requests with \
+   the same parameters return an idempotent response.\n\n\
+  \   This operation is eventually consistent. All {!module-StartExecution} requests made within a \
+   few seconds use the latest alias configuration. Executions started immediately after calling \
+   {!module-UpdateStateMachineAlias} may use the previous routing configuration.\n\n\
+  \   {b Related operations:} \n\n\
   \ \n\
-  \    [UpdateStateMachineAlias] is an idempotent API. Step Functions bases the idempotency check \
-   on the [stateMachineAliasArn], [description], and [routingConfiguration] parameters. Requests \
-   with the same parameters return an idempotent response.\n\
-  \   \n\
-  \      This operation is eventually consistent. All [StartExecution] requests made within a few \
-   seconds use the latest alias configuration. Executions started immediately after calling \
-   [UpdateStateMachineAlias] may use the previous routing configuration.\n\
-  \      \n\
-  \         {b Related operations:} \n\
-  \        \n\
-  \         {ul\n\
-  \               {-   [CreateStateMachineAlias] \n\
-  \                   \n\
-  \                    }\n\
-  \               {-   [DescribeStateMachineAlias] \n\
-  \                   \n\
-  \                    }\n\
-  \               {-   [ListStateMachineAliases] \n\
-  \                   \n\
-  \                    }\n\
-  \               {-   [DeleteStateMachineAlias] \n\
-  \                   \n\
-  \                    }\n\
-  \               }\n\
-  \  "]
+   {ul {- {!module-CreateStateMachineAlias}} {- {!module-DescribeStateMachineAlias}} {- \
+   {!module-ListStateMachineAliases}} {- {!module-DeleteStateMachineAlias}}}"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module ValidateStateMachineDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ValidationException of validation_exception ] -> string
@@ -2945,42 +2713,30 @@ module ValidateStateMachineDefinition : sig
     result
 end
 [@@ocaml.doc
-  "Validates the syntax of a state machine definition specified in \
-   {{:https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html}Amazon \
-   States Language} (ASL), a JSON-based, structured language.\n\n\
+  "Validates the syntax of a state machine definition specified in {{: \
+   https://docs.aws.amazon.com/step-functions/latest/dg/concepts-amazon-states-language.html \
+   }Amazon States Language} (ASL), a JSON-based, structured language.\n\n\
   \ You can validate that a state machine definition is correct without creating a state machine \
-   resource.\n\
+   resource.\n\n\
+  \ Suggested uses for {!module-ValidateStateMachineDefinition}:\n\n\
   \ \n\
-  \  Suggested uses for [ValidateStateMachineDefinition]:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  Integrate automated checks into your code review or Continuous Integration (CI) \
-   process to check state machine definitions before starting deployments.\n\
-  \             \n\
-  \              }\n\
-  \         {-  Run validation from a Git pre-commit hook to verify the definition before \
-   committing to your source repository.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   Validation will look for problems in your state machine definition and return a {b result} \
-   and a list of {b diagnostic elements}.\n\
-  \   \n\
-  \    The {b result} value will be [OK] when your workflow definition can be successfully created \
-   or updated. Note the result can be [OK] even when diagnostic warnings are present in the \
-   response. The {b result} value will be [FAIL] when the workflow definition contains errors that \
-   would prevent you from creating or updating your state machine. \n\
-  \    \n\
-  \     The list of \
-   {{:https://docs.aws.amazon.com/step-functions/latest/apireference/API_ValidateStateMachineDefinitionDiagnostic.html}ValidateStateMachineDefinitionDiagnostic} \
-   data elements can contain zero or more {b WARNING} and/or {b ERROR} elements.\n\
-  \     \n\
-  \       The {b ValidateStateMachineDefinition API} might add new diagnostics in the future, \
-   adjust diagnostic codes, or change the message wording. Your automated processes should only \
-   rely on the value of the {b result} field value (OK, FAIL). Do {b not} rely on the exact order, \
-   count, or wording of diagnostic messages.\n\
-  \       \n\
-  \        "]
+   {ul {- Integrate automated checks into your code review or Continuous Integration (CI) process \
+   to check state machine definitions before starting deployments.} {- Run validation from a Git \
+   pre-commit hook to verify the definition before committing to your source repository.}}\n\
+  \ Validation will look for problems in your state machine definition and return a {b result} and \
+   a list of {b diagnostic elements}.\n\n\
+  \ The {b result} value will be [OK] when your workflow definition can be successfully created or \
+   updated. Note the result can be [OK] even when diagnostic warnings are present in the response. \
+   The {b result} value will be [FAIL] when the workflow definition contains errors that would \
+   prevent you from creating or updating your state machine. \n\n\
+  \ The list of {{: \
+   https://docs.aws.amazon.com/step-functions/latest/apireference/API_ValidateStateMachineDefinitionDiagnostic.html \
+   }ValidateStateMachineDefinitionDiagnostic} data elements can contain zero or more {b WARNING} \
+   and/or {b ERROR} elements.\n\n\
+  \  The {b ValidateStateMachineDefinition API} might add new diagnostics in the future, adjust \
+   diagnostic codes, or change the message wording. Your automated processes should only rely on \
+   the value of the {b result} field value (OK, FAIL). Do {b not} rely on the exact order, count, \
+   or wording of diagnostic messages."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

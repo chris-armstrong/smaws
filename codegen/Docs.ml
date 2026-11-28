@@ -13,18 +13,86 @@ let start_comment_pattern = String.Search_pattern.create "(*"
 let end_comment_pattern = String.Search_pattern.create "*)"
 let at_of_doc_type = function FloatingComment -> "@" | ItemComment -> "@@" | LabelComment -> "@@@"
 
-let convert_docs traits =
+(** Where a doc string is emitted: inside the [Types] module, or next to it ([Operations] and the
+    top-level client module), where types must be referred to through [Types]. *)
+type scope = In_types | In_operations
+
+type env = {
+  scope : scope;
+  types : (string, string option) Hashtbl.t;
+      (** shape identifier -> OCaml type name, [None] when ambiguous *)
+  structures : (string, Ast.Shape.member list) Hashtbl.t;
+      (** absolute shape name -> members, for structures with a record type *)
+  operations : (string, string) Hashtbl.t;  (** operation identifier -> OCaml module name *)
+}
+
+let make_env ~scope ?(operation_names = [])
+    (structure_shapes : Ast.Dependencies.shapeWithTarget list) =
+  let types = Hashtbl.create (module String) in
+  let structures = Hashtbl.create (module String) in
+  let operations = Hashtbl.create (module String) in
+  structure_shapes
+  |> List.concat_map ~f:(fun (shape : Ast.Dependencies.shapeWithTarget) ->
+      shape :: Option.value shape.recursWith ~default:[])
+  |> List.iter ~f:(fun ({ name; descriptor; _ } : Ast.Dependencies.shapeWithTarget) ->
+      match descriptor with
+      | ServiceShape _ | OperationShape _ | ResourceShape -> ()
+      | _ when String.equal (Util.symbolNamespace name) "smithy.api" -> ()
+      | _ -> (
+          let type_name = SafeNames.safeTypeName name in
+          Hashtbl.update types (Util.symbolName name) ~f:(function
+            | None -> Some type_name
+            | Some existing -> Option.filter existing ~f:(String.equal type_name));
+          match descriptor with
+          | StructureShape { members = _ :: _ as members; _ } ->
+              Hashtbl.set structures ~key:name ~data:members
+          | _ -> ()));
+  List.iter operation_names ~f:(fun name ->
+      Hashtbl.set operations ~key:(Util.symbolName name) ~data:(SafeNames.safeConstructorName name));
+  { scope; types; structures; operations }
+
+(** Resolve the names AWS docs put in [<code>] to generated items: first the members of [members_of]
+    (structures, in priority order), then the service's shapes and operations. *)
+let resolver env ~members_of =
+  let types_prefix = match env.scope with In_types -> "" | In_operations -> "Types." in
+  let fields =
+    List.concat_map members_of ~f:(fun owner ->
+        Hashtbl.find env.structures owner
+        |> Option.value_map ~default:[] ~f:(fun members ->
+            List.map members ~f:(fun (member : Ast.Shape.member) ->
+                (member.name, (SafeNames.safeTypeName owner, SafeNames.safeMemberName member.name)))))
+  in
+  let operation txt =
+    match env.scope with
+    | In_types -> None
+    | In_operations ->
+        Hashtbl.find env.operations txt
+        |> Option.map ~f:(fun module_name ->
+            Parse.Html.{ reference = Some ("module-" ^ module_name); name = txt })
+  in
+  fun txt ->
+    match List.Assoc.find fields ~equal:String.equal txt with
+    | Some (type_name, field) ->
+        Some
+          Parse.Html.
+            { reference = Some (types_prefix ^ "type-" ^ type_name ^ "." ^ field); name = field }
+    | None -> (
+        match Hashtbl.find env.types txt with
+        | Some (Some type_name) ->
+            Some Parse.Html.{ reference = Some (types_prefix ^ "type-" ^ type_name); name = txt }
+        | Some None -> None
+        | None -> operation txt)
+
+let convert_docs ?env ?(members_of = []) traits =
   let docStrs =
     traits |> Option.value ~default:[]
     |> List.filter_map ~f:(fun trait ->
         match trait with Ast.Trait.DocumentationTrait str -> Some (sanitize str) | _ -> None)
   in
   if List.is_empty docStrs then ""
-  else begin
-    let docStrs = List.concat [ [ "<body>" ]; docStrs; [ "</body>" ] ] in
-    let docs = String.concat docStrs ~sep:"" |> Parse.Html.html_to_odoc in
-    docs
-  end
+  else (
+    let resolve = Option.map env ~f:(resolver ~members_of) in
+    String.concat docStrs ~sep:"" |> Parse.Html.html_to_odoc ?resolve)
 
 let generate type_ traits =
   let docs = convert_docs traits in

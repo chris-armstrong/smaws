@@ -44,7 +44,7 @@ end
 [@@ocaml.doc
   "Creates a domain that contains all Amazon Connect Voice ID data, such as speakers, fraudsters, \
    customer audio, and voiceprints. Every domain is created with a default watchlist that \
-   fraudsters can be a part of.\n"]
+   fraudsters can be a part of."]
 
 module DeleteDomain : sig
   val error_to_string :
@@ -84,7 +84,7 @@ module DeleteDomain : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified domain from Voice ID.\n"]
+[@@ocaml.doc "Deletes the specified domain from Voice ID."]
 
 module DescribeDomain : sig
   val error_to_string :
@@ -121,7 +121,7 @@ module DescribeDomain : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified domain.\n"]
+[@@ocaml.doc "Describes the specified domain."]
 
 module ListDomains : sig
   val error_to_string :
@@ -155,7 +155,7 @@ module ListDomains : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all the domains in the Amazon Web Services account. \n"]
+[@@ocaml.doc "Lists all the domains in the Amazon Web Services account."]
 
 module UpdateDomain : sig
   val error_to_string :
@@ -198,7 +198,7 @@ end
 [@@ocaml.doc
   "Updates the specified domain. This API has clobber behavior, and clears and replaces all \
    attributes. If an optional field, such as 'Description' is not provided, it is removed from the \
-   domain.\n"]
+   domain."]
 
 module AssociateFraudster : sig
   val error_to_string :
@@ -241,7 +241,7 @@ module AssociateFraudster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates the fraudsters with the watchlist specified in the same domain. \n"]
+[@@ocaml.doc "Associates the fraudsters with the watchlist specified in the same domain."]
 
 module CreateWatchlist : sig
   val error_to_string :
@@ -284,7 +284,7 @@ module CreateWatchlist : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a watchlist that fraudsters can be a part of.\n"]
+[@@ocaml.doc "Creates a watchlist that fraudsters can be a part of."]
 
 module DeleteFraudster : sig
   val error_to_string :
@@ -326,7 +326,7 @@ module DeleteFraudster : sig
 end
 [@@ocaml.doc
   "Deletes the specified fraudster from Voice ID. This action disassociates the fraudster from any \
-   watchlists it is a part of.\n"]
+   watchlists it is a part of."]
 
 module DeleteSpeaker : sig
   val error_to_string :
@@ -366,7 +366,7 @@ module DeleteSpeaker : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified speaker from Voice ID.\n"]
+[@@ocaml.doc "Deletes the specified speaker from Voice ID."]
 
 module DeleteWatchlist : sig
   val error_to_string :
@@ -409,7 +409,7 @@ end
 [@@ocaml.doc
   "Deletes the specified watchlist from Voice ID. This API throws an exception when there are \
    fraudsters in the watchlist that you are trying to delete. You must delete the fraudsters, and \
-   then delete the watchlist. Every domain has a default watchlist which cannot be deleted. \n"]
+   then delete the watchlist. Every domain has a default watchlist which cannot be deleted."]
 
 module DescribeFraudster : sig
   val error_to_string :
@@ -446,7 +446,7 @@ module DescribeFraudster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified fraudster.\n"]
+[@@ocaml.doc "Describes the specified fraudster."]
 
 module DescribeFraudsterRegistrationJob : sig
   val error_to_string :
@@ -483,7 +483,7 @@ module DescribeFraudsterRegistrationJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified fraudster registration job.\n"]
+[@@ocaml.doc "Describes the specified fraudster registration job."]
 
 module DescribeSpeaker : sig
   val error_to_string :
@@ -520,7 +520,7 @@ module DescribeSpeaker : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified speaker.\n"]
+[@@ocaml.doc "Describes the specified speaker."]
 
 module DescribeSpeakerEnrollmentJob : sig
   val error_to_string :
@@ -557,7 +557,7 @@ module DescribeSpeakerEnrollmentJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified speaker enrollment job.\n"]
+[@@ocaml.doc "Describes the specified speaker enrollment job."]
 
 module DescribeWatchlist : sig
   val error_to_string :
@@ -594,7 +594,7 @@ module DescribeWatchlist : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the specified watchlist.\n"]
+[@@ocaml.doc "Describes the specified watchlist."]
 
 module DisassociateFraudster : sig
   val error_to_string :
@@ -637,7 +637,7 @@ end
 [@@ocaml.doc
   "Disassociates the fraudsters from the watchlist specified. Voice ID always expects a fraudster \
    to be a part of at least one watchlist. If you try to disassociate a fraudster from its only \
-   watchlist, a [ValidationException] is thrown. \n"]
+   watchlist, a {!Types.type-validation_exception} is thrown."]
 
 module EvaluateSession : sig
   val error_to_string :
@@ -679,7 +679,7 @@ module EvaluateSession : sig
 end
 [@@ocaml.doc
   "Evaluates a specified session based on audio data accumulated during a streaming Amazon Connect \
-   Voice ID call.\n"]
+   Voice ID call."]
 
 module ListFraudsterRegistrationJobs : sig
   val error_to_string :
@@ -717,8 +717,10 @@ module ListFraudsterRegistrationJobs : sig
     result
 end
 [@@ocaml.doc
-  "Lists all the fraudster registration jobs in the domain with the given [JobStatus]. If \
-   [JobStatus] is not provided, this lists all fraudster registration jobs in the given domain. \n"]
+  "Lists all the fraudster registration jobs in the domain with the given \
+   {!Types.type-list_fraudster_registration_jobs_request.job_status}. If \
+   {!Types.type-list_fraudster_registration_jobs_request.job_status} is not provided, this lists \
+   all fraudster registration jobs in the given domain."]
 
 module ListFraudsters : sig
   val error_to_string :
@@ -755,7 +757,7 @@ module ListFraudsters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all fraudsters in a specified watchlist or domain.\n"]
+[@@ocaml.doc "Lists all fraudsters in a specified watchlist or domain."]
 
 module ListSpeakerEnrollmentJobs : sig
   val error_to_string :
@@ -793,9 +795,10 @@ module ListSpeakerEnrollmentJobs : sig
     result
 end
 [@@ocaml.doc
-  "Lists all the speaker enrollment jobs in the domain with the specified [JobStatus]. If \
-   [JobStatus] is not provided, this lists all jobs with all possible speaker enrollment job \
-   statuses.\n"]
+  "Lists all the speaker enrollment jobs in the domain with the specified \
+   {!Types.type-list_speaker_enrollment_jobs_request.job_status}. If \
+   {!Types.type-list_speaker_enrollment_jobs_request.job_status} is not provided, this lists all \
+   jobs with all possible speaker enrollment job statuses."]
 
 module ListSpeakers : sig
   val error_to_string :
@@ -832,7 +835,7 @@ module ListSpeakers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all speakers in a specified domain.\n"]
+[@@ocaml.doc "Lists all speakers in a specified domain."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -869,7 +872,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags associated with a specified Voice ID resource.\n"]
+[@@ocaml.doc "Lists all tags associated with a specified Voice ID resource."]
 
 module ListWatchlists : sig
   val error_to_string :
@@ -906,7 +909,7 @@ module ListWatchlists : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all watchlists in a specified domain.\n"]
+[@@ocaml.doc "Lists all watchlists in a specified domain."]
 
 module OptOutSpeaker : sig
   val error_to_string :
@@ -954,7 +957,7 @@ end
    already exist in Voice ID. If they don't yet exist, a new speaker is created in an opted out \
    state. If they already exist, their existing status is overridden and they are opted out. \
    Enrollment and evaluation authentication requests are rejected for opted out speakers, and \
-   opted out speakers have no voice embeddings stored in Voice ID.\n"]
+   opted out speakers have no voice embeddings stored in Voice ID."]
 
 module StartFraudsterRegistrationJob : sig
   val error_to_string :
@@ -997,7 +1000,7 @@ module StartFraudsterRegistrationJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a new batch fraudster registration job using provided details.\n"]
+[@@ocaml.doc "Starts a new batch fraudster registration job using provided details."]
 
 module StartSpeakerEnrollmentJob : sig
   val error_to_string :
@@ -1040,7 +1043,7 @@ module StartSpeakerEnrollmentJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a new batch speaker enrollment job using specified details.\n"]
+[@@ocaml.doc "Starts a new batch speaker enrollment job using specified details."]
 
 module TagResource : sig
   val error_to_string :
@@ -1080,7 +1083,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Tags a Voice ID resource with the provided list of tags.\n"]
+[@@ocaml.doc "Tags a Voice ID resource with the provided list of tags."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1120,7 +1123,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes specified tags from a specified Amazon Connect Voice ID resource.\n"]
+[@@ocaml.doc "Removes specified tags from a specified Amazon Connect Voice ID resource."]
 
 module UpdateWatchlist : sig
   val error_to_string :
@@ -1161,4 +1164,4 @@ module UpdateWatchlist : sig
     result
 end
 [@@ocaml.doc
-  "Updates the specified watchlist. Every domain has a default watchlist which cannot be updated. \n"]
+  "Updates the specified watchlist. Every domain has a default watchlist which cannot be updated."]

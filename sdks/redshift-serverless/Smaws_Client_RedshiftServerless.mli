@@ -1,4 +1,15 @@
-(** Redshift Serverless client library built on EIO. *)
+[@@@ocaml.text
+"This is an interface reference for Amazon Redshift Serverless. It contains documentation for one \
+ of the programming or command line interfaces you can use to manage Amazon Redshift Serverless. \n\n\
+\ Amazon Redshift Serverless automatically provisions data warehouse capacity and intelligently \
+ scales the underlying resources based on workload demands. Amazon Redshift Serverless adjusts \
+ capacity in seconds to deliver consistently high performance and simplified operations for even \
+ the most demanding and volatile workloads. Amazon Redshift Serverless lets you focus on using \
+ your data to acquire new insights for your business and customers. \n\n\
+\  To learn more about Amazon Redshift Serverless, see {{: \
+ https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html }What is Amazon Redshift \
+ Serverless?}.\n\n\
+ Redshift Serverless client library built on EIO."]
 
 open Types
 
@@ -1008,9 +1019,9 @@ module ConvertRecoveryPointToSnapshot : sig
 end
 [@@ocaml.doc
   "Converts a recovery point to a snapshot. For more information about recovery points and \
-   snapshots, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html}Working \
-   with snapshots and recovery points}.\n"]
+   snapshots, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html \
+   }Working with snapshots and recovery points}."]
 
 module CreateEndpointAccess : sig
   val error_to_string :
@@ -1050,7 +1061,7 @@ module CreateEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an Amazon Redshift Serverless managed VPC endpoint.\n"]
+[@@ocaml.doc "Creates an Amazon Redshift Serverless managed VPC endpoint."]
 
 module CreateNamespace : sig
   val error_to_string :
@@ -1084,7 +1095,7 @@ module CreateNamespace : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a namespace in Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Creates a namespace in Amazon Redshift Serverless."]
 
 module CreateReservation : sig
   val error_to_string :
@@ -1130,7 +1141,7 @@ end
 [@@ocaml.doc
   "Creates an Amazon Redshift Serverless reservation, which gives you the option to commit to a \
    specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless \
-   on-demand (OD) rates.\n"]
+   on-demand (OD) rates."]
 
 module CreateScheduledAction : sig
   val error_to_string :
@@ -1166,8 +1177,8 @@ module CreateScheduledAction : sig
 end
 [@@ocaml.doc
   "Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API \
-   action. For example, you can create a schedule of when to run the [CreateSnapshot] API \
-   operation.\n"]
+   action. For example, you can create a schedule of when to run the {!module-CreateSnapshot} API \
+   operation."]
 
 module CreateSnapshot : sig
   val error_to_string :
@@ -1209,8 +1220,8 @@ module CreateSnapshot : sig
 end
 [@@ocaml.doc
   "Creates a snapshot of all databases in a namespace. For more information about snapshots, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html} \
-   Working with snapshots and recovery points}.\n"]
+   {{: https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery-points.html \
+   } Working with snapshots and recovery points}."]
 
 module CreateSnapshotCopyConfiguration : sig
   val error_to_string :
@@ -1252,7 +1263,7 @@ module CreateSnapshotCopyConfiguration : sig
 end
 [@@ocaml.doc
   "Creates a snapshot copy configuration that lets you copy snapshots to another Amazon Web \
-   Services Region.\n"]
+   Services Region."]
 
 module CreateUsageLimit : sig
   val error_to_string :
@@ -1291,7 +1302,7 @@ module CreateUsageLimit : sig
 end
 [@@ocaml.doc
   "Creates a usage limit for a specified Amazon Redshift Serverless usage type. The usage limit is \
-   identified by the returned usage limit identifier. \n"]
+   identified by the returned usage limit identifier."]
 
 module CreateWorkgroup : sig
   val error_to_string :
@@ -1339,23 +1350,13 @@ end
   \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
    in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the \
-   following capabilities are blocked: \n\
+   following capabilities are blocked: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Creating a public access workgroup\n\
-  \            \n\
-  \             }\n\
-  \        {-  Modifying a private workgroup to public\n\
-  \            \n\
-  \             }\n\
-  \        {-  Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   "]
+   {ul {- Creating a public access workgroup} {- Modifying a private workgroup to public} {- \
+   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
 module DeleteEndpointAccess : sig
   val error_to_string :
@@ -1389,7 +1390,7 @@ module DeleteEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Amazon Redshift Serverless managed VPC endpoint.\n"]
+[@@ocaml.doc "Deletes an Amazon Redshift Serverless managed VPC endpoint."]
 
 module DeleteNamespace : sig
   val error_to_string :
@@ -1425,7 +1426,7 @@ module DeleteNamespace : sig
 end
 [@@ocaml.doc
   "Deletes a namespace from Amazon Redshift Serverless. Before you delete the namespace, you can \
-   create a final snapshot that has all of the data within the namespace.\n"]
+   create a final snapshot that has all of the data within the namespace."]
 
 module DeleteScheduledAction : sig
   val error_to_string :
@@ -1456,7 +1457,7 @@ module DeleteScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a scheduled action.\n"]
+[@@ocaml.doc "Deletes a scheduled action."]
 
 module DeleteSnapshot : sig
   val error_to_string :
@@ -1490,7 +1491,7 @@ module DeleteSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a snapshot from Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Deletes a snapshot from Amazon Redshift Serverless."]
 
 module DeleteSnapshotCopyConfiguration : sig
   val error_to_string :
@@ -1527,7 +1528,7 @@ module DeleteSnapshotCopyConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a snapshot copy configuration\n"]
+[@@ocaml.doc "Deletes a snapshot copy configuration"]
 
 module DeleteUsageLimit : sig
   val error_to_string :
@@ -1561,7 +1562,7 @@ module DeleteUsageLimit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a usage limit from Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Deletes a usage limit from Amazon Redshift Serverless."]
 
 module DeleteWorkgroup : sig
   val error_to_string :
@@ -1595,7 +1596,7 @@ module DeleteWorkgroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a workgroup.\n"]
+[@@ocaml.doc "Deletes a workgroup."]
 
 module GetEndpointAccess : sig
   val error_to_string :
@@ -1629,7 +1630,7 @@ module GetEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information, such as the name, about a VPC endpoint.\n"]
+[@@ocaml.doc "Returns information, such as the name, about a VPC endpoint."]
 
 module GetNamespace : sig
   val error_to_string :
@@ -1660,7 +1661,7 @@ module GetNamespace : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a namespace in Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Returns information about a namespace in Amazon Redshift Serverless."]
 
 module GetRecoveryPoint : sig
   val error_to_string :
@@ -1694,7 +1695,7 @@ module GetRecoveryPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a recovery point.\n"]
+[@@ocaml.doc "Returns information about a recovery point."]
 
 module GetReservation : sig
   val error_to_string :
@@ -1731,7 +1732,7 @@ end
 [@@ocaml.doc
   "Gets an Amazon Redshift Serverless reservation. A reservation gives you the option to commit to \
    a specified number of Redshift Processing Units (RPUs) for a year at a discount from Serverless \
-   on-demand (OD) rates.\n"]
+   on-demand (OD) rates."]
 
 module GetReservationOffering : sig
   val error_to_string :
@@ -1767,7 +1768,7 @@ module GetReservationOffering : sig
 end
 [@@ocaml.doc
   "Returns the reservation offering. The offering determines the payment schedule for the \
-   reservation.\n"]
+   reservation."]
 
 module GetScheduledAction : sig
   val error_to_string :
@@ -1798,7 +1799,7 @@ module GetScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a scheduled action.\n"]
+[@@ocaml.doc "Returns information about a scheduled action."]
 
 module GetSnapshot : sig
   val error_to_string :
@@ -1829,7 +1830,7 @@ module GetSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a specific snapshot.\n"]
+[@@ocaml.doc "Returns information about a specific snapshot."]
 
 module GetTableRestoreStatus : sig
   val error_to_string :
@@ -1857,7 +1858,7 @@ module GetTableRestoreStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a [TableRestoreStatus] object.\n"]
+[@@ocaml.doc "Returns information about a {!Types.type-table_restore_status} object."]
 
 module GetUsageLimit : sig
   val error_to_string :
@@ -1891,7 +1892,7 @@ module GetUsageLimit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a usage limit.\n"]
+[@@ocaml.doc "Returns information about a usage limit."]
 
 module GetWorkgroup : sig
   val error_to_string :
@@ -1922,7 +1923,7 @@ module GetWorkgroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a specific workgroup.\n"]
+[@@ocaml.doc "Returns information about a specific workgroup."]
 
 module ListEndpointAccess : sig
   val error_to_string :
@@ -1956,7 +1957,7 @@ module ListEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns an array of [EndpointAccess] objects and relevant information.\n"]
+[@@ocaml.doc "Returns an array of {!Types.type-endpoint_access} objects and relevant information."]
 
 module ListManagedWorkgroups : sig
   val error_to_string :
@@ -1984,7 +1985,7 @@ module ListManagedWorkgroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a list of specified managed workgroups in your account.\n"]
+[@@ocaml.doc "Returns information about a list of specified managed workgroups in your account."]
 
 module ListNamespaces : sig
   val error_to_string :
@@ -2012,7 +2013,7 @@ module ListNamespaces : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a list of specified namespaces.\n"]
+[@@ocaml.doc "Returns information about a list of specified namespaces."]
 
 module ListRecoveryPoints : sig
   val error_to_string :
@@ -2040,7 +2041,7 @@ module ListRecoveryPoints : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns an array of recovery points.\n"]
+[@@ocaml.doc "Returns an array of recovery points."]
 
 module ListReservationOfferings : sig
   val error_to_string :
@@ -2071,7 +2072,7 @@ module ListReservationOfferings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the current reservation offerings in your account.\n"]
+[@@ocaml.doc "Returns the current reservation offerings in your account."]
 
 module ListReservations : sig
   val error_to_string :
@@ -2102,7 +2103,7 @@ module ListReservations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of Reservation objects.\n"]
+[@@ocaml.doc "Returns a list of Reservation objects."]
 
 module ListScheduledActions : sig
   val error_to_string :
@@ -2138,7 +2139,7 @@ module ListScheduledActions : sig
 end
 [@@ocaml.doc
   "Returns a list of scheduled actions. You can use the flags to filter the list of returned \
-   scheduled actions.\n"]
+   scheduled actions."]
 
 module ListSnapshotCopyConfigurations : sig
   val error_to_string :
@@ -2175,7 +2176,7 @@ module ListSnapshotCopyConfigurations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of snapshot copy configurations.\n"]
+[@@ocaml.doc "Returns a list of snapshot copy configurations."]
 
 module ListSnapshots : sig
   val error_to_string :
@@ -2206,7 +2207,7 @@ module ListSnapshots : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of snapshots.\n"]
+[@@ocaml.doc "Returns a list of snapshots."]
 
 module ListTableRestoreStatus : sig
   val error_to_string :
@@ -2237,7 +2238,7 @@ module ListTableRestoreStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about an array of [TableRestoreStatus] objects.\n"]
+[@@ocaml.doc "Returns information about an array of {!Types.type-table_restore_status} objects."]
 
 module ListUsageLimits : sig
   val error_to_string :
@@ -2274,7 +2275,7 @@ module ListUsageLimits : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all usage limits within Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Lists all usage limits within Amazon Redshift Serverless."]
 
 module ListWorkgroups : sig
   val error_to_string :
@@ -2302,7 +2303,7 @@ module ListWorkgroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a list of specified workgroups.\n"]
+[@@ocaml.doc "Returns information about a list of specified workgroups."]
 
 module CreateCustomDomainAssociation : sig
   val error_to_string :
@@ -2342,7 +2343,7 @@ module CreateCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a custom domain association for Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Creates a custom domain association for Amazon Redshift Serverless."]
 
 module DeleteCustomDomainAssociation : sig
   val error_to_string :
@@ -2382,7 +2383,7 @@ module DeleteCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a custom domain association for Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Deletes a custom domain association for Amazon Redshift Serverless."]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -2413,7 +2414,7 @@ module DeleteResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified resource policy.\n"]
+[@@ocaml.doc "Deletes the specified resource policy."]
 
 module GetCredentials : sig
   val error_to_string :
@@ -2448,14 +2449,11 @@ end
   "Returns a database user name and temporary password with temporary authorization to log in to \
    Amazon Redshift Serverless.\n\n\
   \ By default, the temporary credentials expire in 900 seconds. You can optionally specify a \
-   duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes).\n\
-  \ \n\
-  \  The Identity and Access Management (IAM) user or role that runs GetCredentials must have an \
-   IAM policy attached that allows access to all necessary actions and resources.\n\
-  \  \n\
-  \   If the [DbName] parameter is specified, the IAM policy must allow access to the resource \
-   dbname for the specified database name.\n\
-  \   "]
+   duration between 900 seconds (15 minutes) and 3600 seconds (60 minutes).\n\n\
+  \ The Identity and Access Management (IAM) user or role that runs GetCredentials must have an \
+   IAM policy attached that allows access to all necessary actions and resources.\n\n\
+  \ If the {!Types.type-db_name} parameter is specified, the IAM policy must allow access to the \
+   resource dbname for the specified database name."]
 
 module GetCustomDomainAssociation : sig
   val error_to_string :
@@ -2495,7 +2493,7 @@ module GetCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a specific custom domain association.\n"]
+[@@ocaml.doc "Gets information about a specific custom domain association."]
 
 module GetIdentityCenterAuthToken : sig
   val error_to_string :
@@ -2543,12 +2541,10 @@ end
    workgroups.\n\n\
   \ The token provides secure access to data within the specified workgroups using Identity Center \
    identity propagation. The token expires after a specified duration and must be refreshed for \
-   continued access.\n\
-  \ \n\
-  \  The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken \
+   continued access.\n\n\
+  \ The Identity and Access Management (IAM) user or role that runs GetIdentityCenterAuthToken \
    must have appropriate permissions to access the specified workgroups and Identity Center \
-   integration must be configured for the workgroups.\n\
-  \  "]
+   integration must be configured for the workgroups."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -2579,7 +2575,7 @@ module GetResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a resource policy.\n"]
+[@@ocaml.doc "Returns a resource policy."]
 
 module GetTrack : sig
   val error_to_string :
@@ -2622,7 +2618,7 @@ module GetTrack : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get the Redshift Serverless version for a specified track.\n"]
+[@@ocaml.doc "Get the Redshift Serverless version for a specified track."]
 
 module ListCustomDomainAssociations : sig
   val error_to_string :
@@ -2659,7 +2655,7 @@ module ListCustomDomainAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists custom domain associations for Amazon Redshift Serverless.\n"]
+[@@ocaml.doc "Lists custom domain associations for Amazon Redshift Serverless."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2693,7 +2689,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags assigned to a resource.\n"]
+[@@ocaml.doc "Lists the tags assigned to a resource."]
 
 module ListTracks : sig
   val error_to_string :
@@ -2730,7 +2726,7 @@ module ListTracks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the Amazon Redshift Serverless versions.\n"]
+[@@ocaml.doc "List the Amazon Redshift Serverless versions."]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -2769,7 +2765,7 @@ module PutResourcePolicy : sig
 end
 [@@ocaml.doc
   "Creates or updates a resource policy. Currently, you can use policies to share snapshots across \
-   Amazon Web Services accounts.\n"]
+   Amazon Web Services accounts."]
 
 module RestoreFromRecoveryPoint : sig
   val error_to_string :
@@ -2803,7 +2799,7 @@ module RestoreFromRecoveryPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Restore the data from a recovery point.\n"]
+[@@ocaml.doc "Restore the data from a recovery point."]
 
 module RestoreFromSnapshot : sig
   val error_to_string :
@@ -2840,7 +2836,7 @@ module RestoreFromSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Restores a namespace from a snapshot.\n"]
+[@@ocaml.doc "Restores a namespace from a snapshot."]
 
 module RestoreTableFromRecoveryPoint : sig
   val error_to_string :
@@ -2876,7 +2872,7 @@ module RestoreTableFromRecoveryPoint : sig
 end
 [@@ocaml.doc
   "Restores a table from a recovery point to your Amazon Redshift Serverless instance. You can't \
-   use this operation to restore tables with interleaved sort keys.\n"]
+   use this operation to restore tables with interleaved sort keys."]
 
 module RestoreTableFromSnapshot : sig
   val error_to_string :
@@ -2912,9 +2908,9 @@ module RestoreTableFromSnapshot : sig
 end
 [@@ocaml.doc
   "Restores a table from a snapshot to your Amazon Redshift Serverless instance. You can't use \
-   this operation to restore tables with \
-   {{:https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved}interleaved \
-   sort keys}.\n"]
+   this operation to restore tables with {{: \
+   https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved \
+   }interleaved sort keys}."]
 
 module TagResource : sig
   val error_to_string :
@@ -2951,7 +2947,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Assigns one or more tags to a resource.\n"]
+[@@ocaml.doc "Assigns one or more tags to a resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2985,7 +2981,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a tag or set of tags from a resource.\n"]
+[@@ocaml.doc "Removes a tag or set of tags from a resource."]
 
 module UpdateCustomDomainAssociation : sig
   val error_to_string :
@@ -3025,7 +3021,7 @@ module UpdateCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an Amazon Redshift Serverless certificate associated with a custom domain.\n"]
+[@@ocaml.doc "Updates an Amazon Redshift Serverless certificate associated with a custom domain."]
 
 module UpdateEndpointAccess : sig
   val error_to_string :
@@ -3062,7 +3058,7 @@ module UpdateEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an Amazon Redshift Serverless managed endpoint.\n"]
+[@@ocaml.doc "Updates an Amazon Redshift Serverless managed endpoint."]
 
 module UpdateLakehouseConfiguration : sig
   val error_to_string :
@@ -3102,7 +3098,7 @@ end
 [@@ocaml.doc
   "Modifies the lakehouse configuration for a namespace. This operation allows you to manage \
    Amazon Redshift federated permissions and Amazon Web Services IAM Identity Center trusted \
-   identity propagation.\n"]
+   identity propagation."]
 
 module UpdateNamespace : sig
   val error_to_string :
@@ -3138,9 +3134,11 @@ module UpdateNamespace : sig
 end
 [@@ocaml.doc
   "Updates a namespace with the specified settings. Unless required, you can't update multiple \
-   parameters in one request. For example, you must specify both [adminUsername] and \
-   [adminUserPassword] to update either field, but you can't update both [kmsKeyId] and \
-   [logExports] in a single request.\n"]
+   parameters in one request. For example, you must specify both \
+   {!Types.type-update_namespace_request.admin_username} and \
+   {!Types.type-update_namespace_request.admin_user_password} to update either field, but you \
+   can't update both {!Types.type-update_namespace_request.kms_key_id} and \
+   {!Types.type-update_namespace_request.log_exports} in a single request."]
 
 module UpdateScheduledAction : sig
   val error_to_string :
@@ -3174,7 +3172,7 @@ module UpdateScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a scheduled action.\n"]
+[@@ocaml.doc "Updates a scheduled action."]
 
 module UpdateSnapshot : sig
   val error_to_string :
@@ -3208,7 +3206,7 @@ module UpdateSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a snapshot.\n"]
+[@@ocaml.doc "Updates a snapshot."]
 
 module UpdateSnapshotCopyConfiguration : sig
   val error_to_string :
@@ -3245,7 +3243,7 @@ module UpdateSnapshotCopyConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a snapshot copy configuration.\n"]
+[@@ocaml.doc "Updates a snapshot copy configuration."]
 
 module UpdateUsageLimit : sig
   val error_to_string :
@@ -3281,9 +3279,9 @@ module UpdateUsageLimit : sig
 end
 [@@ocaml.doc
   "Update a usage limit in Amazon Redshift Serverless. You can't update the usage type or period \
-   of a usage limit.\n"]
+   of a usage limit."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateWorkgroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3324,28 +3322,20 @@ module UpdateWorkgroup : sig
 end
 [@@ocaml.doc
   "Updates a workgroup with the specified configuration settings. You can't update multiple \
-   parameters in one request. For example, you can update [baseCapacity] or [port] in a single \
-   request, but you can't update both in the same request.\n\n\
+   parameters in one request. For example, you can update \
+   {!Types.type-update_workgroup_request.base_capacity} or \
+   {!Types.type-update_workgroup_request.port} in a single request, but you can't update both in \
+   the same request.\n\n\
   \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
    in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a workgroup is in an account with VPC BPA turned on, the \
-   following capabilities are blocked: \n\
+   following capabilities are blocked: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Creating a public access workgroup\n\
-  \            \n\
-  \             }\n\
-  \        {-  Modifying a private workgroup to public\n\
-  \            \n\
-  \             }\n\
-  \        {-  Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   "]
+   {ul {- Creating a public access workgroup} {- Modifying a private workgroup to public} {- \
+   Adding a subnet with VPC BPA turned on to the workgroup when the workgroup is public}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

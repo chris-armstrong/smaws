@@ -10,79 +10,73 @@ type nonrec weighted_quantile_loss = {
   loss_value : double option;
       [@ocaml.doc
         "The difference between the predicted value and the actual value over the quantile, \
-         weighted (normalized) by dividing by the sum over all quantiles.\n"]
+         weighted (normalized) by dividing by the sum over all quantiles."]
   quantile : double option;
       [@ocaml.doc
         "The quantile. Quantiles divide a probability distribution into regions of equal \
          probability. For example, if the distribution was divided into 5 regions of equal \
-         probability, the quantiles would be 0.2, 0.4, 0.6, and 0.8.\n"]
+         probability, the quantiles would be 0.2, 0.4, 0.6, and 0.8."]
 }
 [@@ocaml.doc
-  "The weighted loss value for a quantile. This object is part of the [Metrics] object.\n"]
+  "The weighted loss value for a quantile. This object is part of the {!type-metrics} object."]
 
 type nonrec weighted_quantile_losses = weighted_quantile_loss list [@@ocaml.doc ""]
 
 type nonrec forecast_type = string [@@ocaml.doc ""]
 
 type nonrec error_metric = {
-  map_e : double option; [@ocaml.doc "The Mean Absolute Percentage Error (MAPE)\n"]
-  mas_e : double option; [@ocaml.doc "The Mean Absolute Scaled Error (MASE)\n"]
-  rms_e : double option; [@ocaml.doc " The root-mean-square error (RMSE). \n"]
-  wap_e : double option; [@ocaml.doc " The weighted absolute percentage error (WAPE). \n"]
+  map_e : double option; [@ocaml.doc "The Mean Absolute Percentage Error (MAPE)"]
+  mas_e : double option; [@ocaml.doc "The Mean Absolute Scaled Error (MASE)"]
+  rms_e : double option; [@ocaml.doc "The root-mean-square error (RMSE)."]
+  wap_e : double option; [@ocaml.doc "The weighted absolute percentage error (WAPE)."]
   forecast_type : forecast_type option;
-      [@ocaml.doc " The Forecast type used to compute WAPE, MAPE, MASE, and RMSE. \n"]
+      [@ocaml.doc "The Forecast type used to compute WAPE, MAPE, MASE, and RMSE."]
 }
 [@@ocaml.doc
-  " Provides detailed error metrics to evaluate the performance of a predictor. This object is \
-   part of the [Metrics] object. \n"]
+  "Provides detailed error metrics to evaluate the performance of a predictor. This object is part \
+   of the {!type-metrics} object."]
 
 type nonrec error_metrics = error_metric list [@@ocaml.doc ""]
 
 type nonrec metrics = {
   average_weighted_quantile_loss : double option;
-      [@ocaml.doc "The average value of all weighted quantile losses.\n"]
+      [@ocaml.doc "The average value of all weighted quantile losses."]
   error_metrics : error_metrics option;
       [@ocaml.doc
-        " Provides detailed error metrics for each forecast type. Metrics include root-mean \
+        "Provides detailed error metrics for each forecast type. Metrics include root-mean \
          square-error (RMSE), mean absolute percentage error (MAPE), mean absolute scaled error \
-         (MASE), and weighted average percentage error (WAPE). \n"]
+         (MASE), and weighted average percentage error (WAPE)."]
   weighted_quantile_losses : weighted_quantile_losses option;
       [@ocaml.doc
         "An array of weighted quantile losses. Quantiles divide a probability distribution into \
-         regions of equal probability. The distribution in this case is the loss function.\n"]
-  rms_e : double option; [@ocaml.doc "The root-mean-square error (RMSE).\n"]
+         regions of equal probability. The distribution in this case is the loss function."]
+  rms_e : double option; [@ocaml.doc "The root-mean-square error (RMSE)."]
 }
 [@@ocaml.doc
   "Provides metrics that are used to evaluate the performance of a predictor. This object is part \
-   of the [WindowSummary] object.\n"]
+   of the {!type-window_summary} object."]
 
 type nonrec window_summary = {
   metrics : metrics option;
-      [@ocaml.doc "Provides metrics used to evaluate the performance of a predictor.\n"]
+      [@ocaml.doc "Provides metrics used to evaluate the performance of a predictor."]
   evaluation_type : evaluation_type option;
       [@ocaml.doc
         "The type of evaluation.\n\n\
-        \ {ul\n\
-        \       {-   [SUMMARY] - The average metrics across all windows.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [COMPUTED] - The metrics for the specified window.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  item_count : integer option; [@ocaml.doc "The number of data points within the window.\n"]
+        \ \n\
+         {ul {- [SUMMARY] - The average metrics across all windows.} {- [COMPUTED] - The metrics \
+         for the specified window.}}"]
+  item_count : integer option; [@ocaml.doc "The number of data points within the window."]
   test_window_end : timestamp option;
-      [@ocaml.doc "The timestamp that defines the end of the window.\n"]
+      [@ocaml.doc "The timestamp that defines the end of the window."]
   test_window_start : timestamp option;
-      [@ocaml.doc "The timestamp that defines the start of the window.\n"]
+      [@ocaml.doc "The timestamp that defines the start of the window."]
 }
 [@@ocaml.doc
   "The metrics for a time range within the evaluation portion of a dataset. This object is part of \
-   the [EvaluationResult] object.\n\n\
-  \ The [TestWindowStart] and [TestWindowEnd] parameters are determined by the \
-   [BackTestWindowOffset] parameter of the [EvaluationParameters] object.\n\
-  \ "]
+   the {!type-evaluation_result} object.\n\n\
+  \ The {!type-window_summary.test_window_start} and {!type-window_summary.test_window_end} \
+   parameters are determined by the [BackTestWindowOffset] parameter of the \
+   {!type-evaluation_parameters} object."]
 
 type nonrec long_arn = string [@@ocaml.doc ""]
 
@@ -98,59 +92,36 @@ type nonrec what_if_forecast_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-what_if_forecast_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the what-if forecast. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if analysis must be [ACTIVE] before you can access the \
-         analysis.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-what_if_forecast_summary.status} of the what-if analysis must be [ACTIVE] \
+         before you can access the analysis."]
   what_if_analysis_arn : arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if analysis that contains this what-if forecast.\n"]
-  what_if_forecast_name : name option; [@ocaml.doc "The name of the what-if forecast.\n"]
+        "The Amazon Resource Name (ARN) of the what-if analysis that contains this what-if \
+         forecast."]
+  what_if_forecast_name : name option; [@ocaml.doc "The name of the what-if forecast."]
   what_if_forecast_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast."]
 }
 [@@ocaml.doc
   "Provides a summary of the what-if forecast properties used in the [ListWhatIfForecasts] \
    operation. To get the complete set of properties, call the [DescribeWhatIfForecast] operation, \
-   and provide the [WhatIfForecastArn] that is listed in the summary.\n"]
+   and provide the {!type-what_if_forecast_summary.what_if_forecast_arn} that is listed in the \
+   summary."]
 
 type nonrec what_if_forecasts = what_if_forecast_summary list [@@ocaml.doc ""]
 
@@ -162,101 +133,76 @@ type nonrec kms_key_arn = string [@@ocaml.doc ""]
 
 type nonrec s3_config = {
   kms_key_arn : kms_key_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of an Key Management Service (KMS) key.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of an Key Management Service (KMS) key."]
   role_arn : arn;
       [@ocaml.doc
         "The ARN of the Identity and Access Management (IAM) role that Amazon Forecast can assume \
-         to access the Amazon S3 bucket or files. If you provide a value for the [KMSKeyArn] key, \
-         the role must allow access to the key.\n\n\
+         to access the Amazon S3 bucket or files. If you provide a value for the \
+         {!type-s3_config.kms_key_arn} key, the role must allow access to the key.\n\n\
         \ Passing a role across Amazon Web Services accounts is not allowed. If you pass a role \
-         that isn't in your account, you get an [InvalidInputException] error.\n\
-        \ "]
+         that isn't in your account, you get an {!type-invalid_input_exception} error."]
   path : s3_path;
       [@ocaml.doc
         "The path to an Amazon Simple Storage Service (Amazon S3) bucket or file(s) in an Amazon \
-         S3 bucket.\n"]
+         S3 bucket."]
 }
 [@@ocaml.doc
   "The path to the file(s) in an Amazon Simple Storage Service (Amazon S3) bucket, and an Identity \
    and Access Management (IAM) role that Amazon Forecast can assume to access the file(s). \
    Optionally, includes an Key Management Service (KMS) key. This object is part of the \
-   [DataSource] object that is submitted in the [CreateDatasetImportJob] request, and part of the \
-   [DataDestination] object.\n"]
+   {!type-data_source} object that is submitted in the [CreateDatasetImportJob] request, and part \
+   of the {!type-data_destination} object."]
 
 type nonrec data_destination = {
   s3_config : s3_config;
       [@ocaml.doc
         "The path to an Amazon Simple Storage Service (Amazon S3) bucket along with the \
-         credentials to access the bucket.\n"]
+         credentials to access the bucket."]
 }
 [@@ocaml.doc
   "The destination for an export job. Provide an S3 path, an Identity and Access Management (IAM) \
    role that allows Amazon Forecast to access the location, and an Key Management Service (KMS) \
-   key (optional). \n"]
+   key (optional)."]
 
 type nonrec what_if_forecast_export_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast export was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-what_if_forecast_export_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast export was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the what-if forecast export. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if analysis must be [ACTIVE] before you can access the \
-         analysis.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-what_if_forecast_export_summary.status} of the what-if analysis must be \
+         [ACTIVE] before you can access the analysis."]
   destination : data_destination option;
       [@ocaml.doc
         "The path to the Amazon Simple Storage Service (Amazon S3) bucket where the forecast is \
-         exported.\n"]
-  what_if_forecast_export_name : name option; [@ocaml.doc "The what-if forecast export name.\n"]
+         exported."]
+  what_if_forecast_export_name : name option; [@ocaml.doc "The what-if forecast export name."]
   what_if_forecast_arns : what_if_forecast_arn_list_for_export option;
       [@ocaml.doc
         "An array of Amazon Resource Names (ARNs) that define the what-if forecasts included in \
-         the export.\n"]
+         the export."]
   what_if_forecast_export_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast export."]
 }
 [@@ocaml.doc
   "Provides a summary of the what-if forecast export properties used in the \
    [ListWhatIfForecastExports] operation. To get the complete set of properties, call the \
-   [DescribeWhatIfForecastExport] operation, and provide the [WhatIfForecastExportArn] that is \
-   listed in the summary.\n"]
+   [DescribeWhatIfForecastExport] operation, and provide the \
+   {!type-what_if_forecast_export_summary.what_if_forecast_export_arn} that is listed in the \
+   summary."]
 
 type nonrec what_if_forecast_exports = what_if_forecast_export_summary list [@@ocaml.doc ""]
 
@@ -264,60 +210,36 @@ type nonrec what_if_analysis_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if analysis was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-what_if_analysis_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if analysis was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the what-if analysis. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if analysis must be [ACTIVE] before you can access the \
-         analysis.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-what_if_analysis_summary.status} of the what-if analysis must be [ACTIVE] \
+         before you can access the analysis."]
   forecast_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the baseline forecast that is being used in this \
-         what-if analysis.\n"]
-  what_if_analysis_name : name option; [@ocaml.doc "The name of the what-if analysis.\n"]
+         what-if analysis."]
+  what_if_analysis_name : name option; [@ocaml.doc "The name of the what-if analysis."]
   what_if_analysis_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis."]
 }
 [@@ocaml.doc
   "Provides a summary of the what-if analysis properties used in the [ListWhatIfAnalyses] \
    operation. To get the complete set of properties, call the [DescribeWhatIfAnalysis] operation, \
-   and provide the [WhatIfAnalysisArn] that is listed in the summary.\n"]
+   and provide the {!type-what_if_analysis_summary.what_if_analysis_arn} that is listed in the \
+   summary."]
 
 type nonrec what_if_analyses = what_if_analysis_summary list [@@ocaml.doc ""]
 
@@ -334,22 +256,22 @@ type nonrec arn_list = arn list [@@ocaml.doc ""]
 type nonrec update_dataset_group_request = {
   dataset_arns : arn_list;
       [@ocaml.doc
-        "An array of the Amazon Resource Names (ARNs) of the datasets to add to the dataset group.\n"]
-  dataset_group_arn : arn; [@ocaml.doc "The ARN of the dataset group.\n"]
+        "An array of the Amazon Resource Names (ARNs) of the datasets to add to the dataset group."]
+  dataset_group_arn : arn; [@ocaml.doc "The ARN of the dataset group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec resource_not_found_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
-  "We can't find a resource with that Amazon Resource Name (ARN). Check the ARN and try again.\n"]
+  "We can't find a resource with that Amazon Resource Name (ARN). Check the ARN and try again."]
 
 type nonrec resource_in_use_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified resource is in use.\n"]
+[@@ocaml.doc "The specified resource is in use."]
 
 type nonrec invalid_input_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "We can't process the request because it includes an invalid value or a value that exceeds the \
-   valid range.\n"]
+   valid range."]
 
 type nonrec untag_resource_response = unit [@@ocaml.doc ""]
 
@@ -358,10 +280,10 @@ type nonrec tag_key = string [@@ocaml.doc ""]
 type nonrec tag_keys = tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_request = {
-  tag_keys : tag_keys; [@ocaml.doc "The keys of the tags to be removed.\n"]
+  tag_keys : tag_keys; [@ocaml.doc "The keys of the tags to be removed."]
   resource_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. \n"]
+        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags."]
 }
 [@@ocaml.doc ""]
 
@@ -385,36 +307,27 @@ type nonrec operation =
 [@@ocaml.doc ""]
 
 type nonrec action = {
-  value : double; [@ocaml.doc "The value that is applied for the chosen [Operation].\n"]
+  value : double; [@ocaml.doc "The value that is applied for the chosen {!type-action.operation}."]
   operation : operation;
       [@ocaml.doc
         "The operation that is applied to the provided attribute. Operations include:\n\n\
-        \ {ul\n\
-        \       {-   [ADD] - adds [Value] to all rows of [AttributeName].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [SUBTRACT] - subtracts [Value] from all rows of [AttributeName].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [MULTIPLY] - multiplies all rows of [AttributeName] by [Value].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [DIVIDE] - divides all rows of [AttributeName] by [Value].\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ADD] - adds {!type-action.value} to all rows of {!type-action.attribute_name}.} \
+         {- [SUBTRACT] - subtracts {!type-action.value} from all rows of \
+         {!type-action.attribute_name}.} {- [MULTIPLY] - multiplies all rows of \
+         {!type-action.attribute_name} by {!type-action.value}.} {- [DIVIDE] - divides all rows of \
+         {!type-action.attribute_name} by {!type-action.value}.}}"]
   attribute_name : name;
-      [@ocaml.doc
-        "The related time series that you are modifying. This value is case insensitive.\n"]
+      [@ocaml.doc "The related time series that you are modifying. This value is case insensitive."]
 }
 [@@ocaml.doc
   "Defines the modifications that you are making to an attribute for a what-if forecast. For \
    example, you can use this operation to create a what-if forecast that investigates a 10% off \
    sale on all shoes. To do this, you specify [\"AttributeName\": \"shoes\"], [\"Operation\": \
-   \"MULTIPLY\"], and [\"Value\": \"0.90\"]. Pair this operation with the [TimeSeriesCondition] \
-   operation within the [CreateWhatIfForecastRequest$TimeSeriesTransformations] operation to \
-   define a subset of attribute items that are modified.\n"]
+   \"MULTIPLY\"], and [\"Value\": \"0.90\"]. Pair this operation with the \
+   {!type-time_series_condition} operation within the \
+   [CreateWhatIfForecastRequest$TimeSeriesTransformations] operation to define a subset of \
+   attribute items that are modified."]
 
 type nonrec attribute_value = string [@@ocaml.doc ""]
 
@@ -429,19 +342,20 @@ type nonrec time_series_condition = {
   condition : condition;
       [@ocaml.doc
         "The condition to apply. Valid values are [EQUALS], [NOT_EQUALS], [LESS_THAN] and \
-         [GREATER_THAN].\n"]
+         [GREATER_THAN]."]
   attribute_value : attribute_value;
-      [@ocaml.doc "The value that is applied for the chosen [Condition].\n"]
+      [@ocaml.doc
+        "The value that is applied for the chosen {!type-time_series_condition.condition}."]
   attribute_name : name;
-      [@ocaml.doc "The item_id, dimension name, IM name, or timestamp that you are modifying.\n"]
+      [@ocaml.doc "The item_id, dimension name, IM name, or timestamp that you are modifying."]
 }
 [@@ocaml.doc
   "Creates a subset of items within an attribute that are modified. For example, you can use this \
    operation to create a subset of items that cost $5 or less. To do this, you specify \
    [\"AttributeName\": \"price\"], [\"AttributeValue\": \"5\"], and [\"Condition\": \
-   \"LESS_THAN\"]. Pair this operation with the [Action] operation within the \
+   \"LESS_THAN\"]. Pair this operation with the {!type-action} operation within the \
    [CreateWhatIfForecastRequest$TimeSeriesTransformations] operation to define how the attribute \
-   is modified.\n"]
+   is modified."]
 
 type nonrec time_series_conditions = time_series_condition list [@@ocaml.doc ""]
 
@@ -449,18 +363,18 @@ type nonrec time_series_transformation = {
   time_series_conditions : time_series_conditions option;
       [@ocaml.doc
         "An array of conditions that define which members of the related time series are \
-         transformed.\n"]
+         transformed."]
   action : action option;
       [@ocaml.doc
         "An array of actions that define a time series and how it is transformed. These \
-         transformations create a new time series that is used for the what-if analysis.\n"]
+         transformations create a new time series that is used for the what-if analysis."]
 }
 [@@ocaml.doc
   "A transformation function is a pair of operations that select and modify the rows in a related \
    time series. You select the rows that you want with a condition operation and you modify the \
    rows with a transformation operation. All conditions are joined with an AND operation, meaning \
    that all conditions must be true for the transformation to be applied. Transformations are \
-   applied in the order that they are listed.\n"]
+   applied in the order that they are listed."]
 
 type nonrec time_series_transformations = time_series_transformation list [@@ocaml.doc ""]
 
@@ -468,11 +382,11 @@ type nonrec data_source = {
   s3_config : s3_config;
       [@ocaml.doc
         "The path to the data stored in an Amazon Simple Storage Service (Amazon S3) bucket along \
-         with the credentials to access the data.\n"]
+         with the credentials to access the data."]
 }
 [@@ocaml.doc
   "The source of your data, an Identity and Access Management (IAM) role that allows Amazon \
-   Forecast to access the data and, optionally, an Key Management Service (KMS) key.\n"]
+   Forecast to access the data and, optionally, an Key Management Service (KMS) key."]
 
 type nonrec attribute_type =
   | GEOLOCATION [@ocaml.doc ""]
@@ -487,64 +401,52 @@ type nonrec schema_attribute = {
       [@ocaml.doc
         "The data type of the field.\n\n\
         \ For a related time series dataset, other than date, item_id, and forecast dimensions \
-         attributes, all attributes should be of numerical type (integer/float).\n\
-        \ "]
-  attribute_name : name option; [@ocaml.doc "The name of the dataset field.\n"]
+         attributes, all attributes should be of numerical type (integer/float)."]
+  attribute_name : name option; [@ocaml.doc "The name of the dataset field."]
 }
 [@@ocaml.doc
   "An attribute of a schema, which defines a dataset field. A schema attribute is required for \
-   every field in a dataset. The \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_Schema.html}Schema} object contains an \
-   array of [SchemaAttribute] objects.\n"]
+   every field in a dataset. The {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_Schema.html }Schema} object contains an \
+   array of {!type-schema_attribute} objects."]
 
 type nonrec schema_attributes = schema_attribute list [@@ocaml.doc ""]
 
 type nonrec schema = {
   attributes : schema_attributes option;
-      [@ocaml.doc
-        "An array of attributes specifying the name and type of each field in a dataset.\n"]
+      [@ocaml.doc "An array of attributes specifying the name and type of each field in a dataset."]
 }
-[@@ocaml.doc "Defines the fields of a dataset.\n"]
+[@@ocaml.doc "Defines the fields of a dataset."]
 
 type nonrec format = string [@@ocaml.doc ""]
 
 type nonrec time_series_identifiers = {
-  format : format option; [@ocaml.doc "The format of the data, either CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the data, either CSV or PARQUET."]
   schema : schema option; [@ocaml.doc ""]
   data_source : data_source option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "Details about the import file that contains the time series for which you want to create \
-   forecasts.\n"]
+   forecasts."]
 
 type nonrec time_series_selector = {
   time_series_identifiers : time_series_identifiers option;
       [@ocaml.doc
         "Details about the import file that contains the time series for which you want to create \
-         forecasts.\n"]
+         forecasts."]
 }
 [@@ocaml.doc
   "Defines the set of time series that are used to create the forecasts in a \
-   [TimeSeriesIdentifiers] object.\n\n\
-  \ The [TimeSeriesIdentifiers] object needs the following information:\n\
+   {!type-time_series_selector.time_series_identifiers} object.\n\n\
+  \ The {!type-time_series_selector.time_series_identifiers} object needs the following \
+   information:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [DataSource] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [Format] \n\
-  \            \n\
-  \             }\n\
-  \        {-   [Schema] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {!type-data_source}} {- {!type-format}} {- {!type-schema}}}"]
 
 type nonrec time_series_replacements_data_source = {
   timestamp_format : timestamp_format option;
-      [@ocaml.doc "The timestamp format of the replacement data.\n"]
-  format : format option; [@ocaml.doc "The format of the replacement data, CSV or PARQUET.\n"]
+      [@ocaml.doc "The timestamp format of the replacement data."]
+  format : format option; [@ocaml.doc "The format of the replacement data, CSV or PARQUET."]
   schema : schema; [@ocaml.doc ""]
   s3_config : s3_config; [@ocaml.doc ""]
 }
@@ -553,7 +455,7 @@ type nonrec time_series_replacements_data_source = {
    only the values that you want to include in a what-if forecast. The replacement dataset must \
    contain the forecast dimensions and item identifiers in the baseline related time series as \
    well as at least 1 changed time series. This dataset is merged with the baseline related time \
-   series to create a transformed dataset that is used for the what-if forecast.\n"]
+   series to create a transformed dataset that is used for the what-if forecast."]
 
 type nonrec time_series_granularity = SPECIFIC [@ocaml.doc ""] | ALL [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -591,53 +493,43 @@ type nonrec day_of_week =
 type nonrec hour = int [@@ocaml.doc ""]
 
 type nonrec time_alignment_boundary = {
-  hour : hour option; [@ocaml.doc "The hour of day to use for time alignment during aggregation.\n"]
+  hour : hour option; [@ocaml.doc "The hour of day to use for time alignment during aggregation."]
   day_of_week : day_of_week option;
       [@ocaml.doc
-        "The day of week to use for time alignment during aggregation. The day must be in uppercase.\n"]
+        "The day of week to use for time alignment during aggregation. The day must be in \
+         uppercase."]
   day_of_month : day_of_month option;
-      [@ocaml.doc "The day of the month to use for time alignment during aggregation.\n"]
+      [@ocaml.doc "The day of the month to use for time alignment during aggregation."]
   month : month option;
       [@ocaml.doc
-        "The month to use for time alignment during aggregation. The month must be in uppercase.\n"]
+        "The month to use for time alignment during aggregation. The month must be in uppercase."]
 }
 [@@ocaml.doc
   "The time boundary Forecast uses to align and aggregate your data to match your forecast \
    frequency. Provide the unit of time and the time boundary as a key value pair. If you don't \
-   provide a time boundary, Forecast uses a set of \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#default-time-boundaries}Default \
-   Time Boundaries}. \n\n\
-  \ For more information about aggregation, see \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html}Data Aggregation for \
-   Different Forecast Frequencies}. For more information setting a custom time boundary, see \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#specifying-time-boundary}Specifying \
-   a Time Boundary}. \n\
-  \ "]
+   provide a time boundary, Forecast uses a set of {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#default-time-boundaries \
+   }Default Time Boundaries}. \n\n\
+  \ For more information about aggregation, see {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html }Data Aggregation for \
+   Different Forecast Frequencies}. For more information setting a custom time boundary, see {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#specifying-time-boundary \
+   }Specifying a Time Boundary}."]
 
 type nonrec test_windows = window_summary list [@@ocaml.doc ""]
 
 type nonrec test_window_summary = {
-  message : error_message option; [@ocaml.doc "If the test failed, the reason why it failed.\n"]
+  message : error_message option; [@ocaml.doc "If the test failed, the reason why it failed."]
   status : status option;
       [@ocaml.doc
         "The status of the test. Possible status values are:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  test_window_end : timestamp option; [@ocaml.doc "The time at which the test ended.\n"]
-  test_window_start : timestamp option; [@ocaml.doc "The time at which the test began.\n"]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_IN_PROGRESS]} {- [CREATE_FAILED]}}"]
+  test_window_end : timestamp option; [@ocaml.doc "The time at which the test ended."]
+  test_window_start : timestamp option; [@ocaml.doc "The time at which the test began."]
 }
 [@@ocaml.doc
-  "The status, start time, and end time of a backtest, as well as a failure reason if applicable.\n"]
+  "The status, start time, and end time of a backtest, as well as a failure reason if applicable."]
 
 type nonrec test_window_details = test_window_summary list [@@ocaml.doc ""]
 
@@ -647,50 +539,29 @@ type nonrec tag = {
   value : tag_value;
       [@ocaml.doc
         "The optional part of a key-value pair that makes up a tag. A [value] acts as a descriptor \
-         within a tag category (key).\n"]
+         within a tag category (key)."]
   key : tag_key;
       [@ocaml.doc
         "One part of a key-value pair that makes up a tag. A [key] is a general label that acts \
-         like a category for more specific tag values.\n"]
+         like a category for more specific tag values."]
 }
 [@@ocaml.doc
   "The optional metadata that you apply to a resource to help you categorize and organize them. \
    Each tag consists of a key and an optional value, both of which you define.\n\n\
-  \ The following basic restrictions apply to tags:\n\
+  \ The following basic restrictions apply to tags:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Maximum number of tags per resource - 50.\n\
-  \            \n\
-  \             }\n\
-  \        {-  For each resource, each tag key must be unique, and each tag key can have only one \
-   value.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-  \            \n\
-  \             }\n\
-  \        {-  If your tagging schema is used across multiple services and resources, remember \
-   that other services may have restrictions on allowed characters. Generally allowed characters \
-   are: letters, numbers, and spaces representable in UTF-8, and the following characters: + - = . \
-   _ : / \\@.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Tag keys and values are case sensitive.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-   prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete tag \
-   keys with this prefix. Values can have this prefix. If a tag value has [aws] as its prefix but \
-   the key does not, then Forecast considers it to be a user tag and will count against the limit \
-   of 50 tags. Tags with only the key prefix of [aws] do not count against your tags per resource \
-   limit.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must be \
+   unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+   characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If your \
+   tagging schema is used across multiple services and resources, remember that other services may \
+   have restrictions on allowed characters. Generally allowed characters are: letters, numbers, \
+   and spaces representable in UTF-8, and the following characters: + - = . _ : / \\@.} {- Tag \
+   keys and values are case sensitive.} {- Do not use [aws:], [AWS:], or any upper or lowercase \
+   combination of such as a prefix for keys as it is reserved for Amazon Web Services use. You \
+   cannot edit or delete tag keys with this prefix. Values can have this prefix. If a tag value \
+   has [aws] as its prefix but the key does not, then Forecast considers it to be a user tag and \
+   will count against the limit of 50 tags. Tags with only the key prefix of [aws] do not count \
+   against your tags per resource limit.}}"]
 
 type nonrec tags = tag list [@@ocaml.doc ""]
 
@@ -700,289 +571,75 @@ type nonrec tag_resource_request = {
   tags : tags;
       [@ocaml.doc
         "The tags to add to the resource. A tag is an array of key-value pairs.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   resource_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. \n"]
+        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags."]
 }
 [@@ocaml.doc ""]
 
 type nonrec limit_exceeded_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The limit on the number of resources per account has been exceeded.\n"]
+[@@ocaml.doc "The limit on the number of resources per account has been exceeded."]
 
 type nonrec supplementary_feature = {
   value : value;
       [@ocaml.doc
-        " {b Weather Index} \n\n\
-        \ To enable the Weather Index, set the value to [\"true\"] \n\
+        "{b Weather Index} \n\n\
+        \ To enable the Weather Index, set the value to [\"true\"] \n\n\
+        \  {b Holidays} \n\n\
+        \ To enable Holidays, specify a country with one of the following two-letter country \
+         codes:\n\n\
         \ \n\
-        \   {b Holidays} \n\
-        \  \n\
-        \   To enable Holidays, specify a country with one of the following two-letter country \
-         codes:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-  \"AL\" - ALBANIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"AR\" - ARGENTINA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"AT\" - AUSTRIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"AU\" - AUSTRALIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BA\" - BOSNIA HERZEGOVINA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BE\" - BELGIUM\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BG\" - BULGARIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BO\" - BOLIVIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BR\" - BRAZIL\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"BY\" - BELARUS\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CA\" - CANADA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CL\" - CHILE\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CO\" - COLOMBIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CR\" - COSTA RICA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"HR\" - CROATIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CZ\" - CZECH REPUBLIC\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"DK\" - DENMARK\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"EC\" - ECUADOR\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"EE\" - ESTONIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"ET\" - ETHIOPIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"FI\" - FINLAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"FR\" - FRANCE\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"DE\" - GERMANY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"GR\" - GREECE\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"HU\" - HUNGARY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"IS\" - ICELAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"IN\" - INDIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"IE\" - IRELAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"IT\" - ITALY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"JP\" - JAPAN\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"KZ\" - KAZAKHSTAN\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"KR\" - KOREA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"LV\" - LATVIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"LI\" - LIECHTENSTEIN\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"LT\" - LITHUANIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"LU\" - LUXEMBOURG\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"MK\" - MACEDONIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"MT\" - MALTA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"MX\" - MEXICO\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"MD\" - MOLDOVA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"ME\" - MONTENEGRO\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"NL\" - NETHERLANDS\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"NZ\" - NEW ZEALAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"NI\" - NICARAGUA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"NG\" - NIGERIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"NO\" - NORWAY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"PA\" - PANAMA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"PY\" - PARAGUAY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"PE\" - PERU\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"PL\" - POLAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"PT\" - PORTUGAL\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"RO\" - ROMANIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"RU\" - RUSSIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"RS\" - SERBIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"SK\" - SLOVAKIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"SI\" - SLOVENIA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"ZA\" - SOUTH AFRICA\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"ES\" - SPAIN\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"SE\" - SWEDEN\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"CH\" - SWITZERLAND\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"UA\" - UKRAINE\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"AE\" - UNITED ARAB EMIRATES\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"US\" - UNITED STATES\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"UK\" - UNITED KINGDOM\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"UY\" - URUGUAY\n\
-        \              \n\
-        \               }\n\
-        \          {-  \"VE\" - VENEZUELA\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
-  name : name;
-      [@ocaml.doc "The name of the feature. Valid values: [\"holiday\"] and [\"weather\"].\n"]
+         {ul {- \"AL\" - ALBANIA} {- \"AR\" - ARGENTINA} {- \"AT\" - AUSTRIA} {- \"AU\" - \
+         AUSTRALIA} {- \"BA\" - BOSNIA HERZEGOVINA} {- \"BE\" - BELGIUM} {- \"BG\" - BULGARIA} {- \
+         \"BO\" - BOLIVIA} {- \"BR\" - BRAZIL} {- \"BY\" - BELARUS} {- \"CA\" - CANADA} {- \"CL\" \
+         - CHILE} {- \"CO\" - COLOMBIA} {- \"CR\" - COSTA RICA} {- \"HR\" - CROATIA} {- \"CZ\" - \
+         CZECH REPUBLIC} {- \"DK\" - DENMARK} {- \"EC\" - ECUADOR} {- \"EE\" - ESTONIA} {- \"ET\" \
+         - ETHIOPIA} {- \"FI\" - FINLAND} {- \"FR\" - FRANCE} {- \"DE\" - GERMANY} {- \"GR\" - \
+         GREECE} {- \"HU\" - HUNGARY} {- \"IS\" - ICELAND} {- \"IN\" - INDIA} {- \"IE\" - IRELAND} \
+         {- \"IT\" - ITALY} {- \"JP\" - JAPAN} {- \"KZ\" - KAZAKHSTAN} {- \"KR\" - KOREA} {- \
+         \"LV\" - LATVIA} {- \"LI\" - LIECHTENSTEIN} {- \"LT\" - LITHUANIA} {- \"LU\" - \
+         LUXEMBOURG} {- \"MK\" - MACEDONIA} {- \"MT\" - MALTA} {- \"MX\" - MEXICO} {- \"MD\" - \
+         MOLDOVA} {- \"ME\" - MONTENEGRO} {- \"NL\" - NETHERLANDS} {- \"NZ\" - NEW ZEALAND} {- \
+         \"NI\" - NICARAGUA} {- \"NG\" - NIGERIA} {- \"NO\" - NORWAY} {- \"PA\" - PANAMA} {- \
+         \"PY\" - PARAGUAY} {- \"PE\" - PERU} {- \"PL\" - POLAND} {- \"PT\" - PORTUGAL} {- \"RO\" \
+         - ROMANIA} {- \"RU\" - RUSSIA} {- \"RS\" - SERBIA} {- \"SK\" - SLOVAKIA} {- \"SI\" - \
+         SLOVENIA} {- \"ZA\" - SOUTH AFRICA} {- \"ES\" - SPAIN} {- \"SE\" - SWEDEN} {- \"CH\" - \
+         SWITZERLAND} {- \"UA\" - UKRAINE} {- \"AE\" - UNITED ARAB EMIRATES} {- \"US\" - UNITED \
+         STATES} {- \"UK\" - UNITED KINGDOM} {- \"UY\" - URUGUAY} {- \"VE\" - VENEZUELA}}"]
+  name : name; [@ocaml.doc "The name of the feature. Valid values: [\"holiday\"] and [\"weather\"]."]
 }
 [@@ocaml.doc
-  " This object belongs to the [CreatePredictor] operation. If you created your predictor with \
-   [CreateAutoPredictor], see [AdditionalDataset].\n\
-  \ \n\
-  \   Describes a supplementary feature of a dataset group. This object is part of the \
-   [InputDataConfig] object. Forecast supports the Weather Index and Holidays built-in \
-   featurizations.\n\
-  \   \n\
-  \     {b Weather Index} \n\
-  \    \n\
-  \     The Amazon Forecast Weather Index is a built-in featurization that incorporates historical \
-   and projected weather information into your model. The Weather Index supplements your datasets \
-   with over two years of historical weather data and up to 14 days of projected weather data. For \
-   more information, see {{:https://docs.aws.amazon.com/forecast/latest/dg/weather.html}Amazon \
-   Forecast Weather Index}.\n\
-  \     \n\
-  \       {b Holidays} \n\
-  \      \n\
-  \       Holidays is a built-in featurization that incorporates a feature-engineered dataset of \
+  "This object belongs to the [CreatePredictor] operation. If you created your predictor with \
+   [CreateAutoPredictor], see {!type-additional_dataset}.\n\n\
+  \  Describes a supplementary feature of a dataset group. This object is part of the \
+   {!type-input_data_config} object. Forecast supports the Weather Index and Holidays built-in \
+   featurizations.\n\n\
+  \  {b Weather Index} \n\n\
+  \ The Amazon Forecast Weather Index is a built-in featurization that incorporates historical and \
+   projected weather information into your model. The Weather Index supplements your datasets with \
+   over two years of historical weather data and up to 14 days of projected weather data. For more \
+   information, see {{: https://docs.aws.amazon.com/forecast/latest/dg/weather.html }Amazon \
+   Forecast Weather Index}.\n\n\
+  \  {b Holidays} \n\n\
+  \ Holidays is a built-in featurization that incorporates a feature-engineered dataset of \
    national holiday information into your model. It provides native support for the holiday \
-   calendars of 66 countries. To view the holiday calendars, refer to the \
-   {{:http://jollyday.sourceforge.net/data.html}Jollyday} library. For more information, see \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/holidays.html}Holidays Featurization}.\n\
-  \       "]
+   calendars of 66 countries. To view the holiday calendars, refer to the {{: \
+   http://jollyday.sourceforge.net/data.html }Jollyday} library. For more information, see {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/holidays.html }Holidays Featurization}."]
 
 type nonrec supplementary_features = supplementary_feature list [@@ocaml.doc ""]
 
@@ -994,7 +651,7 @@ type nonrec stop_resource_request = {
         "The Amazon Resource Name (ARN) that identifies the resource to stop. The supported ARNs \
          are [DatasetImportJobArn], [PredictorArn], [PredictorBacktestExportJobArn], \
          [ForecastArn], [ForecastExportJobArn], [ExplainabilityArn], and \
-         [ExplainabilityExportArn]. \n"]
+         [ExplainabilityExportArn]."]
 }
 [@@ocaml.doc ""]
 
@@ -1003,44 +660,47 @@ type nonrec long = Smaws_Lib.CoreTypes.Int64.t [@@ocaml.doc ""]
 type nonrec statistics = {
   count_nan_long : long option;
       [@ocaml.doc
-        "The number of NAN (not a number) values in the field. [CountNanLong] is used instead of \
-         [CountNan] if the value is greater than 2,147,483,647.\n"]
+        "The number of NAN (not a number) values in the field. {!type-statistics.count_nan_long} \
+         is used instead of {!type-statistics.count_nan} if the value is greater than \
+         2,147,483,647."]
   count_null_long : long option;
       [@ocaml.doc
-        "The number of null values in the field. [CountNullLong] is used instead of [CountNull] if \
-         the value is greater than 2,147,483,647.\n"]
+        "The number of null values in the field. {!type-statistics.count_null_long} is used \
+         instead of {!type-statistics.count_null} if the value is greater than 2,147,483,647."]
   count_distinct_long : long option;
       [@ocaml.doc
-        "The number of distinct values in the field. [CountDistinctLong] is used instead of \
-         [CountDistinct] if the value is greater than 2,147,483,647.\n"]
+        "The number of distinct values in the field. {!type-statistics.count_distinct_long} is \
+         used instead of {!type-statistics.count_distinct} if the value is greater than \
+         2,147,483,647."]
   count_long : long option;
       [@ocaml.doc
-        "The number of values in the field. [CountLong] is used instead of [Count] if the value is \
-         greater than 2,147,483,647.\n"]
-  stddev : double option; [@ocaml.doc "For a numeric field, the standard deviation.\n"]
-  avg : double option; [@ocaml.doc "For a numeric field, the average value in the field.\n"]
-  max : string_ option; [@ocaml.doc "For a numeric field, the maximum value in the field.\n"]
-  min : string_ option; [@ocaml.doc "For a numeric field, the minimum value in the field.\n"]
+        "The number of values in the field. {!type-statistics.count_long} is used instead of \
+         {!type-statistics.count} if the value is greater than 2,147,483,647."]
+  stddev : double option; [@ocaml.doc "For a numeric field, the standard deviation."]
+  avg : double option; [@ocaml.doc "For a numeric field, the average value in the field."]
+  max : string_ option; [@ocaml.doc "For a numeric field, the maximum value in the field."]
+  min : string_ option; [@ocaml.doc "For a numeric field, the minimum value in the field."]
   count_nan : integer option;
       [@ocaml.doc
         "The number of NAN (not a number) values in the field. If the response value is -1, refer \
-         to [CountNanLong].\n"]
+         to {!type-statistics.count_nan_long}."]
   count_null : integer option;
       [@ocaml.doc
         "The number of null values in the field. If the response value is -1, refer to \
-         [CountNullLong].\n"]
+         {!type-statistics.count_null_long}."]
   count_distinct : integer option;
       [@ocaml.doc
         "The number of distinct values in the field. If the response value is -1, refer to \
-         [CountDistinctLong].\n"]
+         {!type-statistics.count_distinct_long}."]
   count : integer option;
       [@ocaml.doc
-        "The number of values in the field. If the response value is -1, refer to [CountLong].\n"]
+        "The number of values in the field. If the response value is -1, refer to \
+         {!type-statistics.count_long}."]
 }
 [@@ocaml.doc
   "Provides statistics for each data field imported into to an Amazon Forecast dataset with the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html}CreateDatasetImportJob} \
-   operation.\n"]
+   {{: https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html \
+   }CreateDatasetImportJob} operation."]
 
 type nonrec state = Deleted [@ocaml.doc ""] | Active [@ocaml.doc ""] [@@ocaml.doc ""]
 
@@ -1053,19 +713,19 @@ type nonrec scaling_type =
 
 type nonrec resume_resource_request = {
   resource_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to resume.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to resume."]
 }
 [@@ocaml.doc ""]
 
 type nonrec resource_already_exists_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "There is already a resource with this name. Try again with a different name.\n"]
+[@@ocaml.doc "There is already a resource with this name. Try again with a different name."]
 
 type nonrec reference_predictor_summary = {
-  state : state option; [@ocaml.doc "Whether the reference predictor is [Active] or [Deleted].\n"]
-  arn : arn option; [@ocaml.doc "The ARN of the reference predictor.\n"]
+  state : state option; [@ocaml.doc "Whether the reference predictor is [Active] or [Deleted]."]
+  arn : arn option; [@ocaml.doc "The ARN of the reference predictor."]
 }
 [@@ocaml.doc
-  "Provides a summary of the reference predictor used when retraining or upgrading a predictor.\n"]
+  "Provides a summary of the reference predictor used when retraining or upgrading a predictor."]
 
 type nonrec boolean_ = bool [@@ocaml.doc ""]
 
@@ -1073,64 +733,39 @@ type nonrec predictor_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the model training task was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-predictor_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the model training task was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the predictor. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the predictor must be [ACTIVE] before you can use the predictor to \
-         create a forecast.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [CREATE_STOPPING], \
+         [CREATE_STOPPED]}}\n\
+        \  The {!type-predictor_summary.status} of the predictor must be [ACTIVE] before you can \
+         use the predictor to create a forecast."]
   reference_predictor_summary : reference_predictor_summary option;
       [@ocaml.doc
-        "A summary of the reference predictor used if the predictor was retrained or upgraded.\n"]
+        "A summary of the reference predictor used if the predictor was retrained or upgraded."]
   is_auto_predictor : boolean_ option;
-      [@ocaml.doc "Whether AutoPredictor was used to create the predictor.\n"]
+      [@ocaml.doc "Whether AutoPredictor was used to create the predictor."]
   dataset_group_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the dataset group that contains the data used to train \
-         the predictor.\n"]
-  predictor_name : name option; [@ocaml.doc "The name of the predictor.\n"]
-  predictor_arn : arn option; [@ocaml.doc "The ARN of the predictor.\n"]
+         the predictor."]
+  predictor_name : name option; [@ocaml.doc "The name of the predictor."]
+  predictor_arn : arn option; [@ocaml.doc "The ARN of the predictor."]
 }
 [@@ocaml.doc
   "Provides a summary of the predictor properties that are used in the [ListPredictors] operation. \
    To get the complete set of properties, call the [DescribePredictor] operation, and provide the \
-   listed [PredictorArn].\n"]
+   listed {!type-predictor_summary.predictor_arn}."]
 
 type nonrec predictors = predictor_summary list [@@ocaml.doc ""]
 
@@ -1139,41 +774,41 @@ type nonrec evaluation_state = string [@@ocaml.doc ""]
 type nonrec detail = string [@@ocaml.doc ""]
 
 type nonrec predictor_event = {
-  datetime : timestamp option; [@ocaml.doc "The timestamp for when the event occurred.\n"]
+  datetime : timestamp option; [@ocaml.doc "The timestamp for when the event occurred."]
   detail : detail option;
       [@ocaml.doc
         "The type of event. For example, [Retrain]. A retraining event denotes the timepoint when \
-         a predictor was retrained. Any monitor results from before the [Datetime] are from the \
-         previous predictor. Any new metrics are for the newly retrained predictor.\n"]
+         a predictor was retrained. Any monitor results from before the \
+         {!type-predictor_event.datetime} are from the previous predictor. Any new metrics are for \
+         the newly retrained predictor."]
 }
-[@@ocaml.doc "Provides details about a predictor event, such as a retraining.\n"]
+[@@ocaml.doc "Provides details about a predictor event, such as a retraining."]
 
 type nonrec monitor_data_source = {
   predictor_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor resource you are monitoring.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor resource you are monitoring."]
   forecast_arn : arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the forecast the monitor used during the evaluation.\n"]
+        "The Amazon Resource Name (ARN) of the forecast the monitor used during the evaluation."]
   dataset_import_job_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the dataset import job used to import the data that \
-         initiated the monitor evaluation.\n"]
+         initiated the monitor evaluation."]
 }
-[@@ocaml.doc "The source of the data the monitor used during the evaluation.\n"]
+[@@ocaml.doc "The source of the data the monitor used during the evaluation."]
 
 type nonrec metric_name = string [@@ocaml.doc ""]
 
 type nonrec metric_result = {
-  metric_value : double option; [@ocaml.doc "The value for the metric.\n"]
-  metric_name : metric_name option; [@ocaml.doc "The name of the metric.\n"]
+  metric_value : double option; [@ocaml.doc "The value for the metric."]
+  metric_name : metric_name option; [@ocaml.doc "The name of the metric."]
 }
 [@@ocaml.doc
   "An individual metric Forecast calculated when monitoring predictor usage. You can compare the \
-   value for this metric to the metric's value in the [Baseline] to see how your predictor's \
+   value for this metric to the metric's value in the {!type-baseline} to see how your predictor's \
    performance is changing.\n\n\
-  \ For more information about metrics generated by Forecast see \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/metrics.html}Evaluating Predictor Accuracy} \n\
-  \ "]
+  \ For more information about metrics generated by Forecast see {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/metrics.html }Evaluating Predictor Accuracy}"]
 
 type nonrec metric_results = metric_result list [@@ocaml.doc ""]
 
@@ -1182,34 +817,33 @@ type nonrec message = string [@@ocaml.doc ""]
 type nonrec predictor_monitor_evaluation = {
   message : message option;
       [@ocaml.doc
-        "Information about any errors that may have occurred during the monitor evaluation.\n"]
+        "Information about any errors that may have occurred during the monitor evaluation."]
   num_items_evaluated : long option;
-      [@ocaml.doc "The number of items considered during the evaluation.\n"]
+      [@ocaml.doc "The number of items considered during the evaluation."]
   metric_results : metric_results option;
       [@ocaml.doc
         "A list of metrics Forecast calculated when monitoring a predictor. You can compare the \
-         value for each metric in the list to the metric's value in the [Baseline] to see how your \
-         predictor's performance is changing.\n"]
+         value for each metric in the list to the metric's value in the {!type-baseline} to see \
+         how your predictor's performance is changing."]
   monitor_data_source : monitor_data_source option;
-      [@ocaml.doc "The source of the data the monitor resource used during the evaluation.\n"]
+      [@ocaml.doc "The source of the data the monitor resource used during the evaluation."]
   predictor_event : predictor_event option;
-      [@ocaml.doc "Provides details about a predictor event, such as a retraining.\n"]
+      [@ocaml.doc "Provides details about a predictor event, such as a retraining."]
   window_end_datetime : timestamp option;
       [@ocaml.doc
-        "The timestamp that indicates the end of the window that is used for monitor evaluation.\n"]
+        "The timestamp that indicates the end of the window that is used for monitor evaluation."]
   window_start_datetime : timestamp option;
       [@ocaml.doc
-        "The timestamp that indicates the start of the window that is used for monitor evaluation.\n"]
+        "The timestamp that indicates the start of the window that is used for monitor evaluation."]
   evaluation_state : evaluation_state option;
-      [@ocaml.doc
-        "The status of the monitor evaluation. The state can be [SUCCESS] or [FAILURE].\n"]
+      [@ocaml.doc "The status of the monitor evaluation. The state can be [SUCCESS] or [FAILURE]."]
   evaluation_time : timestamp option;
-      [@ocaml.doc "The timestamp that indicates when the monitor evaluation was started. \n"]
-  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource.\n"]
+      [@ocaml.doc "The timestamp that indicates when the monitor evaluation was started."]
+  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource."]
   resource_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to monitor.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to monitor."]
 }
-[@@ocaml.doc "Describes the results of a monitor evaluation.\n"]
+[@@ocaml.doc "Describes the results of a monitor evaluation."]
 
 type nonrec predictor_monitor_evaluations = predictor_monitor_evaluation list [@@ocaml.doc ""]
 
@@ -1217,10 +851,10 @@ type nonrec predictor_execution = {
   test_windows : test_window_details option;
       [@ocaml.doc
         "An array of test windows used to evaluate the algorithm. The [NumberOfBacktestWindows] \
-         from the object determines the number of windows in the array.\n"]
-  algorithm_arn : arn option; [@ocaml.doc "The ARN of the algorithm used to test the predictor.\n"]
+         from the object determines the number of windows in the array."]
+  algorithm_arn : arn option; [@ocaml.doc "The ARN of the algorithm used to test the predictor."]
 }
-[@@ocaml.doc "The algorithm used to perform a backtest and the status of those tests.\n"]
+[@@ocaml.doc "The algorithm used to perform a backtest and the status of those tests."]
 
 type nonrec predictor_executions = predictor_execution list [@@ocaml.doc ""]
 
@@ -1229,114 +863,90 @@ type nonrec predictor_execution_details = {
       [@ocaml.doc
         "An array of the backtests performed to evaluate the accuracy of the predictor against a \
          particular algorithm. The [NumberOfBacktestWindows] from the object determines the number \
-         of windows in the array.\n"]
+         of windows in the array."]
 }
 [@@ocaml.doc
   "Contains details on the backtests performed to evaluate the accuracy of the predictor. The \
    tests are returned in descending order of accuracy, with the most accurate backtest appearing \
-   first. You specify the number of backtests to perform when you call the operation.\n"]
+   first. You specify the number of backtests to perform when you call the operation."]
 
 type nonrec evaluation_result = {
   test_windows : test_windows option;
       [@ocaml.doc
         "The array of test windows used for evaluating the algorithm. The \
-         [NumberOfBacktestWindows] from the [EvaluationParameters] object determines the number of \
-         windows in the array.\n"]
+         [NumberOfBacktestWindows] from the {!type-evaluation_parameters} object determines the \
+         number of windows in the array."]
   algorithm_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the algorithm that was evaluated.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the algorithm that was evaluated."]
 }
 [@@ocaml.doc
-  "The results of evaluating an algorithm. Returned as part of the [GetAccuracyMetrics] response.\n"]
+  "The results of evaluating an algorithm. Returned as part of the [GetAccuracyMetrics] response."]
 
 type nonrec predictor_evaluation_results = evaluation_result list [@@ocaml.doc ""]
 
 type nonrec baseline_metric = {
-  value : double option; [@ocaml.doc "The value for the metric.\n"]
-  name : name option; [@ocaml.doc "The name of the metric.\n"]
+  value : double option; [@ocaml.doc "The value for the metric."]
+  name : name option; [@ocaml.doc "The name of the metric."]
 }
 [@@ocaml.doc
-  "An individual metric that you can use for comparison as you evaluate your monitoring results.\n"]
+  "An individual metric that you can use for comparison as you evaluate your monitoring results."]
 
 type nonrec baseline_metrics = baseline_metric list [@@ocaml.doc ""]
 
 type nonrec predictor_baseline = {
   baseline_metrics : baseline_metrics option;
       [@ocaml.doc
-        "The initial {{:https://docs.aws.amazon.com/forecast/latest/dg/metrics.html}accuracy \
+        "The initial {{: https://docs.aws.amazon.com/forecast/latest/dg/metrics.html }accuracy \
          metrics} for the predictor. Use these metrics as a baseline for comparison purposes as \
-         you use your predictor and the metrics change.\n"]
+         you use your predictor and the metrics change."]
 }
 [@@ocaml.doc
   "Metrics you can use as a baseline for comparison purposes. Use these metrics when you interpret \
-   monitoring results for an auto predictor.\n"]
+   monitoring results for an auto predictor."]
 
 type nonrec predictor_backtest_export_job_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-predictor_backtest_export_job_summary.creation_time}.} {- [CREATE_IN_PROGRESS] - \
+         The current timestamp.} {- [CREATE_STOPPING] - The current timestamp.} {- \
+         [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - When the job \
+         finished or failed.}}"]
   creation_time : timestamp option;
-      [@ocaml.doc "When the predictor backtest export job was created.\n"]
+      [@ocaml.doc "When the predictor backtest export job was created."]
   message : error_message option;
-      [@ocaml.doc
-        "Information about any errors that may have occurred during the backtest export.\n"]
+      [@ocaml.doc "Information about any errors that may have occurred during the backtest export."]
   status : status option;
       [@ocaml.doc
         "The status of the predictor backtest export job. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   destination : data_destination option; [@ocaml.doc ""]
   predictor_backtest_export_job_name : name option;
-      [@ocaml.doc "The name of the predictor backtest export job.\n"]
+      [@ocaml.doc "The name of the predictor backtest export job."]
   predictor_backtest_export_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job."]
 }
 [@@ocaml.doc
   "Provides a summary of the predictor backtest export job properties used in the \
    [ListPredictorBacktestExportJobs] operation. To get a complete set of properties, call the \
    [DescribePredictorBacktestExportJob] operation, and provide the listed \
-   [PredictorBacktestExportJobArn].\n"]
+   {!type-predictor_backtest_export_job_summary.predictor_backtest_export_job_arn}."]
 
 type nonrec predictor_backtest_export_jobs = predictor_backtest_export_job_summary list
 [@@ocaml.doc ""]
 
 type nonrec categorical_parameter_range = {
-  values : values; [@ocaml.doc "A list of the tunable categories for the hyperparameter.\n"]
-  name : name; [@ocaml.doc "The name of the categorical hyperparameter to tune.\n"]
+  values : values; [@ocaml.doc "A list of the tunable categories for the hyperparameter."]
+  name : name; [@ocaml.doc "The name of the categorical hyperparameter to tune."]
 }
 [@@ocaml.doc
   "Specifies a categorical hyperparameter and it's range of tunable values. This object is part of \
-   the [ParameterRanges] object.\n"]
+   the {!type-parameter_ranges} object."]
 
 type nonrec categorical_parameter_ranges = categorical_parameter_range list [@@ocaml.doc ""]
 
@@ -1345,36 +955,26 @@ type nonrec continuous_parameter_range = {
       [@ocaml.doc
         "The scale that hyperparameter tuning uses to search the hyperparameter range. Valid \
          values:\n\n\
-        \  Auto  Amazon Forecast hyperparameter tuning chooses the best scale for the \
-         hyperparameter.\n\
-        \        \n\
-        \          Linear  Hyperparameter tuning searches the values in the hyperparameter range \
-         by using a linear scale.\n\
-        \                  \n\
-        \                    Logarithmic  Hyperparameter tuning searches the values in the \
-         hyperparameter range by using a logarithmic scale.\n\
-        \                                 \n\
-        \                                  Logarithmic scaling works only for ranges that have \
-         values greater than 0.\n\
-        \                                  \n\
-        \                                    ReverseLogarithmic  hyperparameter tuning searches \
-         the values in the hyperparameter range by using a reverse logarithmic scale.\n\
-        \                                                        \n\
-        \                                                         Reverse logarithmic scaling \
-         works only for ranges that are entirely within the range 0 <= x < 1.0.\n\
-        \                                                         \n\
-        \                                                            For information about \
-         choosing a hyperparameter scale, see \
-         {{:http://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html#scaling-type}Hyperparameter \
-         Scaling}. One of the following values:\n\
-        \                                                            "]
-  min_value : double; [@ocaml.doc "The minimum tunable value of the hyperparameter.\n"]
-  max_value : double; [@ocaml.doc "The maximum tunable value of the hyperparameter.\n"]
-  name : name; [@ocaml.doc "The name of the hyperparameter to tune.\n"]
+        \ \n\
+         {ul {- {b Auto} Amazon Forecast hyperparameter tuning chooses the best scale for the \
+         hyperparameter.} {- {b Linear} Hyperparameter tuning searches the values in the \
+         hyperparameter range by using a linear scale.} {- {b Logarithmic} Hyperparameter tuning \
+         searches the values in the hyperparameter range by using a logarithmic scale.\n\n\
+        \ Logarithmic scaling works only for ranges that have values greater than 0.} {- {b \
+         ReverseLogarithmic} hyperparameter tuning searches the values in the hyperparameter range \
+         by using a reverse logarithmic scale.\n\n\
+        \ Reverse logarithmic scaling works only for ranges that are entirely within the range 0 \
+         <= x < 1.0.}}\n\
+        \ For information about choosing a hyperparameter scale, see {{: \
+         http://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html#scaling-type \
+         }Hyperparameter Scaling}. One of the following values:"]
+  min_value : double; [@ocaml.doc "The minimum tunable value of the hyperparameter."]
+  max_value : double; [@ocaml.doc "The maximum tunable value of the hyperparameter."]
+  name : name; [@ocaml.doc "The name of the hyperparameter to tune."]
 }
 [@@ocaml.doc
   "Specifies a continuous hyperparameter and it's range of tunable values. This object is part of \
-   the [ParameterRanges] object.\n"]
+   the {!type-parameter_ranges} object."]
 
 type nonrec continuous_parameter_ranges = continuous_parameter_range list [@@ocaml.doc ""]
 
@@ -1383,52 +983,41 @@ type nonrec integer_parameter_range = {
       [@ocaml.doc
         "The scale that hyperparameter tuning uses to search the hyperparameter range. Valid \
          values:\n\n\
-        \  Auto  Amazon Forecast hyperparameter tuning chooses the best scale for the \
-         hyperparameter.\n\
-        \        \n\
-        \          Linear  Hyperparameter tuning searches the values in the hyperparameter range \
-         by using a linear scale.\n\
-        \                  \n\
-        \                    Logarithmic  Hyperparameter tuning searches the values in the \
-         hyperparameter range by using a logarithmic scale.\n\
-        \                                 \n\
-        \                                  Logarithmic scaling works only for ranges that have \
-         values greater than 0.\n\
-        \                                  \n\
-        \                                    ReverseLogarithmic  Not supported for \
-         [IntegerParameterRange].\n\
-        \                                                        \n\
-        \                                                         Reverse logarithmic scaling \
-         works only for ranges that are entirely within the range 0 <= x < 1.0.\n\
-        \                                                         \n\
-        \                                                            For information about \
-         choosing a hyperparameter scale, see \
-         {{:http://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html#scaling-type}Hyperparameter \
-         Scaling}. One of the following values:\n\
-        \                                                            "]
-  min_value : integer; [@ocaml.doc "The minimum tunable value of the hyperparameter.\n"]
-  max_value : integer; [@ocaml.doc "The maximum tunable value of the hyperparameter.\n"]
-  name : name; [@ocaml.doc "The name of the hyperparameter to tune.\n"]
+        \ \n\
+         {ul {- {b Auto} Amazon Forecast hyperparameter tuning chooses the best scale for the \
+         hyperparameter.} {- {b Linear} Hyperparameter tuning searches the values in the \
+         hyperparameter range by using a linear scale.} {- {b Logarithmic} Hyperparameter tuning \
+         searches the values in the hyperparameter range by using a logarithmic scale.\n\n\
+        \ Logarithmic scaling works only for ranges that have values greater than 0.} {- {b \
+         ReverseLogarithmic} Not supported for {!type-integer_parameter_range}.\n\n\
+        \ Reverse logarithmic scaling works only for ranges that are entirely within the range 0 \
+         <= x < 1.0.}}\n\
+        \ For information about choosing a hyperparameter scale, see {{: \
+         http://docs.aws.amazon.com/sagemaker/latest/dg/automatic-model-tuning-define-ranges.html#scaling-type \
+         }Hyperparameter Scaling}. One of the following values:"]
+  min_value : integer; [@ocaml.doc "The minimum tunable value of the hyperparameter."]
+  max_value : integer; [@ocaml.doc "The maximum tunable value of the hyperparameter."]
+  name : name; [@ocaml.doc "The name of the hyperparameter to tune."]
 }
 [@@ocaml.doc
   "Specifies an integer hyperparameter and it's range of tunable values. This object is part of \
-   the [ParameterRanges] object.\n"]
+   the {!type-parameter_ranges} object."]
 
 type nonrec integer_parameter_ranges = integer_parameter_range list [@@ocaml.doc ""]
 
 type nonrec parameter_ranges = {
   integer_parameter_ranges : integer_parameter_ranges option;
-      [@ocaml.doc "Specifies the tunable range for each integer hyperparameter.\n"]
+      [@ocaml.doc "Specifies the tunable range for each integer hyperparameter."]
   continuous_parameter_ranges : continuous_parameter_ranges option;
-      [@ocaml.doc "Specifies the tunable range for each continuous hyperparameter.\n"]
+      [@ocaml.doc "Specifies the tunable range for each continuous hyperparameter."]
   categorical_parameter_ranges : categorical_parameter_ranges option;
-      [@ocaml.doc "Specifies the tunable range for each categorical hyperparameter.\n"]
+      [@ocaml.doc "Specifies the tunable range for each categorical hyperparameter."]
 }
 [@@ocaml.doc
   "Specifies the categorical, continuous, and integer hyperparameters, and their ranges of tunable \
    values. The range of tunable values determines which values that a hyperparameter tuning job \
    can choose for the specified hyperparameter. This object is part of the \
-   [HyperParameterTuningJobConfig] object.\n"]
+   {!type-hyper_parameter_tuning_job_config} object."]
 
 type nonrec optimization_metric =
   | MAPE [@ocaml.doc ""]
@@ -1445,52 +1034,27 @@ type nonrec monitor_summary = {
       [@ocaml.doc
         "The last time the monitor resource was modified. The timestamp depends on the status of \
          the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [STOPPED] - When the resource stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the monitor creation finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the monitor resource was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-monitor_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [STOPPED] - When the resource stopped.} \
+         {- [ACTIVE] or [CREATE_FAILED] - When the monitor creation finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the monitor resource was created."]
   status : status option;
       [@ocaml.doc
         "The status of the monitor. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE_STOPPING], [ACTIVE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [UPDATE_IN_PROGRESS] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [ACTIVE_STOPPING], [ACTIVE_STOPPED]} {- [UPDATE_IN_PROGRESS]} {- \
+         [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- [DELETE_PENDING], \
+         [DELETE_IN_PROGRESS], [DELETE_FAILED]}}"]
   resource_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor being monitored.\n"]
-  monitor_name : name option; [@ocaml.doc "The name of the monitor resource.\n"]
-  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor being monitored."]
+  monitor_name : name option; [@ocaml.doc "The name of the monitor resource."]
+  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource."]
 }
 [@@ocaml.doc
   "Provides a summary of the monitor properties used in the [ListMonitors] operation. To get a \
    complete set of properties, call the [DescribeMonitor] operation, and provide the listed \
-   [MonitorArn].\n"]
+   {!type-monitor_summary.monitor_arn}."]
 
 type nonrec monitors = monitor_summary list [@@ocaml.doc ""]
 
@@ -1498,32 +1062,18 @@ type nonrec monitor_info = {
   status : status option;
       [@ocaml.doc
         "The status of the monitor. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE_STOPPING], [ACTIVE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [UPDATE_IN_PROGRESS] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource.\n"]
+        \ \n\
+         {ul {- [ACTIVE]} {- [ACTIVE_STOPPING], [ACTIVE_STOPPED]} {- [UPDATE_IN_PROGRESS]} {- \
+         [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- [DELETE_PENDING], \
+         [DELETE_IN_PROGRESS], [DELETE_FAILED]}}"]
+  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource."]
 }
-[@@ocaml.doc "Provides information about the monitor resource.\n"]
+[@@ocaml.doc "Provides information about the monitor resource."]
 
 type nonrec monitor_config = {
-  monitor_name : name; [@ocaml.doc "The name of the monitor resource.\n"]
+  monitor_name : name; [@ocaml.doc "The name of the monitor resource."]
 }
-[@@ocaml.doc "The configuration details for the predictor monitor.\n"]
+[@@ocaml.doc "The configuration details for the predictor monitor."]
 
 type nonrec max_results = int [@@ocaml.doc ""]
 
@@ -1534,11 +1084,13 @@ type nonrec local_date_time = string [@@ocaml.doc ""]
 type nonrec list_what_if_forecasts_response = {
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next\226\128\168 request. \
-         Tokens expire after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_what_if_forecasts_response.next_token}. To retrieve the next set of results, \
+         use the token in the next\226\128\168 request. Tokens expire after 24 hours."]
   what_if_forecasts : what_if_forecasts option;
-      [@ocaml.doc "An array of [WhatIfForecasts] objects that describe the matched forecasts.\n"]
+      [@ocaml.doc
+        "An array of {!type-list_what_if_forecasts_response.what_if_forecasts} objects that \
+         describe the matched forecasts."]
 }
 [@@ocaml.doc ""]
 
@@ -1548,15 +1100,15 @@ type nonrec filter = {
   condition : filter_condition_string;
       [@ocaml.doc
         "The condition to apply. To include the objects that match the statement, specify [IS]. To \
-         exclude matching objects, specify [IS_NOT].\n"]
-  value : arn; [@ocaml.doc "The value to match.\n"]
-  key : string_; [@ocaml.doc "The name of the parameter to filter on.\n"]
+         exclude matching objects, specify [IS_NOT]."]
+  value : arn; [@ocaml.doc "The value to match."]
+  key : string_; [@ocaml.doc "The name of the parameter to filter on."]
 }
 [@@ocaml.doc
   "Describes a filter for choosing a subset of objects. Each filter consists of a condition and a \
    match statement. The condition is either [IS] or [IS_NOT], which specifies whether to include \
    or exclude the objects that match the statement, respectively. The match statement consists of \
-   a key and a value.\n"]
+   a key and a value."]
 
 type nonrec filters = filter list [@@ocaml.doc ""]
 
@@ -1567,52 +1119,38 @@ type nonrec list_what_if_forecasts_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          what-if forecast export jobs that match the statement from the list, respectively. The \
          match statement consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the forecast export jobs that match the statement, specify [IS]. To exclude \
-         matching forecast export jobs, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [WhatIfForecastArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all jobs that export a forecast named {i \
-         electricityWhatIfForecast}, specify the following filter:\n\
-        \   \n\
-        \     \n\
-        \    {[\n\
-        \    \"Filters\": \\[ \\{ \"Condition\": \"IS\", \"Key\": \"WhatIfForecastArn\", \
-         \"Value\": \"arn:aws:forecast:us-west-2::forecast/electricityWhatIfForecast\" \\} \\]\n\
-        \    ]}\n\
-        \     \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         matching forecast export jobs, specify [IS_NOT].} {- [Key] - The name of the parameter to \
+         filter on. Valid values are [WhatIfForecastArn] and {!type-status}.} {- {!type-value} - \
+         The value to match.}}\n\
+        \ For example, to list all jobs that export a forecast named {i \
+         electricityWhatIfForecast}, specify the following filter:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"WhatIfForecastArn\", \"Value\": \
+         \"arn:aws:forecast:us-west-2::forecast/electricityWhatIfForecast\" } \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next\226\128\168 request. \
-         Tokens expire after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_what_if_forecasts_request.next_token}. To retrieve the next set of results, \
+         use the token in the next\226\128\168 request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
 type nonrec invalid_next_token_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The token is not valid. Tokens expire after 24 hours.\n"]
+[@@ocaml.doc "The token is not valid. Tokens expire after 24 hours."]
 
 type nonrec list_what_if_forecast_exports_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Forecast returns this token. To retrieve the next set of \
-         results, use the token in the next request.\n"]
+         results, use the token in the next request."]
   what_if_forecast_exports : what_if_forecast_exports option;
       [@ocaml.doc
-        "An array of [WhatIfForecastExports] objects that describe the matched forecast exports.\n"]
+        "An array of {!type-list_what_if_forecast_exports_response.what_if_forecast_exports} \
+         objects that describe the matched forecast exports."]
 }
 [@@ocaml.doc ""]
 
@@ -1623,38 +1161,23 @@ type nonrec list_what_if_forecast_exports_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          what-if forecast export jobs that match the statement from the list, respectively. The \
          match statement consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the forecast export jobs that match the statement, specify [IS]. To exclude \
-         matching forecast export jobs, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [WhatIfForecastExportArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all jobs that export a forecast named {i electricityWIFExport}, \
-         specify the following filter:\n\
-        \   \n\
-        \     \n\
-        \    {[\n\
-        \    \"Filters\": \\[ \\{ \"Condition\": \"IS\", \"Key\": \"WhatIfForecastExportArn\", \
-         \"Value\": \"arn:aws:forecast:us-west-2::forecast/electricityWIFExport\" \\} \\]\n\
-        \    ]}\n\
-        \     \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         matching forecast export jobs, specify [IS_NOT].} {- [Key] - The name of the parameter to \
+         filter on. Valid values are [WhatIfForecastExportArn] and {!type-status}.} {- \
+         {!type-value} - The value to match.}}\n\
+        \ For example, to list all jobs that export a forecast named {i electricityWIFExport}, \
+         specify the following filter:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"WhatIfForecastExportArn\", \
+         \"Value\": \"arn:aws:forecast:us-west-2::forecast/electricityWIFExport\" } \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next\226\128\168 request. \
-         Tokens expire after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_what_if_forecast_exports_request.next_token}. To retrieve the next set of \
+         results, use the token in the next\226\128\168 request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1662,10 +1185,10 @@ type nonrec list_what_if_analyses_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Forecast returns this token. To retrieve the next set of \
-         results, use the token in the next request.\n"]
+         results, use the token in the next request."]
   what_if_analyses : what_if_analyses option;
       [@ocaml.doc
-        "An array of [WhatIfAnalysisSummary] objects that describe the matched analyses.\n"]
+        "An array of {!type-what_if_analysis_summary} objects that describe the matched analyses."]
 }
 [@@ocaml.doc ""]
 
@@ -1676,50 +1199,35 @@ type nonrec list_what_if_analyses_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          what-if analysis jobs that match the statement from the list, respectively. The match \
          statement consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the what-if analysis jobs that match the statement, specify [IS]. To exclude \
-         matching what-if analysis jobs, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [WhatIfAnalysisArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all jobs that export a forecast named {i electricityWhatIf}, \
-         specify the following filter:\n\
-        \   \n\
-        \     \n\
-        \    {[\n\
-        \    \"Filters\": \\[ \\{ \"Condition\": \"IS\", \"Key\": \"WhatIfAnalysisArn\", \
-         \"Value\": \"arn:aws:forecast:us-west-2::forecast/electricityWhatIf\" \\} \\]\n\
-        \    ]}\n\
-        \     \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         matching what-if analysis jobs, specify [IS_NOT].} {- [Key] - The name of the parameter \
+         to filter on. Valid values are [WhatIfAnalysisArn] and {!type-status}.} {- {!type-value} \
+         - The value to match.}}\n\
+        \ For example, to list all jobs that export a forecast named {i electricityWhatIf}, \
+         specify the following filter:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"WhatIfAnalysisArn\", \"Value\": \
+         \"arn:aws:forecast:us-west-2::forecast/electricityWhatIf\" } \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_what_if_analyses_request.next_token}. To retrieve the next set of results, \
+         use the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_response = {
-  tags : tags option; [@ocaml.doc "The tags for the resource.\n"]
+  tags : tags option; [@ocaml.doc "The tags for the resource."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_request = {
   resource_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags. \n"]
+        "The Amazon Resource Name (ARN) that identifies the resource for which to list the tags."]
 }
 [@@ocaml.doc ""]
 
@@ -1727,9 +1235,9 @@ type nonrec list_predictors_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   predictors : predictors option;
-      [@ocaml.doc "An array of objects that summarize each predictor's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each predictor's properties."]
 }
 [@@ocaml.doc ""]
 
@@ -1740,34 +1248,21 @@ type nonrec list_predictors_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          predictors that match the statement from the list, respectively. The match statement \
          consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the predictors that match the statement, specify [IS]. To exclude matching \
-         predictors, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [DatasetGroupArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all predictors whose status is ACTIVE, you would specify:\n\
-        \   \n\
-        \     [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \
-         \"ACTIVE\" }\n\
-        \      \\]] \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         predictors, specify [IS_NOT].} {- [Key] - The name of the parameter to filter on. Valid \
+         values are [DatasetGroupArn] and {!type-status}.} {- {!type-value} - The value to match.}}\n\
+        \ For example, to list all predictors whose status is ACTIVE, you would specify:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \"ACTIVE\" } \
+         \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_predictors_request.next_token}. To retrieve the next set of results, use the \
+         token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1775,10 +1270,10 @@ type nonrec list_predictor_backtest_export_jobs_response = {
   next_token : next_token option;
       [@ocaml.doc
         "Returns this token if the response is truncated. To retrieve the next set of results, use \
-         the token in the next request.\n"]
+         the token in the next request."]
   predictor_backtest_export_jobs : predictor_backtest_export_jobs option;
       [@ocaml.doc
-        "An array of objects that summarize the properties of each predictor backtest export job.\n"]
+        "An array of objects that summarize the properties of each predictor backtest export job."]
 }
 [@@ocaml.doc ""]
 
@@ -1789,29 +1284,19 @@ type nonrec list_predictor_backtest_export_jobs_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          predictor backtest export jobs that match the statement from the list. The match \
          statement consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the predictor backtest export jobs that match the statement, specify [IS]. To \
-         exclude matching predictor backtest export jobs, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [PredictorArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         exclude matching predictor backtest export jobs, specify [IS_NOT].} {- [Key] - The name \
+         of the parameter to filter on. Valid values are [PredictorArn] and {!type-status}.} {- \
+         {!type-value} - The value to match.}}"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
         "If the result of the previous request was truncated, the response includes a NextToken. \
          To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+         after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1819,9 +1304,9 @@ type nonrec list_monitors_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   monitors : monitors option;
-      [@ocaml.doc "An array of objects that summarize each monitor's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each monitor's properties."]
 }
 [@@ocaml.doc ""]
 
@@ -1832,32 +1317,21 @@ type nonrec list_monitors_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          resources that match the statement from the list. The match statement consists of a key \
          and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. The only valid value is \
-         [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all monitors who's status is ACTIVE, you would specify:\n\
-        \   \n\
-        \     [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \
-         \"ACTIVE\" } \\]] \n\
-        \    "]
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT].} \
+         {- [Key] - The name of the parameter to filter on. The only valid value is \
+         {!type-status}.} {- {!type-value} - The value to match.}}\n\
+        \ For example, to list all monitors who's status is ACTIVE, you would specify:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \"ACTIVE\" } \
+         \\]]"]
   max_results : max_results option;
-      [@ocaml.doc "The maximum number of monitors to include in the response.\n"]
+      [@ocaml.doc "The maximum number of monitors to include in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_monitors_request.next_token}. To retrieve the next set of results, use the \
+         token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1866,16 +1340,15 @@ type nonrec list_monitor_evaluations_response = {
       [@ocaml.doc
         "The monitoring results and predictor events collected by the monitor resource during \
          different windows of time.\n\n\
-        \ For information about monitoring see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring-results.html}Viewing \
-         Monitoring Results}. For more information about retrieving monitoring results see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring-results.html}Viewing \
-         Monitoring Results}.\n\
-        \ "]
+        \ For information about monitoring see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring-results.html }Viewing \
+         Monitoring Results}. For more information about retrieving monitoring results see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring-results.html }Viewing \
+         Monitoring Results}."]
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request. Tokens expire after 24 hours.\n"]
+         set of results, use the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1886,34 +1359,24 @@ type nonrec list_monitor_evaluations_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          resources that match the statement from the list. The match statement consists of a key \
          and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. The only valid value is \
-         [EvaluationState].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match. Valid values are only [SUCCESS] or [FAILURE].\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list only successful monitor evaluations, you would specify:\n\
-        \   \n\
-        \     [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"EvaluationState\", \"Value\": \
-         \"SUCCESS\" } \\]] \n\
-        \    "]
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT].} \
+         {- [Key] - The name of the parameter to filter on. The only valid value is \
+         {!type-evaluation_state}.} {- {!type-value} - The value to match. Valid values are only \
+         [SUCCESS] or [FAILURE].}}\n\
+        \ For example, to list only successful monitor evaluations, you would specify:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"EvaluationState\", \"Value\": \
+         \"SUCCESS\" } \\]]"]
   monitor_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to get results from.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to get results from."]
   max_results : max_results option;
-      [@ocaml.doc "The maximum number of monitoring results to return.\n"]
+      [@ocaml.doc "The maximum number of monitoring results to return."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_monitor_evaluations_request.next_token}. To retrieve the next set of results, \
+         use the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -1921,63 +1384,38 @@ type nonrec forecast_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the forecast creation task was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-forecast_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the forecast creation task was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the forecast. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the forecast must be [ACTIVE] before you can query or export the \
-         forecast.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-forecast_summary.status} of the forecast must be [ACTIVE] before you can \
+         query or export the forecast."]
   dataset_group_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the dataset group that provided the data used to train \
-         the predictor.\n"]
+         the predictor."]
   created_using_auto_predictor : boolean_ option;
-      [@ocaml.doc "Whether the Forecast was created from an AutoPredictor.\n"]
+      [@ocaml.doc "Whether the Forecast was created from an AutoPredictor."]
   predictor_arn : string_ option;
-      [@ocaml.doc "The ARN of the predictor used to generate the forecast.\n"]
-  forecast_name : name option; [@ocaml.doc "The name of the forecast.\n"]
-  forecast_arn : arn option; [@ocaml.doc "The ARN of the forecast.\n"]
+      [@ocaml.doc "The ARN of the predictor used to generate the forecast."]
+  forecast_name : name option; [@ocaml.doc "The name of the forecast."]
+  forecast_arn : arn option; [@ocaml.doc "The ARN of the forecast."]
 }
 [@@ocaml.doc
   "Provides a summary of the forecast properties used in the [ListForecasts] operation. To get the \
    complete set of properties, call the [DescribeForecast] operation, and provide the \
-   [ForecastArn] that is listed in the summary.\n"]
+   {!type-forecast_summary.forecast_arn} that is listed in the summary."]
 
 type nonrec forecasts = forecast_summary list [@@ocaml.doc ""]
 
@@ -1985,9 +1423,9 @@ type nonrec list_forecasts_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   forecasts : forecasts option;
-      [@ocaml.doc "An array of objects that summarize each forecast's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each forecast's properties."]
 }
 [@@ocaml.doc ""]
 
@@ -1998,34 +1436,22 @@ type nonrec list_forecasts_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          forecasts that match the statement from the list, respectively. The match statement \
          consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the forecasts that match the statement, specify [IS]. To exclude matching \
-         forecasts, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [DatasetGroupArn], [PredictorArn], and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all forecasts whose status is not ACTIVE, you would specify:\n\
-        \   \n\
-        \     [\"Filters\": \\[ { \"Condition\": \"IS_NOT\", \"Key\": \"Status\", \"Value\": \
-         \"ACTIVE\" }\n\
-        \      \\]] \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         forecasts, specify [IS_NOT].} {- [Key] - The name of the parameter to filter on. Valid \
+         values are [DatasetGroupArn], [PredictorArn], and {!type-status}.} {- {!type-value} - The \
+         value to match.}}\n\
+        \ For example, to list all forecasts whose status is not ACTIVE, you would specify:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS_NOT\", \"Key\": \"Status\", \"Value\": \
+         \"ACTIVE\" } \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_forecasts_request.next_token}. To retrieve the next set of results, use the \
+         token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -2033,60 +1459,35 @@ type nonrec forecast_export_job_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the forecast export job was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-forecast_export_job_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the forecast export job was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the forecast export job. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the forecast export job must be [ACTIVE] before you can access the \
-         forecast in your S3 bucket.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-forecast_export_job_summary.status} of the forecast export job must be \
+         [ACTIVE] before you can access the forecast in your S3 bucket."]
   destination : data_destination option;
       [@ocaml.doc
         "The path to the Amazon Simple Storage Service (Amazon S3) bucket where the forecast is \
-         exported.\n"]
-  forecast_export_job_name : name option; [@ocaml.doc "The name of the forecast export job.\n"]
+         exported."]
+  forecast_export_job_name : name option; [@ocaml.doc "The name of the forecast export job."]
   forecast_export_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job."]
 }
 [@@ocaml.doc
   "Provides a summary of the forecast export job properties used in the [ListForecastExportJobs] \
    operation. To get the complete set of properties, call the [DescribeForecastExportJob] \
-   operation, and provide the listed [ForecastExportJobArn].\n"]
+   operation, and provide the listed {!type-forecast_export_job_summary.forecast_export_job_arn}."]
 
 type nonrec forecast_export_jobs = forecast_export_job_summary list [@@ocaml.doc ""]
 
@@ -2094,9 +1495,9 @@ type nonrec list_forecast_export_jobs_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   forecast_export_jobs : forecast_export_jobs option;
-      [@ocaml.doc "An array of objects that summarize each export job's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each export job's properties."]
 }
 [@@ocaml.doc ""]
 
@@ -2107,38 +1508,23 @@ type nonrec list_forecast_export_jobs_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          forecast export jobs that match the statement from the list, respectively. The match \
          statement consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the forecast export jobs that match the statement, specify [IS]. To exclude \
-         matching forecast export jobs, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [ForecastArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all jobs that export a forecast named {i electricityforecast}, \
-         specify the following filter:\n\
-        \   \n\
-        \     \n\
-        \    {[\n\
-        \    \"Filters\": \\[ \\{ \"Condition\": \"IS\", \"Key\": \"ForecastArn\", \"Value\": \
-         \"arn:aws:forecast:us-west-2::forecast/electricityforecast\" \\} \\]\n\
-        \    ]}\n\
-        \     \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         matching forecast export jobs, specify [IS_NOT].} {- [Key] - The name of the parameter to \
+         filter on. Valid values are [ForecastArn] and {!type-status}.} {- {!type-value} - The \
+         value to match.}}\n\
+        \ For example, to list all jobs that export a forecast named {i electricityforecast}, \
+         specify the following filter:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"ForecastArn\", \"Value\": \
+         \"arn:aws:forecast:us-west-2::forecast/electricityforecast\" } \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_forecast_export_jobs_request.next_token}. To retrieve the next set of \
+         results, use the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -2146,55 +1532,32 @@ type nonrec explainability_export_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the Explainability was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-explainability_export_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the Explainability was created."]
   message : error_message option;
       [@ocaml.doc
-        "Information about any errors that may have occurred during the Explainability export.\n"]
+        "Information about any errors that may have occurred during the Explainability export."]
   status : status option;
       [@ocaml.doc
         "The status of the Explainability export. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   destination : data_destination option; [@ocaml.doc ""]
-  explainability_export_name : name option; [@ocaml.doc "The name of the Explainability export\n"]
+  explainability_export_name : name option; [@ocaml.doc "The name of the Explainability export"]
   explainability_export_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export."]
 }
 [@@ocaml.doc
   "Provides a summary of the Explainability export properties used in the \
    [ListExplainabilityExports] operation. To get a complete set of properties, call the \
-   [DescribeExplainabilityExport] operation, and provide the [ExplainabilityExportArn].\n"]
+   [DescribeExplainabilityExport] operation, and provide the \
+   {!type-explainability_export_summary.explainability_export_arn}."]
 
 type nonrec explainability_exports = explainability_export_summary list [@@ocaml.doc ""]
 
@@ -2202,10 +1565,10 @@ type nonrec list_explainability_exports_response = {
   next_token : next_token option;
       [@ocaml.doc
         "Returns this token if the response is truncated. To retrieve the next set of results, use \
-         the token in the next request.\n"]
+         the token in the next request."]
   explainability_exports : explainability_exports option;
       [@ocaml.doc
-        "An array of objects that summarize the properties of each Explainability export.\n"]
+        "An array of objects that summarize the properties of each Explainability export."]
 }
 [@@ocaml.doc ""]
 
@@ -2216,27 +1579,17 @@ type nonrec list_explainability_exports_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude \
          resources that match the statement from the list. The match statement consists of a key \
          and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [ResourceArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT].} \
+         {- [Key] - The name of the parameter to filter on. Valid values are [ResourceArn] and \
+         {!type-status}.} {- {!type-value} - The value to match.}}"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
         "If the result of the previous request was truncated, the response includes a NextToken. \
          To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+         after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -2247,89 +1600,63 @@ type nonrec explainability_config = {
          create an Explainability for specific time points in your forecast horizon, use \
          [SPECIFIC].\n\n\
         \ Specify time points with the [StartDateTime] and [EndDateTime] parameters within the \
-         [CreateExplainability] operation.\n\
-        \ "]
+         [CreateExplainability] operation."]
   time_series_granularity : time_series_granularity;
       [@ocaml.doc
         "To create an Explainability for all time series in your datasets, use [ALL]. To create an \
          Explainability for specific time series in your datasets, use [SPECIFIC].\n\n\
         \ Specify time series by uploading a CSV or Parquet file to an Amazon S3 bucket and set \
-         the location within the [DataDestination] data type.\n\
-        \ "]
+         the location within the {!type-data_destination} data type."]
 }
 [@@ocaml.doc
   "The ExplainabilityConfig data type defines the number of time series and time points included \
    in [CreateExplainability].\n\n\
-  \ If you provide a predictor ARN for [ResourceArn], you must set both [TimePointGranularity] and \
-   [TimeSeriesGranularity] to \226\128\156ALL\226\128\157. When creating Predictor Explainability, \
-   Amazon Forecast considers all time series and time points.\n\
-  \ \n\
-  \  If you provide a forecast ARN for [ResourceArn], you can set [TimePointGranularity] and \
-   [TimeSeriesGranularity] to either \226\128\156ALL\226\128\157 or \
-   \226\128\156Specific\226\128\157.\n\
-  \  "]
+  \ If you provide a predictor ARN for [ResourceArn], you must set both \
+   {!type-explainability_config.time_point_granularity} and \
+   {!type-explainability_config.time_series_granularity} to \226\128\156ALL\226\128\157. When \
+   creating Predictor Explainability, Amazon Forecast considers all time series and time points.\n\n\
+  \ If you provide a forecast ARN for [ResourceArn], you can set \
+   {!type-explainability_config.time_point_granularity} and \
+   {!type-explainability_config.time_series_granularity} to either \226\128\156ALL\226\128\157 or \
+   \226\128\156Specific\226\128\157."]
 
 type nonrec explainability_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the Explainability was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-explainability_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the Explainability was created."]
   message : message option;
       [@ocaml.doc
         "Information about any errors that may have occurred during the Explainability creation \
-         process.\n"]
+         process."]
   status : status option;
       [@ocaml.doc
         "The status of the Explainability. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   explainability_config : explainability_config option;
       [@ocaml.doc
         "The configuration settings that define the granularity of time series and time points for \
-         the Explainability.\n"]
+         the Explainability."]
   resource_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Predictor or Forecast used to create the \
-         Explainability.\n"]
-  explainability_name : name option; [@ocaml.doc "The name of the Explainability.\n"]
+         Explainability."]
+  explainability_name : name option; [@ocaml.doc "The name of the Explainability."]
   explainability_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability."]
 }
 [@@ocaml.doc
   "Provides a summary of the Explainability properties used in the [ListExplainabilities] \
    operation. To get a complete set of properties, call the [DescribeExplainability] operation, \
-   and provide the listed [ExplainabilityArn].\n"]
+   and provide the listed {!type-explainability_summary.explainability_arn}."]
 
 type nonrec explainabilities = explainability_summary list [@@ocaml.doc ""]
 
@@ -2337,10 +1664,10 @@ type nonrec list_explainabilities_response = {
   next_token : next_token option;
       [@ocaml.doc
         "Returns this token if the response is truncated. To retrieve the next set of results, use \
-         the token in the next request.\n"]
+         the token in the next request."]
   explainabilities : explainabilities option;
       [@ocaml.doc
-        "An array of objects that summarize the properties of each Explainability resource.\n"]
+        "An array of objects that summarize the properties of each Explainability resource."]
 }
 [@@ocaml.doc ""]
 
@@ -2351,27 +1678,17 @@ type nonrec list_explainabilities_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          resources that match the statement from the list. The match statement consists of a key \
          and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [ResourceArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  max_results : max_results option; [@ocaml.doc "The number of items returned in the response.\n"]
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT].} \
+         {- [Key] - The name of the parameter to filter on. Valid values are [ResourceArn] and \
+         {!type-status}.} {- {!type-value} - The value to match.}}"]
+  max_results : max_results option; [@ocaml.doc "The number of items returned in the response."]
   next_token : next_token option;
       [@ocaml.doc
         "If the result of the previous request was truncated, the response includes a NextToken. \
          To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+         after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -2394,23 +1711,26 @@ type nonrec domain =
 type nonrec dataset_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
-        "When you create a dataset, [LastModificationTime] is the same as [CreationTime]. While \
-         data is being imported to the dataset, [LastModificationTime] is the current time of the \
-         [ListDatasets] call. After a \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html}CreateDatasetImportJob} \
-         operation has finished, [LastModificationTime] is when the import job completed or failed.\n"]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset was created.\n"]
-  domain : domain option; [@ocaml.doc "The domain associated with the dataset.\n"]
-  dataset_type : dataset_type option; [@ocaml.doc "The dataset type.\n"]
-  dataset_name : name option; [@ocaml.doc "The name of the dataset.\n"]
-  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset.\n"]
+        "When you create a dataset, {!type-dataset_summary.last_modification_time} is the same as \
+         {!type-dataset_summary.creation_time}. While data is being imported to the dataset, \
+         {!type-dataset_summary.last_modification_time} is the current time of the [ListDatasets] \
+         call. After a {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html \
+         }CreateDatasetImportJob} operation has finished, \
+         {!type-dataset_summary.last_modification_time} is when the import job completed or \
+         failed."]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset was created."]
+  domain : domain option; [@ocaml.doc "The domain associated with the dataset."]
+  dataset_type : dataset_type option; [@ocaml.doc "The dataset type."]
+  dataset_name : name option; [@ocaml.doc "The name of the dataset."]
+  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset."]
 }
 [@@ocaml.doc
-  "Provides a summary of the dataset properties used in the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasets.html}ListDatasets} \
-   operation. To get the complete set of properties, call the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDataset.html}DescribeDataset} \
-   operation, and provide the [DatasetArn].\n"]
+  "Provides a summary of the dataset properties used in the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasets.html }ListDatasets} operation. \
+   To get the complete set of properties, call the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDataset.html }DescribeDataset} \
+   operation, and provide the {!type-dataset_summary.dataset_arn}."]
 
 type nonrec datasets = dataset_summary list [@@ocaml.doc ""]
 
@@ -2418,19 +1738,19 @@ type nonrec list_datasets_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   datasets : datasets option;
-      [@ocaml.doc "An array of objects that summarize each dataset's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each dataset's properties."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_datasets_request = {
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_datasets_request.next_token}. To retrieve the next set of results, use the \
+         token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
@@ -2438,66 +1758,43 @@ type nonrec import_mode = INCREMENTAL [@ocaml.doc ""] | FULL [@ocaml.doc ""] [@@
 
 type nonrec dataset_import_job_summary = {
   import_mode : import_mode option;
-      [@ocaml.doc "The import mode of the dataset import job, FULL or INCREMENTAL.\n"]
+      [@ocaml.doc "The import mode of the dataset import job, FULL or INCREMENTAL."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset import job was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-dataset_import_job_summary.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset import job was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the dataset import job. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [CREATE_STOPPING], \
+         [CREATE_STOPPED]}}"]
   data_source : data_source option;
       [@ocaml.doc
         "The location of the training data to import and an Identity and Access Management (IAM) \
          role that Amazon Forecast can assume to access the data. The training data must be stored \
          in an Amazon S3 bucket.\n\n\
-        \ If encryption is used, [DataSource] includes an Key Management Service (KMS) key.\n\
-        \ "]
-  dataset_import_job_name : name option; [@ocaml.doc "The name of the dataset import job.\n"]
+        \ If encryption is used, {!type-dataset_import_job_summary.data_source} includes an Key \
+         Management Service (KMS) key."]
+  dataset_import_job_name : name option; [@ocaml.doc "The name of the dataset import job."]
   dataset_import_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job."]
 }
 [@@ocaml.doc
-  "Provides a summary of the dataset import job properties used in the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasetImportJobs.html}ListDatasetImportJobs} \
-   operation. To get the complete set of properties, call the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetImportJob.html}DescribeDatasetImportJob} \
-   operation, and provide the [DatasetImportJobArn].\n"]
+  "Provides a summary of the dataset import job properties used in the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasetImportJobs.html \
+   }ListDatasetImportJobs} operation. To get the complete set of properties, call the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetImportJob.html \
+   }DescribeDatasetImportJob} operation, and provide the \
+   {!type-dataset_import_job_summary.dataset_import_job_arn}."]
 
 type nonrec dataset_import_jobs = dataset_import_job_summary list [@@ocaml.doc ""]
 
@@ -2505,9 +1802,9 @@ type nonrec list_dataset_import_jobs_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   dataset_import_jobs : dataset_import_jobs option;
-      [@ocaml.doc "An array of objects that summarize each dataset import job's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each dataset import job's properties."]
 }
 [@@ocaml.doc ""]
 
@@ -2518,55 +1815,44 @@ type nonrec list_dataset_import_jobs_request = {
          condition is either [IS] or [IS_NOT], which specifies whether to include or exclude the \
          datasets that match the statement from the list, respectively. The match statement \
          consists of a key and a value.\n\n\
-        \  {b Filter properties} \n\
+        \  {b Filter properties} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [Condition] - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
+         {ul {- {!type-condition} - The condition to apply. Valid values are [IS] and [IS_NOT]. To \
          include the datasets that match the statement, specify [IS]. To exclude matching \
-         datasets, specify [IS_NOT].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Key] - The name of the parameter to filter on. Valid values are \
-         [DatasetArn] and [Status].\n\
-        \            \n\
-        \             }\n\
-        \        {-   [Value] - The value to match.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For example, to list all dataset import jobs whose status is ACTIVE, you specify the \
-         following filter:\n\
-        \   \n\
-        \     [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \
-         \"ACTIVE\" } \\]] \n\
-        \    "]
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+         datasets, specify [IS_NOT].} {- [Key] - The name of the parameter to filter on. Valid \
+         values are [DatasetArn] and {!type-status}.} {- {!type-value} - The value to match.}}\n\
+        \ For example, to list all dataset import jobs whose status is ACTIVE, you specify the \
+         following filter:\n\n\
+        \  [\"Filters\": \\[ { \"Condition\": \"IS\", \"Key\": \"Status\", \"Value\": \"ACTIVE\" } \
+         \\]]"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_dataset_import_jobs_request.next_token}. To retrieve the next set of results, \
+         use the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
 type nonrec dataset_group_summary = {
   last_modification_time : timestamp option;
       [@ocaml.doc
-        "When the dataset group was created or last updated from a call to the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html}UpdateDatasetGroup} \
-         operation. While the dataset group is being updated, [LastModificationTime] is the \
-         current time of the [ListDatasetGroups] call.\n"]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset group was created.\n"]
-  dataset_group_name : name option; [@ocaml.doc "The name of the dataset group.\n"]
-  dataset_group_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group.\n"]
+        "When the dataset group was created or last updated from a call to the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html \
+         }UpdateDatasetGroup} operation. While the dataset group is being updated, \
+         {!type-dataset_group_summary.last_modification_time} is the current time of the \
+         [ListDatasetGroups] call."]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset group was created."]
+  dataset_group_name : name option; [@ocaml.doc "The name of the dataset group."]
+  dataset_group_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group."]
 }
 [@@ocaml.doc
-  "Provides a summary of the dataset group properties used in the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasetGroups.html}ListDatasetGroups} \
-   operation. To get the complete set of properties, call the \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetGroup.html}DescribeDatasetGroup} \
-   operation, and provide the [DatasetGroupArn].\n"]
+  "Provides a summary of the dataset group properties used in the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_ListDatasetGroups.html }ListDatasetGroups} \
+   operation. To get the complete set of properties, call the {{: \
+   https://docs.aws.amazon.com/forecast/latest/dg/API_DescribeDatasetGroup.html \
+   }DescribeDatasetGroup} operation, and provide the \
+   {!type-dataset_group_summary.dataset_group_arn}."]
 
 type nonrec dataset_groups = dataset_group_summary list [@@ocaml.doc ""]
 
@@ -2574,39 +1860,37 @@ type nonrec list_dataset_groups_response = {
   next_token : next_token option;
       [@ocaml.doc
         "If the response is truncated, Amazon Forecast returns this token. To retrieve the next \
-         set of results, use the token in the next request.\n"]
+         set of results, use the token in the next request."]
   dataset_groups : dataset_groups option;
-      [@ocaml.doc "An array of objects that summarize each dataset group's properties.\n"]
+      [@ocaml.doc "An array of objects that summarize each dataset group's properties."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_dataset_groups_request = {
-  max_results : max_results option; [@ocaml.doc "The number of items to return in the response.\n"]
+  max_results : max_results option; [@ocaml.doc "The number of items to return in the response."]
   next_token : next_token option;
       [@ocaml.doc
-        "If the result of the previous request was truncated, the response includes a [NextToken]. \
-         To retrieve the next set of results, use the token in the next request. Tokens expire \
-         after 24 hours.\n"]
+        "If the result of the previous request was truncated, the response includes a \
+         {!type-list_dataset_groups_request.next_token}. To retrieve the next set of results, use \
+         the token in the next request. Tokens expire after 24 hours."]
 }
 [@@ocaml.doc ""]
 
 type nonrec input_data_config = {
   supplementary_features : supplementary_features option;
       [@ocaml.doc
-        "An array of supplementary features. The only supported feature is a holiday calendar.\n"]
-  dataset_group_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group.\n"]
+        "An array of supplementary features. The only supported feature is a holiday calendar."]
+  dataset_group_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group."]
 }
 [@@ocaml.doc
-  " This object belongs to the [CreatePredictor] operation. If you created your predictor with \
-   [CreateAutoPredictor], see [DataConfig].\n\
-  \ \n\
-  \   The data used to train a predictor. The data includes a dataset group and any supplementary \
-   features. You specify this object in the [CreatePredictor] request.\n\
-  \   "]
+  "This object belongs to the [CreatePredictor] operation. If you created your predictor with \
+   [CreateAutoPredictor], see {!type-data_config}.\n\n\
+  \  The data used to train a predictor. The data includes a dataset group and any supplementary \
+   features. You specify this object in the [CreatePredictor] request."]
 
 type nonrec hyper_parameter_tuning_job_config = {
   parameter_ranges : parameter_ranges option;
-      [@ocaml.doc "Specifies the ranges of valid values for the hyperparameters.\n"]
+      [@ocaml.doc "Specifies the ranges of valid values for the hyperparameters."]
 }
 [@@ocaml.doc
   "Configuration information for a hyperparameter tuning job. You specify this object in the \
@@ -2614,13 +1898,11 @@ type nonrec hyper_parameter_tuning_job_config = {
   \ A {i hyperparameter} is a parameter that governs the model training process. You set \
    hyperparameters before training starts, unlike model parameters, which are determined during \
    training. The values of the hyperparameters effect which values are chosen for the model \
-   parameters.\n\
-  \ \n\
-  \  In a {i hyperparameter tuning job}, Amazon Forecast chooses the set of hyperparameter values \
+   parameters.\n\n\
+  \ In a {i hyperparameter tuning job}, Amazon Forecast chooses the set of hyperparameter values \
    that optimize a specified metric. Forecast accomplishes this by running many training jobs over \
    a range of hyperparameter values. The optimum set of values depends on the algorithm, the \
-   training data, and the specified metric objective.\n\
-  \  "]
+   training data, and the specified metric objective."]
 
 type nonrec auto_ml_override_strategy =
   | AccuracyOptimized [@ocaml.doc ""]
@@ -2629,28 +1911,25 @@ type nonrec auto_ml_override_strategy =
 
 type nonrec get_accuracy_metrics_response = {
   optimization_metric : optimization_metric option;
-      [@ocaml.doc "The accuracy metric used to optimize the predictor.\n"]
+      [@ocaml.doc "The accuracy metric used to optimize the predictor."]
   auto_ml_override_strategy : auto_ml_override_strategy option;
       [@ocaml.doc
-        "  The [LatencyOptimized] AutoML override strategy is only available in private beta. \
+        "The [LatencyOptimized] AutoML override strategy is only available in private beta. \
          Contact Amazon Web Services Support or your account manager to learn more about access \
-         privileges. \n\
-        \ \n\
-        \   The AutoML strategy used to train the predictor. Unless [LatencyOptimized] is \
-         specified, the AutoML strategy optimizes predictor accuracy.\n\
-        \   \n\
-        \    This parameter is only valid for predictors trained using AutoML.\n\
-        \    "]
+         privileges. \n\n\
+        \  The AutoML strategy used to train the predictor. Unless [LatencyOptimized] is \
+         specified, the AutoML strategy optimizes predictor accuracy.\n\n\
+        \ This parameter is only valid for predictors trained using AutoML."]
   is_auto_predictor : boolean_ option;
-      [@ocaml.doc "Whether the predictor was created with [CreateAutoPredictor].\n"]
+      [@ocaml.doc "Whether the predictor was created with [CreateAutoPredictor]."]
   predictor_evaluation_results : predictor_evaluation_results option;
-      [@ocaml.doc "An array of results from evaluating the predictor.\n"]
+      [@ocaml.doc "An array of results from evaluating the predictor."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_accuracy_metrics_request = {
   predictor_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to get metrics for.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to get metrics for."]
 }
 [@@ocaml.doc ""]
 
@@ -2677,117 +1956,78 @@ type nonrec featurization_method = {
          accept aggregation parameters.\n\n\
         \ The following list shows the parameters and their valid values for the \"filling\" \
          featurization method for a {b Target Time Series} dataset. Bold signifies the default \
-         value.\n\
+         value.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [aggregation]: {b sum}, [avg], [first], [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [frontfill]: {b none} \n\
-        \            \n\
-        \             }\n\
-        \        {-   [middlefill]: {b zero}, [nan] (not a number), [value], [median], [mean], \
-         [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [backfill]: {b zero}, [nan], [value], [median], [mean], [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   The following list shows the parameters and their valid values for a {b Related Time \
-         Series} featurization method (there are no defaults):\n\
-        \   \n\
-        \    {ul\n\
-        \          {-   [middlefill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [backfill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [futurefill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \   To set a filling method to a specific value, set the fill parameter to [value] and \
+         {ul {- [aggregation]: {b sum}, [avg], [first], [min], [max]} {- [frontfill]: {b none}} {- \
+         [middlefill]: {b zero}, [nan] (not a number), [value], [median], [mean], [min], [max]} {- \
+         [backfill]: {b zero}, [nan], [value], [median], [mean], [min], [max]}}\n\
+        \ The following list shows the parameters and their valid values for a {b Related Time \
+         Series} featurization method (there are no defaults):\n\n\
+        \ \n\
+         {ul {- [middlefill]: [zero], [value], [median], [mean], [min], [max]} {- [backfill]: \
+         [zero], [value], [median], [mean], [min], [max]} {- [futurefill]: [zero], [value], \
+         [median], [mean], [min], [max]}}\n\
+        \ To set a filling method to a specific value, set the fill parameter to [value] and \
          define the value in a corresponding [_value] parameter. For example, to set backfilling \
          to a value of 2, include the following: [\"backfill\": \"value\"] and \
-         [\"backfill_value\":\"2\"]. \n\
-        \   "]
+         [\"backfill_value\":\"2\"]."]
   featurization_method_name : featurization_method_name;
-      [@ocaml.doc "The name of the method. The \"filling\" method is the only supported method.\n"]
+      [@ocaml.doc "The name of the method. The \"filling\" method is the only supported method."]
 }
 [@@ocaml.doc
   "Provides information about the method that featurizes (transforms) a dataset field. The method \
-   is part of the [FeaturizationPipeline] of the [Featurization] object. \n\n\
-  \ The following is an example of how you specify a [FeaturizationMethod] object.\n\
-  \ \n\
-  \   [{] \n\
-  \  \n\
-  \    [\"FeaturizationMethodName\": \"filling\",] \n\
-  \   \n\
-  \     [\"FeaturizationMethodParameters\": {\"aggregation\": \"sum\", \"middlefill\": \"zero\",\n\
-  \        \"backfill\": \"zero\"}] \n\
-  \    \n\
-  \      [}] \n\
-  \     "]
+   is part of the {!type-featurization_pipeline} of the {!type-featurization} object. \n\n\
+  \ The following is an example of how you specify a {!type-featurization_method} object.\n\n\
+  \  [{] \n\n\
+  \  [\"FeaturizationMethodName\": \"filling\",] \n\n\
+  \  [\"FeaturizationMethodParameters\": {\"aggregation\": \"sum\", \"middlefill\": \"zero\", \
+   \"backfill\": \"zero\"}] \n\n\
+  \  [}]"]
 
 type nonrec featurization_pipeline = featurization_method list [@@ocaml.doc ""]
 
 type nonrec featurization = {
   featurization_pipeline : featurization_pipeline option;
       [@ocaml.doc
-        "An array of one [FeaturizationMethod] object that specifies the feature transformation \
-         method.\n"]
+        "An array of one {!type-featurization_method} object that specifies the feature \
+         transformation method."]
   attribute_name : name;
       [@ocaml.doc
         "The name of the schema attribute that specifies the data field to be featurized. Amazon \
          Forecast supports the target field of the [TARGET_TIME_SERIES] and the \
          [RELATED_TIME_SERIES] datasets. For example, for the [RETAIL] domain, the target is \
          [demand], and for the [CUSTOM] domain, the target is [target_value]. For more \
-         information, see [howitworks-missing-values].\n"]
+         information, see [howitworks-missing-values]."]
 }
 [@@ocaml.doc
-  " This object belongs to the [CreatePredictor] operation. If you created your predictor with \
-   [CreateAutoPredictor], see [AttributeConfig].\n\
-  \ \n\
-  \   Provides featurization (transformation) information for a dataset field. This object is part \
-   of the [FeaturizationConfig] object.\n\
-  \   \n\
-  \    For example:\n\
-  \    \n\
-  \      [{] \n\
-  \     \n\
-  \       [\"AttributeName\": \"demand\",] \n\
-  \      \n\
-  \        [FeaturizationPipeline \\[ {] \n\
-  \       \n\
-  \         [\"FeaturizationMethodName\": \"filling\",] \n\
-  \        \n\
-  \          [\"FeaturizationMethodParameters\": {\"aggregation\": \"avg\", \"backfill\":\n\
-  \      \"nan\"}] \n\
-  \         \n\
-  \           [} \\]] \n\
-  \          \n\
-  \            [}] \n\
-  \           "]
+  "This object belongs to the [CreatePredictor] operation. If you created your predictor with \
+   [CreateAutoPredictor], see {!type-attribute_config}.\n\n\
+  \  Provides featurization (transformation) information for a dataset field. This object is part \
+   of the {!type-featurization_config} object.\n\n\
+  \ For example:\n\n\
+  \  [{] \n\n\
+  \  [\"AttributeName\": \"demand\",] \n\n\
+  \  [FeaturizationPipeline \\[ {] \n\n\
+  \  [\"FeaturizationMethodName\": \"filling\",] \n\n\
+  \  [\"FeaturizationMethodParameters\": {\"aggregation\": \"avg\", \"backfill\": \"nan\"}] \n\n\
+  \  [} \\]] \n\n\
+  \  [}]"]
 
 type nonrec featurizations = featurization list [@@ocaml.doc ""]
 
 type nonrec featurization_config = {
   featurizations : featurizations option;
       [@ocaml.doc
-        "An array of featurization (transformation) information for the fields of a dataset.\n"]
+        "An array of featurization (transformation) information for the fields of a dataset."]
   forecast_dimensions : forecast_dimensions option;
       [@ocaml.doc
         "An array of dimension (field) names that specify how to group the generated forecast.\n\n\
         \ For example, suppose that you are generating a forecast for item sales across all of \
          your stores, and your dataset contains a [store_id] field. If you want the sales forecast \
-         for each item by store, you would specify [store_id] as the dimension.\n\
-        \ \n\
-        \  All forecast dimensions specified in the [TARGET_TIME_SERIES] dataset don't need to be \
+         for each item by store, you would specify [store_id] as the dimension.\n\n\
+        \ All forecast dimensions specified in the [TARGET_TIME_SERIES] dataset don't need to be \
          specified in the [CreatePredictor] request. All forecast dimensions specified in the \
-         [RELATED_TIME_SERIES] dataset must be specified in the [CreatePredictor] request.\n\
-        \  "]
+         [RELATED_TIME_SERIES] dataset must be specified in the [CreatePredictor] request."]
   forecast_frequency : frequency;
       [@ocaml.doc
         "The frequency of predictions in a forecast.\n\n\
@@ -2795,257 +2035,171 @@ type nonrec featurization_config = {
          (Hour), and min (Minute). For example, \"1D\" indicates every day and \"15min\" indicates \
          every 15 minutes. You cannot specify a value that would overlap with the next larger \
          frequency. That means, for example, you cannot specify a frequency of 60 minutes, because \
-         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\
+         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Minute - 1-59\n\
-        \            \n\
-        \             }\n\
-        \        {-  Hour - 1-23\n\
-        \            \n\
-        \             }\n\
-        \        {-  Day - 1-6\n\
-        \            \n\
-        \             }\n\
-        \        {-  Week - 1-4\n\
-        \            \n\
-        \             }\n\
-        \        {-  Month - 1-11\n\
-        \            \n\
-        \             }\n\
-        \        {-  Year - 1\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Thus, if you want every other week forecasts, specify \"2W\". Or, if you want \
-         quarterly forecasts, you specify \"3M\".\n\
-        \   \n\
-        \    The frequency must be greater than or equal to the TARGET_TIME_SERIES dataset \
-         frequency.\n\
-        \    \n\
-        \     When a RELATED_TIME_SERIES dataset is provided, the frequency must be equal to the \
-         TARGET_TIME_SERIES dataset frequency.\n\
-        \     "]
+         {ul {- Minute - 1-59} {- Hour - 1-23} {- Day - 1-6} {- Week - 1-4} {- Month - 1-11} {- \
+         Year - 1}}\n\
+        \ Thus, if you want every other week forecasts, specify \"2W\". Or, if you want quarterly \
+         forecasts, you specify \"3M\".\n\n\
+        \ The frequency must be greater than or equal to the TARGET_TIME_SERIES dataset frequency.\n\n\
+        \ When a RELATED_TIME_SERIES dataset is provided, the frequency must be equal to the \
+         TARGET_TIME_SERIES dataset frequency."]
 }
 [@@ocaml.doc
-  " This object belongs to the [CreatePredictor] operation. If you created your predictor with \
-   [CreateAutoPredictor], see [AttributeConfig].\n\
-  \ \n\
-  \   In a [CreatePredictor] operation, the specified algorithm trains a model using the specified \
+  "This object belongs to the [CreatePredictor] operation. If you created your predictor with \
+   [CreateAutoPredictor], see {!type-attribute_config}.\n\n\
+  \  In a [CreatePredictor] operation, the specified algorithm trains a model using the specified \
    dataset group. You can optionally tell the operation to modify data fields prior to training a \
-   model. These modifications are referred to as {i featurization}.\n\
-  \   \n\
-  \    You define featurization using the [FeaturizationConfig] object. You specify an array of \
-   transformations, one for each field that you want to featurize. You then include the \
-   [FeaturizationConfig] object in your [CreatePredictor] request. Amazon Forecast applies the \
-   featurization to the [TARGET_TIME_SERIES] and [RELATED_TIME_SERIES] datasets before model \
-   training.\n\
-  \    \n\
-  \     You can create multiple featurization configurations. For example, you might call the \
-   [CreatePredictor] operation twice by specifying different featurization configurations.\n\
-  \     "]
+   model. These modifications are referred to as {i featurization}.\n\n\
+  \ You define featurization using the {!type-featurization_config} object. You specify an array \
+   of transformations, one for each field that you want to featurize. You then include the \
+   {!type-featurization_config} object in your [CreatePredictor] request. Amazon Forecast applies \
+   the featurization to the [TARGET_TIME_SERIES] and [RELATED_TIME_SERIES] datasets before model \
+   training.\n\n\
+  \ You can create multiple featurization configurations. For example, you might call the \
+   [CreatePredictor] operation twice by specifying different featurization configurations."]
 
 type nonrec explainability_info = {
   status : status option;
       [@ocaml.doc
         "The status of the Explainability. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   explainability_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability."]
 }
-[@@ocaml.doc "Provides information about the Explainability resource.\n"]
+[@@ocaml.doc "Provides information about the Explainability resource."]
 
 type nonrec evaluation_parameters = {
   back_test_window_offset : integer option;
       [@ocaml.doc
         "The point from the end of the dataset where you want to split the data for model training \
          and testing (evaluation). Specify the value as the number of data points. The default is \
-         the value of the forecast horizon. [BackTestWindowOffset] can be used to mimic a past \
-         virtual forecast start date. This value must be greater than or equal to the forecast \
-         horizon and less than half of the TARGET_TIME_SERIES dataset length.\n\n\
-        \  [ForecastHorizon] <= [BackTestWindowOffset] < 1/2 * TARGET_TIME_SERIES dataset length\n\
-        \ "]
+         the value of the forecast horizon. {!type-evaluation_parameters.back_test_window_offset} \
+         can be used to mimic a past virtual forecast start date. This value must be greater than \
+         or equal to the forecast horizon and less than half of the TARGET_TIME_SERIES dataset \
+         length.\n\n\
+        \  [ForecastHorizon] <= {!type-evaluation_parameters.back_test_window_offset} < 1/2 * \
+         TARGET_TIME_SERIES dataset length"]
   number_of_backtest_windows : integer option;
       [@ocaml.doc
         "The number of times to split the input data. The default is 1. Valid values are 1 through \
-         5.\n"]
+         5."]
 }
 [@@ocaml.doc
   "Parameters that define how to split a dataset into training data and testing data, and the \
    number of iterations to perform. These parameters are specified in the predefined algorithms \
-   but you can override them in the [CreatePredictor] request.\n"]
+   but you can override them in the [CreatePredictor] request."]
 
 type nonrec encryption_config = {
-  kms_key_arn : kms_key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the KMS key.\n"]
+  kms_key_arn : kms_key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the KMS key."]
   role_arn : arn;
       [@ocaml.doc
         "The ARN of the IAM role that Amazon Forecast can assume to access the KMS key.\n\n\
         \ Passing a role across Amazon Web Services accounts is not allowed. If you pass a role \
-         that isn't in your account, you get an [InvalidInputException] error.\n\
-        \ "]
+         that isn't in your account, you get an {!type-invalid_input_exception} error."]
 }
 [@@ocaml.doc
   "An Key Management Service (KMS) key and an Identity and Access Management (IAM) role that \
    Amazon Forecast can assume to access the key. You can specify this optional object in the \
-   [CreateDataset] and [CreatePredictor] requests.\n"]
+   [CreateDataset] and [CreatePredictor] requests."]
 
 type nonrec describe_what_if_forecast_response = {
   forecast_types : forecast_types option;
       [@ocaml.doc
         "The quantiles at which probabilistic forecasts are generated. You can specify up to five \
          quantiles per what-if forecast in the [CreateWhatIfForecast] operation. If you didn't \
-         specify quantiles, the default values are [\\[\"0.1\", \"0.5\", \"0.9\"\\]]. \n"]
+         specify quantiles, the default values are [\\[\"0.1\", \"0.5\", \"0.9\"\\]]."]
   time_series_replacements_data_source : time_series_replacements_data_source option;
       [@ocaml.doc
-        "An array of [S3Config], [Schema], and [Format] elements that describe the replacement \
-         time series.\n"]
+        "An array of {!type-s3_config}, {!type-schema}, and {!type-format} elements that describe \
+         the replacement time series."]
   time_series_transformations : time_series_transformations option;
       [@ocaml.doc
-        "An array of [Action] and [TimeSeriesConditions] elements that describe what \
-         transformations were applied to which time series.\n"]
+        "An array of {!type-action} and {!type-time_series_conditions} elements that describe what \
+         transformations were applied to which time series."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_what_if_forecast_response.creation_time}.} \
+         {- [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : string_ option;
       [@ocaml.doc
         "The status of the what-if forecast. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if forecast must be [ACTIVE] before you can access the \
-         forecast.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-describe_what_if_forecast_response.status} of the what-if forecast must be \
+         [ACTIVE] before you can access the forecast."]
   estimated_time_remaining_in_minutes : long option;
-      [@ocaml.doc "The approximate time remaining to complete the what-if forecast, in minutes.\n"]
+      [@ocaml.doc "The approximate time remaining to complete the what-if forecast, in minutes."]
   what_if_analysis_arn : arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if analysis that contains this forecast.\n"]
+        "The Amazon Resource Name (ARN) of the what-if analysis that contains this forecast."]
   what_if_forecast_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast.\n"]
-  what_if_forecast_name : name option; [@ocaml.doc "The name of the what-if forecast.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast."]
+  what_if_forecast_name : name option; [@ocaml.doc "The name of the what-if forecast."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_what_if_forecast_request = {
   what_if_forecast_arn : long_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if forecast that you are interested in.\n"]
+        "The Amazon Resource Name (ARN) of the what-if forecast that you are interested in."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_what_if_forecast_export_response = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-describe_what_if_forecast_export_response.creation_time}.} {- [CREATE_IN_PROGRESS] \
+         - The current timestamp.} {- [CREATE_STOPPING] - The current timestamp.} {- \
+         [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - When the job \
+         finished or failed.}}"]
   estimated_time_remaining_in_minutes : long option;
       [@ocaml.doc
-        "The approximate time remaining to complete the what-if forecast export, in minutes.\n"]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast export was created.\n"]
+        "The approximate time remaining to complete the what-if forecast export, in minutes."]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if forecast export was created."]
   status : status option;
       [@ocaml.doc
         "The status of the what-if forecast. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if forecast export must be [ACTIVE] before you can access \
-         the forecast export.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-describe_what_if_forecast_export_response.status} of the what-if forecast \
+         export must be [ACTIVE] before you can access the forecast export."]
   message : message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   destination : data_destination option; [@ocaml.doc ""]
   what_if_forecast_arns : long_arn_list option;
       [@ocaml.doc
         "An array of Amazon Resource Names (ARNs) that represent all of the what-if forecasts \
-         exported in this resource.\n"]
+         exported in this resource."]
   what_if_forecast_export_name : name option;
-      [@ocaml.doc "The name of the what-if forecast export.\n"]
+      [@ocaml.doc "The name of the what-if forecast export."]
   what_if_forecast_export_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_what_if_forecast_export_request = {
   what_if_forecast_export_arn : long_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if forecast export that you are interested in.\n"]
+        "The Amazon Resource Name (ARN) of the what-if forecast export that you are interested in."]
 }
 [@@ocaml.doc ""]
 
@@ -3054,421 +2208,293 @@ type nonrec describe_what_if_analysis_response = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the what-if analysis was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_what_if_analysis_response.creation_time}.} \
+         {- [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the what-if analysis was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : string_ option;
       [@ocaml.doc
         "The status of the what-if analysis. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the what-if analysis must be [ACTIVE] before you can access the \
-         analysis.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-describe_what_if_analysis_response.status} of the what-if analysis must be \
+         [ACTIVE] before you can access the analysis."]
   estimated_time_remaining_in_minutes : long option;
-      [@ocaml.doc "The approximate time remaining to complete the what-if analysis, in minutes.\n"]
-  forecast_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast.\n"]
+      [@ocaml.doc "The approximate time remaining to complete the what-if analysis, in minutes."]
+  forecast_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast."]
   what_if_analysis_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis.\n"]
-  what_if_analysis_name : name option; [@ocaml.doc "The name of the what-if analysis.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis."]
+  what_if_analysis_name : name option; [@ocaml.doc "The name of the what-if analysis."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_what_if_analysis_request = {
   what_if_analysis_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if analysis that you are interested in.\n"]
+        "The Amazon Resource Name (ARN) of the what-if analysis that you are interested in."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_predictor_response = {
   optimization_metric : optimization_metric option;
-      [@ocaml.doc "The accuracy metric used to optimize the predictor.\n"]
+      [@ocaml.doc "The accuracy metric used to optimize the predictor."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the model training task was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_predictor_response.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the model training task was created."]
   message : message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the predictor. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the predictor must be [ACTIVE] before you can use the predictor to \
-         create a forecast.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [CREATE_STOPPING], \
+         [CREATE_STOPPED]}}\n\
+        \  The {!type-describe_predictor_response.status} of the predictor must be [ACTIVE] before \
+         you can use the predictor to create a forecast."]
   dataset_import_job_arns : arn_list option;
       [@ocaml.doc
         "An array of the ARNs of the dataset import jobs used to import training data for the \
-         predictor.\n"]
+         predictor."]
   is_auto_predictor : boolean_ option;
-      [@ocaml.doc "Whether the predictor was created with [CreateAutoPredictor].\n"]
+      [@ocaml.doc "Whether the predictor was created with [CreateAutoPredictor]."]
   estimated_time_remaining_in_minutes : long option;
       [@ocaml.doc
-        "The estimated time remaining in minutes for the predictor training job to complete.\n"]
+        "The estimated time remaining in minutes for the predictor training job to complete."]
   predictor_execution_details : predictor_execution_details option;
       [@ocaml.doc
         "Details on the the status and results of the backtests performed to evaluate the accuracy \
          of the predictor. You specify the number of backtests to perform when you call the \
-         operation.\n"]
+         operation."]
   encryption_config : encryption_config option;
       [@ocaml.doc
         "An Key Management Service (KMS) key and the Identity and Access Management (IAM) role \
-         that Amazon Forecast can assume to access the key.\n"]
+         that Amazon Forecast can assume to access the key."]
   featurization_config : featurization_config option;
-      [@ocaml.doc "The featurization configuration.\n"]
+      [@ocaml.doc "The featurization configuration."]
   input_data_config : input_data_config option;
       [@ocaml.doc
-        "Describes the dataset group that contains the data to use to train the predictor.\n"]
+        "Describes the dataset group that contains the data to use to train the predictor."]
   hpo_config : hyper_parameter_tuning_job_config option;
-      [@ocaml.doc "The hyperparameter override values for the algorithm.\n"]
+      [@ocaml.doc "The hyperparameter override values for the algorithm."]
   evaluation_parameters : evaluation_parameters option;
       [@ocaml.doc
         "Used to override the default evaluation parameters of the specified algorithm. Amazon \
          Forecast evaluates a predictor by splitting a dataset into training data and testing \
          data. The evaluation parameters define how to perform the split and the number of \
-         iterations.\n"]
+         iterations."]
   training_parameters : training_parameters option;
       [@ocaml.doc
         "The default training parameters or overrides selected during model training. When running \
          AutoML or choosing HPO with CNN-QR or DeepAR+, the optimized values for the chosen \
-         hyperparameters are returned. For more information, see [aws-forecast-choosing-recipes].\n"]
+         hyperparameters are returned. For more information, see [aws-forecast-choosing-recipes]."]
   perform_hp_o : boolean_ option;
-      [@ocaml.doc "Whether the predictor is set to perform hyperparameter optimization (HPO).\n"]
+      [@ocaml.doc "Whether the predictor is set to perform hyperparameter optimization (HPO)."]
   auto_ml_override_strategy : auto_ml_override_strategy option;
       [@ocaml.doc
-        "  The [LatencyOptimized] AutoML override strategy is only available in private beta. \
+        "The [LatencyOptimized] AutoML override strategy is only available in private beta. \
          Contact Amazon Web Services Support or your account manager to learn more about access \
-         privileges. \n\
-        \ \n\
-        \   The AutoML strategy used to train the predictor. Unless [LatencyOptimized] is \
-         specified, the AutoML strategy optimizes predictor accuracy.\n\
-        \   \n\
-        \    This parameter is only valid for predictors trained using AutoML.\n\
-        \    "]
-  perform_auto_m_l : boolean_ option;
-      [@ocaml.doc "Whether the predictor is set to perform AutoML.\n"]
+         privileges. \n\n\
+        \  The AutoML strategy used to train the predictor. Unless [LatencyOptimized] is \
+         specified, the AutoML strategy optimizes predictor accuracy.\n\n\
+        \ This parameter is only valid for predictors trained using AutoML."]
+  perform_auto_m_l : boolean_ option; [@ocaml.doc "Whether the predictor is set to perform AutoML."]
   forecast_types : forecast_types option;
       [@ocaml.doc
         "The forecast types used during predictor training. Default value is \
-         [\\[\"0.1\",\"0.5\",\"0.9\"\\]] \n"]
+         [\\[\"0.1\",\"0.5\",\"0.9\"\\]]"]
   forecast_horizon : integer option;
       [@ocaml.doc
         "The number of time-steps of the forecast. The forecast horizon is also called the \
-         prediction length.\n"]
+         prediction length."]
   auto_ml_algorithm_arns : arn_list option;
-      [@ocaml.doc "When [PerformAutoML] is specified, the ARN of the chosen algorithm.\n"]
+      [@ocaml.doc
+        "When {!type-describe_predictor_response.perform_auto_m_l} is specified, the ARN of the \
+         chosen algorithm."]
   algorithm_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the algorithm used for model training.\n"]
-  predictor_name : name option; [@ocaml.doc "The name of the predictor.\n"]
-  predictor_arn : name option; [@ocaml.doc "The ARN of the predictor.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the algorithm used for model training."]
+  predictor_name : name option; [@ocaml.doc "The name of the predictor."]
+  predictor_arn : name option; [@ocaml.doc "The ARN of the predictor."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_predictor_request = {
   predictor_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the predictor that you want information about.\n"]
+        "The Amazon Resource Name (ARN) of the predictor that you want information about."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_predictor_backtest_export_job_response = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-describe_predictor_backtest_export_job_response.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
   creation_time : timestamp option;
-      [@ocaml.doc "When the predictor backtest export job was created.\n"]
+      [@ocaml.doc "When the predictor backtest export job was created."]
   status : status option;
       [@ocaml.doc
         "The status of the predictor backtest export job. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   message : message option;
-      [@ocaml.doc
-        "Information about any errors that may have occurred during the backtest export.\n"]
+      [@ocaml.doc "Information about any errors that may have occurred during the backtest export."]
   destination : data_destination option; [@ocaml.doc ""]
-  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor.\n"]
+  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor."]
   predictor_backtest_export_job_name : name option;
-      [@ocaml.doc "The name of the predictor backtest export job.\n"]
+      [@ocaml.doc "The name of the predictor backtest export job."]
   predictor_backtest_export_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_predictor_backtest_export_job_request = {
   predictor_backtest_export_job_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec baseline = {
   predictor_baseline : predictor_baseline option;
       [@ocaml.doc
-        "The initial {{:https://docs.aws.amazon.com/forecast/latest/dg/metrics.html}accuracy \
+        "The initial {{: https://docs.aws.amazon.com/forecast/latest/dg/metrics.html }accuracy \
          metrics} for the predictor you are monitoring. Use these metrics as a baseline for \
-         comparison purposes as you use your predictor and the metrics change.\n"]
+         comparison purposes as you use your predictor and the metrics change."]
 }
 [@@ocaml.doc
   "Metrics you can use as a baseline for comparison purposes. Use these metrics when you interpret \
-   monitoring results for an auto predictor.\n"]
+   monitoring results for an auto predictor."]
 
 type nonrec describe_monitor_response = {
   estimated_evaluation_time_remaining_in_minutes : long option;
       [@ocaml.doc
         "The estimated number of minutes remaining before the monitor resource finishes its \
-         current evaluation.\n"]
+         current evaluation."]
   last_modification_time : timestamp option;
-      [@ocaml.doc "The timestamp of the latest modification to the monitor.\n"]
+      [@ocaml.doc "The timestamp of the latest modification to the monitor."]
   creation_time : timestamp option;
-      [@ocaml.doc "The timestamp for when the monitor resource was created.\n"]
-  message : message option; [@ocaml.doc "An error message, if any, for the monitor.\n"]
+      [@ocaml.doc "The timestamp for when the monitor resource was created."]
+  message : message option; [@ocaml.doc "An error message, if any, for the monitor."]
   baseline : baseline option;
       [@ocaml.doc
         "Metrics you can use as a baseline for comparison purposes. Use these values you interpret \
-         monitoring results for an auto predictor.\n"]
+         monitoring results for an auto predictor."]
   last_evaluation_state : evaluation_state option;
-      [@ocaml.doc "The state of the monitor's latest evaluation.\n"]
+      [@ocaml.doc "The state of the monitor's latest evaluation."]
   last_evaluation_time : timestamp option;
-      [@ocaml.doc "The timestamp of the latest evaluation completed by the monitor.\n"]
-  status : status option; [@ocaml.doc "The status of the monitor resource.\n"]
+      [@ocaml.doc "The timestamp of the latest evaluation completed by the monitor."]
+  status : status option; [@ocaml.doc "The status of the monitor resource."]
   resource_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the auto predictor being monitored.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the auto predictor being monitored."]
   monitor_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource described.\n"]
-  monitor_name : name option; [@ocaml.doc "The name of the monitor.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource described."]
+  monitor_name : name option; [@ocaml.doc "The name of the monitor."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_monitor_request = {
   monitor_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to describe.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to describe."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_forecast_response = {
   time_series_selector : time_series_selector option;
-      [@ocaml.doc "The time series to include in the forecast.\n"]
+      [@ocaml.doc "The time series to include in the forecast."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the forecast creation task was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_forecast_response.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the forecast creation task was created."]
   message : error_message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : string_ option;
       [@ocaml.doc
         "The status of the forecast. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the forecast must be [ACTIVE] before you can query or export the \
-         forecast.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-describe_forecast_response.status} of the forecast must be [ACTIVE] before \
+         you can query or export the forecast."]
   estimated_time_remaining_in_minutes : long option;
-      [@ocaml.doc "The estimated time remaining in minutes for the forecast job to complete.\n"]
+      [@ocaml.doc "The estimated time remaining in minutes for the forecast job to complete."]
   dataset_group_arn : arn option;
       [@ocaml.doc
-        "The ARN of the dataset group that provided the data used to train the predictor.\n"]
-  predictor_arn : arn option;
-      [@ocaml.doc "The ARN of the predictor used to generate the forecast.\n"]
+        "The ARN of the dataset group that provided the data used to train the predictor."]
+  predictor_arn : arn option; [@ocaml.doc "The ARN of the predictor used to generate the forecast."]
   forecast_types : forecast_types option;
-      [@ocaml.doc "The quantiles at which probabilistic forecasts were generated.\n"]
-  forecast_name : name option; [@ocaml.doc "The name of the forecast.\n"]
-  forecast_arn : arn option; [@ocaml.doc "The forecast ARN as specified in the request.\n"]
+      [@ocaml.doc "The quantiles at which probabilistic forecasts were generated."]
+  forecast_name : name option; [@ocaml.doc "The name of the forecast."]
+  forecast_arn : arn option; [@ocaml.doc "The forecast ARN as specified in the request."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_forecast_request = {
-  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast.\n"]
+  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_forecast_export_job_response = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the forecast export job was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-describe_forecast_export_job_response.creation_time}.} {- [CREATE_IN_PROGRESS] - \
+         The current timestamp.} {- [CREATE_STOPPING] - The current timestamp.} {- \
+         [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - When the job \
+         finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the forecast export job was created."]
   status : status option;
       [@ocaml.doc
         "The status of the forecast export job. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    The [Status] of the forecast export job must be [ACTIVE] before you can access the \
-         forecast in your S3 bucket.\n\
-        \    \n\
-        \     "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}\n\
+        \  The {!type-describe_forecast_export_job_response.status} of the forecast export job \
+         must be [ACTIVE] before you can access the forecast in your S3 bucket."]
   message : message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   destination : data_destination option;
       [@ocaml.doc
         "The path to the Amazon Simple Storage Service (Amazon S3) bucket where the forecast is \
-         exported.\n"]
-  forecast_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the exported forecast.\n"]
-  forecast_export_job_name : name option; [@ocaml.doc "The name of the forecast export job.\n"]
-  forecast_export_job_arn : arn option; [@ocaml.doc "The ARN of the forecast export job.\n"]
+         exported."]
+  forecast_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the exported forecast."]
+  forecast_export_job_name : name option; [@ocaml.doc "The name of the forecast export job."]
+  forecast_export_job_arn : arn option; [@ocaml.doc "The ARN of the forecast export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_forecast_export_job_request = {
   forecast_export_job_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job."]
 }
 [@@ocaml.doc ""]
 
@@ -3476,341 +2502,244 @@ type nonrec describe_explainability_response = {
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the Explainability resource was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_explainability_response.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the Explainability resource was created."]
   status : status option;
       [@ocaml.doc
         "The status of the Explainability resource. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  message : message option; [@ocaml.doc "If an error occurred, a message about the error.\n"]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
+  message : message option; [@ocaml.doc "If an error occurred, a message about the error."]
   estimated_time_remaining_in_minutes : long option;
       [@ocaml.doc
-        "The estimated time remaining in minutes for the [CreateExplainability] job to complete.\n"]
+        "The estimated time remaining in minutes for the [CreateExplainability] job to complete."]
   end_date_time : local_date_time option;
       [@ocaml.doc
-        "If [TimePointGranularity] is set to [SPECIFIC], the last time point in the Explainability.\n"]
+        "If {!type-time_point_granularity} is set to [SPECIFIC], the last time point in the \
+         Explainability."]
   start_date_time : local_date_time option;
       [@ocaml.doc
-        "If [TimePointGranularity] is set to [SPECIFIC], the first time point in the Explainability.\n"]
+        "If {!type-time_point_granularity} is set to [SPECIFIC], the first time point in the \
+         Explainability."]
   schema : schema option; [@ocaml.doc ""]
   data_source : data_source option; [@ocaml.doc ""]
   enable_visualization : boolean_ option;
-      [@ocaml.doc "Whether the visualization was enabled for the Explainability resource.\n"]
+      [@ocaml.doc "Whether the visualization was enabled for the Explainability resource."]
   explainability_config : explainability_config option;
       [@ocaml.doc
         "The configuration settings that define the granularity of time series and time points for \
-         the Explainability.\n"]
+         the Explainability."]
   resource_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Predictor or Forecast used to create the \
-         Explainability resource.\n"]
-  explainability_name : name option; [@ocaml.doc "The name of the Explainability.\n"]
+         Explainability resource."]
+  explainability_name : name option; [@ocaml.doc "The name of the Explainability."]
   explainability_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_explainability_request = {
   explainability_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explaianability to describe.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explaianability to describe."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_explainability_export_response = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the Explainability export was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-describe_explainability_export_response.creation_time}.} {- [CREATE_IN_PROGRESS] - \
+         The current timestamp.} {- [CREATE_STOPPING] - The current timestamp.} {- \
+         [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - When the job \
+         finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the Explainability export was created."]
   status : status option;
       [@ocaml.doc
         "The status of the Explainability export. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   message : message option;
-      [@ocaml.doc "Information about any errors that occurred during the export.\n"]
+      [@ocaml.doc "Information about any errors that occurred during the export."]
   destination : data_destination option; [@ocaml.doc ""]
   explainability_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export.\n"]
-  explainability_export_name : name option; [@ocaml.doc "The name of the Explainability export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export."]
+  explainability_export_name : name option; [@ocaml.doc "The name of the Explainability export."]
   explainability_export_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_explainability_export_request = {
   explainability_export_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_response = {
   last_modification_time : timestamp option;
       [@ocaml.doc
-        "When you create a dataset, [LastModificationTime] is the same as [CreationTime]. While \
-         data is being imported to the dataset, [LastModificationTime] is the current time of the \
-         [DescribeDataset] call. After a \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html}CreateDatasetImportJob} \
-         operation has finished, [LastModificationTime] is when the import job completed or failed.\n"]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset was created.\n"]
+        "When you create a dataset, {!type-describe_dataset_response.last_modification_time} is \
+         the same as {!type-describe_dataset_response.creation_time}. While data is being imported \
+         to the dataset, {!type-describe_dataset_response.last_modification_time} is the current \
+         time of the [DescribeDataset] call. After a {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html \
+         }CreateDatasetImportJob} operation has finished, \
+         {!type-describe_dataset_response.last_modification_time} is when the import job completed \
+         or failed."]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset was created."]
   status : status option;
       [@ocaml.doc
         "The status of the dataset. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [UPDATE_PENDING], [UPDATE_IN_PROGRESS], [UPDATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   The [UPDATE] states apply while data is imported to the dataset from a call to the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html}CreateDatasetImportJob} \
-         operation and reflect the status of the dataset import job. For example, when the import \
-         job status is [CREATE_IN_PROGRESS], the status of the dataset is [UPDATE_IN_PROGRESS].\n\
-        \   \n\
-        \     The [Status] of the dataset must be [ACTIVE] before you can import training data.\n\
-        \     \n\
-        \      "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [UPDATE_PENDING], \
+         [UPDATE_IN_PROGRESS], [UPDATE_FAILED]}}\n\
+        \ The [UPDATE] states apply while data is imported to the dataset from a call to the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetImportJob.html \
+         }CreateDatasetImportJob} operation and reflect the status of the dataset import job. For \
+         example, when the import job status is [CREATE_IN_PROGRESS], the status of the dataset is \
+         [UPDATE_IN_PROGRESS].\n\n\
+        \  The {!type-describe_dataset_response.status} of the dataset must be [ACTIVE] before you \
+         can import training data."]
   encryption_config : encryption_config option;
       [@ocaml.doc
         "The Key Management Service (KMS) key and the Identity and Access Management (IAM) role \
-         that Amazon Forecast can assume to access the key.\n"]
+         that Amazon Forecast can assume to access the key."]
   schema : schema option;
       [@ocaml.doc
-        "An array of [SchemaAttribute] objects that specify the dataset fields. Each \
-         [SchemaAttribute] specifies the name and data type of a field.\n"]
+        "An array of {!type-schema_attribute} objects that specify the dataset fields. Each \
+         {!type-schema_attribute} specifies the name and data type of a field."]
   data_frequency : frequency option;
       [@ocaml.doc
         "The frequency of data collection.\n\n\
         \ Valid intervals are Y (Year), M (Month), W (Week), D (Day), H (Hour), 30min (30 \
          minutes), 15min (15 minutes), 10min (10 minutes), 5min (5 minutes), and 1min (1 minute). \
-         For example, \"M\" indicates every month and \"30min\" indicates every 30 minutes.\n\
-        \ "]
-  dataset_type : dataset_type option; [@ocaml.doc "The dataset type.\n"]
-  domain : domain option; [@ocaml.doc "The domain associated with the dataset.\n"]
-  dataset_name : name option; [@ocaml.doc "The name of the dataset.\n"]
-  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset.\n"]
+         For example, \"M\" indicates every month and \"30min\" indicates every 30 minutes."]
+  dataset_type : dataset_type option; [@ocaml.doc "The dataset type."]
+  domain : domain option; [@ocaml.doc "The domain associated with the dataset."]
+  dataset_name : name option; [@ocaml.doc "The name of the dataset."]
+  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_request = {
-  dataset_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset.\n"]
+  dataset_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_import_job_response = {
   import_mode : import_mode option;
-      [@ocaml.doc "The import mode of the dataset import job, FULL or INCREMENTAL.\n"]
-  format : format option; [@ocaml.doc "The format of the imported data, CSV or PARQUET.\n"]
+      [@ocaml.doc "The import mode of the dataset import job, FULL or INCREMENTAL."]
+  format : format option; [@ocaml.doc "The format of the imported data, CSV or PARQUET."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset import job was created.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The \
+         {!type-describe_dataset_import_job_response.creation_time}.} {- [CREATE_IN_PROGRESS] - \
+         The current timestamp.} {- [CREATE_STOPPING] - The current timestamp.} {- \
+         [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - When the job \
+         finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset import job was created."]
   message : message option;
-      [@ocaml.doc "If an error occurred, an informational message about the error.\n"]
+      [@ocaml.doc "If an error occurred, an informational message about the error."]
   status : status option;
       [@ocaml.doc
         "The status of the dataset import job. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [CREATE_STOPPING], \
+         [CREATE_STOPPED]}}"]
   data_size : double option;
-      [@ocaml.doc "The size of the dataset in gigabytes (GB) after the import job has finished.\n"]
+      [@ocaml.doc "The size of the dataset in gigabytes (GB) after the import job has finished."]
   field_statistics : field_statistics option;
-      [@ocaml.doc "Statistical information about each field in the input data.\n"]
+      [@ocaml.doc "Statistical information about each field in the input data."]
   estimated_time_remaining_in_minutes : long option;
-      [@ocaml.doc
-        "The estimated time remaining in minutes for the dataset import job to complete.\n"]
+      [@ocaml.doc "The estimated time remaining in minutes for the dataset import job to complete."]
   data_source : data_source option;
       [@ocaml.doc
         "The location of the training data to import and an Identity and Access Management (IAM) \
          role that Amazon Forecast can assume to access the data.\n\n\
-        \ If encryption is used, [DataSource] includes an Key Management Service (KMS) key.\n\
-        \ "]
+        \ If encryption is used, {!type-describe_dataset_import_job_response.data_source} includes \
+         an Key Management Service (KMS) key."]
   geolocation_format : geolocation_format option;
       [@ocaml.doc
         "The format of the geolocation attribute. Valid Values:[\"LAT_LONG\"] and \
-         [\"CC_POSTALCODE\"].\n"]
+         [\"CC_POSTALCODE\"]."]
   use_geolocation_for_time_zone : use_geolocation_for_time_zone option;
-      [@ocaml.doc "Whether [TimeZone] is automatically derived from the geolocation attribute.\n"]
+      [@ocaml.doc
+        "Whether {!type-describe_dataset_import_job_response.time_zone} is automatically derived \
+         from the geolocation attribute."]
   time_zone : time_zone option;
-      [@ocaml.doc "The single time zone applied to every item in the dataset\n"]
+      [@ocaml.doc "The single time zone applied to every item in the dataset"]
   timestamp_format : timestamp_format option;
       [@ocaml.doc
         "The format of timestamps in the dataset. The format that you specify depends on the \
          [DataFrequency] specified when the dataset was created. The following formats are \
          supported\n\n\
-        \ {ul\n\
-        \       {-  \"yyyy-MM-dd\"\n\
-        \           \n\
-        \            For the following data frequencies: Y, M, W, and D\n\
-        \            \n\
-        \             }\n\
-        \       {-  \"yyyy-MM-dd HH:mm:ss\"\n\
-        \           \n\
-        \            For the following data frequencies: H, 30min, 15min, and 1min; and \
-         optionally, for: Y, M, W, and D\n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- \"yyyy-MM-dd\"\n\n\
+        \ For the following data frequencies: Y, M, W, and D} {- \"yyyy-MM-dd HH:mm:ss\"\n\n\
+        \ For the following data frequencies: H, 30min, 15min, and 1min; and optionally, for: Y, \
+         M, W, and D}}"]
   dataset_arn : arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the dataset that the training data was imported to.\n"]
-  dataset_import_job_arn : arn option; [@ocaml.doc "The ARN of the dataset import job.\n"]
-  dataset_import_job_name : name option; [@ocaml.doc "The name of the dataset import job.\n"]
+        "The Amazon Resource Name (ARN) of the dataset that the training data was imported to."]
+  dataset_import_job_arn : arn option; [@ocaml.doc "The ARN of the dataset import job."]
+  dataset_import_job_name : name option; [@ocaml.doc "The name of the dataset import job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_import_job_request = {
   dataset_import_job_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_group_response = {
   last_modification_time : timestamp option;
       [@ocaml.doc
-        "When the dataset group was created or last updated from a call to the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html}UpdateDatasetGroup} \
-         operation. While the dataset group is being updated, [LastModificationTime] is the \
-         current time of the [DescribeDatasetGroup] call.\n"]
-  creation_time : timestamp option; [@ocaml.doc "When the dataset group was created.\n"]
+        "When the dataset group was created or last updated from a call to the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html \
+         }UpdateDatasetGroup} operation. While the dataset group is being updated, \
+         {!type-describe_dataset_group_response.last_modification_time} is the current time of the \
+         [DescribeDatasetGroup] call."]
+  creation_time : timestamp option; [@ocaml.doc "When the dataset group was created."]
   status : status option;
       [@ocaml.doc
         "The status of the dataset group. States include:\n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [UPDATE_PENDING], [UPDATE_IN_PROGRESS], [UPDATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \   The [UPDATE] states apply when you call the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html}UpdateDatasetGroup} \
-         operation.\n\
-        \   \n\
-        \     The [Status] of the dataset group must be [ACTIVE] before you can use the dataset \
-         group to create a predictor.\n\
-        \     \n\
-        \      "]
-  domain : domain option; [@ocaml.doc "The domain associated with the dataset group.\n"]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED]} {- [UPDATE_PENDING], \
+         [UPDATE_IN_PROGRESS], [UPDATE_FAILED]}}\n\
+        \ The [UPDATE] states apply when you call the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_UpdateDatasetGroup.html \
+         }UpdateDatasetGroup} operation.\n\n\
+        \  The {!type-describe_dataset_group_response.status} of the dataset group must be \
+         [ACTIVE] before you can use the dataset group to create a predictor."]
+  domain : domain option; [@ocaml.doc "The domain associated with the dataset group."]
   dataset_arns : arn_list option;
       [@ocaml.doc
-        "An array of Amazon Resource Names (ARNs) of the datasets contained in the dataset group.\n"]
-  dataset_group_arn : arn option; [@ocaml.doc "The ARN of the dataset group.\n"]
-  dataset_group_name : name option; [@ocaml.doc "The name of the dataset group.\n"]
+        "An array of Amazon Resource Names (ARNs) of the datasets contained in the dataset group."]
+  dataset_group_arn : arn option; [@ocaml.doc "The ARN of the dataset group."]
+  dataset_group_name : name option; [@ocaml.doc "The name of the dataset group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_dataset_group_request = {
-  dataset_group_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group.\n"]
+  dataset_group_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group."]
 }
 [@@ocaml.doc ""]
 
@@ -3821,61 +2750,35 @@ type nonrec attribute_config = {
          these parameters to override the default values. Related Time Series attributes do not \
          accept aggregation parameters.\n\n\
         \ The following list shows the parameters and their valid values for the \"filling\" \
-         featurization method for a {b Target Time Series} dataset. Default values are bolded.\n\
+         featurization method for a {b Target Time Series} dataset. Default values are bolded.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [aggregation]: {b sum}, [avg], [first], [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [frontfill]: {b none} \n\
-        \            \n\
-        \             }\n\
-        \        {-   [middlefill]: {b zero}, [nan] (not a number), [value], [median], [mean], \
-         [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [backfill]: {b zero}, [nan], [value], [median], [mean], [min], [max] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   The following list shows the parameters and their valid values for a {b Related Time \
-         Series} featurization method (there are no defaults):\n\
-        \   \n\
-        \    {ul\n\
-        \          {-   [middlefill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [backfill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          {-   [futurefill]: [zero], [value], [median], [mean], [min], [max] \n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \   To set a filling method to a specific value, set the fill parameter to [value] and \
+         {ul {- [aggregation]: {b sum}, [avg], [first], [min], [max]} {- [frontfill]: {b none}} {- \
+         [middlefill]: {b zero}, [nan] (not a number), [value], [median], [mean], [min], [max]} {- \
+         [backfill]: {b zero}, [nan], [value], [median], [mean], [min], [max]}}\n\
+        \ The following list shows the parameters and their valid values for a {b Related Time \
+         Series} featurization method (there are no defaults):\n\n\
+        \ \n\
+         {ul {- [middlefill]: [zero], [value], [median], [mean], [min], [max]} {- [backfill]: \
+         [zero], [value], [median], [mean], [min], [max]} {- [futurefill]: [zero], [value], \
+         [median], [mean], [min], [max]}}\n\
+        \ To set a filling method to a specific value, set the fill parameter to [value] and \
          define the value in a corresponding [_value] parameter. For example, to set backfilling \
          to a value of 2, include the following: [\"backfill\": \"value\"] and \
-         [\"backfill_value\":\"2\"]. \n\
-        \   "]
+         [\"backfill_value\":\"2\"]."]
   attribute_name : name;
       [@ocaml.doc
         "The name of the attribute as specified in the schema. Amazon Forecast supports the target \
          field of the target time series and the related time series datasets. For example, for \
-         the RETAIL domain, the target is [demand].\n"]
+         the RETAIL domain, the target is [demand]."]
 }
 [@@ocaml.doc
   "Provides information about the method used to transform attributes.\n\n\
-  \ The following is an example using the RETAIL domain:\n\
-  \ \n\
-  \   [{] \n\
-  \  \n\
-  \    [\"AttributeName\": \"demand\",] \n\
-  \   \n\
-  \     [\"Transformations\": {\"aggregation\": \"sum\", \"middlefill\": \"zero\", \"backfill\":\n\
-  \                \"zero\"}] \n\
-  \    \n\
-  \      [}] \n\
-  \     "]
+  \ The following is an example using the RETAIL domain:\n\n\
+  \  [{] \n\n\
+  \  [\"AttributeName\": \"demand\",] \n\n\
+  \  [\"Transformations\": {\"aggregation\": \"sum\", \"middlefill\": \"zero\", \"backfill\": \
+   \"zero\"}] \n\n\
+  \  [}]"]
 
 type nonrec attribute_configs = attribute_config list [@@ocaml.doc ""]
 
@@ -3884,365 +2787,147 @@ type nonrec configuration = (name * values) list [@@ocaml.doc ""]
 type nonrec additional_dataset = {
   configuration : configuration option;
       [@ocaml.doc
-        " {b Weather Index} \n\n\
-        \ To enable the Weather Index, do not specify a value for [Configuration].\n\
+        "{b Weather Index} \n\n\
+        \ To enable the Weather Index, do not specify a value for \
+         {!type-additional_dataset.configuration}.\n\n\
+        \  {b Holidays} \n\n\
+        \  {b Holidays} \n\n\
+        \ To enable Holidays, set [CountryCode] to one of the following two-letter country codes:\n\n\
         \ \n\
-        \   {b Holidays} \n\
-        \  \n\
-        \    {b Holidays} \n\
-        \   \n\
-        \    To enable Holidays, set [CountryCode] to one of the following two-letter country codes:\n\
-        \    \n\
-        \     {ul\n\
-        \           {-  \"AL\" - ALBANIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"AR\" - ARGENTINA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"AT\" - AUSTRIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"AU\" - AUSTRALIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BA\" - BOSNIA HERZEGOVINA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BE\" - BELGIUM\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BG\" - BULGARIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BO\" - BOLIVIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BR\" - BRAZIL\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"BY\" - BELARUS\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CA\" - CANADA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CL\" - CHILE\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CO\" - COLOMBIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CR\" - COSTA RICA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"HR\" - CROATIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CZ\" - CZECH REPUBLIC\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"DK\" - DENMARK\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"EC\" - ECUADOR\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"EE\" - ESTONIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"ET\" - ETHIOPIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"FI\" - FINLAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"FR\" - FRANCE\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"DE\" - GERMANY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"GR\" - GREECE\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"HU\" - HUNGARY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"IS\" - ICELAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"IN\" - INDIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"IE\" - IRELAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"IT\" - ITALY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"JP\" - JAPAN\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"KZ\" - KAZAKHSTAN\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"KR\" - KOREA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"LV\" - LATVIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"LI\" - LIECHTENSTEIN\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"LT\" - LITHUANIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"LU\" - LUXEMBOURG\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"MK\" - MACEDONIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"MT\" - MALTA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"MX\" - MEXICO\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"MD\" - MOLDOVA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"ME\" - MONTENEGRO\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"NL\" - NETHERLANDS\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"NZ\" - NEW ZEALAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"NI\" - NICARAGUA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"NG\" - NIGERIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"NO\" - NORWAY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"PA\" - PANAMA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"PY\" - PARAGUAY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"PE\" - PERU\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"PL\" - POLAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"PT\" - PORTUGAL\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"RO\" - ROMANIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"RU\" - RUSSIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"RS\" - SERBIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"SK\" - SLOVAKIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"SI\" - SLOVENIA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"ZA\" - SOUTH AFRICA\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"ES\" - SPAIN\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"SE\" - SWEDEN\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"CH\" - SWITZERLAND\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"UA\" - UKRAINE\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"AE\" - UNITED ARAB EMIRATES\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"US\" - UNITED STATES\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"UK\" - UNITED KINGDOM\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"UY\" - URUGUAY\n\
-        \               \n\
-        \                }\n\
-        \           {-  \"VE\" - VENEZUELA\n\
-        \               \n\
-        \                }\n\
-        \           }\n\
-        \  "]
+         {ul {- \"AL\" - ALBANIA} {- \"AR\" - ARGENTINA} {- \"AT\" - AUSTRIA} {- \"AU\" - \
+         AUSTRALIA} {- \"BA\" - BOSNIA HERZEGOVINA} {- \"BE\" - BELGIUM} {- \"BG\" - BULGARIA} {- \
+         \"BO\" - BOLIVIA} {- \"BR\" - BRAZIL} {- \"BY\" - BELARUS} {- \"CA\" - CANADA} {- \"CL\" \
+         - CHILE} {- \"CO\" - COLOMBIA} {- \"CR\" - COSTA RICA} {- \"HR\" - CROATIA} {- \"CZ\" - \
+         CZECH REPUBLIC} {- \"DK\" - DENMARK} {- \"EC\" - ECUADOR} {- \"EE\" - ESTONIA} {- \"ET\" \
+         - ETHIOPIA} {- \"FI\" - FINLAND} {- \"FR\" - FRANCE} {- \"DE\" - GERMANY} {- \"GR\" - \
+         GREECE} {- \"HU\" - HUNGARY} {- \"IS\" - ICELAND} {- \"IN\" - INDIA} {- \"IE\" - IRELAND} \
+         {- \"IT\" - ITALY} {- \"JP\" - JAPAN} {- \"KZ\" - KAZAKHSTAN} {- \"KR\" - KOREA} {- \
+         \"LV\" - LATVIA} {- \"LI\" - LIECHTENSTEIN} {- \"LT\" - LITHUANIA} {- \"LU\" - \
+         LUXEMBOURG} {- \"MK\" - MACEDONIA} {- \"MT\" - MALTA} {- \"MX\" - MEXICO} {- \"MD\" - \
+         MOLDOVA} {- \"ME\" - MONTENEGRO} {- \"NL\" - NETHERLANDS} {- \"NZ\" - NEW ZEALAND} {- \
+         \"NI\" - NICARAGUA} {- \"NG\" - NIGERIA} {- \"NO\" - NORWAY} {- \"PA\" - PANAMA} {- \
+         \"PY\" - PARAGUAY} {- \"PE\" - PERU} {- \"PL\" - POLAND} {- \"PT\" - PORTUGAL} {- \"RO\" \
+         - ROMANIA} {- \"RU\" - RUSSIA} {- \"RS\" - SERBIA} {- \"SK\" - SLOVAKIA} {- \"SI\" - \
+         SLOVENIA} {- \"ZA\" - SOUTH AFRICA} {- \"ES\" - SPAIN} {- \"SE\" - SWEDEN} {- \"CH\" - \
+         SWITZERLAND} {- \"UA\" - UKRAINE} {- \"AE\" - UNITED ARAB EMIRATES} {- \"US\" - UNITED \
+         STATES} {- \"UK\" - UNITED KINGDOM} {- \"UY\" - URUGUAY} {- \"VE\" - VENEZUELA}}"]
   name : name;
       [@ocaml.doc
-        "The name of the additional dataset. Valid names: [\"holiday\"] and [\"weather\"].\n"]
+        "The name of the additional dataset. Valid names: [\"holiday\"] and [\"weather\"]."]
 }
 [@@ocaml.doc
-  "Describes an additional dataset. This object is part of the [DataConfig] object. Forecast \
-   supports the Weather Index and Holidays additional datasets.\n\n\
-  \  {b Weather Index} \n\
-  \ \n\
-  \  The Amazon Forecast Weather Index is a built-in dataset that incorporates historical and \
+  "Describes an additional dataset. This object is part of the {!type-data_config} object. \
+   Forecast supports the Weather Index and Holidays additional datasets.\n\n\
+  \  {b Weather Index} \n\n\
+  \ The Amazon Forecast Weather Index is a built-in dataset that incorporates historical and \
    projected weather information into your model. The Weather Index supplements your datasets with \
    over two years of historical weather data and up to 14 days of projected weather data. For more \
-   information, see {{:https://docs.aws.amazon.com/forecast/latest/dg/weather.html}Amazon Forecast \
-   Weather Index}.\n\
-  \  \n\
-  \    {b Holidays} \n\
-  \   \n\
-  \    Holidays is a built-in dataset that incorporates national holiday information into your \
-   model. It provides native support for the holiday calendars of 66 countries. To view the \
-   holiday calendars, refer to the {{:http://jollyday.sourceforge.net/data.html}Jollyday} library. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/forecast/latest/dg/holidays.html}Holidays Featurization}.\n\
-  \    "]
+   information, see {{: https://docs.aws.amazon.com/forecast/latest/dg/weather.html }Amazon \
+   Forecast Weather Index}.\n\n\
+  \  {b Holidays} \n\n\
+  \ Holidays is a built-in dataset that incorporates national holiday information into your model. \
+   It provides native support for the holiday calendars of 66 countries. To view the holiday \
+   calendars, refer to the {{: http://jollyday.sourceforge.net/data.html }Jollyday} library. For \
+   more information, see {{: https://docs.aws.amazon.com/forecast/latest/dg/holidays.html \
+   }Holidays Featurization}."]
 
 type nonrec additional_datasets = additional_dataset list [@@ocaml.doc ""]
 
 type nonrec data_config = {
   additional_datasets : additional_datasets option;
-      [@ocaml.doc "Additional built-in datasets like Holidays and the Weather Index.\n"]
+      [@ocaml.doc "Additional built-in datasets like Holidays and the Weather Index."]
   attribute_configs : attribute_configs option;
-      [@ocaml.doc "Aggregation and filling options for attributes in your dataset group.\n"]
-  dataset_group_arn : arn; [@ocaml.doc "The ARN of the dataset group used to train the predictor.\n"]
+      [@ocaml.doc "Aggregation and filling options for attributes in your dataset group."]
+  dataset_group_arn : arn; [@ocaml.doc "The ARN of the dataset group used to train the predictor."]
 }
-[@@ocaml.doc "The data configuration for your dataset group and any additional datasets.\n"]
+[@@ocaml.doc "The data configuration for your dataset group and any additional datasets."]
 
 type nonrec describe_auto_predictor_response = {
   time_alignment_boundary : time_alignment_boundary option;
-      [@ocaml.doc "The time boundary Forecast uses when aggregating data.\n"]
+      [@ocaml.doc "The time boundary Forecast uses when aggregating data."]
   monitor_info : monitor_info option;
       [@ocaml.doc
-        "A object with the Amazon Resource Name (ARN) and status of the monitor resource.\n"]
+        "A object with the Amazon Resource Name (ARN) and status of the monitor resource."]
   explainability_info : explainability_info option;
-      [@ocaml.doc "Provides the status and ARN of the Predictor Explainability.\n"]
+      [@ocaml.doc "Provides the status and ARN of the Predictor Explainability."]
   optimization_metric : optimization_metric option;
-      [@ocaml.doc "The accuracy metric used to optimize the predictor.\n"]
+      [@ocaml.doc "The accuracy metric used to optimize the predictor."]
   last_modification_time : timestamp option;
       [@ocaml.doc
         "The last time the resource was modified. The timestamp depends on the status of the job:\n\n\
-        \ {ul\n\
-        \       {-   [CREATE_PENDING] - The [CreationTime].\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_IN_PROGRESS] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING] - The current timestamp.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPED] - When the job stopped.\n\
-        \           \n\
-        \            }\n\
-        \       {-   [ACTIVE] or [CREATE_FAILED] - When the job finished or failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  creation_time : timestamp option;
-      [@ocaml.doc "The timestamp of the CreateAutoPredictor request.\n"]
+        \ \n\
+         {ul {- [CREATE_PENDING] - The {!type-describe_auto_predictor_response.creation_time}.} {- \
+         [CREATE_IN_PROGRESS] - The current timestamp.} {- [CREATE_STOPPING] - The current \
+         timestamp.} {- [CREATE_STOPPED] - When the job stopped.} {- [ACTIVE] or [CREATE_FAILED] - \
+         When the job finished or failed.}}"]
+  creation_time : timestamp option; [@ocaml.doc "The timestamp of the CreateAutoPredictor request."]
   message : message option;
-      [@ocaml.doc "In the event of an error, a message detailing the cause of the error.\n"]
+      [@ocaml.doc "In the event of an error, a message detailing the cause of the error."]
   status : status option;
       [@ocaml.doc
         "The status of the predictor. States include: \n\n\
-        \ {ul\n\
-        \       {-   [ACTIVE] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [CREATE_STOPPING], [CREATE_STOPPED] \n\
-        \           \n\
-        \            }\n\
-        \       {-   [DELETE_PENDING], [DELETE_IN_PROGRESS], [DELETE_FAILED] \n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [ACTIVE]} {- [CREATE_PENDING], [CREATE_IN_PROGRESS], [CREATE_FAILED]} {- \
+         [CREATE_STOPPING], [CREATE_STOPPED]} {- [DELETE_PENDING], [DELETE_IN_PROGRESS], \
+         [DELETE_FAILED]}}"]
   estimated_time_remaining_in_minutes : long option;
       [@ocaml.doc
-        "The estimated time remaining in minutes for the predictor training job to complete.\n"]
+        "The estimated time remaining in minutes for the predictor training job to complete."]
   reference_predictor_summary : reference_predictor_summary option;
       [@ocaml.doc
         "The ARN and state of the reference predictor. This parameter is only valid for retrained \
-         or upgraded predictors.\n"]
+         or upgraded predictors."]
   encryption_config : encryption_config option; [@ocaml.doc ""]
   data_config : data_config option;
-      [@ocaml.doc "The data configuration for your dataset group and any additional datasets.\n"]
+      [@ocaml.doc "The data configuration for your dataset group and any additional datasets."]
   dataset_import_job_arns : arn_list option;
       [@ocaml.doc
         "An array of the ARNs of the dataset import jobs used to import training data for the \
-         predictor.\n"]
+         predictor."]
   forecast_dimensions : forecast_dimensions option;
       [@ocaml.doc
         "An array of dimension (field) names that specify the attributes used to group your time \
-         series.\n"]
+         series."]
   forecast_frequency : frequency option;
       [@ocaml.doc
         "The frequency of predictions in a forecast.\n\n\
         \ Valid intervals are Y (Year), M (Month), W (Week), D (Day), H (Hour), 30min (30 \
          minutes), 15min (15 minutes), 10min (10 minutes), 5min (5 minutes), and 1min (1 minute). \
-         For example, \"Y\" indicates every year and \"5min\" indicates every five minutes.\n\
-        \ "]
+         For example, \"Y\" indicates every year and \"5min\" indicates every five minutes."]
   forecast_types : forecast_types option;
       [@ocaml.doc
         "The forecast types used during predictor training. Default value is \
-         \\[\"0.1\",\"0.5\",\"0.9\"\\].\n"]
+         \\[\"0.1\",\"0.5\",\"0.9\"\\]."]
   forecast_horizon : integer option;
       [@ocaml.doc
         "The number of time-steps that the model predicts. The forecast horizon is also called the \
-         prediction length.\n"]
-  predictor_name : name option; [@ocaml.doc "The name of the predictor.\n"]
-  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor\n"]
+         prediction length."]
+  predictor_name : name option; [@ocaml.doc "The name of the predictor."]
+  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor"]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_auto_predictor_request = {
-  predictor_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor.\n"]
+  predictor_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_what_if_forecast_request = {
   what_if_forecast_arn : long_arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if forecast that you want to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast that you want to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_what_if_forecast_export_request = {
   what_if_forecast_export_arn : long_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if forecast export that you want to delete.\n"]
+        "The Amazon Resource Name (ARN) of the what-if forecast export that you want to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_what_if_analysis_request = {
   what_if_analysis_arn : arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the what-if analysis that you want to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis that you want to delete."]
 }
 [@@ocaml.doc ""]
 
@@ -4250,80 +2935,78 @@ type nonrec delete_resource_tree_request = {
   resource_arn : arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the parent resource to delete. All child resources of \
-         the parent resource will also be deleted.\n"]
+         the parent resource will also be deleted."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_predictor_request = {
-  predictor_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to delete.\n"]
+  predictor_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_predictor_backtest_export_job_request = {
   predictor_backtest_export_job_arn : arn;
-      [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the predictor backtest export job to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor backtest export job to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_monitor_request = {
-  monitor_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to delete.\n"]
+  monitor_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_forecast_request = {
-  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast to delete.\n"]
+  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_forecast_export_job_request = {
   forecast_export_job_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast export job to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_explainability_request = {
   explainability_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability resource to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability resource to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_explainability_export_request = {
   explainability_export_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export to delete. \n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability export to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_dataset_request = {
-  dataset_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset to delete.\n"]
+  dataset_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_dataset_import_job_request = {
   dataset_import_job_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_dataset_group_request = {
   dataset_group_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group to delete.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_forecast_response = {
   what_if_forecast_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_forecast_request = {
   tags : tags option;
       [@ocaml.doc
-        "A list of \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html}tags} \
-         to apply to the what if forecast.\n"]
+        "A list of {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html }tags} to \
+         apply to the what if forecast."]
   time_series_replacements_data_source : time_series_replacements_data_source option;
       [@ocaml.doc
         "The replacement time series dataset, which contains the rows that you want to change in \
@@ -4331,260 +3014,189 @@ type nonrec create_what_if_forecast_request = {
          rows that are in the baseline related time series. Include only the rows \
          (measure-dimension combinations) that you want to include in the what-if forecast.\n\n\
         \ This dataset is merged with the original time series to create a transformed dataset \
-         that is used for the what-if analysis.\n\
-        \ \n\
-        \  This dataset should contain the items to modify (such as item_id or workforce_type), \
-         any relevant dimensions, the timestamp column, and at least one of the related time \
-         series columns. This file should not contain duplicate timestamps for the same time \
-         series.\n\
-        \  \n\
-        \   Timestamps and item_ids not included in this dataset are not included in the what-if \
-         analysis. \n\
-        \   "]
+         that is used for the what-if analysis.\n\n\
+        \ This dataset should contain the items to modify (such as item_id or workforce_type), any \
+         relevant dimensions, the timestamp column, and at least one of the related time series \
+         columns. This file should not contain duplicate timestamps for the same time series.\n\n\
+        \ Timestamps and item_ids not included in this dataset are not included in the what-if \
+         analysis."]
   time_series_transformations : time_series_transformations option;
       [@ocaml.doc
         "The transformations that are applied to the baseline time series. Each transformation \
          contains an action and a set of conditions. An action is applied only when all conditions \
-         are met. If no conditions are provided, the action is applied to all items.\n"]
-  what_if_analysis_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis.\n"]
+         are met. If no conditions are provided, the action is applied to all items."]
+  what_if_analysis_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis."]
   what_if_forecast_name : name;
       [@ocaml.doc
-        "The name of the what-if forecast. Names must be unique within each what-if analysis.\n"]
+        "The name of the what-if forecast. Names must be unique within each what-if analysis."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_forecast_export_response = {
   what_if_forecast_export_arn : long_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if forecast."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_forecast_export_request = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   tags : tags option;
       [@ocaml.doc
-        "A list of \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html}tags} \
-         to apply to the what if forecast.\n"]
+        "A list of {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html }tags} to \
+         apply to the what if forecast."]
   destination : data_destination;
       [@ocaml.doc
         "The location where you want to save the forecast and an Identity and Access Management \
          (IAM) role that Amazon Forecast can assume to access the location. The forecast must be \
          exported to an Amazon S3 bucket.\n\n\
-        \ If encryption is used, [Destination] must include an Key Management Service (KMS) key. \
-         The IAM role must allow Amazon Forecast permission to access the key.\n\
-        \ "]
+        \ If encryption is used, {!type-create_what_if_forecast_export_request.destination} must \
+         include an Key Management Service (KMS) key. The IAM role must allow Amazon Forecast \
+         permission to access the key."]
   what_if_forecast_arns : what_if_forecast_arn_list_for_export;
-      [@ocaml.doc "The list of what-if forecast Amazon Resource Names (ARNs) to export.\n"]
-  what_if_forecast_export_name : name; [@ocaml.doc "The name of the what-if forecast to export.\n"]
+      [@ocaml.doc "The list of what-if forecast Amazon Resource Names (ARNs) to export."]
+  what_if_forecast_export_name : name; [@ocaml.doc "The name of the what-if forecast to export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_analysis_response = {
   what_if_analysis_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the what-if analysis."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_what_if_analysis_request = {
   tags : tags option;
       [@ocaml.doc
-        "A list of \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html}tags} \
-         to apply to the what if forecast.\n"]
+        "A list of {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html }tags} to \
+         apply to the what if forecast."]
   time_series_selector : time_series_selector option;
       [@ocaml.doc
         "Defines the set of time series that are used in the what-if analysis with a \
-         [TimeSeriesIdentifiers] object. What-if analyses are performed only for the time series \
-         in this object.\n\n\
-        \ The [TimeSeriesIdentifiers] object needs the following information:\n\
+         {!type-time_series_identifiers} object. What-if analyses are performed only for the time \
+         series in this object.\n\n\
+        \ The {!type-time_series_identifiers} object needs the following information:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [DataSource] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [Format] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [Schema] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the baseline forecast.\n"]
+         {ul {- {!type-data_source}} {- {!type-format}} {- {!type-schema}}}"]
+  forecast_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the baseline forecast."]
   what_if_analysis_name : name;
-      [@ocaml.doc "The name of the what-if analysis. Each name must be unique.\n"]
+      [@ocaml.doc "The name of the what-if analysis. Each name must be unique."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_predictor_response = {
-  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor.\n"]
+  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_predictor_request = {
   optimization_metric : optimization_metric option;
-      [@ocaml.doc "The accuracy metric used to optimize the predictor.\n"]
+      [@ocaml.doc "The accuracy metric used to optimize the predictor."]
   tags : tags option;
       [@ocaml.doc
         "The optional metadata that you apply to the predictor to help you categorize and organize \
          them. Each tag consists of a key and an optional value, both of which you define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   encryption_config : encryption_config option;
       [@ocaml.doc
         "An Key Management Service (KMS) key and the Identity and Access Management (IAM) role \
-         that Amazon Forecast can assume to access the key.\n"]
-  featurization_config : featurization_config; [@ocaml.doc "The featurization configuration.\n"]
+         that Amazon Forecast can assume to access the key."]
+  featurization_config : featurization_config; [@ocaml.doc "The featurization configuration."]
   input_data_config : input_data_config;
       [@ocaml.doc
-        "Describes the dataset group that contains the data to use to train the predictor.\n"]
+        "Describes the dataset group that contains the data to use to train the predictor."]
   hpo_config : hyper_parameter_tuning_job_config option;
       [@ocaml.doc
         "Provides hyperparameter override values for the algorithm. If you don't provide this \
          parameter, Amazon Forecast uses default values. The individual algorithms specify which \
          hyperparameters support hyperparameter optimization (HPO). For more information, see \
          [aws-forecast-choosing-recipes].\n\n\
-        \ If you included the [HPOConfig] object, you must set [PerformHPO] to true.\n\
-        \ "]
+        \ If you included the {!type-create_predictor_request.hpo_config} object, you must set \
+         {!type-create_predictor_request.perform_hp_o} to true."]
   evaluation_parameters : evaluation_parameters option;
       [@ocaml.doc
         "Used to override the default evaluation parameters of the specified algorithm. Amazon \
          Forecast evaluates a predictor by splitting a dataset into training data and testing \
          data. The evaluation parameters define how to perform the split and the number of \
-         iterations.\n"]
+         iterations."]
   training_parameters : training_parameters option;
       [@ocaml.doc
         "The hyperparameters to override for model training. The hyperparameters that you can \
          override are listed in the individual algorithms. For the list of supported algorithms, \
-         see [aws-forecast-choosing-recipes].\n"]
+         see [aws-forecast-choosing-recipes]."]
   perform_hp_o : boolean_ option;
       [@ocaml.doc
         "Whether to perform hyperparameter optimization (HPO). HPO finds optimal hyperparameter \
          values for your training data. The process of performing HPO is known as running a \
          hyperparameter tuning job.\n\n\
         \ The default value is [false]. In this case, Amazon Forecast uses default hyperparameter \
-         values from the chosen algorithm.\n\
+         values from the chosen algorithm.\n\n\
+        \ To override the default values, set {!type-create_predictor_request.perform_hp_o} to \
+         [true] and, optionally, supply the {!type-hyper_parameter_tuning_job_config} object. The \
+         tuning job specifies a metric to optimize, which hyperparameters participate in tuning, \
+         and the valid range for each tunable hyperparameter. In this case, you are required to \
+         specify an algorithm and {!type-create_predictor_request.perform_auto_m_l} must be \
+         false.\n\n\
+        \ The following algorithms support HPO:\n\n\
         \ \n\
-        \  To override the default values, set [PerformHPO] to [true] and, optionally, supply the \
-         [HyperParameterTuningJobConfig] object. The tuning job specifies a metric to optimize, \
-         which hyperparameters participate in tuning, and the valid range for each tunable \
-         hyperparameter. In this case, you are required to specify an algorithm and \
-         [PerformAutoML] must be false.\n\
-        \  \n\
-        \   The following algorithms support HPO:\n\
-        \   \n\
-        \    {ul\n\
-        \          {-  DeepAR+\n\
-        \              \n\
-        \               }\n\
-        \          {-  CNN-QR\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- DeepAR+} {- CNN-QR}}"]
   auto_ml_override_strategy : auto_ml_override_strategy option;
       [@ocaml.doc
-        "  The [LatencyOptimized] AutoML override strategy is only available in private beta. \
+        "The [LatencyOptimized] AutoML override strategy is only available in private beta. \
          Contact Amazon Web Services Support or your account manager to learn more about access \
-         privileges. \n\
-        \ \n\
-        \   Used to overide the default AutoML strategy, which is to optimize predictor accuracy. \
-         To apply an AutoML strategy that minimizes training time, use [LatencyOptimized].\n\
-        \   \n\
-        \    This parameter is only valid for predictors trained using AutoML.\n\
-        \    "]
+         privileges. \n\n\
+        \  Used to overide the default AutoML strategy, which is to optimize predictor accuracy. \
+         To apply an AutoML strategy that minimizes training time, use [LatencyOptimized].\n\n\
+        \ This parameter is only valid for predictors trained using AutoML."]
   perform_auto_m_l : boolean_ option;
       [@ocaml.doc
         "Whether to perform AutoML. When Amazon Forecast performs AutoML, it evaluates the \
          algorithms it provides and chooses the best algorithm and configuration for your training \
          dataset.\n\n\
-        \ The default value is [false]. In this case, you are required to specify an algorithm.\n\
-        \ \n\
-        \  Set [PerformAutoML] to [true] to have Amazon Forecast perform AutoML. This is a good \
-         option if you aren't sure which algorithm is suitable for your training data. In this \
-         case, [PerformHPO] must be false.\n\
-        \  "]
+        \ The default value is [false]. In this case, you are required to specify an algorithm.\n\n\
+        \ Set {!type-create_predictor_request.perform_auto_m_l} to [true] to have Amazon Forecast \
+         perform AutoML. This is a good option if you aren't sure which algorithm is suitable for \
+         your training data. In this case, {!type-create_predictor_request.perform_hp_o} must be \
+         false."]
   forecast_types : forecast_types option;
       [@ocaml.doc
         "Specifies the forecast types used to train a predictor. You can specify up to five \
          forecast types. Forecast types can be quantiles from 0.01 to 0.99, by increments of 0.01 \
          or higher. You can also specify the mean forecast with [mean]. \n\n\
-        \ The default value is [\\[\"0.10\", \"0.50\", \"0.9\"\\]].\n\
-        \ "]
+        \ The default value is [\\[\"0.10\", \"0.50\", \"0.9\"\\]]."]
   forecast_horizon : integer;
       [@ocaml.doc
         "Specifies the number of time-steps that the model is trained to predict. The forecast \
          horizon is also called the prediction length.\n\n\
         \ For example, if you configure a dataset for daily data collection (using the \
          [DataFrequency] parameter of the [CreateDataset] operation) and set the forecast horizon \
-         to 10, the model returns predictions for 10 days.\n\
-        \ \n\
-        \  The maximum forecast horizon is the lesser of 500 time-steps or 1/3 of the \
-         TARGET_TIME_SERIES dataset length.\n\
-        \  "]
+         to 10, the model returns predictions for 10 days.\n\n\
+        \ The maximum forecast horizon is the lesser of 500 time-steps or 1/3 of the \
+         TARGET_TIME_SERIES dataset length."]
   algorithm_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the algorithm to use for model training. Required if \
-         [PerformAutoML] is not set to [true].\n\n\
-        \  {b Supported algorithms:} \n\
+         {!type-create_predictor_request.perform_auto_m_l} is not set to [true].\n\n\
+        \  {b Supported algorithms:} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [arn:aws:forecast:::algorithm/ARIMA] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [arn:aws:forecast:::algorithm/CNN-QR] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [arn:aws:forecast:::algorithm/Deep_AR_Plus] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [arn:aws:forecast:::algorithm/ETS] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [arn:aws:forecast:::algorithm/NPTS] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [arn:aws:forecast:::algorithm/Prophet] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
-  predictor_name : name; [@ocaml.doc "A name for the predictor.\n"]
+         {ul {- [arn:aws:forecast:::algorithm/ARIMA]} {- [arn:aws:forecast:::algorithm/CNN-QR]} {- \
+         [arn:aws:forecast:::algorithm/Deep_AR_Plus]} {- [arn:aws:forecast:::algorithm/ETS]} {- \
+         [arn:aws:forecast:::algorithm/NPTS]} {- [arn:aws:forecast:::algorithm/Prophet]}}"]
+  predictor_name : name; [@ocaml.doc "A name for the predictor."]
 }
 [@@ocaml.doc ""]
 
@@ -4592,73 +3204,56 @@ type nonrec create_predictor_backtest_export_job_response = {
   predictor_backtest_export_job_arn : arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the predictor backtest export job that you want to \
-         export.\n"]
+         export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_predictor_backtest_export_job_request = {
   format : format option;
-      [@ocaml.doc "The format of the exported data, CSV or PARQUET. The default value is CSV.\n"]
+      [@ocaml.doc "The format of the exported data, CSV or PARQUET. The default value is CSV."]
   tags : tags option;
       [@ocaml.doc
         "Optional metadata to help you categorize and organize your backtests. Each tag consists \
          of a key and an optional value, both of which you define. Tag keys and values are case \
          sensitive.\n\n\
-        \ The following restrictions apply to tags:\n\
+        \ The following restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For each resource, each tag key must be unique and each tag key must have one \
-         value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum number of tags per resource: 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length: 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length: 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Accepted characters: all letters and numbers, spaces representable in UTF-8, \
-         and + - = . _ : / \\@. If your tagging schema is used across other services and \
-         resources, the character restrictions of those services also apply. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Key prefixes cannot include any upper or lowercase combination of [aws:] or \
-         [AWS:]. Values can have this prefix. If a tag value has [aws] as its prefix but the key \
-         does not, Forecast considers it to be a user tag and will count against the limit of 50 \
-         tags. Tags with only the key prefix of [aws] do not count against your tags per resource \
-         limit. You cannot edit or delete tag keys with this prefix.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For each resource, each tag key must be unique and each tag key must have one \
+         value.} {- Maximum number of tags per resource: 50.} {- Maximum key length: 128 Unicode \
+         characters in UTF-8.} {- Maximum value length: 256 Unicode characters in UTF-8.} {- \
+         Accepted characters: all letters and numbers, spaces representable in UTF-8, and + - = . \
+         _ : / \\@. If your tagging schema is used across other services and resources, the \
+         character restrictions of those services also apply.} {- Key prefixes cannot include any \
+         upper or lowercase combination of [aws:] or [AWS:]. Values can have this prefix. If a tag \
+         value has [aws] as its prefix but the key does not, Forecast considers it to be a user \
+         tag and will count against the limit of 50 tags. Tags with only the key prefix of [aws] \
+         do not count against your tags per resource limit. You cannot edit or delete tag keys \
+         with this prefix.}}"]
   destination : data_destination; [@ocaml.doc ""]
   predictor_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor that you want to export.\n"]
-  predictor_backtest_export_job_name : name; [@ocaml.doc "The name for the backtest export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor that you want to export."]
+  predictor_backtest_export_job_name : name; [@ocaml.doc "The name for the backtest export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_monitor_response = {
-  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource.\n"]
+  monitor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the monitor resource."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_monitor_request = {
   tags : tags option;
       [@ocaml.doc
-        "A list of \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html}tags} \
-         to apply to the monitor resource.\n"]
-  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to monitor.\n"]
-  monitor_name : name; [@ocaml.doc "The name of the monitor resource.\n"]
+        "A list of {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/tagging-forecast-resources.html }tags} to \
+         apply to the monitor resource."]
+  resource_arn : arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor to monitor."]
+  monitor_name : name; [@ocaml.doc "The name of the monitor resource."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_forecast_response = {
-  forecast_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast.\n"]
+  forecast_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast."]
 }
 [@@ocaml.doc ""]
 
@@ -4666,60 +3261,28 @@ type nonrec create_forecast_request = {
   time_series_selector : time_series_selector option;
       [@ocaml.doc
         "Defines the set of time series that are used to create the forecasts in a \
-         [TimeSeriesIdentifiers] object.\n\n\
-        \ The [TimeSeriesIdentifiers] object needs the following information:\n\
+         {!type-time_series_identifiers} object.\n\n\
+        \ The {!type-time_series_identifiers} object needs the following information:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [DataSource] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [Format] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [Schema] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- {!type-data_source}} {- {!type-format}} {- {!type-schema}}}"]
   tags : tags option;
       [@ocaml.doc
         "The optional metadata that you apply to the forecast to help you categorize and organize \
          them. Each tag consists of a key and an optional value, both of which you define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   forecast_types : forecast_types option;
       [@ocaml.doc
         "The quantiles at which probabilistic forecasts are generated. {b You can currently \
@@ -4728,81 +3291,59 @@ type nonrec create_forecast_request = {
          (0.50) when the distribution is not symmetric (for example, Beta and Negative Binomial). \
          \n\n\
         \ The default quantiles are the quantiles you specified during predictor creation. If you \
-         didn't specify quantiles, the default values are [\\[\"0.1\", \"0.5\", \"0.9\"\\]]. \n\
-        \ "]
+         didn't specify quantiles, the default values are [\\[\"0.1\", \"0.5\", \"0.9\"\\]]."]
   predictor_arn : arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the predictor to use to generate the forecast.\n"]
-  forecast_name : name; [@ocaml.doc "A name for the forecast.\n"]
+        "The Amazon Resource Name (ARN) of the predictor to use to generate the forecast."]
+  forecast_name : name; [@ocaml.doc "A name for the forecast."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_forecast_export_job_response = {
   forecast_export_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_forecast_export_job_request = {
   format : format option;
-      [@ocaml.doc "The format of the exported data, CSV or PARQUET. The default value is CSV.\n"]
+      [@ocaml.doc "The format of the exported data, CSV or PARQUET. The default value is CSV."]
   tags : tags option;
       [@ocaml.doc
         "The optional metadata that you apply to the forecast export job to help you categorize \
          and organize them. Each tag consists of a key and an optional value, both of which you \
          define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   destination : data_destination;
       [@ocaml.doc
         "The location where you want to save the forecast and an Identity and Access Management \
          (IAM) role that Amazon Forecast can assume to access the location. The forecast must be \
          exported to an Amazon S3 bucket.\n\n\
-        \ If encryption is used, [Destination] must include an Key Management Service (KMS) key. \
-         The IAM role must allow Amazon Forecast permission to access the key.\n\
-        \ "]
+        \ If encryption is used, {!type-create_forecast_export_job_request.destination} must \
+         include an Key Management Service (KMS) key. The IAM role must allow Amazon Forecast \
+         permission to access the key."]
   forecast_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast that you want to export.\n"]
-  forecast_export_job_name : name; [@ocaml.doc "The name for the forecast export job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the forecast that you want to export."]
+  forecast_export_job_name : name; [@ocaml.doc "The name for the forecast export job."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_explainability_response = {
   explainability_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability."]
 }
 [@@ocaml.doc ""]
 
@@ -4812,118 +3353,82 @@ type nonrec create_explainability_request = {
         "Optional metadata to help you categorize and organize your resources. Each tag consists \
          of a key and an optional value, both of which you define. Tag keys and values are case \
          sensitive.\n\n\
-        \ The following restrictions apply to tags:\n\
+        \ The following restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For each resource, each tag key must be unique and each tag key must have one \
-         value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum number of tags per resource: 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length: 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length: 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Accepted characters: all letters and numbers, spaces representable in UTF-8, \
-         and + - = . _ : / \\@. If your tagging schema is used across other services and \
-         resources, the character restrictions of those services also apply. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Key prefixes cannot include any upper or lowercase combination of [aws:] or \
-         [AWS:]. Values can have this prefix. If a tag value has [aws] as its prefix but the key \
-         does not, Forecast considers it to be a user tag and will count against the limit of 50 \
-         tags. Tags with only the key prefix of [aws] do not count against your tags per resource \
-         limit. You cannot edit or delete tag keys with this prefix.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For each resource, each tag key must be unique and each tag key must have one \
+         value.} {- Maximum number of tags per resource: 50.} {- Maximum key length: 128 Unicode \
+         characters in UTF-8.} {- Maximum value length: 256 Unicode characters in UTF-8.} {- \
+         Accepted characters: all letters and numbers, spaces representable in UTF-8, and + - = . \
+         _ : / \\@. If your tagging schema is used across other services and resources, the \
+         character restrictions of those services also apply.} {- Key prefixes cannot include any \
+         upper or lowercase combination of [aws:] or [AWS:]. Values can have this prefix. If a tag \
+         value has [aws] as its prefix but the key does not, Forecast considers it to be a user \
+         tag and will count against the limit of 50 tags. Tags with only the key prefix of [aws] \
+         do not count against your tags per resource limit. You cannot edit or delete tag keys \
+         with this prefix.}}"]
   end_date_time : local_date_time option;
       [@ocaml.doc
-        "If [TimePointGranularity] is set to [SPECIFIC], define the last time point for the \
-         Explainability.\n\n\
-        \ Use the following timestamp format: yyyy-MM-ddTHH:mm:ss (example: 2015-01-01T20:00:00)\n\
-        \ "]
+        "If {!type-time_point_granularity} is set to [SPECIFIC], define the last time point for \
+         the Explainability.\n\n\
+        \ Use the following timestamp format: yyyy-MM-ddTHH:mm:ss (example: 2015-01-01T20:00:00)"]
   start_date_time : local_date_time option;
       [@ocaml.doc
-        "If [TimePointGranularity] is set to [SPECIFIC], define the first point for the \
+        "If {!type-time_point_granularity} is set to [SPECIFIC], define the first point for the \
          Explainability.\n\n\
-        \ Use the following timestamp format: yyyy-MM-ddTHH:mm:ss (example: 2015-01-01T20:00:00)\n\
-        \ "]
+        \ Use the following timestamp format: yyyy-MM-ddTHH:mm:ss (example: 2015-01-01T20:00:00)"]
   enable_visualization : boolean_ option;
       [@ocaml.doc
         "Create an Explainability visualization that is viewable within the Amazon Web Services \
-         console.\n"]
+         console."]
   schema : schema option; [@ocaml.doc ""]
   data_source : data_source option; [@ocaml.doc ""]
   explainability_config : explainability_config;
       [@ocaml.doc
         "The configuration settings that define the granularity of time series and time points for \
-         the Explainability.\n"]
+         the Explainability."]
   resource_arn : arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Predictor or Forecast used to create the \
-         Explainability.\n"]
-  explainability_name : name; [@ocaml.doc "A unique name for the Explainability.\n"]
+         Explainability."]
+  explainability_name : name; [@ocaml.doc "A unique name for the Explainability."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_explainability_export_response = {
   explainability_export_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_explainability_export_request = {
-  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET.\n"]
+  format : format option; [@ocaml.doc "The format of the exported data, CSV or PARQUET."]
   tags : tags option;
       [@ocaml.doc
         "Optional metadata to help you categorize and organize your resources. Each tag consists \
          of a key and an optional value, both of which you define. Tag keys and values are case \
          sensitive.\n\n\
-        \ The following restrictions apply to tags:\n\
+        \ The following restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For each resource, each tag key must be unique and each tag key must have one \
-         value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum number of tags per resource: 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length: 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length: 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Accepted characters: all letters and numbers, spaces representable in UTF-8, \
-         and + - = . _ : / \\@. If your tagging schema is used across other services and \
-         resources, the character restrictions of those services also apply. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Key prefixes cannot include any upper or lowercase combination of [aws:] or \
-         [AWS:]. Values can have this prefix. If a tag value has [aws] as its prefix but the key \
-         does not, Forecast considers it to be a user tag and will count against the limit of 50 \
-         tags. Tags with only the key prefix of [aws] do not count against your tags per resource \
-         limit. You cannot edit or delete tag keys with this prefix.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For each resource, each tag key must be unique and each tag key must have one \
+         value.} {- Maximum number of tags per resource: 50.} {- Maximum key length: 128 Unicode \
+         characters in UTF-8.} {- Maximum value length: 256 Unicode characters in UTF-8.} {- \
+         Accepted characters: all letters and numbers, spaces representable in UTF-8, and + - = . \
+         _ : / \\@. If your tagging schema is used across other services and resources, the \
+         character restrictions of those services also apply.} {- Key prefixes cannot include any \
+         upper or lowercase combination of [aws:] or [AWS:]. Values can have this prefix. If a tag \
+         value has [aws] as its prefix but the key does not, Forecast considers it to be a user \
+         tag and will count against the limit of 50 tags. Tags with only the key prefix of [aws] \
+         do not count against your tags per resource limit. You cannot edit or delete tag keys \
+         with this prefix.}}"]
   destination : data_destination; [@ocaml.doc ""]
   explainability_arn : arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability to export.\n"]
-  explainability_export_name : name; [@ocaml.doc "A unique name for the Explainability export.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the Explainability to export."]
+  explainability_export_name : name; [@ocaml.doc "A unique name for the Explainability export."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_dataset_response = {
-  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset.\n"]
+  dataset_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset."]
 }
 [@@ocaml.doc ""]
 
@@ -4932,53 +3437,33 @@ type nonrec create_dataset_request = {
       [@ocaml.doc
         "The optional metadata that you apply to the dataset to help you categorize and organize \
          them. Each tag consists of a key and an optional value, both of which you define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   encryption_config : encryption_config option;
       [@ocaml.doc
         "An Key Management Service (KMS) key and the Identity and Access Management (IAM) role \
-         that Amazon Forecast can assume to access the key.\n"]
+         that Amazon Forecast can assume to access the key."]
   schema : schema;
       [@ocaml.doc
         "The schema for the dataset. The schema attributes and their order must match the fields \
-         in your data. The dataset [Domain] and [DatasetType] that you choose determine the \
-         minimum required fields in your training data. For information about the required fields \
-         for a specific dataset domain and type, see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/howitworks-domains-ds-types.html}Dataset \
-         Domains and Dataset Types}.\n"]
+         in your data. The dataset {!type-create_dataset_request.domain} and \
+         {!type-create_dataset_request.dataset_type} that you choose determine the minimum \
+         required fields in your training data. For information about the required fields for a \
+         specific dataset domain and type, see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/howitworks-domains-ds-types.html }Dataset \
+         Domains and Dataset Types}."]
   data_frequency : frequency option;
       [@ocaml.doc
         "The frequency of data collection. This parameter is required for RELATED_TIME_SERIES \
@@ -4987,54 +3472,36 @@ type nonrec create_dataset_request = {
          (Hour), and min (Minute). For example, \"1D\" indicates every day and \"15min\" indicates \
          every 15 minutes. You cannot specify a value that would overlap with the next larger \
          frequency. That means, for example, you cannot specify a frequency of 60 minutes, because \
-         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\
+         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Minute - 1-59\n\
-        \            \n\
-        \             }\n\
-        \        {-  Hour - 1-23\n\
-        \            \n\
-        \             }\n\
-        \        {-  Day - 1-6\n\
-        \            \n\
-        \             }\n\
-        \        {-  Week - 1-4\n\
-        \            \n\
-        \             }\n\
-        \        {-  Month - 1-11\n\
-        \            \n\
-        \             }\n\
-        \        {-  Year - 1\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Thus, if you want every other week forecasts, specify \"2W\". Or, if you want \
-         quarterly forecasts, you specify \"3M\".\n\
-        \   "]
+         {ul {- Minute - 1-59} {- Hour - 1-23} {- Day - 1-6} {- Week - 1-4} {- Month - 1-11} {- \
+         Year - 1}}\n\
+        \ Thus, if you want every other week forecasts, specify \"2W\". Or, if you want quarterly \
+         forecasts, you specify \"3M\"."]
   dataset_type : dataset_type;
-      [@ocaml.doc "The dataset type. Valid values depend on the chosen [Domain].\n"]
+      [@ocaml.doc
+        "The dataset type. Valid values depend on the chosen {!type-create_dataset_request.domain}."]
   domain : domain;
       [@ocaml.doc
         "The domain associated with the dataset. When you add a dataset to a dataset group, this \
-         value and the value specified for the [Domain] parameter of the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetGroup.html}CreateDatasetGroup} \
-         operation must match.\n\n\
-        \ The [Domain] and [DatasetType] that you choose determine the fields that must be present \
-         in the training data that you import to the dataset. For example, if you choose the \
-         [RETAIL] domain and [TARGET_TIME_SERIES] as the [DatasetType], Amazon Forecast requires \
-         [item_id], [timestamp], and [demand] fields to be present in your data. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/howitworks-datasets-groups.html}Importing \
-         datasets}.\n\
-        \ "]
-  dataset_name : name; [@ocaml.doc "A name for the dataset.\n"]
+         value and the value specified for the {!type-create_dataset_request.domain} parameter of \
+         the {{: https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDatasetGroup.html \
+         }CreateDatasetGroup} operation must match.\n\n\
+        \ The {!type-create_dataset_request.domain} and \
+         {!type-create_dataset_request.dataset_type} that you choose determine the fields that \
+         must be present in the training data that you import to the dataset. For example, if you \
+         choose the [RETAIL] domain and [TARGET_TIME_SERIES] as the \
+         {!type-create_dataset_request.dataset_type}, Amazon Forecast requires [item_id], \
+         [timestamp], and [demand] fields to be present in your data. For more information, see \
+         {{: https://docs.aws.amazon.com/forecast/latest/dg/howitworks-datasets-groups.html \
+         }Importing datasets}."]
+  dataset_name : name; [@ocaml.doc "A name for the dataset."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_dataset_import_job_response = {
   dataset_import_job_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset import job."]
 }
 [@@ocaml.doc ""]
 
@@ -5043,124 +3510,85 @@ type nonrec create_dataset_import_job_request = {
       [@ocaml.doc
         "Specifies whether the dataset import job is a [FULL] or [INCREMENTAL] import. A [FULL] \
          dataset import replaces all of the existing data with the newly imported data. An \
-         [INCREMENTAL] import appends the imported data to the existing data.\n"]
+         [INCREMENTAL] import appends the imported data to the existing data."]
   format : format option;
-      [@ocaml.doc "The format of the imported data, CSV or PARQUET. The default value is CSV.\n"]
+      [@ocaml.doc "The format of the imported data, CSV or PARQUET. The default value is CSV."]
   tags : tags option;
       [@ocaml.doc
         "The optional metadata that you apply to the dataset import job to help you categorize and \
          organize them. Each tag consists of a key and an optional value, both of which you \
          define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   geolocation_format : geolocation_format option;
       [@ocaml.doc
         "The format of the geolocation attribute. The geolocation attribute can be formatted in \
          one of two ways:\n\n\
-        \ {ul\n\
-        \       {-   [LAT_LONG] - the latitude and longitude in decimal format (Example: \
-         47.61_-122.33).\n\
-        \           \n\
-        \            }\n\
-        \       {-   [CC_POSTALCODE] (US Only) - the country code (US), followed by the 5-digit \
-         ZIP code (Example: US_98121).\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
+        \ \n\
+         {ul {- [LAT_LONG] - the latitude and longitude in decimal format (Example: \
+         47.61_-122.33).} {- [CC_POSTALCODE] (US Only) - the country code (US), followed by the \
+         5-digit ZIP code (Example: US_98121).}}"]
   use_geolocation_for_time_zone : use_geolocation_for_time_zone option;
       [@ocaml.doc
         "Automatically derive time zone information from the geolocation attribute. This option is \
          ideal for datasets that contain timestamps in multiple time zones and those timestamps \
-         are expressed in local time.\n"]
+         are expressed in local time."]
   time_zone : time_zone option;
       [@ocaml.doc
         "A single time zone for every item in your dataset. This option is ideal for datasets with \
          all timestamps within a single time zone, or if all timestamps are normalized to a single \
          time zone. \n\n\
-        \ Refer to the {{:http://joda-time.sourceforge.net/timezones.html}Joda-Time API} for a \
-         complete list of valid time zone names.\n\
-        \ "]
+        \ Refer to the {{: http://joda-time.sourceforge.net/timezones.html }Joda-Time API} for a \
+         complete list of valid time zone names."]
   timestamp_format : timestamp_format option;
       [@ocaml.doc
         "The format of timestamps in the dataset. The format that you specify depends on the \
          [DataFrequency] specified when the dataset was created. The following formats are \
          supported\n\n\
-        \ {ul\n\
-        \       {-  \"yyyy-MM-dd\"\n\
-        \           \n\
-        \            For the following data frequencies: Y, M, W, and D\n\
-        \            \n\
-        \             }\n\
-        \       {-  \"yyyy-MM-dd HH:mm:ss\"\n\
-        \           \n\
-        \            For the following data frequencies: H, 30min, 15min, and 1min; and \
-         optionally, for: Y, M, W, and D\n\
-        \            \n\
-        \             }\n\
-        \       }\n\
-        \   If the format isn't specified, Amazon Forecast expects the format to be \"yyyy-MM-dd \
-         HH:mm:ss\".\n\
-        \   "]
+        \ \n\
+         {ul {- \"yyyy-MM-dd\"\n\n\
+        \ For the following data frequencies: Y, M, W, and D} {- \"yyyy-MM-dd HH:mm:ss\"\n\n\
+        \ For the following data frequencies: H, 30min, 15min, and 1min; and optionally, for: Y, \
+         M, W, and D}}\n\
+        \ If the format isn't specified, Amazon Forecast expects the format to be \"yyyy-MM-dd \
+         HH:mm:ss\"."]
   data_source : data_source;
       [@ocaml.doc
         "The location of the training data to import and an Identity and Access Management (IAM) \
          role that Amazon Forecast can assume to access the data. The training data must be stored \
          in an Amazon S3 bucket.\n\n\
-        \ If encryption is used, [DataSource] must include an Key Management Service (KMS) key and \
-         the IAM role must allow Amazon Forecast permission to access the key. The KMS key and IAM \
-         role must match those specified in the [EncryptionConfig] parameter of the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html}CreateDataset} \
-         operation.\n\
-        \ "]
+        \ If encryption is used, {!type-create_dataset_import_job_request.data_source} must \
+         include an Key Management Service (KMS) key and the IAM role must allow Amazon Forecast \
+         permission to access the key. The KMS key and IAM role must match those specified in the \
+         {!type-encryption_config} parameter of the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html }CreateDataset} \
+         operation."]
   dataset_arn : arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon Forecast dataset that you want to import \
-         data to.\n"]
+         data to."]
   dataset_import_job_name : name;
       [@ocaml.doc
         "The name for the dataset import job. We recommend including the current timestamp in the \
          name, for example, [20190721DatasetImport]. This can help you avoid getting a \
-         [ResourceAlreadyExistsException] exception.\n"]
+         {!type-resource_already_exists_exception} exception."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_dataset_group_response = {
-  dataset_group_arn : arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group.\n"]
+  dataset_group_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the dataset group."]
 }
 [@@ocaml.doc ""]
 
@@ -5170,65 +3598,44 @@ type nonrec create_dataset_group_request = {
         "The optional metadata that you apply to the dataset group to help you categorize and \
          organize them. Each tag consists of a key and an optional value, both of which you \
          define.\n\n\
-        \ The following basic restrictions apply to tags:\n\
+        \ The following basic restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Maximum number of tags per resource - 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  For each resource, each tag key must be unique, and each tag key can have \
-         only one value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length - 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length - 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  If your tagging schema is used across multiple services and resources, \
-         remember that other services may have restrictions on allowed characters. Generally \
-         allowed characters are: letters, numbers, and spaces representable in UTF-8, and the \
-         following characters: + - = . _ : / \\@.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Tag keys and values are case sensitive.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Do not use [aws:], [AWS:], or any upper or lowercase combination of such as a \
-         prefix for keys as it is reserved for Amazon Web Services use. You cannot edit or delete \
-         tag keys with this prefix. Values can have this prefix. If a tag value has [aws] as its \
-         prefix but the key does not, then Forecast considers it to be a user tag and will count \
-         against the limit of 50 tags. Tags with only the key prefix of [aws] do not count against \
-         your tags per resource limit.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Maximum number of tags per resource - 50.} {- For each resource, each tag key must \
+         be unique, and each tag key can have only one value.} {- Maximum key length - 128 Unicode \
+         characters in UTF-8.} {- Maximum value length - 256 Unicode characters in UTF-8.} {- If \
+         your tagging schema is used across multiple services and resources, remember that other \
+         services may have restrictions on allowed characters. Generally allowed characters are: \
+         letters, numbers, and spaces representable in UTF-8, and the following characters: + - = \
+         . _ : / \\@.} {- Tag keys and values are case sensitive.} {- Do not use [aws:], [AWS:], \
+         or any upper or lowercase combination of such as a prefix for keys as it is reserved for \
+         Amazon Web Services use. You cannot edit or delete tag keys with this prefix. Values can \
+         have this prefix. If a tag value has [aws] as its prefix but the key does not, then \
+         Forecast considers it to be a user tag and will count against the limit of 50 tags. Tags \
+         with only the key prefix of [aws] do not count against your tags per resource limit.}}"]
   dataset_arns : arn_list option;
       [@ocaml.doc
         "An array of Amazon Resource Names (ARNs) of the datasets that you want to include in the \
-         dataset group.\n"]
+         dataset group."]
   domain : domain;
       [@ocaml.doc
         "The domain associated with the dataset group. When you add a dataset to a dataset group, \
-         this value and the value specified for the [Domain] parameter of the \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html}CreateDataset} \
+         this value and the value specified for the {!type-create_dataset_group_request.domain} \
+         parameter of the {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/API_CreateDataset.html }CreateDataset} \
          operation must match.\n\n\
-        \ The [Domain] and [DatasetType] that you choose determine the fields that must be present \
-         in training data that you import to a dataset. For example, if you choose the [RETAIL] \
-         domain and [TARGET_TIME_SERIES] as the [DatasetType], Amazon Forecast requires that \
-         [item_id], [timestamp], and [demand] fields are present in your data. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/howitworks-datasets-groups.html}Dataset \
-         groups}.\n\
-        \ "]
-  dataset_group_name : name; [@ocaml.doc "A name for the dataset group.\n"]
+        \ The {!type-create_dataset_group_request.domain} and {!type-dataset_type} that you choose \
+         determine the fields that must be present in training data that you import to a dataset. \
+         For example, if you choose the [RETAIL] domain and [TARGET_TIME_SERIES] as the \
+         {!type-dataset_type}, Amazon Forecast requires that [item_id], [timestamp], and [demand] \
+         fields are present in your data. For more information, see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/howitworks-datasets-groups.html }Dataset \
+         groups}."]
+  dataset_group_name : name; [@ocaml.doc "A name for the dataset group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_auto_predictor_response = {
-  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor.\n"]
+  predictor_arn : arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the predictor."]
 }
 [@@ocaml.doc ""]
 
@@ -5237,71 +3644,54 @@ type nonrec create_auto_predictor_request = {
       [@ocaml.doc
         "The time boundary Forecast uses to align and aggregate any data that doesn't align with \
          your forecast frequency. Provide the unit of time and the time boundary as a key value \
-         pair. For more information on specifying a time boundary, see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#specifying-time-boundary}Specifying \
-         a Time Boundary}. If you don't provide a time boundary, Forecast uses a set of \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#default-time-boundaries}Default \
-         Time Boundaries}.\n"]
+         pair. For more information on specifying a time boundary, see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#specifying-time-boundary \
+         }Specifying a Time Boundary}. If you don't provide a time boundary, Forecast uses a set \
+         of {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/data-aggregation.html#default-time-boundaries \
+         }Default Time Boundaries}."]
   monitor_config : monitor_config option;
       [@ocaml.doc
         "The configuration details for predictor monitoring. Provide a name for the monitor \
          resource to enable predictor monitoring.\n\n\
         \ Predictor monitoring allows you to see how your predictor's performance changes over \
-         time. For more information, see \
-         {{:https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring.html}Predictor \
-         Monitoring}.\n\
-        \ "]
+         time. For more information, see {{: \
+         https://docs.aws.amazon.com/forecast/latest/dg/predictor-monitoring.html }Predictor \
+         Monitoring}."]
   tags : tags option;
       [@ocaml.doc
         "Optional metadata to help you categorize and organize your predictors. Each tag consists \
          of a key and an optional value, both of which you define. Tag keys and values are case \
          sensitive.\n\n\
-        \ The following restrictions apply to tags:\n\
+        \ The following restrictions apply to tags:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  For each resource, each tag key must be unique and each tag key must have one \
-         value.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum number of tags per resource: 50.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum key length: 128 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Maximum value length: 256 Unicode characters in UTF-8.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Accepted characters: all letters and numbers, spaces representable in UTF-8, \
-         and + - = . _ : / \\@. If your tagging schema is used across other services and \
-         resources, the character restrictions of those services also apply. \n\
-        \            \n\
-        \             }\n\
-        \        {-  Key prefixes cannot include any upper or lowercase combination of [aws:] or \
-         [AWS:]. Values can have this prefix. If a tag value has [aws] as its prefix but the key \
-         does not, Forecast considers it to be a user tag and will count against the limit of 50 \
-         tags. Tags with only the key prefix of [aws] do not count against your tags per resource \
-         limit. You cannot edit or delete tag keys with this prefix.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- For each resource, each tag key must be unique and each tag key must have one \
+         value.} {- Maximum number of tags per resource: 50.} {- Maximum key length: 128 Unicode \
+         characters in UTF-8.} {- Maximum value length: 256 Unicode characters in UTF-8.} {- \
+         Accepted characters: all letters and numbers, spaces representable in UTF-8, and + - = . \
+         _ : / \\@. If your tagging schema is used across other services and resources, the \
+         character restrictions of those services also apply.} {- Key prefixes cannot include any \
+         upper or lowercase combination of [aws:] or [AWS:]. Values can have this prefix. If a tag \
+         value has [aws] as its prefix but the key does not, Forecast considers it to be a user \
+         tag and will count against the limit of 50 tags. Tags with only the key prefix of [aws] \
+         do not count against your tags per resource limit. You cannot edit or delete tag keys \
+         with this prefix.}}"]
   explain_predictor : boolean_ option;
-      [@ocaml.doc "Create an Explainability resource for the predictor.\n"]
+      [@ocaml.doc "Create an Explainability resource for the predictor."]
   optimization_metric : optimization_metric option;
-      [@ocaml.doc "The accuracy metric used to optimize the predictor.\n"]
+      [@ocaml.doc "The accuracy metric used to optimize the predictor."]
   reference_predictor_arn : arn option;
       [@ocaml.doc
         "The ARN of the predictor to retrain or upgrade. This parameter is only used when \
          retraining or upgrading a predictor. When creating a new predictor, do not specify a \
          value for this parameter.\n\n\
         \ When upgrading or retraining a predictor, only specify values for the \
-         [ReferencePredictorArn] and [PredictorName]. The value for [PredictorName] must be a \
-         unique predictor name.\n\
-        \ "]
+         {!type-create_auto_predictor_request.reference_predictor_arn} and \
+         {!type-create_auto_predictor_request.predictor_name}. The value for \
+         {!type-create_auto_predictor_request.predictor_name} must be a unique predictor name."]
   encryption_config : encryption_config option; [@ocaml.doc ""]
   data_config : data_config option;
-      [@ocaml.doc "The data configuration for your dataset group and any additional datasets.\n"]
+      [@ocaml.doc "The data configuration for your dataset group and any additional datasets."]
   forecast_frequency : frequency option;
       [@ocaml.doc
         "The frequency of predictions in a forecast.\n\n\
@@ -5309,49 +3699,26 @@ type nonrec create_auto_predictor_request = {
          (Hour), and min (Minute). For example, \"1D\" indicates every day and \"15min\" indicates \
          every 15 minutes. You cannot specify a value that would overlap with the next larger \
          frequency. That means, for example, you cannot specify a frequency of 60 minutes, because \
-         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\
+         that is equivalent to 1 hour. The valid values for each frequency are the following:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Minute - 1-59\n\
-        \            \n\
-        \             }\n\
-        \        {-  Hour - 1-23\n\
-        \            \n\
-        \             }\n\
-        \        {-  Day - 1-6\n\
-        \            \n\
-        \             }\n\
-        \        {-  Week - 1-4\n\
-        \            \n\
-        \             }\n\
-        \        {-  Month - 1-11\n\
-        \            \n\
-        \             }\n\
-        \        {-  Year - 1\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Thus, if you want every other week forecasts, specify \"2W\". Or, if you want \
-         quarterly forecasts, you specify \"3M\".\n\
-        \   \n\
-        \    The frequency must be greater than or equal to the TARGET_TIME_SERIES dataset \
-         frequency.\n\
-        \    \n\
-        \     When a RELATED_TIME_SERIES dataset is provided, the frequency must be equal to the \
-         RELATED_TIME_SERIES dataset frequency.\n\
-        \     "]
+         {ul {- Minute - 1-59} {- Hour - 1-23} {- Day - 1-6} {- Week - 1-4} {- Month - 1-11} {- \
+         Year - 1}}\n\
+        \ Thus, if you want every other week forecasts, specify \"2W\". Or, if you want quarterly \
+         forecasts, you specify \"3M\".\n\n\
+        \ The frequency must be greater than or equal to the TARGET_TIME_SERIES dataset frequency.\n\n\
+        \ When a RELATED_TIME_SERIES dataset is provided, the frequency must be equal to the \
+         RELATED_TIME_SERIES dataset frequency."]
   forecast_dimensions : forecast_dimensions option;
       [@ocaml.doc
         "An array of dimension (field) names that specify how to group the generated forecast.\n\n\
         \ For example, if you are generating forecasts for item sales across all your stores, and \
          your dataset contains a [store_id] field, you would specify [store_id] as a dimension to \
-         group sales forecasts for each store.\n\
-        \ "]
+         group sales forecasts for each store."]
   forecast_types : forecast_types option;
       [@ocaml.doc
         "The forecast types used to train a predictor. You can specify up to five forecast types. \
          Forecast types can be quantiles from 0.01 to 0.99, by increments of 0.01 or higher. You \
-         can also specify the mean forecast with [mean].\n"]
+         can also specify the mean forecast with [mean]."]
   forecast_horizon : integer option;
       [@ocaml.doc
         "The number of time-steps that the model predicts. The forecast horizon is also called the \
@@ -5359,12 +3726,10 @@ type nonrec create_auto_predictor_request = {
         \ The maximum forecast horizon is the lesser of 500 time-steps or 1/4 of the \
          TARGET_TIME_SERIES dataset length. If you are retraining an existing AutoPredictor, then \
          the maximum forecast horizon is the lesser of 500 time-steps or 1/3 of the \
-         TARGET_TIME_SERIES dataset length.\n\
-        \ \n\
-        \  If you are upgrading to an AutoPredictor or retraining an existing AutoPredictor, you \
+         TARGET_TIME_SERIES dataset length.\n\n\
+        \ If you are upgrading to an AutoPredictor or retraining an existing AutoPredictor, you \
          cannot update the forecast horizon parameter. You can meet this requirement by providing \
-         longer time-series in the dataset.\n\
-        \  "]
-  predictor_name : name; [@ocaml.doc "A unique name for the predictor\n"]
+         longer time-series in the dataset."]
+  predictor_name : name; [@ocaml.doc "A unique name for the predictor"]
 }
 [@@ocaml.doc ""]

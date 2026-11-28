@@ -63,23 +63,18 @@ type nonrec start_support_data_export_request = {
          in UTC. This parameter only affects the customer_support_contacts_data data set type."]
   data_set_type : support_data_set_type;
       [@ocaml.doc
-        " {i This target has been deprecated.} Specifies the data set type to be written to the \
+        "{i This target has been deprecated.} Specifies the data set type to be written to the \
          output csv file. The data set types customer_support_contacts_data and \
          test_customer_support_contacts_data both result in a csv file containing the following \
          fields: Product Id, Product Code, Customer Guid, Subscription Guid, Subscription Start \
          Date, Organization, AWS Account Id, Given Name, Surname, Telephone Number, Email, Title, \
          Country Code, ZIP Code, Operation Type, and Operation Time. \n\n\
-        \  \n\
-        \ \n\
-        \ {ul\n\
-        \       {- {i customer_support_contacts_data} Customer support contact data. The data set \
+        \  \n\n\n\
+         {ul {- {i customer_support_contacts_data} Customer support contact data. The data set \
          will contain all changes (Creates, Updates, and Deletes) to customer support contact data \
-         from the date specified in the from_date parameter.}\n\
-        \       {- {i test_customer_support_contacts_data} An example data set containing static \
-         test data in the same format as customer_support_contacts_data}\n\
-        \       }\n\
-        \   \n\
-        \   "]
+         from the date specified in the from_date parameter.} {- {i \
+         test_customer_support_contacts_data} An example data set containing static test data in \
+         the same format as customer_support_contacts_data}}"]
 }
 [@@ocaml.doc
   "{i This target has been deprecated.} Container for the parameters to the StartSupportDataExport \
@@ -166,114 +161,45 @@ type nonrec generate_data_set_request = {
   data_set_type : data_set_type;
       [@ocaml.doc
         "The desired data set type.\n\n\
-        \  \n\
-        \ \n\
-        \ {ul\n\
-        \       {-  customer_subscriber_hourly_monthly_subscriptions From 2017-09-15 to present: \
-         Available daily by 24:00 UTC.\n\
-        \                                                            \n\
-        \                                                             }\n\
-        \       {-  customer_subscriber_annual_subscriptions From 2017-09-15 to present: Available \
-         daily by 24:00 UTC.\n\
-        \                                                    \n\
-        \                                                     }\n\
-        \       {-  daily_business_usage_by_instance_type From 2017-09-15 to present: Available \
-         daily by 24:00 UTC.\n\
-        \                                                 \n\
-        \                                                  }\n\
-        \       {-  daily_business_fees From 2017-09-15 to present: Available daily by 24:00 UTC.\n\
-        \                               \n\
-        \                                }\n\
-        \       {-  daily_business_free_trial_conversions From 2017-09-15 to present: Available \
-         daily by 24:00 UTC.\n\
-        \                                                 \n\
-        \                                                  }\n\
-        \       {-  daily_business_new_instances From 2017-09-15 to present: Available daily by \
-         24:00 UTC.\n\
-        \                                        \n\
-        \                                         }\n\
-        \       {-  daily_business_new_product_subscribers From 2017-09-15 to present: Available \
-         daily by 24:00 UTC.\n\
-        \                                                  \n\
-        \                                                   }\n\
-        \       {-  daily_business_canceled_product_subscribers From 2017-09-15 to present: \
-         Available daily by 24:00 UTC.\n\
-        \                                                       \n\
-        \                                                        }\n\
-        \       {-  monthly_revenue_billing_and_revenue_data From 2017-09-15 to present: Available \
-         monthly on the 15th day of the month by 24:00 UTC. Data includes metered transactions \
-         (e.g. hourly) from one month prior.\n\
-        \                                                    \n\
-        \                                                     }\n\
-        \       {-  monthly_revenue_annual_subscriptions From 2017-09-15 to present: Available \
-         monthly on the 15th day of the month by 24:00 UTC. Data includes up-front software \
-         charges (e.g. annual) from one month prior.\n\
-        \                                                \n\
-        \                                                 }\n\
-        \       {-  monthly_revenue_field_demonstration_usage From 2018-03-15 to present: \
-         Available monthly on the 15th day of the month by 24:00 UTC.\n\
-        \                                                     \n\
-        \                                                      }\n\
-        \       {-  monthly_revenue_flexible_payment_schedule From 2018-11-15 to present: \
-         Available monthly on the 15th day of the month by 24:00 UTC.\n\
-        \                                                     \n\
-        \                                                      }\n\
-        \       {-  disbursed_amount_by_product From 2017-09-15 to present: Available every 30 \
-         days by 24:00 UTC.\n\
-        \                                       \n\
-        \                                        }\n\
-        \       {-  disbursed_amount_by_instance_hours From 2017-09-15 to present: Available every \
-         30 days by 24:00 UTC.\n\
-        \                                              \n\
-        \                                               }\n\
-        \       {-  disbursed_amount_by_customer_geo From 2017-09-15 to present: Available every \
-         30 days by 24:00 UTC.\n\
-        \                                            \n\
-        \                                             }\n\
-        \       {-  disbursed_amount_by_age_of_uncollected_funds From 2017-09-15 to present: \
-         Available every 30 days by 24:00 UTC.\n\
-        \                                                        \n\
-        \                                                         }\n\
-        \       {-  disbursed_amount_by_age_of_disbursed_funds From 2017-09-15 to present: \
-         Available every 30 days by 24:00 UTC.\n\
-        \                                                      \n\
-        \                                                       }\n\
-        \       {-  disbursed_amount_by_age_of_past_due_funds From 2018-04-07 to present: \
-         Available every 30 days by 24:00 UTC.\n\
-        \                                                     \n\
-        \                                                      }\n\
-        \       {-  disbursed_amount_by_uncollected_funds_breakdown From 2019-10-04 to present: \
-         Available every 30 days by 24:00 UTC.\n\
-        \                                                           \n\
-        \                                                            }\n\
-        \       {-  sales_compensation_billed_revenue From 2017-09-15 to present: Available \
-         monthly on the 15th day of the month by 24:00 UTC. Data includes metered transactions \
-         (e.g. hourly) from one month prior, and up-front software charges (e.g. annual) from one \
-         month prior.\n\
-        \                                             \n\
-        \                                              }\n\
-        \       {-  us_sales_and_use_tax_records From 2017-09-15 to present: Available monthly on \
-         the 15th day of the month by 24:00 UTC.\n\
-        \                                        \n\
-        \                                         }\n\
-        \       {-  disbursed_amount_by_product_with_uncollected_funds This data set is \
-         deprecated. Download related reports from AMMP instead!\n\
-        \                                                              \n\
-        \                                                               }\n\
-        \       {-  customer_profile_by_industry This data set is deprecated. Download related \
-         reports from AMMP instead!\n\
-        \                                        \n\
-        \                                         }\n\
-        \       {-  customer_profile_by_revenue This data set is deprecated. Download related \
-         reports from AMMP instead!\n\
-        \                                       \n\
-        \                                        }\n\
-        \       {-  customer_profile_by_geography This data set is deprecated. Download related \
-         reports from AMMP instead!\n\
-        \                                         \n\
-        \                                          }\n\
-        \       }\n\
-        \   \n\
-        \   "]
+        \  \n\n\n\
+         {ul {- {b customer_subscriber_hourly_monthly_subscriptions} From 2017-09-15 to present: \
+         Available daily by 24:00 UTC.} {- {b customer_subscriber_annual_subscriptions} From \
+         2017-09-15 to present: Available daily by 24:00 UTC.} {- {b \
+         daily_business_usage_by_instance_type} From 2017-09-15 to present: Available daily by \
+         24:00 UTC.} {- {b daily_business_fees} From 2017-09-15 to present: Available daily by \
+         24:00 UTC.} {- {b daily_business_free_trial_conversions} From 2017-09-15 to present: \
+         Available daily by 24:00 UTC.} {- {b daily_business_new_instances} From 2017-09-15 to \
+         present: Available daily by 24:00 UTC.} {- {b daily_business_new_product_subscribers} \
+         From 2017-09-15 to present: Available daily by 24:00 UTC.} {- {b \
+         daily_business_canceled_product_subscribers} From 2017-09-15 to present: Available daily \
+         by 24:00 UTC.} {- {b monthly_revenue_billing_and_revenue_data} From 2017-09-15 to \
+         present: Available monthly on the 15th day of the month by 24:00 UTC. Data includes \
+         metered transactions (e.g. hourly) from one month prior.} {- {b \
+         monthly_revenue_annual_subscriptions} From 2017-09-15 to present: Available monthly on \
+         the 15th day of the month by 24:00 UTC. Data includes up-front software charges (e.g. \
+         annual) from one month prior.} {- {b monthly_revenue_field_demonstration_usage} From \
+         2018-03-15 to present: Available monthly on the 15th day of the month by 24:00 UTC.} {- \
+         {b monthly_revenue_flexible_payment_schedule} From 2018-11-15 to present: Available \
+         monthly on the 15th day of the month by 24:00 UTC.} {- {b disbursed_amount_by_product} \
+         From 2017-09-15 to present: Available every 30 days by 24:00 UTC.} {- {b \
+         disbursed_amount_by_instance_hours} From 2017-09-15 to present: Available every 30 days \
+         by 24:00 UTC.} {- {b disbursed_amount_by_customer_geo} From 2017-09-15 to present: \
+         Available every 30 days by 24:00 UTC.} {- {b \
+         disbursed_amount_by_age_of_uncollected_funds} From 2017-09-15 to present: Available every \
+         30 days by 24:00 UTC.} {- {b disbursed_amount_by_age_of_disbursed_funds} From 2017-09-15 \
+         to present: Available every 30 days by 24:00 UTC.} {- {b \
+         disbursed_amount_by_age_of_past_due_funds} From 2018-04-07 to present: Available every 30 \
+         days by 24:00 UTC.} {- {b disbursed_amount_by_uncollected_funds_breakdown} From \
+         2019-10-04 to present: Available every 30 days by 24:00 UTC.} {- {b \
+         sales_compensation_billed_revenue} From 2017-09-15 to present: Available monthly on the \
+         15th day of the month by 24:00 UTC. Data includes metered transactions (e.g. hourly) from \
+         one month prior, and up-front software charges (e.g. annual) from one month prior.} {- {b \
+         us_sales_and_use_tax_records} From 2017-09-15 to present: Available monthly on the 15th \
+         day of the month by 24:00 UTC.} {- {b disbursed_amount_by_product_with_uncollected_funds} \
+         This data set is deprecated. Download related reports from AMMP instead!} {- {b \
+         customer_profile_by_industry} This data set is deprecated. Download related reports from \
+         AMMP instead!} {- {b customer_profile_by_revenue} This data set is deprecated. Download \
+         related reports from AMMP instead!} {- {b customer_profile_by_geography} This data set is \
+         deprecated. Download related reports from AMMP instead!}}"]
 }
 [@@ocaml.doc "Container for the parameters to the GenerateDataSet operation."]

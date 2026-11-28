@@ -38,7 +38,7 @@ module AssociateVehicleFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Adds, or associates, a vehicle with a fleet. \n"]
+[@@ocaml.doc "Adds, or associates, a vehicle with a fleet."]
 
 module CreateCampaign : sig
   val error_to_string :
@@ -83,17 +83,14 @@ end
    Agent software running in vehicles uses campaigns to decide how to collect and transfer data to \
    the cloud. You create campaigns in the cloud. After you or your team approve campaigns, Amazon \
    Web Services IoT FleetWise automatically deploys them to vehicles. \n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/campaigns.html}Collect and \
-   transfer data with campaigns} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n\
-  \ \n\
-  \   Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/campaigns.html }Collect and \
+   transfer data with campaigns} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n\n\
+  \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \   \n\
-  \    "]
+   Developer Guide}."]
 
 module CreateDecoderManifest : sig
   val error_to_string :
@@ -139,21 +136,10 @@ end
 [@@ocaml.doc
   "Creates the decoder manifest associated with a model manifest. To create a decoder manifest, \
    the following must be true:\n\n\
-  \ {ul\n\
-  \       {-  Every signal decoder has a unique name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Each signal decoder is associated with a network interface.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Each network interface has a unique ID.\n\
-  \           \n\
-  \            }\n\
-  \       {-  The signal decoders are specified in the model manifest.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- Every signal decoder has a unique name.} {- Each signal decoder is associated with a \
+   network interface.} {- Each network interface has a unique ID.} {- The signal decoders are \
+   specified in the model manifest.}}"]
 
 module CreateFleet : sig
   val error_to_string :
@@ -197,13 +183,11 @@ module CreateFleet : sig
     result
 end
 [@@ocaml.doc
-  " Creates a fleet that represents a group of vehicles. \n\n\
-  \  You must create both a signal catalog and vehicles before you can create a fleet. \n\
-  \  \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleets.html}Fleets} in the \
-   {i Amazon Web Services IoT FleetWise Developer Guide}.\n\
-  \    "]
+  "Creates a fleet that represents a group of vehicles. \n\n\
+  \  You must create both a signal catalog and vehicles before you can create a fleet. \n\n\
+  \  For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleets.html }Fleets} in the {i \
+   Amazon Web Services IoT FleetWise Developer Guide}."]
 
 module CreateModelManifest : sig
   val error_to_string :
@@ -247,12 +231,11 @@ module CreateModelManifest : sig
     result
 end
 [@@ocaml.doc
-  " Creates a vehicle model (model manifest) that specifies signals (attributes, branches, \
-   sensors, and actuators). \n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/vehicle-models.html}Vehicle \
-   models} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n\
-  \ "]
+  "Creates a vehicle model (model manifest) that specifies signals (attributes, branches, sensors, \
+   and actuators). \n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/vehicle-models.html }Vehicle \
+   models} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
 module CreateSignalCatalog : sig
   val error_to_string :
@@ -296,7 +279,7 @@ module CreateSignalCatalog : sig
     result
 end
 [@@ocaml.doc
-  " Creates a collection of standardized signals that can be reused to create vehicle models.\n"]
+  "Creates a collection of standardized signals that can be reused to create vehicle models."]
 
 module CreateStateTemplate : sig
   val error_to_string :
@@ -347,12 +330,10 @@ end
    belong to a signal catalog that is synchronized between the Amazon Web Services IoT FleetWise \
    Edge and the Amazon Web Services Cloud.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]
 
 module CreateVehicle : sig
   val error_to_string :
@@ -396,15 +377,13 @@ module CreateVehicle : sig
     result
 end
 [@@ocaml.doc
-  " Creates a vehicle, which is an instance of a vehicle model (model manifest). Vehicles created \
+  "Creates a vehicle, which is an instance of a vehicle model (model manifest). Vehicles created \
    from the same vehicle model consist of the same signals inherited from the vehicle model.\n\n\
   \   If you have an existing Amazon Web Services IoT thing, you can use Amazon Web Services IoT \
-   FleetWise to create a vehicle and collect data from your thing. \n\
-  \  \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicle-cli.html}Create \
-   a vehicle (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n\
-  \    "]
+   FleetWise to create a vehicle and collect data from your thing. \n\n\
+  \  For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicle-cli.html }Create \
+   a vehicle (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
 module DeleteCampaign : sig
   val error_to_string :
@@ -439,8 +418,8 @@ module DeleteCampaign : sig
     result
 end
 [@@ocaml.doc
-  " Deletes a data collection campaign. Deleting a campaign suspends all data collection and \
-   removes it from any vehicles. \n"]
+  "Deletes a data collection campaign. Deleting a campaign suspends all data collection and \
+   removes it from any vehicles."]
 
 module DeleteDecoderManifest : sig
   val error_to_string :
@@ -478,8 +457,8 @@ module DeleteDecoderManifest : sig
     result
 end
 [@@ocaml.doc
-  " Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated \
-   with it. \n"]
+  "Deletes a decoder manifest. You can't delete a decoder manifest if it has vehicles associated \
+   with it."]
 
 module DeleteFleet : sig
   val error_to_string :
@@ -514,10 +493,10 @@ module DeleteFleet : sig
     result
 end
 [@@ocaml.doc
-  " Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html}Delete \
-   a fleet (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n"]
+  "Deletes a fleet. Before you delete a fleet, all vehicles must be dissociated from the fleet. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/delete-fleet-cli.html }Delete a \
+   fleet (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
 module DeleteModelManifest : sig
   val error_to_string :
@@ -554,7 +533,7 @@ module DeleteModelManifest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a vehicle model (model manifest).\n"]
+[@@ocaml.doc "Deletes a vehicle model (model manifest)."]
 
 module DeleteSignalCatalog : sig
   val error_to_string :
@@ -591,7 +570,7 @@ module DeleteSignalCatalog : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a signal catalog. \n"]
+[@@ocaml.doc "Deletes a signal catalog."]
 
 module DeleteStateTemplate : sig
   val error_to_string :
@@ -625,7 +604,7 @@ module DeleteStateTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a state template.\n"]
+[@@ocaml.doc "Deletes a state template."]
 
 module DeleteVehicle : sig
   val error_to_string :
@@ -659,7 +638,7 @@ module DeleteVehicle : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a vehicle and removes it from any campaigns.\n"]
+[@@ocaml.doc "Deletes a vehicle and removes it from any campaigns."]
 
 module DisassociateVehicleFleet : sig
   val error_to_string :
@@ -698,7 +677,7 @@ module DisassociateVehicleFleet : sig
 end
 [@@ocaml.doc
   "Removes, or disassociates, a vehicle from a fleet. Disassociating a vehicle from a fleet \
-   doesn't delete the vehicle.\n"]
+   doesn't delete the vehicle."]
 
 module GetCampaign : sig
   val error_to_string :
@@ -733,14 +712,12 @@ module GetCampaign : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves information about a campaign. \n\n\
+  "Retrieves information about a campaign. \n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]
 
 module GetDecoderManifest : sig
   val error_to_string :
@@ -774,7 +751,7 @@ module GetDecoderManifest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves information about a created decoder manifest. \n"]
+[@@ocaml.doc "Retrieves information about a created decoder manifest."]
 
 module GetFleet : sig
   val error_to_string :
@@ -811,7 +788,7 @@ module GetFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves information about a fleet. \n"]
+[@@ocaml.doc "Retrieves information about a fleet."]
 
 module GetModelManifest : sig
   val error_to_string :
@@ -845,7 +822,7 @@ module GetModelManifest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves information about a vehicle model (model manifest). \n"]
+[@@ocaml.doc "Retrieves information about a vehicle model (model manifest)."]
 
 module GetSignalCatalog : sig
   val error_to_string :
@@ -879,7 +856,7 @@ module GetSignalCatalog : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves information about a signal catalog. \n"]
+[@@ocaml.doc "Retrieves information about a signal catalog."]
 
 module GetStateTemplate : sig
   val error_to_string :
@@ -919,12 +896,10 @@ end
 [@@ocaml.doc
   "Retrieves information about a state template.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]
 
 module GetVehicle : sig
   val error_to_string :
@@ -961,7 +936,7 @@ module GetVehicle : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves information about a vehicle. \n"]
+[@@ocaml.doc "Retrieves information about a vehicle."]
 
 module ImportDecoderManifest : sig
   val error_to_string :
@@ -1005,10 +980,9 @@ module ImportDecoderManifest : sig
     result
 end
 [@@ocaml.doc
-  " Creates a decoder manifest using your existing CAN DBC file from your local device. \n\n\
+  "Creates a decoder manifest using your existing CAN DBC file from your local device. \n\n\
   \ The CAN signal name must be unique and not repeated across CAN message definitions in a .dbc \
-   file. \n\
-  \ "]
+   file."]
 
 module ImportSignalCatalog : sig
   val error_to_string :
@@ -1055,7 +1029,7 @@ module ImportSignalCatalog : sig
     result
 end
 [@@ocaml.doc
-  " Creates a signal catalog using your existing VSS formatted content from your local device. \n"]
+  "Creates a signal catalog using your existing VSS formatted content from your local device."]
 
 module BatchCreateVehicle : sig
   val error_to_string :
@@ -1093,13 +1067,12 @@ module BatchCreateVehicle : sig
     result
 end
 [@@ocaml.doc
-  " Creates a group, or batch, of vehicles. \n\n\
-  \   You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. \n\
-  \  \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicles-cli.html}Create \
-   multiple vehicles (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}. \n\
-  \    "]
+  "Creates a group, or batch, of vehicles. \n\n\
+  \   You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. \n\n\
+  \  For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/create-vehicles-cli.html \
+   }Create multiple vehicles (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer \
+   Guide}."]
 
 module BatchUpdateVehicle : sig
   val error_to_string :
@@ -1137,13 +1110,12 @@ module BatchUpdateVehicle : sig
     result
 end
 [@@ocaml.doc
-  " Updates a group, or batch, of vehicles.\n\n\
-  \   You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. \n\
-  \  \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/update-vehicles-cli.html}Update \
-   multiple vehicles (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer Guide}. \n\
-  \    "]
+  "Updates a group, or batch, of vehicles.\n\n\
+  \   You must specify a decoder manifest and a vehicle model (model manifest) for each vehicle. \n\n\
+  \  For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/update-vehicles-cli.html \
+   }Update multiple vehicles (AWS CLI)} in the {i Amazon Web Services IoT FleetWise Developer \
+   Guide}."]
 
 module GetEncryptionConfiguration : sig
   val error_to_string :
@@ -1182,7 +1154,7 @@ module GetEncryptionConfiguration : sig
 end
 [@@ocaml.doc
   "Retrieves the encryption configuration for resources and data in Amazon Web Services IoT \
-   FleetWise.\n"]
+   FleetWise."]
 
 module GetLoggingOptions : sig
   val error_to_string :
@@ -1210,7 +1182,7 @@ module GetLoggingOptions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the logging options.\n"]
+[@@ocaml.doc "Retrieves the logging options."]
 
 module GetRegisterAccountStatus : sig
   val error_to_string :
@@ -1248,16 +1220,13 @@ module GetRegisterAccountStatus : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves information about the status of registering your Amazon Web Services account, IAM, \
+  "Retrieves information about the status of registering your Amazon Web Services account, IAM, \
    and Amazon Timestream resources so that Amazon Web Services IoT FleetWise can transfer your \
    vehicle data to the Amazon Web Services Cloud. \n\n\
-  \ For more information, including step-by-step procedures, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/setting-up.html}Setting up \
-   Amazon Web Services IoT FleetWise}. \n\
-  \ \n\
-  \   This API operation doesn't require input parameters.\n\
-  \   \n\
-  \    "]
+  \ For more information, including step-by-step procedures, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/setting-up.html }Setting up \
+   Amazon Web Services IoT FleetWise}. \n\n\
+  \  This API operation doesn't require input parameters."]
 
 module GetVehicleStatus : sig
   val error_to_string :
@@ -1292,8 +1261,8 @@ module GetVehicleStatus : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves information about the status of campaigns, decoder manifests, or state templates \
-   associated with a vehicle.\n"]
+  "Retrieves information about the status of campaigns, decoder manifests, or state templates \
+   associated with a vehicle."]
 
 module ListCampaigns : sig
   val error_to_string :
@@ -1325,11 +1294,10 @@ module ListCampaigns : sig
     result
 end
 [@@ocaml.doc
-  " Lists information about created campaigns. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Lists information about created campaigns. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_campaigns_request.next_token} parameter in the request to return more \
+   results."]
 
 module ListDecoderManifestNetworkInterfaces : sig
   val error_to_string :
@@ -1367,11 +1335,10 @@ module ListDecoderManifestNetworkInterfaces : sig
     result
 end
 [@@ocaml.doc
-  " Lists the network interfaces specified in a decoder manifest. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Lists the network interfaces specified in a decoder manifest. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_decoder_manifest_network_interfaces_request.next_token} parameter in the \
+   request to return more results."]
 
 module ListDecoderManifestSignals : sig
   val error_to_string :
@@ -1409,11 +1376,10 @@ module ListDecoderManifestSignals : sig
     result
 end
 [@@ocaml.doc
-  " A list of information about signal decoders specified in a decoder manifest. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "A list of information about signal decoders specified in a decoder manifest. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_decoder_manifest_signals_request.next_token} parameter in the request to \
+   return more results."]
 
 module ListDecoderManifests : sig
   val error_to_string :
@@ -1448,11 +1414,10 @@ module ListDecoderManifests : sig
     result
 end
 [@@ocaml.doc
-  " Lists decoder manifests. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Lists decoder manifests. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_decoder_manifests_request.next_token} parameter in the request to return more \
+   results."]
 
 module ListFleets : sig
   val error_to_string :
@@ -1490,11 +1455,9 @@ module ListFleets : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves information for each created fleet in an Amazon Web Services account. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Retrieves information for each created fleet in an Amazon Web Services account. \n\n\
+  \  This API operation uses pagination. Specify the {!Types.type-list_fleets_request.next_token} \
+   parameter in the request to return more results."]
 
 module ListFleetsForVehicle : sig
   val error_to_string :
@@ -1533,10 +1496,9 @@ module ListFleetsForVehicle : sig
 end
 [@@ocaml.doc
   "Retrieves a list of IDs for all fleets that the vehicle is associated with.\n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_fleets_for_vehicle_request.next_token} parameter in the request to return \
+   more results."]
 
 module ListModelManifestNodes : sig
   val error_to_string :
@@ -1577,11 +1539,10 @@ module ListModelManifestNodes : sig
     result
 end
 [@@ocaml.doc
-  " Lists information about nodes specified in a vehicle model (model manifest). \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Lists information about nodes specified in a vehicle model (model manifest). \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_model_manifest_nodes_request.next_token} parameter in the request to return \
+   more results."]
 
 module ListModelManifests : sig
   val error_to_string :
@@ -1616,11 +1577,10 @@ module ListModelManifests : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves a list of vehicle models (model manifests). \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Retrieves a list of vehicle models (model manifests). \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_model_manifests_request.next_token} parameter in the request to return more \
+   results."]
 
 module ListSignalCatalogNodes : sig
   val error_to_string :
@@ -1661,11 +1621,10 @@ module ListSignalCatalogNodes : sig
     result
 end
 [@@ocaml.doc
-  " Lists of information about the signals (nodes) specified in a signal catalog. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Lists of information about the signals (nodes) specified in a signal catalog. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_signal_catalog_nodes_request.next_token} parameter in the request to return \
+   more results."]
 
 module ListSignalCatalogs : sig
   val error_to_string :
@@ -1700,13 +1659,11 @@ module ListSignalCatalogs : sig
     result
 end
 [@@ocaml.doc
-  " Lists all the created signal catalogs in an Amazon Web Services account. \n\n\
-  \ You can use to list information about each signal (node) specified in a signal catalog.\n\
-  \ \n\
-  \   This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \   \n\
-  \    "]
+  "Lists all the created signal catalogs in an Amazon Web Services account. \n\n\
+  \ You can use to list information about each signal (node) specified in a signal catalog.\n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_signal_catalogs_request.next_token} parameter in the request to return more \
+   results."]
 
 module ListStateTemplates : sig
   val error_to_string :
@@ -1743,12 +1700,10 @@ end
 [@@ocaml.doc
   "Lists information about created state templates.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1785,7 +1740,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags (metadata) you have assigned to the resource.\n"]
+[@@ocaml.doc "Lists the tags (metadata) you have assigned to the resource."]
 
 module ListVehicles : sig
   val error_to_string :
@@ -1820,11 +1775,9 @@ module ListVehicles : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves a list of summaries of created vehicles. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Retrieves a list of summaries of created vehicles. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_vehicles_request.next_token} parameter in the request to return more results."]
 
 module ListVehiclesInFleet : sig
   val error_to_string :
@@ -1862,11 +1815,10 @@ module ListVehiclesInFleet : sig
     result
 end
 [@@ocaml.doc
-  " Retrieves a list of summaries of all vehicles associated with a fleet. \n\n\
-  \  This API operation uses pagination. Specify the [nextToken] parameter in the request to \
-   return more results.\n\
-  \  \n\
-  \   "]
+  "Retrieves a list of summaries of all vehicles associated with a fleet. \n\n\
+  \  This API operation uses pagination. Specify the \
+   {!Types.type-list_vehicles_in_fleet_request.next_token} parameter in the request to return more \
+   results."]
 
 module PutEncryptionConfiguration : sig
   val error_to_string :
@@ -1909,9 +1861,9 @@ end
 [@@ocaml.doc
   "Creates or updates the encryption configuration. Amazon Web Services IoT FleetWise can encrypt \
    your data and resources using an Amazon Web Services managed key. Or, you can use a KMS key \
-   that you own and manage. For more information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/data-encryption.html}Data \
-   encryption} in the {i Amazon Web Services IoT FleetWise Developer Guide}.\n"]
+   that you own and manage. For more information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/data-encryption.html }Data \
+   encryption} in the {i Amazon Web Services IoT FleetWise Developer Guide}."]
 
 module PutLoggingOptions : sig
   val error_to_string :
@@ -1948,7 +1900,7 @@ module PutLoggingOptions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates the logging option.\n"]
+[@@ocaml.doc "Creates or updates the logging option."]
 
 module RegisterAccount : sig
   val error_to_string :
@@ -1989,40 +1941,34 @@ module RegisterAccount : sig
     result
 end
 [@@ocaml.doc
-  " This API operation contains deprecated parameters. Register your account again without the \
+  "This API operation contains deprecated parameters. Register your account again without the \
    Timestream resources parameter so that Amazon Web Services IoT FleetWise can remove the \
-   Timestream metadata stored. You should then pass the data destination into the \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/APIReference/API_CreateCampaign.html}CreateCampaign} \
-   API operation.\n\
-  \ \n\
-  \  You must delete any existing campaigns that include an empty data destination before you \
-   register your account again. For more information, see the \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/APIReference/API_DeleteCampaign.html}DeleteCampaign} \
-   API operation.\n\
-  \  \n\
-  \   If you want to delete the Timestream inline policy from the service-linked role, such as to \
+   Timestream metadata stored. You should then pass the data destination into the {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/APIReference/API_CreateCampaign.html \
+   }CreateCampaign} API operation.\n\n\
+  \ You must delete any existing campaigns that include an empty data destination before you \
+   register your account again. For more information, see the {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/APIReference/API_DeleteCampaign.html \
+   }DeleteCampaign} API operation.\n\n\
+  \ If you want to delete the Timestream inline policy from the service-linked role, such as to \
    mitigate an overly permissive policy, you must first delete any existing campaigns. Then delete \
    the service-linked role and register your account again to enable CloudWatch metrics. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceLinkedRole.html}DeleteServiceLinkedRole} \
-   in the {i Identity and Access Management API Reference}.\n\
-  \   \n\
-  \     Registers your Amazon Web Services account, IAM, and Amazon Timestream resources so Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/IAM/latest/APIReference/API_DeleteServiceLinkedRole.html \
+   }DeleteServiceLinkedRole} in the {i Identity and Access Management API Reference}.\n\n\
+  \  Registers your Amazon Web Services account, IAM, and Amazon Timestream resources so Amazon \
    Web Services IoT FleetWise can transfer your vehicle data to the Amazon Web Services Cloud. For \
-   more information, including step-by-step procedures, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/setting-up.html}Setting up \
-   Amazon Web Services IoT FleetWise}. \n\
-  \     \n\
-  \       An Amazon Web Services account is {b not} the same thing as a \"user.\" An \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html#intro-identity-users}Amazon \
-   Web Services user} is an identity that you create using Identity and Access Management (IAM) \
-   and takes the form of either an \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html}IAM user} or an \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html}IAM role, both with \
+   more information, including step-by-step procedures, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/setting-up.html }Setting up \
+   Amazon Web Services IoT FleetWise}. \n\n\
+  \  An Amazon Web Services account is {b not} the same thing as a \"user.\" An {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_identity-management.html#intro-identity-users \
+   }Amazon Web Services user} is an identity that you create using Identity and Access Management \
+   (IAM) and takes the form of either an {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users.html }IAM user} or an {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html }IAM role, both with \
    credentials}. A single Amazon Web Services account can, and typically does, contain many users \
-   and roles.\n\
-  \       \n\
-  \        "]
+   and roles."]
 
 module TagResource : sig
   val error_to_string :
@@ -2061,7 +2007,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds to or modifies the tags of the given resource. Tags are metadata which can be used to \
-   manage a resource.\n"]
+   manage a resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2098,7 +2044,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the given tags (metadata) from the resource.\n"]
+[@@ocaml.doc "Removes the given tags (metadata) from the resource."]
 
 module UpdateCampaign : sig
   val error_to_string :
@@ -2135,7 +2081,7 @@ module UpdateCampaign : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates a campaign. \n"]
+[@@ocaml.doc "Updates a campaign."]
 
 module UpdateDecoderManifest : sig
   val error_to_string :
@@ -2179,10 +2125,9 @@ module UpdateDecoderManifest : sig
     result
 end
 [@@ocaml.doc
-  " Updates a decoder manifest.\n\n\
+  "Updates a decoder manifest.\n\n\
   \ A decoder manifest can only be updated when the status is [DRAFT]. Only [ACTIVE] decoder \
-   manifests can be associated with vehicles.\n\
-  \ "]
+   manifests can be associated with vehicles."]
 
 module UpdateFleet : sig
   val error_to_string :
@@ -2222,7 +2167,7 @@ module UpdateFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates the description of an existing fleet. \n"]
+[@@ocaml.doc "Updates the description of an existing fleet."]
 
 module UpdateModelManifest : sig
   val error_to_string :
@@ -2266,8 +2211,8 @@ module UpdateModelManifest : sig
     result
 end
 [@@ocaml.doc
-  " Updates a vehicle model (model manifest). If created vehicles are associated with a vehicle \
-   model, it can't be updated.\n"]
+  "Updates a vehicle model (model manifest). If created vehicles are associated with a vehicle \
+   model, it can't be updated."]
 
 module UpdateSignalCatalog : sig
   val error_to_string :
@@ -2316,7 +2261,7 @@ module UpdateSignalCatalog : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates a signal catalog. \n"]
+[@@ocaml.doc "Updates a signal catalog."]
 
 module UpdateStateTemplate : sig
   val error_to_string :
@@ -2362,12 +2307,10 @@ end
 [@@ocaml.doc
   "Updates a state template.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]
 
 module UpdateVehicle : sig
   val error_to_string :
@@ -2411,11 +2354,9 @@ module UpdateVehicle : sig
     result
 end
 [@@ocaml.doc
-  " Updates a vehicle.\n\n\
+  "Updates a vehicle.\n\n\
   \  Access to certain Amazon Web Services IoT FleetWise features is currently gated. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html}Amazon \
+   information, see {{: \
+   https://docs.aws.amazon.com/iot-fleetwise/latest/developerguide/fleetwise-regions.html }Amazon \
    Web Services Region and feature availability} in the {i Amazon Web Services IoT FleetWise \
-   Developer Guide}.\n\
-  \  \n\
-  \   "]
+   Developer Guide}."]

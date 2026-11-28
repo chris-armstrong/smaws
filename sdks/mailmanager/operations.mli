@@ -34,7 +34,7 @@ module CreateAddonInstance : sig
 end
 [@@ocaml.doc
   "Creates an Add On instance for the subscription indicated in the request. The resulting Amazon \
-   Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy. \n"]
+   Resource Name (ARN) can be used in a conditional statement for a rule set or traffic policy."]
 
 module CreateAddonSubscription : sig
   val error_to_string :
@@ -71,7 +71,7 @@ end
 [@@ocaml.doc
   "Creates a subscription for an Add On representing the acceptance of its terms of use and \
    additional pricing. The subscription can then be used to create an instance for use in rule \
-   sets or traffic policies.\n"]
+   sets or traffic policies."]
 
 module CreateAddressList : sig
   val error_to_string :
@@ -108,7 +108,7 @@ module CreateAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new address list.\n"]
+[@@ocaml.doc "Creates a new address list."]
 
 module CreateArchive : sig
   val error_to_string :
@@ -145,7 +145,7 @@ module CreateArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new email archive resource for storing and retaining emails.\n"]
+[@@ocaml.doc "Creates a new email archive resource for storing and retaining emails."]
 
 module CreateIngressPoint : sig
   val error_to_string :
@@ -176,7 +176,7 @@ module CreateIngressPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provision a new ingress endpoint resource.\n"]
+[@@ocaml.doc "Provision a new ingress endpoint resource."]
 
 module CreateRelay : sig
   val error_to_string :
@@ -209,7 +209,7 @@ module CreateRelay : sig
 end
 [@@ocaml.doc
   "Creates a relay resource which can be used in rules to relay incoming emails to defined relay \
-   destinations. \n"]
+   destinations."]
 
 module CreateRuleSet : sig
   val error_to_string :
@@ -240,7 +240,7 @@ module CreateRuleSet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provision a new rule set.\n"]
+[@@ocaml.doc "Provision a new rule set."]
 
 module CreateTrafficPolicy : sig
   val error_to_string :
@@ -271,7 +271,7 @@ module CreateTrafficPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provision a new traffic policy resource.\n"]
+[@@ocaml.doc "Provision a new traffic policy resource."]
 
 module DeleteAddonInstance : sig
   val error_to_string :
@@ -299,7 +299,7 @@ module DeleteAddonInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Add On instance.\n"]
+[@@ocaml.doc "Deletes an Add On instance."]
 
 module DeleteAddonSubscription : sig
   val error_to_string :
@@ -327,7 +327,7 @@ module DeleteAddonSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Add On subscription.\n"]
+[@@ocaml.doc "Deletes an Add On subscription."]
 
 module DeleteAddressList : sig
   val error_to_string :
@@ -361,7 +361,7 @@ module DeleteAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an address list.\n"]
+[@@ocaml.doc "Deletes an address list."]
 
 module DeleteArchive : sig
   val error_to_string :
@@ -399,7 +399,7 @@ end
   "Initiates deletion of an email archive. This changes the archive state to pending deletion. In \
    this state, no new emails can be added, and existing archived emails become inaccessible \
    (search, export, download). The archive and all of its contents will be permanently deleted 30 \
-   days after entering the pending deletion state, regardless of the configured retention period. \n"]
+   days after entering the pending deletion state, regardless of the configured retention period."]
 
 module DeleteIngressPoint : sig
   val error_to_string :
@@ -430,7 +430,7 @@ module DeleteIngressPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete an ingress endpoint resource.\n"]
+[@@ocaml.doc "Delete an ingress endpoint resource."]
 
 module DeleteRelay : sig
   val error_to_string :
@@ -461,7 +461,7 @@ module DeleteRelay : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an existing relay resource.\n"]
+[@@ocaml.doc "Deletes an existing relay resource."]
 
 module DeleteRuleSet : sig
   val error_to_string :
@@ -489,7 +489,7 @@ module DeleteRuleSet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a rule set.\n"]
+[@@ocaml.doc "Delete a rule set."]
 
 module DeleteTrafficPolicy : sig
   val error_to_string :
@@ -520,7 +520,7 @@ module DeleteTrafficPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a traffic policy resource.\n"]
+[@@ocaml.doc "Delete a traffic policy resource."]
 
 module GetAddonInstance : sig
   val error_to_string :
@@ -548,7 +548,7 @@ module GetAddonInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about an Add On instance.\n"]
+[@@ocaml.doc "Gets detailed information about an Add On instance."]
 
 module GetAddonSubscription : sig
   val error_to_string :
@@ -576,7 +576,7 @@ module GetAddonSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about an Add On subscription.\n"]
+[@@ocaml.doc "Gets detailed information about an Add On subscription."]
 
 module GetAddressList : sig
   val error_to_string :
@@ -610,7 +610,7 @@ module GetAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch attributes of an address list.\n"]
+[@@ocaml.doc "Fetch attributes of an address list."]
 
 module GetArchive : sig
   val error_to_string :
@@ -644,7 +644,7 @@ module GetArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the full details and current state of a specified email archive.\n"]
+[@@ocaml.doc "Retrieves the full details and current state of a specified email archive."]
 
 module GetIngressPoint : sig
   val error_to_string :
@@ -672,7 +672,7 @@ module GetIngressPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch ingress endpoint resource attributes.\n"]
+[@@ocaml.doc "Fetch ingress endpoint resource attributes."]
 
 module GetRelay : sig
   val error_to_string :
@@ -700,7 +700,7 @@ module GetRelay : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch the relay resource and it's attributes.\n"]
+[@@ocaml.doc "Fetch the relay resource and it's attributes."]
 
 module GetRuleSet : sig
   val error_to_string :
@@ -728,7 +728,7 @@ module GetRuleSet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch attributes of a rule set.\n"]
+[@@ocaml.doc "Fetch attributes of a rule set."]
 
 module GetTrafficPolicy : sig
   val error_to_string :
@@ -756,7 +756,7 @@ module GetTrafficPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch attributes of a traffic policy resource.\n"]
+[@@ocaml.doc "Fetch attributes of a traffic policy resource."]
 
 module ListAddonInstances : sig
   val error_to_string :
@@ -777,7 +777,7 @@ module ListAddonInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all Add On instances in your account.\n"]
+[@@ocaml.doc "Lists all Add On instances in your account."]
 
 module ListAddonSubscriptions : sig
   val error_to_string :
@@ -798,7 +798,7 @@ module ListAddonSubscriptions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all Add On subscriptions in your account.\n"]
+[@@ocaml.doc "Lists all Add On subscriptions in your account."]
 
 module ListAddressLists : sig
   val error_to_string :
@@ -829,7 +829,7 @@ module ListAddressLists : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists address lists for this account.\n"]
+[@@ocaml.doc "Lists address lists for this account."]
 
 module ListArchives : sig
   val error_to_string :
@@ -860,7 +860,7 @@ module ListArchives : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all email archives in your account.\n"]
+[@@ocaml.doc "Returns a list of all email archives in your account."]
 
 module ListIngressPoints : sig
   val error_to_string :
@@ -881,7 +881,7 @@ module ListIngressPoints : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List all ingress endpoint resources.\n"]
+[@@ocaml.doc "List all ingress endpoint resources."]
 
 module ListRelays : sig
   val error_to_string :
@@ -902,7 +902,7 @@ module ListRelays : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all the existing relay resources.\n"]
+[@@ocaml.doc "Lists all the existing relay resources."]
 
 module ListRuleSets : sig
   val error_to_string :
@@ -923,7 +923,7 @@ module ListRuleSets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List rule sets for this account.\n"]
+[@@ocaml.doc "List rule sets for this account."]
 
 module ListTrafficPolicies : sig
   val error_to_string :
@@ -944,7 +944,7 @@ module ListTrafficPolicies : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List traffic policy resources.\n"]
+[@@ocaml.doc "List traffic policy resources."]
 
 module CreateAddressListImportJob : sig
   val error_to_string :
@@ -978,7 +978,7 @@ module CreateAddressListImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an import job for an address list.\n"]
+[@@ocaml.doc "Creates an import job for an address list."]
 
 module DeregisterMemberFromAddressList : sig
   val error_to_string :
@@ -1015,7 +1015,7 @@ module DeregisterMemberFromAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a member from an address list.\n"]
+[@@ocaml.doc "Removes a member from an address list."]
 
 module GetAddressListImportJob : sig
   val error_to_string :
@@ -1049,7 +1049,7 @@ module GetAddressListImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch attributes of an import job.\n"]
+[@@ocaml.doc "Fetch attributes of an import job."]
 
 module GetArchiveExport : sig
   val error_to_string :
@@ -1080,7 +1080,7 @@ module GetArchiveExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the details and current status of a specific email archive export job.\n"]
+[@@ocaml.doc "Retrieves the details and current status of a specific email archive export job."]
 
 module GetArchiveMessage : sig
   val error_to_string :
@@ -1113,7 +1113,7 @@ module GetArchiveMessage : sig
 end
 [@@ocaml.doc
   "Returns a pre-signed URL that provides temporary download access to the specific email message \
-   stored in the archive. \n"]
+   stored in the archive."]
 
 module GetArchiveMessageContent : sig
   val error_to_string :
@@ -1146,7 +1146,7 @@ module GetArchiveMessageContent : sig
 end
 [@@ocaml.doc
   "Returns the textual content of a specific email message stored in the archive. Attachments are \
-   not included. \n"]
+   not included."]
 
 module GetArchiveSearch : sig
   val error_to_string :
@@ -1177,7 +1177,7 @@ module GetArchiveSearch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the details and current status of a specific email archive search job.\n"]
+[@@ocaml.doc "Retrieves the details and current status of a specific email archive search job."]
 
 module GetArchiveSearchResults : sig
   val error_to_string :
@@ -1211,7 +1211,7 @@ module GetArchiveSearchResults : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the results of a completed email archive search job.\n"]
+[@@ocaml.doc "Returns the results of a completed email archive search job."]
 
 module GetMemberOfAddressList : sig
   val error_to_string :
@@ -1245,7 +1245,7 @@ module GetMemberOfAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Fetch attributes of a member in an address list.\n"]
+[@@ocaml.doc "Fetch attributes of a member in an address list."]
 
 module ListAddressListImportJobs : sig
   val error_to_string :
@@ -1279,7 +1279,7 @@ module ListAddressListImportJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists jobs for an address list.\n"]
+[@@ocaml.doc "Lists jobs for an address list."]
 
 module ListArchiveExports : sig
   val error_to_string :
@@ -1313,7 +1313,7 @@ module ListArchiveExports : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of email archive export jobs.\n"]
+[@@ocaml.doc "Returns a list of email archive export jobs."]
 
 module ListArchiveSearches : sig
   val error_to_string :
@@ -1347,7 +1347,7 @@ module ListArchiveSearches : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of email archive search jobs.\n"]
+[@@ocaml.doc "Returns a list of email archive search jobs."]
 
 module ListMembersOfAddressList : sig
   val error_to_string :
@@ -1381,7 +1381,7 @@ module ListMembersOfAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists members of an address list.\n"]
+[@@ocaml.doc "Lists members of an address list."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1409,7 +1409,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves the list of tags (keys and values) assigned to the resource. \n"]
+[@@ocaml.doc "Retrieves the list of tags (keys and values) assigned to the resource."]
 
 module RegisterMemberToAddressList : sig
   val error_to_string :
@@ -1449,7 +1449,7 @@ module RegisterMemberToAddressList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a member to an address list.\n"]
+[@@ocaml.doc "Adds a member to an address list."]
 
 module StartAddressListImportJob : sig
   val error_to_string :
@@ -1489,7 +1489,7 @@ module StartAddressListImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts an import job for an address list.\n"]
+[@@ocaml.doc "Starts an import job for an address list."]
 
 module StartArchiveExport : sig
   val error_to_string :
@@ -1526,7 +1526,7 @@ module StartArchiveExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Initiates an export of emails from the specified archive.\n"]
+[@@ocaml.doc "Initiates an export of emails from the specified archive."]
 
 module StartArchiveSearch : sig
   val error_to_string :
@@ -1566,7 +1566,7 @@ module StartArchiveSearch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Initiates a search across emails in the specified archive.\n"]
+[@@ocaml.doc "Initiates a search across emails in the specified archive."]
 
 module StopAddressListImportJob : sig
   val error_to_string :
@@ -1603,7 +1603,7 @@ module StopAddressListImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an ongoing import job for an address list.\n"]
+[@@ocaml.doc "Stops an ongoing import job for an address list."]
 
 module StopArchiveExport : sig
   val error_to_string :
@@ -1634,7 +1634,7 @@ module StopArchiveExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an in-progress export of emails from an archive.\n"]
+[@@ocaml.doc "Stops an in-progress export of emails from an archive."]
 
 module StopArchiveSearch : sig
   val error_to_string :
@@ -1665,7 +1665,7 @@ module StopArchiveSearch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an in-progress archive search job.\n"]
+[@@ocaml.doc "Stops an in-progress archive search job."]
 
 module TagResource : sig
   val error_to_string :
@@ -1699,7 +1699,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Adds one or more tags (keys and values) to a specified resource. \n"]
+[@@ocaml.doc "Adds one or more tags (keys and values) to a specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1730,7 +1730,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Remove one or more tags (keys and values) from a specified resource. \n"]
+[@@ocaml.doc "Remove one or more tags (keys and values) from a specified resource."]
 
 module UpdateArchive : sig
   val error_to_string :
@@ -1770,7 +1770,7 @@ module UpdateArchive : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the attributes of an existing email archive.\n"]
+[@@ocaml.doc "Updates the attributes of an existing email archive."]
 
 module UpdateIngressPoint : sig
   val error_to_string :
@@ -1801,7 +1801,7 @@ module UpdateIngressPoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update attributes of a provisioned ingress endpoint resource.\n"]
+[@@ocaml.doc "Update attributes of a provisioned ingress endpoint resource."]
 
 module UpdateRelay : sig
   val error_to_string :
@@ -1832,7 +1832,7 @@ module UpdateRelay : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the attributes of an existing relay resource.\n"]
+[@@ocaml.doc "Updates the attributes of an existing relay resource."]
 
 module UpdateRuleSet : sig
   val error_to_string :
@@ -1863,7 +1863,7 @@ module UpdateRuleSet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update attributes of an already provisioned rule set.\n"]
+[@@ocaml.doc "Update attributes of an already provisioned rule set."]
 
 module UpdateTrafficPolicy : sig
   val error_to_string :
@@ -1894,4 +1894,4 @@ module UpdateTrafficPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update attributes of an already provisioned traffic policy resource.\n"]
+[@@ocaml.doc "Update attributes of an already provisioned traffic policy resource."]

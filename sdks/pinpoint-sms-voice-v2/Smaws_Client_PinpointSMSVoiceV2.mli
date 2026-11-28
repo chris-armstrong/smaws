@@ -1,4 +1,37 @@
-(** Pinpoint SMS Voice V2 client library built on EIO. *)
+[@@@ocaml.text
+"Welcome to the {i End User Messaging SMS, version 2 API Reference}. This guide provides \
+ information about End User Messaging SMS, version 2 API resources, including supported HTTP \
+ methods, parameters, and schemas.\n\n\
+\ Amazon Pinpoint is an Amazon Web Services service that you can use to engage with your \
+ recipients across multiple messaging channels. The End User Messaging SMS, version 2 API provides \
+ programmatic access to options that are unique to the SMS and voice channels. End User Messaging \
+ SMS, version 2 resources such as phone numbers, sender IDs, and opt-out lists can be used by the \
+ Amazon Pinpoint API.\n\n\
+\ If you're new to End User Messaging SMS, it's also helpful to review the {{: \
+ https://docs.aws.amazon.com/sms-voice/latest/userguide/what-is-service.html } End User Messaging \
+ SMS User Guide}, where you'll find tutorials, code samples, and procedures that demonstrate how \
+ to use End User Messaging SMS features programmatically and how to integrate functionality into \
+ mobile apps and other types of applications. The guide also provides key information, such as End \
+ User Messaging SMS integration with other Amazon Web Services services, and the quotas that apply \
+ to use of the service.\n\n\
+\  {b Regional availability} \n\n\
+\ The {i End User Messaging SMS version 2 API Reference} is available in several Amazon Web \
+ Services Regions and it provides an endpoint for each of these Regions. For a list of all the \
+ Regions and endpoints where the API is currently available, see {{: \
+ https://docs.aws.amazon.com/hgeneral/latest/gr/rande.html#pinpoint_region }Amazon Web Services \
+ Service Endpoints} and {{: https://docs.aws.amazon.com/general/latest/gr/pinpoint.html }Amazon \
+ Pinpoint endpoints and quotas} in the Amazon Web Services General Reference. To learn more about \
+ Amazon Web Services Regions, see {{: \
+ https://docs.aws.amazon.com/general/latest/gr/rande-manage.html }Managing Amazon Web Services \
+ Regions} in the Amazon Web Services General Reference.\n\n\
+\ In each Region, Amazon Web Services maintains multiple Availability Zones. These Availability \
+ Zones are physically isolated from each other, but are united by private, low-latency, \
+ high-throughput, and highly redundant network connections. These Availability Zones enable us to \
+ provide very high levels of availability and redundancy, while also minimizing latency. To learn \
+ more about the number of Availability Zones that are available in each Region, see {{: \
+ http://aws.amazon.com/about-aws/global-infrastructure/ }Amazon Web Services Global \
+ Infrastructure.}\n\n\
+ Pinpoint SMS Voice V2 client library built on EIO."]
 
 open Types
 
@@ -1425,11 +1458,9 @@ end
 [@@ocaml.doc
   "Associates the specified origination identity with a pool.\n\n\
   \ If the origination identity is a phone number and is already associated with another pool, an \
-   error is returned. A sender ID can be associated with multiple pools.\n\
-  \ \n\
-  \  If the origination identity configuration doesn't match the pool's configuration, an error is \
-   returned.\n\
-  \  "]
+   error is returned. A sender ID can be associated with multiple pools.\n\n\
+  \ If the origination identity configuration doesn't match the pool's configuration, an error is \
+   returned."]
 
 module AssociateProtectConfiguration : sig
   val error_to_string :
@@ -1473,7 +1504,7 @@ end
   "Associate a protect configuration with a configuration set. This replaces the configuration \
    sets current protect configuration. A configuration set can only be associated with one protect \
    configuration at a time. A protect configuration can be associated with multiple configuration \
-   sets.\n"]
+   sets."]
 
 module CarrierLookup : sig
   val error_to_string :
@@ -1512,7 +1543,7 @@ module CarrierLookup : sig
 end
 [@@ocaml.doc
   "Returns information about a destination phone number, including whether the number type and \
-   whether it is valid, the carrier, and more.\n"]
+   whether it is valid, the carrier, and more."]
 
 module CreateConfigurationSet : sig
   val error_to_string :
@@ -1556,10 +1587,8 @@ end
   "Creates a new configuration set. After you create the configuration set, you can add one or \
    more event destinations to it.\n\n\
   \ A configuration set is a set of rules that you apply to the SMS and voice messages that you \
-   send.\n\
-  \ \n\
-  \  When you send a message, you can optionally specify a single configuration set.\n\
-  \  "]
+   send.\n\n\
+  \ When you send a message, you can optionally specify a single configuration set."]
 
 module CreateEventDestination : sig
   val error_to_string :
@@ -1607,16 +1636,15 @@ end
   \ An event destination is a location where you send message events. The event options are Amazon \
    CloudWatch, Amazon Data Firehose, or Amazon SNS. For example, when a message is delivered \
    successfully, you can send information about that event to an event destination, or send \
-   notifications to endpoints that are subscribed to an Amazon SNS topic. \n\
-  \ \n\
-  \  You can only create one event destination at a time. You must provide a value for a single \
-   event destination using either [CloudWatchLogsDestination], [KinesisFirehoseDestination] or \
-   [SnsDestination]. If an event destination isn't provided then an exception is returned.\n\
-  \  \n\
-  \   Each configuration set can contain between 0 and 5 event destinations. Each event \
-   destination can contain a reference to a single destination, such as a CloudWatch or Firehose \
-   destination.\n\
-  \   "]
+   notifications to endpoints that are subscribed to an Amazon SNS topic. \n\n\
+  \ You can only create one event destination at a time. You must provide a value for a single \
+   event destination using either \
+   {!Types.type-create_event_destination_request.cloud_watch_logs_destination}, \
+   {!Types.type-create_event_destination_request.kinesis_firehose_destination} or \
+   {!Types.type-create_event_destination_request.sns_destination}. If an event destination isn't \
+   provided then an exception is returned.\n\n\
+  \ Each configuration set can contain between 0 and 5 event destinations. Each event destination \
+   can contain a reference to a single destination, such as a CloudWatch or Firehose destination."]
 
 module CreateNotifyConfiguration : sig
   val error_to_string :
@@ -1662,7 +1690,7 @@ end
 [@@ocaml.doc
   "Creates a new notify configuration for managed messaging. A notify configuration defines the \
    settings for sending templated messages, including the display name, use case, enabled \
-   channels, and enabled countries.\n"]
+   channels, and enabled countries."]
 
 module CreateOptOutList : sig
   val error_to_string :
@@ -1704,15 +1732,13 @@ module CreateOptOutList : sig
 end
 [@@ocaml.doc
   "Creates a new opt-out list.\n\n\
-  \ If the opt-out list name already exists, an error is returned.\n\
-  \ \n\
-  \  An opt-out list is a list of phone numbers that are opted out, meaning you can't send SMS or \
+  \ If the opt-out list name already exists, an error is returned.\n\n\
+  \ An opt-out list is a list of phone numbers that are opted out, meaning you can't send SMS or \
    voice messages to them. If end user replies with the keyword \"STOP,\" an entry for the phone \
    number is added to the opt-out list. In addition to STOP, your recipients can use any supported \
-   opt-out keyword, such as CANCEL or OPTOUT. For a list of supported opt-out keywords, see \
-   {{:https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-manage.html#channels-sms-manage-optout} \
-   SMS opt out } in the End User Messaging SMS User Guide.\n\
-  \  "]
+   opt-out keyword, such as CANCEL or OPTOUT. For a list of supported opt-out keywords, see {{: \
+   https://docs.aws.amazon.com/pinpoint/latest/userguide/channels-sms-manage.html#channels-sms-manage-optout \
+   } SMS opt out } in the End User Messaging SMS User Guide."]
 
 module CreatePool : sig
   val error_to_string :
@@ -1762,11 +1788,9 @@ end
   \ The new pool inherits its configuration from the specified origination identity. This includes \
    keywords, message type, opt-out list, two-way configuration, and self-managed opt-out \
    configuration. Deletion protection isn't inherited from the origination identity and defaults \
-   to false.\n\
-  \ \n\
-  \  If the origination identity is a phone number and is already associated with another pool, an \
-   error is returned. A sender ID can be associated with multiple pools.\n\
-  \  "]
+   to false.\n\n\
+  \ If the origination identity is a phone number and is already associated with another pool, an \
+   error is returned. A sender ID can be associated with multiple pools."]
 
 module CreateProtectConfiguration : sig
   val error_to_string :
@@ -1808,9 +1832,9 @@ module CreateProtectConfiguration : sig
 end
 [@@ocaml.doc
   "Create a new protect configuration. By default all country rule sets for each capability are \
-   set to [ALLOW]. Update the country rule sets using [UpdateProtectConfigurationCountryRuleSet]. \
-   A protect configurations name is stored as a Tag with the key set to [Name] and value as the \
-   name of the protect configuration.\n"]
+   set to [ALLOW]. Update the country rule sets using \
+   {!module-UpdateProtectConfigurationCountryRuleSet}. A protect configurations name is stored as \
+   a Tag with the key set to [Name] and value as the name of the protect configuration."]
 
 module CreateRcsAgent : sig
   val error_to_string :
@@ -1855,7 +1879,7 @@ module CreateRcsAgent : sig
 end
 [@@ocaml.doc
   "Creates a new RCS agent for sending rich messages through the RCS channel. The RCS agent serves \
-   as an origination identity for sending RCS messages to your recipients.\n"]
+   as an origination identity for sending RCS messages to your recipients."]
 
 module CreateRegistration : sig
   val error_to_string :
@@ -1895,7 +1919,7 @@ module CreateRegistration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new registration based on the {b RegistrationType} field. \n"]
+[@@ocaml.doc "Creates a new registration based on the {b RegistrationType} field."]
 
 module CreateRegistrationAssociation : sig
   val error_to_string :
@@ -1939,7 +1963,7 @@ module CreateRegistrationAssociation : sig
     result
 end
 [@@ocaml.doc
-  "Associate the registration with an origination identity such as a phone number or sender ID.\n"]
+  "Associate the registration with an origination identity such as a phone number or sender ID."]
 
 module CreateRegistrationAttachment : sig
   val error_to_string :
@@ -1984,9 +2008,9 @@ end
    maximum file size is 500KB and valid file extensions are PDF, JPEG and PNG. For example, many \
    sender ID registrations require a signed \226\128\156letter of authorization\226\128\157 (LOA) \
    to be submitted.\n\n\
-  \ Use either [AttachmentUrl] or [AttachmentBody] to upload your attachment. If both are \
-   specified then an exception is returned.\n\
-  \ "]
+  \ Use either {!Types.type-create_registration_attachment_request.attachment_url} or \
+   {!Types.type-create_registration_attachment_request.attachment_body} to upload your attachment. \
+   If both are specified then an exception is returned."]
 
 module CreateRegistrationVersion : sig
   val error_to_string :
@@ -2031,7 +2055,7 @@ module CreateRegistrationVersion : sig
 end
 [@@ocaml.doc
   "Create a new version of the registration and increase the {b VersionNumber}. The previous \
-   version of the registration becomes read-only.\n"]
+   version of the registration becomes read-only."]
 
 module CreateVerifiedDestinationNumber : sig
   val error_to_string :
@@ -2076,7 +2100,7 @@ module CreateVerifiedDestinationNumber : sig
 end
 [@@ocaml.doc
   "You can only send messages to verified destination numbers when your account is in the sandbox. \
-   You can add up to 10 verified destination numbers.\n"]
+   You can add up to 10 verified destination numbers."]
 
 module DeleteAccountDefaultProtectConfiguration : sig
   val error_to_string :
@@ -2113,7 +2137,7 @@ module DeleteAccountDefaultProtectConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the current account default protect configuration.\n"]
+[@@ocaml.doc "Removes the current account default protect configuration."]
 
 module DeleteConfigurationSet : sig
   val error_to_string :
@@ -2154,8 +2178,7 @@ end
   "Deletes an existing configuration set.\n\n\
   \ A configuration set is a set of rules that you apply to voice and SMS messages that you send. \
    In a configuration set, you can specify a destination for specific types of events related to \
-   voice and SMS messages. \n\
-  \ "]
+   voice and SMS messages."]
 
 module DeleteDefaultMessageType : sig
   val error_to_string :
@@ -2197,8 +2220,7 @@ end
   \  A message type is a type of messages that you plan to send. If you send account-related \
    messages or time-sensitive messages such as one-time passcodes, choose {b Transactional}. If \
    you plan to send messages that contain marketing material or other promotional content, choose \
-   {b Promotional}. This setting applies to your entire Amazon Web Services account. \n\
-  \ "]
+   {b Promotional}. This setting applies to your entire Amazon Web Services account."]
 
 module DeleteDefaultSenderId : sig
   val error_to_string :
@@ -2238,8 +2260,7 @@ end
 [@@ocaml.doc
   "Deletes an existing default sender ID on a configuration set.\n\n\
   \ A default sender ID is the identity that appears on recipients' devices when they receive SMS \
-   messages. Support for sender ID capabilities varies by country or region.\n\
-  \ "]
+   messages. Support for sender ID capabilities varies by country or region."]
 
 module DeleteEventDestination : sig
   val error_to_string :
@@ -2281,8 +2302,7 @@ end
   \ An event destination is a location where you send response information about the messages that \
    you send. For example, when a message is delivered successfully, you can send information about \
    that event to an Amazon CloudWatch destination, or send notifications to endpoints that are \
-   subscribed to an Amazon SNS topic.\n\
-  \ "]
+   subscribed to an Amazon SNS topic."]
 
 module DeleteKeyword : sig
   val error_to_string :
@@ -2327,10 +2347,8 @@ end
   \ A keyword is a word that you can search for on a particular phone number or pool. It is also a \
    specific word or phrase that an end user can send to your number to elicit a response, such as \
    an informational message or a special offer. When your number receives a message that begins \
-   with a keyword, End User Messaging SMS responds with a customizable message.\n\
-  \ \n\
-  \  Keywords \"HELP\" and \"STOP\" can't be deleted or modified.\n\
-  \  "]
+   with a keyword, End User Messaging SMS responds with a customizable message.\n\n\
+  \ Keywords \"HELP\" and \"STOP\" can't be deleted or modified."]
 
 module DeleteMediaMessageSpendLimitOverride : sig
   val error_to_string :
@@ -2367,9 +2385,9 @@ end
 [@@ocaml.doc
   "Deletes an account-level monthly spending limit override for sending multimedia messages (MMS). \
    Deleting a spend limit override will set the [EnforcedLimit] to equal the [MaxLimit], which is \
-   controlled by Amazon Web Services. For more information on spend limits (quotas) see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html}Quotas for Server \
-   Migration Service} in the {i Server Migration Service User Guide}.\n"]
+   controlled by Amazon Web Services. For more information on spend limits (quotas) see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html }Quotas for Server Migration \
+   Service} in the {i Server Migration Service User Guide}."]
 
 module DeleteNotifyConfiguration : sig
   val error_to_string :
@@ -2411,8 +2429,7 @@ module DeleteNotifyConfiguration : sig
 end
 [@@ocaml.doc
   "Deletes an existing notify configuration.\n\n\
-  \ If deletion protection is enabled, an error is returned.\n\
-  \ "]
+  \ If deletion protection is enabled, an error is returned."]
 
 module DeleteNotifyMessageSpendLimitOverride : sig
   val error_to_string :
@@ -2449,9 +2466,9 @@ end
 [@@ocaml.doc
   "Deletes an account-level monthly spending limit override for sending notify messages. Deleting \
    a spend limit override will set the [EnforcedLimit] to equal the [MaxLimit], which is \
-   controlled by Amazon Web Services. For more information on spend limits (quotas) see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html}Quotas } in the {i End \
-   User Messaging SMS User Guide}.\n"]
+   controlled by Amazon Web Services. For more information on spend limits (quotas) see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html }Quotas } in the {i End User \
+   Messaging SMS User Guide}."]
 
 module DeleteOptedOutNumber : sig
   val error_to_string :
@@ -2493,11 +2510,9 @@ module DeleteOptedOutNumber : sig
 end
 [@@ocaml.doc
   "Deletes an existing opted out destination phone number from the specified opt-out list.\n\n\
-  \ Each destination phone number can only be deleted once every 30 days.\n\
-  \ \n\
-  \  If the specified destination phone number doesn't exist or if the opt-out list doesn't exist, \
-   an error is returned.\n\
-  \  "]
+  \ Each destination phone number can only be deleted once every 30 days.\n\n\
+  \ If the specified destination phone number doesn't exist or if the opt-out list doesn't exist, \
+   an error is returned."]
 
 module DeleteOptOutList : sig
   val error_to_string :
@@ -2540,8 +2555,7 @@ end
 [@@ocaml.doc
   "Deletes an existing opt-out list. All opted out phone numbers in the opt-out list are deleted.\n\n\
   \ If the specified opt-out list name doesn't exist or is in-use by an origination phone number \
-   or pool, an error is returned.\n\
-  \ "]
+   or pool, an error is returned."]
 
 module DeletePool : sig
   val error_to_string :
@@ -2584,11 +2598,9 @@ end
 [@@ocaml.doc
   "Deletes an existing pool. Deleting a pool disassociates all origination identities from that \
    pool.\n\n\
-  \ If the pool status isn't active or if deletion protection is enabled, an error is returned.\n\
-  \ \n\
-  \  A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone \
-   numbers and SenderIds that are associated with your Amazon Web Services account.\n\
-  \  "]
+  \ If the pool status isn't active or if deletion protection is enabled, an error is returned.\n\n\
+  \ A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone \
+   numbers and SenderIds that are associated with your Amazon Web Services account."]
 
 module DeleteProtectConfiguration : sig
   val error_to_string :
@@ -2631,7 +2643,7 @@ end
 [@@ocaml.doc
   "Permanently delete the protect configuration. The protect configuration must have deletion \
    protection disabled and must not be associated as the account default protect configuration or \
-   associated with a configuration set.\n"]
+   associated with a configuration set."]
 
 module DeleteProtectConfigurationRuleSetNumberOverride : sig
   val error_to_string :
@@ -2668,7 +2680,7 @@ module DeleteProtectConfigurationRuleSetNumberOverride : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Permanently delete the protect configuration rule set number override.\n"]
+[@@ocaml.doc "Permanently delete the protect configuration rule set number override."]
 
 module DeleteRcsAgent : sig
   val error_to_string :
@@ -2709,7 +2721,7 @@ module DeleteRcsAgent : sig
     result
 end
 [@@ocaml.doc
-  "Deletes an existing RCS agent. If deletion protection is enabled, an error is returned.\n"]
+  "Deletes an existing RCS agent. If deletion protection is enabled, an error is returned."]
 
 module DeleteRcsMessageSpendLimitOverride : sig
   val error_to_string :
@@ -2746,7 +2758,7 @@ end
 [@@ocaml.doc
   "Deletes an account-level monthly spending limit override for sending RCS messages. Deleting a \
    spend limit override sets the [EnforcedLimit] to equal the [MaxLimit], which is set by Amazon \
-   Web Services.\n"]
+   Web Services."]
 
 module DeleteRegistration : sig
   val error_to_string :
@@ -2786,7 +2798,7 @@ module DeleteRegistration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Permanently delete an existing registration from your account.\n"]
+[@@ocaml.doc "Permanently delete an existing registration from your account."]
 
 module DeleteRegistrationAttachment : sig
   val error_to_string :
@@ -2826,7 +2838,7 @@ module DeleteRegistrationAttachment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Permanently delete the specified registration attachment.\n"]
+[@@ocaml.doc "Permanently delete the specified registration attachment."]
 
 module DeleteRegistrationFieldValue : sig
   val error_to_string :
@@ -2866,7 +2878,7 @@ module DeleteRegistrationFieldValue : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete the value in a registration form field.\n"]
+[@@ocaml.doc "Delete the value in a registration form field."]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -2905,7 +2917,7 @@ module DeleteResourcePolicy : sig
 end
 [@@ocaml.doc
   "Deletes the resource-based policy document attached to the End User Messaging SMS resource. A \
-   shared resource can be a Pool, Opt-out list, Sender Id, or Phone number.\n"]
+   shared resource can be a Pool, Opt-out list, Sender Id, or Phone number."]
 
 module DeleteTextMessageSpendLimitOverride : sig
   val error_to_string :
@@ -2942,9 +2954,9 @@ end
 [@@ocaml.doc
   "Deletes an account-level monthly spending limit override for sending text messages. Deleting a \
    spend limit override will set the [EnforcedLimit] to equal the [MaxLimit], which is controlled \
-   by Amazon Web Services. For more information on spend limits (quotas) see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html}Quotas } in the {i End \
-   User Messaging SMS User Guide}.\n"]
+   by Amazon Web Services. For more information on spend limits (quotas) see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html }Quotas } in the {i End User \
+   Messaging SMS User Guide}."]
 
 module DeleteVerifiedDestinationNumber : sig
   val error_to_string :
@@ -2984,7 +2996,7 @@ module DeleteVerifiedDestinationNumber : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a verified destination phone number.\n"]
+[@@ocaml.doc "Delete a verified destination phone number."]
 
 module DeleteVoiceMessageSpendLimitOverride : sig
   val error_to_string :
@@ -3021,9 +3033,9 @@ end
 [@@ocaml.doc
   "Deletes an account level monthly spend limit override for sending voice messages. Deleting a \
    spend limit override sets the [EnforcedLimit] equal to the [MaxLimit], which is controlled by \
-   Amazon Web Services. For more information on spending limits (quotas) see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html}Quotas } in the {i End \
-   User Messaging SMS User Guide}.\n"]
+   Amazon Web Services. For more information on spending limits (quotas) see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html }Quotas } in the {i End User \
+   Messaging SMS User Guide}."]
 
 module DescribeAccountAttributes : sig
   val error_to_string :
@@ -3063,8 +3075,7 @@ end
    environment. When you're ready to move your account out of the sandbox, create an Amazon Web \
    Services Support case for a service limit increase request.\n\n\
   \ New accounts are placed into an SMS or voice sandbox. The sandbox protects both Amazon Web \
-   Services end recipients and SMS or voice recipients from fraud and abuse. \n\
-  \ "]
+   Services end recipients and SMS or voice recipients from fraud and abuse."]
 
 module DescribeAccountLimits : sig
   val error_to_string :
@@ -3104,10 +3115,9 @@ end
    quota's maximum value.\n\n\
   \ When you establish an Amazon Web Services account, the account has initial quotas on the \
    maximum number of configuration sets, opt-out lists, phone numbers, and pools that you can \
-   create in a given Region. For more information see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html}Quotas } in the {i End \
-   User Messaging SMS User Guide}.\n\
-  \ "]
+   create in a given Region. For more information see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/quotas.html }Quotas } in the {i End User \
+   Messaging SMS User Guide}."]
 
 module DescribeConfigurationSets : sig
   val error_to_string :
@@ -3149,10 +3159,8 @@ end
   \ If you specify configuration set names, the output includes information for only the specified \
    configuration sets. If you specify filters, the output includes information for only those \
    configuration sets that meet the filter criteria. If you don't specify configuration set names \
-   or filters, the output includes information for all configuration sets.\n\
-  \ \n\
-  \  If you specify a configuration set name that isn't valid, an error is returned.\n\
-  \  "]
+   or filters, the output includes information for all configuration sets.\n\n\
+  \ If you specify a configuration set name that isn't valid, an error is returned."]
 
 module DescribeKeywords : sig
   val error_to_string :
@@ -3194,10 +3202,8 @@ end
   \ A keyword is a word that you can search for on a particular phone number or pool. It is also a \
    specific word or phrase that an end user can send to your number to elicit a response, such as \
    an informational message or a special offer. When your number receives a message that begins \
-   with a keyword, End User Messaging SMS responds with a customizable message.\n\
-  \ \n\
-  \  If you specify a keyword that isn't valid, an error is returned.\n\
-  \  "]
+   with a keyword, End User Messaging SMS responds with a customizable message.\n\n\
+  \ If you specify a keyword that isn't valid, an error is returned."]
 
 module DescribeNotifyConfigurations : sig
   val error_to_string :
@@ -3239,10 +3245,8 @@ end
   \ If you specify notify configuration IDs, the output includes information for only the \
    specified notify configurations. If you specify filters, the output includes information for \
    only those notify configurations that meet the filter criteria. If you don't specify notify \
-   configuration IDs or filters, the output includes information for all notify configurations.\n\
-  \ \n\
-  \  If you specify a notify configuration ID that isn't valid, an error is returned.\n\
-  \  "]
+   configuration IDs or filters, the output includes information for all notify configurations.\n\n\
+  \ If you specify a notify configuration ID that isn't valid, an error is returned."]
 
 module DescribeNotifyTemplates : sig
   val error_to_string :
@@ -3284,10 +3288,8 @@ end
   \ If you specify template IDs, the output includes information for only the specified notify \
    templates. If you specify filters, the output includes information for only those notify \
    templates that meet the filter criteria. If you don't specify template IDs or filters, the \
-   output includes information for all notify templates.\n\
-  \ \n\
-  \  If you specify a template ID that isn't valid, an error is returned.\n\
-  \  "]
+   output includes information for all notify templates.\n\n\
+  \ If you specify a template ID that isn't valid, an error is returned."]
 
 module DescribeOptedOutNumbers : sig
   val error_to_string :
@@ -3330,10 +3332,8 @@ end
   \ If you specify opted out numbers, the output includes information for only the specified opted \
    out numbers. If you specify filters, the output includes information for only those opted out \
    numbers that meet the filter criteria. If you don't specify opted out numbers or filters, the \
-   output includes information for all opted out destination numbers in your opt-out list.\n\
-  \ \n\
-  \  If you specify an opted out number that isn't valid, an exception is returned.\n\
-  \  "]
+   output includes information for all opted out destination numbers in your opt-out list.\n\n\
+  \ If you specify an opted out number that isn't valid, an exception is returned."]
 
 module DescribeOptOutLists : sig
   val error_to_string :
@@ -3374,10 +3374,8 @@ end
   "Describes the specified opt-out list or all opt-out lists in your account.\n\n\
   \ If you specify opt-out list names, the output includes information for only the specified \
    opt-out lists. Opt-out lists include only those that meet the filter criteria. If you don't \
-   specify opt-out list names or filters, the output includes information for all opt-out lists.\n\
-  \ \n\
-  \  If you specify an opt-out list name that isn't valid, an error is returned.\n\
-  \  "]
+   specify opt-out list names or filters, the output includes information for all opt-out lists.\n\n\
+  \ If you specify an opt-out list name that isn't valid, an error is returned."]
 
 module DescribePhoneNumbers : sig
   val error_to_string :
@@ -3419,10 +3417,8 @@ end
   \ If you specify phone number IDs, the output includes information for only the specified phone \
    numbers. If you specify filters, the output includes information for only those phone numbers \
    that meet the filter criteria. If you don't specify phone number IDs or filters, the output \
-   includes information for all phone numbers.\n\
-  \ \n\
-  \  If you specify a phone number ID that isn't valid, an error is returned.\n\
-  \  "]
+   includes information for all phone numbers.\n\n\
+  \ If you specify a phone number ID that isn't valid, an error is returned."]
 
 module DescribePools : sig
   val error_to_string :
@@ -3464,13 +3460,10 @@ end
   \ If you specify pool IDs, the output includes information for only the specified pools. If you \
    specify filters, the output includes information for only those pools that meet the filter \
    criteria. If you don't specify pool IDs or filters, the output includes information for all \
-   pools.\n\
-  \ \n\
-  \  If you specify a pool ID that isn't valid, an error is returned.\n\
-  \  \n\
-  \   A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone \
-   numbers and SenderIds that are associated with your Amazon Web Services account.\n\
-  \   "]
+   pools.\n\n\
+  \ If you specify a pool ID that isn't valid, an error is returned.\n\n\
+  \ A pool is a collection of phone numbers and SenderIds. A pool can include one or more phone \
+   numbers and SenderIds that are associated with your Amazon Web Services account."]
 
 module DescribeProtectConfigurations : sig
   val error_to_string :
@@ -3509,7 +3502,7 @@ module DescribeProtectConfigurations : sig
 end
 [@@ocaml.doc
   "Retrieves the protect configurations that match any of filters. If a filter isn\226\128\153t \
-   provided then all protect configurations are returned.\n"]
+   provided then all protect configurations are returned."]
 
 module DescribeRcsAgentCountryLaunchStatus : sig
   val error_to_string :
@@ -3548,7 +3541,7 @@ module DescribeRcsAgentCountryLaunchStatus : sig
 end
 [@@ocaml.doc
   "Retrieves the per-country launch status of an RCS agent, including carrier-level details for \
-   each country.\n"]
+   each country."]
 
 module DescribeRcsAgents : sig
   val error_to_string :
@@ -3591,8 +3584,7 @@ end
   \ If you specify RCS agent IDs, the output includes information for only the specified RCS \
    agents. If you specify filters, the output includes information for only those RCS agents that \
    meet the filter criteria. If you don't specify RCS agent IDs or filters, the output includes \
-   information for all RCS agents.\n\
-  \ "]
+   information for all RCS agents."]
 
 module DescribeRegistrationAttachments : sig
   val error_to_string :
@@ -3631,7 +3623,7 @@ module DescribeRegistrationAttachments : sig
 end
 [@@ocaml.doc
   "Retrieves the specified registration attachments or all registration attachments associated \
-   with your Amazon Web Services account.\n"]
+   with your Amazon Web Services account."]
 
 module DescribeRegistrationFieldDefinitions : sig
   val error_to_string :
@@ -3668,7 +3660,7 @@ end
 [@@ocaml.doc
   "Retrieves the specified registration type field definitions. You can use \
    DescribeRegistrationFieldDefinitions to view the requirements for creating, filling out, and \
-   submitting each registration type.\n"]
+   submitting each registration type."]
 
 module DescribeRegistrationFieldValues : sig
   val error_to_string :
@@ -3705,7 +3697,7 @@ module DescribeRegistrationFieldValues : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified registration field values.\n"]
+[@@ocaml.doc "Retrieves the specified registration field values."]
 
 module DescribeRegistrations : sig
   val error_to_string :
@@ -3742,7 +3734,7 @@ module DescribeRegistrations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified registrations.\n"]
+[@@ocaml.doc "Retrieves the specified registrations."]
 
 module DescribeRegistrationSectionDefinitions : sig
   val error_to_string :
@@ -3779,7 +3771,7 @@ end
 [@@ocaml.doc
   "Retrieves the specified registration section definitions. You can use \
    DescribeRegistrationSectionDefinitions to view the requirements for creating, filling out, and \
-   submitting each registration type.\n"]
+   submitting each registration type."]
 
 module DescribeRegistrationTypeDefinitions : sig
   val error_to_string :
@@ -3816,7 +3808,7 @@ end
 [@@ocaml.doc
   "Retrieves the specified registration type definitions. You can use \
    DescribeRegistrationTypeDefinitions to view the requirements for creating, filling out, and \
-   submitting each registration type.\n"]
+   submitting each registration type."]
 
 module DescribeRegistrationVersions : sig
   val error_to_string :
@@ -3853,7 +3845,7 @@ module DescribeRegistrationVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified registration version.\n"]
+[@@ocaml.doc "Retrieves the specified registration version."]
 
 module DescribeSenderIds : sig
   val error_to_string :
@@ -3896,10 +3888,8 @@ end
   \ If you specify SenderIds, the output includes information for only the specified SenderIds. If \
    you specify filters, the output includes information for only those SenderIds that meet the \
    filter criteria. If you don't specify SenderIds or filters, the output includes information for \
-   all SenderIds.\n\
-  \ \n\
-  \  f you specify a sender ID that isn't valid, an error is returned.\n\
-  \  "]
+   all SenderIds.\n\n\
+  \ f you specify a sender ID that isn't valid, an error is returned."]
 
 module DescribeSpendLimits : sig
   val error_to_string :
@@ -3936,11 +3926,10 @@ end
 [@@ocaml.doc
   "Describes the current monthly spend limits for sending voice and text messages.\n\n\
   \ When you establish an Amazon Web Services account, the account has initial monthly spend limit \
-   in a given Region. For more information on increasing your monthly spend limit, see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/awssupport-spend-threshold.html} \
+   in a given Region. For more information on increasing your monthly spend limit, see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/awssupport-spend-threshold.html } \
    Requesting increases to your monthly SMS, MMS, or Voice spending quota } in the {i End User \
-   Messaging SMS User Guide}.\n\
-  \ "]
+   Messaging SMS User Guide}."]
 
 module DescribeVerifiedDestinationNumbers : sig
   val error_to_string :
@@ -3977,7 +3966,7 @@ module DescribeVerifiedDestinationNumbers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified verified destination numbers.\n"]
+[@@ocaml.doc "Retrieves the specified verified destination numbers."]
 
 module DisassociateOriginationIdentity : sig
   val error_to_string :
@@ -4019,8 +4008,7 @@ module DisassociateOriginationIdentity : sig
 end
 [@@ocaml.doc
   "Removes the specified origination identity from an existing pool.\n\n\
-  \ If the origination identity isn't associated with the specified pool, an error is returned.\n\
-  \ "]
+  \ If the origination identity isn't associated with the specified pool, an error is returned."]
 
 module DisassociateProtectConfiguration : sig
   val error_to_string :
@@ -4060,7 +4048,7 @@ module DisassociateProtectConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociate a protect configuration from a configuration set.\n"]
+[@@ocaml.doc "Disassociate a protect configuration from a configuration set."]
 
 module DiscardRegistrationVersion : sig
   val error_to_string :
@@ -4100,7 +4088,7 @@ module DiscardRegistrationVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Discard the current version of the registration.\n"]
+[@@ocaml.doc "Discard the current version of the registration."]
 
 module GetProtectConfigurationCountryRuleSet : sig
   val error_to_string :
@@ -4138,7 +4126,7 @@ module GetProtectConfigurationCountryRuleSet : sig
     result
 end
 [@@ocaml.doc
-  "Retrieve the CountryRuleSet for the specified NumberCapability from a protect configuration.\n"]
+  "Retrieve the CountryRuleSet for the specified NumberCapability from a protect configuration."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -4178,7 +4166,7 @@ end
 [@@ocaml.doc
   "Retrieves the JSON text of the resource-based policy document attached to the End User \
    Messaging SMS resource. A shared resource can be a Pool, Opt-out list, Sender Id, or Phone \
-   number.\n"]
+   number."]
 
 module ListNotifyCountries : sig
   val error_to_string :
@@ -4214,7 +4202,7 @@ module ListNotifyCountries : sig
 end
 [@@ocaml.doc
   "Lists countries that support notify messaging. You can optionally filter by channel, use case, \
-   or tier.\n"]
+   or tier."]
 
 module ListPoolOriginationIdentities : sig
   val error_to_string :
@@ -4254,8 +4242,7 @@ end
 [@@ocaml.doc
   "Lists all associated origination identities in your pool.\n\n\
   \ If you specify filters, the output includes information for only those origination identities \
-   that meet the filter criteria.\n\
-  \ "]
+   that meet the filter criteria."]
 
 module ListProtectConfigurationRuleSetNumberOverrides : sig
   val error_to_string :
@@ -4293,7 +4280,7 @@ module ListProtectConfigurationRuleSetNumberOverrides : sig
     result
 end
 [@@ocaml.doc
-  "Retrieve all of the protect configuration rule set number overrides that match the filters.\n"]
+  "Retrieve all of the protect configuration rule set number overrides that match the filters."]
 
 module ListRegistrationAssociations : sig
   val error_to_string :
@@ -4330,8 +4317,7 @@ module ListRegistrationAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Retrieve all of the origination identities that are associated with a registration.\n"]
+[@@ocaml.doc "Retrieve all of the origination identities that are associated with a registration."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -4368,7 +4354,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List all tags associated with a resource.\n"]
+[@@ocaml.doc "List all tags associated with a resource."]
 
 module PutKeyword : sig
   val error_to_string :
@@ -4416,10 +4402,8 @@ end
   \  A keyword is a word that you can search for on a particular phone number or pool. It is also \
    a specific word or phrase that an end user can send to your number to elicit a response, such \
    as an informational message or a special offer. When your number receives a message that begins \
-   with a keyword, End User Messaging SMS responds with a customizable message.\n\
-  \ \n\
-  \  If you specify a keyword that isn't valid, an error is returned.\n\
-  \  "]
+   with a keyword, End User Messaging SMS responds with a customizable message.\n\n\
+  \ If you specify a keyword that isn't valid, an error is returned."]
 
 module PutMessageFeedback : sig
   val error_to_string :
@@ -4459,10 +4443,9 @@ end
 [@@ocaml.doc
   "Set the MessageFeedbackStatus as [RECEIVED] or [FAILED] for the passed in MessageId. \n\n\
   \ If you use message feedback then you must update message feedback record. When you receive a \
-   signal that a user has received the message you must use [PutMessageFeedback] to set the \
-   message feedback record as [RECEIVED]; Otherwise, an hour after the message feedback record is \
-   set to [FAILED].\n\
-  \ "]
+   signal that a user has received the message you must use {!module-PutMessageFeedback} to set \
+   the message feedback record as [RECEIVED]; Otherwise, an hour after the message feedback record \
+   is set to [FAILED]."]
 
 module PutOptedOutNumber : sig
   val error_to_string :
@@ -4502,8 +4485,7 @@ end
 [@@ocaml.doc
   "Creates an opted out destination phone number in the opt-out list.\n\n\
   \ If the destination phone number isn't valid or if the specified opt-out list doesn't exist, an \
-   error is returned.\n\
-  \ "]
+   error is returned."]
 
 module PutProtectConfigurationRuleSetNumberOverride : sig
   val error_to_string :
@@ -4547,7 +4529,7 @@ module PutProtectConfigurationRuleSetNumberOverride : sig
     result
 end
 [@@ocaml.doc
-  "Create or update a phone number rule override and associate it with a protect configuration.\n"]
+  "Create or update a phone number rule override and associate it with a protect configuration."]
 
 module PutRegistrationFieldValue : sig
   val error_to_string :
@@ -4587,7 +4569,7 @@ module PutRegistrationFieldValue : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates a field value for a registration.\n"]
+[@@ocaml.doc "Creates or updates a field value for a registration."]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -4628,9 +4610,8 @@ end
   "Attaches a resource-based policy to a End User Messaging SMS resource(phone number, sender Id, \
    phone poll, or opt-out list) that is used for sharing the resource. A shared resource can be a \
    Pool, Opt-out list, Sender Id, or Phone number. For more information about resource-based \
-   policies, see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/shared-resources.html}Working with \
-   shared resources} in the {i End User Messaging SMS User Guide}. \n"]
+   policies, see {{: https://docs.aws.amazon.com/sms-voice/latest/userguide/shared-resources.html \
+   }Working with shared resources} in the {i End User Messaging SMS User Guide}."]
 
 module ReleasePhoneNumber : sig
   val error_to_string :
@@ -4674,8 +4655,7 @@ end
   "Releases an existing origination phone number in your account. Once released, a phone number is \
    no longer available for sending messages.\n\n\
   \ If the origination phone number has deletion protection enabled or is associated with a pool, \
-   an error is returned.\n\
-  \ "]
+   an error is returned."]
 
 module ReleaseSenderId : sig
   val error_to_string :
@@ -4715,7 +4695,7 @@ module ReleaseSenderId : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Releases an existing sender ID in your account.\n"]
+[@@ocaml.doc "Releases an existing sender ID in your account."]
 
 module RequestPhoneNumber : sig
   val error_to_string :
@@ -4760,9 +4740,9 @@ module RequestPhoneNumber : sig
 end
 [@@ocaml.doc
   "Request an origination phone number for use in your account. For more information on phone \
-   number request see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-request.html}Request a \
-   phone number} in the {i End User Messaging SMS User Guide}.\n"]
+   number request see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-request.html }Request a \
+   phone number} in the {i End User Messaging SMS User Guide}."]
 
 module RequestSenderId : sig
   val error_to_string :
@@ -4802,7 +4782,7 @@ module RequestSenderId : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Request a new sender ID that doesn't require registration. \n"]
+[@@ocaml.doc "Request a new sender ID that doesn't require registration."]
 
 module SendDestinationNumberVerificationCode : sig
   val error_to_string :
@@ -4849,7 +4829,8 @@ end
   "Before you can send test messages to a verified destination phone number you need to opt-in the \
    verified destination phone number. Creates a new text message with a verification code and send \
    it to a verified destination phone number. Once you have the verification code use \
-   [VerifyDestinationNumber] to opt-in the verified destination phone number to receive messages.\n"]
+   {!module-VerifyDestinationNumber} to opt-in the verified destination phone number to receive \
+   messages."]
 
 module SendMediaMessage : sig
   val error_to_string :
@@ -4892,8 +4873,7 @@ module SendMediaMessage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Creates a new multimedia message (MMS) and sends it to a recipient's phone number. \n"]
+[@@ocaml.doc "Creates a new multimedia message (MMS) and sends it to a recipient's phone number."]
 
 module SendNotifyTextMessage : sig
   val error_to_string :
@@ -4937,7 +4917,7 @@ module SendNotifyTextMessage : sig
     result
 end
 [@@ocaml.doc
-  "Sends a templated text message through a notify configuration to a recipient's phone number.\n"]
+  "Sends a templated text message through a notify configuration to a recipient's phone number."]
 
 module SendNotifyVoiceMessage : sig
   val error_to_string :
@@ -4981,7 +4961,7 @@ module SendNotifyVoiceMessage : sig
     result
 end
 [@@ocaml.doc
-  "Sends a templated voice message through a notify configuration to a recipient's phone number.\n"]
+  "Sends a templated voice message through a notify configuration to a recipient's phone number."]
 
 module SendRcsMessage : sig
   val error_to_string :
@@ -5026,7 +5006,7 @@ module SendRcsMessage : sig
 end
 [@@ocaml.doc
   "Creates a new RCS message and sends it to a recipient's phone number. RCS messages support rich \
-   content including text, files, rich cards, and carousels with interactive suggested actions.\n"]
+   content including text, files, rich cards, and carousels with interactive suggested actions."]
 
 module SendTextMessage : sig
   val error_to_string :
@@ -5074,10 +5054,9 @@ end
    sends an SMS message to one recipient each time it is invoked.\n\n\
   \ SMS throughput limits are measured in Message Parts per Second (MPS). Your MPS limit depends \
    on the destination country of your messages, as well as the type of phone number (origination \
-   number) that you use to send the message. For more information about MPS, see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-mps.html}Message \
-   Parts per Second (MPS) limits} in the {i End User Messaging SMS User Guide}.\n\
-  \ "]
+   number) that you use to send the message. For more information about MPS, see {{: \
+   https://docs.aws.amazon.com/sms-voice/latest/userguide/sms-limitations-mps.html }Message Parts \
+   per Second (MPS) limits} in the {i End User Messaging SMS User Guide}."]
 
 module SendVoiceMessage : sig
   val error_to_string :
@@ -5121,8 +5100,8 @@ module SendVoiceMessage : sig
     result
 end
 [@@ocaml.doc
-  "Allows you to send a request that sends a voice message. This operation uses \
-   {{:http://aws.amazon.com/polly/}Amazon Polly} to convert a text script into a voice message.\n"]
+  "Allows you to send a request that sends a voice message. This operation uses {{: \
+   http://aws.amazon.com/polly/ }Amazon Polly} to convert a text script into a voice message."]
 
 module SetAccountDefaultProtectConfiguration : sig
   val error_to_string :
@@ -5162,7 +5141,7 @@ end
 [@@ocaml.doc
   "Set a protect configuration as your account default. You can only have one account default \
    protect configuration at a time. The current account default protect configuration is replaced \
-   with the provided protect configuration.\n"]
+   with the provided protect configuration."]
 
 module SetDefaultMessageFeedbackEnabled : sig
   val error_to_string :
@@ -5199,7 +5178,7 @@ module SetDefaultMessageFeedbackEnabled : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Sets a configuration set's default for message feedback. \n"]
+[@@ocaml.doc "Sets a configuration set's default for message feedback."]
 
 module SetDefaultMessageType : sig
   val error_to_string :
@@ -5242,8 +5221,7 @@ end
    account-related messages or time-sensitive messages such as one-time passcodes, choose {b \
    Transactional}. If you plan to send messages that contain marketing material or other \
    promotional content, choose {b Promotional}. This setting applies to your entire Amazon Web \
-   Services account.\n\
-  \ "]
+   Services account."]
 
 module SetDefaultSenderId : sig
   val error_to_string :
@@ -5284,8 +5262,7 @@ end
   "Sets default sender ID on a configuration set.\n\n\
   \ When sending a text message to a destination country that supports sender IDs, the default \
    sender ID on the configuration set specified will be used if no dedicated origination phone \
-   numbers or registered sender IDs are available in your account.\n\
-  \ "]
+   numbers or registered sender IDs are available in your account."]
 
 module SetMediaMessageSpendLimitOverride : sig
   val error_to_string :
@@ -5321,7 +5298,7 @@ module SetMediaMessageSpendLimitOverride : sig
 end
 [@@ocaml.doc
   "Sets an account level monthly spend limit override for sending MMS messages. The requested \
-   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services. \n"]
+   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services."]
 
 module SetNotifyMessageSpendLimitOverride : sig
   val error_to_string :
@@ -5357,7 +5334,7 @@ module SetNotifyMessageSpendLimitOverride : sig
 end
 [@@ocaml.doc
   "Sets an account level monthly spend limit override for sending notify messages. The requested \
-   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services. \n"]
+   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services."]
 
 module SetRcsMessageSpendLimitOverride : sig
   val error_to_string :
@@ -5393,7 +5370,7 @@ module SetRcsMessageSpendLimitOverride : sig
 end
 [@@ocaml.doc
   "Sets an account level monthly spend limit override for sending RCS messages. The requested \
-   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services.\n"]
+   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services."]
 
 module SetTextMessageSpendLimitOverride : sig
   val error_to_string :
@@ -5429,7 +5406,7 @@ module SetTextMessageSpendLimitOverride : sig
 end
 [@@ocaml.doc
   "Sets an account level monthly spend limit override for sending text messages. The requested \
-   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services. \n"]
+   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services."]
 
 module SetVoiceMessageSpendLimitOverride : sig
   val error_to_string :
@@ -5465,7 +5442,7 @@ module SetVoiceMessageSpendLimitOverride : sig
 end
 [@@ocaml.doc
   "Sets an account level monthly spend limit override for sending voice messages. The requested \
-   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services. \n"]
+   spend limit must be less than or equal to the [MaxLimit], which is set by Amazon Web Services."]
 
 module SubmitRegistrationVersion : sig
   val error_to_string :
@@ -5505,7 +5482,7 @@ module SubmitRegistrationVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Submit the specified registration for review and approval.\n"]
+[@@ocaml.doc "Submit the specified registration for review and approval."]
 
 module TagResource : sig
   val error_to_string :
@@ -5549,8 +5526,8 @@ end
   "Adds or overwrites only the specified tags for the specified resource. When you specify an \
    existing tag key, the value is overwritten with the new value. Each tag consists of a key and \
    an optional value. Tag keys must be unique per resource. For more information about tags, see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html}Tags } in the \
-   {i End User Messaging SMS User Guide}.\n"]
+   {{: https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html }Tags } in \
+   the {i End User Messaging SMS User Guide}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -5589,8 +5566,8 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes the association of the specified tags from a resource. For more information on tags see \
-   {{:https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html}Tags } in the \
-   {i End User Messaging SMS User Guide}.\n"]
+   {{: https://docs.aws.amazon.com/sms-voice/latest/userguide/phone-numbers-tags.html }Tags } in \
+   the {i End User Messaging SMS User Guide}."]
 
 module UpdateEventDestination : sig
   val error_to_string :
@@ -5635,8 +5612,7 @@ end
    for CloudWatch Logs and Firehose. You can also enable or disable the event destination.\n\n\
   \ You may want to update an event destination to change its matching event types or updating the \
    destination resource ARN. You can't change an event destination's type between CloudWatch Logs, \
-   Firehose, and Amazon SNS.\n\
-  \ "]
+   Firehose, and Amazon SNS."]
 
 module UpdateNotifyConfiguration : sig
   val error_to_string :
@@ -5678,7 +5654,7 @@ module UpdateNotifyConfiguration : sig
 end
 [@@ocaml.doc
   "Updates an existing notify configuration. You can update the default template, pool \
-   association, enabled channels, enabled countries, and deletion protection settings.\n"]
+   association, enabled channels, enabled countries, and deletion protection settings."]
 
 module UpdatePhoneNumber : sig
   val error_to_string :
@@ -5722,8 +5698,7 @@ end
   "Updates the configuration of an existing origination phone number. You can update the opt-out \
    list, enable or disable two-way messaging, change the TwoWayChannelArn, enable or disable \
    self-managed opt-outs, and enable or disable deletion protection.\n\n\
-  \ If the origination phone number is associated with a pool, an error is returned.\n\
-  \ "]
+  \ If the origination phone number is associated with a pool, an error is returned."]
 
 module UpdatePool : sig
   val error_to_string :
@@ -5765,8 +5740,9 @@ module UpdatePool : sig
 end
 [@@ocaml.doc
   "Updates the configuration of an existing pool. You can update the opt-out list, enable or \
-   disable two-way messaging, change the [TwoWayChannelArn], enable or disable self-managed \
-   opt-outs, enable or disable deletion protection, and enable or disable shared routes.\n"]
+   disable two-way messaging, change the {!Types.type-update_pool_request.two_way_channel_arn}, \
+   enable or disable self-managed opt-outs, enable or disable deletion protection, and enable or \
+   disable shared routes."]
 
 module UpdateProtectConfiguration : sig
   val error_to_string :
@@ -5803,7 +5779,7 @@ module UpdateProtectConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the setting for an existing protect configuration.\n"]
+[@@ocaml.doc "Update the setting for an existing protect configuration."]
 
 module UpdateProtectConfigurationCountryRuleSet : sig
   val error_to_string :
@@ -5843,7 +5819,7 @@ end
 [@@ocaml.doc
   "Update a country rule set to [ALLOW], [BLOCK], [MONITOR], or [FILTER] messages to be sent to \
    the specified destination counties. You can update one or multiple countries at a time. The \
-   updates are only applied to the specified NumberCapability type.\n"]
+   updates are only applied to the specified NumberCapability type."]
 
 module UpdateRcsAgent : sig
   val error_to_string :
@@ -5885,7 +5861,7 @@ module UpdateRcsAgent : sig
 end
 [@@ocaml.doc
   "Updates the configuration of an existing RCS agent. You can update the opt-out list, deletion \
-   protection, two-way messaging settings, and self-managed opt-outs configuration.\n"]
+   protection, two-way messaging settings, and self-managed opt-outs configuration."]
 
 module UpdateSenderId : sig
   val error_to_string :
@@ -5922,9 +5898,9 @@ module UpdateSenderId : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the configuration of an existing sender ID.\n"]
+[@@ocaml.doc "Updates the configuration of an existing sender ID."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module VerifyDestinationNumber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5965,7 +5941,7 @@ module VerifyDestinationNumber : sig
 end
 [@@ocaml.doc
   "Use the verification code that was received by the verified destination phone number to opt-in \
-   the verified destination phone number to receive more messages.\n"]
+   the verified destination phone number to receive more messages."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

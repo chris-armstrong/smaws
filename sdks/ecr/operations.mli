@@ -32,13 +32,10 @@ end
 [@@ocaml.doc
   "Checks the availability of one or more image layers in a repository.\n\n\
   \ When an image is pushed to a repository, each image layer is checked to verify if it has been \
-   uploaded before. If it has been uploaded, then the image layer is skipped.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   uploaded before. If it has been uploaded, then the image layer is skipped.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module BatchDeleteImage : sig
   val error_to_string :
@@ -73,11 +70,9 @@ end
   "Deletes a list of specified images within a repository. Images are specified with either an \
    [imageTag] or [imageDigest].\n\n\
   \ You can remove a tag from an image by specifying the image's tag in your request. When you \
-   remove the last tag from an image, the image is deleted from your repository.\n\
-  \ \n\
-  \  You can completely delete an image (and all of its tags) by specifying the image's digest in \
-   your request.\n\
-  \  "]
+   remove the last tag from an image, the image is deleted from your repository.\n\n\
+  \ You can completely delete an image (and all of its tags) by specifying the image's digest in \
+   your request."]
 
 module BatchGetImage : sig
   val error_to_string :
@@ -117,8 +112,7 @@ end
 [@@ocaml.doc
   "Gets detailed information for an image. Images are specified with either an [imageTag] or \
    [imageDigest].\n\n\
-  \ When an image is pulled, the BatchGetImage API is called once to retrieve the image manifest.\n\
-  \ "]
+  \ When an image is pulled, the BatchGetImage API is called once to retrieve the image manifest."]
 
 module BatchGetRepositoryScanningConfiguration : sig
   val error_to_string :
@@ -152,7 +146,7 @@ module BatchGetRepositoryScanningConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the scanning configuration for one or more repositories.\n"]
+[@@ocaml.doc "Gets the scanning configuration for one or more repositories."]
 
 module CompleteLayerUpload : sig
   val error_to_string :
@@ -206,13 +200,10 @@ end
    repository name, and upload ID. You can optionally provide a [sha256] digest of the image layer \
    for data validation purposes.\n\n\
   \ When an image is pushed, the CompleteLayerUpload API is called once per each new image layer \
-   to verify that the upload has completed.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   to verify that the upload has completed.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module CreatePullThroughCacheRule : sig
   val error_to_string :
@@ -267,8 +258,8 @@ end
 [@@ocaml.doc
   "Creates a pull through cache rule. A pull through cache rule provides a way to cache images \
    from an upstream registry source in your Amazon ECR private registry. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html}Using pull \
-   through cache rules} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+   {{: https://docs.aws.amazon.com/AmazonECR/latest/userguide/pull-through-cache.html }Using pull \
+   through cache rules} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module CreateRepository : sig
   val error_to_string :
@@ -312,9 +303,9 @@ module CreateRepository : sig
     result
 end
 [@@ocaml.doc
-  "Creates a repository. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html}Amazon ECR \
-   repositories} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+  "Creates a repository. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html }Amazon ECR \
+   repositories} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module CreateRepositoryCreationTemplate : sig
   val error_to_string :
@@ -354,9 +345,10 @@ end
 [@@ocaml.doc
   "Creates a repository creation template. This template is used to define the settings for \
    repositories created by Amazon ECR on your behalf. For example, repositories created through \
-   pull through cache actions. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-creation-templates.html}Private \
-   repository creation templates} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+   pull through cache actions. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-creation-templates.html \
+   }Private repository creation templates} in the {i Amazon Elastic Container Registry User \
+   Guide}."]
 
 module DeleteLifecyclePolicy : sig
   val error_to_string :
@@ -393,7 +385,7 @@ module DeleteLifecyclePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the lifecycle policy associated with the specified repository.\n"]
+[@@ocaml.doc "Deletes the lifecycle policy associated with the specified repository."]
 
 module DeletePullThroughCacheRule : sig
   val error_to_string :
@@ -427,7 +419,7 @@ module DeletePullThroughCacheRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a pull through cache rule.\n"]
+[@@ocaml.doc "Deletes a pull through cache rule."]
 
 module DeleteRegistryPolicy : sig
   val error_to_string :
@@ -461,7 +453,7 @@ module DeleteRegistryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the registry permissions policy.\n"]
+[@@ocaml.doc "Deletes the registry permissions policy."]
 
 module DeleteRepository : sig
   val error_to_string :
@@ -500,8 +492,8 @@ module DeleteRepository : sig
 end
 [@@ocaml.doc
   "Deletes a repository. If the repository isn't empty, you must either delete the contents of the \
-   repository or use the [force] option to delete the repository and have Amazon ECR delete all of \
-   its contents on your behalf.\n"]
+   repository or use the {!Types.type-delete_repository_request.force} option to delete the \
+   repository and have Amazon ECR delete all of its contents on your behalf."]
 
 module DeleteRepositoryCreationTemplate : sig
   val error_to_string :
@@ -535,7 +527,7 @@ module DeleteRepositoryCreationTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a repository creation template.\n"]
+[@@ocaml.doc "Deletes a repository creation template."]
 
 module DeleteRepositoryPolicy : sig
   val error_to_string :
@@ -569,7 +561,7 @@ module DeleteRepositoryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the repository policy associated with the specified repository.\n"]
+[@@ocaml.doc "Deletes the repository policy associated with the specified repository."]
 
 module DeleteSigningConfiguration : sig
   val error_to_string :
@@ -603,13 +595,10 @@ end
 [@@ocaml.doc
   "Deletes the registry's signing configuration. Images pushed after deletion of the signing \
    configuration will no longer be automatically signed.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html}Managed signing} \
-   in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ \n\
-  \   Deleting the signing configuration does not affect existing image signatures.\n\
-  \   \n\
-  \    "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html }Managed signing} \
+   in the {i Amazon Elastic Container Registry User Guide}.\n\n\
+  \  Deleting the signing configuration does not affect existing image signatures."]
 
 module DeregisterPullTimeUpdateExclusion : sig
   val error_to_string :
@@ -648,7 +637,7 @@ module DeregisterPullTimeUpdateExclusion : sig
 end
 [@@ocaml.doc
   "Removes a principal from the pull time update exclusion list for a registry. Once removed, \
-   Amazon ECR will resume updating the pull time if the specified principal pulls an image.\n"]
+   Amazon ECR will resume updating the pull time if the specified principal pulls an image."]
 
 module DescribeImageReplicationStatus : sig
   val error_to_string :
@@ -685,7 +674,7 @@ module DescribeImageReplicationStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the replication status for a specified image.\n"]
+[@@ocaml.doc "Returns the replication status for a specified image."]
 
 module DescribeImageScanFindings : sig
   val error_to_string :
@@ -725,7 +714,7 @@ module DescribeImageScanFindings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the scan findings for the specified image.\n"]
+[@@ocaml.doc "Returns the scan findings for the specified image."]
 
 module DescribeImageSigningStatus : sig
   val error_to_string :
@@ -765,10 +754,9 @@ end
 [@@ocaml.doc
   "Returns the signing status for a specified image. If the image matched signing rules that \
    reference different signing profiles, a status is returned for each profile.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html}Managed signing} \
-   in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html }Managed signing} \
+   in the {i Amazon Elastic Container Registry User Guide}."]
 
 module DescribeImages : sig
   val error_to_string :
@@ -807,16 +795,13 @@ end
   \  Starting with Docker version 1.9, the Docker client compresses image layers before pushing \
    them to a V2 Docker registry. The output of the [docker images] command shows the uncompressed \
    image size. Therefore, Docker might return a larger image than the image shown in the Amazon \
-   Web Services Management Console.\n\
-  \  \n\
-  \     The new version of Amazon ECR {i Basic Scanning} doesn't use the \
+   Web Services Management Console.\n\n\
+  \   The new version of Amazon ECR {i Basic Scanning} doesn't use the \
    [ImageDetail$imageScanFindingsSummary] and [ImageDetail$imageScanStatus] attributes from the \
-   API response to return scan results. Use the [DescribeImageScanFindings] API instead. For more \
-   information about Amazon Web Services native basic scanning, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html} Scan images for \
-   software vulnerabilities in Amazon ECR}.\n\
-  \     \n\
-  \      "]
+   API response to return scan results. Use the {!module-DescribeImageScanFindings} API instead. \
+   For more information about Amazon Web Services native basic scanning, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html } Scan images for \
+   software vulnerabilities in Amazon ECR}."]
 
 module DescribePullThroughCacheRules : sig
   val error_to_string :
@@ -850,7 +835,7 @@ module DescribePullThroughCacheRules : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the pull through cache rules for a registry.\n"]
+[@@ocaml.doc "Returns the pull through cache rules for a registry."]
 
 module DescribeRegistry : sig
   val error_to_string :
@@ -883,7 +868,7 @@ module DescribeRegistry : sig
 end
 [@@ocaml.doc
   "Describes the settings for a registry. The replication configuration for a repository can be \
-   created or updated with the [PutReplicationConfiguration] API action.\n"]
+   created or updated with the {!module-PutReplicationConfiguration} API action."]
 
 module DescribeRepositories : sig
   val error_to_string :
@@ -914,7 +899,7 @@ module DescribeRepositories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes image repositories in a registry.\n"]
+[@@ocaml.doc "Describes image repositories in a registry."]
 
 module DescribeRepositoryCreationTemplates : sig
   val error_to_string :
@@ -946,8 +931,9 @@ module DescribeRepositoryCreationTemplates : sig
     result
 end
 [@@ocaml.doc
-  "Returns details about the repository creation templates in a registry. The [prefixes] request \
-   parameter can be used to return the details for a specific repository creation template.\n"]
+  "Returns details about the repository creation templates in a registry. The \
+   {!Types.type-describe_repository_creation_templates_request.prefixes} request parameter can be \
+   used to return the details for a specific repository creation template."]
 
 module GetAccountSetting : sig
   val error_to_string :
@@ -978,7 +964,7 @@ module GetAccountSetting : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the account setting value for the specified setting name.\n"]
+[@@ocaml.doc "Retrieves the account setting value for the specified setting name."]
 
 module GetAuthorizationToken : sig
   val error_to_string :
@@ -1012,10 +998,9 @@ end
    access to. The authorization token is valid for 12 hours.\n\n\
   \ The [authorizationToken] returned is a base64 encoded string that can be decoded and used in a \
    [docker login] command to authenticate to a registry. The CLI offers an [get-login-password] \
-   command that simplifies the login process. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/Registries.html#registry_auth}Registry \
-   authentication} in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ "]
+   command that simplifies the login process. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/Registries.html#registry_auth }Registry \
+   authentication} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module GetDownloadUrlForLayer : sig
   val error_to_string :
@@ -1059,13 +1044,10 @@ end
   "Retrieves the pre-signed Amazon S3 download URL corresponding to an image layer. You can only \
    get URLs for image layers that are referenced in an image.\n\n\
   \ When an image is pulled, the GetDownloadUrlForLayer API is called once per image layer that is \
-   not already cached.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   not already cached.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module GetLifecyclePolicy : sig
   val error_to_string :
@@ -1102,7 +1084,7 @@ module GetLifecyclePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the lifecycle policy for the specified repository.\n"]
+[@@ocaml.doc "Retrieves the lifecycle policy for the specified repository."]
 
 module GetLifecyclePolicyPreview : sig
   val error_to_string :
@@ -1140,7 +1122,7 @@ module GetLifecyclePolicyPreview : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the results of the lifecycle policy preview request for the specified repository.\n"]
+  "Retrieves the results of the lifecycle policy preview request for the specified repository."]
 
 module GetRegistryPolicy : sig
   val error_to_string :
@@ -1174,7 +1156,7 @@ module GetRegistryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the permissions policy for a registry.\n"]
+[@@ocaml.doc "Retrieves the permissions policy for a registry."]
 
 module GetRegistryScanningConfiguration : sig
   val error_to_string :
@@ -1205,7 +1187,7 @@ module GetRegistryScanningConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the scanning configuration for a registry.\n"]
+[@@ocaml.doc "Retrieves the scanning configuration for a registry."]
 
 module GetRepositoryPolicy : sig
   val error_to_string :
@@ -1239,7 +1221,7 @@ module GetRepositoryPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the repository policy for the specified repository.\n"]
+[@@ocaml.doc "Retrieves the repository policy for the specified repository."]
 
 module GetSigningConfiguration : sig
   val error_to_string :
@@ -1276,10 +1258,9 @@ end
 [@@ocaml.doc
   "Retrieves the registry's signing configuration, which defines rules for automatically signing \
    images using Amazon Web Services Signer.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html}Managed signing} \
-   in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html }Managed signing} \
+   in the {i Amazon Elastic Container Registry User Guide}."]
 
 module InitiateLayerUpload : sig
   val error_to_string :
@@ -1317,13 +1298,10 @@ end
   "Notifies Amazon ECR that you intend to upload an image layer.\n\n\
   \ When an image is pushed, the InitiateLayerUpload API is called once per image layer that has \
    not already been uploaded. Whether or not an image layer has been uploaded is determined by the \
-   BatchCheckLayerAvailability API action.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   BatchCheckLayerAvailability API action.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module ListImageReferrers : sig
   val error_to_string :
@@ -1365,9 +1343,7 @@ module ListImageReferrers : sig
 end
 [@@ocaml.doc
   "Lists the artifacts associated with a specified subject image.\n\n\
-  \  The IAM principal invoking this operation must have the [ecr:BatchGetImage] permission.\n\
-  \  \n\
-  \   "]
+  \  The IAM principal invoking this operation must have the [ecr:BatchGetImage] permission."]
 
 module ListImages : sig
   val error_to_string :
@@ -1402,10 +1378,9 @@ end
   "Lists all the image IDs for the specified repository.\n\n\
   \ You can filter images based on whether or not they are tagged by using the [tagStatus] filter \
    and specifying either [TAGGED], [UNTAGGED] or [ANY]. For example, you can filter your results \
-   to return only [UNTAGGED] images and then pipe that result to a [BatchDeleteImage] operation to \
-   delete them. Or, you can filter your results to return only [TAGGED] images to list all of the \
-   tags in your repository.\n\
-  \ "]
+   to return only [UNTAGGED] images and then pipe that result to a {!module-BatchDeleteImage} \
+   operation to delete them. Or, you can filter your results to return only [TAGGED] images to \
+   list all of the tags in your repository."]
 
 module ListPullTimeUpdateExclusions : sig
   val error_to_string :
@@ -1440,7 +1415,7 @@ module ListPullTimeUpdateExclusions : sig
     result
 end
 [@@ocaml.doc
-  "Lists the IAM principals that are excluded from having their image pull times recorded.\n"]
+  "Lists the IAM principals that are excluded from having their image pull times recorded."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1471,7 +1446,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the tags for an Amazon ECR resource.\n"]
+[@@ocaml.doc "List the tags for an Amazon ECR resource."]
 
 module PutAccountSetting : sig
   val error_to_string :
@@ -1505,7 +1480,7 @@ module PutAccountSetting : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Allows you to change the basic scan type version or registry policy scope.\n"]
+[@@ocaml.doc "Allows you to change the basic scan type version or registry policy scope."]
 
 module PutImage : sig
   val error_to_string :
@@ -1560,13 +1535,10 @@ end
 [@@ocaml.doc
   "Creates or updates the image manifest and tags associated with an image.\n\n\
   \ When an image is pushed and all new image layers have been uploaded, the PutImage API is \
-   called once to create or update the image manifest and the tags associated with the image.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   called once to create or update the image manifest and the tags associated with the image.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module PutImageScanningConfiguration : sig
   val error_to_string :
@@ -1601,12 +1573,10 @@ module PutImageScanningConfiguration : sig
     result
 end
 [@@ocaml.doc
-  " The [PutImageScanningConfiguration] API is being deprecated, in favor of specifying the image \
-   scanning configuration at the registry level. For more information, see \
-   [PutRegistryScanningConfiguration].\n\
-  \ \n\
-  \   Updates the image scanning configuration for the specified repository.\n\
-  \   "]
+  "The {!module-PutImageScanningConfiguration} API is being deprecated, in favor of specifying the \
+   image scanning configuration at the registry level. For more information, see \
+   {!module-PutRegistryScanningConfiguration}.\n\n\
+  \  Updates the image scanning configuration for the specified repository."]
 
 module PutImageTagMutability : sig
   val error_to_string :
@@ -1639,8 +1609,8 @@ module PutImageTagMutability : sig
 end
 [@@ocaml.doc
   "Updates the image tag mutability settings for the specified repository. For more information, \
-   see {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html}Image \
-   tag mutability} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+   see {{: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-tag-mutability.html }Image \
+   tag mutability} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module PutLifecyclePolicy : sig
   val error_to_string :
@@ -1676,8 +1646,8 @@ module PutLifecyclePolicy : sig
 end
 [@@ocaml.doc
   "Creates or updates the lifecycle policy for the specified repository. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html}Lifecycle \
-   policy template}.\n"]
+   {{: https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html }Lifecycle \
+   policy template}."]
 
 module PutRegistryPolicy : sig
   val error_to_string :
@@ -1711,10 +1681,9 @@ end
 [@@ocaml.doc
   "Creates or updates the permissions policy for your registry.\n\n\
   \ A registry policy is used to specify permissions for another Amazon Web Services account and \
-   is used when configuring cross-account replication. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry-permissions.html}Registry \
-   permissions} in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ "]
+   is used when configuring cross-account replication. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/registry-permissions.html }Registry \
+   permissions} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module PutRegistryScanningConfiguration : sig
   val error_to_string :
@@ -1748,7 +1717,7 @@ module PutRegistryScanningConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates the scanning configuration for your private registry.\n"]
+[@@ocaml.doc "Creates or updates the scanning configuration for your private registry."]
 
 module PutReplicationConfiguration : sig
   val error_to_string :
@@ -1781,19 +1750,17 @@ module PutReplicationConfiguration : sig
 end
 [@@ocaml.doc
   "Creates or updates the replication configuration for a registry. The existing replication \
-   configuration for a repository can be retrieved with the [DescribeRegistry] API action. The \
-   first time the PutReplicationConfiguration API is called, a service-linked IAM role is created \
-   in your account for the replication process. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/using-service-linked-roles.html}Using \
+   configuration for a repository can be retrieved with the {!module-DescribeRegistry} API action. \
+   The first time the PutReplicationConfiguration API is called, a service-linked IAM role is \
+   created in your account for the replication process. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/using-service-linked-roles.html }Using \
    service-linked roles for Amazon ECR} in the {i Amazon Elastic Container Registry User Guide}. \
-   For more information on the custom role for replication, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication-creation-templates.html#roles-creatingrole-user-console}Creating \
-   an IAM role for replication}.\n\n\
+   For more information on the custom role for replication, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/replication-creation-templates.html#roles-creatingrole-user-console \
+   }Creating an IAM role for replication}.\n\n\
   \  When configuring cross-account replication, the destination account must grant the source \
    account permission to replicate. This permission is controlled using a registry permissions \
-   policy. For more information, see [PutRegistryPolicy].\n\
-  \  \n\
-  \   "]
+   policy. For more information, see {!module-PutRegistryPolicy}."]
 
 module PutSigningConfiguration : sig
   val error_to_string :
@@ -1827,15 +1794,12 @@ end
 [@@ocaml.doc
   "Creates or updates the registry's signing configuration, which defines rules for automatically \
    signing images with Amazon Web Services Signer.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html}Managed signing} \
-   in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ \n\
-  \   To successfully generate a signature, the IAM principal pushing images must have permission \
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/managed-signing.html }Managed signing} \
+   in the {i Amazon Elastic Container Registry User Guide}.\n\n\
+  \  To successfully generate a signature, the IAM principal pushing images must have permission \
    to sign payloads with the Amazon Web Services Signer signing profile referenced in the signing \
-   configuration.\n\
-  \   \n\
-  \    "]
+   configuration."]
 
 module RegisterPullTimeUpdateExclusion : sig
   val error_to_string :
@@ -1874,7 +1838,7 @@ module RegisterPullTimeUpdateExclusion : sig
 end
 [@@ocaml.doc
   "Adds an IAM principal to the pull time update exclusion list for a registry. Amazon ECR will \
-   not record the pull time if an excluded principal pulls an image.\n"]
+   not record the pull time if an excluded principal pulls an image."]
 
 module SetRepositoryPolicy : sig
   val error_to_string :
@@ -1907,9 +1871,9 @@ module SetRepositoryPolicy : sig
 end
 [@@ocaml.doc
   "Applies a repository policy to the specified repository to control access permissions. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html}Amazon ECR \
-   Repository policies} in the {i Amazon Elastic Container Registry User Guide}.\n"]
+   information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html }Amazon ECR \
+   Repository policies} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module StartImageScan : sig
   val error_to_string :
@@ -1960,10 +1924,9 @@ end
   \  A basic image scan can only be started once per 24 hours on an individual image. This limit \
    includes if an image was scanned on initial push. You can start up to 100,000 basic scans per \
    24 hours. This limit includes both scans on initial push and scans initiated by the \
-   StartImageScan API. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-basic.html}Basic \
-   scanning} in the {i Amazon Elastic Container Registry User Guide}.\n\
-  \ "]
+   StartImageScan API. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning-basic.html }Basic \
+   scanning} in the {i Amazon Elastic Container Registry User Guide}."]
 
 module StartLifecyclePolicyPreview : sig
   val error_to_string :
@@ -2005,7 +1968,7 @@ module StartLifecyclePolicyPreview : sig
 end
 [@@ocaml.doc
   "Starts a preview of a lifecycle policy for the specified repository. This allows you to see the \
-   results before associating the lifecycle policy with the repository.\n"]
+   results before associating the lifecycle policy with the repository."]
 
 module TagResource : sig
   val error_to_string :
@@ -2044,7 +2007,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds specified tags to a resource with the specified ARN. Existing tags on a resource are not \
-   changed if they are not specified in the request parameters.\n"]
+   changed if they are not specified in the request parameters."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2081,7 +2044,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes specified tags from a resource.\n"]
+[@@ocaml.doc "Deletes specified tags from a resource."]
 
 module UpdateImageStorageClass : sig
   val error_to_string :
@@ -2127,7 +2090,7 @@ end
 [@@ocaml.doc
   "Transitions an image between storage classes. You can transition images from Amazon ECR \
    standard storage class to Amazon ECR archival storage class for long-term storage, or restore \
-   archived images back to Amazon ECR standard.\n"]
+   archived images back to Amazon ECR standard."]
 
 module UpdatePullThroughCacheRule : sig
   val error_to_string :
@@ -2170,7 +2133,7 @@ module UpdatePullThroughCacheRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an existing pull through cache rule.\n"]
+[@@ocaml.doc "Updates an existing pull through cache rule."]
 
 module UpdateRepositoryCreationTemplate : sig
   val error_to_string :
@@ -2204,7 +2167,7 @@ module UpdateRepositoryCreationTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an existing repository creation template.\n"]
+[@@ocaml.doc "Updates an existing repository creation template."]
 
 module UploadLayerPart : sig
   val error_to_string :
@@ -2251,13 +2214,10 @@ end
   "Uploads an image layer part to Amazon ECR.\n\n\
   \ When an image is pushed, each new image layer is uploaded in parts. The maximum size of each \
    image layer part can be 20971520 bytes (or about 20MB). The UploadLayerPart API is called once \
-   per each new image layer part.\n\
-  \ \n\
-  \   This operation is used by the Amazon ECR proxy and is not generally used by customers for \
+   per each new image layer part.\n\n\
+  \  This operation is used by the Amazon ECR proxy and is not generally used by customers for \
    pulling and pushing images. In most cases, you should use the [docker] CLI to pull, tag, and \
-   push images.\n\
-  \   \n\
-  \    "]
+   push images."]
 
 module ValidatePullThroughCacheRule : sig
   val error_to_string :
@@ -2295,4 +2255,4 @@ end
   "Validates an existing pull through cache rule for an upstream registry that requires \
    authentication. This will retrieve the contents of the Amazon Web Services Secrets Manager \
    secret, verify the syntax, and then validate that authentication to the upstream registry is \
-   successful.\n"]
+   successful."]

@@ -38,26 +38,25 @@ end
 [@@ocaml.doc
   "Creates a data export and specifies the data query, the delivery preference, and any optional \
    resource tags.\n\n\
-  \ A [DataQuery] consists of both a [QueryStatement] and [TableConfigurations].\n\
-  \ \n\
-  \  The [QueryStatement] is an SQL statement. Data Exports only supports a limited subset of the \
-   SQL syntax. For more information on the SQL syntax that is supported, see \
-   {{:https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html}Data query}. To view the \
-   available tables and columns, see the \
-   {{:https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html}Data Exports table \
-   dictionary}.\n\
-  \  \n\
-  \   The [TableConfigurations] is a collection of specified [TableProperties] for the table being \
-   queried in the [QueryStatement]. TableProperties are additional configurations you can provide \
-   to change the data and schema of a table. Each table can have different TableProperties. \
-   However, tables are not required to have any TableProperties. Each table property has a default \
-   value that it assumes if not specified. For more information on table configurations, see \
-   {{:https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html}Data query}. To view the \
-   table properties available for each table, see the \
-   {{:https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html}Data Exports table \
-   dictionary} or use the [ListTables] API to get a response of all tables and their available \
-   properties.\n\
-  \   "]
+  \ A {!Types.type-data_query} consists of both a {!Types.type-query_statement} and \
+   {!Types.type-table_configurations}.\n\n\
+  \ The {!Types.type-query_statement} is an SQL statement. Data Exports only supports a limited \
+   subset of the SQL syntax. For more information on the SQL syntax that is supported, see {{: \
+   https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html }Data query}. To view the \
+   available tables and columns, see the {{: \
+   https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html }Data Exports table \
+   dictionary}.\n\n\
+  \ The {!Types.type-table_configurations} is a collection of specified \
+   {!Types.type-table_properties} for the table being queried in the \
+   {!Types.type-query_statement}. TableProperties are additional configurations you can provide to \
+   change the data and schema of a table. Each table can have different TableProperties. However, \
+   tables are not required to have any TableProperties. Each table property has a default value \
+   that it assumes if not specified. For more information on table configurations, see {{: \
+   https://docs.aws.amazon.com/cur/latest/userguide/de-data-query.html }Data query}. To view the \
+   table properties available for each table, see the {{: \
+   https://docs.aws.amazon.com/cur/latest/userguide/de-table-dictionary.html }Data Exports table \
+   dictionary} or use the {!module-ListTables} API to get a response of all tables and their \
+   available properties."]
 
 module DeleteExport : sig
   val error_to_string :
@@ -91,7 +90,7 @@ module DeleteExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an existing data export.\n"]
+[@@ocaml.doc "Deletes an existing data export."]
 
 module GetExecution : sig
   val error_to_string :
@@ -125,7 +124,7 @@ module GetExecution : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Exports data based on the source data update.\n"]
+[@@ocaml.doc "Exports data based on the source data update."]
 
 module GetExport : sig
   val error_to_string :
@@ -159,7 +158,7 @@ module GetExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Views the definition of an existing data export.\n"]
+[@@ocaml.doc "Views the definition of an existing data export."]
 
 module GetTable : sig
   val error_to_string :
@@ -192,7 +191,7 @@ module GetTable : sig
 end
 [@@ocaml.doc
   "Returns the metadata for the specified table and table properties. This includes the list of \
-   columns in the table schema, their data types, and column descriptions.\n"]
+   columns in the table schema, their data types, and column descriptions."]
 
 module ListExecutions : sig
   val error_to_string :
@@ -226,7 +225,7 @@ module ListExecutions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the historical executions for the export.\n"]
+[@@ocaml.doc "Lists the historical executions for the export."]
 
 module ListExports : sig
   val error_to_string :
@@ -257,7 +256,7 @@ module ListExports : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all data export definitions.\n"]
+[@@ocaml.doc "Lists all data export definitions."]
 
 module ListTables : sig
   val error_to_string :
@@ -288,7 +287,7 @@ module ListTables : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all available tables in data exports.\n"]
+[@@ocaml.doc "Lists all available tables in data exports."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -325,7 +324,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List tags associated with an existing data export.\n"]
+[@@ocaml.doc "List tags associated with an existing data export."]
 
 module TagResource : sig
   val error_to_string :
@@ -362,7 +361,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds tags for an existing data export definition.\n"]
+[@@ocaml.doc "Adds tags for an existing data export definition."]
 
 module UntagResource : sig
   val error_to_string :
@@ -399,7 +398,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes tags associated with an existing data export definition.\n"]
+[@@ocaml.doc "Deletes tags associated with an existing data export definition."]
 
 module UpdateExport : sig
   val error_to_string :
@@ -435,4 +434,4 @@ module UpdateExport : sig
 end
 [@@ocaml.doc
   "Updates an existing data export by overwriting all export parameters. All export parameters \
-   must be provided in the UpdateExport request.\n"]
+   must be provided in the UpdateExport request."]

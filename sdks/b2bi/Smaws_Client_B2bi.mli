@@ -1,4 +1,16 @@
-(** b2bi client library built on EIO. *)
+[@@@ocaml.text
+"This is the {i Amazon Web Services B2B Data Interchange API Reference}. It provides descriptions, \
+ API request parameters, and the XML response for each of the B2BI API actions.\n\n\
+\ B2BI enables automated exchange of EDI (electronic data interchange) based business-critical \
+ transactions at cloud scale, with elasticity and pay-as-you-go pricing. Businesses use EDI \
+ documents to exchange transactional data with trading partners, such as suppliers and end \
+ customers, using standardized formats such as X12.\n\n\
+\  Rather than actually running a command, you can use the [--generate-cli-skeleton] parameter \
+ with any API call to generate and display a parameter template. You can then use the generated \
+ template to customize and use as input on a later command. For details, see {{: \
+ https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-skeleton.html#cli-usage-skeleton-generate \
+ }Generate and use a parameter skeleton file}.\n\n\
+ b2bi client library built on EIO."]
 
 open Types
 
@@ -652,7 +664,7 @@ module CreateCapability : sig
 end
 [@@ocaml.doc
   "Instantiates a capability based on the specified parameters. A trading capability contains the \
-   information required to transform incoming EDI documents into JSON or XML outputs.\n"]
+   information required to transform incoming EDI documents into JSON or XML outputs."]
 
 module CreatePartnership : sig
   val error_to_string :
@@ -698,7 +710,7 @@ end
 [@@ocaml.doc
   "Creates a partnership between a customer and a trading partner, based on the supplied \
    parameters. A partnership represents the connection between you and your trading partner. It \
-   ties together a profile and one or more trading capabilities.\n"]
+   ties together a profile and one or more trading capabilities."]
 
 module CreateProfile : sig
   val error_to_string :
@@ -744,7 +756,7 @@ end
 [@@ocaml.doc
   "Creates a customer profile. You can have up to five customer profiles, each representing a \
    distinct private network. A profile is the mechanism used to create the concept of a private \
-   network.\n"]
+   network."]
 
 module CreateStarterMappingTemplate : sig
   val error_to_string :
@@ -784,14 +796,12 @@ end
   \ If you provide a sample EDI file with the same structure as the EDI files that you wish to \
    generate, then the service can generate a mapping template. The starter template contains \
    placeholder values which you can replace with JSONata or XSLT expressions to take data from \
-   your input file and insert it into the JSON or XML file that is used to generate the EDI.\n\
-  \ \n\
-  \  If you do not provide a sample EDI file, then the service can generate a mapping template \
-   based on the EDI settings in the [templateDetails] parameter. \n\
-  \  \n\
-  \    Currently, we only support generating a template that can generate the input to produce an \
-   Outbound X12 EDI file.\n\
-  \   "]
+   your input file and insert it into the JSON or XML file that is used to generate the EDI.\n\n\
+  \ If you do not provide a sample EDI file, then the service can generate a mapping template \
+   based on the EDI settings in the \
+   {!Types.type-create_starter_mapping_template_request.template_details} parameter. \n\n\
+  \  Currently, we only support generating a template that can generate the input to produce an \
+   Outbound X12 EDI file."]
 
 module CreateTransformer : sig
   val error_to_string :
@@ -837,36 +847,30 @@ end
 [@@ocaml.doc
   "Creates a transformer. Amazon Web Services B2B Data Interchange currently supports two \
    scenarios:\n\n\
-  \ {ul\n\
-  \       {-   {i Inbound EDI}: the Amazon Web Services customer receives an EDI file from their \
+  \ \n\
+   {ul {- {i Inbound EDI}: the Amazon Web Services customer receives an EDI file from their \
    trading partner. Amazon Web Services B2B Data Interchange converts this EDI file into a JSON or \
    XML file with a service-defined structure. A mapping template provided by the customer, in \
    JSONata or XSLT format, is optionally applied to this file to produce a JSON or XML file with \
-   the structure the customer requires.\n\
-  \           \n\
-  \            }\n\
-  \       {-   {i Outbound EDI}: the Amazon Web Services customer has a JSON or XML file \
-   containing data that they wish to use in an EDI file. A mapping template, provided by the \
-   customer (in either JSONata or XSLT format) is applied to this file to generate a JSON or XML \
-   file in the service-defined structure. This file is then converted to an EDI file.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \    The following fields are provided for backwards compatibility only: [fileFormat], \
-   [mappingTemplate], [ediType], and [sampleDocument].\n\
-  \    \n\
-  \     {ul\n\
-  \           {-  Use the [mapping] data type in place of [mappingTemplate] and [fileFormat] \n\
-  \               \n\
-  \                }\n\
-  \           {-  Use the [sampleDocuments] data type in place of [sampleDocument] \n\
-  \               \n\
-  \                }\n\
-  \           {-  Use either the [inputConversion] or [outputConversion] in place of [ediType] \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   "]
+   the structure the customer requires.} {- {i Outbound EDI}: the Amazon Web Services customer has \
+   a JSON or XML file containing data that they wish to use in an EDI file. A mapping template, \
+   provided by the customer (in either JSONata or XSLT format) is applied to this file to generate \
+   a JSON or XML file in the service-defined structure. This file is then converted to an EDI \
+   file.}}\n\
+  \  The following fields are provided for backwards compatibility only: \
+   {!Types.type-create_transformer_request.file_format}, \
+   {!Types.type-create_transformer_request.mapping_template}, \
+   {!Types.type-create_transformer_request.edi_type}, and \
+   {!Types.type-create_transformer_request.sample_document}.\n\n\
+  \ \n\
+   {ul {- Use the {!Types.type-create_transformer_request.mapping} data type in place of \
+   {!Types.type-create_transformer_request.mapping_template} and \
+   {!Types.type-create_transformer_request.file_format}} {- Use the \
+   {!Types.type-create_transformer_request.sample_documents} data type in place of \
+   {!Types.type-create_transformer_request.sample_document}} {- Use either the \
+   {!Types.type-create_transformer_request.input_conversion} or \
+   {!Types.type-create_transformer_request.output_conversion} in place of \
+   {!Types.type-create_transformer_request.edi_type}}}"]
 
 module DeleteCapability : sig
   val error_to_string :
@@ -908,7 +912,7 @@ module DeleteCapability : sig
 end
 [@@ocaml.doc
   "Deletes the specified capability. A trading capability contains the information required to \
-   transform incoming EDI documents into JSON or XML outputs.\n"]
+   transform incoming EDI documents into JSON or XML outputs."]
 
 module DeletePartnership : sig
   val error_to_string :
@@ -950,7 +954,7 @@ module DeletePartnership : sig
 end
 [@@ocaml.doc
   "Deletes the specified partnership. A partnership represents the connection between you and your \
-   trading partner. It ties together a profile and one or more trading capabilities.\n"]
+   trading partner. It ties together a profile and one or more trading capabilities."]
 
 module DeleteProfile : sig
   val error_to_string :
@@ -992,7 +996,7 @@ module DeleteProfile : sig
 end
 [@@ocaml.doc
   "Deletes the specified profile. A profile is the mechanism used to create the concept of a \
-   private network.\n"]
+   private network."]
 
 module DeleteTransformer : sig
   val error_to_string :
@@ -1035,7 +1039,7 @@ end
 [@@ocaml.doc
   "Deletes the specified transformer. A transformer can take an EDI file as input and transform it \
    into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or \
-   XML-formatted document as input and transform it into an EDI file.\n"]
+   XML-formatted document as input and transform it into an EDI file."]
 
 module GenerateMapping : sig
   val error_to_string :
@@ -1074,25 +1078,15 @@ end
    automatically. Depending on the accuracy and other factors, you can then edit the mapping for \
    your needs.\n\n\
   \  Before you can use the AI-assisted feature for Amazon Web Services B2B Data Interchange you \
-   must enable models in Amazon Bedrock. For details, see \
-   {{:https://docs.aws.amazon.com/b2bi/latest/userguide/ai-assisted-mapping.html#ai-assist-prereq}AI-assisted \
-   template mapping prerequisites} in the {i Amazon Web Services B2B Data Interchange User guide}.\n\
-  \  \n\
-  \    To generate a mapping, perform the following steps:\n\
-  \    \n\
-  \     {ol\n\
-  \           {-  Start with an X12 EDI document to use as the input.\n\
-  \               \n\
-  \                }\n\
-  \           {-  Call [TestMapping] using your EDI document.\n\
-  \               \n\
-  \                }\n\
-  \           {-  Use the output from the [TestMapping] operation as either input or output for \
-   your GenerateMapping call, along with your sample file.\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   must enable models in Amazon Bedrock. For details, see {{: \
+   https://docs.aws.amazon.com/b2bi/latest/userguide/ai-assisted-mapping.html#ai-assist-prereq \
+   }AI-assisted template mapping prerequisites} in the {i Amazon Web Services B2B Data Interchange \
+   User guide}.\n\n\
+  \  To generate a mapping, perform the following steps:\n\n\
+  \ \n\
+   {ol {- Start with an X12 EDI document to use as the input.} {- Call {!module-TestMapping} using \
+   your EDI document.} {- Use the output from the {!module-TestMapping} operation as either input \
+   or output for your GenerateMapping call, along with your sample file.}}"]
 
 module GetCapability : sig
   val error_to_string :
@@ -1131,7 +1125,7 @@ module GetCapability : sig
 end
 [@@ocaml.doc
   "Retrieves the details for the specified capability. A trading capability contains the \
-   information required to transform incoming EDI documents into JSON or XML outputs.\n"]
+   information required to transform incoming EDI documents into JSON or XML outputs."]
 
 module GetPartnership : sig
   val error_to_string :
@@ -1171,7 +1165,7 @@ end
 [@@ocaml.doc
   "Retrieves the details for a partnership, based on the partner and profile IDs specified. A \
    partnership represents the connection between you and your trading partner. It ties together a \
-   profile and one or more trading capabilities.\n"]
+   profile and one or more trading capabilities."]
 
 module GetProfile : sig
   val error_to_string :
@@ -1210,7 +1204,7 @@ module GetProfile : sig
 end
 [@@ocaml.doc
   "Retrieves the details for the profile specified by the profile ID. A profile is the mechanism \
-   used to create the concept of a private network.\n"]
+   used to create the concept of a private network."]
 
 module GetTransformer : sig
   val error_to_string :
@@ -1251,7 +1245,7 @@ end
   "Retrieves the details for the transformer specified by the transformer ID. A transformer can \
    take an EDI file as input and transform it into a JSON-or XML-formatted document. \
    Alternatively, a transformer can take a JSON-or XML-formatted document as input and transform \
-   it into an EDI file.\n"]
+   it into an EDI file."]
 
 module GetTransformerJob : sig
   val error_to_string :
@@ -1291,10 +1285,10 @@ end
 [@@ocaml.doc
   "Returns the details of the transformer run, based on the Transformer job ID.\n\n\
   \  If 30 days have elapsed since your transformer job was started, the system deletes it. So, if \
-   you run [GetTransformerJob] and supply a [transformerId] and [transformerJobId] for a job that \
-   was started more than 30 days previously, you receive a 404 response.\n\
-  \  \n\
-  \   "]
+   you run {!module-GetTransformerJob} and supply a \
+   {!Types.type-get_transformer_job_request.transformer_id} and \
+   {!Types.type-get_transformer_job_request.transformer_job_id} for a job that was started more \
+   than 30 days previously, you receive a 404 response."]
 
 module ListCapabilities : sig
   val error_to_string :
@@ -1331,7 +1325,7 @@ end
 [@@ocaml.doc
   "Lists the capabilities associated with your Amazon Web Services account for your current or \
    specified region. A trading capability contains the information required to transform incoming \
-   EDI documents into JSON or XML outputs.\n"]
+   EDI documents into JSON or XML outputs."]
 
 module ListPartnerships : sig
   val error_to_string :
@@ -1371,7 +1365,7 @@ end
 [@@ocaml.doc
   "Lists the partnerships associated with your Amazon Web Services account for your current or \
    specified region. A partnership represents the connection between you and your trading partner. \
-   It ties together a profile and one or more trading capabilities.\n"]
+   It ties together a profile and one or more trading capabilities."]
 
 module ListProfiles : sig
   val error_to_string :
@@ -1407,7 +1401,7 @@ module ListProfiles : sig
 end
 [@@ocaml.doc
   "Lists the profiles associated with your Amazon Web Services account for your current or \
-   specified region. A profile is the mechanism used to create the concept of a private network.\n"]
+   specified region. A profile is the mechanism used to create the concept of a private network."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1440,7 +1434,7 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Lists all of the tags associated with the Amazon Resource Name (ARN) that you specify. The \
-   resource can be a capability, partnership, profile, or transformer.\n"]
+   resource can be a capability, partnership, profile, or transformer."]
 
 module ListTransformers : sig
   val error_to_string :
@@ -1477,7 +1471,7 @@ end
 [@@ocaml.doc
   "Lists the available transformers. A transformer can take an EDI file as input and transform it \
    into a JSON-or XML-formatted document. Alternatively, a transformer can take a JSON-or \
-   XML-formatted document as input and transform it into an EDI file.\n"]
+   XML-formatted document as input and transform it into an EDI file."]
 
 module StartTransformerJob : sig
   val error_to_string :
@@ -1522,13 +1516,12 @@ end
    output structures used by Amazon Web Services B2B Data Interchange.\n\n\
   \ If you only want to transform EDI (electronic data interchange) documents, you don't need to \
    create profiles, partnerships or capabilities. Just create and configure a transformer, and \
-   then run the [StartTransformerJob] API to process your files.\n\
-  \ \n\
-  \   The system stores transformer jobs for 30 days. During that period, you can run \
-   {{:https://docs.aws.amazon.com/b2bi/latest/APIReference/API_GetTransformerJob.html}GetTransformerJob} \
-   and supply its [transformerId] and [transformerJobId] to return details of the job.\n\
-  \   \n\
-  \    "]
+   then run the {!module-StartTransformerJob} API to process your files.\n\n\
+  \  The system stores transformer jobs for 30 days. During that period, you can run {{: \
+   https://docs.aws.amazon.com/b2bi/latest/APIReference/API_GetTransformerJob.html \
+   }GetTransformerJob} and supply its {!Types.type-start_transformer_job_request.transformer_id} \
+   and {!Types.type-start_transformer_job_response.transformer_job_id} to return details of the \
+   job."]
 
 module TagResource : sig
   val error_to_string :
@@ -1565,8 +1558,7 @@ end
 [@@ocaml.doc
   "Attaches a key-value pair to a resource, as identified by its Amazon Resource Name (ARN). \
    Resources are capability, partnership, profile, transformers and other entities.\n\n\
-  \ There is no response returned from this call.\n\
-  \ "]
+  \ There is no response returned from this call."]
 
 module TestConversion : sig
   val error_to_string :
@@ -1605,7 +1597,7 @@ module TestConversion : sig
 end
 [@@ocaml.doc
   "This operation mimics the latter half of a typical Outbound EDI request. It takes an input \
-   JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string.\n"]
+   JSON/XML in the B2Bi shape as input, converts it to an X12 EDI string, and return that string."]
 
 module TestMapping : sig
   val error_to_string :
@@ -1645,7 +1637,7 @@ end
 [@@ocaml.doc
   "Maps the input file according to the provided template file. The API call downloads the file \
    contents from the Amazon S3 location, and passes the contents in as a string, to the \
-   [inputFileContent] parameter.\n"]
+   {!Types.type-test_mapping_request.input_file_content} parameter."]
 
 module TestParsing : sig
   val error_to_string :
@@ -1684,7 +1676,7 @@ module TestParsing : sig
 end
 [@@ocaml.doc
   "Parses the input EDI (electronic data interchange) file. The input file has a file size limit \
-   of 250 KB.\n"]
+   of 250 KB."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1717,7 +1709,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Detaches a key-value pair from the specified resource, as identified by its Amazon Resource \
-   Name (ARN). Resources are capability, partnership, profile, transformers and other entities.\n"]
+   Name (ARN). Resources are capability, partnership, profile, transformers and other entities."]
 
 module UpdateCapability : sig
   val error_to_string :
@@ -1763,7 +1755,7 @@ end
 [@@ocaml.doc
   "Updates some of the parameters for a capability, based on the specified parameters. A trading \
    capability contains the information required to transform incoming EDI documents into JSON or \
-   XML outputs.\n"]
+   XML outputs."]
 
 module UpdatePartnership : sig
   val error_to_string :
@@ -1809,7 +1801,7 @@ end
 [@@ocaml.doc
   "Updates some of the parameters for a partnership between a customer and trading partner. A \
    partnership represents the connection between you and your trading partner. It ties together a \
-   profile and one or more trading capabilities.\n"]
+   profile and one or more trading capabilities."]
 
 module UpdateProfile : sig
   val error_to_string :
@@ -1854,9 +1846,9 @@ module UpdateProfile : sig
 end
 [@@ocaml.doc
   "Updates the specified parameters for a profile. A profile is the mechanism used to create the \
-   concept of a private network.\n"]
+   concept of a private network."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateTransformer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1901,7 +1893,7 @@ end
 [@@ocaml.doc
   "Updates the specified parameters for a transformer. A transformer can take an EDI file as input \
    and transform it into a JSON-or XML-formatted document. Alternatively, a transformer can take a \
-   JSON-or XML-formatted document as input and transform it into an EDI file.\n"]
+   JSON-or XML-formatted document as input and transform it into an EDI file."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

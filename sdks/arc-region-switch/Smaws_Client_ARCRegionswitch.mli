@@ -1,4 +1,14 @@
-(** ARC Region switch client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Application Recovery Controller (ARC) Region switch helps you to quickly and reliably \
+ shift traffic away from an impaired Amazon Web Services Region to a healthy Region. With Region \
+ switch, you can create plans that define the steps to shift traffic for your application from one \
+ Amazon Web Services Region to another.\n\n\
+\ Region switch provides a structured approach to multi-Region failover, helping you to meet your \
+ recovery time objectives (RTOs) and maintain business continuity during regional disruptions.\n\n\
+\ For more information, see {{: \
+ https://docs.aws.amazon.com/r53recovery/latest/dg/region-switch.html }Region switch in ARC} in \
+ the {i Amazon Application Recovery Controller User Guide}.\n\n\
+ ARC Region switch client library built on EIO."]
 
 open Types
 
@@ -666,8 +676,7 @@ end
    can include approval steps that require manual intervention before the execution can proceed. \
    This operation allows you to provide that approval.\n\n\
   \ You must specify the plan ARN, execution ID, step name, and approval status. You can also \
-   provide an optional comment explaining the approval decision.\n\
-  \ "]
+   provide an optional comment explaining the approval decision."]
 
 module CancelPlanExecution : sig
   val error_to_string :
@@ -699,8 +708,7 @@ end
   "Cancels an in-progress plan execution. This operation stops the execution of the plan and \
    prevents any further steps from being processed.\n\n\
   \ You must specify the plan ARN and execution ID. You can also provide an optional comment \
-   explaining why the execution was canceled.\n\
-  \ "]
+   explaining why the execution was canceled."]
 
 module CreatePlan : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -722,8 +730,7 @@ end
    Amazon Web Services Region to another.\n\n\
   \ You must specify a name for the plan, the primary Region, and at least one additional Region. \
    You can also provide a description, execution role, recovery time objective, associated alarms, \
-   triggers, and workflows that define the steps to execute during a Region switch.\n\
-  \ "]
+   triggers, and workflows that define the steps to execute during a Region switch."]
 
 module DeletePlan : sig
   val error_to_string :
@@ -753,8 +760,7 @@ module DeletePlan : sig
 end
 [@@ocaml.doc
   "Deletes a Region switch plan. You must specify the ARN of the plan to delete.\n\n\
-  \ You cannot delete a plan that has an active execution in progress.\n\
-  \ "]
+  \ You cannot delete a plan that has an active execution in progress."]
 
 module GetPlan : sig
   val error_to_string :
@@ -780,7 +786,7 @@ module GetPlan : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan.\n"]
+  "Retrieves detailed information about a Region switch plan. You must specify the ARN of the plan."]
 
 module GetPlanEvaluationStatus : sig
   val error_to_string :
@@ -810,7 +816,7 @@ module GetPlanEvaluationStatus : sig
 end
 [@@ocaml.doc
   "Retrieves the evaluation status of a Region switch plan. The evaluation status provides \
-   information about the last time the plan was evaluated and any warnings or issues detected.\n"]
+   information about the last time the plan was evaluated and any warnings or issues detected."]
 
 module GetPlanExecution : sig
   val error_to_string :
@@ -840,7 +846,7 @@ module GetPlanExecution : sig
 end
 [@@ocaml.doc
   "Retrieves detailed information about a specific plan execution. You must specify the plan ARN \
-   and execution ID.\n"]
+   and execution ID."]
 
 module GetPlanInRegion : sig
   val error_to_string :
@@ -870,7 +876,7 @@ module GetPlanInRegion : sig
 end
 [@@ocaml.doc
   "Retrieves information about a Region switch plan in a specific Amazon Web Services Region. This \
-   operation is useful for getting Region-specific information about a plan.\n"]
+   operation is useful for getting Region-specific information about a plan."]
 
 module ListPlanExecutionEvents : sig
   val error_to_string :
@@ -900,7 +906,7 @@ module ListPlanExecutionEvents : sig
 end
 [@@ocaml.doc
   "Lists the events that occurred during a plan execution. These events provide a detailed \
-   timeline of the execution process.\n"]
+   timeline of the execution process."]
 
 module ListPlanExecutions : sig
   val error_to_string :
@@ -930,7 +936,7 @@ module ListPlanExecutions : sig
 end
 [@@ocaml.doc
   "Lists the executions of a Region switch plan. This operation returns information about both \
-   current and historical executions.\n"]
+   current and historical executions."]
 
 module ListPlans : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -947,7 +953,7 @@ module ListPlans : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all Region switch plans in your Amazon Web Services account.\n"]
+[@@ocaml.doc "Lists all Region switch plans in your Amazon Web Services account."]
 
 module ListPlansInRegion : sig
   val error_to_string :
@@ -971,7 +977,7 @@ module ListPlansInRegion : sig
 end
 [@@ocaml.doc
   "Lists all Region switch plans in your Amazon Web Services account that are available in the \
-   current Amazon Web Services Region.\n"]
+   current Amazon Web Services Region."]
 
 module ListRoute53HealthChecks : sig
   val error_to_string :
@@ -1005,7 +1011,7 @@ module ListRoute53HealthChecks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the Amazon Route 53 health checks.\n"]
+[@@ocaml.doc "List the Amazon Route 53 health checks."]
 
 module ListRoute53HealthChecksInRegion : sig
   val error_to_string :
@@ -1039,7 +1045,7 @@ module ListRoute53HealthChecksInRegion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the Amazon Route 53 health checks in a specific Amazon Web Services Region.\n"]
+[@@ocaml.doc "List the Amazon Route 53 health checks in a specific Amazon Web Services Region."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1067,7 +1073,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags attached to a Region switch resource.\n"]
+[@@ocaml.doc "Lists the tags attached to a Region switch resource."]
 
 module StartPlanExecution : sig
   val error_to_string :
@@ -1105,8 +1111,7 @@ end
   "Starts the execution of a Region switch plan. You can execute a plan in either [graceful] or \
    [ungraceful] mode.\n\n\
   \ Specifing [ungraceful] mode either changes the behavior of the execution blocks in a workflow \
-   or skips specific execution blocks.\n\
-  \ "]
+   or skips specific execution blocks."]
 
 module TagResource : sig
   val error_to_string :
@@ -1136,7 +1141,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds or updates tags for a Region switch resource. You can assign metadata to your resources in \
-   the form of tags, which are key-value pairs.\n"]
+   the form of tags, which are key-value pairs."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1164,7 +1169,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from a Region switch resource.\n"]
+[@@ocaml.doc "Removes tags from a Region switch resource."]
 
 module UpdatePlan : sig
   val error_to_string :
@@ -1191,7 +1196,7 @@ module UpdatePlan : sig
 end
 [@@ocaml.doc
   "Updates an existing Region switch plan. You can modify the plan's description, workflows, \
-   execution role, recovery time objective, associated alarms, and triggers.\n"]
+   execution role, recovery time objective, associated alarms, and triggers."]
 
 module UpdatePlanExecution : sig
   val error_to_string :
@@ -1224,9 +1229,9 @@ module UpdatePlanExecution : sig
 end
 [@@ocaml.doc
   "Updates an in-progress plan execution. This operation allows you to modify certain aspects of \
-   the execution, such as adding a comment or changing the action.\n"]
+   the execution, such as adding a comment or changing the action."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdatePlanExecutionStep : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1255,7 +1260,7 @@ module UpdatePlanExecutionStep : sig
 end
 [@@ocaml.doc
   "Updates a specific step in an in-progress plan execution. This operation allows you to modify \
-   the step's comment or action.\n"]
+   the step's comment or action."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

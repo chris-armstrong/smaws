@@ -41,7 +41,7 @@ module CreateDbCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new Timestream for InfluxDB cluster.\n"]
+[@@ocaml.doc "Creates a new Timestream for InfluxDB cluster."]
 
 module CreateDbInstance : sig
   val error_to_string :
@@ -84,7 +84,7 @@ module CreateDbInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new Timestream for InfluxDB DB instance.\n"]
+[@@ocaml.doc "Creates a new Timestream for InfluxDB DB instance."]
 
 module CreateDbParameterGroup : sig
   val error_to_string :
@@ -128,7 +128,7 @@ module CreateDbParameterGroup : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances.\n"]
+  "Creates a new Timestream for InfluxDB DB parameter group to associate with DB instances."]
 
 module DeleteDbCluster : sig
   val error_to_string :
@@ -168,7 +168,7 @@ module DeleteDbCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a Timestream for InfluxDB cluster.\n"]
+[@@ocaml.doc "Deletes a Timestream for InfluxDB cluster."]
 
 module DeleteDbInstance : sig
   val error_to_string :
@@ -208,7 +208,7 @@ module DeleteDbInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a Timestream for InfluxDB DB instance.\n"]
+[@@ocaml.doc "Deletes a Timestream for InfluxDB DB instance."]
 
 module GetDbCluster : sig
   val error_to_string :
@@ -245,7 +245,7 @@ module GetDbCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about a Timestream for InfluxDB cluster.\n"]
+[@@ocaml.doc "Retrieves information about a Timestream for InfluxDB cluster."]
 
 module GetDbInstance : sig
   val error_to_string :
@@ -282,7 +282,7 @@ module GetDbInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a Timestream for InfluxDB DB instance.\n"]
+[@@ocaml.doc "Returns a Timestream for InfluxDB DB instance."]
 
 module GetDbParameterGroup : sig
   val error_to_string :
@@ -319,7 +319,7 @@ module GetDbParameterGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a Timestream for InfluxDB DB parameter group.\n"]
+[@@ocaml.doc "Returns a Timestream for InfluxDB DB parameter group."]
 
 module ListDbClusters : sig
   val error_to_string :
@@ -356,7 +356,7 @@ module ListDbClusters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB clusters.\n"]
+[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB clusters."]
 
 module ListDbInstances : sig
   val error_to_string :
@@ -393,7 +393,7 @@ module ListDbInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB instances.\n"]
+[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB instances."]
 
 module ListDbInstancesForCluster : sig
   val error_to_string :
@@ -430,7 +430,7 @@ module ListDbInstancesForCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of Timestream for InfluxDB clusters.\n"]
+[@@ocaml.doc "Returns a list of Timestream for InfluxDB clusters."]
 
 module ListDbParameterGroups : sig
   val error_to_string :
@@ -467,7 +467,7 @@ module ListDbParameterGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB parameter groups.\n"]
+[@@ocaml.doc "Returns a list of Timestream for InfluxDB DB parameter groups."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -492,7 +492,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "A list of tags applied to the resource.\n"]
+[@@ocaml.doc "A list of tags applied to the resource."]
 
 module RebootDbCluster : sig
   val error_to_string :
@@ -532,7 +532,7 @@ module RebootDbCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Reboots a Timestream for InfluxDB cluster.\n"]
+[@@ocaml.doc "Reboots a Timestream for InfluxDB cluster."]
 
 module RebootDbInstance : sig
   val error_to_string :
@@ -572,7 +572,7 @@ module RebootDbInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Reboots a Timestream for InfluxDB instance.\n"]
+[@@ocaml.doc "Reboots a Timestream for InfluxDB instance."]
 
 module TagResource : sig
   val error_to_string :
@@ -602,7 +602,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Tags are composed of a Key/Value pairs. You can use tags to categorize and track your \
-   Timestream for InfluxDB resources.\n"]
+   Timestream for InfluxDB resources."]
 
 module UntagResource : sig
   val error_to_string :
@@ -627,7 +627,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the tag from the specified resource.\n"]
+[@@ocaml.doc "Removes the tag from the specified resource."]
 
 module UpdateDbCluster : sig
   val error_to_string :
@@ -667,7 +667,7 @@ module UpdateDbCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a Timestream for InfluxDB cluster.\n"]
+[@@ocaml.doc "Updates a Timestream for InfluxDB cluster."]
 
 module UpdateDbInstance : sig
   val error_to_string :
@@ -707,4 +707,4 @@ module UpdateDbInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a Timestream for InfluxDB DB instance.\n"]
+[@@ocaml.doc "Updates a Timestream for InfluxDB DB instance."]

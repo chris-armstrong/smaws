@@ -1,4 +1,6 @@
-(** Translate client library built on EIO. *)
+[@@@ocaml.text
+"Provides translation of the input content from the source language to the target language.\n\n\
+ Translate client library built on EIO."]
 
 open Types
 
@@ -371,7 +373,7 @@ end
   "Creates a parallel data resource in Amazon Translate by importing an input file from Amazon S3. \
    Parallel data files contain examples that show how you want segments of text to be translated. \
    By adding parallel data, you can influence the style, tone, and word choice in your translation \
-   output.\n"]
+   output."]
 
 module DeleteParallelData : sig
   val error_to_string :
@@ -405,7 +407,7 @@ module DeleteParallelData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a parallel data resource in Amazon Translate.\n"]
+[@@ocaml.doc "Deletes a parallel data resource in Amazon Translate."]
 
 module DeleteTerminology : sig
   val error_to_string :
@@ -439,7 +441,7 @@ module DeleteTerminology : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "A synchronous action that deletes a custom terminology.\n"]
+[@@ocaml.doc "A synchronous action that deletes a custom terminology."]
 
 module DescribeTextTranslationJob : sig
   val error_to_string :
@@ -472,7 +474,7 @@ module DescribeTextTranslationJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with an asynchronous batch translation job including name, ID, \
-   status, source and target languages, input/output S3 buckets, and so on.\n"]
+   status, source and target languages, input/output S3 buckets, and so on."]
 
 module GetParallelData : sig
   val error_to_string :
@@ -506,7 +508,7 @@ module GetParallelData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides information about a parallel data resource.\n"]
+[@@ocaml.doc "Provides information about a parallel data resource."]
 
 module GetTerminology : sig
   val error_to_string :
@@ -540,7 +542,7 @@ module GetTerminology : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a custom terminology.\n"]
+[@@ocaml.doc "Retrieves a custom terminology."]
 
 module ImportTerminology : sig
   val error_to_string :
@@ -587,8 +589,7 @@ end
    OVERWRITE, where the imported terminology overwrites the existing terminology of the same \
    name.\n\n\
   \ If you import a terminology that overwrites an existing one, the new terminology takes up to \
-   10 minutes to fully propagate. After that, translations have access to the new terminology.\n\
-  \ "]
+   10 minutes to fully propagate. After that, translations have access to the new terminology."]
 
 module ListLanguages : sig
   val error_to_string :
@@ -624,7 +625,7 @@ module ListLanguages : sig
     result
 end
 [@@ocaml.doc
-  "Provides a list of languages (RFC-5646 codes and names) that Amazon Translate supports.\n"]
+  "Provides a list of languages (RFC-5646 codes and names) that Amazon Translate supports."]
 
 module ListParallelData : sig
   val error_to_string :
@@ -655,7 +656,7 @@ module ListParallelData : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides a list of your parallel data resources in Amazon Translate.\n"]
+[@@ocaml.doc "Provides a list of your parallel data resources in Amazon Translate."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -687,8 +688,8 @@ module ListTagsForResource : sig
     result
 end
 [@@ocaml.doc
-  "Lists all tags associated with a given Amazon Translate resource. For more information, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/tagging.html} Tagging your resources}.\n"]
+  "Lists all tags associated with a given Amazon Translate resource. For more information, see {{: \
+   https://docs.aws.amazon.com/translate/latest/dg/tagging.html } Tagging your resources}."]
 
 module ListTerminologies : sig
   val error_to_string :
@@ -719,7 +720,7 @@ module ListTerminologies : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides a list of custom terminologies associated with your account.\n"]
+[@@ocaml.doc "Provides a list of custom terminologies associated with your account."]
 
 module ListTextTranslationJobs : sig
   val error_to_string :
@@ -753,7 +754,7 @@ module ListTextTranslationJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the batch translation jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the batch translation jobs that you have submitted."]
 
 module StartTextTranslationJob : sig
   val error_to_string :
@@ -798,12 +799,11 @@ end
    volumes of text across multiple documents at once. For batch translation, you can input \
    documents with different source languages (specify [auto] as the source language). You can \
    specify one or more target languages. Batch translation translates each input document into \
-   each of the target languages. For more information, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/async.html}Asynchronous batch processing}.\n\n\
-  \ Batch translation jobs can be described with the [DescribeTextTranslationJob] operation, \
-   listed with the [ListTextTranslationJobs] operation, and stopped with the \
-   [StopTextTranslationJob] operation.\n\
-  \ "]
+   each of the target languages. For more information, see {{: \
+   https://docs.aws.amazon.com/translate/latest/dg/async.html }Asynchronous batch processing}.\n\n\
+  \ Batch translation jobs can be described with the {!module-DescribeTextTranslationJob} \
+   operation, listed with the {!module-ListTextTranslationJobs} operation, and stopped with the \
+   {!module-StopTextTranslationJob} operation."]
 
 module StopTextTranslationJob : sig
   val error_to_string :
@@ -838,12 +838,11 @@ end
   "Stops an asynchronous batch translation job that is in progress.\n\n\
   \ If the job's state is [IN_PROGRESS], the job will be marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state. Otherwise, the job is put into the [STOPPED] state.\n\
-  \ \n\
-  \  Asynchronous batch translation jobs are started with the [StartTextTranslationJob] operation. \
-   You can use the [DescribeTextTranslationJob] or [ListTextTranslationJobs] operations to get a \
-   batch translation job's [JobId].\n\
-  \  "]
+   [COMPLETED] state. Otherwise, the job is put into the [STOPPED] state.\n\n\
+  \ Asynchronous batch translation jobs are started with the {!module-StartTextTranslationJob} \
+   operation. You can use the {!module-DescribeTextTranslationJob} or \
+   {!module-ListTextTranslationJobs} operations to get a batch translation job's \
+   {!Types.type-stop_text_translation_job_request.job_id}."]
 
 module TagResource : sig
   val error_to_string :
@@ -882,8 +881,8 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Associates a specific tag with a resource. A tag is a key-value pair that adds as a metadata to \
-   a resource. For more information, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/tagging.html} Tagging your resources}.\n"]
+   a resource. For more information, see {{: \
+   https://docs.aws.amazon.com/translate/latest/dg/tagging.html } Tagging your resources}."]
 
 module TranslateDocument : sig
   val error_to_string :
@@ -928,15 +927,14 @@ module TranslateDocument : sig
 end
 [@@ocaml.doc
   "Translates the input document from the source language to the target language. This synchronous \
-   operation supports text, HTML, or Word documents as the input document. [TranslateDocument] \
-   supports translations from English to any supported language, and from any supported language \
-   to English. Therefore, specify either the source language code or the target language code as \
-   \226\128\156en\226\128\157 (English). \n\n\
-  \  If you set the [Formality] parameter, the request will fail if the target language does not \
-   support formality. For a list of target languages that support formality, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-formality.html}Setting \
-   formality}. \n\
-  \ "]
+   operation supports text, HTML, or Word documents as the input document. \
+   {!module-TranslateDocument} supports translations from English to any supported language, and \
+   from any supported language to English. Therefore, specify either the source language code or \
+   the target language code as \226\128\156en\226\128\157 (English). \n\n\
+  \  If you set the {!Types.type-formality} parameter, the request will fail if the target \
+   language does not support formality. For a list of target languages that support formality, see \
+   {{: https://docs.aws.amazon.com/translate/latest/dg/customizing-translations-formality.html \
+   }Setting formality}."]
 
 module TranslateText : sig
   val error_to_string :
@@ -984,8 +982,8 @@ module TranslateText : sig
 end
 [@@ocaml.doc
   "Translates input text from the source language to the target language. For a list of available \
-   languages and language codes, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/what-is-languages.html}Supported languages}.\n"]
+   languages and language codes, see {{: \
+   https://docs.aws.amazon.com/translate/latest/dg/what-is-languages.html }Supported languages}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1021,9 +1019,9 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes a specific tag associated with an Amazon Translate resource. For more information, see \
-   {{:https://docs.aws.amazon.com/translate/latest/dg/tagging.html} Tagging your resources}.\n"]
+   {{: https://docs.aws.amazon.com/translate/latest/dg/tagging.html } Tagging your resources}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateParallelData : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1069,7 +1067,8 @@ module UpdateParallelData : sig
     result
 end
 [@@ocaml.doc
-  "Updates a previously created parallel data resource by importing a new input file from Amazon S3.\n"]
+  "Updates a previously created parallel data resource by importing a new input file from Amazon \
+   S3."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

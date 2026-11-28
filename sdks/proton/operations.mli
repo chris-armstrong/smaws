@@ -42,10 +42,9 @@ end
   "In a management account, an environment account connection request is accepted. When the \
    environment account connection request is accepted, Proton can use the associated IAM role to \
    provision environment infrastructure resources in the associated environment account.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module CancelComponentDeployment : sig
   val error_to_string :
@@ -88,10 +87,9 @@ end
 [@@ocaml.doc
   "Attempts to cancel a component deployment (for a component that is in the [IN_PROGRESS] \
    deployment status).\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module CancelEnvironmentDeployment : sig
   val error_to_string :
@@ -132,26 +130,16 @@ module CancelEnvironmentDeployment : sig
     result
 end
 [@@ocaml.doc
-  "Attempts to cancel an environment deployment on an [UpdateEnvironment] action, if the \
-   deployment is [IN_PROGRESS]. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-update.html}Update an \
-   environment} in the {i Proton User guide}.\n\n\
-  \ The following list includes potential cancellation scenarios.\n\
+  "Attempts to cancel an environment deployment on an {!module-UpdateEnvironment} action, if the \
+   deployment is [IN_PROGRESS]. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-update.html }Update an environment} \
+   in the {i Proton User guide}.\n\n\
+  \ The following list includes potential cancellation scenarios.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the cancellation attempt fails, the resulting deployment state is [FAILED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the current [UpdateEnvironment] action succeeds before the cancellation attempt \
-   starts, the resulting deployment state is [SUCCEEDED] and the cancellation attempt has no \
-   effect.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].} {- \
+   If the cancellation attempt fails, the resulting deployment state is [FAILED].} {- If the \
+   current {!module-UpdateEnvironment} action succeeds before the cancellation attempt starts, the \
+   resulting deployment state is [SUCCEEDED] and the cancellation attempt has no effect.}}"]
 
 module CancelServiceInstanceDeployment : sig
   val error_to_string :
@@ -192,26 +180,16 @@ module CancelServiceInstanceDeployment : sig
     result
 end
 [@@ocaml.doc
-  "Attempts to cancel a service instance deployment on an [UpdateServiceInstance] action, if the \
-   deployment is [IN_PROGRESS]. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-instance-update.html}Update a \
+  "Attempts to cancel a service instance deployment on an {!module-UpdateServiceInstance} action, \
+   if the deployment is [IN_PROGRESS]. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-instance-update.html }Update a \
    service instance} in the {i Proton User guide}.\n\n\
-  \ The following list includes potential cancellation scenarios.\n\
+  \ The following list includes potential cancellation scenarios.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the cancellation attempt fails, the resulting deployment state is [FAILED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the current [UpdateServiceInstance] action succeeds before the cancellation \
-   attempt starts, the resulting deployment state is [SUCCEEDED] and the cancellation attempt has \
-   no effect.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].} {- \
+   If the cancellation attempt fails, the resulting deployment state is [FAILED].} {- If the \
+   current {!module-UpdateServiceInstance} action succeeds before the cancellation attempt starts, \
+   the resulting deployment state is [SUCCEEDED] and the cancellation attempt has no effect.}}"]
 
 module CancelServicePipelineDeployment : sig
   val error_to_string :
@@ -252,26 +230,16 @@ module CancelServicePipelineDeployment : sig
     result
 end
 [@@ocaml.doc
-  "Attempts to cancel a service pipeline deployment on an [UpdateServicePipeline] action, if the \
-   deployment is [IN_PROGRESS]. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-pipeline-update.html}Update a \
+  "Attempts to cancel a service pipeline deployment on an {!module-UpdateServicePipeline} action, \
+   if the deployment is [IN_PROGRESS]. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-svc-pipeline-update.html }Update a \
    service pipeline} in the {i Proton User guide}.\n\n\
-  \ The following list includes potential cancellation scenarios.\n\
+  \ The following list includes potential cancellation scenarios.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the cancellation attempt fails, the resulting deployment state is [FAILED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  If the current [UpdateServicePipeline] action succeeds before the cancellation \
-   attempt starts, the resulting deployment state is [SUCCEEDED] and the cancellation attempt has \
-   no effect.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- If the cancellation attempt succeeds, the resulting deployment state is [CANCELLED].} {- \
+   If the cancellation attempt fails, the resulting deployment state is [FAILED].} {- If the \
+   current {!module-UpdateServicePipeline} action succeeds before the cancellation attempt starts, \
+   the resulting deployment state is [SUCCEEDED] and the cancellation attempt has no effect.}}"]
 
 module CreateComponent : sig
   val error_to_string :
@@ -316,10 +284,9 @@ module CreateComponent : sig
 end
 [@@ocaml.doc
   "Create an Proton component. A component is an infrastructure extension for a service instance.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module CreateEnvironment : sig
   val error_to_string :
@@ -365,23 +332,16 @@ end
 [@@ocaml.doc
   "Deploy a new environment. An Proton environment is created from an environment template that \
    defines infrastructure and resources that can be shared across services.\n\n\
-  \  {b You can provision environments using the following methods:} \n\
+  \  {b You can provision environments using the following methods:} \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Amazon Web Services-managed provisioning: Proton makes direct calls to provision \
-   your resources.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Self-managed provisioning: Proton makes pull requests on your repository to provide \
-   compiled infrastructure as code (IaC) files that your IaC engine uses to provision resources.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html}Environments} and \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html}Provisioning \
-   methods} in the {i Proton User Guide}.\n\
-  \   "]
+   {ul {- Amazon Web Services-managed provisioning: Proton makes direct calls to provision your \
+   resources.} {- Self-managed provisioning: Proton makes pull requests on your repository to \
+   provide compiled infrastructure as code (IaC) files that your IaC engine uses to provision \
+   resources.}}\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html }Environments} and {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html }Provisioning \
+   methods} in the {i Proton User Guide}."]
 
 module CreateEnvironmentAccountConnection : sig
   val error_to_string :
@@ -427,10 +387,9 @@ end
    account.\n\n\
   \ An environment account connection is a secure bi-directional connection between a {i \
    management account} and an {i environment account} that maintains authorization and \
-   permissions. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \ "]
+   permissions. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module CreateEnvironmentTemplate : sig
   val error_to_string :
@@ -471,27 +430,20 @@ module CreateEnvironmentTemplate : sig
     result
 end
 [@@ocaml.doc
-  "Create an environment template for Proton. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html}Environment Templates} \
+  "Create an environment template for Proton. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html }Environment Templates} \
    in the {i Proton User Guide}.\n\n\
-  \ You can create an environment template in one of the two following ways:\n\
+  \ You can create an environment template in one of the two following ways:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Register and publish a {i standard} environment template that instructs Proton to \
-   deploy and manage environment infrastructure.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Register and publish a {i customer managed} environment template that connects \
-   Proton to your existing provisioned infrastructure that you manage. Proton {i doesn't} manage \
-   your existing provisioned infrastructure. To create an environment template for customer \
-   provisioned and managed infrastructure, include the [provisioning] parameter and set the value \
-   to [CUSTOMER_MANAGED]. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/template-create.html}Register and \
-   publish an environment template} in the {i Proton User Guide}.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Register and publish a {i standard} environment template that instructs Proton to deploy \
+   and manage environment infrastructure.} {- Register and publish a {i customer managed} \
+   environment template that connects Proton to your existing provisioned infrastructure that you \
+   manage. Proton {i doesn't} manage your existing provisioned infrastructure. To create an \
+   environment template for customer provisioned and managed infrastructure, include the \
+   {!Types.type-create_environment_template_input.provisioning} parameter and set the value to \
+   [CUSTOMER_MANAGED]. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/template-create.html }Register and publish \
+   an environment template} in the {i Proton User Guide}.}}"]
 
 module CreateEnvironmentTemplateVersion : sig
   val error_to_string :
@@ -537,7 +489,7 @@ end
 [@@ocaml.doc
   "Create a new major or minor version of an environment template. A major version of an \
    environment template is a version that {i isn't} backwards compatible. A minor version of an \
-   environment template is a version that's backwards compatible within its major version.\n"]
+   environment template is a version that's backwards compatible within its major version."]
 
 module CreateRepository : sig
   val error_to_string :
@@ -582,17 +534,16 @@ end
    repository, to either push to it (self-managed provisioning) or pull from it (template sync). \
    You can share a linked repository across multiple resources (like environments using \
    self-managed provisioning, or synced templates). When you create a repository link, Proton \
-   creates a \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/using-service-linked-roles.html}service-linked \
-   role} for you.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self}Self-managed \
-   provisioning}, \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles}Template \
-   bundles}, and \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html}Template \
-   sync configurations} in the {i Proton User Guide}.\n\
-  \ "]
+   creates a {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/using-service-linked-roles.html \
+   }service-linked role} for you.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self \
+   }Self-managed provisioning}, {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-template-authoring.html#ag-template-bundles \
+   }Template bundles}, and {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html }Template \
+   sync configurations} in the {i Proton User Guide}."]
 
 module CreateService : sig
   val error_to_string :
@@ -637,9 +588,9 @@ module CreateService : sig
 end
 [@@ocaml.doc
   "Create an Proton service. An Proton service is an instantiation of a service template and often \
-   includes several service instances and pipeline. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-services.html}Services} in the {i \
-   Proton User Guide}.\n"]
+   includes several service instances and pipeline. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-services.html }Services} in the {i \
+   Proton User Guide}."]
 
 module CreateServiceInstance : sig
   val error_to_string :
@@ -679,7 +630,7 @@ module CreateServiceInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Create a service instance.\n"]
+[@@ocaml.doc "Create a service instance."]
 
 module CreateServiceSyncConfig : sig
   val error_to_string :
@@ -719,7 +670,7 @@ module CreateServiceSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Create the Proton Ops configuration file.\n"]
+[@@ocaml.doc "Create the Proton Ops configuration file."]
 
 module CreateServiceTemplate : sig
   val error_to_string :
@@ -764,9 +715,9 @@ end
    infrastructure and an optional CI/CD service pipeline. Developers, in turn, select the service \
    template from Proton. If the selected service template includes a service pipeline definition, \
    they provide a link to their source code repository. Proton then deploys and manages the \
-   infrastructure defined by the selected service template. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html}Proton templates} in \
-   the {i Proton User Guide}.\n"]
+   infrastructure defined by the selected service template. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-templates.html }Proton templates} in the \
+   {i Proton User Guide}."]
 
 module CreateServiceTemplateVersion : sig
   val error_to_string :
@@ -812,7 +763,7 @@ end
 [@@ocaml.doc
   "Create a new major or minor version of a service template. A major version of a service \
    template is a version that {i isn't} backward compatible. A minor version of a service template \
-   is a version that's backward compatible within its major version.\n"]
+   is a version that's backward compatible within its major version."]
 
 module CreateTemplateSyncConfig : sig
   val error_to_string :
@@ -855,14 +806,13 @@ end
 [@@ocaml.doc
   "Set up a template to create new template versions automatically by tracking a linked \
    repository. A linked repository is a repository that has been registered with Proton. For more \
-   information, see [CreateRepository].\n\n\
+   information, see {!module-CreateRepository}.\n\n\
   \ When a commit is pushed to your linked repository, Proton checks for changes to your \
    repository template bundles. If it detects a template bundle change, a new major or minor \
    version of its template is created, if the version doesn\226\128\153t already exist. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html}Template \
-   sync configurations} in the {i Proton User Guide}.\n\
-  \ "]
+   information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-template-sync-configs.html }Template \
+   sync configurations} in the {i Proton User Guide}."]
 
 module DeleteComponent : sig
   val error_to_string :
@@ -904,10 +854,9 @@ module DeleteComponent : sig
 end
 [@@ocaml.doc
   "Delete an Proton component resource.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module DeleteDeployment : sig
   val error_to_string :
@@ -944,7 +893,7 @@ module DeleteDeployment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete the deployment.\n"]
+[@@ocaml.doc "Delete the deployment."]
 
 module DeleteEnvironment : sig
   val error_to_string :
@@ -984,7 +933,7 @@ module DeleteEnvironment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete an environment.\n"]
+[@@ocaml.doc "Delete an environment."]
 
 module DeleteEnvironmentAccountConnection : sig
   val error_to_string :
@@ -1030,12 +979,10 @@ end
    environment, Proton {i can\226\128\153t} manage the environment infrastructure resources until \
    a new environment account connection is accepted for the environment account and associated \
    environment. You're responsible for cleaning up provisioned resources that remain without an \
-   environment connection.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \  "]
+   environment connection.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module DeleteEnvironmentTemplate : sig
   val error_to_string :
@@ -1077,7 +1024,7 @@ module DeleteEnvironmentTemplate : sig
 end
 [@@ocaml.doc
   "If no other major or minor versions of an environment template exist, delete the environment \
-   template.\n"]
+   template."]
 
 module DeleteEnvironmentTemplateVersion : sig
   val error_to_string :
@@ -1126,8 +1073,7 @@ end
   \ Delete a minor version of an environment template if it {i isn't} the [Recommended] version. \
    Delete a [Recommended] minor version of the environment template if no other minor versions of \
    the environment template exist. A minor version of an environment template is a version that's \
-   backward compatible.\n\
-  \ "]
+   backward compatible."]
 
 module DeleteRepository : sig
   val error_to_string :
@@ -1167,7 +1113,7 @@ module DeleteRepository : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "De-register and unlink your repository.\n"]
+[@@ocaml.doc "De-register and unlink your repository."]
 
 module DeleteService : sig
   val error_to_string :
@@ -1210,13 +1156,10 @@ end
 [@@ocaml.doc
   "Delete a service, with its instances and pipeline.\n\n\
   \  You can't delete a service if it has any service instances that have components attached to \
-   them.\n\
-  \  \n\
-  \   For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \   \n\
-  \    "]
+   them.\n\n\
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module DeleteServiceSyncConfig : sig
   val error_to_string :
@@ -1256,7 +1199,7 @@ module DeleteServiceSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete the Proton Ops file.\n"]
+[@@ocaml.doc "Delete the Proton Ops file."]
 
 module DeleteServiceTemplate : sig
   val error_to_string :
@@ -1297,7 +1240,7 @@ module DeleteServiceTemplate : sig
     result
 end
 [@@ocaml.doc
-  "If no other major or minor versions of the service template exist, delete the service template.\n"]
+  "If no other major or minor versions of the service template exist, delete the service template."]
 
 module DeleteServiceTemplateVersion : sig
   val error_to_string :
@@ -1344,8 +1287,7 @@ end
    version of a service template is a version that {i isn't} backwards compatible.\n\n\
   \ Delete a minor version of a service template if it's not the [Recommended] version. Delete a \
    [Recommended] minor version of the service template if no other minor versions of the service \
-   template exist. A minor version of a service template is a version that's backwards compatible.\n\
-  \ "]
+   template exist. A minor version of a service template is a version that's backwards compatible."]
 
 module DeleteTemplateSyncConfig : sig
   val error_to_string :
@@ -1385,7 +1327,7 @@ module DeleteTemplateSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a template sync configuration.\n"]
+[@@ocaml.doc "Delete a template sync configuration."]
 
 module GetAccountSettings : sig
   val error_to_string :
@@ -1422,7 +1364,7 @@ module GetAccountSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detail data for Proton account-wide settings.\n"]
+[@@ocaml.doc "Get detail data for Proton account-wide settings."]
 
 module GetComponent : sig
   val error_to_string :
@@ -1461,10 +1403,9 @@ module GetComponent : sig
 end
 [@@ocaml.doc
   "Get detailed data for a component.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module GetDeployment : sig
   val error_to_string :
@@ -1501,7 +1442,7 @@ module GetDeployment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for a deployment.\n"]
+[@@ocaml.doc "Get detailed data for a deployment."]
 
 module GetEnvironment : sig
   val error_to_string :
@@ -1538,7 +1479,7 @@ module GetEnvironment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for an environment.\n"]
+[@@ocaml.doc "Get detailed data for an environment."]
 
 module GetEnvironmentAccountConnection : sig
   val error_to_string :
@@ -1577,10 +1518,9 @@ module GetEnvironmentAccountConnection : sig
 end
 [@@ocaml.doc
   "In an environment account, get the detailed data for an environment account connection.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module GetEnvironmentTemplate : sig
   val error_to_string :
@@ -1617,7 +1557,7 @@ module GetEnvironmentTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for an environment template.\n"]
+[@@ocaml.doc "Get detailed data for an environment template."]
 
 module GetEnvironmentTemplateVersion : sig
   val error_to_string :
@@ -1654,7 +1594,7 @@ module GetEnvironmentTemplateVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for a major or minor version of an environment template.\n"]
+[@@ocaml.doc "Get detailed data for a major or minor version of an environment template."]
 
 module GetRepository : sig
   val error_to_string :
@@ -1691,7 +1631,7 @@ module GetRepository : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detail data for a linked repository.\n"]
+[@@ocaml.doc "Get detail data for a linked repository."]
 
 module GetRepositorySyncStatus : sig
   val error_to_string :
@@ -1734,13 +1674,10 @@ end
   \  A repository sync status isn't tied to the Proton Repository resource (or any other Proton \
    resource). Therefore, tags on an Proton Repository resource have no effect on this action. \
    Specifically, you can't use these tags to control access to this action using Attribute-based \
-   access control (ABAC).\n\
-  \  \n\
-  \   For more information about ABAC, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-tags}ABAC} \
-   in the {i Proton User Guide}.\n\
-  \   \n\
-  \    "]
+   access control (ABAC).\n\n\
+  \ For more information about ABAC, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/security_iam_service-with-iam.html#security_iam_service-with-iam-tags \
+   }ABAC} in the {i Proton User Guide}."]
 
 module GetResourcesSummary : sig
   val error_to_string :
@@ -1779,21 +1716,17 @@ end
   \ For infrastructure-provisioning resources (environments, services, service instances, \
    pipelines), the action returns staleness counts. A resource is stale when it's behind the \
    recommended version of the Proton template that it uses and it needs an update to become \
-   current.\n\
-  \ \n\
-  \  The action returns staleness counts (counts of resources that are up-to-date, behind a \
+   current.\n\n\
+  \ The action returns staleness counts (counts of resources that are up-to-date, behind a \
    template major version, or behind a template minor version), the total number of resources, and \
    the number of resources that are in a failed state, grouped by resource type. Components, \
    environments, and service templates return less information - see the [components], \
-   [environments], and [serviceTemplates] field descriptions.\n\
-  \  \n\
-  \   For context, the action also returns the total number of each type of Proton template in the \
-   Amazon Web Services account.\n\
-  \   \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/monitoring-dashboard.html}Proton \
-   dashboard} in the {i Proton User Guide}.\n\
-  \    "]
+   [environments], and [serviceTemplates] field descriptions.\n\n\
+  \ For context, the action also returns the total number of each type of Proton template in the \
+   Amazon Web Services account.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/monitoring-dashboard.html }Proton \
+   dashboard} in the {i Proton User Guide}."]
 
 module GetService : sig
   val error_to_string :
@@ -1830,7 +1763,7 @@ module GetService : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for a service.\n"]
+[@@ocaml.doc "Get detailed data for a service."]
 
 module GetServiceInstance : sig
   val error_to_string :
@@ -1869,7 +1802,7 @@ module GetServiceInstance : sig
 end
 [@@ocaml.doc
   "Get detailed data for a service instance. A service instance is an instantiation of service \
-   template and it runs in a specific environment.\n"]
+   template and it runs in a specific environment."]
 
 module GetServiceInstanceSyncStatus : sig
   val error_to_string :
@@ -1906,7 +1839,7 @@ module GetServiceInstanceSyncStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get the status of the synced service instance.\n"]
+[@@ocaml.doc "Get the status of the synced service instance."]
 
 module GetServiceSyncBlockerSummary : sig
   val error_to_string :
@@ -1943,7 +1876,7 @@ module GetServiceSyncBlockerSummary : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for the service sync blocker summary.\n"]
+[@@ocaml.doc "Get detailed data for the service sync blocker summary."]
 
 module GetServiceSyncConfig : sig
   val error_to_string :
@@ -1980,7 +1913,7 @@ module GetServiceSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed information for the service sync configuration.\n"]
+[@@ocaml.doc "Get detailed information for the service sync configuration."]
 
 module GetServiceTemplate : sig
   val error_to_string :
@@ -2017,7 +1950,7 @@ module GetServiceTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for a service template.\n"]
+[@@ocaml.doc "Get detailed data for a service template."]
 
 module GetServiceTemplateVersion : sig
   val error_to_string :
@@ -2054,7 +1987,7 @@ module GetServiceTemplateVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detailed data for a major or minor version of a service template.\n"]
+[@@ocaml.doc "Get detailed data for a major or minor version of a service template."]
 
 module GetTemplateSyncConfig : sig
   val error_to_string :
@@ -2091,7 +2024,7 @@ module GetTemplateSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get detail data for a template sync configuration.\n"]
+[@@ocaml.doc "Get detail data for a template sync configuration."]
 
 module GetTemplateSyncStatus : sig
   val error_to_string :
@@ -2128,7 +2061,7 @@ module GetTemplateSyncStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get the status of a template sync.\n"]
+[@@ocaml.doc "Get the status of a template sync."]
 
 module ListComponentOutputs : sig
   val error_to_string :
@@ -2167,10 +2100,9 @@ module ListComponentOutputs : sig
 end
 [@@ocaml.doc
   "Get a list of component Infrastructure as Code (IaC) outputs.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module ListComponentProvisionedResources : sig
   val error_to_string :
@@ -2209,10 +2141,9 @@ module ListComponentProvisionedResources : sig
 end
 [@@ocaml.doc
   "List provisioned resources for a component with details.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module ListComponents : sig
   val error_to_string :
@@ -2249,10 +2180,9 @@ end
 [@@ocaml.doc
   "List components with summary data. You can filter the result list by environment, service, or a \
    single service instance.\n\n\
-  \ For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module ListDeployments : sig
   val error_to_string :
@@ -2291,7 +2221,7 @@ module ListDeployments : sig
 end
 [@@ocaml.doc
   "List deployments. You can filter the result list by environment, service, or a single service \
-   instance.\n"]
+   instance."]
 
 module ListEnvironmentAccountConnections : sig
   val error_to_string :
@@ -2327,10 +2257,9 @@ module ListEnvironmentAccountConnections : sig
 end
 [@@ocaml.doc
   "View a list of environment account connections.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module ListEnvironmentOutputs : sig
   val error_to_string :
@@ -2367,7 +2296,7 @@ module ListEnvironmentOutputs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the infrastructure as code outputs for your environment.\n"]
+[@@ocaml.doc "List the infrastructure as code outputs for your environment."]
 
 module ListEnvironmentProvisionedResources : sig
   val error_to_string :
@@ -2404,7 +2333,7 @@ module ListEnvironmentProvisionedResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the provisioned resources for your environment.\n"]
+[@@ocaml.doc "List the provisioned resources for your environment."]
 
 module ListEnvironmentTemplateVersions : sig
   val error_to_string :
@@ -2441,7 +2370,7 @@ module ListEnvironmentTemplateVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List major or minor versions of an environment template with detail data.\n"]
+[@@ocaml.doc "List major or minor versions of an environment template with detail data."]
 
 module ListEnvironmentTemplates : sig
   val error_to_string :
@@ -2475,7 +2404,7 @@ module ListEnvironmentTemplates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List environment templates.\n"]
+[@@ocaml.doc "List environment templates."]
 
 module ListEnvironments : sig
   val error_to_string :
@@ -2512,7 +2441,7 @@ module ListEnvironments : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List environments with detail data summaries.\n"]
+[@@ocaml.doc "List environments with detail data summaries."]
 
 module ListRepositories : sig
   val error_to_string :
@@ -2549,7 +2478,7 @@ module ListRepositories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List linked repositories with detail data.\n"]
+[@@ocaml.doc "List linked repositories with detail data."]
 
 module ListRepositorySyncDefinitions : sig
   val error_to_string :
@@ -2583,7 +2512,7 @@ module ListRepositorySyncDefinitions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List repository sync definitions with detail data.\n"]
+[@@ocaml.doc "List repository sync definitions with detail data."]
 
 module ListServiceInstanceOutputs : sig
   val error_to_string :
@@ -2620,7 +2549,7 @@ module ListServiceInstanceOutputs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get a list service of instance Infrastructure as Code (IaC) outputs.\n"]
+[@@ocaml.doc "Get a list service of instance Infrastructure as Code (IaC) outputs."]
 
 module ListServiceInstanceProvisionedResources : sig
   val error_to_string :
@@ -2657,7 +2586,7 @@ module ListServiceInstanceProvisionedResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List provisioned resources for a service instance with details.\n"]
+[@@ocaml.doc "List provisioned resources for a service instance with details."]
 
 module ListServiceInstances : sig
   val error_to_string :
@@ -2696,7 +2625,7 @@ module ListServiceInstances : sig
 end
 [@@ocaml.doc
   "List service instances with summary data. This action lists service instances of all services \
-   in the Amazon Web Services account.\n"]
+   in the Amazon Web Services account."]
 
 module ListServicePipelineOutputs : sig
   val error_to_string :
@@ -2733,7 +2662,7 @@ module ListServicePipelineOutputs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get a list of service pipeline Infrastructure as Code (IaC) outputs.\n"]
+[@@ocaml.doc "Get a list of service pipeline Infrastructure as Code (IaC) outputs."]
 
 module ListServicePipelineProvisionedResources : sig
   val error_to_string :
@@ -2770,7 +2699,7 @@ module ListServicePipelineProvisionedResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List provisioned resources for a service and pipeline with details.\n"]
+[@@ocaml.doc "List provisioned resources for a service and pipeline with details."]
 
 module ListServiceTemplateVersions : sig
   val error_to_string :
@@ -2807,7 +2736,7 @@ module ListServiceTemplateVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List major or minor versions of a service template with detail data.\n"]
+[@@ocaml.doc "List major or minor versions of a service template with detail data."]
 
 module ListServiceTemplates : sig
   val error_to_string :
@@ -2841,7 +2770,7 @@ module ListServiceTemplates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List service templates with detail data.\n"]
+[@@ocaml.doc "List service templates with detail data."]
 
 module ListServices : sig
   val error_to_string :
@@ -2875,7 +2804,7 @@ module ListServices : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List services with summaries of detail data.\n"]
+[@@ocaml.doc "List services with summaries of detail data."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2913,9 +2842,9 @@ module ListTagsForResource : sig
     result
 end
 [@@ocaml.doc
-  "List tags for a resource. For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/resources.html}Proton resources and \
-   tagging} in the {i Proton User Guide}.\n"]
+  "List tags for a resource. For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+   tagging} in the {i Proton User Guide}."]
 
 module NotifyResourceDeploymentStatusChange : sig
   val error_to_string :
@@ -2961,10 +2890,9 @@ end
 [@@ocaml.doc
   "Notify Proton of status changes to a provisioned resource when you use self-managed \
    provisioning.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self}Self-managed \
-   provisioning} in the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html#ag-works-prov-methods-self \
+   }Self-managed provisioning} in the {i Proton User Guide}."]
 
 module RejectEnvironmentAccountConnection : sig
   val error_to_string :
@@ -3008,15 +2936,12 @@ end
   "In a management account, reject an environment account connection from another environment \
    account.\n\n\
   \ After you reject an environment account connection request, you {i can't} accept or use the \
-   rejected environment account connection.\n\
-  \ \n\
-  \  You {i can\226\128\153t} reject an environment account connection that's connected to an \
-   environment.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \   "]
+   rejected environment account connection.\n\n\
+  \ You {i can\226\128\153t} reject an environment account connection that's connected to an \
+   environment.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module TagResource : sig
   val error_to_string :
@@ -3059,10 +2984,9 @@ end
 [@@ocaml.doc
   "Tag a resource. A tag is a key-value pair of metadata that you associate with an Proton \
    resource.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/resources.html}Proton resources and \
-   tagging} in the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+   tagging} in the {i Proton User Guide}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -3105,10 +3029,9 @@ end
 [@@ocaml.doc
   "Remove a customer tag from a resource. A tag is a key-value pair of metadata associated with an \
    Proton resource.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/resources.html}Proton resources and \
-   tagging} in the {i Proton User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/resources.html }Proton resources and \
+   tagging} in the {i Proton User Guide}."]
 
 module UpdateAccountSettings : sig
   val error_to_string :
@@ -3146,7 +3069,7 @@ module UpdateAccountSettings : sig
     result
 end
 [@@ocaml.doc
-  "Update Proton settings that are used for multiple services in the Amazon Web Services account.\n"]
+  "Update Proton settings that are used for multiple services in the Amazon Web Services account."]
 
 module UpdateComponent : sig
   val error_to_string :
@@ -3191,15 +3114,13 @@ module UpdateComponent : sig
 end
 [@@ocaml.doc
   "Update a component.\n\n\
-  \ There are a few modes for updating a component. The [deploymentType] field defines the mode.\n\
-  \ \n\
-  \   You can't update a component while its deployment status, or the deployment status of a \
-   service instance attached to it, is [IN_PROGRESS].\n\
-  \   \n\
-  \     For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \     "]
+  \ There are a few modes for updating a component. The \
+   {!Types.type-update_component_input.deployment_type} field defines the mode.\n\n\
+  \  You can't update a component while its deployment status, or the deployment status of a \
+   service instance attached to it, is [IN_PROGRESS].\n\n\
+  \  For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module UpdateEnvironment : sig
   val error_to_string :
@@ -3242,61 +3163,45 @@ end
 [@@ocaml.doc
   "Update an environment.\n\n\
   \ If the environment is associated with an environment account connection, {i don't} update or \
-   include the [protonServiceRoleArn] and [provisioningRepository] parameter to update or connect \
-   to an environment account connection.\n\
-  \ \n\
-  \  You can only update to a new environment account connection if that connection was created in \
+   include the {!Types.type-update_environment_input.proton_service_role_arn} and \
+   {!Types.type-update_environment_input.provisioning_repository} parameter to update or connect \
+   to an environment account connection.\n\n\
+  \ You can only update to a new environment account connection if that connection was created in \
    the same environment account that the current environment account connection was created in. \
-   The account connection must also be associated with the current environment.\n\
-  \  \n\
-  \   If the environment {i isn't} associated with an environment account connection, {i don't} \
-   update or include the [environmentAccountConnectionId] parameter. You {i can't} update or \
-   connect the environment to an environment account connection if it {i isn't} already associated \
-   with an environment connection.\n\
-  \   \n\
-  \    You can update either the [environmentAccountConnectionId] or [protonServiceRoleArn] \
-   parameter and value. You can\226\128\153t update both.\n\
-  \    \n\
-  \     If the environment was configured for Amazon Web Services-managed provisioning, omit the \
-   [provisioningRepository] parameter.\n\
-  \     \n\
-  \      If the environment was configured for self-managed provisioning, specify the \
-   [provisioningRepository] parameter and omit the [protonServiceRoleArn] and \
-   [environmentAccountConnectionId] parameters.\n\
-  \      \n\
-  \       For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html}Environments} and \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html}Provisioning \
-   methods} in the {i Proton User Guide}.\n\
-  \       \n\
-  \        There are four modes for updating an environment. The [deploymentType] field defines \
-   the mode.\n\
-  \        \n\
-  \             [NONE] \n\
-  \            \n\
-  \             In this mode, a deployment {i doesn't} occur. Only the requested metadata \
-   parameters are updated.\n\
-  \             \n\
-  \                  [CURRENT_VERSION] \n\
-  \                 \n\
-  \                  In this mode, the environment is deployed and updated with the new spec that \
-   you provide. Only requested parameters are updated. {i Don\226\128\153t} include minor or major \
-   version parameters when you use this [deployment-type].\n\
-  \                  \n\
-  \                       [MINOR_VERSION] \n\
-  \                      \n\
-  \                       In this mode, the environment is deployed and updated with the \
-   published, recommended (latest) minor version of the current major version in use, by default. \
-   You can also specify a different minor version of the current major version in use.\n\
-  \                       \n\
-  \                            [MAJOR_VERSION] \n\
-  \                           \n\
-  \                            In this mode, the environment is deployed and updated with the \
-   published, recommended (latest) major and minor version of the current template, by default. \
-   You can also specify a different major version that's higher than the major version in use and \
-   a minor version.\n\
-  \                            \n\
-  \                              "]
+   The account connection must also be associated with the current environment.\n\n\
+  \ If the environment {i isn't} associated with an environment account connection, {i don't} \
+   update or include the {!Types.type-update_environment_input.environment_account_connection_id} \
+   parameter. You {i can't} update or connect the environment to an environment account connection \
+   if it {i isn't} already associated with an environment connection.\n\n\
+  \ You can update either the \
+   {!Types.type-update_environment_input.environment_account_connection_id} or \
+   {!Types.type-update_environment_input.proton_service_role_arn} parameter and value. You \
+   can\226\128\153t update both.\n\n\
+  \ If the environment was configured for Amazon Web Services-managed provisioning, omit the \
+   {!Types.type-update_environment_input.provisioning_repository} parameter.\n\n\
+  \ If the environment was configured for self-managed provisioning, specify the \
+   {!Types.type-update_environment_input.provisioning_repository} parameter and omit the \
+   {!Types.type-update_environment_input.proton_service_role_arn} and \
+   {!Types.type-update_environment_input.environment_account_connection_id} parameters.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-environments.html }Environments} and {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-works-prov-methods.html }Provisioning \
+   methods} in the {i Proton User Guide}.\n\n\
+  \ There are four modes for updating an environment. The \
+   {!Types.type-update_environment_input.deployment_type} field defines the mode.\n\n\
+  \ \n\
+   {ul {- [NONE] \n\n\
+  \ In this mode, a deployment {i doesn't} occur. Only the requested metadata parameters are \
+   updated.} {- [CURRENT_VERSION] \n\n\
+  \ In this mode, the environment is deployed and updated with the new spec that you provide. Only \
+   requested parameters are updated. {i Don\226\128\153t} include minor or major version \
+   parameters when you use this [deployment-type].} {- [MINOR_VERSION] \n\n\
+  \ In this mode, the environment is deployed and updated with the published, recommended (latest) \
+   minor version of the current major version in use, by default. You can also specify a different \
+   minor version of the current major version in use.} {- [MAJOR_VERSION] \n\n\
+  \ In this mode, the environment is deployed and updated with the published, recommended (latest) \
+   major and minor version of the current template, by default. You can also specify a different \
+   major version that's higher than the major version in use and a minor version.}}"]
 
 module UpdateEnvironmentAccountConnection : sig
   val error_to_string :
@@ -3338,10 +3243,9 @@ module UpdateEnvironmentAccountConnection : sig
 end
 [@@ocaml.doc
   "In an environment account, update an environment account connection to use a new IAM role.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html}Environment \
-   account connections} in the {i Proton User guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-env-account-connections.html \
+   }Environment account connections} in the {i Proton User guide}."]
 
 module UpdateEnvironmentTemplate : sig
   val error_to_string :
@@ -3381,7 +3285,7 @@ module UpdateEnvironmentTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update an environment template.\n"]
+[@@ocaml.doc "Update an environment template."]
 
 module UpdateEnvironmentTemplateVersion : sig
   val error_to_string :
@@ -3421,7 +3325,7 @@ module UpdateEnvironmentTemplateVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a major or minor version of an environment template.\n"]
+[@@ocaml.doc "Update a major or minor version of an environment template."]
 
 module UpdateService : sig
   val error_to_string :
@@ -3467,20 +3371,14 @@ end
 [@@ocaml.doc
   "Edit a service description or use a spec to add and delete service instances.\n\n\
   \  Existing service instances and the service pipeline {i can't} be edited using this API. They \
-   can only be deleted.\n\
-  \  \n\
-  \    Use the [description] parameter to modify the description.\n\
-  \    \n\
-  \     Edit the [spec] parameter to add or delete instances.\n\
-  \     \n\
-  \       You can't delete a service instance (remove it from the spec) if it has an attached \
-   component.\n\
-  \       \n\
-  \        For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \        \n\
-  \         "]
+   can only be deleted.\n\n\
+  \  Use the {!Types.type-update_service_input.description} parameter to modify the description.\n\n\
+  \ Edit the {!Types.type-update_service_input.spec} parameter to add or delete instances.\n\n\
+  \  You can't delete a service instance (remove it from the spec) if it has an attached \
+   component.\n\n\
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module UpdateServiceInstance : sig
   val error_to_string :
@@ -3522,17 +3420,13 @@ module UpdateServiceInstance : sig
 end
 [@@ocaml.doc
   "Update a service instance.\n\n\
-  \ There are a few modes for updating a service instance. The [deploymentType] field defines the \
-   mode.\n\
-  \ \n\
-  \   You can't update a service instance while its deployment status, or the deployment status of \
-   a component attached to it, is [IN_PROGRESS].\n\
-  \   \n\
-  \    For more information about components, see \
-   {{:https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html}Proton components} in \
-   the {i Proton User Guide}.\n\
-  \    \n\
-  \     "]
+  \ There are a few modes for updating a service instance. The \
+   {!Types.type-update_service_instance_input.deployment_type} field defines the mode.\n\n\
+  \  You can't update a service instance while its deployment status, or the deployment status of \
+   a component attached to it, is [IN_PROGRESS].\n\n\
+  \ For more information about components, see {{: \
+   https://docs.aws.amazon.com/proton/latest/userguide/ag-components.html }Proton components} in \
+   the {i Proton User Guide}."]
 
 module UpdateServicePipeline : sig
   val error_to_string :
@@ -3574,34 +3468,21 @@ module UpdateServicePipeline : sig
 end
 [@@ocaml.doc
   "Update the service pipeline.\n\n\
-  \ There are four modes for updating a service pipeline. The [deploymentType] field defines the \
-   mode.\n\
+  \ There are four modes for updating a service pipeline. The \
+   {!Types.type-update_service_pipeline_input.deployment_type} field defines the mode.\n\n\
   \ \n\
-  \      [NONE] \n\
-  \     \n\
-  \      In this mode, a deployment {i doesn't} occur. Only the requested metadata parameters are \
-   updated.\n\
-  \      \n\
-  \           [CURRENT_VERSION] \n\
-  \          \n\
-  \           In this mode, the service pipeline is deployed and updated with the new spec that \
-   you provide. Only requested parameters are updated. {i Don\226\128\153t} include major or minor \
-   version parameters when you use this [deployment-type].\n\
-  \           \n\
-  \                [MINOR_VERSION] \n\
-  \               \n\
-  \                In this mode, the service pipeline is deployed and updated with the published, \
-   recommended (latest) minor version of the current major version in use, by default. You can \
-   specify a different minor version of the current major version in use.\n\
-  \                \n\
-  \                     [MAJOR_VERSION] \n\
-  \                    \n\
-  \                     In this mode, the service pipeline is deployed and updated with the \
-   published, recommended (latest) major and minor version of the current template by default. You \
-   can specify a different major version that's higher than the major version in use and a minor \
-   version.\n\
-  \                     \n\
-  \                       "]
+   {ul {- [NONE] \n\n\
+  \ In this mode, a deployment {i doesn't} occur. Only the requested metadata parameters are \
+   updated.} {- [CURRENT_VERSION] \n\n\
+  \ In this mode, the service pipeline is deployed and updated with the new spec that you provide. \
+   Only requested parameters are updated. {i Don\226\128\153t} include major or minor version \
+   parameters when you use this [deployment-type].} {- [MINOR_VERSION] \n\n\
+  \ In this mode, the service pipeline is deployed and updated with the published, recommended \
+   (latest) minor version of the current major version in use, by default. You can specify a \
+   different minor version of the current major version in use.} {- [MAJOR_VERSION] \n\n\
+  \ In this mode, the service pipeline is deployed and updated with the published, recommended \
+   (latest) major and minor version of the current template by default. You can specify a \
+   different major version that's higher than the major version in use and a minor version.}}"]
 
 module UpdateServiceSyncBlocker : sig
   val error_to_string :
@@ -3641,7 +3522,7 @@ module UpdateServiceSyncBlocker : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the service sync blocker by resolving it.\n"]
+[@@ocaml.doc "Update the service sync blocker by resolving it."]
 
 module UpdateServiceSyncConfig : sig
   val error_to_string :
@@ -3681,7 +3562,7 @@ module UpdateServiceSyncConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the Proton Ops config file.\n"]
+[@@ocaml.doc "Update the Proton Ops config file."]
 
 module UpdateServiceTemplate : sig
   val error_to_string :
@@ -3721,7 +3602,7 @@ module UpdateServiceTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a service template.\n"]
+[@@ocaml.doc "Update a service template."]
 
 module UpdateServiceTemplateVersion : sig
   val error_to_string :
@@ -3761,7 +3642,7 @@ module UpdateServiceTemplateVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a major or minor version of a service template.\n"]
+[@@ocaml.doc "Update a major or minor version of a service template."]
 
 module UpdateTemplateSyncConfig : sig
   val error_to_string :
@@ -3802,7 +3683,8 @@ module UpdateTemplateSyncConfig : sig
     result
 end
 [@@ocaml.doc
-  "Update template sync configuration parameters, except for the [templateName] and \
-   [templateType]. Repository details (branch, name, and provider) should be of a linked \
-   repository. A linked repository is a repository that has been registered with Proton. For more \
-   information, see [CreateRepository].\n"]
+  "Update template sync configuration parameters, except for the \
+   {!Types.type-update_template_sync_config_input.template_name} and \
+   {!Types.type-update_template_sync_config_input.template_type}. Repository details (branch, \
+   name, and provider) should be of a linked repository. A linked repository is a repository that \
+   has been registered with Proton. For more information, see {!module-CreateRepository}."]

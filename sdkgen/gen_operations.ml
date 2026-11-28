@@ -45,12 +45,17 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
 let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~structure_shapes
     ~alias_context ?(no_open = false)
     ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t) oc =
+  let docs =
+    Codegen.Docs.make_env ~scope:In_operations
+      ~operation_names:(Base.List.map operation_shapes ~f:(fun (name, _, _) -> name))
+      structure_shapes
+  in
   if Trait.hasTrait service.traits (function Trait.AwsProtocolAwsQueryTrait -> true | _ -> false)
   then (
     let opens = if no_open then [] else [ Codegen.Ppx_util.sigi_open [ "Types" ] ] in
     try
       let sign =
-        Codegen.AwsProtocolQuery.Operations.generate_mli ~name ~service ~operation_shapes
+        Codegen.AwsProtocolQuery.Operations.generate_mli ~docs ~name ~service ~operation_shapes
           ~alias_context ~namespace_resolver ()
       in
       Ppxlib.Pprintast.signature oc (opens @ sign)
@@ -66,7 +71,7 @@ let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes 
     let opens = if no_open then [] else [ Codegen.Ppx_util.sigi_open [ "Types" ] ] in
     try
       let sign =
-        Codegen.AwsProtocolJson.Operations.generate_mli ~name ~operation_shapes ~alias_context
+        Codegen.AwsProtocolJson.Operations.generate_mli ~docs ~name ~operation_shapes ~alias_context
           ~namespace_resolver ()
       in
       Ppxlib.Pprintast.signature oc (opens @ sign)
