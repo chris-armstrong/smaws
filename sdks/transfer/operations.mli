@@ -1,1364 +1,5 @@
 open Types
 
-module CreateAgreement : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_agreement_request ->
-    ( create_agreement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_agreement_request ->
-    ( create_agreement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates an agreement. An agreement is a bilateral trading partner agreement, or partnership, \
-   between an Transfer Family server and an AS2 process. The agreement defines the file and \
-   message transfer relationship between the server and the AS2 process. To define an agreement, \
-   Transfer Family combines a server, local profile, partner profile, certificate, and other \
-   attributes.\n\n\
-  \ The partner is identified with the {!Types.type-create_agreement_request.partner_profile_id}, \
-   and the AS2 process is identified with the \
-   {!Types.type-create_agreement_request.local_profile_id}.\n\n\
-  \  Specify {i either} {!Types.type-create_agreement_request.base_directory} or \
-   {!Types.type-create_agreement_request.custom_directories}, but not both. Specifying both causes \
-   the command to fail."]
-
-module CreateConnector : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_connector_request ->
-    ( create_connector_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_connector_request ->
-    ( create_connector_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates the connector, which captures the parameters for a connection for the AS2 or SFTP \
-   protocol. For AS2, the connector is required for sending files to an externally hosted AS2 \
-   server. For SFTP, the connector is required when sending files to an SFTP server or receiving \
-   files from an SFTP server. For more details about connectors, see {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/configure-as2-connector.html }Configure \
-   AS2 connectors} and {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/configure-sftp-connector.html }Create \
-   SFTP connectors}.\n\n\
-  \  You must specify exactly one configuration object: either for AS2 \
-   ({!Types.type-create_connector_request.as2_config}) or SFTP \
-   ({!Types.type-create_connector_request.sftp_config})."]
-
-module CreateProfile : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_profile_request ->
-    ( create_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_profile_request ->
-    ( create_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Creates the local or partner profile to use for AS2 transfers."]
-
-module CreateServer : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_server_request ->
-    ( create_server_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_server_request ->
-    ( create_server_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Instantiates an auto-scaling virtual server based on the selected file transfer protocol in \
-   Amazon Web Services. When you make updates to your file transfer protocol-enabled server or \
-   when you work with users, use the service-generated \
-   {!Types.type-create_server_response.server_id} property that is assigned to the newly created \
-   server."]
-
-module CreateUser : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_user_request ->
-    ( create_user_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_user_request ->
-    ( create_user_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates a user and associates them with an existing file transfer protocol-enabled server. You \
-   can only create and associate users with servers that have the \
-   {!Types.type-identity_provider_type} set to [SERVICE_MANAGED]. Using parameters for \
-   {!module-CreateUser}, you can specify the user name, set the home directory, store the user's \
-   public key, and assign the user's Identity and Access Management (IAM) role. You can also \
-   optionally add a session policy, and assign metadata with tags that can be used to group and \
-   search for users."]
-
-module CreateWebApp : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_web_app_request ->
-    ( create_web_app_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_web_app_request ->
-    ( create_web_app_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates a web app based on specified parameters, and returns the ID for the new web app. You \
-   can configure the web app to be publicly accessible or hosted within a VPC.\n\n\
-  \ For more information about using VPC endpoints with Transfer Family, see {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
-   Transfer Family web app in a VPC}."]
-
-module CreateWorkflow : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceExistsException of resource_exists_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_workflow_request ->
-    ( create_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_workflow_request ->
-    ( create_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceExistsException of resource_exists_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Allows you to create a workflow with specified steps and step details the workflow invokes \
-   after file transfer completes. After creating a workflow, you can associate the workflow \
-   created with any transfer servers by specifying the [workflow-details] field in \
-   {!module-CreateServer} and {!module-UpdateServer} operations."]
-
-module DeleteAgreement : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_agreement_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_agreement_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Delete the agreement that's specified in the provided \
-   {!Types.type-delete_agreement_request.agreement_id}."]
-
-module DeleteCertificate : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_certificate_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the certificate that's specified in the \
-   {!Types.type-delete_certificate_request.certificate_id} parameter."]
-
-module DeleteConnector : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_connector_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_connector_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the connector that's specified in the provided \
-   {!Types.type-delete_connector_request.connector_id}."]
-
-module DeleteProfile : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_profile_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the profile that's specified in the {!Types.type-delete_profile_request.profile_id} \
-   parameter."]
-
-module DeleteServer : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_server_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_server_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the file transfer protocol-enabled server that you specify.\n\n\
-  \ No response returns from this operation."]
-
-module DeleteUser : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_user_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the user belonging to a file transfer protocol-enabled server you specify.\n\n\
-  \ No response returns from this operation.\n\n\
-  \  When you delete a user from a server, the user's information is lost."]
-
-module DeleteWebApp : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes the specified web app."]
-
-module DeleteWebAppCustomization : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_customization_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_web_app_customization_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the [WebAppCustomization] object that corresponds to the web app ID specified."]
-
-module DeleteWorkflow : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workflow_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_workflow_request ->
-    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes the specified workflow."]
-
-module DescribeAgreement : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_agreement_request ->
-    ( describe_agreement_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_agreement_request ->
-    ( describe_agreement_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the agreement that's identified by the \
-   {!Types.type-describe_agreement_request.agreement_id}."]
-
-module DescribeCertificate : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_certificate_request ->
-    ( describe_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_certificate_request ->
-    ( describe_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the certificate that's identified by the \
-   {!Types.type-describe_certificate_request.certificate_id}.\n\n\
-  \  Transfer Family automatically publishes a Amazon CloudWatch metric called [DaysUntilExpiry] \
-   for imported certificates. This metric tracks the number of days until the certificate expires \
-   based on the [InactiveDate]. The metric is available in the [AWS/Transfer] namespace and \
-   includes the {!Types.type-describe_certificate_request.certificate_id} as a dimension."]
-
-module DescribeConnector : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_connector_request ->
-    ( describe_connector_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_connector_request ->
-    ( describe_connector_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Describes the connector that's identified by the [ConnectorId.]"]
-
-module DescribeProfile : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_profile_request ->
-    ( describe_profile_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_profile_request ->
-    ( describe_profile_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns the details of the profile that's specified by the \
-   {!Types.type-describe_profile_request.profile_id}."]
-
-module DescribeServer : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_server_request ->
-    ( describe_server_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_server_request ->
-    ( describe_server_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes a file transfer protocol-enabled server that you specify by passing the \
-   {!Types.type-describe_server_request.server_id} parameter.\n\n\
-  \ The response contains a description of a server's properties. When you set \
-   {!Types.type-endpoint_type} to VPC, the response will contain the \
-   {!Types.type-endpoint_details}."]
-
-module DescribeUser : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_user_request ->
-    ( describe_user_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_user_request ->
-    ( describe_user_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the user assigned to the specific file transfer protocol-enabled server, as \
-   identified by its {!Types.type-describe_user_request.server_id} property.\n\n\
-  \ The response from this call returns the properties of the user associated with the \
-   {!Types.type-describe_user_request.server_id} value that was specified."]
-
-module DescribeWebApp : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_web_app_request ->
-    ( describe_web_app_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_web_app_request ->
-    ( describe_web_app_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the web app that's identified by {!Types.type-describe_web_app_request.web_app_id}. \
-   The response includes endpoint configuration details such as whether the web app is publicly \
-   accessible or VPC hosted.\n\n\
-  \ For more information about using VPC endpoints with Transfer Family, see {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
-   Transfer Family web app in a VPC}."]
-
-module DescribeWebAppCustomization : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_web_app_customization_request ->
-    ( describe_web_app_customization_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_web_app_customization_request ->
-    ( describe_web_app_customization_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Describes the web app customization object that's identified by \
-   {!Types.type-describe_web_app_customization_request.web_app_id}."]
-
-module DescribeWorkflow : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    describe_workflow_request ->
-    ( describe_workflow_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    describe_workflow_request ->
-    ( describe_workflow_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Describes the specified workflow."]
-
-module ImportCertificate : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    import_certificate_request ->
-    ( import_certificate_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    import_certificate_request ->
-    ( import_certificate_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Imports the signing and encryption certificates that you need to create local (AS2) profiles \
-   and partner profiles.\n\n\
-  \ You can import both the certificate and its chain in the \
-   {!Types.type-import_certificate_request.certificate} parameter.\n\n\
-  \ After importing a certificate, Transfer Family automatically creates a Amazon CloudWatch \
-   metric called [DaysUntilExpiry] that tracks the number of days until the certificate expires. \
-   The metric is based on the {!Types.type-import_certificate_request.inactive_date} parameter and \
-   is published daily in the [AWS/Transfer] namespace.\n\n\
-  \  It can take up to a full day after importing a certificate for Transfer Family to emit the \
-   [DaysUntilExpiry] metric to your account.\n\n\
-  \   If you use the {!Types.type-import_certificate_request.certificate} parameter to upload both \
-   the certificate and its chain, don't use the \
-   {!Types.type-import_certificate_request.certificate_chain} parameter.\n\n\
-  \   {b CloudWatch monitoring} \n\n\
-  \ The [DaysUntilExpiry] metric includes the following specifications:\n\n\
-  \ \n\
-   {ul {- {b Units:} Count (days)} {- {b Dimensions:} \
-   {!Types.type-import_certificate_response.certificate_id} (always present), \
-   {!Types.type-import_certificate_request.description} (if provided during certificate import)} \
-   {- {b Statistics:} Minimum, Maximum, Average} {- {b Frequency:} Published daily}}"]
-
-module ListAgreements : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_agreements_request ->
-    ( list_agreements_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_agreements_request ->
-    ( list_agreements_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns a list of the agreements for the server that's identified by the \
-   {!Types.type-list_agreements_request.server_id} that you supply. If you want to limit the \
-   results to a certain number, supply a value for the \
-   {!Types.type-list_agreements_request.max_results} parameter. If you ran the command previously \
-   and received a value for {!Types.type-list_agreements_request.next_token}, you can supply that \
-   value to continue listing agreements from where you left off."]
-
-module ListCertificates : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_certificates_request ->
-    ( list_certificates_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_certificates_request ->
-    ( list_certificates_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns a list of the current certificates that have been imported into Transfer Family. If you \
-   want to limit the results to a certain number, supply a value for the \
-   {!Types.type-list_certificates_request.max_results} parameter. If you ran the command \
-   previously and received a value for the {!Types.type-list_certificates_request.next_token} \
-   parameter, you can supply that value to continue listing certificates from where you left off."]
-
-module ListConnectors : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_connectors_request ->
-    ( list_connectors_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_connectors_request ->
-    ( list_connectors_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Lists the connectors for the specified Region."]
-
-module ListProfiles : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_profiles_request ->
-    ( list_profiles_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_profiles_request ->
-    ( list_profiles_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns a list of the profiles for your system. If you want to limit the results to a certain \
-   number, supply a value for the {!Types.type-list_profiles_request.max_results} parameter. If \
-   you ran the command previously and received a value for \
-   {!Types.type-list_profiles_request.next_token}, you can supply that value to continue listing \
-   profiles from where you left off."]
-
-module ListServers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_servers_request ->
-    ( list_servers_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_servers_request ->
-    ( list_servers_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists the file transfer protocol-enabled servers that are associated with your Amazon Web \
-   Services account."]
-
-module ListUsers : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_users_request ->
-    ( list_users_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_users_request ->
-    ( list_users_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists the users for a file transfer protocol-enabled server that you specify by passing the \
-   {!Types.type-list_users_request.server_id} parameter."]
-
-module ListWebApps : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_web_apps_request ->
-    ( list_web_apps_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_web_apps_request ->
-    ( list_web_apps_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists all web apps associated with your Amazon Web Services account for your current region. \
-   The response includes the endpoint type for each web app, showing whether it is publicly \
-   accessible or VPC hosted.\n\n\
-  \ For more information about using VPC endpoints with Transfer Family, see {{: \
-   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
-   Transfer Family web app in a VPC}."]
-
-module ListWorkflows : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServiceError of internal_service_error
-    | `InvalidNextTokenException of invalid_next_token_exception
-    | `InvalidRequestException of invalid_request_exception
-    | `ServiceUnavailableException of service_unavailable_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_workflows_request ->
-    ( list_workflows_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ServiceUnavailableException of service_unavailable_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_workflows_request ->
-    ( list_workflows_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServiceError of internal_service_error
-      | `InvalidNextTokenException of invalid_next_token_exception
-      | `InvalidRequestException of invalid_request_exception
-      | `ServiceUnavailableException of service_unavailable_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists all workflows associated with your Amazon Web Services account for your current region."]
-
 module CreateAccess : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2528,6 +1169,214 @@ end
   "Allows you to update parameters for the access specified in the [ServerID] and [ExternalID] \
    parameters."]
 
+module UpdateHostKey : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_host_key_request ->
+    ( update_host_key_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_host_key_request ->
+    ( update_host_key_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Updates the description for the host key that's specified by the \
+   {!Types.type-update_host_key_request.server_id} and \
+   {!Types.type-update_host_key_request.host_key_id} parameters."]
+
+[@@@ocaml.text "{2:resource-agreement Agreement}"]
+
+module CreateAgreement : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_agreement_request ->
+    ( create_agreement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_agreement_request ->
+    ( create_agreement_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates an agreement. An agreement is a bilateral trading partner agreement, or partnership, \
+   between an Transfer Family server and an AS2 process. The agreement defines the file and \
+   message transfer relationship between the server and the AS2 process. To define an agreement, \
+   Transfer Family combines a server, local profile, partner profile, certificate, and other \
+   attributes.\n\n\
+  \ The partner is identified with the {!Types.type-create_agreement_request.partner_profile_id}, \
+   and the AS2 process is identified with the \
+   {!Types.type-create_agreement_request.local_profile_id}.\n\n\
+  \  Specify {i either} {!Types.type-create_agreement_request.base_directory} or \
+   {!Types.type-create_agreement_request.custom_directories}, but not both. Specifying both causes \
+   the command to fail."]
+
+module DeleteAgreement : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_agreement_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_agreement_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Delete the agreement that's specified in the provided \
+   {!Types.type-delete_agreement_request.agreement_id}."]
+
+module DescribeAgreement : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_agreement_request ->
+    ( describe_agreement_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_agreement_request ->
+    ( describe_agreement_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the agreement that's identified by the \
+   {!Types.type-describe_agreement_request.agreement_id}."]
+
+module ListAgreements : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_agreements_request ->
+    ( list_agreements_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_agreements_request ->
+    ( list_agreements_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns a list of the agreements for the server that's identified by the \
+   {!Types.type-list_agreements_request.server_id} that you supply. If you want to limit the \
+   results to a certain number, supply a value for the \
+   {!Types.type-list_agreements_request.max_results} parameter. If you ran the command previously \
+   and received a value for {!Types.type-list_agreements_request.next_token}, you can supply that \
+   value to continue listing agreements from where you left off."]
+
 module UpdateAgreement : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2578,6 +1427,180 @@ end
    is no longer used. Similarly, if you change from custom directories to a base directory, the \
    custom directories are no longer used."]
 
+[@@@ocaml.text "{2:resource-certificate Certificate}"]
+
+module DeleteCertificate : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_certificate_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_certificate_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the certificate that's specified in the \
+   {!Types.type-delete_certificate_request.certificate_id} parameter."]
+
+module DescribeCertificate : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificate_request ->
+    ( describe_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_certificate_request ->
+    ( describe_certificate_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the certificate that's identified by the \
+   {!Types.type-describe_certificate_request.certificate_id}.\n\n\
+  \  Transfer Family automatically publishes a Amazon CloudWatch metric called [DaysUntilExpiry] \
+   for imported certificates. This metric tracks the number of days until the certificate expires \
+   based on the [InactiveDate]. The metric is available in the [AWS/Transfer] namespace and \
+   includes the {!Types.type-describe_certificate_request.certificate_id} as a dimension."]
+
+module ImportCertificate : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    import_certificate_request ->
+    ( import_certificate_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    import_certificate_request ->
+    ( import_certificate_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Imports the signing and encryption certificates that you need to create local (AS2) profiles \
+   and partner profiles.\n\n\
+  \ You can import both the certificate and its chain in the \
+   {!Types.type-import_certificate_request.certificate} parameter.\n\n\
+  \ After importing a certificate, Transfer Family automatically creates a Amazon CloudWatch \
+   metric called [DaysUntilExpiry] that tracks the number of days until the certificate expires. \
+   The metric is based on the {!Types.type-import_certificate_request.inactive_date} parameter and \
+   is published daily in the [AWS/Transfer] namespace.\n\n\
+  \  It can take up to a full day after importing a certificate for Transfer Family to emit the \
+   [DaysUntilExpiry] metric to your account.\n\n\
+  \   If you use the {!Types.type-import_certificate_request.certificate} parameter to upload both \
+   the certificate and its chain, don't use the \
+   {!Types.type-import_certificate_request.certificate_chain} parameter.\n\n\
+  \   {b CloudWatch monitoring} \n\n\
+  \ The [DaysUntilExpiry] metric includes the following specifications:\n\n\
+  \ \n\
+   {ul {- {b Units:} Count (days)} {- {b Dimensions:} \
+   {!Types.type-import_certificate_response.certificate_id} (always present), \
+   {!Types.type-import_certificate_request.description} (if provided during certificate import)} \
+   {- {b Statistics:} Minimum, Maximum, Average} {- {b Frequency:} Published daily}}"]
+
+module ListCertificates : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificates_request ->
+    ( list_certificates_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_certificates_request ->
+    ( list_certificates_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns a list of the current certificates that have been imported into Transfer Family. If you \
+   want to limit the results to a certain number, supply a value for the \
+   {!Types.type-list_certificates_request.max_results} parameter. If you ran the command \
+   previously and received a value for the {!Types.type-list_certificates_request.next_token} \
+   parameter, you can supply that value to continue listing certificates from where you left off."]
+
 module UpdateCertificate : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2614,6 +1637,166 @@ module UpdateCertificate : sig
     result
 end
 [@@ocaml.doc "Updates the active and inactive dates for a certificate."]
+
+[@@@ocaml.text "{2:resource-connector Connector}"]
+
+module CreateConnector : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_connector_request ->
+    ( create_connector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_connector_request ->
+    ( create_connector_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates the connector, which captures the parameters for a connection for the AS2 or SFTP \
+   protocol. For AS2, the connector is required for sending files to an externally hosted AS2 \
+   server. For SFTP, the connector is required when sending files to an SFTP server or receiving \
+   files from an SFTP server. For more details about connectors, see {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/configure-as2-connector.html }Configure \
+   AS2 connectors} and {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/configure-sftp-connector.html }Create \
+   SFTP connectors}.\n\n\
+  \  You must specify exactly one configuration object: either for AS2 \
+   ({!Types.type-create_connector_request.as2_config}) or SFTP \
+   ({!Types.type-create_connector_request.sftp_config})."]
+
+module DeleteConnector : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_connector_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_connector_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the connector that's specified in the provided \
+   {!Types.type-delete_connector_request.connector_id}."]
+
+module DescribeConnector : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_connector_request ->
+    ( describe_connector_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_connector_request ->
+    ( describe_connector_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Describes the connector that's identified by the [ConnectorId.]"]
+
+module ListConnectors : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_connectors_request ->
+    ( list_connectors_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_connectors_request ->
+    ( list_connectors_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Lists the connectors for the specified Region."]
 
 module UpdateConnector : sig
   val error_to_string :
@@ -2658,7 +1841,9 @@ end
    {!Types.type-update_connector_request.connector_id} for the connector that you want to update, \
    along with the new values for the parameters to update."]
 
-module UpdateHostKey : sig
+[@@@ocaml.text "{2:resource-profile Profile}"]
+
+module CreateProfile : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
     | `InternalServiceError of internal_service_error
@@ -2670,8 +1855,8 @@ module UpdateHostKey : sig
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_host_key_request ->
-    ( update_host_key_response,
+    create_profile_request ->
+    ( create_profile_response,
       [> Smaws_Lib.Protocols.AwsJson.error
       | `InternalServiceError of internal_service_error
       | `InvalidRequestException of invalid_request_exception
@@ -2682,8 +1867,8 @@ module UpdateHostKey : sig
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_host_key_request ->
-    ( update_host_key_response Smaws_Lib.Response.t,
+    create_profile_request ->
+    ( create_profile_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error
       | `InternalServiceError of internal_service_error
       | `InvalidRequestException of invalid_request_exception
@@ -2693,10 +1878,121 @@ module UpdateHostKey : sig
       * Smaws_Lib.Response.metadata )
     result
 end
+[@@ocaml.doc "Creates the local or partner profile to use for AS2 transfers."]
+
+module DeleteProfile : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_profile_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_profile_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
 [@@ocaml.doc
-  "Updates the description for the host key that's specified by the \
-   {!Types.type-update_host_key_request.server_id} and \
-   {!Types.type-update_host_key_request.host_key_id} parameters."]
+  "Deletes the profile that's specified in the {!Types.type-delete_profile_request.profile_id} \
+   parameter."]
+
+module DescribeProfile : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_profile_request ->
+    ( describe_profile_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_profile_request ->
+    ( describe_profile_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns the details of the profile that's specified by the \
+   {!Types.type-describe_profile_request.profile_id}."]
+
+module ListProfiles : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_profiles_request ->
+    ( list_profiles_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_profiles_request ->
+    ( list_profiles_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns a list of the profiles for your system. If you want to limit the results to a certain \
+   number, supply a value for the {!Types.type-list_profiles_request.max_results} parameter. If \
+   you ran the command previously and received a value for \
+   {!Types.type-list_profiles_request.next_token}, you can supply that value to continue listing \
+   profiles from where you left off."]
 
 module UpdateProfile : sig
   val error_to_string :
@@ -2737,6 +2033,170 @@ end
   "Updates some of the parameters for an existing profile. Provide the \
    {!Types.type-update_profile_request.profile_id} for the profile that you want to update, along \
    with the new values for the parameters to update."]
+
+[@@@ocaml.text "{2:resource-server Server}"]
+
+module CreateServer : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_server_request ->
+    ( create_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_server_request ->
+    ( create_server_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Instantiates an auto-scaling virtual server based on the selected file transfer protocol in \
+   Amazon Web Services. When you make updates to your file transfer protocol-enabled server or \
+   when you work with users, use the service-generated \
+   {!Types.type-create_server_response.server_id} property that is assigned to the newly created \
+   server."]
+
+module DeleteServer : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_server_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_server_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the file transfer protocol-enabled server that you specify.\n\n\
+  \ No response returns from this operation."]
+
+module DescribeServer : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_server_request ->
+    ( describe_server_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_server_request ->
+    ( describe_server_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes a file transfer protocol-enabled server that you specify by passing the \
+   {!Types.type-describe_server_request.server_id} parameter.\n\n\
+  \ The response contains a description of a server's properties. When you set \
+   {!Types.type-endpoint_type} to VPC, the response will contain the \
+   {!Types.type-endpoint_details}."]
+
+module ListServers : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_servers_request ->
+    ( list_servers_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_servers_request ->
+    ( list_servers_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists the file transfer protocol-enabled servers that are associated with your Amazon Web \
+   Services account."]
 
 module UpdateServer : sig
   val error_to_string :
@@ -2787,6 +2247,166 @@ end
    created.\n\n\
   \ The {!module-UpdateServer} call returns the {!Types.type-update_server_request.server_id} of \
    the server you updated."]
+
+[@@@ocaml.text "{2:resource-user User}"]
+
+module CreateUser : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_user_request ->
+    ( create_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_user_request ->
+    ( create_user_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates a user and associates them with an existing file transfer protocol-enabled server. You \
+   can only create and associate users with servers that have the \
+   {!Types.type-identity_provider_type} set to [SERVICE_MANAGED]. Using parameters for \
+   {!module-CreateUser}, you can specify the user name, set the home directory, store the user's \
+   public key, and assign the user's Identity and Access Management (IAM) role. You can also \
+   optionally add a session policy, and assign metadata with tags that can be used to group and \
+   search for users."]
+
+module DeleteUser : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_user_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_user_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the user belonging to a file transfer protocol-enabled server you specify.\n\n\
+  \ No response returns from this operation.\n\n\
+  \  When you delete a user from a server, the user's information is lost."]
+
+module DescribeUser : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_user_request ->
+    ( describe_user_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_user_request ->
+    ( describe_user_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the user assigned to the specific file transfer protocol-enabled server, as \
+   identified by its {!Types.type-describe_user_request.server_id} property.\n\n\
+  \ The response from this call returns the properties of the user associated with the \
+   {!Types.type-describe_user_request.server_id} value that was specified."]
+
+module ListUsers : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_users_request ->
+    ( list_users_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists the users for a file transfer protocol-enabled server that you specify by passing the \
+   {!Types.type-list_users_request.server_id} parameter."]
 
 module UpdateUser : sig
   val error_to_string :
@@ -2841,6 +2461,294 @@ end
    --home-directory-type LOGICAL --home-directory-mappings \"\\[{\\\"Entry\\\":\\\"/\\\", \
    \\\"Target\\\":\\\"/test/admin-user\\\"}\\]\"]"]
 
+[@@@ocaml.text "{2:resource-webappcustomization WebAppCustomization}"]
+
+module DeleteWebAppCustomization : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_customization_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_customization_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the [WebAppCustomization] object that corresponds to the web app ID specified."]
+
+module DescribeWebAppCustomization : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_web_app_customization_request ->
+    ( describe_web_app_customization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_web_app_customization_request ->
+    ( describe_web_app_customization_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the web app customization object that's identified by \
+   {!Types.type-describe_web_app_customization_request.web_app_id}."]
+
+module UpdateWebAppCustomization : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_web_app_customization_request ->
+    ( update_web_app_customization_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_web_app_customization_request ->
+    ( update_web_app_customization_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Assigns new customization properties to a web app. You can modify the icon file, logo file, and \
+   title."]
+
+[@@@ocaml.text "{2:resource-webapp WebApp}"]
+
+module CreateWebApp : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_web_app_request ->
+    ( create_web_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_web_app_request ->
+    ( create_web_app_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates a web app based on specified parameters, and returns the ID for the new web app. You \
+   can configure the web app to be publicly accessible or hosted within a VPC.\n\n\
+  \ For more information about using VPC endpoints with Transfer Family, see {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
+   Transfer Family web app in a VPC}."]
+
+module DeleteWebApp : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_web_app_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes the specified web app."]
+
+module DescribeWebApp : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_web_app_request ->
+    ( describe_web_app_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_web_app_request ->
+    ( describe_web_app_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Describes the web app that's identified by {!Types.type-describe_web_app_request.web_app_id}. \
+   The response includes endpoint configuration details such as whether the web app is publicly \
+   accessible or VPC hosted.\n\n\
+  \ For more information about using VPC endpoints with Transfer Family, see {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
+   Transfer Family web app in a VPC}."]
+
+module ListWebApps : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_web_apps_request ->
+    ( list_web_apps_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_web_apps_request ->
+    ( list_web_apps_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists all web apps associated with your Amazon Web Services account for your current region. \
+   The response includes the endpoint type for each web app, showing whether it is publicly \
+   accessible or VPC hosted.\n\n\
+  \ For more information about using VPC endpoints with Transfer Family, see {{: \
+   https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
+   Transfer Family web app in a VPC}."]
+
 module UpdateWebApp : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2886,44 +2794,154 @@ end
    https://docs.aws.amazon.com/transfer/latest/userguide/create-webapp-in-vpc.html }Create a \
    Transfer Family web app in a VPC}."]
 
-module UpdateWebAppCustomization : sig
+[@@@ocaml.text "{2:resource-workflow Workflow}"]
+
+module CreateWorkflow : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
     | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
     | `InternalServiceError of internal_service_error
     | `InvalidRequestException of invalid_request_exception
-    | `ResourceNotFoundException of resource_not_found_exception
+    | `ResourceExistsException of resource_exists_exception
+    | `ServiceUnavailableException of service_unavailable_exception
     | `ThrottlingException of throttling_exception ] ->
     string
 
   val request :
     'http_type Smaws_Lib.Context.t ->
-    update_web_app_customization_request ->
-    ( update_web_app_customization_response,
+    create_workflow_request ->
+    ( create_workflow_response,
       [> Smaws_Lib.Protocols.AwsJson.error
       | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
       | `InternalServiceError of internal_service_error
       | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ServiceUnavailableException of service_unavailable_exception
       | `ThrottlingException of throttling_exception ] )
     result
 
   val request_with_metadata :
     'http_type Smaws_Lib.Context.t ->
-    update_web_app_customization_request ->
-    ( update_web_app_customization_response Smaws_Lib.Response.t,
+    create_workflow_request ->
+    ( create_workflow_response Smaws_Lib.Response.t,
       [> Smaws_Lib.Protocols.AwsJson.error
       | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
       | `InternalServiceError of internal_service_error
       | `InvalidRequestException of invalid_request_exception
-      | `ResourceNotFoundException of resource_not_found_exception
+      | `ResourceExistsException of resource_exists_exception
+      | `ServiceUnavailableException of service_unavailable_exception
       | `ThrottlingException of throttling_exception ]
       * Smaws_Lib.Response.metadata )
     result
 end
 [@@ocaml.doc
-  "Assigns new customization properties to a web app. You can modify the icon file, logo file, and \
-   title."]
+  "Allows you to create a workflow with specified steps and step details the workflow invokes \
+   after file transfer completes. After creating a workflow, you can associate the workflow \
+   created with any transfer servers by specifying the [workflow-details] field in \
+   {!module-CreateServer} and {!module-UpdateServer} operations."]
+
+module DeleteWorkflow : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workflow_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_workflow_request ->
+    ( Smaws_Lib.Smithy_api.Types.unit_ Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes the specified workflow."]
+
+module DescribeWorkflow : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidRequestException of invalid_request_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workflow_request ->
+    ( describe_workflow_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    describe_workflow_request ->
+    ( describe_workflow_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidRequestException of invalid_request_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Describes the specified workflow."]
+
+module ListWorkflows : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServiceError of internal_service_error
+    | `InvalidNextTokenException of invalid_next_token_exception
+    | `InvalidRequestException of invalid_request_exception
+    | `ServiceUnavailableException of service_unavailable_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_workflows_request ->
+    ( list_workflows_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_workflows_request ->
+    ( list_workflows_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServiceError of internal_service_error
+      | `InvalidNextTokenException of invalid_next_token_exception
+      | `InvalidRequestException of invalid_request_exception
+      | `ServiceUnavailableException of service_unavailable_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists all workflows associated with your Amazon Web Services account for your current region."]

@@ -38,7 +38,7 @@ let resolve_timestamp_format ?(member_traits : Trait.t list option = None)
 (*     | LongShape _ | DocumentShape | ListShape _ | FloatShape _ | DoubleShape _ | EnumShape _ *)
 (*     | UnitShape -> *)
 (*         true *)
-(*     | ResourceShape | OperationShape _ | ServiceShape _ -> false) *)
+(*     | ResourceShape _ | OperationShape _ | ServiceShape _ -> false) *)
 
 module Serialiser = struct
   let serialiser_func_str name = (name |> SafeNames.safeFunctionName) ^ "_to_yojson"
@@ -285,7 +285,7 @@ module Serialiser = struct
         in
         Some (exp_fun_untyped "tree" transformer)
     | OperationShape x -> None
-    | ResourceShape -> None
+    | ResourceShape _ -> None
 
   let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
@@ -643,7 +643,7 @@ module Deserialiser = struct
                      (Nolabel, exp_ident "path");
                    ])))
     | OperationShape x -> None
-    | ResourceShape -> None
+    | ResourceShape _ -> None
 
   let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =

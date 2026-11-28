@@ -1,5 +1,132 @@
 open Types
 
+module GetVersions : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `InternalServerException of internal_server_exception
+    | `ThrottlingException of throttling_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_versions_request ->
+    ( get_versions_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_versions_request ->
+    ( get_versions_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `InternalServerException of internal_server_exception
+      | `ThrottlingException of throttling_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Returns information about VCF versions, ESX versions and EC2 instance types provided by Amazon \
+   EVS. For each VCF version, the response also includes the default ESX version and provided EC2 \
+   instance types."]
+
+module ListTagsForResource : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_tags_for_resource_request ->
+    ( list_tags_for_resource_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Lists the tags for an Amazon EVS resource."]
+
+module TagResource : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `TagPolicyException of tag_policy_exception
+    | `TooManyTagsException of too_many_tags_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    tag_resource_request ->
+    ( tag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `TagPolicyException of tag_policy_exception
+      | `TooManyTagsException of too_many_tags_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    tag_resource_request ->
+    ( tag_resource_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `TagPolicyException of tag_policy_exception
+      | `TooManyTagsException of too_many_tags_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Associates the specified tags to an Amazon EVS resource with the specified \
+   {!Types.type-tag_resource_request.resource_arn}. If existing tags on a resource are not \
+   specified in the request parameters, they aren't changed. When a resource is deleted, the tags \
+   associated with that resource are also deleted. Tags that you create for Amazon EVS resources \
+   don't propagate to any other resources associated with the environment. For example, if you tag \
+   an environment with this operation, that tag doesn't automatically propagate to the VLAN \
+   subnets and hosts associated with the environment."]
+
+module UntagResource : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `TagPolicyException of tag_policy_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    untag_resource_request ->
+    ( untag_resource_response,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagPolicyException of tag_policy_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    untag_resource_request ->
+    ( untag_resource_response Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `TagPolicyException of tag_policy_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc "Deletes specified tags from an Amazon EVS resource."]
+
+[@@@ocaml.text "{2:resource-environment Environment}"]
+
 module AssociateEipToVlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -418,37 +545,6 @@ module GetEnvironment : sig
 end
 [@@ocaml.doc "Returns a description of the specified environment."]
 
-module GetVersions : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `InternalServerException of internal_server_exception
-    | `ThrottlingException of throttling_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_versions_request ->
-    ( get_versions_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_versions_request ->
-    ( get_versions_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `InternalServerException of internal_server_exception
-      | `ThrottlingException of throttling_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Returns information about VCF versions, ESX versions and EC2 instance types provided by Amazon \
-   EVS. For each VCF version, the response also includes the default ESX version and provided EC2 \
-   instance types."]
-
 module ListEnvironmentConnectors : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -558,31 +654,6 @@ end
   "Lists the Amazon EVS environments in your Amazon Web Services account in the specified Amazon \
    Web Services Region."]
 
-module ListTagsForResource : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_tags_for_resource_request ->
-    ( list_tags_for_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_tags_for_resource_request ->
-    ( list_tags_for_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Lists the tags for an Amazon EVS resource."]
-
 module ListVmEntitlements : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -613,75 +684,6 @@ end
   "Lists the Windows Server License entitlements for virtual machines in an Amazon EVS \
    environment. Returns existing entitlements for virtual machines associated with the specified \
    environment and connector."]
-
-module TagResource : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `TagPolicyException of tag_policy_exception
-    | `TooManyTagsException of too_many_tags_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    tag_resource_request ->
-    ( tag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    tag_resource_request ->
-    ( tag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `TagPolicyException of tag_policy_exception
-      | `TooManyTagsException of too_many_tags_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Associates the specified tags to an Amazon EVS resource with the specified \
-   {!Types.type-tag_resource_request.resource_arn}. If existing tags on a resource are not \
-   specified in the request parameters, they aren't changed. When a resource is deleted, the tags \
-   associated with that resource are also deleted. Tags that you create for Amazon EVS resources \
-   don't propagate to any other resources associated with the environment. For example, if you tag \
-   an environment with this operation, that tag doesn't automatically propagate to the VLAN \
-   subnets and hosts associated with the environment."]
-
-module UntagResource : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `TagPolicyException of tag_policy_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    untag_resource_request ->
-    ( untag_resource_response,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagPolicyException of tag_policy_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    untag_resource_request ->
-    ( untag_resource_response Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `TagPolicyException of tag_policy_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc "Deletes specified tags from an Amazon EVS resource."]
 
 module UpdateEnvironmentConnector : sig
   val error_to_string :

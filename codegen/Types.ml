@@ -96,7 +96,7 @@ let make_basic_type_manifest ctx descriptor
       B.ptyp_constr (Location.mknoloc (Longident.Lident "list")) [ resolved_type ]
   | TimestampShape { traits; _ } -> [%type: Smaws_Lib.CoreTypes.Timestamp.t]
   | UnitShape -> [%type: unit]
-  | ResourceShape -> [%type: Smaws_Lib.CoreTypes.Resource.t]
+  | ResourceShape _ -> [%type: Smaws_Lib.CoreTypes.Resource.t]
   | StructureShape { members = []; _ } -> [%type: unit]
   | _ ->
       failwith
@@ -227,7 +227,7 @@ let create_alias_context ~namespace ~namespace_resolver ~should_alias shapes : t
       ~f:(fun Ast.Shape.{ name; descriptor; _ } ->
         match descriptor with
         | UnitShape | ByteShape _ | ListShape _ | BlobShape _ | BooleanShape _ | IntegerShape _
-        | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape | TimestampShape _
+        | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape _ | TimestampShape _
         | ShortShape _ | LongShape _ | FloatShape _ | DoubleShape _ | SetShape _ | DocumentShape
         | StructureShape { members = []; _ } ->
             let matching =
@@ -254,7 +254,7 @@ let generate_type_target ?docs ctx name descriptor
   match descriptor with
   (* basic types are aliased and don't require separate declaration *)
   | UnitShape | ByteShape _ | ShortShape _ | ListShape _ | BlobShape _ | BooleanShape _
-  | IntegerShape _ | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape
+  | IntegerShape _ | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape _
   | TimestampShape _ | LongShape _ | FloatShape _ | DoubleShape _ | SetShape _ | DocumentShape
   | StructureShape { members = []; _ } ->
       Some (make_basic_type_declaration ctx ~name ~descriptor ~namespace_resolver)

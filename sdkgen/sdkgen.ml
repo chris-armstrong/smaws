@@ -230,7 +230,7 @@ let write_service ~output_dir t =
       SmithyHelpers.printServiceDetails shapes)
 
 let empty_service : Ast.Shape.serviceShapeDetails =
-  { version = ""; operations = None; traits = None }
+  { version = ""; operations = None; resources = None; traits = None }
 
 let write_serialisers ~output_dir t =
   let {

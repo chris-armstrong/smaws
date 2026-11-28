@@ -438,8 +438,12 @@ let parseServiceShape shapeDict =
     optional (shapeDict |> field "traits")
     |> mapOptional (fun traits -> traits |> parseRecord parseTrait)
   in
-  map3 version_ operations_ traits_ (fun version operations traits ->
-      Shape.ServiceShape { version; operations; traits })
+  let resources_ =
+    optional (shapeDict |> field "resources")
+    |> mapOptional (fun resources -> parseArray extractTargetSpec resources)
+  in
+  map4 version_ operations_ resources_ traits_ (fun version operations resources traits ->
+      Shape.ServiceShape { version; operations; resources; traits })
 
 let parseStringShape shapeDict =
   let traits_ =
@@ -502,7 +506,25 @@ let parseEnumShape value =
   let traits = optional (value |> field "traits" |> parseRecord parseTrait) in
   map2 members traits (fun members traits -> Shape.EnumShape { members; traits })
 
-let parseResourceShape _ = Ok Shape.ResourceShape
+let parseResourceShape shapeDict =
+  let ( let* ) r f = Result.bind r ~f in
+  let targets name =
+    optional (shapeDict |> field name)
+    |> mapOptional (parseArray extractTargetSpec)
+    |> Result.map ~f:(Option.value ~default:[])
+  in
+  let lifecycle name =
+    optional (shapeDict |> field name |> extractTargetSpec) |> Result.map ~f:Option.to_list
+  in
+  let* lifecycle =
+    [ "create"; "put"; "read"; "update"; "delete"; "list" ]
+    |> List.map ~f:lifecycle |> Result.all |> Result.map ~f:List.concat
+  in
+  let* operations = targets "operations" in
+  let* collection_operations = targets "collectionOperations" in
+  let* resources = targets "resources" in
+  Ok
+    (Shape.ResourceShape { operations = lifecycle @ operations @ collection_operations; resources })
 
 let parseSetShape shapeDict =
   let target = shapeDict |> field "member" |> parseObject |> field "target" |> parseString in

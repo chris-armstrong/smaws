@@ -1,606 +1,5 @@
 open Types
 
-module AddKeyReplicationRegions : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    add_key_replication_regions_input ->
-    ( add_key_replication_regions_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    add_key_replication_regions_input ->
-    ( add_key_replication_regions_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment \
-   Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon \
-   Web Services Regions.\n\n\
-  \  {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
-   }Multi-Region key replication} allow you to use the same key material across multiple Amazon \
-   Web Services Regions, providing lower latency for applications distributed across regions. When \
-   you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the \
-   key material to the specified Amazon Web Services Regions.\n\n\
-  \ The key must be in an active state to add Replication Regions. You can add multiple regions in \
-   a single operation, and the key will be available for use in those regions once replication is \
-   complete.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html \
-   }RemoveKeyReplicationRegions}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
-   }EnableDefaultKeyReplicationRegions}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
-   }GetDefaultKeyReplicationRegions}}}"]
-
-module CreateAlias : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_alias_input ->
-    ( create_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_alias_input ->
-    ( create_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates an {i alias}, or a friendly name, for an Amazon Web Services Payment Cryptography key. \
-   You can use an alias to identify a key in the console and when you call cryptographic \
-   operations such as {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_EncryptData.html \
-   }EncryptData} or {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_DecryptData.html \
-   }DecryptData}.\n\n\
-  \ You can associate the alias with any key in the same Amazon Web Services Region. Each alias is \
-   associated with only one key at a time, but a key can have multiple aliases. You can't create \
-   an alias without a key. The alias must be unique in the account and Amazon Web Services Region, \
-   but you can create another alias with the same name in a different Amazon Web Services Region.\n\n\
-  \ To change the key that's associated with the alias, call {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}. To delete the alias, call {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}. These operations don't affect the underlying key. To get the alias that you \
-   created, call {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}.\n\n\
-  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
-   }GetAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}}}"]
-
-module CreateKey : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    create_key_input ->
-    ( create_key_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    create_key_input ->
-    ( create_key_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Creates an Amazon Web Services Payment Cryptography key, a logical representation of a \
-   cryptographic key, that is unique in your account and Amazon Web Services Region. You use keys \
-   for cryptographic functions such as encryption and decryption. \n\n\
-  \ In addition to the key material used in cryptographic operations, an Amazon Web Services \
-   Payment Cryptography key includes metadata such as the key ARN, key usage, key origin, creation \
-   date, description, and key state.\n\n\
-  \ When you create a key, you specify both immutable and mutable data about the key. The \
-   immutable data contains key attributes that define the scope and cryptographic operations that \
-   you can perform using the key, for example key class (example: [SYMMETRIC_KEY]), key algorithm \
-   (example: [TDES_2KEY]), key usage (example: [TR31_P0_PIN_ENCRYPTION_KEY]) and key modes of use \
-   (example: [Encrypt]). Amazon Web Services Payment Cryptography binds key attributes to keys \
-   using key blocks when you store or export them. Amazon Web Services Payment Cryptography stores \
-   the key contents wrapped and never stores or transmits them in the clear.\n\n\
-  \ For information about valid combinations of key attributes, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html \
-   }Understanding key attributes} in the {i Amazon Web Services Payment Cryptography User Guide}. \
-   The mutable data contained within a key includes usage timestamp and key deletion timestamp and \
-   can be modified after creation.\n\n\
-  \ You can use the {!module-CreateKey} operation to generate an ECC (Elliptic Curve Cryptography) \
-   key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between \
-   two parties. In the ECDH key agreement process, both parties generate their own ECC key pair \
-   with key usage K3 and exchange the public keys. Each party then use their private key, the \
-   received public key from the other party, and the key derivation parameters including key \
-   derivation function, hash algorithm, derivation data, and key algorithm to derive a shared \
-   key.\n\n\
-  \ To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys \
-   should not be used for multiple purposes, such as a [TR31_P0_PIN_ENCRYPTION_KEY] and \
-   [TR31_K1_KEY_BLOCK_PROTECTION_KEY]. When creating ECC key pairs in Amazon Web Services Payment \
-   Cryptography you can optionally set the {!Types.type-create_key_input.derive_key_usage} \
-   parameter, which defines the key usage bound to the symmetric key that will be derived using \
-   the ECC key pair.\n\n\
-  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
-   }DeleteKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}} \
-   {- {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
-   }ListKeys}}}"]
-
-module DeleteAlias : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_alias_input ->
-    ( delete_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_alias_input ->
-    ( delete_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the alias, but doesn't affect the underlying key.\n\n\
-  \ Each key can have multiple aliases. To get the aliases of all keys, use the {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias} operation. To change the alias of a key, first use {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias} to delete the current alias and then use {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias} to create a new alias. To associate an existing alias with a different key, call \
-   {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}.\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
-   }GetAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}}}"]
-
-module DeleteKey : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    delete_key_input ->
-    ( delete_key_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    delete_key_input ->
-    ( delete_key_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes the key material and metadata associated with Amazon Web Services Payment Cryptography \
-   key.\n\n\
-  \ Key deletion is irreversible. After a key is deleted, you can't perform cryptographic \
-   operations using the key. For example, you can't decrypt data that was encrypted by a deleted \
-   Amazon Web Services Payment Cryptography key, and the data may become unrecoverable. Because \
-   key deletion is destructive, Amazon Web Services Payment Cryptography has a safety mechanism to \
-   prevent accidental deletion of a key. When you call this operation, Amazon Web Services Payment \
-   Cryptography disables the specified key but doesn't delete it until after a waiting period set \
-   using {!Types.type-delete_key_input.delete_key_in_days}. The default waiting period is 7 days. \
-   During the waiting period, the {!Types.type-key_state} is [DELETE_PENDING]. After the key is \
-   deleted, the {!Types.type-key_state} is [DELETE_COMPLETE].\n\n\
-  \ You should delete a key only when you are sure that you don't need to use it anymore and no \
-   other parties are utilizing this key. If you aren't sure, consider deactivating it instead by \
-   calling {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
-   }StopKeyUsage}.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RestoreKey.html \
-   }RestoreKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
-   }StartKeyUsage}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
-   }StopKeyUsage}}}"]
-
-module GetAlias : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_alias_input ->
-    ( get_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_alias_input ->
-    ( get_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Gets the Amazon Web Services Payment Cryptography key associated with the alias.\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}}}"]
-
-module GetKey : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    get_key_input ->
-    ( get_key_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    get_key_input ->
-    ( get_key_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the \
-   immutable and mutable attributes specified when the key was created. Returns key metadata \
-   including attributes, state, and timestamps, but does not return the actual cryptographic key \
-   material.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
-   }CreateKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
-   }DeleteKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
-   }ListKeys}}}"]
-
-module ListAliases : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_aliases_input ->
-    ( list_aliases_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_aliases_input ->
-    ( list_aliases_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists the aliases for all keys in the caller's Amazon Web Services account and Amazon Web \
-   Services Region. You can filter the aliases by [keyARN]. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-managealias.html }Using \
-   aliases} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
-  \ This is a paginated operation, which means that each response might contain only a subset of \
-   all the aliases. When the response contains only a subset of aliases, it includes a \
-   {!Types.type-list_aliases_input.next_token} value. Use this value in a subsequent \
-   {!module-ListAliases} request to get more aliases. When you receive a response with no \
-   NextToken (or an empty or null value), that means there are no more aliases to get.\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
-   }GetAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
-   }UpdateAlias}}}"]
-
-module ListKeys : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    list_keys_input ->
-    ( list_keys_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    list_keys_input ->
-    ( list_keys_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Lists the keys in the caller's Amazon Web Services account and Amazon Web Services Region. You \
-   can filter the list of keys.\n\n\
-  \ This is a paginated operation, which means that each response might contain only a subset of \
-   all the keys. When the response contains only a subset of keys, it includes a \
-   {!Types.type-list_keys_input.next_token} value. Use this value in a subsequent \
-   {!module-ListKeys} request to get more keys. When you receive a response with no NextToken (or \
-   an empty or null value), that means there are no more keys to get.\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
-   }CreateKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
-   }DeleteKey}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}}}"]
-
 module AssociateMpaTeam : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1775,6 +1174,795 @@ end
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteResourcePolicy.html \
    }DeleteResourcePolicy}}}"]
 
+module TagResource : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    tag_resource_input ->
+    ( tag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    tag_resource_input ->
+    ( tag_resource_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Adds or edits tags on an Amazon Web Services Payment Cryptography key.\n\n\
+  \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
+   permission to the key.\n\n\
+  \  Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. The \
+   tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. \
+   To edit a tag, specify an existing tag key and a new tag value. You can also add tags to an \
+   Amazon Web Services Payment Cryptography key when you create it with {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
+   }ListTagsForResource}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html \
+   }UntagResource}}}"]
+
+module UntagResource : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    untag_resource_input ->
+    ( untag_resource_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    untag_resource_input ->
+    ( untag_resource_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes a tag from an Amazon Web Services Payment Cryptography key.\n\n\
+  \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
+   permission to the key.\n\n\
+  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
+   }ListTagsForResource}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+   }TagResource}}}"]
+
+[@@@ocaml.text "{2:resource-alias Alias}"]
+
+module CreateAlias : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_alias_input ->
+    ( create_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_alias_input ->
+    ( create_alias_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates an {i alias}, or a friendly name, for an Amazon Web Services Payment Cryptography key. \
+   You can use an alias to identify a key in the console and when you call cryptographic \
+   operations such as {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_EncryptData.html \
+   }EncryptData} or {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/DataAPIReference/API_DecryptData.html \
+   }DecryptData}.\n\n\
+  \ You can associate the alias with any key in the same Amazon Web Services Region. Each alias is \
+   associated with only one key at a time, but a key can have multiple aliases. You can't create \
+   an alias without a key. The alias must be unique in the account and Amazon Web Services Region, \
+   but you can create another alias with the same name in a different Amazon Web Services Region.\n\n\
+  \ To change the key that's associated with the alias, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}. To delete the alias, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}. These operations don't affect the underlying key. To get the alias that you \
+   created, call {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}.\n\n\
+  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
+
+module DeleteAlias : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_alias_input ->
+    ( delete_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_alias_input ->
+    ( delete_alias_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the alias, but doesn't affect the underlying key.\n\n\
+  \ Each key can have multiple aliases. To get the aliases of all keys, use the {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias} operation. To change the alias of a key, first use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias} to delete the current alias and then use {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias} to create a new alias. To associate an existing alias with a different key, call \
+   {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
+
+module GetAlias : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_alias_input ->
+    ( get_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_alias_input ->
+    ( get_alias_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Gets the Amazon Web Services Payment Cryptography key associated with the alias.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
+
+module ListAliases : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_input ->
+    ( list_aliases_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_aliases_input ->
+    ( list_aliases_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists the aliases for all keys in the caller's Amazon Web Services account and Amazon Web \
+   Services Region. You can filter the aliases by [keyARN]. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-managealias.html }Using \
+   aliases} in the {i Amazon Web Services Payment Cryptography User Guide}.\n\n\
+  \ This is a paginated operation, which means that each response might contain only a subset of \
+   all the aliases. When the response contains only a subset of aliases, it includes a \
+   {!Types.type-list_aliases_input.next_token} value. Use this value in a subsequent \
+   {!module-ListAliases} request to get more aliases. When you receive a response with no \
+   NextToken (or an empty or null value), that means there are no more aliases to get.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UpdateAlias.html \
+   }UpdateAlias}}}"]
+
+module UpdateAlias : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    update_alias_input ->
+    ( update_alias_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    update_alias_input ->
+    ( update_alias_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Associates an existing Amazon Web Services Payment Cryptography alias with a different key. \
+   Each alias is associated with only one Amazon Web Services Payment Cryptography key at a time, \
+   although a key can have multiple aliases. The alias and the Amazon Web Services Payment \
+   Cryptography key must be in the same Amazon Web Services account and Amazon Web Services \
+   Region\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
+   }CreateAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
+   }DeleteAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
+   }GetAlias}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
+   }ListAliases}}}"]
+
+[@@@ocaml.text "{2:resource-key Key}"]
+
+module AddKeyReplicationRegions : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    add_key_replication_regions_input ->
+    ( add_key_replication_regions_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    add_key_replication_regions_input ->
+    ( add_key_replication_regions_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Adds replication Amazon Web Services Regions to an existing Amazon Web Services Payment \
+   Cryptography key, enabling the key to be used for cryptographic operations in additional Amazon \
+   Web Services Regions.\n\n\
+  \  {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication} allow you to use the same key material across multiple Amazon \
+   Web Services Regions, providing lower latency for applications distributed across regions. When \
+   you add Replication Regions, Amazon Web Services Payment Cryptography securely replicates the \
+   key material to the specified Amazon Web Services Regions.\n\n\
+  \ The key must be in an active state to add Replication Regions. You can add multiple regions in \
+   a single operation, and the key will be available for use in those regions once replication is \
+   complete.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RemoveKeyReplicationRegions.html \
+   }RemoveKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_EnableDefaultKeyReplicationRegions.html \
+   }EnableDefaultKeyReplicationRegions}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetDefaultKeyReplicationRegions.html \
+   }GetDefaultKeyReplicationRegions}}}"]
+
+module CreateKey : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceQuotaExceededException of service_quota_exceeded_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    create_key_input ->
+    ( create_key_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    create_key_input ->
+    ( create_key_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceQuotaExceededException of service_quota_exceeded_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Creates an Amazon Web Services Payment Cryptography key, a logical representation of a \
+   cryptographic key, that is unique in your account and Amazon Web Services Region. You use keys \
+   for cryptographic functions such as encryption and decryption. \n\n\
+  \ In addition to the key material used in cryptographic operations, an Amazon Web Services \
+   Payment Cryptography key includes metadata such as the key ARN, key usage, key origin, creation \
+   date, description, and key state.\n\n\
+  \ When you create a key, you specify both immutable and mutable data about the key. The \
+   immutable data contains key attributes that define the scope and cryptographic operations that \
+   you can perform using the key, for example key class (example: [SYMMETRIC_KEY]), key algorithm \
+   (example: [TDES_2KEY]), key usage (example: [TR31_P0_PIN_ENCRYPTION_KEY]) and key modes of use \
+   (example: [Encrypt]). Amazon Web Services Payment Cryptography binds key attributes to keys \
+   using key blocks when you store or export them. Amazon Web Services Payment Cryptography stores \
+   the key contents wrapped and never stores or transmits them in the clear.\n\n\
+  \ For information about valid combinations of key attributes, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html \
+   }Understanding key attributes} in the {i Amazon Web Services Payment Cryptography User Guide}. \
+   The mutable data contained within a key includes usage timestamp and key deletion timestamp and \
+   can be modified after creation.\n\n\
+  \ You can use the {!module-CreateKey} operation to generate an ECC (Elliptic Curve Cryptography) \
+   key pair used for establishing an ECDH (Elliptic Curve Diffie-Hellman) key agreement between \
+   two parties. In the ECDH key agreement process, both parties generate their own ECC key pair \
+   with key usage K3 and exchange the public keys. Each party then use their private key, the \
+   received public key from the other party, and the key derivation parameters including key \
+   derivation function, hash algorithm, derivation data, and key algorithm to derive a shared \
+   key.\n\n\
+  \ To maintain the single-use principle of cryptographic keys in payments, ECDH derived keys \
+   should not be used for multiple purposes, such as a [TR31_P0_PIN_ENCRYPTION_KEY] and \
+   [TR31_K1_KEY_BLOCK_PROTECTION_KEY]. When creating ECC key pairs in Amazon Web Services Payment \
+   Cryptography you can optionally set the {!Types.type-create_key_input.derive_key_usage} \
+   parameter, which defines the key usage bound to the symmetric key that will be derived using \
+   the ECC key pair.\n\n\
+  \  {b Cross-account use}: This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}} \
+   {- {{: https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
+   }ListKeys}}}"]
+
+module DeleteKey : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `ConflictException of conflict_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    delete_key_input ->
+    ( delete_key_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    delete_key_input ->
+    ( delete_key_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `ConflictException of conflict_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Deletes the key material and metadata associated with Amazon Web Services Payment Cryptography \
+   key.\n\n\
+  \ Key deletion is irreversible. After a key is deleted, you can't perform cryptographic \
+   operations using the key. For example, you can't decrypt data that was encrypted by a deleted \
+   Amazon Web Services Payment Cryptography key, and the data may become unrecoverable. Because \
+   key deletion is destructive, Amazon Web Services Payment Cryptography has a safety mechanism to \
+   prevent accidental deletion of a key. When you call this operation, Amazon Web Services Payment \
+   Cryptography disables the specified key but doesn't delete it until after a waiting period set \
+   using {!Types.type-delete_key_input.delete_key_in_days}. The default waiting period is 7 days. \
+   During the waiting period, the {!Types.type-key_state} is [DELETE_PENDING]. After the key is \
+   deleted, the {!Types.type-key_state} is [DELETE_COMPLETE].\n\n\
+  \ You should delete a key only when you are sure that you don't need to use it anymore and no \
+   other parties are utilizing this key. If you aren't sure, consider deactivating it instead by \
+   calling {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_RestoreKey.html \
+   }RestoreKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
+   }StartKeyUsage}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StopKeyUsage.html \
+   }StopKeyUsage}}}"]
+
+module GetKey : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    get_key_input ->
+    ( get_key_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    get_key_input ->
+    ( get_key_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Gets the key metadata for an Amazon Web Services Payment Cryptography key, including the \
+   immutable and mutable attributes specified when the key was created. Returns key metadata \
+   including attributes, state, and timestamps, but does not return the actual cryptographic key \
+   material.\n\n\
+  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
+   resource-based policy that grants access. For more information, see {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
+   }Resource-based policies}.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListKeys.html \
+   }ListKeys}}}"]
+
+module ListKeys : sig
+  val error_to_string :
+    [ Smaws_Lib.Protocols.AwsJson.error
+    | `AccessDeniedException of access_denied_exception
+    | `InternalServerException of internal_server_exception
+    | `ResourceNotFoundException of resource_not_found_exception
+    | `ServiceUnavailableException of service_unavailable_exception
+    | `ThrottlingException of throttling_exception
+    | `ValidationException of validation_exception ] ->
+    string
+
+  val request :
+    'http_type Smaws_Lib.Context.t ->
+    list_keys_input ->
+    ( list_keys_output,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ] )
+    result
+
+  val request_with_metadata :
+    'http_type Smaws_Lib.Context.t ->
+    list_keys_input ->
+    ( list_keys_output Smaws_Lib.Response.t,
+      [> Smaws_Lib.Protocols.AwsJson.error
+      | `AccessDeniedException of access_denied_exception
+      | `InternalServerException of internal_server_exception
+      | `ResourceNotFoundException of resource_not_found_exception
+      | `ServiceUnavailableException of service_unavailable_exception
+      | `ThrottlingException of throttling_exception
+      | `ValidationException of validation_exception ]
+      * Smaws_Lib.Response.metadata )
+    result
+end
+[@@ocaml.doc
+  "Lists the keys in the caller's Amazon Web Services account and Amazon Web Services Region. You \
+   can filter the list of keys.\n\n\
+  \ This is a paginated operation, which means that each response might contain only a subset of \
+   all the keys. When the response contains only a subset of keys, it includes a \
+   {!Types.type-list_keys_input.next_token} value. Use this value in a subsequent \
+   {!module-ListKeys} request to get more keys. When you receive a response with no NextToken (or \
+   an empty or null value), that means there are no more keys to get.\n\n\
+  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
+   accounts.\n\n\
+  \  {b Related operations:} \n\n\
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
+   }CreateKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteKey.html \
+   }DeleteKey}} {- {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetKey.html }GetKey}}}"]
+
 module RemoveKeyReplicationRegions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2025,187 +2213,3 @@ end
    }DeleteKey}} {- {{: \
    https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_StartKeyUsage.html \
    }StartKeyUsage}}}"]
-
-module TagResource : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceQuotaExceededException of service_quota_exceeded_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    tag_resource_input ->
-    ( tag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    tag_resource_input ->
-    ( tag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceQuotaExceededException of service_quota_exceeded_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Adds or edits tags on an Amazon Web Services Payment Cryptography key.\n\n\
-  \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
-   permission to the key.\n\n\
-  \  Each tag consists of a tag key and a tag value, both of which are case-sensitive strings. The \
-   tag value can be an empty (null) string. To add a tag, specify a new tag key and a tag value. \
-   To edit a tag, specify an existing tag key and a new tag value. You can also add tags to an \
-   Amazon Web Services Payment Cryptography key when you create it with {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateKey.html \
-   }CreateKey}.\n\n\
-  \  {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
-   }ListTagsForResource}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_UntagResource.html \
-   }UntagResource}}}"]
-
-module UntagResource : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    untag_resource_input ->
-    ( untag_resource_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    untag_resource_input ->
-    ( untag_resource_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Deletes a tag from an Amazon Web Services Payment Cryptography key.\n\n\
-  \  Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
-   permission to the key.\n\n\
-  \   {b Cross-account use:} This operation supports cross-account use when the key has a \
-   resource-based policy that grants access. For more information, see {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/security_iam_resource-based-policies.html \
-   }Resource-based policies}.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
-   }ListTagsForResource}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
-   }TagResource}}}"]
-
-module UpdateAlias : sig
-  val error_to_string :
-    [ Smaws_Lib.Protocols.AwsJson.error
-    | `AccessDeniedException of access_denied_exception
-    | `ConflictException of conflict_exception
-    | `InternalServerException of internal_server_exception
-    | `ResourceNotFoundException of resource_not_found_exception
-    | `ServiceUnavailableException of service_unavailable_exception
-    | `ThrottlingException of throttling_exception
-    | `ValidationException of validation_exception ] ->
-    string
-
-  val request :
-    'http_type Smaws_Lib.Context.t ->
-    update_alias_input ->
-    ( update_alias_output,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ] )
-    result
-
-  val request_with_metadata :
-    'http_type Smaws_Lib.Context.t ->
-    update_alias_input ->
-    ( update_alias_output Smaws_Lib.Response.t,
-      [> Smaws_Lib.Protocols.AwsJson.error
-      | `AccessDeniedException of access_denied_exception
-      | `ConflictException of conflict_exception
-      | `InternalServerException of internal_server_exception
-      | `ResourceNotFoundException of resource_not_found_exception
-      | `ServiceUnavailableException of service_unavailable_exception
-      | `ThrottlingException of throttling_exception
-      | `ValidationException of validation_exception ]
-      * Smaws_Lib.Response.metadata )
-    result
-end
-[@@ocaml.doc
-  "Associates an existing Amazon Web Services Payment Cryptography alias with a different key. \
-   Each alias is associated with only one Amazon Web Services Payment Cryptography key at a time, \
-   although a key can have multiple aliases. The alias and the Amazon Web Services Payment \
-   Cryptography key must be in the same Amazon Web Services account and Amazon Web Services \
-   Region\n\n\
-  \  {b Cross-account use:} This operation can't be used across different Amazon Web Services \
-   accounts.\n\n\
-  \  {b Related operations:} \n\n\
-  \ \n\
-   {ul {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_CreateAlias.html \
-   }CreateAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_DeleteAlias.html \
-   }DeleteAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetAlias.html \
-   }GetAlias}} {- {{: \
-   https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListAliases.html \
-   }ListAliases}}}"]

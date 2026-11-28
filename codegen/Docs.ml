@@ -36,7 +36,7 @@ let make_env ~scope ?(operation_names = [])
       shape :: Option.value shape.recursWith ~default:[])
   |> List.iter ~f:(fun ({ name; descriptor; _ } : Ast.Dependencies.shapeWithTarget) ->
       match descriptor with
-      | ServiceShape _ | OperationShape _ | ResourceShape -> ()
+      | ServiceShape _ | OperationShape _ | ResourceShape _ -> ()
       | _ when String.equal (Util.symbolNamespace name) "smithy.api" -> ()
       | _ -> (
           let type_name = SafeNames.safeTypeName name in
