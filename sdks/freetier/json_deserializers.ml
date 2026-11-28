@@ -7,7 +7,8 @@ let generic_string_of_yojson = string_of_yojson
 
 let validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key generic_string_of_yojson "message" _list path } : validation_exception)
+  ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
+    : validation_exception)
 
 let account_id_of_yojson = string_of_yojson
 
@@ -36,7 +37,7 @@ let upgrade_account_plan_response_of_yojson tree path =
      account_plan_status =
        value_for_key account_plan_status_of_yojson "accountPlanStatus" _list path;
      account_plan_type = value_for_key account_plan_type_of_yojson "accountPlanType" _list path;
-     account_id = value_for_key account_id_of_yojson "accountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : upgrade_account_plan_response)
 
@@ -47,21 +48,22 @@ let upgrade_account_plan_request_of_yojson tree path =
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key generic_string_of_yojson "message" _list path } : throttling_exception)
+  ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
+    : throttling_exception)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key generic_string_of_yojson "message" _list path }
+  ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
     : resource_not_found_exception)
 
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key generic_string_of_yojson "message" _list path }
+  ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
     : internal_server_exception)
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key generic_string_of_yojson "message" _list path }
+  ({ message = value_for_key_or ~default:"" generic_string_of_yojson "message" _list path }
     : access_denied_exception)
 
 let next_page_token_of_yojson = string_of_yojson
@@ -79,7 +81,7 @@ let monetary_amount_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = value_for_key currency_code_of_yojson "unit" _list path;
-     amount = value_for_key generic_double_of_yojson "amount" _list path;
+     amount = value_for_key_or ~default:0. generic_double_of_yojson "amount" _list path;
    }
     : monetary_amount)
 
@@ -123,8 +125,8 @@ let activity_summary_of_yojson tree path =
   ({
      status = value_for_key activity_status_of_yojson "status" _list path;
      reward = value_for_key activity_reward_of_yojson "reward" _list path;
-     title = value_for_key generic_string_of_yojson "title" _list path;
-     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     title = value_for_key_or ~default:"" generic_string_of_yojson "title" _list path;
+     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
     : activity_summary)
 
@@ -134,7 +136,7 @@ let list_account_activities_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     activities = value_for_key activities_of_yojson "activities" _list path;
+     activities = value_for_key_or ~default:[] activities_of_yojson "activities" _list path;
    }
     : list_account_activities_response)
 
@@ -183,11 +185,12 @@ let free_tier_usage_of_yojson tree path =
      description =
        option_of_yojson (value_for_key generic_string_of_yojson "description") _list path;
      unit_ = option_of_yojson (value_for_key generic_string_of_yojson "unit") _list path;
-     limit = option_of_yojson (value_for_key generic_double_of_yojson "limit") _list path;
+     limit = Some (value_for_key_or ~default:0. generic_double_of_yojson "limit" _list path);
      forecasted_usage_amount =
-       option_of_yojson (value_for_key generic_double_of_yojson "forecastedUsageAmount") _list path;
+       Some
+         (value_for_key_or ~default:0. generic_double_of_yojson "forecastedUsageAmount" _list path);
      actual_usage_amount =
-       option_of_yojson (value_for_key generic_double_of_yojson "actualUsageAmount") _list path;
+       Some (value_for_key_or ~default:0. generic_double_of_yojson "actualUsageAmount" _list path);
      region = option_of_yojson (value_for_key generic_string_of_yojson "region") _list path;
      usage_type = option_of_yojson (value_for_key generic_string_of_yojson "usageType") _list path;
      operation = option_of_yojson (value_for_key generic_string_of_yojson "operation") _list path;
@@ -201,7 +204,8 @@ let get_free_tier_usage_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     free_tier_usages = value_for_key free_tier_usages_of_yojson "freeTierUsages" _list path;
+     free_tier_usages =
+       value_for_key_or ~default:[] free_tier_usages_of_yojson "freeTierUsages" _list path;
    }
     : get_free_tier_usage_response)
 
@@ -222,8 +226,8 @@ let dimension_of_yojson (tree : t) path =
 let dimension_values_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     match_options = value_for_key match_options_of_yojson "MatchOptions" _list path;
-     values = value_for_key values_of_yojson "Values" _list path;
+     match_options = value_for_key_or ~default:[] match_options_of_yojson "MatchOptions" _list path;
+     values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
      key = value_for_key dimension_of_yojson "Key" _list path;
    }
     : dimension_values)
@@ -265,7 +269,7 @@ let get_account_plan_state_response_of_yojson tree path =
      account_plan_status =
        value_for_key account_plan_status_of_yojson "accountPlanStatus" _list path;
      account_plan_type = value_for_key account_plan_type_of_yojson "accountPlanType" _list path;
-     account_id = value_for_key account_id_of_yojson "accountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
    }
     : get_account_plan_state_response)
 
@@ -297,11 +301,12 @@ let get_account_activity_response_of_yojson tree path =
             "estimatedTimeToCompleteInMinutes")
          _list path;
      reward = value_for_key activity_reward_of_yojson "reward" _list path;
-     instructions_url = value_for_key generic_string_of_yojson "instructionsUrl" _list path;
+     instructions_url =
+       value_for_key_or ~default:"" generic_string_of_yojson "instructionsUrl" _list path;
      status = value_for_key activity_status_of_yojson "status" _list path;
-     description = value_for_key generic_string_of_yojson "description" _list path;
-     title = value_for_key generic_string_of_yojson "title" _list path;
-     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     description = value_for_key_or ~default:"" generic_string_of_yojson "description" _list path;
+     title = value_for_key_or ~default:"" generic_string_of_yojson "title" _list path;
+     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
     : get_account_activity_response)
 
@@ -310,6 +315,6 @@ let get_account_activity_request_of_yojson tree path =
   ({
      language_code =
        option_of_yojson (value_for_key language_code_of_yojson "languageCode") _list path;
-     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
    }
     : get_account_activity_request)

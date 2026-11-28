@@ -93,16 +93,32 @@ and expression_list_of_yojson tree path = list_of_yojson expression_of_yojson tr
 let historical_usage_entity_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     filter_expression = value_for_key expression_of_yojson "filterExpression" _list path;
-     bill_interval = value_for_key bill_interval_of_yojson "billInterval" _list path;
-     usage_account_id = value_for_key account_id_of_yojson "usageAccountId" _list path;
+     filter_expression =
+       value_for_key_or
+         ~default:
+           ({
+              tags = None;
+              dimensions = None;
+              cost_categories = None;
+              not = None;
+              \#or = None;
+              and_ = None;
+            }
+             : expression)
+         expression_of_yojson "filterExpression" _list path;
+     bill_interval =
+       value_for_key_or
+         ~default:({ end_ = None; start = None } : bill_interval)
+         bill_interval_of_yojson "billInterval" _list path;
+     usage_account_id =
+       value_for_key_or ~default:"" account_id_of_yojson "usageAccountId" _list path;
      location =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : historical_usage_entity)
 
@@ -132,9 +148,9 @@ let workload_estimate_usage_item_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : workload_estimate_usage_item)
 
@@ -212,7 +228,7 @@ let workload_estimate_summary_of_yojson tree path =
             "createdAt")
          _list path;
      name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : workload_estimate_summary)
 
@@ -237,9 +253,11 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -256,7 +274,8 @@ let validation_exception_of_yojson tree path =
      reason =
        option_of_yojson (value_for_key validation_exception_reason_of_yojson "reason") _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : validation_exception)
 
@@ -301,10 +320,13 @@ let usage_amount_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      amount =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount" _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+         "amount" _list path;
      start_hour =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "startHour" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "startHour" _list
+         path;
    }
     : usage_amount)
 
@@ -343,7 +365,7 @@ let update_workload_estimate_response_of_yojson tree path =
             "createdAt")
          _list path;
      name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : update_workload_estimate_response)
 
@@ -356,7 +378,7 @@ let update_workload_estimate_request_of_yojson tree path =
             "expiresAt")
          _list path;
      name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     identifier = value_for_key resource_id_of_yojson "identifier" _list path;
+     identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path;
    }
     : update_workload_estimate_request)
 
@@ -364,13 +386,14 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -378,7 +401,8 @@ let data_unavailable_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : data_unavailable_exception)
 
@@ -386,13 +410,14 @@ let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : conflict_exception)
 
@@ -456,13 +481,14 @@ let service_quota_exceeded_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
          _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -521,7 +547,7 @@ let update_bill_scenario_response_of_yojson tree path =
      bill_interval =
        option_of_yojson (value_for_key bill_interval_of_yojson "billInterval") _list path;
      name = option_of_yojson (value_for_key bill_scenario_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : update_bill_scenario_response)
 
@@ -542,7 +568,7 @@ let update_bill_scenario_request_of_yojson tree path =
             "expiresAt")
          _list path;
      name = option_of_yojson (value_for_key bill_scenario_name_of_yojson "name") _list path;
-     identifier = value_for_key resource_id_of_yojson "identifier" _list path;
+     identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path;
    }
     : update_bill_scenario_request)
 
@@ -633,7 +659,7 @@ let update_bill_estimate_response_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key bill_estimate_status_of_yojson "status") _list path;
      name = option_of_yojson (value_for_key bill_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : update_bill_estimate_response)
 
@@ -646,7 +672,7 @@ let update_bill_estimate_request_of_yojson tree path =
             "expiresAt")
          _list path;
      name = option_of_yojson (value_for_key bill_estimate_name_of_yojson "name") _list path;
-     identifier = value_for_key resource_id_of_yojson "identifier" _list path;
+     identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path;
    }
     : update_bill_estimate_request)
 
@@ -661,8 +687,8 @@ let resource_tag_keys_of_yojson tree path = list_of_yojson resource_tag_key_of_y
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key resource_tag_keys_of_yojson "tagKeys" _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
+     tag_keys = value_for_key_or ~default:[] resource_tag_keys_of_yojson "tagKeys" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
    }
     : untag_resource_request)
 
@@ -683,7 +709,8 @@ let throttling_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : throttling_exception)
 
@@ -699,8 +726,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tags_of_yojson "tags" _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
+     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
    }
     : tag_resource_request)
 
@@ -790,7 +817,9 @@ let list_workload_estimates_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
-     values = value_for_key list_workload_estimates_filter_values_of_yojson "values" _list path;
+     values =
+       value_for_key_or ~default:[] list_workload_estimates_filter_values_of_yojson "values" _list
+         path;
      name = value_for_key list_workload_estimates_filter_name_of_yojson "name" _list path;
    }
     : list_workload_estimates_filter)
@@ -848,7 +877,7 @@ let list_usage_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
-     values = value_for_key list_usage_filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] list_usage_filter_values_of_yojson "values" _list path;
      name = value_for_key list_usage_filter_name_of_yojson "name" _list path;
    }
     : list_usage_filter)
@@ -864,7 +893,8 @@ let list_workload_estimate_usage_request_of_yojson tree path =
          _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
      filters = option_of_yojson (value_for_key list_usage_filters_of_yojson "filters") _list path;
-     workload_estimate_id = value_for_key resource_id_of_yojson "workloadEstimateId" _list path;
+     workload_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "workloadEstimateId" _list path;
    }
     : list_workload_estimate_usage_request)
 
@@ -875,7 +905,8 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key arn_of_yojson "arn" _list path } : list_tags_for_resource_request)
+  ({ arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path }
+    : list_tags_for_resource_request)
 
 let bill_scenario_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -906,7 +937,7 @@ let bill_scenario_summary_of_yojson tree path =
      bill_interval =
        option_of_yojson (value_for_key bill_interval_of_yojson "billInterval") _list path;
      name = option_of_yojson (value_for_key bill_scenario_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : bill_scenario_summary)
 
@@ -940,7 +971,8 @@ let list_bill_scenarios_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
-     values = value_for_key list_bill_scenarios_filter_values_of_yojson "values" _list path;
+     values =
+       value_for_key_or ~default:[] list_bill_scenarios_filter_values_of_yojson "values" _list path;
      name = value_for_key list_bill_scenarios_filter_name_of_yojson "name" _list path;
    }
     : list_bill_scenarios_filter)
@@ -983,9 +1015,9 @@ let bill_scenario_usage_modification_item_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : bill_scenario_usage_modification_item)
 
@@ -1009,7 +1041,8 @@ let list_bill_scenario_usage_modifications_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
      filters = option_of_yojson (value_for_key list_usage_filters_of_yojson "filters") _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : list_bill_scenario_usage_modifications_request)
 
@@ -1084,7 +1117,8 @@ let list_bill_scenario_commitment_modifications_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : list_bill_scenario_commitment_modifications_request)
 
@@ -1105,7 +1139,7 @@ let bill_estimate_summary_of_yojson tree path =
        option_of_yojson (value_for_key bill_interval_of_yojson "billInterval") _list path;
      status = option_of_yojson (value_for_key bill_estimate_status_of_yojson "status") _list path;
      name = option_of_yojson (value_for_key bill_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : bill_estimate_summary)
 
@@ -1137,7 +1171,8 @@ let list_bill_estimates_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
-     values = value_for_key list_bill_estimates_filter_values_of_yojson "values" _list path;
+     values =
+       value_for_key_or ~default:[] list_bill_estimates_filter_values_of_yojson "values" _list path;
      name = value_for_key list_bill_estimates_filter_name_of_yojson "name" _list path;
    }
     : list_bill_estimates_filter)
@@ -1195,9 +1230,9 @@ let bill_estimate_line_item_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : bill_estimate_line_item_summary)
 
@@ -1238,7 +1273,8 @@ let list_bill_estimate_line_items_filter_of_yojson tree path =
   ({
      match_option = option_of_yojson (value_for_key match_option_of_yojson "matchOption") _list path;
      values =
-       value_for_key list_bill_estimate_line_items_filter_values_of_yojson "values" _list path;
+       value_for_key_or ~default:[] list_bill_estimate_line_items_filter_values_of_yojson "values"
+         _list path;
      name = value_for_key list_bill_estimate_line_items_filter_name_of_yojson "name" _list path;
    }
     : list_bill_estimate_line_items_filter)
@@ -1255,7 +1291,8 @@ let list_bill_estimate_line_items_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_bill_estimate_line_items_filters_of_yojson "filters")
          _list path;
-     bill_estimate_id = value_for_key resource_id_of_yojson "billEstimateId" _list path;
+     bill_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billEstimateId" _list path;
    }
     : list_bill_estimate_line_items_request)
 
@@ -1278,9 +1315,9 @@ let bill_estimate_input_usage_modification_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : bill_estimate_input_usage_modification_summary)
 
@@ -1304,7 +1341,8 @@ let list_bill_estimate_input_usage_modifications_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
      filters = option_of_yojson (value_for_key list_usage_filters_of_yojson "filters") _list path;
-     bill_estimate_id = value_for_key resource_id_of_yojson "billEstimateId" _list path;
+     bill_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billEstimateId" _list path;
    }
     : list_bill_estimate_input_usage_modifications_request)
 
@@ -1341,7 +1379,8 @@ let list_bill_estimate_input_commitment_modifications_request_of_yojson tree pat
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     bill_estimate_id = value_for_key resource_id_of_yojson "billEstimateId" _list path;
+     bill_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billEstimateId" _list path;
    }
     : list_bill_estimate_input_commitment_modifications_request)
 
@@ -1394,7 +1433,8 @@ let list_bill_estimate_commitments_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_page_token_of_yojson "nextToken") _list path;
-     bill_estimate_id = value_for_key resource_id_of_yojson "billEstimateId" _list path;
+     bill_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billEstimateId" _list path;
    }
     : list_bill_estimate_commitments_request)
 
@@ -1409,7 +1449,8 @@ let internal_server_exception_of_yojson tree path =
             "retryAfterSeconds")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -1446,13 +1487,13 @@ let get_workload_estimate_response_of_yojson tree path =
             "createdAt")
          _list path;
      name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : get_workload_estimate_response)
 
 let get_workload_estimate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : get_workload_estimate_request)
 
 let get_preferences_response_of_yojson tree path =
@@ -1506,13 +1547,13 @@ let get_bill_scenario_response_of_yojson tree path =
      bill_interval =
        option_of_yojson (value_for_key bill_interval_of_yojson "billInterval") _list path;
      name = option_of_yojson (value_for_key bill_scenario_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : get_bill_scenario_response)
 
 let get_bill_scenario_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : get_bill_scenario_request)
 
 let get_bill_estimate_response_of_yojson tree path =
@@ -1553,13 +1594,13 @@ let get_bill_estimate_response_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key bill_estimate_status_of_yojson "status") _list path;
      name = option_of_yojson (value_for_key bill_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : get_bill_estimate_response)
 
 let get_bill_estimate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : get_bill_estimate_request)
 
 let delete_workload_estimate_response_of_yojson tree path =
@@ -1568,7 +1609,7 @@ let delete_workload_estimate_response_of_yojson tree path =
 
 let delete_workload_estimate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : delete_workload_estimate_request)
 
 let delete_bill_scenario_response_of_yojson tree path =
@@ -1577,7 +1618,7 @@ let delete_bill_scenario_response_of_yojson tree path =
 
 let delete_bill_scenario_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : delete_bill_scenario_request)
 
 let delete_bill_estimate_response_of_yojson tree path =
@@ -1586,7 +1627,7 @@ let delete_bill_estimate_response_of_yojson tree path =
 
 let delete_bill_estimate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key resource_id_of_yojson "identifier" _list path }
+  ({ identifier = value_for_key_or ~default:"" resource_id_of_yojson "identifier" _list path }
     : delete_bill_estimate_request)
 
 let create_workload_estimate_response_of_yojson tree path =
@@ -1622,7 +1663,7 @@ let create_workload_estimate_response_of_yojson tree path =
             "createdAt")
          _list path;
      name = option_of_yojson (value_for_key workload_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : create_workload_estimate_response)
 
@@ -1635,7 +1676,7 @@ let create_workload_estimate_request_of_yojson tree path =
      rate_type =
        option_of_yojson (value_for_key workload_estimate_rate_type_of_yojson "rateType") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key workload_estimate_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" workload_estimate_name_of_yojson "name" _list path;
    }
     : create_workload_estimate_request)
 
@@ -1668,7 +1709,7 @@ let create_bill_scenario_response_of_yojson tree path =
      bill_interval =
        option_of_yojson (value_for_key bill_interval_of_yojson "billInterval") _list path;
      name = option_of_yojson (value_for_key bill_scenario_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : create_bill_scenario_response)
 
@@ -1685,7 +1726,7 @@ let create_bill_scenario_request_of_yojson tree path =
          _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key bill_scenario_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" bill_scenario_name_of_yojson "name" _list path;
    }
     : create_bill_scenario_request)
 
@@ -1727,7 +1768,7 @@ let create_bill_estimate_response_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key bill_estimate_status_of_yojson "status") _list path;
      name = option_of_yojson (value_for_key bill_estimate_name_of_yojson "name") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : create_bill_estimate_response)
 
@@ -1736,8 +1777,9 @@ let create_bill_estimate_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key bill_estimate_name_of_yojson "name" _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     name = value_for_key_or ~default:"" bill_estimate_name_of_yojson "name" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : create_bill_estimate_request)
 
@@ -1779,7 +1821,7 @@ let batch_update_workload_estimate_usage_entry_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount")
          _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : batch_update_workload_estimate_usage_entry)
 
@@ -1789,8 +1831,11 @@ let batch_update_workload_estimate_usage_entries_of_yojson tree path =
 let batch_update_workload_estimate_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     usage = value_for_key batch_update_workload_estimate_usage_entries_of_yojson "usage" _list path;
-     workload_estimate_id = value_for_key resource_id_of_yojson "workloadEstimateId" _list path;
+     usage =
+       value_for_key_or ~default:[] batch_update_workload_estimate_usage_entries_of_yojson "usage"
+         _list path;
+     workload_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "workloadEstimateId" _list path;
    }
     : batch_update_workload_estimate_usage_request)
 
@@ -1848,7 +1893,7 @@ let batch_update_bill_scenario_usage_modification_entry_of_yojson tree path =
   ({
      amounts = option_of_yojson (value_for_key usage_amounts_of_yojson "amounts") _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : batch_update_bill_scenario_usage_modification_entry)
 
@@ -1859,9 +1904,10 @@ let batch_update_bill_scenario_usage_modification_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      usage_modifications =
-       value_for_key batch_update_bill_scenario_usage_modification_entries_of_yojson
+       value_for_key_or ~default:[] batch_update_bill_scenario_usage_modification_entries_of_yojson
          "usageModifications" _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_update_bill_scenario_usage_modification_request)
 
@@ -1919,7 +1965,7 @@ let batch_update_bill_scenario_commitment_modification_entry_of_yojson tree path
   let _list = assoc_of_yojson tree path in
   ({
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     id = value_for_key resource_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "id" _list path;
    }
     : batch_update_bill_scenario_commitment_modification_entry)
 
@@ -1930,9 +1976,11 @@ let batch_update_bill_scenario_commitment_modification_request_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      commitment_modifications =
-       value_for_key batch_update_bill_scenario_commitment_modification_entries_of_yojson
+       value_for_key_or ~default:[]
+         batch_update_bill_scenario_commitment_modification_entries_of_yojson
          "commitmentModifications" _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_update_bill_scenario_commitment_modification_request)
 
@@ -1970,8 +2018,11 @@ let batch_delete_workload_estimate_usage_entries_of_yojson tree path =
 let batch_delete_workload_estimate_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     ids = value_for_key batch_delete_workload_estimate_usage_entries_of_yojson "ids" _list path;
-     workload_estimate_id = value_for_key resource_id_of_yojson "workloadEstimateId" _list path;
+     ids =
+       value_for_key_or ~default:[] batch_delete_workload_estimate_usage_entries_of_yojson "ids"
+         _list path;
+     workload_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "workloadEstimateId" _list path;
    }
     : batch_delete_workload_estimate_usage_request)
 
@@ -2026,9 +2077,10 @@ let batch_delete_bill_scenario_usage_modification_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      ids =
-       value_for_key batch_delete_bill_scenario_usage_modification_entries_of_yojson "ids" _list
-         path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+       value_for_key_or ~default:[] batch_delete_bill_scenario_usage_modification_entries_of_yojson
+         "ids" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_delete_bill_scenario_usage_modification_request)
 
@@ -2084,9 +2136,10 @@ let batch_delete_bill_scenario_commitment_modification_request_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      ids =
-       value_for_key batch_delete_bill_scenario_commitment_modification_entries_of_yojson "ids"
-         _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+       value_for_key_or ~default:[]
+         batch_delete_bill_scenario_commitment_modification_entries_of_yojson "ids" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_delete_bill_scenario_commitment_modification_request)
 
@@ -2117,9 +2170,9 @@ let batch_create_workload_estimate_usage_item_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : batch_create_workload_estimate_usage_item)
 
@@ -2179,13 +2232,15 @@ let batch_create_workload_estimate_usage_entry_of_yojson tree path =
          (value_for_key historical_usage_entity_of_yojson "historicalUsage")
          _list path;
      amount =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "amount" _list path;
-     usage_account_id = value_for_key account_id_of_yojson "usageAccountId" _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+         "amount" _list path;
+     usage_account_id =
+       value_for_key_or ~default:"" account_id_of_yojson "usageAccountId" _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     key = value_for_key key_of_yojson "key" _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     key = value_for_key_or ~default:"" key_of_yojson "key" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : batch_create_workload_estimate_usage_entry)
 
@@ -2196,8 +2251,11 @@ let batch_create_workload_estimate_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     usage = value_for_key batch_create_workload_estimate_usage_entries_of_yojson "usage" _list path;
-     workload_estimate_id = value_for_key resource_id_of_yojson "workloadEstimateId" _list path;
+     usage =
+       value_for_key_or ~default:[] batch_create_workload_estimate_usage_entries_of_yojson "usage"
+         _list path;
+     workload_estimate_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "workloadEstimateId" _list path;
    }
     : batch_create_workload_estimate_usage_request)
 
@@ -2221,9 +2279,9 @@ let batch_create_bill_scenario_usage_modification_item_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "location")
          _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : batch_create_bill_scenario_usage_modification_item)
 
@@ -2287,14 +2345,15 @@ let batch_create_bill_scenario_usage_modification_entry_of_yojson tree path =
          (value_for_key historical_usage_entity_of_yojson "historicalUsage")
          _list path;
      amounts = option_of_yojson (value_for_key usage_amounts_of_yojson "amounts") _list path;
-     usage_account_id = value_for_key account_id_of_yojson "usageAccountId" _list path;
+     usage_account_id =
+       value_for_key_or ~default:"" account_id_of_yojson "usageAccountId" _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     key = value_for_key key_of_yojson "key" _list path;
+     key = value_for_key_or ~default:"" key_of_yojson "key" _list path;
      availability_zone =
        option_of_yojson (value_for_key availability_zone_of_yojson "availabilityZone") _list path;
-     operation = value_for_key operation_of_yojson "operation" _list path;
-     usage_type = value_for_key usage_type_of_yojson "usageType" _list path;
-     service_code = value_for_key service_code_of_yojson "serviceCode" _list path;
+     operation = value_for_key_or ~default:"" operation_of_yojson "operation" _list path;
+     usage_type = value_for_key_or ~default:"" usage_type_of_yojson "usageType" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "serviceCode" _list path;
    }
     : batch_create_bill_scenario_usage_modification_entry)
 
@@ -2306,9 +2365,10 @@ let batch_create_bill_scenario_usage_modification_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      usage_modifications =
-       value_for_key batch_create_bill_scenario_usage_modification_entries_of_yojson
+       value_for_key_or ~default:[] batch_create_bill_scenario_usage_modification_entries_of_yojson
          "usageModifications" _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_create_bill_scenario_usage_modification_request)
 
@@ -2385,9 +2445,10 @@ let batch_create_bill_scenario_commitment_modification_entry_of_yojson tree path
      commitment_action =
        value_for_key bill_scenario_commitment_modification_action_of_yojson "commitmentAction" _list
          path;
-     usage_account_id = value_for_key account_id_of_yojson "usageAccountId" _list path;
+     usage_account_id =
+       value_for_key_or ~default:"" account_id_of_yojson "usageAccountId" _list path;
      group = option_of_yojson (value_for_key usage_group_of_yojson "group") _list path;
-     key = value_for_key key_of_yojson "key" _list path;
+     key = value_for_key_or ~default:"" key_of_yojson "key" _list path;
    }
     : batch_create_bill_scenario_commitment_modification_entry)
 
@@ -2399,9 +2460,11 @@ let batch_create_bill_scenario_commitment_modification_request_of_yojson tree pa
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      commitment_modifications =
-       value_for_key batch_create_bill_scenario_commitment_modification_entries_of_yojson
+       value_for_key_or ~default:[]
+         batch_create_bill_scenario_commitment_modification_entries_of_yojson
          "commitmentModifications" _list path;
-     bill_scenario_id = value_for_key resource_id_of_yojson "billScenarioId" _list path;
+     bill_scenario_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "billScenarioId" _list path;
    }
     : batch_create_bill_scenario_commitment_modification_request)
 
@@ -2409,6 +2472,7 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)

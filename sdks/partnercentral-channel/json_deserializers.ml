@@ -15,11 +15,14 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
      code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "code" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "code"
+         _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -35,7 +38,8 @@ let validation_exception_of_yojson tree path =
          _list path;
      reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : validation_exception)
 
@@ -86,8 +90,8 @@ let resold_enterprise_of_yojson tree path =
      charge_account_id =
        option_of_yojson (value_for_key account_id_of_yojson "chargeAccountId") _list path;
      tam_location =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "tamLocation" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "tamLocation" _list path;
      coverage = value_for_key coverage_of_yojson "coverage" _list path;
    }
     : resold_enterprise)
@@ -105,8 +109,8 @@ let partner_led_support_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tam_location =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "tamLocation" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "tamLocation" _list path;
      provider = option_of_yojson (value_for_key provider_of_yojson "provider") _list path;
      coverage = value_for_key coverage_of_yojson "coverage" _list path;
    }
@@ -118,8 +122,8 @@ let resold_unified_operations_of_yojson tree path =
      charge_account_id =
        option_of_yojson (value_for_key account_id_of_yojson "chargeAccountId") _list path;
      tam_location =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "tamLocation" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "tamLocation" _list path;
      coverage = value_for_key coverage_of_yojson "coverage" _list path;
    }
     : resold_unified_operations)
@@ -143,10 +147,11 @@ let update_relationship_request_of_yojson tree path =
        option_of_yojson (value_for_key relationship_display_name_of_yojson "displayName") _list path;
      revision = option_of_yojson (value_for_key revision_of_yojson "revision") _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
-     identifier = value_for_key relationship_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     identifier =
+       value_for_key_or ~default:"" relationship_identifier_of_yojson "identifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : update_relationship_request)
 
@@ -162,7 +167,8 @@ let throttling_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : throttling_exception)
 
@@ -178,7 +184,8 @@ let resource_not_found_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -186,7 +193,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -194,13 +202,14 @@ let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : conflict_exception)
 
@@ -212,7 +221,8 @@ let access_denied_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "reason")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)
 
@@ -252,8 +262,9 @@ let update_program_management_account_request_of_yojson tree path =
          _list path;
      revision = option_of_yojson (value_for_key revision_of_yojson "revision") _list path;
      identifier =
-       value_for_key program_management_account_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson "identifier"
+         _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : update_program_management_account_request)
 
@@ -268,8 +279,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key taggable_arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" taggable_arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -282,8 +293,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -292,8 +303,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key taggable_arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" taggable_arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -359,7 +370,7 @@ let start_service_period_payload_of_yojson tree path =
        value_for_key service_period_type_of_yojson "servicePeriodType" _list path;
      note = option_of_yojson (value_for_key note_of_yojson "note") _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
    }
     : start_service_period_payload)
@@ -381,16 +392,17 @@ let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      quota_code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "quotaCode" _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -436,7 +448,7 @@ let revoke_service_period_payload_of_yojson tree path =
   ({
      note = option_of_yojson (value_for_key note_of_yojson "note") _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
    }
     : revoke_service_period_payload)
@@ -570,8 +582,9 @@ let channel_handshake_identifier_of_yojson = string_of_yojson
 let reject_channel_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key channel_handshake_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     identifier =
+       value_for_key_or ~default:"" channel_handshake_identifier_of_yojson "identifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : reject_channel_handshake_request)
 
@@ -670,7 +683,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key taggable_arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" taggable_arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let participant_type_of_yojson (tree : t) path =
@@ -737,7 +750,7 @@ let list_relationships_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : list_relationships_request)
 
@@ -794,7 +807,7 @@ let list_program_management_accounts_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : list_program_management_accounts_request)
 
@@ -923,7 +936,7 @@ let list_channel_handshakes_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
      participant_type = value_for_key participant_type_of_yojson "participantType" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
      handshake_type = value_for_key handshake_type_of_yojson "handshakeType" _list path;
    }
     : list_channel_handshakes_request)
@@ -941,11 +954,12 @@ let get_relationship_response_of_yojson tree path =
 let get_relationship_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key relationship_identifier_of_yojson "identifier" _list path;
+     identifier =
+       value_for_key_or ~default:"" relationship_identifier_of_yojson "identifier" _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : get_relationship_request)
 
@@ -960,10 +974,11 @@ let delete_relationship_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
-     identifier = value_for_key relationship_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     identifier =
+       value_for_key_or ~default:"" relationship_identifier_of_yojson "identifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : delete_relationship_request)
 
@@ -976,8 +991,9 @@ let delete_program_management_account_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      identifier =
-       value_for_key program_management_account_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson "identifier"
+         _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : delete_program_management_account_request)
 
@@ -1011,13 +1027,15 @@ let create_relationship_request_of_yojson tree path =
        option_of_yojson
          (value_for_key resale_account_model_of_yojson "resaleAccountModel")
          _list path;
-     display_name = value_for_key relationship_display_name_of_yojson "displayName" _list path;
-     associated_account_id = value_for_key account_id_of_yojson "associatedAccountId" _list path;
+     display_name =
+       value_for_key_or ~default:"" relationship_display_name_of_yojson "displayName" _list path;
+     associated_account_id =
+       value_for_key_or ~default:"" account_id_of_yojson "associatedAccountId" _list path;
      program_management_account_identifier =
-       value_for_key program_management_account_identifier_of_yojson
+       value_for_key_or ~default:"" program_management_account_identifier_of_yojson
          "programManagementAccountIdentifier" _list path;
      association_type = value_for_key association_type_of_yojson "associationType" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : create_relationship_request)
 
@@ -1045,11 +1063,12 @@ let create_program_management_account_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     account_id = value_for_key account_id_of_yojson "accountId" _list path;
+     account_id = value_for_key_or ~default:"" account_id_of_yojson "accountId" _list path;
      display_name =
-       value_for_key program_management_account_display_name_of_yojson "displayName" _list path;
+       value_for_key_or ~default:"" program_management_account_display_name_of_yojson "displayName"
+         _list path;
      program = value_for_key program_of_yojson "program" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : create_program_management_account_request)
 
@@ -1090,9 +1109,9 @@ let create_channel_handshake_request_of_yojson tree path =
      payload =
        option_of_yojson (value_for_key channel_handshake_payload_of_yojson "payload") _list path;
      associated_resource_identifier =
-       value_for_key associated_resource_identifier_of_yojson "associatedResourceIdentifier" _list
-         path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+       value_for_key_or ~default:"" associated_resource_identifier_of_yojson
+         "associatedResourceIdentifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
      handshake_type = value_for_key handshake_type_of_yojson "handshakeType" _list path;
    }
     : create_channel_handshake_request)
@@ -1119,8 +1138,9 @@ let cancel_channel_handshake_response_of_yojson tree path =
 let cancel_channel_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key channel_handshake_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     identifier =
+       value_for_key_or ~default:"" channel_handshake_identifier_of_yojson "identifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : cancel_channel_handshake_request)
 
@@ -1146,7 +1166,8 @@ let accept_channel_handshake_response_of_yojson tree path =
 let accept_channel_handshake_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key channel_handshake_identifier_of_yojson "identifier" _list path;
-     catalog = value_for_key catalog_of_yojson "catalog" _list path;
+     identifier =
+       value_for_key_or ~default:"" channel_handshake_identifier_of_yojson "identifier" _list path;
+     catalog = value_for_key_or ~default:"" catalog_of_yojson "catalog" _list path;
    }
     : accept_channel_handshake_request)

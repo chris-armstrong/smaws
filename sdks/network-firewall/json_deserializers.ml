@@ -98,7 +98,8 @@ let subnet_mapping_of_yojson tree path =
   ({
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "IPAddressType") _list path;
-     subnet_id = value_for_key collection_member__string_of_yojson "SubnetId" _list path;
+     subnet_id =
+       value_for_key_or ~default:"" collection_member__string_of_yojson "SubnetId" _list path;
    }
     : subnet_mapping)
 
@@ -109,8 +110,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -121,11 +122,14 @@ let vpc_endpoint_association_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     subnet_mapping = value_for_key subnet_mapping_of_yojson "SubnetMapping" _list path;
-     vpc_id = value_for_key vpc_id_of_yojson "VpcId" _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     subnet_mapping =
+       value_for_key_or
+         ~default:({ ip_address_type = None; subnet_id = "" } : subnet_mapping)
+         subnet_mapping_of_yojson "SubnetMapping" _list path;
+     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "VpcId" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
      vpc_endpoint_association_arn =
-       value_for_key resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
+       value_for_key_or ~default:"" resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
      vpc_endpoint_association_id =
        option_of_yojson (value_for_key resource_id_of_yojson "VpcEndpointAssociationId") _list path;
    }
@@ -218,11 +222,13 @@ let tls_inspection_configuration_response_of_yojson tree path =
          (value_for_key resource_status_of_yojson "TLSInspectionConfigurationStatus")
          _list path;
      tls_inspection_configuration_id =
-       value_for_key resource_id_of_yojson "TLSInspectionConfigurationId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "TLSInspectionConfigurationId" _list path;
      tls_inspection_configuration_name =
-       value_for_key resource_name_of_yojson "TLSInspectionConfigurationName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "TLSInspectionConfigurationName" _list
+         path;
      tls_inspection_configuration_arn =
-       value_for_key resource_arn_of_yojson "TLSInspectionConfigurationArn" _list path;
+       value_for_key_or ~default:"" resource_arn_of_yojson "TLSInspectionConfigurationArn" _list
+         path;
    }
     : tls_inspection_configuration_response)
 
@@ -230,9 +236,25 @@ let update_tls_inspection_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tls_inspection_configuration_response =
-       value_for_key tls_inspection_configuration_response_of_yojson
-         "TLSInspectionConfigurationResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              certificate_authority = None;
+              certificates = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              last_modified_time = None;
+              tags = None;
+              description = None;
+              tls_inspection_configuration_status = None;
+              tls_inspection_configuration_id = "";
+              tls_inspection_configuration_name = "";
+              tls_inspection_configuration_arn = "";
+            }
+             : tls_inspection_configuration_response)
+         tls_inspection_configuration_response_of_yojson "TLSInspectionConfigurationResponse" _list
+         path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : update_tls_inspection_configuration_response)
 
@@ -249,7 +271,8 @@ let address_definition_of_yojson = string_of_yojson
 let address_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     address_definition = value_for_key address_definition_of_yojson "AddressDefinition" _list path;
+     address_definition =
+       value_for_key_or ~default:"" address_definition_of_yojson "AddressDefinition" _list path;
    }
     : address)
 
@@ -259,8 +282,8 @@ let port_range_bound_of_yojson = int_of_yojson
 let port_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     to_port = value_for_key port_range_bound_of_yojson "ToPort" _list path;
-     from_port = value_for_key port_range_bound_of_yojson "FromPort" _list path;
+     to_port = value_for_key_or ~default:0 port_range_bound_of_yojson "ToPort" _list path;
+     from_port = value_for_key_or ~default:0 port_range_bound_of_yojson "FromPort" _list path;
    }
     : port_range)
 
@@ -344,14 +367,16 @@ let tls_inspection_configuration_of_yojson tree path =
 let update_tls_inspection_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      encryption_configuration =
        option_of_yojson
          (value_for_key encryption_configuration_of_yojson "EncryptionConfiguration")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      tls_inspection_configuration =
-       value_for_key tls_inspection_configuration_of_yojson "TLSInspectionConfiguration" _list path;
+       value_for_key_or
+         ~default:({ server_certificate_configurations = None } : tls_inspection_configuration)
+         tls_inspection_configuration_of_yojson "TLSInspectionConfiguration" _list path;
      tls_inspection_configuration_name =
        option_of_yojson
          (value_for_key resource_name_of_yojson "TLSInspectionConfigurationName")
@@ -396,7 +421,7 @@ let update_subnet_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      subnet_change_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "SubnetChangeProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -407,7 +432,8 @@ let update_subnet_change_protection_response_of_yojson tree path =
 let update_subnet_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subnet_change_protection = value_for_key boolean__of_yojson "SubnetChangeProtection" _list path;
+     subnet_change_protection =
+       value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -519,9 +545,10 @@ let rule_group_response_of_yojson tree path =
      capacity = option_of_yojson (value_for_key rule_capacity_of_yojson "Capacity") _list path;
      type_ = option_of_yojson (value_for_key rule_group_type_of_yojson "Type") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     rule_group_id = value_for_key resource_id_of_yojson "RuleGroupId" _list path;
-     rule_group_name = value_for_key resource_name_of_yojson "RuleGroupName" _list path;
-     rule_group_arn = value_for_key resource_arn_of_yojson "RuleGroupArn" _list path;
+     rule_group_id = value_for_key_or ~default:"" resource_id_of_yojson "RuleGroupId" _list path;
+     rule_group_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "RuleGroupName" _list path;
+     rule_group_arn = value_for_key_or ~default:"" resource_arn_of_yojson "RuleGroupArn" _list path;
    }
     : rule_group_response)
 
@@ -529,14 +556,38 @@ let update_rule_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rule_group_response =
-       value_for_key rule_group_response_of_yojson "RuleGroupResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              summary_configuration = None;
+              analysis_results = None;
+              last_modified_time = None;
+              sns_topic = None;
+              source_metadata = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_capacity = None;
+              tags = None;
+              rule_group_status = None;
+              capacity = None;
+              type_ = None;
+              description = None;
+              rule_group_id = "";
+              rule_group_name = "";
+              rule_group_arn = "";
+            }
+             : rule_group_response)
+         rule_group_response_of_yojson "RuleGroupResponse" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : update_rule_group_response)
 
 let ip_set_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ definition = value_for_key variable_definition_list_of_yojson "Definition" _list path }
+  ({
+     definition =
+       value_for_key_or ~default:[] variable_definition_list_of_yojson "Definition" _list path;
+   }
     : ip_set)
 
 let rule_variable_name_of_yojson = string_of_yojson
@@ -614,8 +665,8 @@ let rules_source_list_of_yojson tree path =
   ({
      generated_rules_type =
        value_for_key generated_rules_type_of_yojson "GeneratedRulesType" _list path;
-     target_types = value_for_key target_types_of_yojson "TargetTypes" _list path;
-     targets = value_for_key rule_targets_of_yojson "Targets" _list path;
+     target_types = value_for_key_or ~default:[] target_types_of_yojson "TargetTypes" _list path;
+     targets = value_for_key_or ~default:[] rule_targets_of_yojson "Targets" _list path;
    }
     : rules_source_list)
 
@@ -677,11 +728,11 @@ let destination_of_yojson = string_of_yojson
 let header_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     destination_port = value_for_key port_of_yojson "DestinationPort" _list path;
-     destination = value_for_key destination_of_yojson "Destination" _list path;
+     destination_port = value_for_key_or ~default:"" port_of_yojson "DestinationPort" _list path;
+     destination = value_for_key_or ~default:"" destination_of_yojson "Destination" _list path;
      direction = value_for_key stateful_rule_direction_of_yojson "Direction" _list path;
-     source_port = value_for_key port_of_yojson "SourcePort" _list path;
-     source = value_for_key source_of_yojson "Source" _list path;
+     source_port = value_for_key_or ~default:"" port_of_yojson "SourcePort" _list path;
+     source = value_for_key_or ~default:"" source_of_yojson "Source" _list path;
      protocol = value_for_key stateful_rule_protocol_of_yojson "Protocol" _list path;
    }
     : header)
@@ -694,7 +745,7 @@ let rule_option_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      settings = option_of_yojson (value_for_key settings_of_yojson "Settings") _list path;
-     keyword = value_for_key keyword_of_yojson "Keyword" _list path;
+     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
    }
     : rule_option)
 
@@ -703,7 +754,7 @@ let rule_options_of_yojson tree path = list_of_yojson rule_option_of_yojson tree
 let stateful_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rule_options = value_for_key rule_options_of_yojson "RuleOptions" _list path;
+     rule_options = value_for_key_or ~default:[] rule_options_of_yojson "RuleOptions" _list path;
      header = value_for_key header_of_yojson "Header" _list path;
      action = value_for_key stateful_action_of_yojson "Action" _list path;
    }
@@ -732,7 +783,7 @@ let tcp_flag_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      masks = option_of_yojson (value_for_key flags_of_yojson "Masks") _list path;
-     flags = value_for_key flags_of_yojson "Flags" _list path;
+     flags = value_for_key_or ~default:[] flags_of_yojson "Flags" _list path;
    }
     : tcp_flag_field)
 
@@ -757,8 +808,20 @@ let stateless_actions_of_yojson tree path =
 let rule_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     actions = value_for_key stateless_actions_of_yojson "Actions" _list path;
-     match_attributes = value_for_key match_attributes_of_yojson "MatchAttributes" _list path;
+     actions = value_for_key_or ~default:[] stateless_actions_of_yojson "Actions" _list path;
+     match_attributes =
+       value_for_key_or
+         ~default:
+           ({
+              tcp_flags = None;
+              protocols = None;
+              destination_ports = None;
+              source_ports = None;
+              destinations = None;
+              sources = None;
+            }
+             : match_attributes)
+         match_attributes_of_yojson "MatchAttributes" _list path;
    }
     : rule_definition)
 
@@ -767,8 +830,25 @@ let priority_of_yojson = int_of_yojson
 let stateless_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     priority = value_for_key priority_of_yojson "Priority" _list path;
-     rule_definition = value_for_key rule_definition_of_yojson "RuleDefinition" _list path;
+     priority = value_for_key_or ~default:0 priority_of_yojson "Priority" _list path;
+     rule_definition =
+       value_for_key_or
+         ~default:
+           ({
+              actions = [];
+              match_attributes =
+                ({
+                   tcp_flags = None;
+                   protocols = None;
+                   destination_ports = None;
+                   source_ports = None;
+                   destinations = None;
+                   sources = None;
+                 }
+                  : match_attributes);
+            }
+             : rule_definition)
+         rule_definition_of_yojson "RuleDefinition" _list path;
    }
     : stateless_rule)
 
@@ -778,13 +858,14 @@ let dimension_value_of_yojson = string_of_yojson
 
 let dimension_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ value = value_for_key dimension_value_of_yojson "Value" _list path } : dimension)
+  ({ value = value_for_key_or ~default:"" dimension_value_of_yojson "Value" _list path }
+    : dimension)
 
 let dimensions_of_yojson tree path = list_of_yojson dimension_of_yojson tree path
 
 let publish_metric_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dimensions = value_for_key dimensions_of_yojson "Dimensions" _list path }
+  ({ dimensions = value_for_key_or ~default:[] dimensions_of_yojson "Dimensions" _list path }
     : publish_metric_action)
 
 let action_definition_of_yojson tree path =
@@ -800,8 +881,11 @@ let action_definition_of_yojson tree path =
 let custom_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action_definition = value_for_key action_definition_of_yojson "ActionDefinition" _list path;
-     action_name = value_for_key action_name_of_yojson "ActionName" _list path;
+     action_definition =
+       value_for_key_or
+         ~default:({ publish_metric_action = None } : action_definition)
+         action_definition_of_yojson "ActionDefinition" _list path;
+     action_name = value_for_key_or ~default:"" action_name_of_yojson "ActionName" _list path;
    }
     : custom_action)
 
@@ -812,7 +896,8 @@ let stateless_rules_and_custom_actions_of_yojson tree path =
   ({
      custom_actions =
        option_of_yojson (value_for_key custom_actions_of_yojson "CustomActions") _list path;
-     stateless_rules = value_for_key stateless_rules_of_yojson "StatelessRules" _list path;
+     stateless_rules =
+       value_for_key_or ~default:[] stateless_rules_of_yojson "StatelessRules" _list path;
    }
     : stateless_rules_and_custom_actions)
 
@@ -853,7 +938,17 @@ let rule_group_of_yojson tree path =
        option_of_yojson
          (value_for_key stateful_rule_options_of_yojson "StatefulRuleOptions")
          _list path;
-     rules_source = value_for_key rules_source_of_yojson "RulesSource" _list path;
+     rules_source =
+       value_for_key_or
+         ~default:
+           ({
+              stateless_rules_and_custom_actions = None;
+              stateful_rules = None;
+              rules_source_list = None;
+              rules_string = None;
+            }
+             : rules_source)
+         rules_source_of_yojson "RulesSource" _list path;
      reference_sets =
        option_of_yojson (value_for_key reference_sets_of_yojson "ReferenceSets") _list path;
      rule_variables =
@@ -885,7 +980,7 @@ let update_rule_group_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_name_of_yojson "RuleGroupName") _list path;
      rule_group_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "RuleGroupArn") _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : update_rule_group_request)
 
@@ -951,7 +1046,7 @@ let update_proxy_rule_response_of_yojson tree path =
 let update_proxy_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      remove_conditions =
        option_of_yojson
          (value_for_key proxy_rule_condition_list_of_yojson "RemoveConditions")
@@ -962,7 +1057,8 @@ let update_proxy_rule_request_of_yojson tree path =
          _list path;
      action = option_of_yojson (value_for_key proxy_rule_phase_action_of_yojson "Action") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     proxy_rule_name = value_for_key resource_name_of_yojson "ProxyRuleName" _list path;
+     proxy_rule_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "ProxyRuleName" _list path;
      proxy_rule_group_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyRuleGroupArn") _list path;
      proxy_rule_group_name =
@@ -1015,8 +1111,8 @@ let update_proxy_rule_priorities_response_of_yojson tree path =
 let update_proxy_rule_priorities_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
-     rules = value_for_key proxy_rule_priority_list_of_yojson "Rules" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
+     rules = value_for_key_or ~default:[] proxy_rule_priority_list_of_yojson "Rules" _list path;
      rule_group_request_phase =
        value_for_key rule_group_request_phase_of_yojson "RuleGroupRequestPhase" _list path;
      proxy_rule_group_arn =
@@ -1070,8 +1166,9 @@ let proxy_rule_group_priority_list_of_yojson tree path =
 let update_proxy_rule_group_priorities_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
-     rule_groups = value_for_key proxy_rule_group_priority_list_of_yojson "RuleGroups" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
+     rule_groups =
+       value_for_key_or ~default:[] proxy_rule_group_priority_list_of_yojson "RuleGroups" _list path;
      proxy_configuration_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyConfigurationArn") _list path;
      proxy_configuration_name =
@@ -1192,7 +1289,7 @@ let listener_property_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key listener_property_type_of_yojson "Type" _list path;
-     port = value_for_key nat_gateway_port_of_yojson "Port" _list path;
+     port = value_for_key_or ~default:0 nat_gateway_port_of_yojson "Port" _list path;
    }
     : listener_property_request)
 
@@ -1211,7 +1308,7 @@ let tls_intercept_properties_request_of_yojson tree path =
 let update_proxy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      tls_intercept_properties =
        option_of_yojson
          (value_for_key tls_intercept_properties_request_of_yojson "TlsInterceptProperties")
@@ -1226,7 +1323,8 @@ let update_proxy_request_of_yojson tree path =
          _list path;
      proxy_arn = option_of_yojson (value_for_key resource_arn_of_yojson "ProxyArn") _list path;
      proxy_name = option_of_yojson (value_for_key resource_name_of_yojson "ProxyName") _list path;
-     nat_gateway_id = value_for_key nat_gateway_id_of_yojson "NatGatewayId" _list path;
+     nat_gateway_id =
+       value_for_key_or ~default:"" nat_gateway_id_of_yojson "NatGatewayId" _list path;
    }
     : update_proxy_request)
 
@@ -1301,10 +1399,14 @@ let update_proxy_configuration_response_of_yojson tree path =
 let update_proxy_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      default_rule_phase_actions =
-       value_for_key proxy_config_default_rule_phase_actions_request_of_yojson
-         "DefaultRulePhaseActions" _list path;
+       value_for_key_or
+         ~default:
+           ({ post_respons_e = None; pre_reques_t = None; pre_dn_s = None }
+             : proxy_config_default_rule_phase_actions_request)
+         proxy_config_default_rule_phase_actions_request_of_yojson "DefaultRulePhaseActions" _list
+         path;
      proxy_configuration_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyConfigurationArn") _list path;
      proxy_configuration_name =
@@ -1346,7 +1448,8 @@ let log_destination_map_of_yojson tree path =
 let log_destination_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     log_destination = value_for_key log_destination_map_of_yojson "LogDestination" _list path;
+     log_destination =
+       value_for_key_or ~default:[] log_destination_map_of_yojson "LogDestination" _list path;
      log_destination_type =
        value_for_key log_destination_type_of_yojson "LogDestinationType" _list path;
      log_type = value_for_key log_type_of_yojson "LogType" _list path;
@@ -1360,7 +1463,8 @@ let logging_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      log_destination_configs =
-       value_for_key log_destination_configs_of_yojson "LogDestinationConfigs" _list path;
+       value_for_key_or ~default:[] log_destination_configs_of_yojson "LogDestinationConfigs" _list
+         path;
    }
     : logging_configuration)
 
@@ -1434,9 +1538,12 @@ let firewall_policy_response_of_yojson tree path =
      firewall_policy_status =
        option_of_yojson (value_for_key resource_status_of_yojson "FirewallPolicyStatus") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     firewall_policy_id = value_for_key resource_id_of_yojson "FirewallPolicyId" _list path;
-     firewall_policy_arn = value_for_key resource_arn_of_yojson "FirewallPolicyArn" _list path;
-     firewall_policy_name = value_for_key resource_name_of_yojson "FirewallPolicyName" _list path;
+     firewall_policy_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "FirewallPolicyId" _list path;
+     firewall_policy_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "FirewallPolicyArn" _list path;
+     firewall_policy_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "FirewallPolicyName" _list path;
    }
     : firewall_policy_response)
 
@@ -1444,16 +1551,33 @@ let update_firewall_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_response =
-       value_for_key firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_time = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_stateful_domain_capacity = None;
+              consumed_stateful_rule_capacity = None;
+              consumed_stateless_rule_capacity = None;
+              tags = None;
+              firewall_policy_status = None;
+              description = None;
+              firewall_policy_id = "";
+              firewall_policy_arn = "";
+              firewall_policy_name = "";
+            }
+             : firewall_policy_response)
+         firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : update_firewall_policy_response)
 
 let stateless_rule_group_reference_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     priority = value_for_key priority_of_yojson "Priority" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     priority = value_for_key_or ~default:0 priority_of_yojson "Priority" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : stateless_rule_group_reference)
 
@@ -1485,7 +1609,7 @@ let stateful_rule_group_reference_of_yojson tree path =
      override =
        option_of_yojson (value_for_key stateful_rule_group_override_of_yojson "Override") _list path;
      priority = option_of_yojson (value_for_key priority_of_yojson "Priority") _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : stateful_rule_group_reference)
 
@@ -1568,9 +1692,10 @@ let firewall_policy_of_yojson tree path =
      stateless_custom_actions =
        option_of_yojson (value_for_key custom_actions_of_yojson "StatelessCustomActions") _list path;
      stateless_fragment_default_actions =
-       value_for_key stateless_actions_of_yojson "StatelessFragmentDefaultActions" _list path;
+       value_for_key_or ~default:[] stateless_actions_of_yojson "StatelessFragmentDefaultActions"
+         _list path;
      stateless_default_actions =
-       value_for_key stateless_actions_of_yojson "StatelessDefaultActions" _list path;
+       value_for_key_or ~default:[] stateless_actions_of_yojson "StatelessDefaultActions" _list path;
      stateless_rule_group_references =
        option_of_yojson
          (value_for_key stateless_rule_group_references_of_yojson "StatelessRuleGroupReferences")
@@ -1587,12 +1712,28 @@ let update_firewall_policy_request_of_yojson tree path =
          _list path;
      dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     firewall_policy = value_for_key firewall_policy_of_yojson "FirewallPolicy" _list path;
+     firewall_policy =
+       value_for_key_or
+         ~default:
+           ({
+              enable_tls_session_holding = None;
+              policy_variables = None;
+              tls_inspection_configuration_arn = None;
+              stateful_engine_options = None;
+              stateful_default_actions = None;
+              stateful_rule_group_references = None;
+              stateless_custom_actions = None;
+              stateless_fragment_default_actions = [];
+              stateless_default_actions = [];
+              stateless_rule_group_references = None;
+            }
+             : firewall_policy)
+         firewall_policy_of_yojson "FirewallPolicy" _list path;
      firewall_policy_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallPolicyName") _list path;
      firewall_policy_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "FirewallPolicyArn") _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : update_firewall_policy_request)
 
@@ -1600,9 +1741,9 @@ let update_firewall_policy_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "FirewallPolicyChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+            path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1614,7 +1755,8 @@ let update_firewall_policy_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_change_protection =
-       value_for_key boolean__of_yojson "FirewallPolicyChangeProtection" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+         path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1677,7 +1819,7 @@ let update_firewall_delete_protection_response_of_yojson tree path =
   ({
      update_token = option_of_yojson (value_for_key update_token_of_yojson "UpdateToken") _list path;
      delete_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "DeleteProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1687,7 +1829,8 @@ let update_firewall_delete_protection_response_of_yojson tree path =
 let update_firewall_delete_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     delete_protection = value_for_key boolean__of_yojson "DeleteProtection" _list path;
+     delete_protection =
+       value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1751,8 +1894,8 @@ let container_attribute_value_of_yojson = string_of_yojson
 let container_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key container_attribute_value_of_yojson "Value" _list path;
-     key = value_for_key container_attribute_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" container_attribute_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" container_attribute_key_of_yojson "Key" _list path;
    }
     : container_attribute)
 
@@ -1764,7 +1907,7 @@ let container_monitoring_configuration_of_yojson tree path =
   ({
      attribute_filters =
        option_of_yojson (value_for_key container_attributes_of_yojson "AttributeFilters") _list path;
-     cluster_arn = value_for_key resource_arn_of_yojson "ClusterArn" _list path;
+     cluster_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ClusterArn" _list path;
    }
     : container_monitoring_configuration)
 
@@ -1808,10 +1951,10 @@ let update_container_association_response_of_yojson tree path =
 let update_container_association_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      container_monitoring_configurations =
-       value_for_key container_monitoring_configurations_of_yojson
+       value_for_key_or ~default:[] container_monitoring_configurations_of_yojson
          "ContainerMonitoringConfigurations" _list path;
      type_ = value_for_key container_monitoring_type_of_yojson "Type" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
@@ -1828,9 +1971,9 @@ let update_availability_zone_change_protection_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection"
+            _list path);
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1842,7 +1985,8 @@ let update_availability_zone_change_protection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection" _list
+         path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -1859,8 +2003,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -1868,7 +2012,8 @@ let count_of_yojson = int_of_yojson
 
 let unique_sources_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ count = option_of_yojson (value_for_key count_of_yojson "Count") _list path } : unique_sources)
+  ({ count = Some (value_for_key_or ~default:0 count_of_yojson "Count" _list path) }
+    : unique_sources)
 
 let transit_gateway_id_of_yojson = string_of_yojson
 let transit_gateway_attachment_sync_state_message_of_yojson = string_of_yojson
@@ -1917,8 +2062,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -2058,7 +2203,7 @@ let flow_filters_of_yojson tree path = list_of_yojson flow_filter_of_yojson tree
 let start_flow_flush_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     flow_filters = value_for_key flow_filters_of_yojson "FlowFilters" _list path;
+     flow_filters = value_for_key_or ~default:[] flow_filters_of_yojson "FlowFilters" _list path;
      minimum_flow_age_in_seconds =
        option_of_yojson (value_for_key age_of_yojson "MinimumFlowAgeInSeconds") _list path;
      vpc_endpoint_id =
@@ -2069,7 +2214,7 @@ let start_flow_flush_request_of_yojson tree path =
          _list path;
      availability_zone =
        option_of_yojson (value_for_key availability_zone_of_yojson "AvailabilityZone") _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : start_flow_flush_request)
 
@@ -2089,7 +2234,7 @@ let start_flow_capture_response_of_yojson tree path =
 let start_flow_capture_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     flow_filters = value_for_key flow_filters_of_yojson "FlowFilters" _list path;
+     flow_filters = value_for_key_or ~default:[] flow_filters_of_yojson "FlowFilters" _list path;
      minimum_flow_age_in_seconds =
        option_of_yojson (value_for_key age_of_yojson "MinimumFlowAgeInSeconds") _list path;
      vpc_endpoint_id =
@@ -2100,7 +2245,7 @@ let start_flow_capture_request_of_yojson tree path =
          _list path;
      availability_zone =
        option_of_yojson (value_for_key availability_zone_of_yojson "AvailabilityZone") _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : start_flow_capture_request)
 
@@ -2108,7 +2253,10 @@ let analysis_report_id_of_yojson = string_of_yojson
 
 let start_analysis_report_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path }
+  ({
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
+   }
     : start_analysis_report_response)
 
 let start_analysis_report_request_of_yojson tree path =
@@ -2164,7 +2312,8 @@ let reject_network_firewall_transit_gateway_attachment_response_of_yojson tree p
        value_for_key transit_gateway_attachment_status_of_yojson "TransitGatewayAttachmentStatus"
          _list path;
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : reject_network_firewall_transit_gateway_attachment_response)
 
@@ -2172,7 +2321,8 @@ let reject_network_firewall_transit_gateway_attachment_request_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : reject_network_firewall_transit_gateway_attachment_request)
 
@@ -2185,8 +2335,8 @@ let policy_string_of_yojson = string_of_yojson
 let put_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy = value_for_key policy_string_of_yojson "Policy" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     policy = value_for_key_or ~default:"" policy_string_of_yojson "Policy" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : put_resource_policy_request)
 
@@ -2326,7 +2476,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
      max_results =
        option_of_yojson
          (value_for_key tags_pagination_max_results_of_yojson "MaxResults")
@@ -2471,7 +2621,7 @@ let list_flow_operations_request_of_yojson tree path =
          _list path;
      availability_zone =
        option_of_yojson (value_for_key availability_zone_of_yojson "AvailabilityZone") _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : list_flow_operations_request)
 
@@ -2480,7 +2630,7 @@ let byte_count_of_yojson = long_of_yojson
 let flow_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     byte_count = option_of_yojson (value_for_key byte_count_of_yojson "ByteCount") _list path;
+     byte_count = Some (value_for_key_or ~default:0L byte_count_of_yojson "ByteCount" _list path);
      packet_count = option_of_yojson (value_for_key packet_count_of_yojson "PacketCount") _list path;
      age = option_of_yojson (value_for_key age_of_yojson "Age") _list path;
      protocol = option_of_yojson (value_for_key protocol_string_of_yojson "Protocol") _list path;
@@ -2537,8 +2687,9 @@ let list_flow_operation_results_request_of_yojson tree path =
      max_results =
        option_of_yojson (value_for_key pagination_max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     flow_operation_id = value_for_key flow_operation_id_of_yojson "FlowOperationId" _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     flow_operation_id =
+       value_for_key_or ~default:"" flow_operation_id_of_yojson "FlowOperationId" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : list_flow_operation_results_request)
 
@@ -2678,7 +2829,7 @@ let domain_of_yojson = string_of_yojson
 
 let hits_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ count = option_of_yojson (value_for_key count_of_yojson "Count") _list path } : hits)
+  ({ count = Some (value_for_key_or ~default:0 count_of_yojson "Count" _list path) } : hits)
 
 let analysis_type_report_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2725,7 +2876,8 @@ let get_analysis_report_results_request_of_yojson tree path =
      next_token =
        option_of_yojson (value_for_key analysis_report_next_token_of_yojson "NextToken") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
-     analysis_report_id = value_for_key analysis_report_id_of_yojson "AnalysisReportId" _list path;
+     analysis_report_id =
+       value_for_key_or ~default:"" analysis_report_id_of_yojson "AnalysisReportId" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
    }
@@ -2753,7 +2905,7 @@ let az_subnets_of_yojson tree path = list_of_yojson az_subnet_of_yojson tree pat
 let disassociate_subnets_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subnet_ids = value_for_key az_subnets_of_yojson "SubnetIds" _list path;
+     subnet_ids = value_for_key_or ~default:[] az_subnets_of_yojson "SubnetIds" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -2767,7 +2919,8 @@ let availability_zone_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone =
-       value_for_key availability_zone_mapping_string_of_yojson "AvailabilityZone" _list path;
+       value_for_key_or ~default:"" availability_zone_mapping_string_of_yojson "AvailabilityZone"
+         _list path;
    }
     : availability_zone_mapping)
 
@@ -2792,7 +2945,8 @@ let disassociate_availability_zones_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_mappings =
-       value_for_key availability_zone_mappings_of_yojson "AvailabilityZoneMappings" _list path;
+       value_for_key_or ~default:[] availability_zone_mappings_of_yojson "AvailabilityZoneMappings"
+         _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -2814,7 +2968,7 @@ let detach_rule_groups_from_proxy_configuration_response_of_yojson tree path =
 let detach_rule_groups_from_proxy_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
      rule_group_arns =
        option_of_yojson (value_for_key resource_arn_list_of_yojson "RuleGroupArns") _list path;
      rule_group_names =
@@ -2844,7 +2998,7 @@ let describe_vpc_endpoint_association_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vpc_endpoint_association_arn =
-       value_for_key resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
+       value_for_key_or ~default:"" resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
    }
     : describe_vpc_endpoint_association_request)
 
@@ -2852,13 +3006,29 @@ let describe_tls_inspection_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tls_inspection_configuration_response =
-       value_for_key tls_inspection_configuration_response_of_yojson
-         "TLSInspectionConfigurationResponse" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              certificate_authority = None;
+              certificates = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              last_modified_time = None;
+              tags = None;
+              description = None;
+              tls_inspection_configuration_status = None;
+              tls_inspection_configuration_id = "";
+              tls_inspection_configuration_name = "";
+              tls_inspection_configuration_arn = "";
+            }
+             : tls_inspection_configuration_response)
+         tls_inspection_configuration_response_of_yojson "TLSInspectionConfigurationResponse" _list
+         path;
      tls_inspection_configuration =
        option_of_yojson
          (value_for_key tls_inspection_configuration_of_yojson "TLSInspectionConfiguration")
          _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : describe_tls_inspection_configuration_response)
 
@@ -2881,7 +3051,8 @@ let describe_rule_group_summary_response_of_yojson tree path =
   ({
      summary = option_of_yojson (value_for_key summary_of_yojson "Summary") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     rule_group_name = value_for_key resource_name_of_yojson "RuleGroupName" _list path;
+     rule_group_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "RuleGroupName" _list path;
    }
     : describe_rule_group_summary_response)
 
@@ -2913,8 +3084,9 @@ let describe_rule_group_metadata_response_of_yojson tree path =
      capacity = option_of_yojson (value_for_key rule_capacity_of_yojson "Capacity") _list path;
      type_ = option_of_yojson (value_for_key rule_group_type_of_yojson "Type") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     rule_group_name = value_for_key resource_name_of_yojson "RuleGroupName" _list path;
-     rule_group_arn = value_for_key resource_arn_of_yojson "RuleGroupArn" _list path;
+     rule_group_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "RuleGroupName" _list path;
+     rule_group_arn = value_for_key_or ~default:"" resource_arn_of_yojson "RuleGroupArn" _list path;
    }
     : describe_rule_group_metadata_response)
 
@@ -2933,9 +3105,30 @@ let describe_rule_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rule_group_response =
-       value_for_key rule_group_response_of_yojson "RuleGroupResponse" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              summary_configuration = None;
+              analysis_results = None;
+              last_modified_time = None;
+              sns_topic = None;
+              source_metadata = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_capacity = None;
+              tags = None;
+              rule_group_status = None;
+              capacity = None;
+              type_ = None;
+              description = None;
+              rule_group_id = "";
+              rule_group_name = "";
+              rule_group_arn = "";
+            }
+             : rule_group_response)
+         rule_group_response_of_yojson "RuleGroupResponse" _list path;
      rule_group = option_of_yojson (value_for_key rule_group_of_yojson "RuleGroup") _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : describe_rule_group_response)
 
@@ -2959,7 +3152,7 @@ let describe_resource_policy_response_of_yojson tree path =
 
 let describe_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
     : describe_resource_policy_request)
 
 let describe_proxy_rule_group_response_of_yojson tree path =
@@ -2996,7 +3189,8 @@ let describe_proxy_rule_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyRuleGroupArn") _list path;
      proxy_rule_group_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ProxyRuleGroupName") _list path;
-     proxy_rule_name = value_for_key resource_name_of_yojson "ProxyRuleName" _list path;
+     proxy_rule_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "ProxyRuleName" _list path;
    }
     : describe_proxy_rule_request)
 
@@ -3142,7 +3336,8 @@ let describe_flow_operation_response_of_yojson tree path =
 let describe_flow_operation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     flow_operation_id = value_for_key flow_operation_id_of_yojson "FlowOperationId" _list path;
+     flow_operation_id =
+       value_for_key_or ~default:"" flow_operation_id_of_yojson "FlowOperationId" _list path;
      vpc_endpoint_id =
        option_of_yojson (value_for_key vpc_endpoint_id_of_yojson "VpcEndpointId") _list path;
      vpc_endpoint_association_arn =
@@ -3151,7 +3346,7 @@ let describe_flow_operation_request_of_yojson tree path =
          _list path;
      availability_zone =
        option_of_yojson (value_for_key availability_zone_of_yojson "AvailabilityZone") _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : describe_flow_operation_request)
 
@@ -3161,8 +3356,25 @@ let describe_firewall_policy_response_of_yojson tree path =
      firewall_policy =
        option_of_yojson (value_for_key firewall_policy_of_yojson "FirewallPolicy") _list path;
      firewall_policy_response =
-       value_for_key firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_time = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_stateful_domain_capacity = None;
+              consumed_stateful_rule_capacity = None;
+              consumed_stateless_rule_capacity = None;
+              tags = None;
+              firewall_policy_status = None;
+              description = None;
+              firewall_policy_id = "";
+              firewall_policy_arn = "";
+              firewall_policy_name = "";
+            }
+             : firewall_policy_response)
+         firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : describe_firewall_policy_response)
 
@@ -3208,9 +3420,9 @@ let firewall_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AvailabilityZoneChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AvailabilityZoneChangeProtection"
+            _list path);
      availability_zone_mappings =
        option_of_yojson
          (value_for_key availability_zone_mappings_of_yojson "AvailabilityZoneMappings")
@@ -3234,19 +3446,21 @@ let firewall_of_yojson tree path =
          (value_for_key encryption_configuration_of_yojson "EncryptionConfiguration")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     firewall_id = value_for_key resource_id_of_yojson "FirewallId" _list path;
+     firewall_id = value_for_key_or ~default:"" resource_id_of_yojson "FirewallId" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      firewall_policy_change_protection =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "FirewallPolicyChangeProtection")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "FirewallPolicyChangeProtection" _list
+            path);
      subnet_change_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "SubnetChangeProtection") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SubnetChangeProtection" _list path);
      delete_protection =
-       option_of_yojson (value_for_key boolean__of_yojson "DeleteProtection") _list path;
-     subnet_mappings = value_for_key subnet_mappings_of_yojson "SubnetMappings" _list path;
-     vpc_id = value_for_key vpc_id_of_yojson "VpcId" _list path;
-     firewall_policy_arn = value_for_key resource_arn_of_yojson "FirewallPolicyArn" _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DeleteProtection" _list path);
+     subnet_mappings =
+       value_for_key_or ~default:[] subnet_mappings_of_yojson "SubnetMappings" _list path;
+     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "VpcId" _list path;
+     firewall_policy_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "FirewallPolicyArn" _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
@@ -3395,7 +3609,7 @@ let delete_vpc_endpoint_association_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vpc_endpoint_association_arn =
-       value_for_key resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
+       value_for_key_or ~default:"" resource_arn_of_yojson "VpcEndpointAssociationArn" _list path;
    }
     : delete_vpc_endpoint_association_request)
 
@@ -3403,8 +3617,24 @@ let delete_tls_inspection_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tls_inspection_configuration_response =
-       value_for_key tls_inspection_configuration_response_of_yojson
-         "TLSInspectionConfigurationResponse" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              certificate_authority = None;
+              certificates = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              last_modified_time = None;
+              tags = None;
+              description = None;
+              tls_inspection_configuration_status = None;
+              tls_inspection_configuration_id = "";
+              tls_inspection_configuration_name = "";
+              tls_inspection_configuration_arn = "";
+            }
+             : tls_inspection_configuration_response)
+         tls_inspection_configuration_response_of_yojson "TLSInspectionConfigurationResponse" _list
+         path;
    }
     : delete_tls_inspection_configuration_response)
 
@@ -3426,7 +3656,28 @@ let delete_rule_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rule_group_response =
-       value_for_key rule_group_response_of_yojson "RuleGroupResponse" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              summary_configuration = None;
+              analysis_results = None;
+              last_modified_time = None;
+              sns_topic = None;
+              source_metadata = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_capacity = None;
+              tags = None;
+              rule_group_status = None;
+              capacity = None;
+              type_ = None;
+              description = None;
+              rule_group_id = "";
+              rule_group_name = "";
+              rule_group_arn = "";
+            }
+             : rule_group_response)
+         rule_group_response_of_yojson "RuleGroupResponse" _list path;
    }
     : delete_rule_group_response)
 
@@ -3447,7 +3698,7 @@ let delete_resource_policy_response_of_yojson tree path =
 
 let delete_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
     : delete_resource_policy_request)
 
 let delete_proxy_rules_response_of_yojson tree path =
@@ -3461,7 +3712,7 @@ let delete_proxy_rules_response_of_yojson tree path =
 let delete_proxy_rules_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rules = value_for_key resource_name_list_of_yojson "Rules" _list path;
+     rules = value_for_key_or ~default:[] resource_name_list_of_yojson "Rules" _list path;
      proxy_rule_group_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ProxyRuleGroupName") _list path;
      proxy_rule_group_arn =
@@ -3524,7 +3775,8 @@ let delete_proxy_request_of_yojson tree path =
   ({
      proxy_arn = option_of_yojson (value_for_key resource_arn_of_yojson "ProxyArn") _list path;
      proxy_name = option_of_yojson (value_for_key resource_name_of_yojson "ProxyName") _list path;
-     nat_gateway_id = value_for_key nat_gateway_id_of_yojson "NatGatewayId" _list path;
+     nat_gateway_id =
+       value_for_key_or ~default:"" nat_gateway_id_of_yojson "NatGatewayId" _list path;
    }
     : delete_proxy_request)
 
@@ -3535,7 +3787,8 @@ let delete_network_firewall_transit_gateway_attachment_response_of_yojson tree p
        value_for_key transit_gateway_attachment_status_of_yojson "TransitGatewayAttachmentStatus"
          _list path;
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : delete_network_firewall_transit_gateway_attachment_response)
 
@@ -3543,7 +3796,8 @@ let delete_network_firewall_transit_gateway_attachment_request_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : delete_network_firewall_transit_gateway_attachment_request)
 
@@ -3551,7 +3805,24 @@ let delete_firewall_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_response =
-       value_for_key firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_time = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_stateful_domain_capacity = None;
+              consumed_stateful_rule_capacity = None;
+              consumed_stateless_rule_capacity = None;
+              tags = None;
+              firewall_policy_status = None;
+              description = None;
+              firewall_policy_id = "";
+              firewall_policy_arn = "";
+              firewall_policy_name = "";
+            }
+             : firewall_policy_response)
+         firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
    }
     : delete_firewall_policy_response)
 
@@ -3638,9 +3909,12 @@ let create_vpc_endpoint_association_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     subnet_mapping = value_for_key subnet_mapping_of_yojson "SubnetMapping" _list path;
-     vpc_id = value_for_key vpc_id_of_yojson "VpcId" _list path;
-     firewall_arn = value_for_key resource_arn_of_yojson "FirewallArn" _list path;
+     subnet_mapping =
+       value_for_key_or
+         ~default:({ ip_address_type = None; subnet_id = "" } : subnet_mapping)
+         subnet_mapping_of_yojson "SubnetMapping" _list path;
+     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "VpcId" _list path;
+     firewall_arn = value_for_key_or ~default:"" resource_arn_of_yojson "FirewallArn" _list path;
    }
     : create_vpc_endpoint_association_request)
 
@@ -3648,9 +3922,25 @@ let create_tls_inspection_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tls_inspection_configuration_response =
-       value_for_key tls_inspection_configuration_response_of_yojson
-         "TLSInspectionConfigurationResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              certificate_authority = None;
+              certificates = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              last_modified_time = None;
+              tags = None;
+              description = None;
+              tls_inspection_configuration_status = None;
+              tls_inspection_configuration_id = "";
+              tls_inspection_configuration_name = "";
+              tls_inspection_configuration_arn = "";
+            }
+             : tls_inspection_configuration_response)
+         tls_inspection_configuration_response_of_yojson "TLSInspectionConfigurationResponse" _list
+         path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : create_tls_inspection_configuration_response)
 
@@ -3664,9 +3954,12 @@ let create_tls_inspection_configuration_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      tls_inspection_configuration =
-       value_for_key tls_inspection_configuration_of_yojson "TLSInspectionConfiguration" _list path;
+       value_for_key_or
+         ~default:({ server_certificate_configurations = None } : tls_inspection_configuration)
+         tls_inspection_configuration_of_yojson "TLSInspectionConfiguration" _list path;
      tls_inspection_configuration_name =
-       value_for_key resource_name_of_yojson "TLSInspectionConfigurationName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "TLSInspectionConfigurationName" _list
+         path;
    }
     : create_tls_inspection_configuration_request)
 
@@ -3674,8 +3967,29 @@ let create_rule_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rule_group_response =
-       value_for_key rule_group_response_of_yojson "RuleGroupResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              summary_configuration = None;
+              analysis_results = None;
+              last_modified_time = None;
+              sns_topic = None;
+              source_metadata = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_capacity = None;
+              tags = None;
+              rule_group_status = None;
+              capacity = None;
+              type_ = None;
+              description = None;
+              rule_group_id = "";
+              rule_group_name = "";
+              rule_group_arn = "";
+            }
+             : rule_group_response)
+         rule_group_response_of_yojson "RuleGroupResponse" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : create_rule_group_response)
 
@@ -3696,12 +4010,13 @@ let create_rule_group_request_of_yojson tree path =
          _list path;
      dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     capacity = value_for_key rule_capacity_of_yojson "Capacity" _list path;
+     capacity = value_for_key_or ~default:0 rule_capacity_of_yojson "Capacity" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      type_ = value_for_key rule_group_type_of_yojson "Type" _list path;
      rules = option_of_yojson (value_for_key rules_string_of_yojson "Rules") _list path;
      rule_group = option_of_yojson (value_for_key rule_group_of_yojson "RuleGroup") _list path;
-     rule_group_name = value_for_key resource_name_of_yojson "RuleGroupName" _list path;
+     rule_group_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "RuleGroupName" _list path;
    }
     : create_rule_group_request)
 
@@ -3746,7 +4061,12 @@ let create_proxy_rules_by_request_phase_of_yojson tree path =
 let create_proxy_rules_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rules = value_for_key create_proxy_rules_by_request_phase_of_yojson "Rules" _list path;
+     rules =
+       value_for_key_or
+         ~default:
+           ({ post_respons_e = None; pre_reques_t = None; pre_dn_s = None }
+             : create_proxy_rules_by_request_phase)
+         create_proxy_rules_by_request_phase_of_yojson "Rules" _list path;
      proxy_rule_group_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ProxyRuleGroupName") _list path;
      proxy_rule_group_arn =
@@ -3770,7 +4090,8 @@ let create_proxy_rule_group_request_of_yojson tree path =
      rules =
        option_of_yojson (value_for_key proxy_rules_by_request_phase_of_yojson "Rules") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     proxy_rule_group_name = value_for_key resource_name_of_yojson "ProxyRuleGroupName" _list path;
+     proxy_rule_group_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "ProxyRuleGroupName" _list path;
    }
     : create_proxy_rule_group_request)
 
@@ -3790,15 +4111,19 @@ let create_proxy_configuration_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      default_rule_phase_actions =
-       value_for_key proxy_config_default_rule_phase_actions_request_of_yojson
-         "DefaultRulePhaseActions" _list path;
+       value_for_key_or
+         ~default:
+           ({ post_respons_e = None; pre_reques_t = None; pre_dn_s = None }
+             : proxy_config_default_rule_phase_actions_request)
+         proxy_config_default_rule_phase_actions_request_of_yojson "DefaultRulePhaseActions" _list
+         path;
      rule_group_arns =
        option_of_yojson (value_for_key resource_arn_list_of_yojson "RuleGroupArns") _list path;
      rule_group_names =
        option_of_yojson (value_for_key resource_name_list_of_yojson "RuleGroupNames") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      proxy_configuration_name =
-       value_for_key resource_name_of_yojson "ProxyConfigurationName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "ProxyConfigurationName" _list path;
    }
     : create_proxy_configuration_request)
 
@@ -3815,7 +4140,9 @@ let create_proxy_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      tls_intercept_properties =
-       value_for_key tls_intercept_properties_request_of_yojson "TlsInterceptProperties" _list path;
+       value_for_key_or
+         ~default:({ tls_intercept_mode = None; pca_arn = None } : tls_intercept_properties_request)
+         tls_intercept_properties_request_of_yojson "TlsInterceptProperties" _list path;
      listener_properties =
        option_of_yojson
          (value_for_key listener_properties_request_of_yojson "ListenerProperties")
@@ -3824,8 +4151,9 @@ let create_proxy_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyConfigurationArn") _list path;
      proxy_configuration_name =
        option_of_yojson (value_for_key resource_name_of_yojson "ProxyConfigurationName") _list path;
-     nat_gateway_id = value_for_key nat_gateway_id_of_yojson "NatGatewayId" _list path;
-     proxy_name = value_for_key resource_name_of_yojson "ProxyName" _list path;
+     nat_gateway_id =
+       value_for_key_or ~default:"" nat_gateway_id_of_yojson "NatGatewayId" _list path;
+     proxy_name = value_for_key_or ~default:"" resource_name_of_yojson "ProxyName" _list path;
    }
     : create_proxy_request)
 
@@ -3833,8 +4161,25 @@ let create_firewall_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      firewall_policy_response =
-       value_for_key firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              last_modified_time = None;
+              encryption_configuration = None;
+              number_of_associations = None;
+              consumed_stateful_domain_capacity = None;
+              consumed_stateful_rule_capacity = None;
+              consumed_stateless_rule_capacity = None;
+              tags = None;
+              firewall_policy_status = None;
+              description = None;
+              firewall_policy_id = "";
+              firewall_policy_arn = "";
+              firewall_policy_name = "";
+            }
+             : firewall_policy_response)
+         firewall_policy_response_of_yojson "FirewallPolicyResponse" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
    }
     : create_firewall_policy_response)
 
@@ -3848,8 +4193,25 @@ let create_firewall_policy_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     firewall_policy = value_for_key firewall_policy_of_yojson "FirewallPolicy" _list path;
-     firewall_policy_name = value_for_key resource_name_of_yojson "FirewallPolicyName" _list path;
+     firewall_policy =
+       value_for_key_or
+         ~default:
+           ({
+              enable_tls_session_holding = None;
+              policy_variables = None;
+              tls_inspection_configuration_arn = None;
+              stateful_engine_options = None;
+              stateful_default_actions = None;
+              stateful_rule_group_references = None;
+              stateless_custom_actions = None;
+              stateless_fragment_default_actions = [];
+              stateless_default_actions = [];
+              stateless_rule_group_references = None;
+            }
+             : firewall_policy)
+         firewall_policy_of_yojson "FirewallPolicy" _list path;
+     firewall_policy_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "FirewallPolicyName" _list path;
    }
     : create_firewall_policy_request)
 
@@ -3896,8 +4258,9 @@ let create_firewall_request_of_yojson tree path =
      subnet_mappings =
        option_of_yojson (value_for_key subnet_mappings_of_yojson "SubnetMappings") _list path;
      vpc_id = option_of_yojson (value_for_key vpc_id_of_yojson "VpcId") _list path;
-     firewall_policy_arn = value_for_key resource_arn_of_yojson "FirewallPolicyArn" _list path;
-     firewall_name = value_for_key resource_name_of_yojson "FirewallName" _list path;
+     firewall_policy_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "FirewallPolicyArn" _list path;
+     firewall_name = value_for_key_or ~default:"" resource_name_of_yojson "FirewallName" _list path;
    }
     : create_firewall_request)
 
@@ -3929,12 +4292,12 @@ let create_container_association_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      container_monitoring_configurations =
-       value_for_key container_monitoring_configurations_of_yojson
+       value_for_key_or ~default:[] container_monitoring_configurations_of_yojson
          "ContainerMonitoringConfigurations" _list path;
      type_ = value_for_key container_monitoring_type_of_yojson "Type" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      container_association_name =
-       value_for_key resource_name_of_yojson "ContainerAssociationName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "ContainerAssociationName" _list path;
    }
     : create_container_association_request)
 
@@ -3952,8 +4315,10 @@ let attach_rule_groups_to_proxy_configuration_response_of_yojson tree path =
 let attach_rule_groups_to_proxy_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key update_token_of_yojson "UpdateToken" _list path;
-     rule_groups = value_for_key proxy_rule_group_attachment_list_of_yojson "RuleGroups" _list path;
+     update_token = value_for_key_or ~default:"" update_token_of_yojson "UpdateToken" _list path;
+     rule_groups =
+       value_for_key_or ~default:[] proxy_rule_group_attachment_list_of_yojson "RuleGroups" _list
+         path;
      proxy_configuration_arn =
        option_of_yojson (value_for_key resource_arn_of_yojson "ProxyConfigurationArn") _list path;
      proxy_configuration_name =
@@ -3976,7 +4341,8 @@ let associate_subnets_response_of_yojson tree path =
 let associate_subnets_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     subnet_mappings = value_for_key subnet_mappings_of_yojson "SubnetMappings" _list path;
+     subnet_mappings =
+       value_for_key_or ~default:[] subnet_mappings_of_yojson "SubnetMappings" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -3999,7 +4365,8 @@ let associate_firewall_policy_response_of_yojson tree path =
 let associate_firewall_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     firewall_policy_arn = value_for_key resource_arn_of_yojson "FirewallPolicyArn" _list path;
+     firewall_policy_arn =
+       value_for_key_or ~default:"" resource_arn_of_yojson "FirewallPolicyArn" _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -4025,7 +4392,8 @@ let associate_availability_zones_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      availability_zone_mappings =
-       value_for_key availability_zone_mappings_of_yojson "AvailabilityZoneMappings" _list path;
+       value_for_key_or ~default:[] availability_zone_mappings_of_yojson "AvailabilityZoneMappings"
+         _list path;
      firewall_name =
        option_of_yojson (value_for_key resource_name_of_yojson "FirewallName") _list path;
      firewall_arn = option_of_yojson (value_for_key resource_arn_of_yojson "FirewallArn") _list path;
@@ -4040,7 +4408,8 @@ let accept_network_firewall_transit_gateway_attachment_response_of_yojson tree p
        value_for_key transit_gateway_attachment_status_of_yojson "TransitGatewayAttachmentStatus"
          _list path;
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : accept_network_firewall_transit_gateway_attachment_response)
 
@@ -4048,6 +4417,7 @@ let accept_network_firewall_transit_gateway_attachment_request_of_yojson tree pa
   let _list = assoc_of_yojson tree path in
   ({
      transit_gateway_attachment_id =
-       value_for_key transit_gateway_attachment_id_of_yojson "TransitGatewayAttachmentId" _list path;
+       value_for_key_or ~default:"" transit_gateway_attachment_id_of_yojson
+         "TransitGatewayAttachmentId" _list path;
    }
     : accept_network_firewall_transit_gateway_attachment_request)

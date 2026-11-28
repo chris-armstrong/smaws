@@ -17,7 +17,7 @@ let capacity_units_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      rescore_capacity_units =
-       value_for_key rescore_capacity_unit_of_yojson "RescoreCapacityUnits" _list path;
+       value_for_key_or ~default:0 rescore_capacity_unit_of_yojson "RescoreCapacityUnits" _list path;
    }
     : capacity_units_configuration)
 
@@ -30,7 +30,7 @@ let update_rescore_execution_plan_request_of_yojson tree path =
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key rescore_execution_plan_name_of_yojson "Name") _list path;
-     id = value_for_key rescore_execution_plan_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" rescore_execution_plan_id_of_yojson "Id" _list path;
    }
     : update_rescore_execution_plan_request)
 
@@ -75,8 +75,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -97,8 +98,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -107,8 +108,9 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -146,7 +148,7 @@ let body_tokens_list_of_yojson tree path = list_of_yojson tokens_of_yojson tree 
 let document_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     original_score = value_for_key float__of_yojson "OriginalScore" _list path;
+     original_score = value_for_key_or ~default:0. float__of_yojson "OriginalScore" _list path;
      tokenized_body =
        option_of_yojson (value_for_key body_tokens_list_of_yojson "TokenizedBody") _list path;
      tokenized_title =
@@ -154,7 +156,7 @@ let document_of_yojson tree path =
      body = option_of_yojson (value_for_key document_body_of_yojson "Body") _list path;
      title = option_of_yojson (value_for_key document_title_of_yojson "Title") _list path;
      group_id = option_of_yojson (value_for_key group_id_of_yojson "GroupId") _list path;
-     id = value_for_key document_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" document_id_of_yojson "Id" _list path;
    }
     : document)
 
@@ -163,10 +165,11 @@ let document_list_of_yojson tree path = list_of_yojson document_of_yojson tree p
 let rescore_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     documents = value_for_key document_list_of_yojson "Documents" _list path;
-     search_query = value_for_key search_query_of_yojson "SearchQuery" _list path;
+     documents = value_for_key_or ~default:[] document_list_of_yojson "Documents" _list path;
+     search_query = value_for_key_or ~default:"" search_query_of_yojson "SearchQuery" _list path;
      rescore_execution_plan_id =
-       value_for_key rescore_execution_plan_id_of_yojson "RescoreExecutionPlanId" _list path;
+       value_for_key_or ~default:"" rescore_execution_plan_id_of_yojson "RescoreExecutionPlanId"
+         _list path;
    }
     : rescore_request)
 
@@ -209,7 +212,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
+  ({
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+   }
     : list_tags_for_resource_request)
 
 let list_rescore_execution_plans_response_of_yojson tree path =
@@ -257,19 +263,19 @@ let describe_rescore_execution_plan_response_of_yojson tree path =
 
 let describe_rescore_execution_plan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key rescore_execution_plan_id_of_yojson "Id" _list path }
+  ({ id = value_for_key_or ~default:"" rescore_execution_plan_id_of_yojson "Id" _list path }
     : describe_rescore_execution_plan_request)
 
 let delete_rescore_execution_plan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key rescore_execution_plan_id_of_yojson "Id" _list path }
+  ({ id = value_for_key_or ~default:"" rescore_execution_plan_id_of_yojson "Id" _list path }
     : delete_rescore_execution_plan_request)
 
 let create_rescore_execution_plan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key rescore_execution_plan_arn_of_yojson "Arn" _list path;
-     id = value_for_key rescore_execution_plan_id_of_yojson "Id" _list path;
+     arn = value_for_key_or ~default:"" rescore_execution_plan_arn_of_yojson "Arn" _list path;
+     id = value_for_key_or ~default:"" rescore_execution_plan_id_of_yojson "Id" _list path;
    }
     : create_rescore_execution_plan_response)
 
@@ -286,6 +292,6 @@ let create_rescore_execution_plan_request_of_yojson tree path =
          (value_for_key capacity_units_configuration_of_yojson "CapacityUnits")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key rescore_execution_plan_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" rescore_execution_plan_name_of_yojson "Name" _list path;
    }
     : create_rescore_execution_plan_request)

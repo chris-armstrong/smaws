@@ -168,7 +168,7 @@ let common_name_filter_of_yojson tree path =
   ({
      comparison_operator =
        value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
-     value = value_for_key filter_string_of_yojson "Value" _list path;
+     value = value_for_key_or ~default:"" filter_string_of_yojson "Value" _list path;
    }
     : common_name_filter)
 
@@ -184,7 +184,7 @@ let dns_name_filter_of_yojson tree path =
   ({
      comparison_operator =
        value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
-     value = value_for_key filter_string_of_yojson "Value" _list path;
+     value = value_for_key_or ~default:"" filter_string_of_yojson "Value" _list path;
    }
     : dns_name_filter)
 
@@ -278,8 +278,13 @@ let certificate_options_of_yojson tree path =
 let update_certificate_options_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     options = value_for_key certificate_options_of_yojson "Options" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     options =
+       value_for_key_or
+         ~default:
+           ({ export_ = None; certificate_transparency_logging_preference = None }
+             : certificate_options)
+         certificate_options_of_yojson "Options" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : update_certificate_options_request)
 
@@ -367,7 +372,8 @@ let update_acme_endpoint_request_of_yojson tree path =
        option_of_yojson
          (value_for_key acme_authorization_behavior_of_yojson "AuthorizationBehavior")
          _list path;
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
    }
     : update_acme_endpoint_request)
 
@@ -473,7 +479,8 @@ let update_acme_domain_validation_request_of_yojson tree path =
          (value_for_key prevalidation_options_of_yojson "PrevalidationOptions")
          _list path;
      acme_domain_validation_arn =
-       value_for_key acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn" _list path;
+       value_for_key_or ~default:"" acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn"
+         _list path;
    }
     : update_acme_domain_validation_request)
 
@@ -483,8 +490,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -509,7 +516,7 @@ let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key tag_value_of_yojson "Value") _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -518,8 +525,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -820,7 +827,7 @@ let revoke_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      revocation_reason = value_for_key revocation_reason_of_yojson "RevocationReason" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : revoke_certificate_request)
 
@@ -835,8 +842,8 @@ let revoke_acme_external_account_binding_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_external_account_binding_arn =
-       value_for_key acme_external_account_binding_arn_of_yojson "AcmeExternalAccountBindingArn"
-         _list path;
+       value_for_key_or ~default:"" acme_external_account_binding_arn_of_yojson
+         "AcmeExternalAccountBindingArn" _list path;
    }
     : revoke_acme_external_account_binding_request)
 
@@ -844,9 +851,10 @@ let revoke_acme_account_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      account_url =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "AccountUrl" _list
-         path;
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "AccountUrl" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
    }
     : revoke_acme_account_request)
 
@@ -861,9 +869,9 @@ let record_type_of_yojson (tree : t) path =
 let resource_record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key string__of_yojson "Value" _list path;
+     value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
      type_ = value_for_key record_type_of_yojson "Type" _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : resource_record)
 
@@ -872,9 +880,10 @@ let domain_name_string_of_yojson = string_of_yojson
 let resend_validation_email_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     validation_domain = value_for_key domain_name_string_of_yojson "ValidationDomain" _list path;
-     domain = value_for_key domain_name_string_of_yojson "Domain" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     validation_domain =
+       value_for_key_or ~default:"" domain_name_string_of_yojson "ValidationDomain" _list path;
+     domain = value_for_key_or ~default:"" domain_name_string_of_yojson "Domain" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : resend_validation_email_request)
 
@@ -899,8 +908,9 @@ let idempotency_token_of_yojson = string_of_yojson
 let domain_validation_option_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     validation_domain = value_for_key domain_name_string_of_yojson "ValidationDomain" _list path;
-     domain_name = value_for_key domain_name_string_of_yojson "DomainName" _list path;
+     validation_domain =
+       value_for_key_or ~default:"" domain_name_string_of_yojson "ValidationDomain" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_string_of_yojson "DomainName" _list path;
    }
     : domain_validation_option)
 
@@ -930,7 +940,7 @@ let request_certificate_request_of_yojson tree path =
        option_of_yojson (value_for_key domain_list_of_yojson "SubjectAlternativeNames") _list path;
      validation_method =
        option_of_yojson (value_for_key validation_method_of_yojson "ValidationMethod") _list path;
-     domain_name = value_for_key domain_name_string_of_yojson "DomainName" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_string_of_yojson "DomainName" _list path;
    }
     : request_certificate_request)
 
@@ -979,7 +989,7 @@ let domain_validation_of_yojson tree path =
        option_of_yojson
          (value_for_key validation_email_list_of_yojson "ValidationEmails")
          _list path;
-     domain_name = value_for_key domain_name_string_of_yojson "DomainName" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_string_of_yojson "DomainName" _list path;
    }
     : domain_validation)
 
@@ -1013,25 +1023,29 @@ let failure_reason_of_yojson (tree : t) path =
 let renewal_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     updated_at = value_for_key t_stamp_of_yojson "UpdatedAt" _list path;
+     updated_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         t_stamp_of_yojson "UpdatedAt" _list path;
      renewal_status_reason =
        option_of_yojson (value_for_key failure_reason_of_yojson "RenewalStatusReason") _list path;
      domain_validation_options =
-       value_for_key domain_validation_list_of_yojson "DomainValidationOptions" _list path;
+       value_for_key_or ~default:[] domain_validation_list_of_yojson "DomainValidationOptions" _list
+         path;
      renewal_status = value_for_key renewal_status_of_yojson "RenewalStatus" _list path;
    }
     : renewal_summary)
 
 let renew_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path }
+  ({ certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path }
     : renew_certificate_request)
 
 let remove_tags_from_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : remove_tags_from_certificate_request)
 
@@ -1048,7 +1062,8 @@ let expiry_events_configuration_of_yojson tree path =
 let put_account_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      expiry_events =
        option_of_yojson
          (value_for_key expiry_events_configuration_of_yojson "ExpiryEvents")
@@ -1097,7 +1112,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_tags_for_certificate_response_of_yojson tree path =
@@ -1107,7 +1122,7 @@ let list_tags_for_certificate_response_of_yojson tree path =
 
 let list_tags_for_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path }
+  ({ certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path }
     : list_tags_for_certificate_request)
 
 let certificate_summary_of_yojson tree path =
@@ -1280,7 +1295,8 @@ let list_acme_external_account_bindings_response_of_yojson tree path =
 let list_acme_external_account_bindings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
      max_results =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
@@ -1468,7 +1484,8 @@ let list_acme_domain_validations_response_of_yojson tree path =
 let list_acme_domain_validations_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
      max_results =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
@@ -1536,7 +1553,8 @@ let list_acme_accounts_response_of_yojson tree path =
 let list_acme_accounts_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
      max_results =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxResults")
@@ -1572,8 +1590,12 @@ let import_certificate_request_of_yojson tree path =
        option_of_yojson
          (value_for_key certificate_chain_blob_of_yojson "CertificateChain")
          _list path;
-     private_key = value_for_key private_key_blob_of_yojson "PrivateKey" _list path;
-     certificate = value_for_key certificate_body_blob_of_yojson "Certificate" _list path;
+     private_key =
+       value_for_key_or ~default:Stdlib.Bytes.empty private_key_blob_of_yojson "PrivateKey" _list
+         path;
+     certificate =
+       value_for_key_or ~default:Stdlib.Bytes.empty certificate_body_blob_of_yojson "Certificate"
+         _list path;
      certificate_arn = option_of_yojson (value_for_key arn_of_yojson "CertificateArn") _list path;
    }
     : import_certificate_request)
@@ -1593,7 +1615,7 @@ let get_certificate_response_of_yojson tree path =
 
 let get_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path }
+  ({ certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path }
     : get_certificate_request)
 
 let get_acme_external_account_binding_credentials_response_of_yojson tree path =
@@ -1611,8 +1633,8 @@ let get_acme_external_account_binding_credentials_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_external_account_binding_arn =
-       value_for_key acme_external_account_binding_arn_of_yojson "AcmeExternalAccountBindingArn"
-         _list path;
+       value_for_key_or ~default:"" acme_external_account_binding_arn_of_yojson
+         "AcmeExternalAccountBindingArn" _list path;
    }
     : get_acme_external_account_binding_credentials_request)
 
@@ -1651,8 +1673,10 @@ let export_certificate_response_of_yojson tree path =
 let export_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     passphrase = value_for_key passphrase_blob_of_yojson "Passphrase" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     passphrase =
+       value_for_key_or ~default:Stdlib.Bytes.empty passphrase_blob_of_yojson "Passphrase" _list
+         path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : export_certificate_request)
 
@@ -1660,7 +1684,9 @@ let expiration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key time_type_of_yojson "Type" _list path;
-     value = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "Value" _list path;
+     value =
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "Value"
+         _list path;
    }
     : expiration)
 
@@ -1732,7 +1758,7 @@ let describe_certificate_response_of_yojson tree path =
 
 let describe_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path }
+  ({ certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path }
     : describe_certificate_request)
 
 let acme_external_account_binding_of_yojson tree path =
@@ -1787,8 +1813,8 @@ let describe_acme_external_account_binding_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_external_account_binding_arn =
-       value_for_key acme_external_account_binding_arn_of_yojson "AcmeExternalAccountBindingArn"
-         _list path;
+       value_for_key_or ~default:"" acme_external_account_binding_arn_of_yojson
+         "AcmeExternalAccountBindingArn" _list path;
    }
     : describe_acme_external_account_binding_request)
 
@@ -1840,7 +1866,10 @@ let describe_acme_endpoint_response_of_yojson tree path =
 
 let describe_acme_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path }
+  ({
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+   }
     : describe_acme_endpoint_request)
 
 let acme_domain_validation_of_yojson tree path =
@@ -1890,7 +1919,8 @@ let describe_acme_domain_validation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_domain_validation_arn =
-       value_for_key acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn" _list path;
+       value_for_key_or ~default:"" acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn"
+         _list path;
    }
     : describe_acme_domain_validation_request)
 
@@ -1931,36 +1961,41 @@ let describe_acme_account_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      account_url =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "AccountUrl" _list
-         path;
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "AccountUrl" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
    }
     : describe_acme_account_request)
 
 let delete_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path }
+  ({ certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path }
     : delete_certificate_request)
 
 let delete_acme_external_account_binding_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_external_account_binding_arn =
-       value_for_key acme_external_account_binding_arn_of_yojson "AcmeExternalAccountBindingArn"
-         _list path;
+       value_for_key_or ~default:"" acme_external_account_binding_arn_of_yojson
+         "AcmeExternalAccountBindingArn" _list path;
    }
     : delete_acme_external_account_binding_request)
 
 let delete_acme_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path }
+  ({
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+   }
     : delete_acme_endpoint_request)
 
 let delete_acme_domain_validation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_domain_validation_arn =
-       value_for_key acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn" _list path;
+       value_for_key_or ~default:"" acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn"
+         _list path;
    }
     : delete_acme_domain_validation_request)
 
@@ -1979,8 +2014,9 @@ let create_acme_external_account_binding_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      expiration = option_of_yojson (value_for_key expiration_of_yojson "Expiration") _list path;
-     role_arn = value_for_key role_arn_of_yojson "RoleArn" _list path;
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "RoleArn" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
      idempotency_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "IdempotencyToken")
@@ -2018,7 +2054,8 @@ let create_acme_domain_validation_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      acme_domain_validation_arn =
-       value_for_key acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn" _list path;
+       value_for_key_or ~default:"" acme_domain_validation_arn_of_yojson "AcmeDomainValidationArn"
+         _list path;
    }
     : create_acme_domain_validation_response)
 
@@ -2028,8 +2065,9 @@ let create_acme_domain_validation_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      prevalidation_options =
        value_for_key prevalidation_options_of_yojson "PrevalidationOptions" _list path;
-     domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
-     acme_endpoint_arn = value_for_key acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
+     acme_endpoint_arn =
+       value_for_key_or ~default:"" acme_endpoint_arn_of_yojson "AcmeEndpointArn" _list path;
      idempotency_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "IdempotencyToken")
@@ -2040,7 +2078,7 @@ let create_acme_domain_validation_request_of_yojson tree path =
 let add_tags_to_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     certificate_arn = value_for_key arn_of_yojson "CertificateArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     certificate_arn = value_for_key_or ~default:"" arn_of_yojson "CertificateArn" _list path;
    }
     : add_tags_to_certificate_request)

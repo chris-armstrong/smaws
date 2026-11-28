@@ -132,8 +132,7 @@ let v_cpu_count_request_of_xml i =
                  (fun i _ -> nullable_positive_integer_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max = ( ! ) r_max; min = Smaws_Lib.Xml.Parse.required "Min" (( ! ) r_min) i }
-    : v_cpu_count_request)
+  ({ max = ( ! ) r_max; min = Stdlib.Option.value (( ! ) r_min) ~default:0 } : v_cpu_count_request)
 
 let update_placement_group_param_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let launch_template_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -189,8 +188,7 @@ let memory_mi_b_request_of_xml i =
                  (fun i _ -> nullable_positive_integer_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ max = ( ! ) r_max; min = Smaws_Lib.Xml.Parse.required "Min" (( ! ) r_min) i }
-    : memory_mi_b_request)
+  ({ max = ( ! ) r_max; min = Stdlib.Option.value (( ! ) r_min) ~default:0 } : memory_mi_b_request)
 
 let cpu_manufacturer_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -749,8 +747,12 @@ let instance_requirements_of_xml i =
      excluded_instance_types = ( ! ) r_excluded_instance_types;
      memory_gi_b_per_v_cpu = ( ! ) r_memory_gi_b_per_v_cpu;
      cpu_manufacturers = ( ! ) r_cpu_manufacturers;
-     memory_mi_b = Smaws_Lib.Xml.Parse.required "MemoryMiB" (( ! ) r_memory_mi_b) i;
-     v_cpu_count = Smaws_Lib.Xml.Parse.required "VCpuCount" (( ! ) r_v_cpu_count) i;
+     memory_mi_b =
+       Stdlib.Option.value (( ! ) r_memory_mi_b)
+         ~default:({ max = None; min = 0 } : memory_mi_b_request);
+     v_cpu_count =
+       Stdlib.Option.value (( ! ) r_v_cpu_count)
+         ~default:({ max = None; min = 0 } : v_cpu_count_request);
    }
     : instance_requirements)
 
@@ -1456,8 +1458,7 @@ let update_auto_scaling_group_type_of_xml i =
      mixed_instances_policy = ( ! ) r_mixed_instances_policy;
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : update_auto_scaling_group_type)
 
@@ -1518,10 +1519,7 @@ let traffic_source_identifier_of_xml i =
                  (fun i _ -> xml_string_max_len511_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     type_ = ( ! ) r_type_;
-     identifier = Smaws_Lib.Xml.Parse.required "Identifier" (( ! ) r_identifier) i;
-   }
+  ({ type_ = ( ! ) r_type_; identifier = Stdlib.Option.value (( ! ) r_identifier) ~default:"" }
     : traffic_source_identifier)
 
 let traffic_sources_of_xml i =
@@ -1598,10 +1596,8 @@ let terminate_instance_in_auto_scaling_group_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      should_decrement_desired_capacity =
-       Smaws_Lib.Xml.Parse.required "ShouldDecrementDesiredCapacity"
-         (( ! ) r_should_decrement_desired_capacity)
-         i;
-     instance_id = Smaws_Lib.Xml.Parse.required "InstanceId" (( ! ) r_instance_id) i;
+       Stdlib.Option.value (( ! ) r_should_decrement_desired_capacity) ~default:false;
+     instance_id = Stdlib.Option.value (( ! ) r_instance_id) ~default:"";
    }
     : terminate_instance_in_auto_scaling_group_type)
 
@@ -1734,12 +1730,13 @@ let activity_of_xml i =
      status_message = ( ! ) r_status_message;
      status_code = Smaws_Lib.Xml.Parse.required "StatusCode" (( ! ) r_status_code) i;
      end_time = ( ! ) r_end_time;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
-     cause = Smaws_Lib.Xml.Parse.required "Cause" (( ! ) r_cause) i;
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     cause = Stdlib.Option.value (( ! ) r_cause) ~default:"";
      description = ( ! ) r_description;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     activity_id = Smaws_Lib.Xml.Parse.required "ActivityId" (( ! ) r_activity_id) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     activity_id = Stdlib.Option.value (( ! ) r_activity_id) ~default:"";
    }
     : activity)
 
@@ -1777,8 +1774,8 @@ let metric_dimension_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : metric_dimension)
 
@@ -1816,8 +1813,8 @@ let metric_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      dimensions = ( ! ) r_dimensions;
-     metric_name = Smaws_Lib.Xml.Parse.required "MetricName" (( ! ) r_metric_name) i;
-     namespace = Smaws_Lib.Xml.Parse.required "Namespace" (( ! ) r_namespace) i;
+     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
+     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
    }
     : metric)
 
@@ -1855,8 +1852,10 @@ let target_tracking_metric_stat_of_xml i =
   ({
      period = ( ! ) r_period;
      unit_ = ( ! ) r_unit_;
-     stat = Smaws_Lib.Xml.Parse.required "Stat" (( ! ) r_stat) i;
-     metric = Smaws_Lib.Xml.Parse.required "Metric" (( ! ) r_metric) i;
+     stat = Stdlib.Option.value (( ! ) r_stat) ~default:"";
+     metric =
+       Stdlib.Option.value (( ! ) r_metric)
+         ~default:({ dimensions = None; metric_name = ""; namespace = "" } : metric);
    }
     : target_tracking_metric_stat)
 
@@ -1916,7 +1915,7 @@ let target_tracking_metric_data_query_of_xml i =
      label = ( ! ) r_label;
      metric_stat = ( ! ) r_metric_stat;
      expression = ( ! ) r_expression;
-     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
+     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
    }
     : target_tracking_metric_data_query)
 
@@ -2087,7 +2086,7 @@ let target_tracking_configuration_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      disable_scale_in = ( ! ) r_disable_scale_in;
-     target_value = Smaws_Lib.Xml.Parse.required "TargetValue" (( ! ) r_target_value) i;
+     target_value = Stdlib.Option.value (( ! ) r_target_value) ~default:0.;
      customized_metric_specification = ( ! ) r_customized_metric_specification;
      predefined_metric_specification = ( ! ) r_predefined_metric_specification;
    }
@@ -2200,7 +2199,7 @@ let tag_of_xml i =
   ({
      propagate_at_launch = ( ! ) r_propagate_at_launch;
      value = ( ! ) r_value;
-     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
+     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
      resource_type = ( ! ) r_resource_type;
      resource_id = ( ! ) r_resource_id;
    }
@@ -2272,8 +2271,7 @@ let scaling_process_query_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      scaling_processes = ( ! ) r_scaling_processes;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : scaling_process_query)
 
@@ -2310,8 +2308,7 @@ let step_adjustment_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     scaling_adjustment =
-       Smaws_Lib.Xml.Parse.required "ScalingAdjustment" (( ! ) r_scaling_adjustment) i;
+     scaling_adjustment = Stdlib.Option.value (( ! ) r_scaling_adjustment) ~default:0;
      metric_interval_upper_bound = ( ! ) r_metric_interval_upper_bound;
      metric_interval_lower_bound = ( ! ) r_metric_interval_lower_bound;
    }
@@ -2563,8 +2560,7 @@ let start_instance_refresh_type_of_xml i =
      preferences = ( ! ) r_preferences;
      desired_configuration = ( ! ) r_desired_configuration;
      strategy = ( ! ) r_strategy;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : start_instance_refresh_type)
 
@@ -2648,11 +2644,9 @@ let set_instance_protection_query_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     protected_from_scale_in =
-       Smaws_Lib.Xml.Parse.required "ProtectedFromScaleIn" (( ! ) r_protected_from_scale_in) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     instance_ids = Smaws_Lib.Xml.Parse.required "InstanceIds" (( ! ) r_instance_ids) i;
+     protected_from_scale_in = Stdlib.Option.value (( ! ) r_protected_from_scale_in) ~default:false;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     instance_ids = Stdlib.Option.value (( ! ) r_instance_ids) ~default:[];
    }
     : set_instance_protection_query)
 
@@ -2686,8 +2680,8 @@ let set_instance_health_query_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      should_respect_grace_period = ( ! ) r_should_respect_grace_period;
-     health_status = Smaws_Lib.Xml.Parse.required "HealthStatus" (( ! ) r_health_status) i;
-     instance_id = Smaws_Lib.Xml.Parse.required "InstanceId" (( ! ) r_instance_id) i;
+     health_status = Stdlib.Option.value (( ! ) r_health_status) ~default:"";
+     instance_id = Stdlib.Option.value (( ! ) r_instance_id) ~default:"";
    }
     : set_instance_health_query)
 
@@ -2722,9 +2716,8 @@ let set_desired_capacity_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      honor_cooldown = ( ! ) r_honor_cooldown;
-     desired_capacity = Smaws_Lib.Xml.Parse.required "DesiredCapacity" (( ! ) r_desired_capacity) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     desired_capacity = Stdlib.Option.value (( ! ) r_desired_capacity) ~default:0;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : set_desired_capacity_type)
 
@@ -2921,8 +2914,7 @@ let scheduled_update_group_action_request_of_xml i =
      recurrence = ( ! ) r_recurrence;
      end_time = ( ! ) r_end_time;
      start_time = ( ! ) r_start_time;
-     scheduled_action_name =
-       Smaws_Lib.Xml.Parse.required "ScheduledActionName" (( ! ) r_scheduled_action_name) i;
+     scheduled_action_name = Stdlib.Option.value (( ! ) r_scheduled_action_name) ~default:"";
    }
     : scheduled_update_group_action_request)
 
@@ -3123,8 +3115,10 @@ let metric_stat_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      unit_ = ( ! ) r_unit_;
-     stat = Smaws_Lib.Xml.Parse.required "Stat" (( ! ) r_stat) i;
-     metric = Smaws_Lib.Xml.Parse.required "Metric" (( ! ) r_metric) i;
+     stat = Stdlib.Option.value (( ! ) r_stat) ~default:"";
+     metric =
+       Stdlib.Option.value (( ! ) r_metric)
+         ~default:({ dimensions = None; metric_name = ""; namespace = "" } : metric);
    }
     : metric_stat)
 
@@ -3173,7 +3167,7 @@ let metric_data_query_of_xml i =
      label = ( ! ) r_label;
      metric_stat = ( ! ) r_metric_stat;
      expression = ( ! ) r_expression;
-     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
+     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
    }
     : metric_data_query)
 
@@ -3194,10 +3188,7 @@ let predictive_scaling_customized_scaling_metric_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     metric_data_queries =
-       Smaws_Lib.Xml.Parse.required "MetricDataQueries" (( ! ) r_metric_data_queries) i;
-   }
+  ({ metric_data_queries = Stdlib.Option.value (( ! ) r_metric_data_queries) ~default:[] }
     : predictive_scaling_customized_scaling_metric)
 
 let predictive_scaling_customized_load_metric_of_xml i =
@@ -3214,10 +3205,7 @@ let predictive_scaling_customized_load_metric_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     metric_data_queries =
-       Smaws_Lib.Xml.Parse.required "MetricDataQueries" (( ! ) r_metric_data_queries) i;
-   }
+  ({ metric_data_queries = Stdlib.Option.value (( ! ) r_metric_data_queries) ~default:[] }
     : predictive_scaling_customized_load_metric)
 
 let predictive_scaling_customized_capacity_metric_of_xml i =
@@ -3234,10 +3222,7 @@ let predictive_scaling_customized_capacity_metric_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     metric_data_queries =
-       Smaws_Lib.Xml.Parse.required "MetricDataQueries" (( ! ) r_metric_data_queries) i;
-   }
+  ({ metric_data_queries = Stdlib.Option.value (( ! ) r_metric_data_queries) ~default:[] }
     : predictive_scaling_customized_capacity_metric)
 
 let predictive_scaling_metric_specification_of_xml i =
@@ -3309,7 +3294,7 @@ let predictive_scaling_metric_specification_of_xml i =
      predefined_load_metric_specification = ( ! ) r_predefined_load_metric_specification;
      predefined_scaling_metric_specification = ( ! ) r_predefined_scaling_metric_specification;
      predefined_metric_pair_specification = ( ! ) r_predefined_metric_pair_specification;
-     target_value = Smaws_Lib.Xml.Parse.required "TargetValue" (( ! ) r_target_value) i;
+     target_value = Stdlib.Option.value (( ! ) r_target_value) ~default:0.;
    }
     : predictive_scaling_metric_specification)
 
@@ -3394,8 +3379,7 @@ let predictive_scaling_configuration_of_xml i =
      max_capacity_breach_behavior = ( ! ) r_max_capacity_breach_behavior;
      scheduling_buffer_time = ( ! ) r_scheduling_buffer_time;
      mode = ( ! ) r_mode;
-     metric_specifications =
-       Smaws_Lib.Xml.Parse.required "MetricSpecifications" (( ! ) r_metric_specifications) i;
+     metric_specifications = Stdlib.Option.value (( ! ) r_metric_specifications) ~default:[];
    }
     : predictive_scaling_configuration)
 
@@ -3568,10 +3552,7 @@ let rollback_instance_refresh_type_of_xml i =
                  (fun i _ -> xml_string_max_len255_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-   }
+  ({ auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"" }
     : rollback_instance_refresh_type)
 
 let rollback_instance_refresh_answer_of_xml i =
@@ -3796,10 +3777,8 @@ let record_lifecycle_action_heartbeat_type_of_xml i =
   ({
      instance_id = ( ! ) r_instance_id;
      lifecycle_action_token = ( ! ) r_lifecycle_action_token;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     lifecycle_hook_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleHookName" (( ! ) r_lifecycle_hook_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     lifecycle_hook_name = Stdlib.Option.value (( ! ) r_lifecycle_hook_name) ~default:"";
    }
     : record_lifecycle_action_heartbeat_type)
 
@@ -3856,8 +3835,7 @@ let put_warm_pool_type_of_xml i =
      pool_state = ( ! ) r_pool_state;
      min_size = ( ! ) r_min_size;
      max_group_prepared_capacity = ( ! ) r_max_group_prepared_capacity;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : put_warm_pool_type)
 
@@ -3956,10 +3934,8 @@ let put_scheduled_update_group_action_type_of_xml i =
      end_time = ( ! ) r_end_time;
      start_time = ( ! ) r_start_time;
      time = ( ! ) r_time;
-     scheduled_action_name =
-       Smaws_Lib.Xml.Parse.required "ScheduledActionName" (( ! ) r_scheduled_action_name) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     scheduled_action_name = Stdlib.Option.value (( ! ) r_scheduled_action_name) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : put_scheduled_update_group_action_type)
 
@@ -4107,9 +4083,8 @@ let put_scaling_policy_type_of_xml i =
      min_adjustment_step = ( ! ) r_min_adjustment_step;
      adjustment_type = ( ! ) r_adjustment_type;
      policy_type = ( ! ) r_policy_type;
-     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : put_scaling_policy_type)
 
@@ -4167,11 +4142,9 @@ let put_notification_configuration_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     notification_types =
-       Smaws_Lib.Xml.Parse.required "NotificationTypes" (( ! ) r_notification_types) i;
-     topic_ar_n = Smaws_Lib.Xml.Parse.required "TopicARN" (( ! ) r_topic_ar_n) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     notification_types = Stdlib.Option.value (( ! ) r_notification_types) ~default:[];
+     topic_ar_n = Stdlib.Option.value (( ! ) r_topic_ar_n) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : put_notification_configuration_type)
 
@@ -4261,10 +4234,8 @@ let put_lifecycle_hook_type_of_xml i =
      notification_target_ar_n = ( ! ) r_notification_target_ar_n;
      role_ar_n = ( ! ) r_role_ar_n;
      lifecycle_transition = ( ! ) r_lifecycle_transition;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     lifecycle_hook_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleHookName" (( ! ) r_lifecycle_hook_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     lifecycle_hook_name = Stdlib.Option.value (( ! ) r_lifecycle_hook_name) ~default:"";
    }
     : put_lifecycle_hook_type)
 
@@ -4281,8 +4252,7 @@ let process_type_of_xml i =
                  (fun i _ -> xml_string_max_len255_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ process_name = Smaws_Lib.Xml.Parse.required "ProcessName" (( ! ) r_process_name) i }
-    : process_type)
+  ({ process_name = Stdlib.Option.value (( ! ) r_process_name) ~default:"" } : process_type)
 
 let processes_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> process_type_of_xml i) ()
@@ -4462,9 +4432,20 @@ let load_forecast_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      metric_specification =
-       Smaws_Lib.Xml.Parse.required "MetricSpecification" (( ! ) r_metric_specification) i;
-     values = Smaws_Lib.Xml.Parse.required "Values" (( ! ) r_values) i;
-     timestamps = Smaws_Lib.Xml.Parse.required "Timestamps" (( ! ) r_timestamps) i;
+       Stdlib.Option.value (( ! ) r_metric_specification)
+         ~default:
+           ({
+              customized_capacity_metric_specification = None;
+              customized_load_metric_specification = None;
+              customized_scaling_metric_specification = None;
+              predefined_load_metric_specification = None;
+              predefined_scaling_metric_specification = None;
+              predefined_metric_pair_specification = None;
+              target_value = 0.;
+            }
+             : predictive_scaling_metric_specification);
+     values = Stdlib.Option.value (( ! ) r_values) ~default:[];
+     timestamps = Stdlib.Option.value (( ! ) r_timestamps) ~default:[];
    }
     : load_forecast)
 
@@ -4728,10 +4709,8 @@ let lifecycle_hook_specification_of_xml i =
      default_result = ( ! ) r_default_result;
      heartbeat_timeout = ( ! ) r_heartbeat_timeout;
      notification_metadata = ( ! ) r_notification_metadata;
-     lifecycle_transition =
-       Smaws_Lib.Xml.Parse.required "LifecycleTransition" (( ! ) r_lifecycle_transition) i;
-     lifecycle_hook_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleHookName" (( ! ) r_lifecycle_hook_name) i;
+     lifecycle_transition = Stdlib.Option.value (( ! ) r_lifecycle_transition) ~default:"";
+     lifecycle_hook_name = Stdlib.Option.value (( ! ) r_lifecycle_hook_name) ~default:"";
    }
     : lifecycle_hook_specification)
 
@@ -5020,11 +4999,9 @@ let launch_instances_request_of_xml i =
      subnet_ids = ( ! ) r_subnet_ids;
      availability_zone_ids = ( ! ) r_availability_zone_ids;
      availability_zones = ( ! ) r_availability_zones;
-     client_token = Smaws_Lib.Xml.Parse.required "ClientToken" (( ! ) r_client_token) i;
-     requested_capacity =
-       Smaws_Lib.Xml.Parse.required "RequestedCapacity" (( ! ) r_requested_capacity) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     client_token = Stdlib.Option.value (( ! ) r_client_token) ~default:"";
+     requested_capacity = Stdlib.Option.value (( ! ) r_requested_capacity) ~default:0;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : launch_instances_request)
 
@@ -5163,7 +5140,7 @@ let block_device_mapping_of_xml i =
   ({
      no_device = ( ! ) r_no_device;
      ebs = ( ! ) r_ebs;
-     device_name = Smaws_Lib.Xml.Parse.required "DeviceName" (( ! ) r_device_name) i;
+     device_name = Stdlib.Option.value (( ! ) r_device_name) ~default:"";
      virtual_name = ( ! ) r_virtual_name;
    }
     : block_device_mapping)
@@ -5415,23 +5392,24 @@ let launch_configuration_of_xml i =
      placement_tenancy = ( ! ) r_placement_tenancy;
      associate_public_ip_address = ( ! ) r_associate_public_ip_address;
      ebs_optimized = ( ! ) r_ebs_optimized;
-     created_time = Smaws_Lib.Xml.Parse.required "CreatedTime" (( ! ) r_created_time) i;
+     created_time =
+       Stdlib.Option.value (( ! ) r_created_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      iam_instance_profile = ( ! ) r_iam_instance_profile;
      spot_price = ( ! ) r_spot_price;
      instance_monitoring = ( ! ) r_instance_monitoring;
      block_device_mappings = ( ! ) r_block_device_mappings;
      ramdisk_id = ( ! ) r_ramdisk_id;
      kernel_id = ( ! ) r_kernel_id;
-     instance_type = Smaws_Lib.Xml.Parse.required "InstanceType" (( ! ) r_instance_type) i;
+     instance_type = Stdlib.Option.value (( ! ) r_instance_type) ~default:"";
      user_data = ( ! ) r_user_data;
      classic_link_vpc_security_groups = ( ! ) r_classic_link_vpc_security_groups;
      classic_link_vpc_id = ( ! ) r_classic_link_vpc_id;
      security_groups = ( ! ) r_security_groups;
      key_name = ( ! ) r_key_name;
-     image_id = Smaws_Lib.Xml.Parse.required "ImageId" (( ! ) r_image_id) i;
+     image_id = Stdlib.Option.value (( ! ) r_image_id) ~default:"";
      launch_configuration_ar_n = ( ! ) r_launch_configuration_ar_n;
-     launch_configuration_name =
-       Smaws_Lib.Xml.Parse.required "LaunchConfigurationName" (( ! ) r_launch_configuration_name) i;
+     launch_configuration_name = Stdlib.Option.value (( ! ) r_launch_configuration_name) ~default:"";
    }
     : launch_configuration)
 
@@ -5459,8 +5437,7 @@ let launch_configurations_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     launch_configurations =
-       Smaws_Lib.Xml.Parse.required "LaunchConfigurations" (( ! ) r_launch_configurations) i;
+     launch_configurations = Stdlib.Option.value (( ! ) r_launch_configurations) ~default:[];
    }
     : launch_configurations_type)
 
@@ -5513,8 +5490,7 @@ let launch_configuration_name_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     launch_configuration_name =
-       Smaws_Lib.Xml.Parse.required "LaunchConfigurationName" (( ! ) r_launch_configuration_name) i;
+     launch_configuration_name = Stdlib.Option.value (( ! ) r_launch_configuration_name) ~default:"";
    }
     : launch_configuration_name_type)
 
@@ -5627,18 +5603,16 @@ let instance_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      weighted_capacity = ( ! ) r_weighted_capacity;
-     protected_from_scale_in =
-       Smaws_Lib.Xml.Parse.required "ProtectedFromScaleIn" (( ! ) r_protected_from_scale_in) i;
+     protected_from_scale_in = Stdlib.Option.value (( ! ) r_protected_from_scale_in) ~default:false;
      image_id = ( ! ) r_image_id;
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
-     health_status = Smaws_Lib.Xml.Parse.required "HealthStatus" (( ! ) r_health_status) i;
+     health_status = Stdlib.Option.value (( ! ) r_health_status) ~default:"";
      lifecycle_state = Smaws_Lib.Xml.Parse.required "LifecycleState" (( ! ) r_lifecycle_state) i;
      availability_zone_id = ( ! ) r_availability_zone_id;
-     availability_zone =
-       Smaws_Lib.Xml.Parse.required "AvailabilityZone" (( ! ) r_availability_zone) i;
+     availability_zone = Stdlib.Option.value (( ! ) r_availability_zone) ~default:"";
      instance_type = ( ! ) r_instance_type;
-     instance_id = Smaws_Lib.Xml.Parse.required "InstanceId" (( ! ) r_instance_id) i;
+     instance_id = Stdlib.Option.value (( ! ) r_instance_id) ~default:"";
    }
     : instance)
 
@@ -5834,11 +5808,14 @@ let get_predictive_scaling_forecast_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     end_time = Smaws_Lib.Xml.Parse.required "EndTime" (( ! ) r_end_time) i;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
-     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     end_time =
+       Stdlib.Option.value (( ! ) r_end_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : get_predictive_scaling_forecast_type)
 
@@ -5867,8 +5844,8 @@ let capacity_forecast_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     values = Smaws_Lib.Xml.Parse.required "Values" (( ! ) r_values) i;
-     timestamps = Smaws_Lib.Xml.Parse.required "Timestamps" (( ! ) r_timestamps) i;
+     values = Stdlib.Option.value (( ! ) r_values) ~default:[];
+     timestamps = Stdlib.Option.value (( ! ) r_timestamps) ~default:[];
    }
     : capacity_forecast)
 
@@ -5902,10 +5879,13 @@ let get_predictive_scaling_forecast_answer_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     update_time = Smaws_Lib.Xml.Parse.required "UpdateTime" (( ! ) r_update_time) i;
+     update_time =
+       Stdlib.Option.value (( ! ) r_update_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      capacity_forecast =
-       Smaws_Lib.Xml.Parse.required "CapacityForecast" (( ! ) r_capacity_forecast) i;
-     load_forecast = Smaws_Lib.Xml.Parse.required "LoadForecast" (( ! ) r_load_forecast) i;
+       Stdlib.Option.value (( ! ) r_capacity_forecast)
+         ~default:({ values = []; timestamps = [] } : capacity_forecast);
+     load_forecast = Stdlib.Option.value (( ! ) r_load_forecast) ~default:[];
    }
     : get_predictive_scaling_forecast_answer)
 
@@ -5961,8 +5941,7 @@ let failed_scheduled_update_group_action_request_of_xml i =
   ({
      error_message = ( ! ) r_error_message;
      error_code = ( ! ) r_error_code;
-     scheduled_action_name =
-       Smaws_Lib.Xml.Parse.required "ScheduledActionName" (( ! ) r_scheduled_action_name) i;
+     scheduled_action_name = Stdlib.Option.value (( ! ) r_scheduled_action_name) ~default:"";
    }
     : failed_scheduled_update_group_action_request)
 
@@ -5994,8 +5973,7 @@ let exit_standby_query_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
      instance_ids = ( ! ) r_instance_ids;
    }
     : exit_standby_query)
@@ -6062,7 +6040,7 @@ let execute_policy_type_of_xml i =
      breach_threshold = ( ! ) r_breach_threshold;
      metric_value = ( ! ) r_metric_value;
      honor_cooldown = ( ! ) r_honor_cooldown;
-     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
      auto_scaling_group_name = ( ! ) r_auto_scaling_group_name;
    }
     : execute_policy_type)
@@ -6098,11 +6076,8 @@ let enter_standby_query_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      should_decrement_desired_capacity =
-       Smaws_Lib.Xml.Parse.required "ShouldDecrementDesiredCapacity"
-         (( ! ) r_should_decrement_desired_capacity)
-         i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+       Stdlib.Option.value (( ! ) r_should_decrement_desired_capacity) ~default:false;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
      instance_ids = ( ! ) r_instance_ids;
    }
     : enter_standby_query)
@@ -6174,10 +6149,9 @@ let enable_metrics_collection_query_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     granularity = Smaws_Lib.Xml.Parse.required "Granularity" (( ! ) r_granularity) i;
+     granularity = Stdlib.Option.value (( ! ) r_granularity) ~default:"";
      metrics = ( ! ) r_metrics;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : enable_metrics_collection_query)
 
@@ -6204,8 +6178,7 @@ let disable_metrics_collection_query_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      metrics = ( ! ) r_metrics;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : disable_metrics_collection_query)
 
@@ -6232,9 +6205,8 @@ let detach_traffic_sources_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     traffic_sources = Smaws_Lib.Xml.Parse.required "TrafficSources" (( ! ) r_traffic_sources) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     traffic_sources = Stdlib.Option.value (( ! ) r_traffic_sources) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : detach_traffic_sources_type)
 
@@ -6263,10 +6235,8 @@ let detach_load_balancers_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     load_balancer_names =
-       Smaws_Lib.Xml.Parse.required "LoadBalancerNames" (( ! ) r_load_balancer_names) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     load_balancer_names = Stdlib.Option.value (( ! ) r_load_balancer_names) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : detach_load_balancers_type)
 
@@ -6295,10 +6265,8 @@ let detach_load_balancer_target_groups_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     target_group_ar_ns =
-       Smaws_Lib.Xml.Parse.required "TargetGroupARNs" (( ! ) r_target_group_ar_ns) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     target_group_ar_ns = Stdlib.Option.value (( ! ) r_target_group_ar_ns) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : detach_load_balancer_target_groups_type)
 
@@ -6335,11 +6303,8 @@ let detach_instances_query_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      should_decrement_desired_capacity =
-       Smaws_Lib.Xml.Parse.required "ShouldDecrementDesiredCapacity"
-         (( ! ) r_should_decrement_desired_capacity)
-         i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+       Stdlib.Option.value (( ! ) r_should_decrement_desired_capacity) ~default:false;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
      instance_ids = ( ! ) r_instance_ids;
    }
     : detach_instances_query)
@@ -6385,8 +6350,7 @@ let describe_warm_pool_type_of_xml i =
   ({
      next_token = ( ! ) r_next_token;
      max_records = ( ! ) r_max_records;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_warm_pool_type)
 
@@ -6479,8 +6443,7 @@ let describe_traffic_sources_request_of_xml i =
      max_records = ( ! ) r_max_records;
      next_token = ( ! ) r_next_token;
      traffic_source_type = ( ! ) r_traffic_source_type;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_traffic_sources_request)
 
@@ -6680,7 +6643,7 @@ let activities_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     activities = Smaws_Lib.Xml.Parse.required "Activities" (( ! ) r_activities) i;
+     activities = Stdlib.Option.value (( ! ) r_activities) ~default:[];
    }
     : activities_type)
 
@@ -6798,9 +6761,7 @@ let describe_notification_configurations_answer_of_xml i =
   ({
      next_token = ( ! ) r_next_token;
      notification_configurations =
-       Smaws_Lib.Xml.Parse.required "NotificationConfigurations"
-         (( ! ) r_notification_configurations)
-         i;
+       Stdlib.Option.value (( ! ) r_notification_configurations) ~default:[];
    }
     : describe_notification_configurations_answer)
 
@@ -6880,8 +6841,7 @@ let describe_load_balancers_request_of_xml i =
   ({
      max_records = ( ! ) r_max_records;
      next_token = ( ! ) r_next_token;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_load_balancers_request)
 
@@ -6938,8 +6898,7 @@ let describe_load_balancer_target_groups_request_of_xml i =
   ({
      max_records = ( ! ) r_max_records;
      next_token = ( ! ) r_next_token;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_load_balancer_target_groups_request)
 
@@ -6967,8 +6926,7 @@ let describe_lifecycle_hooks_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      lifecycle_hook_names = ( ! ) r_lifecycle_hook_names;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_lifecycle_hooks_type)
 
@@ -7042,8 +7000,7 @@ let describe_instance_refreshes_type_of_xml i =
      max_records = ( ! ) r_max_records;
      next_token = ( ! ) r_next_token;
      instance_refresh_ids = ( ! ) r_instance_refresh_ids;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : describe_instance_refreshes_type)
 
@@ -7224,20 +7181,17 @@ let auto_scaling_instance_details_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      weighted_capacity = ( ! ) r_weighted_capacity;
-     protected_from_scale_in =
-       Smaws_Lib.Xml.Parse.required "ProtectedFromScaleIn" (( ! ) r_protected_from_scale_in) i;
+     protected_from_scale_in = Stdlib.Option.value (( ! ) r_protected_from_scale_in) ~default:false;
      image_id = ( ! ) r_image_id;
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
-     health_status = Smaws_Lib.Xml.Parse.required "HealthStatus" (( ! ) r_health_status) i;
-     lifecycle_state = Smaws_Lib.Xml.Parse.required "LifecycleState" (( ! ) r_lifecycle_state) i;
+     health_status = Stdlib.Option.value (( ! ) r_health_status) ~default:"";
+     lifecycle_state = Stdlib.Option.value (( ! ) r_lifecycle_state) ~default:"";
      availability_zone_id = ( ! ) r_availability_zone_id;
-     availability_zone =
-       Smaws_Lib.Xml.Parse.required "AvailabilityZone" (( ! ) r_availability_zone) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     availability_zone = Stdlib.Option.value (( ! ) r_availability_zone) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
      instance_type = ( ! ) r_instance_type;
-     instance_id = Smaws_Lib.Xml.Parse.required "InstanceId" (( ! ) r_instance_id) i;
+     instance_id = Stdlib.Option.value (( ! ) r_instance_id) ~default:"";
    }
     : auto_scaling_instance_details)
 
@@ -7654,27 +7608,26 @@ let auto_scaling_group_of_xml i =
      vpc_zone_identifier = ( ! ) r_vpc_zone_identifier;
      placement_group = ( ! ) r_placement_group;
      suspended_processes = ( ! ) r_suspended_processes;
-     created_time = Smaws_Lib.Xml.Parse.required "CreatedTime" (( ! ) r_created_time) i;
+     created_time =
+       Stdlib.Option.value (( ! ) r_created_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      instances = ( ! ) r_instances;
      health_check_grace_period = ( ! ) r_health_check_grace_period;
-     health_check_type =
-       Smaws_Lib.Xml.Parse.required "HealthCheckType" (( ! ) r_health_check_type) i;
+     health_check_type = Stdlib.Option.value (( ! ) r_health_check_type) ~default:"";
      target_group_ar_ns = ( ! ) r_target_group_ar_ns;
      load_balancer_names = ( ! ) r_load_balancer_names;
      availability_zone_ids = ( ! ) r_availability_zone_ids;
-     availability_zones =
-       Smaws_Lib.Xml.Parse.required "AvailabilityZones" (( ! ) r_availability_zones) i;
-     default_cooldown = Smaws_Lib.Xml.Parse.required "DefaultCooldown" (( ! ) r_default_cooldown) i;
+     availability_zones = Stdlib.Option.value (( ! ) r_availability_zones) ~default:[];
+     default_cooldown = Stdlib.Option.value (( ! ) r_default_cooldown) ~default:0;
      predicted_capacity = ( ! ) r_predicted_capacity;
-     desired_capacity = Smaws_Lib.Xml.Parse.required "DesiredCapacity" (( ! ) r_desired_capacity) i;
-     max_size = Smaws_Lib.Xml.Parse.required "MaxSize" (( ! ) r_max_size) i;
-     min_size = Smaws_Lib.Xml.Parse.required "MinSize" (( ! ) r_min_size) i;
+     desired_capacity = Stdlib.Option.value (( ! ) r_desired_capacity) ~default:0;
+     max_size = Stdlib.Option.value (( ! ) r_max_size) ~default:0;
+     min_size = Stdlib.Option.value (( ! ) r_min_size) ~default:0;
      mixed_instances_policy = ( ! ) r_mixed_instances_policy;
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
      auto_scaling_group_ar_n = ( ! ) r_auto_scaling_group_ar_n;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : auto_scaling_group)
 
@@ -7702,8 +7655,7 @@ let auto_scaling_groups_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     auto_scaling_groups =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroups" (( ! ) r_auto_scaling_groups) i;
+     auto_scaling_groups = Stdlib.Option.value (( ! ) r_auto_scaling_groups) ~default:[];
    }
     : auto_scaling_groups_type)
 
@@ -7858,8 +7810,7 @@ let delete_warm_pool_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      force_delete = ( ! ) r_force_delete;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : delete_warm_pool_type)
 
@@ -7877,7 +7828,7 @@ let delete_tags_type_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i } : delete_tags_type)
+  ({ tags = Stdlib.Option.value (( ! ) r_tags) ~default:[] } : delete_tags_type)
 
 let delete_scheduled_action_type_of_xml i =
   let r_scheduled_action_name = ref None in
@@ -7899,10 +7850,8 @@ let delete_scheduled_action_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     scheduled_action_name =
-       Smaws_Lib.Xml.Parse.required "ScheduledActionName" (( ! ) r_scheduled_action_name) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     scheduled_action_name = Stdlib.Option.value (( ! ) r_scheduled_action_name) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : delete_scheduled_action_type)
 
@@ -7926,7 +7875,7 @@ let delete_policy_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
      auto_scaling_group_name = ( ! ) r_auto_scaling_group_name;
    }
     : delete_policy_type)
@@ -7950,9 +7899,8 @@ let delete_notification_configuration_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     topic_ar_n = Smaws_Lib.Xml.Parse.required "TopicARN" (( ! ) r_topic_ar_n) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     topic_ar_n = Stdlib.Option.value (( ! ) r_topic_ar_n) ~default:"";
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : delete_notification_configuration_type)
 
@@ -7976,10 +7924,8 @@ let delete_lifecycle_hook_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     lifecycle_hook_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleHookName" (( ! ) r_lifecycle_hook_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     lifecycle_hook_name = Stdlib.Option.value (( ! ) r_lifecycle_hook_name) ~default:"";
    }
     : delete_lifecycle_hook_type)
 
@@ -8006,8 +7952,7 @@ let delete_auto_scaling_group_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      force_delete = ( ! ) r_force_delete;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : delete_auto_scaling_group_type)
 
@@ -8023,7 +7968,7 @@ let create_or_update_tags_type_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i } : create_or_update_tags_type)
+  ({ tags = Stdlib.Option.value (( ! ) r_tags) ~default:[] } : create_or_update_tags_type)
 
 let create_launch_configuration_type_of_xml i =
   let r_metadata_options = ref None in
@@ -8207,8 +8152,7 @@ let create_launch_configuration_type_of_xml i =
      security_groups = ( ! ) r_security_groups;
      key_name = ( ! ) r_key_name;
      image_id = ( ! ) r_image_id;
-     launch_configuration_name =
-       Smaws_Lib.Xml.Parse.required "LaunchConfigurationName" (( ! ) r_launch_configuration_name) i;
+     launch_configuration_name = Stdlib.Option.value (( ! ) r_launch_configuration_name) ~default:"";
    }
     : create_launch_configuration_type)
 
@@ -8546,14 +8490,13 @@ let create_auto_scaling_group_type_of_xml i =
      availability_zones = ( ! ) r_availability_zones;
      default_cooldown = ( ! ) r_default_cooldown;
      desired_capacity = ( ! ) r_desired_capacity;
-     max_size = Smaws_Lib.Xml.Parse.required "MaxSize" (( ! ) r_max_size) i;
-     min_size = Smaws_Lib.Xml.Parse.required "MinSize" (( ! ) r_min_size) i;
+     max_size = Stdlib.Option.value (( ! ) r_max_size) ~default:0;
+     min_size = Stdlib.Option.value (( ! ) r_min_size) ~default:0;
      instance_id = ( ! ) r_instance_id;
      mixed_instances_policy = ( ! ) r_mixed_instances_policy;
      launch_template = ( ! ) r_launch_template;
      launch_configuration_name = ( ! ) r_launch_configuration_name;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : create_auto_scaling_group_type)
 
@@ -8605,13 +8548,10 @@ let complete_lifecycle_action_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      instance_id = ( ! ) r_instance_id;
-     lifecycle_action_result =
-       Smaws_Lib.Xml.Parse.required "LifecycleActionResult" (( ! ) r_lifecycle_action_result) i;
+     lifecycle_action_result = Stdlib.Option.value (( ! ) r_lifecycle_action_result) ~default:"";
      lifecycle_action_token = ( ! ) r_lifecycle_action_token;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
-     lifecycle_hook_name =
-       Smaws_Lib.Xml.Parse.required "LifecycleHookName" (( ! ) r_lifecycle_hook_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
+     lifecycle_hook_name = Stdlib.Option.value (( ! ) r_lifecycle_hook_name) ~default:"";
    }
     : complete_lifecycle_action_type)
 
@@ -8641,8 +8581,7 @@ let cancel_instance_refresh_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      wait_for_transitioning_instances = ( ! ) r_wait_for_transitioning_instances;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : cancel_instance_refresh_type)
 
@@ -8683,11 +8622,8 @@ let batch_put_scheduled_update_group_action_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      scheduled_update_group_actions =
-       Smaws_Lib.Xml.Parse.required "ScheduledUpdateGroupActions"
-         (( ! ) r_scheduled_update_group_actions)
-         i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+       Stdlib.Option.value (( ! ) r_scheduled_update_group_actions) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : batch_put_scheduled_update_group_action_type)
 
@@ -8731,10 +8667,8 @@ let batch_delete_scheduled_action_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     scheduled_action_names =
-       Smaws_Lib.Xml.Parse.required "ScheduledActionNames" (( ! ) r_scheduled_action_names) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     scheduled_action_names = Stdlib.Option.value (( ! ) r_scheduled_action_names) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : batch_delete_scheduled_action_type)
 
@@ -8788,9 +8722,8 @@ let attach_traffic_sources_type_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      skip_zonal_shift_validation = ( ! ) r_skip_zonal_shift_validation;
-     traffic_sources = Smaws_Lib.Xml.Parse.required "TrafficSources" (( ! ) r_traffic_sources) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     traffic_sources = Stdlib.Option.value (( ! ) r_traffic_sources) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : attach_traffic_sources_type)
 
@@ -8819,10 +8752,8 @@ let attach_load_balancer_target_groups_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     target_group_ar_ns =
-       Smaws_Lib.Xml.Parse.required "TargetGroupARNs" (( ! ) r_target_group_ar_ns) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     target_group_ar_ns = Stdlib.Option.value (( ! ) r_target_group_ar_ns) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : attach_load_balancer_target_groups_type)
 
@@ -8851,10 +8782,8 @@ let attach_load_balancers_type_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     load_balancer_names =
-       Smaws_Lib.Xml.Parse.required "LoadBalancerNames" (( ! ) r_load_balancer_names) i;
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     load_balancer_names = Stdlib.Option.value (( ! ) r_load_balancer_names) ~default:[];
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
    }
     : attach_load_balancers_type)
 
@@ -8881,8 +8810,7 @@ let attach_instances_query_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     auto_scaling_group_name =
-       Smaws_Lib.Xml.Parse.required "AutoScalingGroupName" (( ! ) r_auto_scaling_group_name) i;
+     auto_scaling_group_name = Stdlib.Option.value (( ! ) r_auto_scaling_group_name) ~default:"";
      instance_ids = ( ! ) r_instance_ids;
    }
     : attach_instances_query)

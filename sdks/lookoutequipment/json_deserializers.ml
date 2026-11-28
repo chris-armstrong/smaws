@@ -5,7 +5,7 @@ let bounded_length_string_of_yojson = string_of_yojson
 
 let validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : validation_exception)
 
 let model_name_of_yojson = string_of_yojson
@@ -35,33 +35,33 @@ let update_retraining_scheduler_request_of_yojson tree path =
          _list path;
      retraining_start_date =
        option_of_yojson (value_for_key timestamp_of_yojson "RetrainingStartDate") _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : update_retraining_scheduler_request)
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : throttling_exception)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : resource_not_found_exception)
 
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : internal_server_exception)
 
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : conflict_exception)
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : access_denied_exception)
 
 let s3_bucket_of_yojson = string_of_yojson
@@ -71,7 +71,7 @@ let labels_s3_input_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      prefix = option_of_yojson (value_for_key s3_prefix_of_yojson "Prefix") _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : labels_s3_input_configuration)
 
@@ -95,7 +95,7 @@ let model_diagnostics_s3_output_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      prefix = option_of_yojson (value_for_key s3_prefix_of_yojson "Prefix") _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : model_diagnostics_s3_output_configuration)
 
@@ -106,8 +106,9 @@ let model_diagnostics_output_configuration_of_yojson tree path =
   ({
      kms_key_id = option_of_yojson (value_for_key name_or_arn_of_yojson "KmsKeyId") _list path;
      s3_output_configuration =
-       value_for_key model_diagnostics_s3_output_configuration_of_yojson "S3OutputConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:({ prefix = None; bucket = "" } : model_diagnostics_s3_output_configuration)
+         model_diagnostics_s3_output_configuration_of_yojson "S3OutputConfiguration" _list path;
    }
     : model_diagnostics_output_configuration)
 
@@ -124,7 +125,7 @@ let update_model_request_of_yojson tree path =
        option_of_yojson
          (value_for_key labels_input_configuration_of_yojson "LabelsInputConfiguration")
          _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : update_model_request)
 
@@ -135,7 +136,8 @@ let update_label_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      fault_codes = option_of_yojson (value_for_key fault_codes_of_yojson "FaultCodes") _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : update_label_group_request)
 
@@ -158,7 +160,7 @@ let inference_s3_input_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      prefix = option_of_yojson (value_for_key s3_prefix_of_yojson "Prefix") _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : inference_s3_input_configuration)
 
@@ -201,7 +203,7 @@ let inference_s3_output_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      prefix = option_of_yojson (value_for_key s3_prefix_of_yojson "Prefix") _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : inference_s3_output_configuration)
 
@@ -210,7 +212,9 @@ let inference_output_configuration_of_yojson tree path =
   ({
      kms_key_id = option_of_yojson (value_for_key name_or_arn_of_yojson "KmsKeyId") _list path;
      s3_output_configuration =
-       value_for_key inference_s3_output_configuration_of_yojson "S3OutputConfiguration" _list path;
+       value_for_key_or
+         ~default:({ prefix = None; bucket = "" } : inference_s3_output_configuration)
+         inference_s3_output_configuration_of_yojson "S3OutputConfiguration" _list path;
    }
     : inference_output_configuration)
 
@@ -235,7 +239,8 @@ let update_inference_scheduler_request_of_yojson tree path =
          (value_for_key data_delay_offset_in_minutes_of_yojson "DataDelayOffsetInMinutes")
          _list path;
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
    }
     : update_inference_scheduler_request)
 
@@ -266,8 +271,8 @@ let update_active_model_version_response_of_yojson tree path =
 let update_active_model_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     model_version = value_for_key model_version_of_yojson "ModelVersion" _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_version = value_for_key_or ~default:0L model_version_of_yojson "ModelVersion" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : update_active_model_version_request)
 
@@ -282,8 +287,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key amazon_resource_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -293,7 +299,7 @@ let unsupported_timestamps_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_number_of_unsupported_timestamps =
-       value_for_key integer_of_yojson "TotalNumberOfUnsupportedTimestamps" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "TotalNumberOfUnsupportedTimestamps" _list path;
    }
     : unsupported_timestamps)
 
@@ -324,8 +330,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -334,14 +340,15 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key amazon_resource_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key bounded_length_string_of_yojson "Message" _list path }
+  ({ message = value_for_key_or ~default:"" bounded_length_string_of_yojson "Message" _list path }
     : service_quota_exceeded_exception)
 
 let synthesized_json_model_metrics_of_yojson = string_of_yojson
@@ -371,7 +378,7 @@ let stop_retraining_scheduler_response_of_yojson tree path =
 
 let stop_retraining_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : stop_retraining_scheduler_request)
 
 let inference_scheduler_name_of_yojson = string_of_yojson
@@ -411,7 +418,8 @@ let stop_inference_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
    }
     : stop_inference_scheduler_request)
 
@@ -437,7 +445,7 @@ let start_retraining_scheduler_response_of_yojson tree path =
 
 let start_retraining_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : start_retraining_scheduler_request)
 
 let start_inference_scheduler_response_of_yojson tree path =
@@ -462,7 +470,8 @@ let start_inference_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
    }
     : start_inference_scheduler_request)
 
@@ -495,7 +504,7 @@ let ingestion_s3_input_configuration_of_yojson tree path =
   ({
      key_pattern = option_of_yojson (value_for_key key_pattern_of_yojson "KeyPattern") _list path;
      prefix = option_of_yojson (value_for_key s3_prefix_of_yojson "Prefix") _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : ingestion_s3_input_configuration)
 
@@ -503,7 +512,10 @@ let ingestion_input_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      s3_input_configuration =
-       value_for_key ingestion_s3_input_configuration_of_yojson "S3InputConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({ key_pattern = None; prefix = None; bucket = "" } : ingestion_s3_input_configuration)
+         ingestion_s3_input_configuration_of_yojson "S3InputConfiguration" _list path;
    }
     : ingestion_input_configuration)
 
@@ -512,18 +524,30 @@ let idempotence_token_of_yojson = string_of_yojson
 let start_data_ingestion_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
-     role_arn = value_for_key iam_role_arn_of_yojson "RoleArn" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
+     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
      ingestion_input_configuration =
-       value_for_key ingestion_input_configuration_of_yojson "IngestionInputConfiguration" _list
-         path;
-     dataset_name = value_for_key dataset_identifier_of_yojson "DatasetName" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              s3_input_configuration =
+                ({ key_pattern = None; prefix = None; bucket = "" }
+                  : ingestion_s3_input_configuration);
+            }
+             : ingestion_input_configuration)
+         ingestion_input_configuration_of_yojson "IngestionInputConfiguration" _list path;
+     dataset_name =
+       value_for_key_or ~default:"" dataset_identifier_of_yojson "DatasetName" _list path;
    }
     : start_data_ingestion_job_request)
 
 let sensors_with_short_date_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ affected_sensor_count = value_for_key integer_of_yojson "AffectedSensorCount" _list path }
+  ({
+     affected_sensor_count =
+       value_for_key_or ~default:0 integer_of_yojson "AffectedSensorCount" _list path;
+   }
     : sensors_with_short_date_range)
 
 let component_name_of_yojson = string_of_yojson
@@ -534,8 +558,8 @@ let float__of_yojson = float_of_yojson
 let count_percent_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     percentage = value_for_key float__of_yojson "Percentage" _list path;
-     count = value_for_key integer_of_yojson "Count" _list path;
+     percentage = value_for_key_or ~default:0. float__of_yojson "Percentage" _list path;
+     count = value_for_key_or ~default:0 integer_of_yojson "Count" _list path;
    }
     : count_percent)
 
@@ -609,7 +633,7 @@ let sensor_statistics_summary_of_yojson tree path =
        option_of_yojson (value_for_key count_percent_of_yojson "InvalidValues") _list path;
      missing_values =
        option_of_yojson (value_for_key count_percent_of_yojson "MissingValues") _list path;
-     data_exists = option_of_yojson (value_for_key boolean__of_yojson "DataExists") _list path;
+     data_exists = Some (value_for_key_or ~default:false boolean__of_yojson "DataExists" _list path);
      sensor_name = option_of_yojson (value_for_key sensor_name_of_yojson "SensorName") _list path;
      component_name =
        option_of_yojson (value_for_key component_name_of_yojson "ComponentName") _list path;
@@ -624,8 +648,8 @@ let s3_key_of_yojson = string_of_yojson
 let s3_object_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     key = value_for_key s3_key_of_yojson "Key" _list path;
-     bucket = value_for_key s3_bucket_of_yojson "Bucket" _list path;
+     key = value_for_key_or ~default:"" s3_key_of_yojson "Key" _list path;
+     bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "Bucket" _list path;
    }
     : s3_object)
 
@@ -667,11 +691,12 @@ let policy_of_yojson = string_of_yojson
 let put_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      policy_revision_id =
        option_of_yojson (value_for_key policy_revision_id_of_yojson "PolicyRevisionId") _list path;
-     resource_policy = value_for_key policy_of_yojson "ResourcePolicy" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
+     resource_policy = value_for_key_or ~default:"" policy_of_yojson "ResourcePolicy" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
    }
     : put_resource_policy_request)
 
@@ -798,14 +823,18 @@ let missing_sensor_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_number_of_missing_values =
-       value_for_key integer_of_yojson "TotalNumberOfMissingValues" _list path;
-     affected_sensor_count = value_for_key integer_of_yojson "AffectedSensorCount" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "TotalNumberOfMissingValues" _list path;
+     affected_sensor_count =
+       value_for_key_or ~default:0 integer_of_yojson "AffectedSensorCount" _list path;
    }
     : missing_sensor_data)
 
 let missing_complete_sensor_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ affected_sensor_count = value_for_key integer_of_yojson "AffectedSensorCount" _list path }
+  ({
+     affected_sensor_count =
+       value_for_key_or ~default:0 integer_of_yojson "AffectedSensorCount" _list path;
+   }
     : missing_complete_sensor_data)
 
 let max_results_of_yojson = int_of_yojson
@@ -817,7 +846,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_arn_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_arn_of_yojson "ResourceArn" _list path;
+   }
     : list_tags_for_resource_request)
 
 let list_sensor_statistics_response_of_yojson tree path =
@@ -838,7 +870,7 @@ let list_sensor_statistics_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      ingestion_job_id =
        option_of_yojson (value_for_key ingestion_job_id_of_yojson "IngestionJobId") _list path;
-     dataset_name = value_for_key dataset_name_of_yojson "DatasetName" _list path;
+     dataset_name = value_for_key_or ~default:"" dataset_name_of_yojson "DatasetName" _list path;
    }
     : list_sensor_statistics_request)
 
@@ -916,7 +948,7 @@ let list_model_versions_request_of_yojson tree path =
      status = option_of_yojson (value_for_key model_version_status_of_yojson "Status") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : list_model_versions_request)
 
@@ -974,7 +1006,8 @@ let list_labels_request_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_of_yojson "IntervalEndTime") _list path;
      interval_start_time =
        option_of_yojson (value_for_key timestamp_of_yojson "IntervalStartTime") _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : list_labels_request)
 
@@ -1159,7 +1192,8 @@ let list_inference_executions_request_of_yojson tree path =
      data_start_time_after =
        option_of_yojson (value_for_key timestamp_of_yojson "DataStartTimeAfter") _list path;
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
@@ -1206,10 +1240,17 @@ let list_inference_events_response_of_yojson tree path =
 let list_inference_events_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     interval_end_time = value_for_key timestamp_of_yojson "IntervalEndTime" _list path;
-     interval_start_time = value_for_key timestamp_of_yojson "IntervalStartTime" _list path;
+     interval_end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "IntervalEndTime" _list path;
+     interval_start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "IntervalStartTime" _list path;
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
@@ -1301,8 +1342,9 @@ let invalid_sensor_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_number_of_invalid_values =
-       value_for_key integer_of_yojson "TotalNumberOfInvalidValues" _list path;
-     affected_sensor_count = value_for_key integer_of_yojson "AffectedSensorCount" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "TotalNumberOfInvalidValues" _list path;
+     affected_sensor_count =
+       value_for_key_or ~default:0 integer_of_yojson "AffectedSensorCount" _list path;
    }
     : invalid_sensor_data)
 
@@ -1310,9 +1352,13 @@ let insufficient_sensor_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sensors_with_short_date_range =
-       value_for_key sensors_with_short_date_range_of_yojson "SensorsWithShortDateRange" _list path;
+       value_for_key_or
+         ~default:({ affected_sensor_count = 0 } : sensors_with_short_date_range)
+         sensors_with_short_date_range_of_yojson "SensorsWithShortDateRange" _list path;
      missing_complete_sensor_data =
-       value_for_key missing_complete_sensor_data_of_yojson "MissingCompleteSensorData" _list path;
+       value_for_key_or
+         ~default:({ affected_sensor_count = 0 } : missing_complete_sensor_data)
+         missing_complete_sensor_data_of_yojson "MissingCompleteSensorData" _list path;
    }
     : insufficient_sensor_data)
 
@@ -1325,8 +1371,10 @@ let ingested_files_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key list_of_discarded_files_of_yojson "DiscardedFiles")
          _list path;
-     ingested_number_of_files = value_for_key integer_of_yojson "IngestedNumberOfFiles" _list path;
-     total_number_of_files = value_for_key integer_of_yojson "TotalNumberOfFiles" _list path;
+     ingested_number_of_files =
+       value_for_key_or ~default:0 integer_of_yojson "IngestedNumberOfFiles" _list path;
+     total_number_of_files =
+       value_for_key_or ~default:0 integer_of_yojson "TotalNumberOfFiles" _list path;
    }
     : ingested_files_summary)
 
@@ -1365,15 +1413,17 @@ let import_model_version_request_of_yojson tree path =
      server_side_kms_key_id =
        option_of_yojson (value_for_key name_or_arn_of_yojson "ServerSideKmsKeyId") _list path;
      role_arn = option_of_yojson (value_for_key iam_role_arn_of_yojson "RoleArn") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      labels_input_configuration =
        option_of_yojson
          (value_for_key labels_input_configuration_of_yojson "LabelsInputConfiguration")
          _list path;
-     dataset_name = value_for_key dataset_identifier_of_yojson "DatasetName" _list path;
+     dataset_name =
+       value_for_key_or ~default:"" dataset_identifier_of_yojson "DatasetName" _list path;
      model_name = option_of_yojson (value_for_key model_name_of_yojson "ModelName") _list path;
      source_model_version_arn =
-       value_for_key model_version_arn_of_yojson "SourceModelVersionArn" _list path;
+       value_for_key_or ~default:"" model_version_arn_of_yojson "SourceModelVersionArn" _list path;
    }
     : import_model_version_request)
 
@@ -1393,9 +1443,11 @@ let import_dataset_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      server_side_kms_key_id =
        option_of_yojson (value_for_key name_or_arn_of_yojson "ServerSideKmsKeyId") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      dataset_name = option_of_yojson (value_for_key dataset_name_of_yojson "DatasetName") _list path;
-     source_dataset_arn = value_for_key dataset_arn_of_yojson "SourceDatasetArn" _list path;
+     source_dataset_arn =
+       value_for_key_or ~default:"" dataset_arn_of_yojson "SourceDatasetArn" _list path;
    }
     : import_dataset_request)
 
@@ -1403,7 +1455,7 @@ let duplicate_timestamps_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_number_of_duplicate_timestamps =
-       value_for_key integer_of_yojson "TotalNumberOfDuplicateTimestamps" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "TotalNumberOfDuplicateTimestamps" _list path;
    }
     : duplicate_timestamps)
 
@@ -1431,7 +1483,7 @@ let describe_retraining_scheduler_response_of_yojson tree path =
 
 let describe_retraining_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : describe_retraining_scheduler_request)
 
 let describe_resource_policy_response_of_yojson tree path =
@@ -1448,7 +1500,7 @@ let describe_resource_policy_response_of_yojson tree path =
 
 let describe_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
     : describe_resource_policy_request)
 
 let data_pre_processing_configuration_of_yojson tree path =
@@ -1565,8 +1617,8 @@ let describe_model_version_response_of_yojson tree path =
 let describe_model_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     model_version = value_for_key model_version_of_yojson "ModelVersion" _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_version = value_for_key_or ~default:0L model_version_of_yojson "ModelVersion" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : describe_model_version_request)
 
@@ -1696,7 +1748,7 @@ let describe_model_response_of_yojson tree path =
 
 let describe_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : describe_model_request)
 
 let comments_of_yojson = string_of_yojson
@@ -1722,8 +1774,9 @@ let describe_label_response_of_yojson tree path =
 let describe_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     label_id = value_for_key label_id_of_yojson "LabelId" _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     label_id = value_for_key_or ~default:"" label_id_of_yojson "LabelId" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : describe_label_request)
 
@@ -1742,7 +1795,10 @@ let describe_label_group_response_of_yojson tree path =
 
 let describe_label_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path }
+  ({
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
+   }
     : describe_label_group_request)
 
 let describe_inference_scheduler_response_of_yojson tree path =
@@ -1792,7 +1848,8 @@ let describe_inference_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
    }
     : describe_inference_scheduler_request)
 
@@ -1800,15 +1857,34 @@ let data_quality_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      duplicate_timestamps =
-       value_for_key duplicate_timestamps_of_yojson "DuplicateTimestamps" _list path;
+       value_for_key_or
+         ~default:({ total_number_of_duplicate_timestamps = 0 } : duplicate_timestamps)
+         duplicate_timestamps_of_yojson "DuplicateTimestamps" _list path;
      unsupported_timestamps =
-       value_for_key unsupported_timestamps_of_yojson "UnsupportedTimestamps" _list path;
+       value_for_key_or
+         ~default:({ total_number_of_unsupported_timestamps = 0 } : unsupported_timestamps)
+         unsupported_timestamps_of_yojson "UnsupportedTimestamps" _list path;
      invalid_sensor_data =
-       value_for_key invalid_sensor_data_of_yojson "InvalidSensorData" _list path;
+       value_for_key_or
+         ~default:
+           ({ total_number_of_invalid_values = 0; affected_sensor_count = 0 } : invalid_sensor_data)
+         invalid_sensor_data_of_yojson "InvalidSensorData" _list path;
      missing_sensor_data =
-       value_for_key missing_sensor_data_of_yojson "MissingSensorData" _list path;
+       value_for_key_or
+         ~default:
+           ({ total_number_of_missing_values = 0; affected_sensor_count = 0 } : missing_sensor_data)
+         missing_sensor_data_of_yojson "MissingSensorData" _list path;
      insufficient_sensor_data =
-       value_for_key insufficient_sensor_data_of_yojson "InsufficientSensorData" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              sensors_with_short_date_range =
+                ({ affected_sensor_count = 0 } : sensors_with_short_date_range);
+              missing_complete_sensor_data =
+                ({ affected_sensor_count = 0 } : missing_complete_sensor_data);
+            }
+             : insufficient_sensor_data)
+         insufficient_sensor_data_of_yojson "InsufficientSensorData" _list path;
    }
     : data_quality_summary)
 
@@ -1850,7 +1926,10 @@ let describe_dataset_response_of_yojson tree path =
 
 let describe_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_name = value_for_key dataset_identifier_of_yojson "DatasetName" _list path }
+  ({
+     dataset_name =
+       value_for_key_or ~default:"" dataset_identifier_of_yojson "DatasetName" _list path;
+   }
     : describe_dataset_request)
 
 let describe_data_ingestion_job_response_of_yojson tree path =
@@ -1889,48 +1968,56 @@ let describe_data_ingestion_job_response_of_yojson tree path =
 
 let describe_data_ingestion_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key ingestion_job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" ingestion_job_id_of_yojson "JobId" _list path }
     : describe_data_ingestion_job_request)
 
 let delete_retraining_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : delete_retraining_scheduler_request)
 
 let delete_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
     : delete_resource_policy_request)
 
 let delete_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
     : delete_model_request)
 
 let delete_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     label_id = value_for_key label_id_of_yojson "LabelId" _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     label_id = value_for_key_or ~default:"" label_id_of_yojson "LabelId" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : delete_label_request)
 
 let delete_label_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path }
+  ({
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
+   }
     : delete_label_group_request)
 
 let delete_inference_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      inference_scheduler_name =
-       value_for_key inference_scheduler_identifier_of_yojson "InferenceSchedulerName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_identifier_of_yojson
+         "InferenceSchedulerName" _list path;
    }
     : delete_inference_scheduler_request)
 
 let delete_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_name = value_for_key dataset_identifier_of_yojson "DatasetName" _list path }
+  ({
+     dataset_name =
+       value_for_key_or ~default:"" dataset_identifier_of_yojson "DatasetName" _list path;
+   }
     : delete_dataset_request)
 
 let dataset_schema_of_yojson tree path =
@@ -1956,15 +2043,17 @@ let create_retraining_scheduler_response_of_yojson tree path =
 let create_retraining_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      promote_mode =
        option_of_yojson (value_for_key model_promote_mode_of_yojson "PromoteMode") _list path;
-     lookback_window = value_for_key lookback_window_of_yojson "LookbackWindow" _list path;
+     lookback_window =
+       value_for_key_or ~default:"" lookback_window_of_yojson "LookbackWindow" _list path;
      retraining_frequency =
-       value_for_key retraining_frequency_of_yojson "RetrainingFrequency" _list path;
+       value_for_key_or ~default:"" retraining_frequency_of_yojson "RetrainingFrequency" _list path;
      retraining_start_date =
        option_of_yojson (value_for_key timestamp_of_yojson "RetrainingStartDate") _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : create_retraining_scheduler_request)
 
@@ -2002,15 +2091,17 @@ let create_model_request_of_yojson tree path =
        option_of_yojson (value_for_key timestamp_of_yojson "TrainingDataEndTime") _list path;
      training_data_start_time =
        option_of_yojson (value_for_key timestamp_of_yojson "TrainingDataStartTime") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      labels_input_configuration =
        option_of_yojson
          (value_for_key labels_input_configuration_of_yojson "LabelsInputConfiguration")
          _list path;
      dataset_schema =
        option_of_yojson (value_for_key dataset_schema_of_yojson "DatasetSchema") _list path;
-     dataset_name = value_for_key dataset_identifier_of_yojson "DatasetName" _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+     dataset_name =
+       value_for_key_or ~default:"" dataset_identifier_of_yojson "DatasetName" _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : create_model_request)
 
@@ -2022,14 +2113,22 @@ let create_label_response_of_yojson tree path =
 let create_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      equipment = option_of_yojson (value_for_key equipment_of_yojson "Equipment") _list path;
      notes = option_of_yojson (value_for_key comments_of_yojson "Notes") _list path;
      fault_code = option_of_yojson (value_for_key fault_code_of_yojson "FaultCode") _list path;
      rating = value_for_key label_rating_of_yojson "Rating" _list path;
-     end_time = value_for_key timestamp_of_yojson "EndTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "StartTime" _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "EndTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "StartTime" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : create_label_request)
 
@@ -2047,9 +2146,11 @@ let create_label_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      fault_codes = option_of_yojson (value_for_key fault_codes_of_yojson "FaultCodes") _list path;
-     label_group_name = value_for_key label_group_name_of_yojson "LabelGroupName" _list path;
+     label_group_name =
+       value_for_key_or ~default:"" label_group_name_of_yojson "LabelGroupName" _list path;
    }
     : create_label_group_request)
 
@@ -2075,14 +2176,31 @@ let create_inference_scheduler_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      server_side_kms_key_id =
        option_of_yojson (value_for_key name_or_arn_of_yojson "ServerSideKmsKeyId") _list path;
-     role_arn = value_for_key iam_role_arn_of_yojson "RoleArn" _list path;
+     role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "RoleArn" _list path;
      data_output_configuration =
-       value_for_key inference_output_configuration_of_yojson "DataOutputConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              kms_key_id = None;
+              s3_output_configuration =
+                ({ prefix = None; bucket = "" } : inference_s3_output_configuration);
+            }
+             : inference_output_configuration)
+         inference_output_configuration_of_yojson "DataOutputConfiguration" _list path;
      data_input_configuration =
-       value_for_key inference_input_configuration_of_yojson "DataInputConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              inference_input_name_configuration = None;
+              input_time_zone_offset = None;
+              s3_input_configuration = None;
+            }
+             : inference_input_configuration)
+         inference_input_configuration_of_yojson "DataInputConfiguration" _list path;
      data_upload_frequency =
        value_for_key data_upload_frequency_of_yojson "DataUploadFrequency" _list path;
      data_delay_offset_in_minutes =
@@ -2090,8 +2208,9 @@ let create_inference_scheduler_request_of_yojson tree path =
          (value_for_key data_delay_offset_in_minutes_of_yojson "DataDelayOffsetInMinutes")
          _list path;
      inference_scheduler_name =
-       value_for_key inference_scheduler_name_of_yojson "InferenceSchedulerName" _list path;
-     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
+       value_for_key_or ~default:"" inference_scheduler_name_of_yojson "InferenceSchedulerName"
+         _list path;
+     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
    }
     : create_inference_scheduler_request)
 
@@ -2108,11 +2227,12 @@ let create_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = value_for_key idempotence_token_of_yojson "ClientToken" _list path;
+     client_token =
+       value_for_key_or ~default:"" idempotence_token_of_yojson "ClientToken" _list path;
      server_side_kms_key_id =
        option_of_yojson (value_for_key name_or_arn_of_yojson "ServerSideKmsKeyId") _list path;
      dataset_schema =
        option_of_yojson (value_for_key dataset_schema_of_yojson "DatasetSchema") _list path;
-     dataset_name = value_for_key dataset_name_of_yojson "DatasetName" _list path;
+     dataset_name = value_for_key_or ~default:"" dataset_name_of_yojson "DatasetName" _list path;
    }
     : create_dataset_request)

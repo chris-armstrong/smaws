@@ -12,8 +12,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource = value_for_key container_ar_n_of_yojson "Resource" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource = value_for_key_or ~default:"" container_ar_n_of_yojson "Resource" _list path;
    }
     : untag_resource_input)
 
@@ -45,7 +45,7 @@ let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key tag_value_of_yojson "Value") _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -54,8 +54,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource = value_for_key container_ar_n_of_yojson "Resource" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource = value_for_key_or ~default:"" container_ar_n_of_yojson "Resource" _list path;
    }
     : tag_resource_input)
 
@@ -67,7 +67,10 @@ let container_name_of_yojson = string_of_yojson
 
 let stop_access_logging_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : stop_access_logging_input)
 
 let start_access_logging_output_of_yojson tree path =
@@ -76,7 +79,10 @@ let start_access_logging_output_of_yojson tree path =
 
 let start_access_logging_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : start_access_logging_input)
 
 let put_metric_policy_output_of_yojson tree path =
@@ -99,8 +105,9 @@ let object_group_name_of_yojson = string_of_yojson
 let metric_policy_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     object_group_name = value_for_key object_group_name_of_yojson "ObjectGroupName" _list path;
-     object_group = value_for_key object_group_of_yojson "ObjectGroup" _list path;
+     object_group_name =
+       value_for_key_or ~default:"" object_group_name_of_yojson "ObjectGroupName" _list path;
+     object_group = value_for_key_or ~default:"" object_group_of_yojson "ObjectGroup" _list path;
    }
     : metric_policy_rule)
 
@@ -120,7 +127,8 @@ let put_metric_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      metric_policy = value_for_key metric_policy_of_yojson "MetricPolicy" _list path;
-     container_name = value_for_key container_name_of_yojson "ContainerName" _list path;
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
     : put_metric_policy_input)
 
@@ -133,8 +141,10 @@ let lifecycle_policy_of_yojson = string_of_yojson
 let put_lifecycle_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     lifecycle_policy = value_for_key lifecycle_policy_of_yojson "LifecyclePolicy" _list path;
-     container_name = value_for_key container_name_of_yojson "ContainerName" _list path;
+     lifecycle_policy =
+       value_for_key_or ~default:"" lifecycle_policy_of_yojson "LifecyclePolicy" _list path;
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
     : put_lifecycle_policy_input)
 
@@ -168,11 +178,13 @@ let cors_rule_of_yojson tree path =
      expose_headers =
        option_of_yojson (value_for_key expose_headers_of_yojson "ExposeHeaders") _list path;
      max_age_seconds =
-       option_of_yojson (value_for_key max_age_seconds_of_yojson "MaxAgeSeconds") _list path;
-     allowed_headers = value_for_key allowed_headers_of_yojson "AllowedHeaders" _list path;
+       Some (value_for_key_or ~default:0 max_age_seconds_of_yojson "MaxAgeSeconds" _list path);
+     allowed_headers =
+       value_for_key_or ~default:[] allowed_headers_of_yojson "AllowedHeaders" _list path;
      allowed_methods =
        option_of_yojson (value_for_key allowed_methods_of_yojson "AllowedMethods") _list path;
-     allowed_origins = value_for_key allowed_origins_of_yojson "AllowedOrigins" _list path;
+     allowed_origins =
+       value_for_key_or ~default:[] allowed_origins_of_yojson "AllowedOrigins" _list path;
    }
     : cors_rule)
 
@@ -181,8 +193,9 @@ let cors_policy_of_yojson tree path = list_of_yojson cors_rule_of_yojson tree pa
 let put_cors_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cors_policy = value_for_key cors_policy_of_yojson "CorsPolicy" _list path;
-     container_name = value_for_key container_name_of_yojson "ContainerName" _list path;
+     cors_policy = value_for_key_or ~default:[] cors_policy_of_yojson "CorsPolicy" _list path;
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
     : put_cors_policy_input)
 
@@ -195,8 +208,9 @@ let container_policy_of_yojson = string_of_yojson
 let put_container_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy = value_for_key container_policy_of_yojson "Policy" _list path;
-     container_name = value_for_key container_name_of_yojson "ContainerName" _list path;
+     policy = value_for_key_or ~default:"" container_policy_of_yojson "Policy" _list path;
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
     : put_container_policy_input)
 
@@ -214,7 +228,7 @@ let list_tags_for_resource_output_of_yojson tree path =
 
 let list_tags_for_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource = value_for_key container_ar_n_of_yojson "Resource" _list path }
+  ({ resource = value_for_key_or ~default:"" container_ar_n_of_yojson "Resource" _list path }
     : list_tags_for_resource_input)
 
 let endpoint_of_yojson = string_of_yojson
@@ -252,7 +266,7 @@ let list_containers_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     containers = value_for_key container_list_of_yojson "Containers" _list path;
+     containers = value_for_key_or ~default:[] container_list_of_yojson "Containers" _list path;
    }
     : list_containers_output)
 
@@ -274,17 +288,26 @@ let get_metric_policy_output_of_yojson tree path =
 
 let get_metric_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : get_metric_policy_input)
 
 let get_lifecycle_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ lifecycle_policy = value_for_key lifecycle_policy_of_yojson "LifecyclePolicy" _list path }
+  ({
+     lifecycle_policy =
+       value_for_key_or ~default:"" lifecycle_policy_of_yojson "LifecyclePolicy" _list path;
+   }
     : get_lifecycle_policy_output)
 
 let get_lifecycle_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : get_lifecycle_policy_input)
 
 let cors_policy_not_found_exception_of_yojson tree path =
@@ -294,22 +317,28 @@ let cors_policy_not_found_exception_of_yojson tree path =
 
 let get_cors_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cors_policy = value_for_key cors_policy_of_yojson "CorsPolicy" _list path }
+  ({ cors_policy = value_for_key_or ~default:[] cors_policy_of_yojson "CorsPolicy" _list path }
     : get_cors_policy_output)
 
 let get_cors_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : get_cors_policy_input)
 
 let get_container_policy_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ policy = value_for_key container_policy_of_yojson "Policy" _list path }
+  ({ policy = value_for_key_or ~default:"" container_policy_of_yojson "Policy" _list path }
     : get_container_policy_output)
 
 let get_container_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : get_container_policy_input)
 
 let describe_container_output_of_yojson tree path =
@@ -331,7 +360,10 @@ let delete_metric_policy_output_of_yojson tree path =
 
 let delete_metric_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : delete_metric_policy_input)
 
 let delete_lifecycle_policy_output_of_yojson tree path =
@@ -340,7 +372,10 @@ let delete_lifecycle_policy_output_of_yojson tree path =
 
 let delete_lifecycle_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : delete_lifecycle_policy_input)
 
 let delete_cors_policy_output_of_yojson tree path =
@@ -349,7 +384,10 @@ let delete_cors_policy_output_of_yojson tree path =
 
 let delete_cors_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : delete_cors_policy_input)
 
 let delete_container_policy_output_of_yojson tree path =
@@ -358,7 +396,10 @@ let delete_container_policy_output_of_yojson tree path =
 
 let delete_container_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : delete_container_policy_input)
 
 let delete_container_output_of_yojson tree path =
@@ -367,7 +408,10 @@ let delete_container_output_of_yojson tree path =
 
 let delete_container_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container_name = value_for_key container_name_of_yojson "ContainerName" _list path }
+  ({
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
+   }
     : delete_container_input)
 
 let limit_exceeded_exception_of_yojson tree path =
@@ -377,13 +421,28 @@ let limit_exceeded_exception_of_yojson tree path =
 
 let create_container_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ container = value_for_key container_of_yojson "Container" _list path }
+  ({
+     container =
+       value_for_key_or
+         ~default:
+           ({
+              access_logging_enabled = None;
+              status = None;
+              name = None;
+              ar_n = None;
+              creation_time = None;
+              endpoint = None;
+            }
+             : container)
+         container_of_yojson "Container" _list path;
+   }
     : create_container_output)
 
 let create_container_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     container_name = value_for_key container_name_of_yojson "ContainerName" _list path;
+     container_name =
+       value_for_key_or ~default:"" container_name_of_yojson "ContainerName" _list path;
    }
     : create_container_input)

@@ -117,10 +117,12 @@ let identity_pool_of_yojson tree path =
      allow_classic_flow =
        option_of_yojson (value_for_key classic_flow_of_yojson "AllowClassicFlow") _list path;
      allow_unauthenticated_identities =
-       value_for_key identity_pool_unauthenticated_of_yojson "AllowUnauthenticatedIdentities" _list
-         path;
-     identity_pool_name = value_for_key identity_pool_name_of_yojson "IdentityPoolName" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+       value_for_key_or ~default:false identity_pool_unauthenticated_of_yojson
+         "AllowUnauthenticatedIdentities" _list path;
+     identity_pool_name =
+       value_for_key_or ~default:"" identity_pool_name_of_yojson "IdentityPoolName" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : identity_pool)
 
@@ -134,8 +136,9 @@ let identity_pool_tags_list_type_of_yojson tree path =
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key identity_pool_tags_list_type_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key arn_string_of_yojson "ResourceArn" _list path;
+     tag_keys =
+       value_for_key_or ~default:[] identity_pool_tags_list_type_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_string_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_input)
 
@@ -171,9 +174,10 @@ let logins_list_of_yojson tree path = list_of_yojson identity_provider_name_of_y
 let unlink_identity_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     logins_to_remove = value_for_key logins_list_of_yojson "LoginsToRemove" _list path;
-     logins = value_for_key logins_map_of_yojson "Logins" _list path;
-     identity_id = value_for_key identity_id_of_yojson "IdentityId" _list path;
+     logins_to_remove =
+       value_for_key_or ~default:[] logins_list_of_yojson "LoginsToRemove" _list path;
+     logins = value_for_key_or ~default:[] logins_map_of_yojson "Logins" _list path;
+     identity_id = value_for_key_or ~default:"" identity_id_of_yojson "IdentityId" _list path;
    }
     : unlink_identity_input)
 
@@ -188,11 +192,14 @@ let unlink_developer_identity_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      developer_user_identifier =
-       value_for_key developer_user_identifier_of_yojson "DeveloperUserIdentifier" _list path;
+       value_for_key_or ~default:"" developer_user_identifier_of_yojson "DeveloperUserIdentifier"
+         _list path;
      developer_provider_name =
-       value_for_key developer_provider_name_of_yojson "DeveloperProviderName" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
-     identity_id = value_for_key identity_id_of_yojson "IdentityId" _list path;
+       value_for_key_or ~default:"" developer_provider_name_of_yojson "DeveloperProviderName" _list
+         path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     identity_id = value_for_key_or ~default:"" identity_id_of_yojson "IdentityId" _list path;
    }
     : unlink_developer_identity_input)
 
@@ -205,8 +212,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key identity_pool_tags_type_of_yojson "Tags" _list path;
-     resource_arn = value_for_key arn_string_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] identity_pool_tags_type_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_string_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_input)
 
@@ -238,8 +245,10 @@ let set_principal_tag_attribute_map_input_of_yojson tree path =
        option_of_yojson (value_for_key principal_tags_of_yojson "PrincipalTags") _list path;
      use_defaults = option_of_yojson (value_for_key use_defaults_of_yojson "UseDefaults") _list path;
      identity_provider_name =
-       value_for_key identity_provider_name_of_yojson "IdentityProviderName" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+       value_for_key_or ~default:"" identity_provider_name_of_yojson "IdentityProviderName" _list
+         path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : set_principal_tag_attribute_map_input)
 
@@ -284,10 +293,10 @@ let claim_value_of_yojson = string_of_yojson
 let mapping_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     role_ar_n = value_for_key arn_string_of_yojson "RoleARN" _list path;
-     value = value_for_key claim_value_of_yojson "Value" _list path;
+     role_ar_n = value_for_key_or ~default:"" arn_string_of_yojson "RoleARN" _list path;
+     value = value_for_key_or ~default:"" claim_value_of_yojson "Value" _list path;
      match_type = value_for_key mapping_rule_match_type_of_yojson "MatchType" _list path;
-     claim = value_for_key claim_name_of_yojson "Claim" _list path;
+     claim = value_for_key_or ~default:"" claim_name_of_yojson "Claim" _list path;
    }
     : mapping_rule)
 
@@ -295,7 +304,7 @@ let mapping_rules_list_of_yojson tree path = list_of_yojson mapping_rule_of_yojs
 
 let rules_configuration_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rules = value_for_key mapping_rules_list_of_yojson "Rules" _list path }
+  ({ rules = value_for_key_or ~default:[] mapping_rules_list_of_yojson "Rules" _list path }
     : rules_configuration_type)
 
 let role_mapping_of_yojson tree path =
@@ -321,8 +330,9 @@ let set_identity_pool_roles_input_of_yojson tree path =
   ({
      role_mappings =
        option_of_yojson (value_for_key role_mapping_map_of_yojson "RoleMappings") _list path;
-     roles = value_for_key roles_map_of_yojson "Roles" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     roles = value_for_key_or ~default:[] roles_map_of_yojson "Roles" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : set_identity_pool_roles_input)
 
@@ -340,13 +350,17 @@ let merge_developer_identities_response_of_yojson tree path =
 let merge_developer_identities_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
      developer_provider_name =
-       value_for_key developer_provider_name_of_yojson "DeveloperProviderName" _list path;
+       value_for_key_or ~default:"" developer_provider_name_of_yojson "DeveloperProviderName" _list
+         path;
      destination_user_identifier =
-       value_for_key developer_user_identifier_of_yojson "DestinationUserIdentifier" _list path;
+       value_for_key_or ~default:"" developer_user_identifier_of_yojson "DestinationUserIdentifier"
+         _list path;
      source_user_identifier =
-       value_for_key developer_user_identifier_of_yojson "SourceUserIdentifier" _list path;
+       value_for_key_or ~default:"" developer_user_identifier_of_yojson "SourceUserIdentifier" _list
+         path;
    }
     : merge_developer_identities_input)
 
@@ -375,7 +389,8 @@ let lookup_developer_identity_input_of_yojson tree path =
          (value_for_key developer_user_identifier_of_yojson "DeveloperUserIdentifier")
          _list path;
      identity_id = option_of_yojson (value_for_key identity_id_of_yojson "IdentityId") _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : lookup_developer_identity_input)
 
@@ -386,7 +401,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_string_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_string_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_input)
 
 let identity_pool_short_description_of_yojson tree path =
@@ -415,7 +430,7 @@ let list_identity_pools_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
-     max_results = value_for_key query_limit_of_yojson "MaxResults" _list path;
+     max_results = value_for_key_or ~default:0 query_limit_of_yojson "MaxResults" _list path;
    }
     : list_identity_pools_input)
 
@@ -452,8 +467,9 @@ let list_identities_input_of_yojson tree path =
      hide_disabled =
        option_of_yojson (value_for_key hide_disabled_of_yojson "HideDisabled") _list path;
      next_token = option_of_yojson (value_for_key pagination_key_of_yojson "NextToken") _list path;
-     max_results = value_for_key query_limit_of_yojson "MaxResults" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     max_results = value_for_key_or ~default:0 query_limit_of_yojson "MaxResults" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : list_identities_input)
 
@@ -483,8 +499,10 @@ let get_principal_tag_attribute_map_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_provider_name =
-       value_for_key identity_provider_name_of_yojson "IdentityProviderName" _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+       value_for_key_or ~default:"" identity_provider_name_of_yojson "IdentityProviderName" _list
+         path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : get_principal_tag_attribute_map_input)
 
@@ -500,7 +518,7 @@ let get_open_id_token_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      logins = option_of_yojson (value_for_key logins_map_of_yojson "Logins") _list path;
-     identity_id = value_for_key identity_id_of_yojson "IdentityId" _list path;
+     identity_id = value_for_key_or ~default:"" identity_id_of_yojson "IdentityId" _list path;
    }
     : get_open_id_token_input)
 
@@ -519,9 +537,10 @@ let get_open_id_token_for_developer_identity_input_of_yojson tree path =
        option_of_yojson (value_for_key token_duration_of_yojson "TokenDuration") _list path;
      principal_tags =
        option_of_yojson (value_for_key principal_tags_of_yojson "PrincipalTags") _list path;
-     logins = value_for_key logins_map_of_yojson "Logins" _list path;
+     logins = value_for_key_or ~default:[] logins_map_of_yojson "Logins" _list path;
      identity_id = option_of_yojson (value_for_key identity_id_of_yojson "IdentityId") _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
    }
     : get_open_id_token_for_developer_identity_input)
 
@@ -543,7 +562,10 @@ let get_identity_pool_roles_response_of_yojson tree path =
 
 let get_identity_pool_roles_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path }
+  ({
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
+   }
     : get_identity_pool_roles_input)
 
 let get_id_response_of_yojson tree path =
@@ -557,7 +579,8 @@ let get_id_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      logins = option_of_yojson (value_for_key logins_map_of_yojson "Logins") _list path;
-     identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path;
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
      account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
    }
     : get_id_input)
@@ -591,23 +614,29 @@ let get_credentials_for_identity_input_of_yojson tree path =
      custom_role_arn =
        option_of_yojson (value_for_key arn_string_of_yojson "CustomRoleArn") _list path;
      logins = option_of_yojson (value_for_key logins_map_of_yojson "Logins") _list path;
-     identity_id = value_for_key identity_id_of_yojson "IdentityId" _list path;
+     identity_id = value_for_key_or ~default:"" identity_id_of_yojson "IdentityId" _list path;
    }
     : get_credentials_for_identity_input)
 
 let describe_identity_pool_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path }
+  ({
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
+   }
     : describe_identity_pool_input)
 
 let describe_identity_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identity_id = value_for_key identity_id_of_yojson "IdentityId" _list path }
+  ({ identity_id = value_for_key_or ~default:"" identity_id_of_yojson "IdentityId" _list path }
     : describe_identity_input)
 
 let delete_identity_pool_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identity_pool_id = value_for_key identity_pool_id_of_yojson "IdentityPoolId" _list path }
+  ({
+     identity_pool_id =
+       value_for_key_or ~default:"" identity_pool_id_of_yojson "IdentityPoolId" _list path;
+   }
     : delete_identity_pool_input)
 
 let delete_identities_response_of_yojson tree path =
@@ -624,7 +653,7 @@ let delete_identities_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity_ids_to_delete =
-       value_for_key identity_id_list_of_yojson "IdentityIdsToDelete" _list path;
+       value_for_key_or ~default:[] identity_id_list_of_yojson "IdentityIdsToDelete" _list path;
    }
     : delete_identities_input)
 
@@ -656,8 +685,9 @@ let create_identity_pool_input_of_yojson tree path =
      allow_classic_flow =
        option_of_yojson (value_for_key classic_flow_of_yojson "AllowClassicFlow") _list path;
      allow_unauthenticated_identities =
-       value_for_key identity_pool_unauthenticated_of_yojson "AllowUnauthenticatedIdentities" _list
-         path;
-     identity_pool_name = value_for_key identity_pool_name_of_yojson "IdentityPoolName" _list path;
+       value_for_key_or ~default:false identity_pool_unauthenticated_of_yojson
+         "AllowUnauthenticatedIdentities" _list path;
+     identity_pool_name =
+       value_for_key_or ~default:"" identity_pool_name_of_yojson "IdentityPoolName" _list path;
    }
     : create_identity_pool_input)

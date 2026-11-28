@@ -98,16 +98,18 @@ let verify_destination_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      status = value_for_key verification_status_of_yojson "Status" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      verified_destination_number_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberId" _list path;
      verified_destination_number_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberArn" _list path;
    }
     : verify_destination_number_result)
@@ -118,10 +120,11 @@ let verification_code_of_yojson = string_of_yojson
 let verify_destination_number_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     verification_code = value_for_key verification_code_of_yojson "VerificationCode" _list path;
+     verification_code =
+       value_for_key_or ~default:"" verification_code_of_yojson "VerificationCode" _list path;
      verified_destination_number_id =
-       value_for_key verified_destination_number_id_or_arn_of_yojson "VerifiedDestinationNumberId"
-         _list path;
+       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
+         "VerifiedDestinationNumberId" _list path;
    }
     : verify_destination_number_request)
 
@@ -181,9 +184,11 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -371,7 +376,9 @@ let verified_destination_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      rcs_agent_id =
        option_of_yojson
@@ -379,12 +386,12 @@ let verified_destination_number_information_of_yojson tree path =
          _list path;
      status = value_for_key verification_status_of_yojson "Status" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      verified_destination_number_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberId" _list path;
      verified_destination_number_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberArn" _list path;
    }
     : verified_destination_number_information)
@@ -412,7 +419,7 @@ let filter_value_list_of_yojson tree path = list_of_yojson filter_value_of_yojso
 let verified_destination_number_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key verified_destination_number_filter_name_of_yojson "Name" _list path;
    }
     : verified_destination_number_filter)
@@ -453,20 +460,23 @@ let update_sender_id_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
-         _list path;
-     message_types = value_for_key message_type_list_of_yojson "MessageTypes" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MonthlyLeasingPrice" _list path;
+     message_types =
+       value_for_key_or ~default:[] message_type_list_of_yojson "MessageTypes" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
      sender_id_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "SenderIdArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "SenderIdArn" _list path;
    }
     : update_sender_id_result)
 
@@ -480,8 +490,9 @@ let update_sender_id_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "DeletionProtectionEnabled")
          _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_or_arn_of_yojson "SenderId" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
    }
     : update_sender_id_request)
 
@@ -524,30 +535,35 @@ let update_rcs_agent_result_of_yojson tree path =
          (value_for_key two_way_media_s3_bucket_name_of_yojson "TwoWayMediaS3BucketName")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      status = value_for_key rcs_agent_status_of_yojson "Status" _list path;
      rcs_agent_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentId" _list path;
      rcs_agent_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentArn" _list path;
    }
     : update_rcs_agent_result)
 
@@ -597,7 +613,8 @@ let update_rcs_agent_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "DeletionProtectionEnabled")
          _list path;
-     rcs_agent_id = value_for_key rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
+     rcs_agent_id =
+       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
    }
     : update_rcs_agent_request)
 
@@ -608,18 +625,24 @@ let update_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : update_protect_configuration_result)
 
@@ -634,7 +657,8 @@ let update_protect_configuration_request_of_yojson tree path =
             "DeletionProtectionEnabled")
          _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : update_protect_configuration_request)
 
@@ -673,12 +697,15 @@ let update_protect_configuration_country_rule_set_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      country_rule_set =
-       value_for_key protect_configuration_country_rule_set_of_yojson "CountryRuleSet" _list path;
+       value_for_key_or ~default:[] protect_configuration_country_rule_set_of_yojson
+         "CountryRuleSet" _list path;
      number_capability = value_for_key number_capability_of_yojson "NumberCapability" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : update_protect_configuration_country_rule_set_result)
 
@@ -686,11 +713,12 @@ let update_protect_configuration_country_rule_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      country_rule_set_updates =
-       value_for_key protect_configuration_country_rule_set_of_yojson "CountryRuleSetUpdates" _list
-         path;
+       value_for_key_or ~default:[] protect_configuration_country_rule_set_of_yojson
+         "CountryRuleSetUpdates" _list path;
      number_capability = value_for_key number_capability_of_yojson "NumberCapability" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : update_protect_configuration_country_rule_set_request)
 
@@ -713,31 +741,31 @@ let update_pool_result_of_yojson tree path =
             "CreatedTimestamp")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -783,7 +811,7 @@ let update_pool_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "TwoWayEnabled")
          _list path;
-     pool_id = value_for_key pool_id_or_arn_of_yojson "PoolId" _list path;
+     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
    }
     : update_pool_request)
 
@@ -827,31 +855,31 @@ let update_phone_number_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -910,7 +938,8 @@ let update_phone_number_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "TwoWayEnabled")
          _list path;
-     phone_number_id = value_for_key phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path;
+     phone_number_id =
+       value_for_key_or ~default:"" phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path;
    }
     : update_phone_number_request)
 
@@ -970,10 +999,13 @@ let update_notify_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -984,7 +1016,8 @@ let update_notify_configuration_result_of_yojson tree path =
        value_for_key tier_upgrade_status_of_yojson "TierUpgradeStatus" _list path;
      tier = value_for_key notify_configuration_tier_of_yojson "Tier" _list path;
      enabled_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels" _list path;
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
+         path;
      enabled_countries =
        option_of_yojson
          (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
@@ -997,11 +1030,14 @@ let update_notify_configuration_result_of_yojson tree path =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      use_case = value_for_key notify_configuration_use_case_of_yojson "UseCase" _list path;
      display_name =
-       value_for_key notify_configuration_display_name_of_yojson "DisplayName" _list path;
+       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
+         path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_of_yojson "NotifyConfigurationId" _list
+         path;
      notify_configuration_arn =
-       value_for_key notify_configuration_arn_of_yojson "NotifyConfigurationArn" _list path;
+       value_for_key_or ~default:"" notify_configuration_arn_of_yojson "NotifyConfigurationArn"
+         _list path;
    }
     : update_notify_configuration_result)
 
@@ -1029,7 +1065,8 @@ let update_notify_configuration_request_of_yojson tree path =
      default_template_id =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
+         _list path;
    }
     : update_notify_configuration_request)
 
@@ -1101,8 +1138,8 @@ let log_group_arn_of_yojson = string_of_yojson
 let cloud_watch_logs_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     log_group_arn = value_for_key log_group_arn_of_yojson "LogGroupArn" _list path;
-     iam_role_arn = value_for_key iam_role_arn_of_yojson "IamRoleArn" _list path;
+     log_group_arn = value_for_key_or ~default:"" log_group_arn_of_yojson "LogGroupArn" _list path;
+     iam_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "IamRoleArn" _list path;
    }
     : cloud_watch_logs_destination)
 
@@ -1112,8 +1149,8 @@ let kinesis_firehose_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delivery_stream_arn =
-       value_for_key delivery_stream_arn_of_yojson "DeliveryStreamArn" _list path;
-     iam_role_arn = value_for_key iam_role_arn_of_yojson "IamRoleArn" _list path;
+       value_for_key_or ~default:"" delivery_stream_arn_of_yojson "DeliveryStreamArn" _list path;
+     iam_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "IamRoleArn" _list path;
    }
     : kinesis_firehose_destination)
 
@@ -1121,7 +1158,8 @@ let sns_topic_arn_of_yojson = string_of_yojson
 
 let sns_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ topic_arn = value_for_key sns_topic_arn_of_yojson "TopicArn" _list path } : sns_destination)
+  ({ topic_arn = value_for_key_or ~default:"" sns_topic_arn_of_yojson "TopicArn" _list path }
+    : sns_destination)
 
 let event_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1136,11 +1174,14 @@ let event_destination_of_yojson tree path =
        option_of_yojson
          (value_for_key cloud_watch_logs_destination_of_yojson "CloudWatchLogsDestination")
          _list path;
-     matching_event_types = value_for_key event_type_list_of_yojson "MatchingEventTypes" _list path;
+     matching_event_types =
+       value_for_key_or ~default:[] event_type_list_of_yojson "MatchingEventTypes" _list path;
      enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "Enabled" _list path;
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+         "Enabled" _list path;
      event_destination_name =
-       value_for_key event_destination_name_of_yojson "EventDestinationName" _list path;
+       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
+         path;
    }
     : event_destination)
 
@@ -1183,9 +1224,11 @@ let update_event_destination_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "Enabled")
          _list path;
      event_destination_name =
-       value_for_key event_destination_name_of_yojson "EventDestinationName" _list path;
+       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
+         path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : update_event_destination_request)
 
@@ -1200,8 +1243,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -1212,13 +1256,14 @@ let text_validation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      pattern =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Pattern" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Pattern" _list path;
      max_length =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxLength" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "MaxLength" _list path;
      min_length =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MinLength" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "MinLength" _list path;
    }
     : text_validation)
 
@@ -1239,8 +1284,8 @@ let testing_agent_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      testing_agent_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "TestingAgentId")
@@ -1304,8 +1349,8 @@ let template_variable_metadata_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Description")
          _list path;
      required =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Required"
-         _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Required" _list path;
      type_ = value_for_key template_variable_type_of_yojson "Type" _list path;
    }
     : template_variable_metadata)
@@ -1330,8 +1375,8 @@ let tag_resource_result_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -1340,8 +1385,9 @@ let non_empty_tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree p
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key non_empty_tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] non_empty_tag_list_of_yojson "Tags" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -1432,8 +1478,8 @@ let supported_association_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
    }
     : supported_association)
 
@@ -1510,8 +1556,10 @@ let registration_version_status_history_of_yojson tree path =
             "SubmittedTimestamp")
          _list path;
      draft_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "DraftTimestamp" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "DraftTimestamp"
+         _list path;
    }
     : registration_version_status_history)
 
@@ -1519,20 +1567,35 @@ let submit_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      aws_review =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AwsReview"
-         _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AwsReview" _list path;
      registration_version_status_history =
-       value_for_key registration_version_status_history_of_yojson
-         "RegistrationVersionStatusHistory" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              archived_timestamp = None;
+              revoked_timestamp = None;
+              denied_timestamp = None;
+              discarded_timestamp = None;
+              approved_timestamp = None;
+              requires_authentication_timestamp = None;
+              reviewing_timestamp = None;
+              aws_reviewing_timestamp = None;
+              submitted_timestamp = None;
+              draft_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : registration_version_status_history)
+         registration_version_status_history_of_yojson "RegistrationVersionStatusHistory" _list path;
      registration_version_status =
        value_for_key registration_version_status_of_yojson "RegistrationVersionStatus" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : submit_registration_version_result)
 
@@ -1546,7 +1609,8 @@ let submit_registration_version_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
             "AwsReview")
          _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : submit_registration_version_request)
 
@@ -1573,13 +1637,13 @@ let spend_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overridden =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Overridden" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Overridden" _list path;
      max_limit =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "MaxLimit"
-         _list path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "MaxLimit" _list path;
      enforced_limit =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
          "EnforcedLimit" _list path;
      name = value_for_key spend_limit_name_of_yojson "Name" _list path;
    }
@@ -1598,7 +1662,9 @@ let set_voice_message_spend_limit_override_result_of_yojson tree path =
 
 let set_voice_message_spend_limit_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monthly_limit = value_for_key monthly_limit_of_yojson "MonthlyLimit" _list path }
+  ({
+     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
+   }
     : set_voice_message_spend_limit_override_request)
 
 let set_text_message_spend_limit_override_result_of_yojson tree path =
@@ -1611,7 +1677,9 @@ let set_text_message_spend_limit_override_result_of_yojson tree path =
 
 let set_text_message_spend_limit_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monthly_limit = value_for_key monthly_limit_of_yojson "MonthlyLimit" _list path }
+  ({
+     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
+   }
     : set_text_message_spend_limit_override_request)
 
 let set_rcs_message_spend_limit_override_result_of_yojson tree path =
@@ -1624,7 +1692,9 @@ let set_rcs_message_spend_limit_override_result_of_yojson tree path =
 
 let set_rcs_message_spend_limit_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monthly_limit = value_for_key monthly_limit_of_yojson "MonthlyLimit" _list path }
+  ({
+     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
+   }
     : set_rcs_message_spend_limit_override_request)
 
 let set_notify_message_spend_limit_override_result_of_yojson tree path =
@@ -1637,7 +1707,9 @@ let set_notify_message_spend_limit_override_result_of_yojson tree path =
 
 let set_notify_message_spend_limit_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monthly_limit = value_for_key monthly_limit_of_yojson "MonthlyLimit" _list path }
+  ({
+     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
+   }
     : set_notify_message_spend_limit_override_request)
 
 let set_media_message_spend_limit_override_result_of_yojson tree path =
@@ -1650,7 +1722,9 @@ let set_media_message_spend_limit_override_result_of_yojson tree path =
 
 let set_media_message_spend_limit_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monthly_limit = value_for_key monthly_limit_of_yojson "MonthlyLimit" _list path }
+  ({
+     monthly_limit = value_for_key_or ~default:0L monthly_limit_of_yojson "MonthlyLimit" _list path;
+   }
     : set_media_message_spend_limit_override_request)
 
 let set_default_sender_id_result_of_yojson tree path =
@@ -1672,9 +1746,10 @@ let set_default_sender_id_result_of_yojson tree path =
 let set_default_sender_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : set_default_sender_id_request)
 
@@ -1699,7 +1774,8 @@ let set_default_message_type_request_of_yojson tree path =
   ({
      message_type = value_for_key message_type_of_yojson "MessageType" _list path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : set_default_message_type_request)
 
@@ -1727,10 +1803,11 @@ let set_default_message_feedback_enabled_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message_feedback_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "MessageFeedbackEnabled" _list path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : set_default_message_feedback_enabled_request)
 
@@ -1738,9 +1815,11 @@ let set_account_default_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "DefaultProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson
+         "DefaultProtectConfigurationId" _list path;
      default_protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "DefaultProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson
+         "DefaultProtectConfigurationArn" _list path;
    }
     : set_account_default_protect_configuration_result)
 
@@ -1748,15 +1827,17 @@ let set_account_default_protect_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : set_account_default_protect_configuration_request)
 
 let sender_id_and_country_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_or_arn_of_yojson "SenderId" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
    }
     : sender_id_and_country)
 
@@ -1770,20 +1851,23 @@ let sender_id_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
-         _list path;
-     message_types = value_for_key message_type_list_of_yojson "MessageTypes" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MonthlyLeasingPrice" _list path;
+     message_types =
+       value_for_key_or ~default:[] message_type_list_of_yojson "MessageTypes" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
      sender_id_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "SenderIdArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "SenderIdArn" _list path;
    }
     : sender_id_information)
 
@@ -1805,7 +1889,7 @@ let sender_id_filter_name_of_yojson (tree : t) path =
 let sender_id_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key sender_id_filter_name_of_yojson "Name" _list path;
    }
     : sender_id_filter)
@@ -1861,9 +1945,10 @@ let send_voice_message_request_of_yojson tree path =
      message_body =
        option_of_yojson (value_for_key voice_message_body_of_yojson "MessageBody") _list path;
      origination_identity =
-       value_for_key voice_message_origination_identity_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" voice_message_origination_identity_of_yojson
+         "OriginationIdentity" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : send_voice_message_request)
 
@@ -1930,7 +2015,7 @@ let send_text_message_request_of_yojson tree path =
          (value_for_key text_message_origination_identity_of_yojson "OriginationIdentity")
          _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : send_text_message_request)
 
@@ -1949,7 +2034,8 @@ let rcs_text_body_of_yojson = string_of_yojson
 
 let rcs_text_message_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ body = value_for_key rcs_text_body_of_yojson "Body" _list path } : rcs_text_message)
+  ({ body = value_for_key_or ~default:"" rcs_text_body_of_yojson "Body" _list path }
+    : rcs_text_message)
 
 let rcs_media_url_of_yojson = string_of_yojson
 
@@ -1958,7 +2044,7 @@ let rcs_file_message_of_yojson tree path =
   ({
      thumbnail_url =
        option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key rcs_media_url_of_yojson "FileUrl" _list path;
+     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
    }
     : rcs_file_message)
 
@@ -1974,7 +2060,7 @@ let rcs_card_media_of_yojson tree path =
          _list path;
      thumbnail_url =
        option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key rcs_media_url_of_yojson "FileUrl" _list path;
+     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
    }
     : rcs_card_media)
 
@@ -1984,8 +2070,9 @@ let rcs_postback_data_of_yojson = string_of_yojson
 let rcs_reply_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_reply_action)
 
@@ -2002,18 +2089,20 @@ let rcs_open_url_action_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Application")
          _list path;
-     url = value_for_key rcs_open_url_value_of_yojson "Url" _list path;
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+     url = value_for_key_or ~default:"" rcs_open_url_value_of_yojson "Url" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_open_url_action)
 
 let rcs_dial_phone_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     phone_number = value_for_key phone_number_of_yojson "PhoneNumber" _list path;
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+     phone_number = value_for_key_or ~default:"" phone_number_of_yojson "PhoneNumber" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_dial_phone_action)
 
@@ -2024,19 +2113,23 @@ let rcs_show_location_action_of_yojson tree path =
   ({
      label = option_of_yojson (value_for_key rcs_location_label_of_yojson "Label") _list path;
      longitude =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "Longitude" _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+         "Longitude" _list path;
      latitude =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "Latitude" _list path;
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+         "Latitude" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_show_location_action)
 
 let rcs_request_location_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_request_location_action)
 
@@ -2051,14 +2144,19 @@ let rcs_create_calendar_event_action_of_yojson tree path =
          (value_for_key rcs_calendar_event_description_of_yojson "Description")
          _list path;
      end_time =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "EndTime" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "EndTime" _list
+         path;
      start_time =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "StartTime" _list path;
-     title = value_for_key rcs_calendar_event_title_of_yojson "Title" _list path;
-     postback_data = value_for_key rcs_postback_data_of_yojson "PostbackData" _list path;
-     text = value_for_key rcs_suggested_action_text_of_yojson "Text" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "StartTime" _list
+         path;
+     title = value_for_key_or ~default:"" rcs_calendar_event_title_of_yojson "Title" _list path;
+     postback_data =
+       value_for_key_or ~default:"" rcs_postback_data_of_yojson "PostbackData" _list path;
+     text = value_for_key_or ~default:"" rcs_suggested_action_text_of_yojson "Text" _list path;
    }
     : rcs_create_calendar_event_action)
 
@@ -2095,15 +2193,20 @@ let rcs_card_content_of_yojson tree path =
 let rcs_standalone_card_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     card_content = value_for_key rcs_card_content_of_yojson "CardContent" _list path;
+     card_content =
+       value_for_key_or
+         ~default:
+           ({ suggestions = None; media = None; description = None; title = None }
+             : rcs_card_content)
+         rcs_card_content_of_yojson "CardContent" _list path;
      thumbnail_image_alignment =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
             "ThumbnailImageAlignment")
          _list path;
      card_orientation =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CardOrientation"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "CardOrientation" _list path;
    }
     : rcs_standalone_card)
 
@@ -2116,7 +2219,7 @@ let rcs_carousel_card_media_of_yojson tree path =
          _list path;
      thumbnail_url =
        option_of_yojson (value_for_key rcs_media_url_of_yojson "ThumbnailUrl") _list path;
-     file_url = value_for_key rcs_media_url_of_yojson "FileUrl" _list path;
+     file_url = value_for_key_or ~default:"" rcs_media_url_of_yojson "FileUrl" _list path;
    }
     : rcs_carousel_card_media)
 
@@ -2141,10 +2244,11 @@ let rcs_carousel_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      card_contents =
-       value_for_key rcs_carousel_card_content_list_of_yojson "CardContents" _list path;
-     card_width =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CardWidth" _list
+       value_for_key_or ~default:[] rcs_carousel_card_content_list_of_yojson "CardContents" _list
          path;
+     card_width =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "CardWidth" _list path;
    }
     : rcs_carousel)
 
@@ -2236,9 +2340,10 @@ let send_rcs_message_request_of_yojson tree path =
      rcs_message_content =
        option_of_yojson (value_for_key rcs_message_content_of_yojson "RcsMessageContent") _list path;
      origination_identity =
-       value_for_key rcs_message_origination_identity_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" rcs_message_origination_identity_of_yojson "OriginationIdentity"
+         _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : send_rcs_message_request)
 
@@ -2279,13 +2384,15 @@ let send_notify_voice_message_request_of_yojson tree path =
      time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
      voice_id = option_of_yojson (value_for_key voice_id_of_yojson "VoiceId") _list path;
      template_variables =
-       value_for_key template_variable_substitution_map_of_yojson "TemplateVariables" _list path;
+       value_for_key_or ~default:[] template_variable_substitution_map_of_yojson "TemplateVariables"
+         _list path;
      template_id =
        option_of_yojson (value_for_key notify_template_id_of_yojson "TemplateId") _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
+         _list path;
    }
     : send_notify_voice_message_request)
 
@@ -2325,13 +2432,15 @@ let send_notify_text_message_request_of_yojson tree path =
      context = option_of_yojson (value_for_key context_map_of_yojson "Context") _list path;
      time_to_live = option_of_yojson (value_for_key time_to_live_of_yojson "TimeToLive") _list path;
      template_variables =
-       value_for_key template_variable_substitution_map_of_yojson "TemplateVariables" _list path;
+       value_for_key_or ~default:[] template_variable_substitution_map_of_yojson "TemplateVariables"
+         _list path;
      template_id =
        option_of_yojson (value_for_key notify_template_id_of_yojson "TemplateId") _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
+         _list path;
    }
     : send_notify_text_message_request)
 
@@ -2374,9 +2483,10 @@ let send_media_message_request_of_yojson tree path =
      message_body =
        option_of_yojson (value_for_key text_message_body_of_yojson "MessageBody") _list path;
      origination_identity =
-       value_for_key media_message_origination_identity_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" media_message_origination_identity_of_yojson
+         "OriginationIdentity" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : send_media_message_request)
 
@@ -2384,8 +2494,8 @@ let send_destination_number_verification_code_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MessageId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MessageId" _list path;
    }
     : send_destination_number_verification_code_result)
 
@@ -2430,21 +2540,21 @@ let send_destination_number_verification_code_request_of_yojson tree path =
      verification_channel =
        value_for_key verification_channel_of_yojson "VerificationChannel" _list path;
      verified_destination_number_id =
-       value_for_key verified_destination_number_id_or_arn_of_yojson "VerifiedDestinationNumberId"
-         _list path;
+       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
+         "VerifiedDestinationNumberId" _list path;
    }
     : send_destination_number_verification_code_request)
 
 let select_validation_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     options = value_for_key string_list_of_yojson "Options" _list path;
+     options = value_for_key_or ~default:[] string_list_of_yojson "Options" _list path;
      max_choices =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MaxChoices" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "MaxChoices" _list path;
      min_choices =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "MinChoices" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "MinChoices" _list path;
    }
     : select_validation)
 
@@ -2460,7 +2570,8 @@ let select_option_description_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Title")
          _list path;
      option_ =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Option" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Option" _list path;
    }
     : select_option_description)
 
@@ -2491,20 +2602,23 @@ let request_sender_id_result_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      monthly_leasing_price =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
-         _list path;
-     message_types = value_for_key message_type_list_of_yojson "MessageTypes" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MonthlyLeasingPrice" _list path;
+     message_types =
+       value_for_key_or ~default:[] message_type_list_of_yojson "MessageTypes" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
      sender_id_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "SenderIdArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "SenderIdArn" _list path;
    }
     : request_sender_id_result)
 
@@ -2522,8 +2636,9 @@ let request_sender_id_request_of_yojson tree path =
          _list path;
      message_types =
        option_of_yojson (value_for_key message_type_list_of_yojson "MessageTypes") _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
    }
     : request_sender_id_request)
 
@@ -2545,31 +2660,31 @@ let request_phone_number_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -2621,9 +2736,10 @@ let request_phone_number_request_of_yojson tree path =
          _list path;
      number_type = value_for_key requestable_number_type_of_yojson "NumberType" _list path;
      number_capabilities =
-       value_for_key number_capability_list_of_yojson "NumberCapabilities" _list path;
+       value_for_key_or ~default:[] number_capability_list_of_yojson "NumberCapabilities" _list path;
      message_type = value_for_key message_type_of_yojson "MessageType" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
    }
     : request_phone_number_request)
 
@@ -2635,25 +2751,28 @@ let release_sender_id_result_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId")
          _list path;
      registered =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "Registered" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "Registered" _list path;
      monthly_leasing_price =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
-         _list path;
-     message_types = value_for_key message_type_list_of_yojson "MessageTypes" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_of_yojson "SenderId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MonthlyLeasingPrice" _list path;
+     message_types =
+       value_for_key_or ~default:[] message_type_list_of_yojson "MessageTypes" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_of_yojson "SenderId" _list path;
      sender_id_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "SenderIdArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "SenderIdArn" _list path;
    }
     : release_sender_id_result)
 
 let release_sender_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
-     sender_id = value_for_key sender_id_or_arn_of_yojson "SenderId" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
+     sender_id = value_for_key_or ~default:"" sender_id_or_arn_of_yojson "SenderId" _list path;
    }
     : release_sender_id_request)
 
@@ -2672,19 +2791,19 @@ let release_phone_number_result_of_yojson tree path =
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      monthly_leasing_price =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -2713,7 +2832,10 @@ let release_phone_number_result_of_yojson tree path =
 
 let release_phone_number_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ phone_number_id = value_for_key phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path }
+  ({
+     phone_number_id =
+       value_for_key_or ~default:"" phone_number_id_or_arn_of_yojson "PhoneNumberId" _list path;
+   }
     : release_phone_number_request)
 
 let registration_version_number_list_of_yojson tree path =
@@ -2737,10 +2859,11 @@ let registration_denied_reason_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "LongDescription")
          _list path;
      short_description =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ShortDescription"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ShortDescription" _list path;
      reason =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Reason" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Reason" _list path;
    }
     : registration_denied_reason_information)
 
@@ -2759,11 +2882,26 @@ let registration_version_information_of_yojson tree path =
          (value_for_key registration_denied_reason_information_list_of_yojson "DeniedReasons")
          _list path;
      registration_version_status_history =
-       value_for_key registration_version_status_history_of_yojson
-         "RegistrationVersionStatusHistory" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              archived_timestamp = None;
+              revoked_timestamp = None;
+              denied_timestamp = None;
+              discarded_timestamp = None;
+              approved_timestamp = None;
+              requires_authentication_timestamp = None;
+              reviewing_timestamp = None;
+              aws_reviewing_timestamp = None;
+              submitted_timestamp = None;
+              draft_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : registration_version_status_history)
+         registration_version_status_history_of_yojson "RegistrationVersionStatusHistory" _list path;
      registration_version_status =
        value_for_key registration_version_status_of_yojson "RegistrationVersionStatus" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
    }
     : registration_version_information)
 
@@ -2782,7 +2920,7 @@ let registration_version_filter_name_of_yojson (tree : t) path =
 let registration_version_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key registration_version_filter_name_of_yojson "Name" _list path;
    }
     : registration_version_filter)
@@ -2808,7 +2946,7 @@ let registration_type_filter_name_of_yojson (tree : t) path =
 let registration_type_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key registration_type_filter_name_of_yojson "Name" _list path;
    }
     : registration_type_filter)
@@ -2838,7 +2976,8 @@ let registration_type_display_hints_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ShortDescription")
          _list path;
      title =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Title" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Title" _list path;
    }
     : registration_type_display_hints)
 
@@ -2846,12 +2985,23 @@ let registration_type_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      display_hints =
-       value_for_key registration_type_display_hints_of_yojson "DisplayHints" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              documentation_link = None;
+              documentation_title = None;
+              long_description = None;
+              short_description = None;
+              title = "";
+            }
+             : registration_type_display_hints)
+         registration_type_display_hints_of_yojson "DisplayHints" _list path;
      supported_associations =
        option_of_yojson
          (value_for_key supported_association_list_of_yojson "SupportedAssociations")
          _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : registration_type_definition)
 
@@ -2893,10 +3043,11 @@ let registration_section_display_hints_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "LongDescription")
          _list path;
      short_description =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ShortDescription"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ShortDescription" _list path;
      title =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Title" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Title" _list path;
    }
     : registration_section_display_hints)
 
@@ -2904,8 +3055,18 @@ let registration_section_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      display_hints =
-       value_for_key registration_section_display_hints_of_yojson "DisplayHints" _list path;
-     section_path = value_for_key section_path_of_yojson "SectionPath" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              documentation_link = None;
+              documentation_title = None;
+              long_description = None;
+              short_description = "";
+              title = "";
+            }
+             : registration_section_display_hints)
+         registration_section_display_hints_of_yojson "DisplayHints" _list path;
+     section_path = value_for_key_or ~default:"" section_path_of_yojson "SectionPath" _list path;
    }
     : registration_section_definition)
 
@@ -2916,7 +3077,9 @@ let registration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      additional_attributes =
        option_of_yojson (value_for_key string_map_of_yojson "AdditionalAttributes") _list path;
@@ -2929,16 +3092,18 @@ let registration_information_of_yojson tree path =
          (value_for_key registration_version_number_of_yojson "ApprovedVersionNumber")
          _list path;
      current_version_number =
-       value_for_key registration_version_number_of_yojson "CurrentVersionNumber" _list path;
+       value_for_key_or ~default:0L registration_version_number_of_yojson "CurrentVersionNumber"
+         _list path;
      registration_status =
        value_for_key registration_status_of_yojson "RegistrationStatus" _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : registration_information)
 
@@ -2961,7 +3126,7 @@ let registration_filter_name_of_yojson (tree : t) path =
 let registration_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key registration_filter_name_of_yojson "Name" _list path;
    }
     : registration_filter)
@@ -2990,7 +3155,7 @@ let registration_field_value_information_of_yojson tree path =
      text_value = option_of_yojson (value_for_key text_value_of_yojson "TextValue") _list path;
      select_choices =
        option_of_yojson (value_for_key select_choice_list_of_yojson "SelectChoices") _list path;
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
    }
     : registration_field_value_information)
 
@@ -3028,10 +3193,11 @@ let registration_field_display_hints_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "LongDescription")
          _list path;
      short_description =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ShortDescription"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ShortDescription" _list path;
      title =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Title" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Title" _list path;
    }
     : registration_field_display_hints)
 
@@ -3059,15 +3225,28 @@ let registration_field_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      display_hints =
-       value_for_key registration_field_display_hints_of_yojson "DisplayHints" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              example_text_value = None;
+              text_validation_description = None;
+              select_option_descriptions = None;
+              documentation_link = None;
+              documentation_title = None;
+              long_description = None;
+              short_description = "";
+              title = "";
+            }
+             : registration_field_display_hints)
+         registration_field_display_hints_of_yojson "DisplayHints" _list path;
      text_validation =
        option_of_yojson (value_for_key text_validation_of_yojson "TextValidation") _list path;
      select_validation =
        option_of_yojson (value_for_key select_validation_of_yojson "SelectValidation") _list path;
      field_requirement = value_for_key field_requirement_of_yojson "FieldRequirement" _list path;
      field_type = value_for_key field_type_of_yojson "FieldType" _list path;
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
-     section_path = value_for_key section_path_of_yojson "SectionPath" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
+     section_path = value_for_key_or ~default:"" section_path_of_yojson "SectionPath" _list path;
    }
     : registration_field_definition)
 
@@ -3102,7 +3281,9 @@ let registration_attachments_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "AttachmentUrl")
          _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      attachment_upload_error_reason =
        option_of_yojson
@@ -3110,10 +3291,10 @@ let registration_attachments_information_of_yojson tree path =
          _list path;
      attachment_status = value_for_key attachment_status_of_yojson "AttachmentStatus" _list path;
      registration_attachment_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentId" _list path;
      registration_attachment_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentArn" _list path;
    }
     : registration_attachments_information)
@@ -3136,7 +3317,7 @@ let registration_attachment_filter_name_of_yojson (tree : t) path =
 let registration_attachment_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key registration_attachment_filter_name_of_yojson "Name" _list path;
    }
     : registration_attachment_filter)
@@ -3151,14 +3332,14 @@ let registration_association_metadata_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
      resource_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceArn" _list path;
    }
     : registration_association_metadata)
 
@@ -3178,7 +3359,7 @@ let registration_association_filter_name_of_yojson (tree : t) path =
 let registration_association_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key registration_association_filter_name_of_yojson "Name" _list path;
    }
     : registration_association_filter)
@@ -3212,30 +3393,35 @@ let rcs_agent_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      status = value_for_key rcs_agent_status_of_yojson "Status" _list path;
      rcs_agent_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentId" _list path;
      rcs_agent_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentArn" _list path;
    }
     : rcs_agent_information)
 
@@ -3260,7 +3446,7 @@ let rcs_agent_filter_name_of_yojson (tree : t) path =
 let rcs_agent_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key rcs_agent_filter_name_of_yojson "Name" _list path;
    }
     : rcs_agent_filter)
@@ -3284,8 +3470,9 @@ let put_resource_policy_result_of_yojson tree path =
 let put_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy = value_for_key resource_policy_of_yojson "Policy" _list path;
-     resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path;
+     policy = value_for_key_or ~default:"" resource_policy_of_yojson "Policy" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
    }
     : put_resource_policy_request)
 
@@ -3300,14 +3487,15 @@ let put_registration_field_value_result_of_yojson tree path =
      text_value = option_of_yojson (value_for_key text_value_of_yojson "TextValue") _list path;
      select_choices =
        option_of_yojson (value_for_key select_choice_list_of_yojson "SelectChoices") _list path;
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : put_registration_field_value_result)
 
@@ -3321,8 +3509,9 @@ let put_registration_field_value_request_of_yojson tree path =
      text_value = option_of_yojson (value_for_key text_value_of_yojson "TextValue") _list path;
      select_choices =
        option_of_yojson (value_for_key select_choice_list_of_yojson "SelectChoices") _list path;
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : put_registration_field_value_request)
 
@@ -3349,14 +3538,18 @@ let put_protect_configuration_rule_set_number_override_result_of_yojson tree pat
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      action = value_for_key protect_configuration_rule_override_action_of_yojson "Action" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : put_protect_configuration_rule_set_number_override_result)
 
@@ -3370,9 +3563,10 @@ let put_protect_configuration_rule_set_number_override_request_of_yojson tree pa
          _list path;
      action = value_for_key protect_configuration_rule_override_action_of_yojson "Action" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
    }
     : put_protect_configuration_rule_set_number_override_request)
@@ -3381,10 +3575,10 @@ let put_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "EndUserOptedOut")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut"
+            _list path);
      opted_out_timestamp =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -3404,9 +3598,10 @@ let put_opted_out_number_result_of_yojson tree path =
 let put_opted_out_number_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     opted_out_number = value_for_key phone_number_of_yojson "OptedOutNumber" _list path;
+     opted_out_number =
+       value_for_key_or ~default:"" phone_number_of_yojson "OptedOutNumber" _list path;
      opt_out_list_name =
-       value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
+       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
    }
     : put_opted_out_number_request)
 
@@ -3427,7 +3622,7 @@ let put_message_feedback_result_of_yojson tree path =
   ({
      message_feedback_status =
        value_for_key message_feedback_status_of_yojson "MessageFeedbackStatus" _list path;
-     message_id = value_for_key message_id_of_yojson "MessageId" _list path;
+     message_id = value_for_key_or ~default:"" message_id_of_yojson "MessageId" _list path;
    }
     : put_message_feedback_result)
 
@@ -3436,7 +3631,7 @@ let put_message_feedback_request_of_yojson tree path =
   ({
      message_feedback_status =
        value_for_key message_feedback_status_of_yojson "MessageFeedbackStatus" _list path;
-     message_id = value_for_key message_id_of_yojson "MessageId" _list path;
+     message_id = value_for_key_or ~default:"" message_id_of_yojson "MessageId" _list path;
    }
     : put_message_feedback_request)
 
@@ -3480,10 +3675,12 @@ let put_keyword_request_of_yojson tree path =
   ({
      keyword_action =
        option_of_yojson (value_for_key keyword_action_of_yojson "KeywordAction") _list path;
-     keyword_message = value_for_key keyword_message_of_yojson "KeywordMessage" _list path;
-     keyword = value_for_key keyword_of_yojson "Keyword" _list path;
+     keyword_message =
+       value_for_key_or ~default:"" keyword_message_of_yojson "KeywordMessage" _list path;
+     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
      origination_identity =
-       value_for_key phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
    }
     : put_keyword_request)
 
@@ -3499,10 +3696,12 @@ let protect_configuration_rule_set_number_override_of_yojson tree path =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      action = value_for_key protect_configuration_rule_override_action_of_yojson "Action" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : protect_configuration_rule_set_number_override)
 
@@ -3531,7 +3730,7 @@ let protect_configuration_rule_set_number_override_filter_name_of_yojson (tree :
 let protect_configuration_rule_set_number_override_filter_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name =
        value_for_key protect_configuration_rule_set_number_override_filter_name_of_yojson "Name"
          _list path;
@@ -3542,18 +3741,24 @@ let protect_configuration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : protect_configuration_information)
 
@@ -3576,7 +3781,7 @@ let protect_configuration_filter_name_of_yojson (tree : t) path =
 let protect_configuration_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key protect_configuration_filter_name_of_yojson "Name" _list path;
    }
     : protect_configuration_filter)
@@ -3598,7 +3803,7 @@ let pool_origination_identities_filter_name_of_yojson (tree : t) path =
 let pool_origination_identities_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key pool_origination_identities_filter_name_of_yojson "Name" _list path;
    }
     : pool_origination_identities_filter)
@@ -3610,31 +3815,40 @@ let pool_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      shared_routes_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "SharedRoutesEnabled" _list path;
-     opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "SharedRoutesEnabled"
+         _list path;
+     opt_out_list_name =
+       value_for_key_or ~default:"" opt_out_list_name_of_yojson "OptOutListName" _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      message_type = value_for_key message_type_of_yojson "MessageType" _list path;
      status = value_for_key pool_status_of_yojson "Status" _list path;
      pool_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "PoolId" _list path;
      pool_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "PoolArn" _list path;
    }
     : pool_information)
 
@@ -3659,7 +3873,7 @@ let pool_filter_name_of_yojson (tree : t) path =
 let pool_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key pool_filter_name_of_yojson "Name" _list path;
    }
     : pool_filter)
@@ -3677,7 +3891,10 @@ let list_tags_for_resource_result_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
+   }
     : list_tags_for_resource_request)
 
 let next_token_of_yojson = string_of_yojson
@@ -3687,15 +3904,16 @@ let list_registration_associations_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_associations =
-       value_for_key registration_association_metadata_list_of_yojson "RegistrationAssociations"
-         _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+       value_for_key_or ~default:[] registration_association_metadata_list_of_yojson
+         "RegistrationAssociations" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : list_registration_associations_result)
 
@@ -3710,7 +3928,8 @@ let list_registration_associations_request_of_yojson tree path =
        option_of_yojson
          (value_for_key registration_association_filter_list_of_yojson "Filters")
          _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : list_registration_associations_request)
 
@@ -3724,9 +3943,11 @@ let list_protect_configuration_rule_set_number_overrides_result_of_yojson tree p
             "RuleSetNumberOverrides")
          _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : list_protect_configuration_rule_set_number_overrides_result)
 
@@ -3744,7 +3965,8 @@ let list_protect_configuration_rule_set_number_overrides_request_of_yojson tree 
             "Filters")
          _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : list_protect_configuration_rule_set_number_overrides_request)
 
@@ -3753,13 +3975,14 @@ let origination_identity_metadata_of_yojson tree path =
   ({
      phone_number = option_of_yojson (value_for_key phone_number_of_yojson "PhoneNumber") _list path;
      number_capabilities =
-       value_for_key number_capability_list_of_yojson "NumberCapabilities" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
+       value_for_key_or ~default:[] number_capability_list_of_yojson "NumberCapabilities" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
      origination_identity =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "OriginationIdentity"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "OriginationIdentity" _list path;
      origination_identity_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "OriginationIdentityArn" _list path;
    }
     : origination_identity_metadata)
@@ -3795,7 +4018,7 @@ let list_pool_origination_identities_request_of_yojson tree path =
        option_of_yojson
          (value_for_key pool_origination_identities_filter_list_of_yojson "Filters")
          _list path;
-     pool_id = value_for_key pool_id_or_arn_of_yojson "PoolId" _list path;
+     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
    }
     : list_pool_origination_identities_request)
 
@@ -3809,17 +4032,21 @@ let notify_country_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      customer_owned_identity_required =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "CustomerOwnedIdentityRequired" _list path;
-     supported_tiers = value_for_key notify_tier_list_of_yojson "SupportedTiers" _list path;
+     supported_tiers =
+       value_for_key_or ~default:[] notify_tier_list_of_yojson "SupportedTiers" _list path;
      supported_use_cases =
-       value_for_key notify_use_case_list_of_yojson "SupportedUseCases" _list path;
+       value_for_key_or ~default:[] notify_use_case_list_of_yojson "SupportedUseCases" _list path;
      supported_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "SupportedChannels" _list path;
-     country_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CountryName" _list
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "SupportedChannels" _list
          path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
+     country_name =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "CountryName" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
    }
     : notify_country_information)
 
@@ -3866,19 +4093,25 @@ let get_resource_policy_result_of_yojson tree path =
 
 let get_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
+   }
     : get_resource_policy_request)
 
 let get_protect_configuration_country_rule_set_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      country_rule_set =
-       value_for_key protect_configuration_country_rule_set_of_yojson "CountryRuleSet" _list path;
+       value_for_key_or ~default:[] protect_configuration_country_rule_set_of_yojson
+         "CountryRuleSet" _list path;
      number_capability = value_for_key number_capability_of_yojson "NumberCapability" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : get_protect_configuration_country_rule_set_result)
 
@@ -3887,7 +4120,8 @@ let get_protect_configuration_country_rule_set_request_of_yojson tree path =
   ({
      number_capability = value_for_key number_capability_of_yojson "NumberCapability" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : get_protect_configuration_country_rule_set_request)
 
@@ -3895,37 +4129,58 @@ let discard_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registration_version_status_history =
-       value_for_key registration_version_status_history_of_yojson
-         "RegistrationVersionStatusHistory" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              archived_timestamp = None;
+              revoked_timestamp = None;
+              denied_timestamp = None;
+              discarded_timestamp = None;
+              approved_timestamp = None;
+              requires_authentication_timestamp = None;
+              reviewing_timestamp = None;
+              aws_reviewing_timestamp = None;
+              submitted_timestamp = None;
+              draft_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : registration_version_status_history)
+         registration_version_status_history_of_yojson "RegistrationVersionStatusHistory" _list path;
      registration_version_status =
        value_for_key registration_version_status_of_yojson "RegistrationVersionStatus" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : discard_registration_version_result)
 
 let discard_registration_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path }
+  ({
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
+   }
     : discard_registration_version_request)
 
 let disassociate_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
-     protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
-     configuration_set_name =
-       value_for_key configuration_set_name_of_yojson "ConfigurationSetName" _list path;
-     configuration_set_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ConfigurationSetArn"
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
          _list path;
+     protect_configuration_arn =
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
+     configuration_set_name =
+       value_for_key_or ~default:"" configuration_set_name_of_yojson "ConfigurationSetName" _list
+         path;
+     configuration_set_arn =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ConfigurationSetArn" _list path;
    }
     : disassociate_protect_configuration_result)
 
@@ -3933,9 +4188,11 @@ let disassociate_protect_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : disassociate_protect_configuration_request)
 
@@ -3974,8 +4231,9 @@ let disassociate_origination_identity_request_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      origination_identity =
-       value_for_key phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list path;
-     pool_id = value_for_key pool_id_or_arn_of_yojson "PoolId" _list path;
+       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
+     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
    }
     : disassociate_origination_identity_request)
 
@@ -3984,7 +4242,7 @@ let describe_verified_destination_numbers_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      verified_destination_numbers =
-       value_for_key verified_destination_number_information_list_of_yojson
+       value_for_key_or ~default:[] verified_destination_number_information_list_of_yojson
          "VerifiedDestinationNumbers" _list path;
    }
     : describe_verified_destination_numbers_result)
@@ -4063,14 +4321,14 @@ let describe_registration_versions_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_versions =
-       value_for_key registration_version_information_list_of_yojson "RegistrationVersions" _list
-         path;
+       value_for_key_or ~default:[] registration_version_information_list_of_yojson
+         "RegistrationVersions" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : describe_registration_versions_result)
 
@@ -4087,7 +4345,8 @@ let describe_registration_versions_request_of_yojson tree path =
        option_of_yojson
          (value_for_key registration_version_number_list_of_yojson "VersionNumbers")
          _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : describe_registration_versions_request)
 
@@ -4096,8 +4355,8 @@ let describe_registration_type_definitions_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_type_definitions =
-       value_for_key registration_type_definition_list_of_yojson "RegistrationTypeDefinitions" _list
-         path;
+       value_for_key_or ~default:[] registration_type_definition_list_of_yojson
+         "RegistrationTypeDefinitions" _list path;
    }
     : describe_registration_type_definitions_result)
 
@@ -4120,9 +4379,10 @@ let describe_registration_section_definitions_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_section_definitions =
-       value_for_key registration_section_definition_list_of_yojson "RegistrationSectionDefinitions"
-         _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+       value_for_key_or ~default:[] registration_section_definition_list_of_yojson
+         "RegistrationSectionDefinitions" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : describe_registration_section_definitions_result)
 
@@ -4133,7 +4393,8 @@ let describe_registration_section_definitions_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      section_paths =
        option_of_yojson (value_for_key section_path_list_of_yojson "SectionPaths") _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : describe_registration_section_definitions_request)
 
@@ -4142,7 +4403,8 @@ let describe_registrations_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registrations =
-       value_for_key registration_information_list_of_yojson "Registrations" _list path;
+       value_for_key_or ~default:[] registration_information_list_of_yojson "Registrations" _list
+         path;
    }
     : describe_registrations_result)
 
@@ -4163,15 +4425,16 @@ let describe_registration_field_values_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_field_values =
-       value_for_key registration_field_value_information_list_of_yojson "RegistrationFieldValues"
-         _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+       value_for_key_or ~default:[] registration_field_value_information_list_of_yojson
+         "RegistrationFieldValues" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : describe_registration_field_values_result)
 
@@ -4189,7 +4452,8 @@ let describe_registration_field_values_request_of_yojson tree path =
        option_of_yojson
          (value_for_key registration_version_number_of_yojson "VersionNumber")
          _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : describe_registration_field_values_request)
 
@@ -4198,9 +4462,10 @@ let describe_registration_field_definitions_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_field_definitions =
-       value_for_key registration_field_definition_list_of_yojson "RegistrationFieldDefinitions"
-         _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+       value_for_key_or ~default:[] registration_field_definition_list_of_yojson
+         "RegistrationFieldDefinitions" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : describe_registration_field_definitions_result)
 
@@ -4212,7 +4477,8 @@ let describe_registration_field_definitions_request_of_yojson tree path =
      field_paths =
        option_of_yojson (value_for_key field_path_list_of_yojson "FieldPaths") _list path;
      section_path = option_of_yojson (value_for_key section_path_of_yojson "SectionPath") _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : describe_registration_field_definitions_request)
 
@@ -4221,8 +4487,8 @@ let describe_registration_attachments_result_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      registration_attachments =
-       value_for_key registration_attachments_information_list_of_yojson "RegistrationAttachments"
-         _list path;
+       value_for_key_or ~default:[] registration_attachments_information_list_of_yojson
+         "RegistrationAttachments" _list path;
    }
     : describe_registration_attachments_result)
 
@@ -4290,8 +4556,8 @@ let carrier_status_information_of_yojson tree path =
   ({
      status = value_for_key carrier_status_of_yojson "Status" _list path;
      carrier_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "CarrierName" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "CarrierName" _list path;
    }
     : carrier_status_information)
 
@@ -4302,16 +4568,18 @@ let country_launch_status_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      carrier_status =
-       value_for_key carrier_status_information_list_of_yojson "CarrierStatus" _list path;
+       value_for_key_or ~default:[] carrier_status_information_list_of_yojson "CarrierStatus" _list
+         path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      rcs_platform_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsPlatformId")
          _list path;
      status = value_for_key country_launch_status_of_yojson "Status" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
    }
     : country_launch_status_information)
 
@@ -4327,11 +4595,11 @@ let describe_rcs_agent_country_launch_status_result_of_yojson tree path =
          (value_for_key country_launch_status_information_list_of_yojson "CountryLaunchStatus")
          _list path;
      rcs_agent_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentArn" _list path;
      rcs_agent_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentId" _list path;
    }
     : describe_rcs_agent_country_launch_status_result)
 
@@ -4347,7 +4615,7 @@ let country_launch_status_filter_name_of_yojson (tree : t) path =
 let country_launch_status_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key country_launch_status_filter_name_of_yojson "Name" _list path;
    }
     : country_launch_status_filter)
@@ -4366,7 +4634,8 @@ let describe_rcs_agent_country_launch_status_request_of_yojson tree path =
          _list path;
      iso_country_codes =
        option_of_yojson (value_for_key iso_country_code_list_of_yojson "IsoCountryCodes") _list path;
-     rcs_agent_id = value_for_key rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
+     rcs_agent_id =
+       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
    }
     : describe_rcs_agent_country_launch_status_request)
 
@@ -4420,7 +4689,9 @@ let phone_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      registration_id =
        option_of_yojson
@@ -4431,41 +4702,46 @@ let phone_number_information_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PoolId")
          _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      international_sending_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "InternationalSendingEnabled")
-         _list path;
-     opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "InternationalSendingEnabled" _list path);
+     opt_out_list_name =
+       value_for_key_or ~default:"" opt_out_list_name_of_yojson "OptOutListName" _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      monthly_leasing_price =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "MonthlyLeasingPrice"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "MonthlyLeasingPrice" _list path;
      number_type = value_for_key number_type_of_yojson "NumberType" _list path;
      number_capabilities =
-       value_for_key number_capability_list_of_yojson "NumberCapabilities" _list path;
+       value_for_key_or ~default:[] number_capability_list_of_yojson "NumberCapabilities" _list path;
      message_type = value_for_key message_type_of_yojson "MessageType" _list path;
-     iso_country_code = value_for_key iso_country_code_of_yojson "IsoCountryCode" _list path;
+     iso_country_code =
+       value_for_key_or ~default:"" iso_country_code_of_yojson "IsoCountryCode" _list path;
      status = value_for_key number_status_of_yojson "Status" _list path;
-     phone_number = value_for_key phone_number_of_yojson "PhoneNumber" _list path;
+     phone_number = value_for_key_or ~default:"" phone_number_of_yojson "PhoneNumber" _list path;
      phone_number_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PhoneNumberId")
          _list path;
      phone_number_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "PhoneNumberArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "PhoneNumberArn" _list path;
    }
     : phone_number_information)
 
@@ -4507,7 +4783,7 @@ let phone_number_filter_name_of_yojson (tree : t) path =
 let phone_number_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key phone_number_filter_name_of_yojson "Name" _list path;
    }
     : phone_number_filter)
@@ -4532,12 +4808,15 @@ let opt_out_list_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
-     opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
+     opt_out_list_name =
+       value_for_key_or ~default:"" opt_out_list_name_of_yojson "OptOutListName" _list path;
      opt_out_list_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "OptOutListArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "OptOutListArn" _list path;
    }
     : opt_out_list_information)
 
@@ -4575,12 +4854,16 @@ let opted_out_number_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "EndUserOptedOut" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut" _list
+         path;
      opted_out_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "OptedOutTimestamp" _list path;
-     opted_out_number = value_for_key phone_number_of_yojson "OptedOutNumber" _list path;
+     opted_out_number =
+       value_for_key_or ~default:"" phone_number_of_yojson "OptedOutNumber" _list path;
    }
     : opted_out_number_information)
 
@@ -4617,7 +4900,7 @@ let opted_out_filter_name_of_yojson (tree : t) path =
 let opted_out_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key opted_out_filter_name_of_yojson "Name" _list path;
    }
     : opted_out_filter)
@@ -4633,7 +4916,7 @@ let describe_opted_out_numbers_request_of_yojson tree path =
      opted_out_numbers =
        option_of_yojson (value_for_key opted_out_number_list_of_yojson "OptedOutNumbers") _list path;
      opt_out_list_name =
-       value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
+       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
    }
     : describe_opted_out_numbers_request)
 
@@ -4666,7 +4949,9 @@ let notify_template_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      supported_voice_ids =
        option_of_yojson (value_for_key voice_id_list_of_yojson "SupportedVoiceIds") _list path;
@@ -4684,10 +4969,10 @@ let notify_template_information_of_yojson tree path =
        option_of_yojson
          (value_for_key notify_configuration_tier_list_of_yojson "TierAccess")
          _list path;
-     channels = value_for_key number_capability_list_of_yojson "Channels" _list path;
+     channels = value_for_key_or ~default:[] number_capability_list_of_yojson "Channels" _list path;
      template_type = value_for_key notify_template_type_of_yojson "TemplateType" _list path;
-     version = value_for_key notify_template_version_of_yojson "Version" _list path;
-     template_id = value_for_key notify_template_id_of_yojson "TemplateId" _list path;
+     version = value_for_key_or ~default:0 notify_template_version_of_yojson "Version" _list path;
+     template_id = value_for_key_or ~default:"" notify_template_id_of_yojson "TemplateId" _list path;
    }
     : notify_template_information)
 
@@ -4725,7 +5010,7 @@ let notify_template_filter_name_of_yojson (tree : t) path =
 let notify_template_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key notify_template_filter_name_of_yojson "Name" _list path;
    }
     : notify_template_filter)
@@ -4749,10 +5034,13 @@ let notify_configuration_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -4763,7 +5051,8 @@ let notify_configuration_information_of_yojson tree path =
        value_for_key tier_upgrade_status_of_yojson "TierUpgradeStatus" _list path;
      tier = value_for_key notify_configuration_tier_of_yojson "Tier" _list path;
      enabled_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels" _list path;
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
+         path;
      enabled_countries =
        option_of_yojson
          (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
@@ -4776,11 +5065,14 @@ let notify_configuration_information_of_yojson tree path =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      use_case = value_for_key notify_configuration_use_case_of_yojson "UseCase" _list path;
      display_name =
-       value_for_key notify_configuration_display_name_of_yojson "DisplayName" _list path;
+       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
+         path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_of_yojson "NotifyConfigurationId" _list
+         path;
      notify_configuration_arn =
-       value_for_key notify_configuration_arn_of_yojson "NotifyConfigurationArn" _list path;
+       value_for_key_or ~default:"" notify_configuration_arn_of_yojson "NotifyConfigurationArn"
+         _list path;
    }
     : notify_configuration_information)
 
@@ -4821,7 +5113,7 @@ let notify_configuration_filter_name_of_yojson (tree : t) path =
 let notify_configuration_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key notify_configuration_filter_name_of_yojson "Name" _list path;
    }
     : notify_configuration_filter)
@@ -4849,8 +5141,9 @@ let keyword_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      keyword_action = value_for_key keyword_action_of_yojson "KeywordAction" _list path;
-     keyword_message = value_for_key keyword_message_of_yojson "KeywordMessage" _list path;
-     keyword = value_for_key keyword_of_yojson "Keyword" _list path;
+     keyword_message =
+       value_for_key_or ~default:"" keyword_message_of_yojson "KeywordMessage" _list path;
+     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
    }
     : keyword_information)
 
@@ -4889,7 +5182,7 @@ let keyword_filter_name_of_yojson (tree : t) path =
 let keyword_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key keyword_filter_name_of_yojson "Name" _list path;
    }
     : keyword_filter)
@@ -4904,7 +5197,8 @@ let describe_keywords_request_of_yojson tree path =
      filters = option_of_yojson (value_for_key keyword_filter_list_of_yojson "Filters") _list path;
      keywords = option_of_yojson (value_for_key keyword_list_of_yojson "Keywords") _list path;
      origination_identity =
-       value_for_key phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
    }
     : describe_keywords_request)
 
@@ -4919,7 +5213,9 @@ let configuration_set_information_of_yojson tree path =
          (value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId")
          _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      default_message_feedback_enabled =
        option_of_yojson
@@ -4931,12 +5227,13 @@ let configuration_set_information_of_yojson tree path =
      default_message_type =
        option_of_yojson (value_for_key message_type_of_yojson "DefaultMessageType") _list path;
      event_destinations =
-       value_for_key event_destination_list_of_yojson "EventDestinations" _list path;
+       value_for_key_or ~default:[] event_destination_list_of_yojson "EventDestinations" _list path;
      configuration_set_name =
-       value_for_key configuration_set_name_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_of_yojson "ConfigurationSetName" _list
+         path;
      configuration_set_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ConfigurationSetArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ConfigurationSetArn" _list path;
    }
     : configuration_set_information)
 
@@ -4974,7 +5271,7 @@ let configuration_set_filter_name_of_yojson (tree : t) path =
 let configuration_set_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_value_list_of_yojson "Values" _list path;
      name = value_for_key configuration_set_filter_name_of_yojson "Name" _list path;
    }
     : configuration_set_filter)
@@ -5015,11 +5312,11 @@ let account_limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "Max" _list
-         path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "Max" _list path;
      used =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson "Used" _list
-         path;
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.primitive_long_of_yojson
+         "Used" _list path;
      name = value_for_key account_limit_name_of_yojson "Name" _list path;
    }
     : account_limit)
@@ -5057,7 +5354,8 @@ let account_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Value" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Value" _list path;
      name = value_for_key account_attribute_name_of_yojson "Name" _list path;
    }
     : account_attribute)
@@ -5100,15 +5398,17 @@ let delete_verified_destination_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      verified_destination_number_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberId" _list path;
      verified_destination_number_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberArn" _list path;
    }
     : delete_verified_destination_number_result)
@@ -5117,8 +5417,8 @@ let delete_verified_destination_number_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      verified_destination_number_id =
-       value_for_key verified_destination_number_id_or_arn_of_yojson "VerifiedDestinationNumberId"
-         _list path;
+       value_for_key_or ~default:"" verified_destination_number_id_or_arn_of_yojson
+         "VerifiedDestinationNumberId" _list path;
    }
     : delete_verified_destination_number_request)
 
@@ -5150,7 +5450,10 @@ let delete_resource_policy_result_of_yojson tree path =
 
 let delete_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key amazon_resource_name_of_yojson "ResourceArn" _list path }
+  ({
+     resource_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceArn" _list path;
+   }
     : delete_resource_policy_request)
 
 let delete_registration_field_value_result_of_yojson tree path =
@@ -5164,22 +5467,24 @@ let delete_registration_field_value_result_of_yojson tree path =
      text_value = option_of_yojson (value_for_key text_value_of_yojson "TextValue") _list path;
      select_choices =
        option_of_yojson (value_for_key select_choice_list_of_yojson "SelectChoices") _list path;
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : delete_registration_field_value_result)
 
 let delete_registration_field_value_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     field_path = value_for_key field_path_of_yojson "FieldPath" _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     field_path = value_for_key_or ~default:"" field_path_of_yojson "FieldPath" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : delete_registration_field_value_request)
 
@@ -5187,7 +5492,9 @@ let delete_registration_attachment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      attachment_upload_error_reason =
        option_of_yojson
@@ -5195,10 +5502,10 @@ let delete_registration_attachment_result_of_yojson tree path =
          _list path;
      attachment_status = value_for_key attachment_status_of_yojson "AttachmentStatus" _list path;
      registration_attachment_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentId" _list path;
      registration_attachment_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentArn" _list path;
    }
     : delete_registration_attachment_result)
@@ -5207,8 +5514,8 @@ let delete_registration_attachment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registration_attachment_id =
-       value_for_key registration_attachment_id_or_arn_of_yojson "RegistrationAttachmentId" _list
-         path;
+       value_for_key_or ~default:"" registration_attachment_id_or_arn_of_yojson
+         "RegistrationAttachmentId" _list path;
    }
     : delete_registration_attachment_request)
 
@@ -5216,7 +5523,9 @@ let delete_registration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      additional_attributes =
        option_of_yojson (value_for_key string_map_of_yojson "AdditionalAttributes") _list path;
@@ -5229,22 +5538,27 @@ let delete_registration_result_of_yojson tree path =
          (value_for_key registration_version_number_of_yojson "ApprovedVersionNumber")
          _list path;
      current_version_number =
-       value_for_key registration_version_number_of_yojson "CurrentVersionNumber" _list path;
+       value_for_key_or ~default:0L registration_version_number_of_yojson "CurrentVersionNumber"
+         _list path;
      registration_status =
        value_for_key registration_status_of_yojson "RegistrationStatus" _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : delete_registration_result)
 
 let delete_registration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path }
+  ({
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
+   }
     : delete_registration_request)
 
 let delete_rcs_message_spend_limit_override_result_of_yojson tree path =
@@ -5267,36 +5581,44 @@ let delete_rcs_agent_result_of_yojson tree path =
          (value_for_key rcs_event_type_list_of_yojson "TwoWayRcsEventsEnabled")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      status = value_for_key rcs_agent_status_of_yojson "Status" _list path;
      rcs_agent_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentId" _list path;
      rcs_agent_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentArn" _list path;
    }
     : delete_rcs_agent_result)
 
 let delete_rcs_agent_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rcs_agent_id = value_for_key rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path }
+  ({
+     rcs_agent_id =
+       value_for_key_or ~default:"" rcs_agent_id_or_arn_of_yojson "RcsAgentId" _list path;
+   }
     : delete_rcs_agent_request)
 
 let delete_protect_configuration_rule_set_number_override_result_of_yojson tree path =
@@ -5311,14 +5633,18 @@ let delete_protect_configuration_rule_set_number_override_result_of_yojson tree 
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      action = value_for_key protect_configuration_rule_override_action_of_yojson "Action" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : delete_protect_configuration_rule_set_number_override_result)
 
@@ -5326,9 +5652,10 @@ let delete_protect_configuration_rule_set_number_override_request_of_yojson tree
   let _list = assoc_of_yojson tree path in
   ({
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : delete_protect_configuration_rule_set_number_override_request)
 
@@ -5336,18 +5663,24 @@ let delete_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : delete_protect_configuration_result)
 
@@ -5355,7 +5688,8 @@ let delete_protect_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : delete_protect_configuration_request)
 
@@ -5368,26 +5702,26 @@ let delete_pool_result_of_yojson tree path =
             "CreatedTimestamp")
          _list path;
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -5403,7 +5737,8 @@ let delete_pool_result_of_yojson tree path =
 
 let delete_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ pool_id = value_for_key pool_id_or_arn_of_yojson "PoolId" _list path } : delete_pool_request)
+  ({ pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path }
+    : delete_pool_request)
 
 let delete_opt_out_list_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -5426,7 +5761,7 @@ let delete_opt_out_list_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      opt_out_list_name =
-       value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
+       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
    }
     : delete_opt_out_list_request)
 
@@ -5434,10 +5769,10 @@ let delete_opted_out_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_user_opted_out =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "EndUserOptedOut")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "EndUserOptedOut"
+            _list path);
      opted_out_timestamp =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
@@ -5457,9 +5792,10 @@ let delete_opted_out_number_result_of_yojson tree path =
 let delete_opted_out_number_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     opted_out_number = value_for_key phone_number_of_yojson "OptedOutNumber" _list path;
+     opted_out_number =
+       value_for_key_or ~default:"" phone_number_of_yojson "OptedOutNumber" _list path;
      opt_out_list_name =
-       value_for_key opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
+       value_for_key_or ~default:"" opt_out_list_name_or_arn_of_yojson "OptOutListName" _list path;
    }
     : delete_opted_out_number_request)
 
@@ -5479,10 +5815,13 @@ let delete_notify_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -5493,7 +5832,8 @@ let delete_notify_configuration_result_of_yojson tree path =
        value_for_key tier_upgrade_status_of_yojson "TierUpgradeStatus" _list path;
      tier = value_for_key notify_configuration_tier_of_yojson "Tier" _list path;
      enabled_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels" _list path;
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
+         path;
      enabled_countries =
        option_of_yojson
          (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
@@ -5506,11 +5846,14 @@ let delete_notify_configuration_result_of_yojson tree path =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      use_case = value_for_key notify_configuration_use_case_of_yojson "UseCase" _list path;
      display_name =
-       value_for_key notify_configuration_display_name_of_yojson "DisplayName" _list path;
+       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
+         path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_of_yojson "NotifyConfigurationId" _list
+         path;
      notify_configuration_arn =
-       value_for_key notify_configuration_arn_of_yojson "NotifyConfigurationArn" _list path;
+       value_for_key_or ~default:"" notify_configuration_arn_of_yojson "NotifyConfigurationArn"
+         _list path;
    }
     : delete_notify_configuration_result)
 
@@ -5518,7 +5861,8 @@ let delete_notify_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      notify_configuration_id =
-       value_for_key notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_or_arn_of_yojson "NotifyConfigurationId"
+         _list path;
    }
     : delete_notify_configuration_request)
 
@@ -5558,9 +5902,10 @@ let delete_keyword_result_of_yojson tree path =
 let delete_keyword_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     keyword = value_for_key keyword_of_yojson "Keyword" _list path;
+     keyword = value_for_key_or ~default:"" keyword_of_yojson "Keyword" _list path;
      origination_identity =
-       value_for_key phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" phone_or_pool_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
    }
     : delete_keyword_request)
 
@@ -5585,9 +5930,11 @@ let delete_event_destination_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      event_destination_name =
-       value_for_key event_destination_name_of_yojson "EventDestinationName" _list path;
+       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
+         path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : delete_event_destination_request)
 
@@ -5611,7 +5958,8 @@ let delete_default_sender_id_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : delete_default_sender_id_request)
 
@@ -5635,7 +5983,8 @@ let delete_default_message_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : delete_default_message_type_request)
 
@@ -5676,7 +6025,8 @@ let delete_configuration_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : delete_configuration_set_request)
 
@@ -5684,9 +6034,11 @@ let delete_account_default_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "DefaultProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson
+         "DefaultProtectConfigurationId" _list path;
      default_protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "DefaultProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson
+         "DefaultProtectConfigurationArn" _list path;
    }
     : delete_account_default_protect_configuration_result)
 
@@ -5698,7 +6050,9 @@ let create_verified_destination_number_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      rcs_agent_id =
@@ -5707,12 +6061,12 @@ let create_verified_destination_number_result_of_yojson tree path =
          _list path;
      status = value_for_key verification_status_of_yojson "Status" _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
      verified_destination_number_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberId" _list path;
      verified_destination_number_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "VerifiedDestinationNumberArn" _list path;
    }
     : create_verified_destination_number_result)
@@ -5725,7 +6079,7 @@ let create_verified_destination_number_request_of_yojson tree path =
      rcs_agent_id =
        option_of_yojson (value_for_key rcs_agent_id_or_arn_of_yojson "RcsAgentId") _list path;
      destination_phone_number =
-       value_for_key phone_number_of_yojson "DestinationPhoneNumber" _list path;
+       value_for_key_or ~default:"" phone_number_of_yojson "DestinationPhoneNumber" _list path;
    }
     : create_verified_destination_number_request)
 
@@ -5733,38 +6087,58 @@ let create_registration_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registration_version_status_history =
-       value_for_key registration_version_status_history_of_yojson
-         "RegistrationVersionStatusHistory" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              archived_timestamp = None;
+              revoked_timestamp = None;
+              denied_timestamp = None;
+              discarded_timestamp = None;
+              approved_timestamp = None;
+              requires_authentication_timestamp = None;
+              reviewing_timestamp = None;
+              aws_reviewing_timestamp = None;
+              submitted_timestamp = None;
+              draft_timestamp = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : registration_version_status_history)
+         registration_version_status_history_of_yojson "RegistrationVersionStatusHistory" _list path;
      registration_version_status =
        value_for_key registration_version_status_of_yojson "RegistrationVersionStatus" _list path;
-     version_number = value_for_key registration_version_number_of_yojson "VersionNumber" _list path;
+     version_number =
+       value_for_key_or ~default:0L registration_version_number_of_yojson "VersionNumber" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : create_registration_version_result)
 
 let create_registration_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path }
+  ({
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
+   }
     : create_registration_version_request)
 
 let create_registration_attachment_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      attachment_status = value_for_key attachment_status_of_yojson "AttachmentStatus" _list path;
      registration_attachment_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentId" _list path;
      registration_attachment_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "RegistrationAttachmentArn" _list path;
    }
     : create_registration_attachment_result)
@@ -5791,29 +6165,31 @@ let create_registration_association_result_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
      resource_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceArn" _list
-         path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceArn" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : create_registration_association_result)
 
 let create_registration_association_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key resource_id_or_arn_of_yojson "ResourceId" _list path;
-     registration_id = value_for_key registration_id_or_arn_of_yojson "RegistrationId" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_or_arn_of_yojson "ResourceId" _list path;
+     registration_id =
+       value_for_key_or ~default:"" registration_id_or_arn_of_yojson "RegistrationId" _list path;
    }
     : create_registration_association_request)
 
@@ -5821,22 +6197,26 @@ let create_registration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      additional_attributes =
        option_of_yojson (value_for_key string_map_of_yojson "AdditionalAttributes") _list path;
      current_version_number =
-       value_for_key registration_version_number_of_yojson "CurrentVersionNumber" _list path;
+       value_for_key_or ~default:0L registration_version_number_of_yojson "CurrentVersionNumber"
+         _list path;
      registration_status =
        value_for_key registration_status_of_yojson "RegistrationStatus" _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
      registration_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationId" _list path;
      registration_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RegistrationArn"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RegistrationArn" _list path;
    }
     : create_registration_result)
 
@@ -5845,7 +6225,8 @@ let create_registration_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     registration_type = value_for_key registration_type_of_yojson "RegistrationType" _list path;
+     registration_type =
+       value_for_key_or ~default:"" registration_type_of_yojson "RegistrationType" _list path;
    }
     : create_registration_request)
 
@@ -5868,30 +6249,35 @@ let create_rcs_agent_result_of_yojson tree path =
          (value_for_key two_way_media_s3_bucket_name_of_yojson "TwoWayMediaS3BucketName")
          _list path;
      two_way_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "TwoWayEnabled" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled" _list
+         path;
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      self_managed_opt_outs_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "SelfManagedOptOutsEnabled" _list path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      status = value_for_key rcs_agent_status_of_yojson "Status" _list path;
      rcs_agent_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentId" _list path;
      rcs_agent_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "RcsAgentArn" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "RcsAgentArn" _list path;
    }
     : create_rcs_agent_result)
 
@@ -5917,18 +6303,24 @@ let create_protect_configuration_result_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      account_default =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-         "AccountDefault" _list path;
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "AccountDefault" _list
+         path;
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
+         _list path;
      protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
    }
     : create_protect_configuration_result)
 
@@ -5955,31 +6347,31 @@ let create_pool_result_of_yojson tree path =
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "DeletionProtectionEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "DeletionProtectionEnabled" _list path);
      shared_routes_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SharedRoutesEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SharedRoutesEnabled" _list path);
      opt_out_list_name =
        option_of_yojson (value_for_key opt_out_list_name_of_yojson "OptOutListName") _list path;
      self_managed_opt_outs_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "SelfManagedOptOutsEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+            "SelfManagedOptOutsEnabled" _list path);
      two_way_channel_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "TwoWayChannelRole") _list path;
      two_way_channel_arn =
        option_of_yojson (value_for_key two_way_channel_arn_of_yojson "TwoWayChannelArn") _list path;
      two_way_enabled =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
-            "TwoWayEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false
+            Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson "TwoWayEnabled"
+            _list path);
      message_type = option_of_yojson (value_for_key message_type_of_yojson "MessageType") _list path;
      status = option_of_yojson (value_for_key pool_status_of_yojson "Status") _list path;
      pool_id =
@@ -6007,7 +6399,8 @@ let create_pool_request_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      origination_identity =
-       value_for_key phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list path;
+       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
    }
     : create_pool_request)
 
@@ -6034,7 +6427,8 @@ let create_opt_out_list_request_of_yojson tree path =
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     opt_out_list_name = value_for_key opt_out_list_name_of_yojson "OptOutListName" _list path;
+     opt_out_list_name =
+       value_for_key_or ~default:"" opt_out_list_name_of_yojson "OptOutListName" _list path;
    }
     : create_opt_out_list_request)
 
@@ -6042,11 +6436,14 @@ let create_notify_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      created_timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "CreatedTimestamp" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      deletion_protection_enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
+       value_for_key_or ~default:false
+         Smaws_Lib.Smithy_api.Json_deserializers.primitive_boolean_of_yojson
          "DeletionProtectionEnabled" _list path;
      rejection_reason =
        option_of_yojson
@@ -6057,7 +6454,8 @@ let create_notify_configuration_result_of_yojson tree path =
        value_for_key tier_upgrade_status_of_yojson "TierUpgradeStatus" _list path;
      tier = value_for_key notify_configuration_tier_of_yojson "Tier" _list path;
      enabled_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels" _list path;
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
+         path;
      enabled_countries =
        option_of_yojson
          (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
@@ -6070,11 +6468,14 @@ let create_notify_configuration_result_of_yojson tree path =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      use_case = value_for_key notify_configuration_use_case_of_yojson "UseCase" _list path;
      display_name =
-       value_for_key notify_configuration_display_name_of_yojson "DisplayName" _list path;
+       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
+         path;
      notify_configuration_id =
-       value_for_key notify_configuration_id_of_yojson "NotifyConfigurationId" _list path;
+       value_for_key_or ~default:"" notify_configuration_id_of_yojson "NotifyConfigurationId" _list
+         path;
      notify_configuration_arn =
-       value_for_key notify_configuration_arn_of_yojson "NotifyConfigurationArn" _list path;
+       value_for_key_or ~default:"" notify_configuration_arn_of_yojson "NotifyConfigurationArn"
+         _list path;
    }
     : create_notify_configuration_result)
 
@@ -6089,7 +6490,8 @@ let create_notify_configuration_request_of_yojson tree path =
             "DeletionProtectionEnabled")
          _list path;
      enabled_channels =
-       value_for_key notify_enabled_channels_list_of_yojson "EnabledChannels" _list path;
+       value_for_key_or ~default:[] notify_enabled_channels_list_of_yojson "EnabledChannels" _list
+         path;
      enabled_countries =
        option_of_yojson
          (value_for_key iso_country_code_list_of_yojson "EnabledCountries")
@@ -6099,7 +6501,8 @@ let create_notify_configuration_request_of_yojson tree path =
        option_of_yojson (value_for_key notify_template_id_of_yojson "DefaultTemplateId") _list path;
      use_case = value_for_key notify_configuration_use_case_of_yojson "UseCase" _list path;
      display_name =
-       value_for_key notify_configuration_display_name_of_yojson "DisplayName" _list path;
+       value_for_key_or ~default:"" notify_configuration_display_name_of_yojson "DisplayName" _list
+         path;
    }
     : create_notify_configuration_request)
 
@@ -6134,11 +6537,14 @@ let create_event_destination_request_of_yojson tree path =
        option_of_yojson
          (value_for_key cloud_watch_logs_destination_of_yojson "CloudWatchLogsDestination")
          _list path;
-     matching_event_types = value_for_key event_type_list_of_yojson "MatchingEventTypes" _list path;
+     matching_event_types =
+       value_for_key_or ~default:[] event_type_list_of_yojson "MatchingEventTypes" _list path;
      event_destination_name =
-       value_for_key event_destination_name_of_yojson "EventDestinationName" _list path;
+       value_for_key_or ~default:"" event_destination_name_of_yojson "EventDestinationName" _list
+         path;
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
    }
     : create_event_destination_request)
 
@@ -6169,7 +6575,8 @@ let create_configuration_set_request_of_yojson tree path =
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      configuration_set_name =
-       value_for_key configuration_set_name_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_of_yojson "ConfigurationSetName" _list
+         path;
    }
     : create_configuration_set_request)
 
@@ -6209,7 +6616,8 @@ let carrier_lookup_result_of_yojson tree path =
        option_of_yojson
          (value_for_key dialing_country_code_type_of_yojson "DialingCountryCode")
          _list path;
-     e164_phone_number = value_for_key e164_phone_number_type_of_yojson "E164PhoneNumber" _list path;
+     e164_phone_number =
+       value_for_key_or ~default:"" e164_phone_number_type_of_yojson "E164PhoneNumber" _list path;
    }
     : carrier_lookup_result)
 
@@ -6219,7 +6627,8 @@ let carrier_lookup_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      phone_number =
-       value_for_key carrier_lookup_input_phone_number_type_of_yojson "PhoneNumber" _list path;
+       value_for_key_or ~default:"" carrier_lookup_input_phone_number_type_of_yojson "PhoneNumber"
+         _list path;
    }
     : carrier_lookup_request)
 
@@ -6227,14 +6636,17 @@ let associate_protect_configuration_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      protect_configuration_id =
-       value_for_key protect_configuration_id_of_yojson "ProtectConfigurationId" _list path;
-     protect_configuration_arn =
-       value_for_key protect_configuration_arn_of_yojson "ProtectConfigurationArn" _list path;
-     configuration_set_name =
-       value_for_key configuration_set_name_of_yojson "ConfigurationSetName" _list path;
-     configuration_set_arn =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ConfigurationSetArn"
+       value_for_key_or ~default:"" protect_configuration_id_of_yojson "ProtectConfigurationId"
          _list path;
+     protect_configuration_arn =
+       value_for_key_or ~default:"" protect_configuration_arn_of_yojson "ProtectConfigurationArn"
+         _list path;
+     configuration_set_name =
+       value_for_key_or ~default:"" configuration_set_name_of_yojson "ConfigurationSetName" _list
+         path;
+     configuration_set_arn =
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ConfigurationSetArn" _list path;
    }
     : associate_protect_configuration_result)
 
@@ -6242,9 +6654,11 @@ let associate_protect_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      configuration_set_name =
-       value_for_key configuration_set_name_or_arn_of_yojson "ConfigurationSetName" _list path;
+       value_for_key_or ~default:"" configuration_set_name_or_arn_of_yojson "ConfigurationSetName"
+         _list path;
      protect_configuration_id =
-       value_for_key protect_configuration_id_or_arn_of_yojson "ProtectConfigurationId" _list path;
+       value_for_key_or ~default:"" protect_configuration_id_or_arn_of_yojson
+         "ProtectConfigurationId" _list path;
    }
     : associate_protect_configuration_request)
 
@@ -6281,7 +6695,8 @@ let associate_origination_identity_request_of_yojson tree path =
      iso_country_code =
        option_of_yojson (value_for_key iso_country_code_of_yojson "IsoCountryCode") _list path;
      origination_identity =
-       value_for_key phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list path;
-     pool_id = value_for_key pool_id_or_arn_of_yojson "PoolId" _list path;
+       value_for_key_or ~default:"" phone_or_sender_id_or_arn_of_yojson "OriginationIdentity" _list
+         path;
+     pool_id = value_for_key_or ~default:"" pool_id_or_arn_of_yojson "PoolId" _list path;
    }
     : associate_origination_identity_request)

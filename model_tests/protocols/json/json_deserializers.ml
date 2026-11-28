@@ -400,7 +400,8 @@ let host_label_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      label =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "label" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "label" _list path;
    }
     : host_label_input)
 

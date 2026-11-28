@@ -19,7 +19,10 @@ let boolean__of_yojson = bool_of_yojson
 
 let organization_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enable_integration = value_for_key boolean__of_yojson "EnableIntegration" _list path }
+  ({
+     enable_integration =
+       value_for_key_or ~default:false boolean__of_yojson "EnableIntegration" _list path;
+   }
     : organization_configuration)
 
 let box_boolean_of_yojson = bool_of_yojson
@@ -85,7 +88,7 @@ let license_specification_of_yojson tree path =
      ami_association_scope =
        option_of_yojson (value_for_key string__of_yojson "AmiAssociationScope") _list path;
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : license_specification)
 
@@ -103,7 +106,7 @@ let update_license_specifications_for_resource_request_of_yojson tree path =
        option_of_yojson
          (value_for_key license_specifications_of_yojson "AddLicenseSpecifications")
          _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : update_license_specifications_for_resource_request)
 
@@ -179,14 +182,28 @@ let update_license_manager_report_generator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     client_token = value_for_key client_request_token_of_yojson "ClientToken" _list path;
-     report_frequency = value_for_key report_frequency_of_yojson "ReportFrequency" _list path;
-     report_context = value_for_key report_context_of_yojson "ReportContext" _list path;
-     type_ = value_for_key report_type_list_of_yojson "Type" _list path;
+     client_token =
+       value_for_key_or ~default:"" client_request_token_of_yojson "ClientToken" _list path;
+     report_frequency =
+       value_for_key_or
+         ~default:({ period = None; value = None } : report_frequency)
+         report_frequency_of_yojson "ReportFrequency" _list path;
+     report_context =
+       value_for_key_or
+         ~default:
+           ({
+              report_end_date = None;
+              report_start_date = None;
+              license_asset_group_arns = None;
+              license_configuration_arns = None;
+            }
+             : report_context)
+         report_context_of_yojson "ReportContext" _list path;
+     type_ = value_for_key_or ~default:[] report_type_list_of_yojson "Type" _list path;
      report_generator_name =
-       value_for_key report_generator_name_of_yojson "ReportGeneratorName" _list path;
+       value_for_key_or ~default:"" report_generator_name_of_yojson "ReportGeneratorName" _list path;
      license_manager_report_generator_arn =
-       value_for_key string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
    }
     : update_license_manager_report_generator_request)
 
@@ -220,13 +237,14 @@ let product_information_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      product_information_filter_comparator =
-       value_for_key string__of_yojson "ProductInformationFilterComparator" _list path;
+       value_for_key_or ~default:"" string__of_yojson "ProductInformationFilterComparator" _list
+         path;
      product_information_filter_value =
        option_of_yojson
          (value_for_key string_list_of_yojson "ProductInformationFilterValue")
          _list path;
      product_information_filter_name =
-       value_for_key string__of_yojson "ProductInformationFilterName" _list path;
+       value_for_key_or ~default:"" string__of_yojson "ProductInformationFilterName" _list path;
    }
     : product_information_filter)
 
@@ -237,9 +255,9 @@ let product_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      product_information_filter_list =
-       value_for_key product_information_filter_list_of_yojson "ProductInformationFilterList" _list
-         path;
-     resource_type = value_for_key string__of_yojson "ResourceType" _list path;
+       value_for_key_or ~default:[] product_information_filter_list_of_yojson
+         "ProductInformationFilterList" _list path;
+     resource_type = value_for_key_or ~default:"" string__of_yojson "ResourceType" _list path;
    }
     : product_information)
 
@@ -268,14 +286,15 @@ let update_license_configuration_request_of_yojson tree path =
          (value_for_key license_configuration_status_of_yojson "LicenseConfigurationStatus")
          _list path;
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : update_license_configuration_request)
 
 let update_license_asset_ruleset_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     license_asset_ruleset_arn = value_for_key string__of_yojson "LicenseAssetRulesetArn" _list path;
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" string__of_yojson "LicenseAssetRulesetArn" _list path;
    }
     : update_license_asset_ruleset_response)
 
@@ -285,9 +304,9 @@ let license_asset_resource_description_of_yojson = string_of_yojson
 let matching_rule_statement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value_to_match = value_for_key string_list_of_yojson "ValueToMatch" _list path;
-     constraint_ = value_for_key string__of_yojson "Constraint" _list path;
-     key_to_match = value_for_key string__of_yojson "KeyToMatch" _list path;
+     value_to_match = value_for_key_or ~default:[] string_list_of_yojson "ValueToMatch" _list path;
+     constraint_ = value_for_key_or ~default:"" string__of_yojson "Constraint" _list path;
+     key_to_match = value_for_key_or ~default:"" string__of_yojson "KeyToMatch" _list path;
    }
     : matching_rule_statement)
 
@@ -297,8 +316,8 @@ let matching_rule_statement_list_of_yojson tree path =
 let script_rule_statement_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     script = value_for_key string__of_yojson "Script" _list path;
-     key_to_match = value_for_key string__of_yojson "KeyToMatch" _list path;
+     script = value_for_key_or ~default:"" string__of_yojson "Script" _list path;
+     key_to_match = value_for_key_or ~default:"" string__of_yojson "KeyToMatch" _list path;
    }
     : script_rule_statement)
 
@@ -400,7 +419,18 @@ let rule_statement_of_yojson tree path =
 
 let license_asset_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rule_statement = value_for_key rule_statement_of_yojson "RuleStatement" _list path }
+  ({
+     rule_statement =
+       value_for_key_or
+         ~default:
+           ({
+              instance_rule_statement = None;
+              license_rule_statement = None;
+              license_configuration_rule_statement = None;
+            }
+             : rule_statement)
+         rule_statement_of_yojson "RuleStatement" _list path;
+   }
     : license_asset_rule)
 
 let license_asset_rule_list_of_yojson tree path =
@@ -409,9 +439,10 @@ let license_asset_rule_list_of_yojson tree path =
 let update_license_asset_ruleset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key string__of_yojson "ClientToken" _list path;
-     license_asset_ruleset_arn = value_for_key arn_of_yojson "LicenseAssetRulesetArn" _list path;
-     rules = value_for_key license_asset_rule_list_of_yojson "Rules" _list path;
+     client_token = value_for_key_or ~default:"" string__of_yojson "ClientToken" _list path;
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetRulesetArn" _list path;
+     rules = value_for_key_or ~default:[] license_asset_rule_list_of_yojson "Rules" _list path;
      description =
        option_of_yojson
          (value_for_key license_asset_resource_description_of_yojson "Description")
@@ -423,8 +454,9 @@ let update_license_asset_ruleset_request_of_yojson tree path =
 let update_license_asset_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key string__of_yojson "Status" _list path;
-     license_asset_group_arn = value_for_key string__of_yojson "LicenseAssetGroupArn" _list path;
+     status = value_for_key_or ~default:"" string__of_yojson "Status" _list path;
+     license_asset_group_arn =
+       value_for_key_or ~default:"" string__of_yojson "LicenseAssetGroupArn" _list path;
    }
     : update_license_asset_group_response)
 
@@ -444,8 +476,8 @@ let license_asset_ruleset_arn_list_of_yojson tree path = list_of_yojson arn_of_y
 let license_asset_group_property_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key string__of_yojson "Value" _list path;
-     key = value_for_key string__of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" string__of_yojson "Key" _list path;
    }
     : license_asset_group_property)
 
@@ -466,17 +498,18 @@ let license_asset_group_status_of_yojson (tree : t) path =
 let update_license_asset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key string__of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" string__of_yojson "ClientToken" _list path;
      status =
        option_of_yojson (value_for_key license_asset_group_status_of_yojson "Status") _list path;
-     license_asset_group_arn = value_for_key arn_of_yojson "LicenseAssetGroupArn" _list path;
+     license_asset_group_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetGroupArn" _list path;
      properties =
        option_of_yojson
          (value_for_key license_asset_group_property_list_of_yojson "Properties")
          _list path;
      associated_license_asset_ruleset_ar_ns =
-       value_for_key license_asset_ruleset_arn_list_of_yojson "AssociatedLicenseAssetRulesetARNs"
-         _list path;
+       value_for_key_or ~default:[] license_asset_ruleset_arn_list_of_yojson
+         "AssociatedLicenseAssetRulesetARNs" _list path;
      license_asset_group_configurations =
        option_of_yojson
          (value_for_key license_asset_group_configuration_list_of_yojson
@@ -499,8 +532,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson string__of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -555,8 +588,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -709,7 +742,8 @@ let reject_grant_response_of_yojson tree path =
 
 let reject_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ grant_arn = value_for_key arn_of_yojson "GrantArn" _list path } : reject_grant_request)
+  ({ grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path }
+    : reject_grant_request)
 
 let location_of_yojson = string_of_yojson
 
@@ -775,7 +809,7 @@ let provisional_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_time_to_live_in_minutes =
-       value_for_key box_integer_of_yojson "MaxTimeToLiveInMinutes" _list path;
+       value_for_key_or ~default:0 box_integer_of_yojson "MaxTimeToLiveInMinutes" _list path;
    }
     : provisional_configuration)
 
@@ -793,7 +827,8 @@ let product_code_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      product_code_type = value_for_key product_code_type_of_yojson "ProductCodeType" _list path;
-     product_code_id = value_for_key product_code_id_of_yojson "ProductCodeId" _list path;
+     product_code_id =
+       value_for_key_or ~default:"" product_code_id_of_yojson "ProductCodeId" _list path;
    }
     : product_code_list_item)
 
@@ -905,7 +940,7 @@ let list_usage_for_license_configuration_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key box_integer_of_yojson "MaxResults") _list path;
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : list_usage_for_license_configuration_request)
 
@@ -941,7 +976,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key string__of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_resource_inventory_response_of_yojson tree path =
@@ -972,7 +1007,7 @@ let inventory_filter_of_yojson tree path =
   ({
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
      condition = value_for_key inventory_filter_condition_of_yojson "Condition" _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : inventory_filter)
 
@@ -1023,7 +1058,7 @@ let datetime_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      end_ = option_of_yojson (value_for_key iso8601_date_time_of_yojson "End") _list path;
-     \#begin = value_for_key iso8601_date_time_of_yojson "Begin" _list path;
+     \#begin = value_for_key_or ~default:"" iso8601_date_time_of_yojson "Begin" _list path;
    }
     : datetime_range)
 
@@ -1070,7 +1105,7 @@ let entitlement_of_yojson tree path =
      overage = option_of_yojson (value_for_key box_boolean_of_yojson "Overage") _list path;
      max_count = option_of_yojson (value_for_key long_of_yojson "MaxCount") _list path;
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : entitlement)
 
@@ -1080,8 +1115,9 @@ let borrow_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_time_to_live_in_minutes =
-       value_for_key box_integer_of_yojson "MaxTimeToLiveInMinutes" _list path;
-     allow_early_check_in = value_for_key box_boolean_of_yojson "AllowEarlyCheckIn" _list path;
+       value_for_key_or ~default:0 box_integer_of_yojson "MaxTimeToLiveInMinutes" _list path;
+     allow_early_check_in =
+       value_for_key_or ~default:false box_boolean_of_yojson "AllowEarlyCheckIn" _list path;
    }
     : borrow_configuration)
 
@@ -1172,17 +1208,18 @@ let grant_of_yojson tree path =
   ({
      options = option_of_yojson (value_for_key options_of_yojson "Options") _list path;
      granted_operations =
-       value_for_key allowed_operation_list_of_yojson "GrantedOperations" _list path;
-     version = value_for_key string__of_yojson "Version" _list path;
+       value_for_key_or ~default:[] allowed_operation_list_of_yojson "GrantedOperations" _list path;
+     version = value_for_key_or ~default:"" string__of_yojson "Version" _list path;
      status_reason =
        option_of_yojson (value_for_key status_reason_message_of_yojson "StatusReason") _list path;
      grant_status = value_for_key grant_status_of_yojson "GrantStatus" _list path;
-     home_region = value_for_key string__of_yojson "HomeRegion" _list path;
-     grantee_principal_arn = value_for_key arn_of_yojson "GranteePrincipalArn" _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
-     parent_arn = value_for_key arn_of_yojson "ParentArn" _list path;
-     grant_name = value_for_key string__of_yojson "GrantName" _list path;
-     grant_arn = value_for_key arn_of_yojson "GrantArn" _list path;
+     home_region = value_for_key_or ~default:"" string__of_yojson "HomeRegion" _list path;
+     grantee_principal_arn =
+       value_for_key_or ~default:"" arn_of_yojson "GranteePrincipalArn" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
+     parent_arn = value_for_key_or ~default:"" arn_of_yojson "ParentArn" _list path;
+     grant_name = value_for_key_or ~default:"" string__of_yojson "GrantName" _list path;
+     grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path;
    }
     : grant)
 
@@ -1220,7 +1257,7 @@ let list_received_grants_for_organization_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_size100_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      filters = option_of_yojson (value_for_key filter_list_of_yojson "Filters") _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : list_received_grants_for_organization_request)
 
@@ -1283,7 +1320,7 @@ let list_license_versions_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_size100_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : list_license_versions_request)
 
@@ -1303,7 +1340,7 @@ let list_license_specifications_for_resource_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key box_integer_of_yojson "MaxResults") _list path;
-     resource_arn = value_for_key string__of_yojson "ResourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" string__of_yojson "ResourceArn" _list path;
    }
     : list_license_specifications_for_resource_request)
 
@@ -1523,10 +1560,11 @@ let list_license_configurations_for_organization_request_of_yojson tree path =
 let license_asset_ruleset_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     license_asset_ruleset_arn = value_for_key arn_of_yojson "LicenseAssetRulesetArn" _list path;
-     rules = value_for_key license_asset_rule_list_of_yojson "Rules" _list path;
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetRulesetArn" _list path;
+     rules = value_for_key_or ~default:[] license_asset_rule_list_of_yojson "Rules" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : license_asset_ruleset)
 
@@ -1566,21 +1604,22 @@ let license_asset_group_of_yojson tree path =
        option_of_yojson (value_for_key date_time_of_yojson "LatestUsageAnalysisTime") _list path;
      status_message = option_of_yojson (value_for_key string__of_yojson "StatusMessage") _list path;
      status = value_for_key license_asset_group_status_of_yojson "Status" _list path;
-     license_asset_group_arn = value_for_key arn_of_yojson "LicenseAssetGroupArn" _list path;
+     license_asset_group_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetGroupArn" _list path;
      properties =
        option_of_yojson
          (value_for_key license_asset_group_property_list_of_yojson "Properties")
          _list path;
      associated_license_asset_ruleset_ar_ns =
-       value_for_key license_asset_ruleset_arn_list_of_yojson "AssociatedLicenseAssetRulesetARNs"
-         _list path;
+       value_for_key_or ~default:[] license_asset_ruleset_arn_list_of_yojson
+         "AssociatedLicenseAssetRulesetARNs" _list path;
      license_asset_group_configurations =
        option_of_yojson
          (value_for_key license_asset_group_configuration_list_of_yojson
             "LicenseAssetGroupConfigurations")
          _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : license_asset_group)
 
@@ -1645,7 +1684,7 @@ let list_failures_for_license_configuration_operations_request_of_yojson tree pa
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key box_integer_of_yojson "MaxResults") _list path;
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : list_failures_for_license_configuration_operations_request)
 
@@ -1703,7 +1742,7 @@ let list_associations_for_license_configuration_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key box_integer_of_yojson "MaxResults") _list path;
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : list_associations_for_license_configuration_request)
 
@@ -1731,8 +1770,9 @@ let list_assets_for_license_asset_group_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key box_integer_of_yojson "MaxResults") _list path;
-     asset_type = value_for_key string__of_yojson "AssetType" _list path;
-     license_asset_group_arn = value_for_key string__of_yojson "LicenseAssetGroupArn" _list path;
+     asset_type = value_for_key_or ~default:"" string__of_yojson "AssetType" _list path;
+     license_asset_group_arn =
+       value_for_key_or ~default:"" string__of_yojson "LicenseAssetGroupArn" _list path;
    }
     : list_assets_for_license_asset_group_request)
 
@@ -1775,8 +1815,8 @@ let entitlement_usage_of_yojson tree path =
   ({
      unit_ = value_for_key entitlement_data_unit_of_yojson "Unit" _list path;
      max_count = option_of_yojson (value_for_key string__of_yojson "MaxCount") _list path;
-     consumed_value = value_for_key string__of_yojson "ConsumedValue" _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     consumed_value = value_for_key_or ~default:"" string__of_yojson "ConsumedValue" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : entitlement_usage)
 
@@ -1807,7 +1847,7 @@ let issuer_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      sign_key = option_of_yojson (value_for_key string__of_yojson "SignKey") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : issuer)
 
@@ -1855,7 +1895,7 @@ let get_license_usage_response_of_yojson tree path =
 
 let get_license_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ license_arn = value_for_key arn_of_yojson "LicenseArn" _list path }
+  ({ license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path }
     : get_license_usage_request)
 
 let get_license_response_of_yojson tree path =
@@ -1867,7 +1907,7 @@ let get_license_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = option_of_yojson (value_for_key string__of_yojson "Version") _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : get_license_request)
 
@@ -1883,7 +1923,7 @@ let get_license_manager_report_generator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_manager_report_generator_arn =
-       value_for_key string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
    }
     : get_license_manager_report_generator_request)
 
@@ -1917,7 +1957,8 @@ let get_license_conversion_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_conversion_task_id =
-       value_for_key license_conversion_task_id_of_yojson "LicenseConversionTaskId" _list path;
+       value_for_key_or ~default:"" license_conversion_task_id_of_yojson "LicenseConversionTaskId"
+         _list path;
    }
     : get_license_conversion_task_request)
 
@@ -1971,7 +2012,7 @@ let get_license_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : get_license_configuration_request)
 
@@ -1979,13 +2020,20 @@ let get_license_asset_ruleset_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_asset_ruleset =
-       value_for_key license_asset_ruleset_of_yojson "LicenseAssetRuleset" _list path;
+       value_for_key_or
+         ~default:
+           ({ license_asset_ruleset_arn = ""; rules = []; description = None; name = "" }
+             : license_asset_ruleset)
+         license_asset_ruleset_of_yojson "LicenseAssetRuleset" _list path;
    }
     : get_license_asset_ruleset_response)
 
 let get_license_asset_ruleset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ license_asset_ruleset_arn = value_for_key arn_of_yojson "LicenseAssetRulesetArn" _list path }
+  ({
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetRulesetArn" _list path;
+   }
     : get_license_asset_ruleset_request)
 
 let get_license_asset_group_response_of_yojson tree path =
@@ -1998,7 +2046,10 @@ let get_license_asset_group_response_of_yojson tree path =
 
 let get_license_asset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ license_asset_group_arn = value_for_key arn_of_yojson "LicenseAssetGroupArn" _list path }
+  ({
+     license_asset_group_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetGroupArn" _list path;
+   }
     : get_license_asset_group_request)
 
 let get_grant_response_of_yojson tree path =
@@ -2010,7 +2061,7 @@ let get_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = option_of_yojson (value_for_key string__of_yojson "Version") _list path;
-     grant_arn = value_for_key arn_of_yojson "GrantArn" _list path;
+     grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path;
    }
     : get_grant_request)
 
@@ -2026,7 +2077,7 @@ let get_access_token_request_of_yojson tree path =
   ({
      token_properties =
        option_of_yojson (value_for_key max_size3_string_list_of_yojson "TokenProperties") _list path;
-     token = value_for_key token_string_of_yojson "Token" _list path;
+     token = value_for_key_or ~default:"" token_string_of_yojson "Token" _list path;
    }
     : get_access_token_request)
 
@@ -2045,7 +2096,7 @@ let extend_license_consumption_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
      license_consumption_token =
-       value_for_key string__of_yojson "LicenseConsumptionToken" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConsumptionToken" _list path;
    }
     : extend_license_consumption_request)
 
@@ -2059,7 +2110,7 @@ let entitlement_data_of_yojson tree path =
   ({
      unit_ = value_for_key entitlement_data_unit_of_yojson "Unit" _list path;
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : entitlement_data)
 
@@ -2080,7 +2131,8 @@ let delete_token_response_of_yojson tree path =
 
 let delete_token_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ token_id = value_for_key string__of_yojson "TokenId" _list path } : delete_token_request)
+  ({ token_id = value_for_key_or ~default:"" string__of_yojson "TokenId" _list path }
+    : delete_token_request)
 
 let delete_license_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2094,8 +2146,8 @@ let delete_license_response_of_yojson tree path =
 let delete_license_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     source_version = value_for_key string__of_yojson "SourceVersion" _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     source_version = value_for_key_or ~default:"" string__of_yojson "SourceVersion" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : delete_license_request)
 
@@ -2107,7 +2159,7 @@ let delete_license_manager_report_generator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_manager_report_generator_arn =
-       value_for_key string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseManagerReportGeneratorArn" _list path;
    }
     : delete_license_manager_report_generator_request)
 
@@ -2119,7 +2171,7 @@ let delete_license_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      license_configuration_arn =
-       value_for_key string__of_yojson "LicenseConfigurationArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConfigurationArn" _list path;
    }
     : delete_license_configuration_request)
 
@@ -2129,7 +2181,10 @@ let delete_license_asset_ruleset_response_of_yojson tree path =
 
 let delete_license_asset_ruleset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ license_asset_ruleset_arn = value_for_key arn_of_yojson "LicenseAssetRulesetArn" _list path }
+  ({
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetRulesetArn" _list path;
+   }
     : delete_license_asset_ruleset_request)
 
 let delete_license_asset_group_response_of_yojson tree path =
@@ -2139,7 +2194,10 @@ let delete_license_asset_group_response_of_yojson tree path =
 
 let delete_license_asset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ license_asset_group_arn = value_for_key arn_of_yojson "LicenseAssetGroupArn" _list path }
+  ({
+     license_asset_group_arn =
+       value_for_key_or ~default:"" arn_of_yojson "LicenseAssetGroupArn" _list path;
+   }
     : delete_license_asset_group_request)
 
 let delete_grant_response_of_yojson tree path =
@@ -2154,10 +2212,10 @@ let delete_grant_response_of_yojson tree path =
 let delete_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key string__of_yojson "Version" _list path;
+     version = value_for_key_or ~default:"" string__of_yojson "Version" _list path;
      status_reason =
        option_of_yojson (value_for_key status_reason_message_of_yojson "StatusReason") _list path;
-     grant_arn = value_for_key arn_of_yojson "GrantArn" _list path;
+     grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path;
    }
     : delete_grant_request)
 
@@ -2175,13 +2233,13 @@ let client_token_of_yojson = string_of_yojson
 let create_token_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
      token_properties =
        option_of_yojson (value_for_key max_size3_string_list_of_yojson "TokenProperties") _list path;
      expiration_in_days =
        option_of_yojson (value_for_key integer_of_yojson "ExpirationInDays") _list path;
      role_arns = option_of_yojson (value_for_key arn_list_of_yojson "RoleArns") _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : create_token_request)
 
@@ -2198,19 +2256,30 @@ let create_license_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      source_version = option_of_yojson (value_for_key string__of_yojson "SourceVersion") _list path;
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
      status = value_for_key license_status_of_yojson "Status" _list path;
      consumption_configuration =
-       value_for_key consumption_configuration_of_yojson "ConsumptionConfiguration" _list path;
-     entitlements = value_for_key entitlement_list_of_yojson "Entitlements" _list path;
+       value_for_key_or
+         ~default:
+           ({ borrow_configuration = None; provisional_configuration = None; renew_type = None }
+             : consumption_configuration)
+         consumption_configuration_of_yojson "ConsumptionConfiguration" _list path;
+     entitlements =
+       value_for_key_or ~default:[] entitlement_list_of_yojson "Entitlements" _list path;
      license_metadata =
        option_of_yojson (value_for_key metadata_list_of_yojson "LicenseMetadata") _list path;
-     validity = value_for_key datetime_range_of_yojson "Validity" _list path;
-     home_region = value_for_key string__of_yojson "HomeRegion" _list path;
-     issuer = value_for_key issuer_of_yojson "Issuer" _list path;
-     product_name = value_for_key string__of_yojson "ProductName" _list path;
-     license_name = value_for_key string__of_yojson "LicenseName" _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     validity =
+       value_for_key_or
+         ~default:({ end_ = None; \#begin = "" } : datetime_range)
+         datetime_range_of_yojson "Validity" _list path;
+     home_region = value_for_key_or ~default:"" string__of_yojson "HomeRegion" _list path;
+     issuer =
+       value_for_key_or
+         ~default:({ sign_key = None; name = "" } : issuer)
+         issuer_of_yojson "Issuer" _list path;
+     product_name = value_for_key_or ~default:"" string__of_yojson "ProductName" _list path;
+     license_name = value_for_key_or ~default:"" string__of_yojson "LicenseName" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : create_license_version_request)
 
@@ -2227,19 +2296,30 @@ let create_license_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
      license_metadata =
        option_of_yojson (value_for_key metadata_list_of_yojson "LicenseMetadata") _list path;
      consumption_configuration =
-       value_for_key consumption_configuration_of_yojson "ConsumptionConfiguration" _list path;
-     beneficiary = value_for_key string__of_yojson "Beneficiary" _list path;
-     entitlements = value_for_key entitlement_list_of_yojson "Entitlements" _list path;
-     validity = value_for_key datetime_range_of_yojson "Validity" _list path;
-     home_region = value_for_key string__of_yojson "HomeRegion" _list path;
-     issuer = value_for_key issuer_of_yojson "Issuer" _list path;
-     product_sk_u = value_for_key string__of_yojson "ProductSKU" _list path;
-     product_name = value_for_key string__of_yojson "ProductName" _list path;
-     license_name = value_for_key string__of_yojson "LicenseName" _list path;
+       value_for_key_or
+         ~default:
+           ({ borrow_configuration = None; provisional_configuration = None; renew_type = None }
+             : consumption_configuration)
+         consumption_configuration_of_yojson "ConsumptionConfiguration" _list path;
+     beneficiary = value_for_key_or ~default:"" string__of_yojson "Beneficiary" _list path;
+     entitlements =
+       value_for_key_or ~default:[] entitlement_list_of_yojson "Entitlements" _list path;
+     validity =
+       value_for_key_or
+         ~default:({ end_ = None; \#begin = "" } : datetime_range)
+         datetime_range_of_yojson "Validity" _list path;
+     home_region = value_for_key_or ~default:"" string__of_yojson "HomeRegion" _list path;
+     issuer =
+       value_for_key_or
+         ~default:({ sign_key = None; name = "" } : issuer)
+         issuer_of_yojson "Issuer" _list path;
+     product_sk_u = value_for_key_or ~default:"" string__of_yojson "ProductSKU" _list path;
+     product_name = value_for_key_or ~default:"" string__of_yojson "ProductName" _list path;
+     license_name = value_for_key_or ~default:"" string__of_yojson "LicenseName" _list path;
    }
     : create_license_request)
 
@@ -2258,12 +2338,26 @@ let create_license_manager_report_generator_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     client_token = value_for_key client_request_token_of_yojson "ClientToken" _list path;
-     report_frequency = value_for_key report_frequency_of_yojson "ReportFrequency" _list path;
-     report_context = value_for_key report_context_of_yojson "ReportContext" _list path;
-     type_ = value_for_key report_type_list_of_yojson "Type" _list path;
+     client_token =
+       value_for_key_or ~default:"" client_request_token_of_yojson "ClientToken" _list path;
+     report_frequency =
+       value_for_key_or
+         ~default:({ period = None; value = None } : report_frequency)
+         report_frequency_of_yojson "ReportFrequency" _list path;
+     report_context =
+       value_for_key_or
+         ~default:
+           ({
+              report_end_date = None;
+              report_start_date = None;
+              license_asset_group_arns = None;
+              license_configuration_arns = None;
+            }
+             : report_context)
+         report_context_of_yojson "ReportContext" _list path;
+     type_ = value_for_key_or ~default:[] report_type_list_of_yojson "Type" _list path;
      report_generator_name =
-       value_for_key report_generator_name_of_yojson "ReportGeneratorName" _list path;
+       value_for_key_or ~default:"" report_generator_name_of_yojson "ReportGeneratorName" _list path;
    }
     : create_license_manager_report_generator_request)
 
@@ -2281,10 +2375,14 @@ let create_license_conversion_task_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      destination_license_context =
-       value_for_key license_conversion_context_of_yojson "DestinationLicenseContext" _list path;
+       value_for_key_or
+         ~default:({ product_codes = None; usage_operation = None } : license_conversion_context)
+         license_conversion_context_of_yojson "DestinationLicenseContext" _list path;
      source_license_context =
-       value_for_key license_conversion_context_of_yojson "SourceLicenseContext" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
+       value_for_key_or
+         ~default:({ product_codes = None; usage_operation = None } : license_conversion_context)
+         license_conversion_context_of_yojson "SourceLicenseContext" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
    }
     : create_license_conversion_task_for_resource_request)
 
@@ -2315,59 +2413,61 @@ let create_license_configuration_request_of_yojson tree path =
      license_counting_type =
        value_for_key license_counting_type_of_yojson "LicenseCountingType" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : create_license_configuration_request)
 
 let create_license_asset_ruleset_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     license_asset_ruleset_arn = value_for_key string__of_yojson "LicenseAssetRulesetArn" _list path;
+     license_asset_ruleset_arn =
+       value_for_key_or ~default:"" string__of_yojson "LicenseAssetRulesetArn" _list path;
    }
     : create_license_asset_ruleset_response)
 
 let create_license_asset_ruleset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key string__of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" string__of_yojson "ClientToken" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     rules = value_for_key license_asset_rule_list_of_yojson "Rules" _list path;
+     rules = value_for_key_or ~default:[] license_asset_rule_list_of_yojson "Rules" _list path;
      description =
        option_of_yojson
          (value_for_key license_asset_resource_description_of_yojson "Description")
          _list path;
-     name = value_for_key license_asset_resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" license_asset_resource_name_of_yojson "Name" _list path;
    }
     : create_license_asset_ruleset_request)
 
 let create_license_asset_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     status = value_for_key string__of_yojson "Status" _list path;
-     license_asset_group_arn = value_for_key string__of_yojson "LicenseAssetGroupArn" _list path;
+     status = value_for_key_or ~default:"" string__of_yojson "Status" _list path;
+     license_asset_group_arn =
+       value_for_key_or ~default:"" string__of_yojson "LicenseAssetGroupArn" _list path;
    }
     : create_license_asset_group_response)
 
 let create_license_asset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key string__of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" string__of_yojson "ClientToken" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      properties =
        option_of_yojson
          (value_for_key license_asset_group_property_list_of_yojson "Properties")
          _list path;
      associated_license_asset_ruleset_ar_ns =
-       value_for_key license_asset_ruleset_arn_list_of_yojson "AssociatedLicenseAssetRulesetARNs"
-         _list path;
+       value_for_key_or ~default:[] license_asset_ruleset_arn_list_of_yojson
+         "AssociatedLicenseAssetRulesetARNs" _list path;
      license_asset_group_configurations =
-       value_for_key license_asset_group_configuration_list_of_yojson
+       value_for_key_or ~default:[] license_asset_group_configuration_list_of_yojson
          "LicenseAssetGroupConfigurations" _list path;
      description =
        option_of_yojson
          (value_for_key license_asset_resource_description_of_yojson "Description")
          _list path;
-     name = value_for_key license_asset_resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" license_asset_resource_name_of_yojson "Name" _list path;
    }
     : create_license_asset_group_request)
 
@@ -2393,8 +2493,8 @@ let create_grant_version_request_of_yojson tree path =
          (value_for_key allowed_operation_list_of_yojson "AllowedOperations")
          _list path;
      grant_name = option_of_yojson (value_for_key string__of_yojson "GrantName") _list path;
-     grant_arn = value_for_key arn_of_yojson "GrantArn" _list path;
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+     grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
    }
     : create_grant_version_request)
 
@@ -2412,12 +2512,12 @@ let create_grant_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      allowed_operations =
-       value_for_key allowed_operation_list_of_yojson "AllowedOperations" _list path;
-     home_region = value_for_key string__of_yojson "HomeRegion" _list path;
-     principals = value_for_key principal_arn_list_of_yojson "Principals" _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
-     grant_name = value_for_key string__of_yojson "GrantName" _list path;
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+       value_for_key_or ~default:[] allowed_operation_list_of_yojson "AllowedOperations" _list path;
+     home_region = value_for_key_or ~default:"" string__of_yojson "HomeRegion" _list path;
+     principals = value_for_key_or ~default:[] principal_arn_list_of_yojson "Principals" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
+     grant_name = value_for_key_or ~default:"" string__of_yojson "GrantName" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
    }
     : create_grant_request)
 
@@ -2455,11 +2555,12 @@ let checkout_license_request_of_yojson tree path =
   ({
      node_id = option_of_yojson (value_for_key string__of_yojson "NodeId") _list path;
      beneficiary = option_of_yojson (value_for_key string__of_yojson "Beneficiary") _list path;
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
-     entitlements = value_for_key entitlement_data_list_of_yojson "Entitlements" _list path;
-     key_fingerprint = value_for_key string__of_yojson "KeyFingerprint" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
+     entitlements =
+       value_for_key_or ~default:[] entitlement_data_list_of_yojson "Entitlements" _list path;
+     key_fingerprint = value_for_key_or ~default:"" string__of_yojson "KeyFingerprint" _list path;
      checkout_type = value_for_key checkout_type_of_yojson "CheckoutType" _list path;
-     product_sk_u = value_for_key string__of_yojson "ProductSKU" _list path;
+     product_sk_u = value_for_key_or ~default:"" string__of_yojson "ProductSKU" _list path;
    }
     : checkout_license_request)
 
@@ -2486,14 +2587,15 @@ let checkout_borrow_license_response_of_yojson tree path =
 let checkout_borrow_license_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "ClientToken" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "ClientToken" _list path;
      checkout_metadata =
        option_of_yojson (value_for_key metadata_list_of_yojson "CheckoutMetadata") _list path;
      node_id = option_of_yojson (value_for_key string__of_yojson "NodeId") _list path;
      digital_signature_method =
        value_for_key digital_signature_method_of_yojson "DigitalSignatureMethod" _list path;
-     entitlements = value_for_key entitlement_data_list_of_yojson "Entitlements" _list path;
-     license_arn = value_for_key arn_of_yojson "LicenseArn" _list path;
+     entitlements =
+       value_for_key_or ~default:[] entitlement_data_list_of_yojson "Entitlements" _list path;
+     license_arn = value_for_key_or ~default:"" arn_of_yojson "LicenseArn" _list path;
    }
     : checkout_borrow_license_request)
 
@@ -2506,7 +2608,7 @@ let check_in_license_request_of_yojson tree path =
   ({
      beneficiary = option_of_yojson (value_for_key string__of_yojson "Beneficiary") _list path;
      license_consumption_token =
-       value_for_key string__of_yojson "LicenseConsumptionToken" _list path;
+       value_for_key_or ~default:"" string__of_yojson "LicenseConsumptionToken" _list path;
    }
     : check_in_license_request)
 
@@ -2521,4 +2623,5 @@ let accept_grant_response_of_yojson tree path =
 
 let accept_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ grant_arn = value_for_key arn_of_yojson "GrantArn" _list path } : accept_grant_request)
+  ({ grant_arn = value_for_key_or ~default:"" arn_of_yojson "GrantArn" _list path }
+    : accept_grant_request)

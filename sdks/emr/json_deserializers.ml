@@ -17,9 +17,9 @@ let volume_specification_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      throughput = option_of_yojson (value_for_key throughput_val_of_yojson "Throughput") _list path;
-     size_in_g_b = value_for_key integer_of_yojson "SizeInGB" _list path;
+     size_in_g_b = value_for_key_or ~default:0 integer_of_yojson "SizeInGB" _list path;
      iops = option_of_yojson (value_for_key integer_of_yojson "Iops") _list path;
-     volume_type = value_for_key string__of_yojson "VolumeType" _list path;
+     volume_type = value_for_key_or ~default:"" string__of_yojson "VolumeType" _list path;
    }
     : volume_specification)
 
@@ -50,13 +50,13 @@ let update_studio_session_mapping_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      session_policy_arn =
-       value_for_key xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
      identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityId") _list path;
-     studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path;
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
    }
     : update_studio_session_mapping_input)
 
@@ -88,7 +88,7 @@ let update_studio_input_of_yojson tree path =
      description =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
-     studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path;
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
    }
     : update_studio_input)
 
@@ -153,22 +153,22 @@ let terminate_session_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      state = value_for_key session_state_of_yojson "State" _list path;
-     session_id = value_for_key session_id_of_yojson "SessionId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : terminate_session_output)
 
 let terminate_session_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     session_id = value_for_key session_id_of_yojson "SessionId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : terminate_session_input)
 
 let terminate_job_flows_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_flow_ids = value_for_key xml_string_list_of_yojson "JobFlowIds" _list path }
+  ({ job_flow_ids = value_for_key_or ~default:[] xml_string_list_of_yojson "JobFlowIds" _list path }
     : terminate_job_flows_input)
 
 let tag_of_yojson tree path =
@@ -311,7 +311,7 @@ let stop_notebook_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      notebook_execution_id =
-       value_for_key xml_string_max_len256_of_yojson "NotebookExecutionId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "NotebookExecutionId" _list path;
    }
     : stop_notebook_execution_input)
 
@@ -463,7 +463,10 @@ let step_execution_status_detail_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_of_yojson "LastStateChangeReason") _list path;
      end_date_time = option_of_yojson (value_for_key date_of_yojson "EndDateTime") _list path;
      start_date_time = option_of_yojson (value_for_key date_of_yojson "StartDateTime") _list path;
-     creation_date_time = value_for_key date_of_yojson "CreationDateTime" _list path;
+     creation_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "CreationDateTime" _list path;
      state = value_for_key step_execution_state_of_yojson "State" _list path;
    }
     : step_execution_status_detail)
@@ -483,7 +486,7 @@ let hadoop_jar_step_config_of_yojson tree path =
   ({
      args = option_of_yojson (value_for_key xml_string_list_of_yojson "Args") _list path;
      main_class = option_of_yojson (value_for_key xml_string_of_yojson "MainClass") _list path;
-     jar = value_for_key xml_string_of_yojson "Jar" _list path;
+     jar = value_for_key_or ~default:"" xml_string_of_yojson "Jar" _list path;
      properties = option_of_yojson (value_for_key key_value_list_of_yojson "Properties") _list path;
    }
     : hadoop_jar_step_config)
@@ -495,10 +498,15 @@ let step_config_of_yojson tree path =
        option_of_yojson
          (value_for_key step_monitoring_configuration_of_yojson "StepMonitoringConfiguration")
          _list path;
-     hadoop_jar_step = value_for_key hadoop_jar_step_config_of_yojson "HadoopJarStep" _list path;
+     hadoop_jar_step =
+       value_for_key_or
+         ~default:
+           ({ args = None; main_class = None; jar = ""; properties = None }
+             : hadoop_jar_step_config)
+         hadoop_jar_step_config_of_yojson "HadoopJarStep" _list path;
      action_on_failure =
        option_of_yojson (value_for_key action_on_failure_of_yojson "ActionOnFailure") _list path;
-     name = value_for_key xml_string_max_len256_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
    }
     : step_config)
 
@@ -507,7 +515,19 @@ let step_detail_of_yojson tree path =
   ({
      execution_status_detail =
        value_for_key step_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
-     step_config = value_for_key step_config_of_yojson "StepConfig" _list path;
+     step_config =
+       value_for_key_or
+         ~default:
+           ({
+              step_monitoring_configuration = None;
+              hadoop_jar_step =
+                ({ args = None; main_class = None; jar = ""; properties = None }
+                  : hadoop_jar_step_config);
+              action_on_failure = None;
+              name = "";
+            }
+             : step_config)
+         step_config_of_yojson "StepConfig" _list path;
    }
     : step_detail)
 
@@ -563,7 +583,7 @@ let start_session_output_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "AccountId") _list path;
      arn = option_of_yojson (value_for_key arn_type_of_yojson "Arn") _list path;
      cluster_id = option_of_yojson (value_for_key cluster_id_of_yojson "ClusterId") _list path;
-     id = value_for_key session_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" session_id_of_yojson "Id" _list path;
    }
     : start_session_output)
 
@@ -660,7 +680,7 @@ let start_session_input_of_yojson tree path =
          _list path;
      execution_role_arn =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "ExecutionRoleArn") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
    }
     : start_session_input)
@@ -693,7 +713,7 @@ let execution_engine_config_of_yojson tree path =
          (value_for_key xml_string_max_len256_of_yojson "MasterInstanceSecurityGroupId")
          _list path;
      type_ = option_of_yojson (value_for_key execution_engine_type_of_yojson "Type") _list path;
-     id = value_for_key xml_string_max_len256_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Id" _list path;
    }
     : execution_engine_config)
 
@@ -749,8 +769,18 @@ let start_notebook_execution_input_of_yojson tree path =
        option_of_yojson
          (value_for_key xml_string_max_len256_of_yojson "NotebookInstanceSecurityGroupId")
          _list path;
-     service_role = value_for_key xml_string_of_yojson "ServiceRole" _list path;
-     execution_engine = value_for_key execution_engine_config_of_yojson "ExecutionEngine" _list path;
+     service_role = value_for_key_or ~default:"" xml_string_of_yojson "ServiceRole" _list path;
+     execution_engine =
+       value_for_key_or
+         ~default:
+           ({
+              execution_role_arn = None;
+              master_instance_security_group_id = None;
+              type_ = None;
+              id = "";
+            }
+             : execution_engine_config)
+         execution_engine_config_of_yojson "ExecutionEngine" _list path;
      notebook_params =
        option_of_yojson (value_for_key xml_string_of_yojson "NotebookParams") _list path;
      notebook_execution_name =
@@ -810,7 +840,7 @@ let spot_provisioning_specification_of_yojson tree path =
      timeout_action =
        value_for_key spot_provisioning_timeout_action_of_yojson "TimeoutAction" _list path;
      timeout_duration_minutes =
-       value_for_key whole_number_of_yojson "TimeoutDurationMinutes" _list path;
+       value_for_key_or ~default:0 whole_number_of_yojson "TimeoutDurationMinutes" _list path;
    }
     : spot_provisioning_specification)
 
@@ -839,7 +869,8 @@ let simple_scaling_policy_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cool_down = option_of_yojson (value_for_key integer_of_yojson "CoolDown") _list path;
-     scaling_adjustment = value_for_key integer_of_yojson "ScalingAdjustment" _list path;
+     scaling_adjustment =
+       value_for_key_or ~default:0 integer_of_yojson "ScalingAdjustment" _list path;
      adjustment_type =
        option_of_yojson (value_for_key adjustment_type_of_yojson "AdjustmentType") _list path;
    }
@@ -879,8 +910,9 @@ let shrink_policy_of_yojson tree path =
 let set_visible_to_all_users_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     visible_to_all_users = value_for_key boolean__of_yojson "VisibleToAllUsers" _list path;
-     job_flow_ids = value_for_key xml_string_list_of_yojson "JobFlowIds" _list path;
+     visible_to_all_users =
+       value_for_key_or ~default:false boolean__of_yojson "VisibleToAllUsers" _list path;
+     job_flow_ids = value_for_key_or ~default:[] xml_string_list_of_yojson "JobFlowIds" _list path;
    }
     : set_visible_to_all_users_input)
 
@@ -888,16 +920,18 @@ let set_unhealthy_node_replacement_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unhealthy_node_replacement =
-       value_for_key boolean_object_of_yojson "UnhealthyNodeReplacement" _list path;
-     job_flow_ids = value_for_key xml_string_list_of_yojson "JobFlowIds" _list path;
+       value_for_key_or ~default:false boolean_object_of_yojson "UnhealthyNodeReplacement" _list
+         path;
+     job_flow_ids = value_for_key_or ~default:[] xml_string_list_of_yojson "JobFlowIds" _list path;
    }
     : set_unhealthy_node_replacement_input)
 
 let set_termination_protection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     termination_protected = value_for_key boolean__of_yojson "TerminationProtected" _list path;
-     job_flow_ids = value_for_key xml_string_list_of_yojson "JobFlowIds" _list path;
+     termination_protected =
+       value_for_key_or ~default:false boolean__of_yojson "TerminationProtected" _list path;
+     job_flow_ids = value_for_key_or ~default:[] xml_string_list_of_yojson "JobFlowIds" _list path;
    }
     : set_termination_protection_input)
 
@@ -905,8 +939,8 @@ let set_keep_job_flow_alive_when_no_steps_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      keep_job_flow_alive_when_no_steps =
-       value_for_key boolean__of_yojson "KeepJobFlowAliveWhenNoSteps" _list path;
-     job_flow_ids = value_for_key xml_string_list_of_yojson "JobFlowIds" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "KeepJobFlowAliveWhenNoSteps" _list path;
+     job_flow_ids = value_for_key_or ~default:[] xml_string_list_of_yojson "JobFlowIds" _list path;
    }
     : set_keep_job_flow_alive_when_no_steps_input)
 
@@ -998,10 +1032,10 @@ let session_of_yojson tree path =
      state_change_reason =
        option_of_yojson (value_for_key xml_string_of_yojson "StateChangeReason") _list path;
      state = value_for_key session_state_of_yojson "State" _list path;
-     arn = value_for_key arn_type_of_yojson "Arn" _list path;
+     arn = value_for_key_or ~default:"" arn_type_of_yojson "Arn" _list path;
      name = option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Name") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
-     id = value_for_key session_id_of_yojson "Id" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
+     id = value_for_key_or ~default:"" session_id_of_yojson "Id" _list path;
    }
     : session)
 
@@ -1027,7 +1061,7 @@ let script_bootstrap_action_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      args = option_of_yojson (value_for_key xml_string_list_of_yojson "Args") _list path;
-     path = value_for_key xml_string_of_yojson "Path" _list path;
+     path = value_for_key_or ~default:"" xml_string_of_yojson "Path" _list path;
    }
     : script_bootstrap_action_config)
 
@@ -1060,11 +1094,11 @@ let cloud_watch_alarm_definition_of_yojson tree path =
      dimensions =
        option_of_yojson (value_for_key metric_dimension_list_of_yojson "Dimensions") _list path;
      unit_ = option_of_yojson (value_for_key unit__of_yojson "Unit") _list path;
-     threshold = value_for_key non_negative_double_of_yojson "Threshold" _list path;
+     threshold = value_for_key_or ~default:0. non_negative_double_of_yojson "Threshold" _list path;
      statistic = option_of_yojson (value_for_key statistic_of_yojson "Statistic") _list path;
-     period = value_for_key integer_of_yojson "Period" _list path;
+     period = value_for_key_or ~default:0 integer_of_yojson "Period" _list path;
      namespace = option_of_yojson (value_for_key string__of_yojson "Namespace") _list path;
-     metric_name = value_for_key string__of_yojson "MetricName" _list path;
+     metric_name = value_for_key_or ~default:"" string__of_yojson "MetricName" _list path;
      evaluation_periods =
        option_of_yojson (value_for_key integer_of_yojson "EvaluationPeriods") _list path;
      comparison_operator =
@@ -1102,8 +1136,11 @@ let scaling_action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      simple_scaling_policy_configuration =
-       value_for_key simple_scaling_policy_configuration_of_yojson
-         "SimpleScalingPolicyConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({ cool_down = None; scaling_adjustment = 0; adjustment_type = None }
+             : simple_scaling_policy_configuration)
+         simple_scaling_policy_configuration_of_yojson "SimpleScalingPolicyConfiguration" _list path;
      market = option_of_yojson (value_for_key market_type_of_yojson "Market") _list path;
    }
     : scaling_action)
@@ -1112,9 +1149,19 @@ let scaling_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      trigger = value_for_key scaling_trigger_of_yojson "Trigger" _list path;
-     action = value_for_key scaling_action_of_yojson "Action" _list path;
+     action =
+       value_for_key_or
+         ~default:
+           ({
+              simple_scaling_policy_configuration =
+                ({ cool_down = None; scaling_adjustment = 0; adjustment_type = None }
+                  : simple_scaling_policy_configuration);
+              market = None;
+            }
+             : scaling_action)
+         scaling_action_of_yojson "Action" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : scaling_rule)
 
@@ -1123,8 +1170,8 @@ let scaling_rule_list_of_yojson tree path = list_of_yojson scaling_rule_of_yojso
 let scaling_constraints_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max_capacity = value_for_key integer_of_yojson "MaxCapacity" _list path;
-     min_capacity = value_for_key integer_of_yojson "MinCapacity" _list path;
+     max_capacity = value_for_key_or ~default:0 integer_of_yojson "MaxCapacity" _list path;
+     min_capacity = value_for_key_or ~default:0 integer_of_yojson "MinCapacity" _list path;
    }
     : scaling_constraints)
 
@@ -1196,7 +1243,11 @@ let ebs_block_device_config_of_yojson tree path =
      volumes_per_instance =
        option_of_yojson (value_for_key integer_of_yojson "VolumesPerInstance") _list path;
      volume_specification =
-       value_for_key volume_specification_of_yojson "VolumeSpecification" _list path;
+       value_for_key_or
+         ~default:
+           ({ throughput = None; size_in_g_b = 0; iops = None; volume_type = "" }
+             : volume_specification)
+         volume_specification_of_yojson "VolumeSpecification" _list path;
    }
     : ebs_block_device_config)
 
@@ -1218,8 +1269,11 @@ let ebs_configuration_of_yojson tree path =
 let auto_scaling_policy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rules = value_for_key scaling_rule_list_of_yojson "Rules" _list path;
-     constraints = value_for_key scaling_constraints_of_yojson "Constraints" _list path;
+     rules = value_for_key_or ~default:[] scaling_rule_list_of_yojson "Rules" _list path;
+     constraints =
+       value_for_key_or
+         ~default:({ max_capacity = 0; min_capacity = 0 } : scaling_constraints)
+         scaling_constraints_of_yojson "Constraints" _list path;
    }
     : auto_scaling_policy)
 
@@ -1234,8 +1288,8 @@ let instance_group_config_of_yojson tree path =
        option_of_yojson (value_for_key ebs_configuration_of_yojson "EbsConfiguration") _list path;
      configurations =
        option_of_yojson (value_for_key configuration_list_of_yojson "Configurations") _list path;
-     instance_count = value_for_key integer_of_yojson "InstanceCount" _list path;
-     instance_type = value_for_key instance_type_of_yojson "InstanceType" _list path;
+     instance_count = value_for_key_or ~default:0 integer_of_yojson "InstanceCount" _list path;
+     instance_type = value_for_key_or ~default:"" instance_type_of_yojson "InstanceType" _list path;
      bid_price =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "BidPrice") _list path;
      instance_role = value_for_key instance_role_type_of_yojson "InstanceRole" _list path;
@@ -1275,7 +1329,7 @@ let instance_type_config_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "BidPrice") _list path;
      weighted_capacity =
        option_of_yojson (value_for_key whole_number_of_yojson "WeightedCapacity") _list path;
-     instance_type = value_for_key instance_type_of_yojson "InstanceType" _list path;
+     instance_type = value_for_key_or ~default:"" instance_type_of_yojson "InstanceType" _list path;
    }
     : instance_type_config)
 
@@ -1496,8 +1550,10 @@ let bootstrap_action_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      script_bootstrap_action =
-       value_for_key script_bootstrap_action_config_of_yojson "ScriptBootstrapAction" _list path;
-     name = value_for_key xml_string_max_len256_of_yojson "Name" _list path;
+       value_for_key_or
+         ~default:({ args = None; path = "" } : script_bootstrap_action_config)
+         script_bootstrap_action_config_of_yojson "ScriptBootstrapAction" _list path;
+     name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
    }
     : bootstrap_action_config)
 
@@ -1545,8 +1601,8 @@ let kerberos_attributes_of_yojson tree path =
          (value_for_key xml_string_max_len256_of_yojson "CrossRealmTrustPrincipalPassword")
          _list path;
      kdc_admin_password =
-       value_for_key xml_string_max_len256_of_yojson "KdcAdminPassword" _list path;
-     realm = value_for_key xml_string_max_len256_of_yojson "Realm" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "KdcAdminPassword" _list path;
+     realm = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Realm" _list path;
    }
     : kerberos_attributes)
 
@@ -1568,8 +1624,10 @@ let compute_limits_of_yojson tree path =
        option_of_yojson (value_for_key integer_of_yojson "MaximumCoreCapacityUnits") _list path;
      maximum_on_demand_capacity_units =
        option_of_yojson (value_for_key integer_of_yojson "MaximumOnDemandCapacityUnits") _list path;
-     maximum_capacity_units = value_for_key integer_of_yojson "MaximumCapacityUnits" _list path;
-     minimum_capacity_units = value_for_key integer_of_yojson "MinimumCapacityUnits" _list path;
+     maximum_capacity_units =
+       value_for_key_or ~default:0 integer_of_yojson "MaximumCapacityUnits" _list path;
+     minimum_capacity_units =
+       value_for_key_or ~default:0 integer_of_yojson "MinimumCapacityUnits" _list path;
      unit_type = value_for_key compute_limits_unit_type_of_yojson "UnitType" _list path;
    }
     : compute_limits)
@@ -1630,7 +1688,7 @@ let cloud_watch_log_configuration_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_of_yojson "LogStreamNamePrefix") _list path;
      log_group_name =
        option_of_yojson (value_for_key xml_string_of_yojson "LogGroupName") _list path;
-     enabled = value_for_key boolean__of_yojson "Enabled" _list path;
+     enabled = value_for_key_or ~default:false boolean__of_yojson "Enabled" _list path;
    }
     : cloud_watch_log_configuration)
 
@@ -1721,7 +1779,31 @@ let run_job_flow_input_of_yojson tree path =
      step_execution_role_arn =
        option_of_yojson (value_for_key arn_type_of_yojson "StepExecutionRoleArn") _list path;
      steps = option_of_yojson (value_for_key step_config_list_of_yojson "Steps") _list path;
-     instances = value_for_key job_flow_instances_config_of_yojson "Instances" _list path;
+     instances =
+       value_for_key_or
+         ~default:
+           ({
+              additional_slave_security_groups = None;
+              additional_master_security_groups = None;
+              service_access_security_group = None;
+              emr_managed_slave_security_group = None;
+              emr_managed_master_security_group = None;
+              ec2_subnet_ids = None;
+              ec2_subnet_id = None;
+              hadoop_version = None;
+              unhealthy_node_replacement = None;
+              termination_protected = None;
+              keep_job_flow_alive_when_no_steps = None;
+              placement = None;
+              ec2_key_name = None;
+              instance_fleets = None;
+              instance_groups = None;
+              instance_count = None;
+              slave_instance_type = None;
+              master_instance_type = None;
+            }
+             : job_flow_instances_config)
+         job_flow_instances_config_of_yojson "Instances" _list path;
      release_label =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "ReleaseLabel") _list path;
      ami_version =
@@ -1731,7 +1813,7 @@ let run_job_flow_input_of_yojson tree path =
      log_encryption_kms_key_id =
        option_of_yojson (value_for_key xml_string_of_yojson "LogEncryptionKmsKeyId") _list path;
      log_uri = option_of_yojson (value_for_key xml_string_of_yojson "LogUri") _list path;
-     name = value_for_key xml_string_max_len256_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
    }
     : run_job_flow_input)
 
@@ -1745,8 +1827,8 @@ let remove_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cluster_id = option_of_yojson (value_for_key cluster_id_of_yojson "ClusterId") _list path;
-     tag_keys = value_for_key string_list_of_yojson "TagKeys" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tag_keys = value_for_key_or ~default:[] string_list_of_yojson "TagKeys" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
    }
     : remove_tags_input)
 
@@ -1756,7 +1838,7 @@ let remove_managed_scaling_policy_output_of_yojson tree path =
 
 let remove_managed_scaling_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
     : remove_managed_scaling_policy_input)
 
 let remove_auto_termination_policy_output_of_yojson tree path =
@@ -1765,7 +1847,7 @@ let remove_auto_termination_policy_output_of_yojson tree path =
 
 let remove_auto_termination_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
     : remove_auto_termination_policy_input)
 
 let remove_auto_scaling_policy_output_of_yojson tree path =
@@ -1777,8 +1859,9 @@ let instance_group_id_of_yojson = string_of_yojson
 let remove_auto_scaling_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_group_id = value_for_key instance_group_id_of_yojson "InstanceGroupId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     instance_group_id =
+       value_for_key_or ~default:"" instance_group_id_of_yojson "InstanceGroupId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : remove_auto_scaling_policy_input)
 
@@ -1807,8 +1890,12 @@ let put_managed_scaling_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      managed_scaling_policy =
-       value_for_key managed_scaling_policy_of_yojson "ManagedScalingPolicy" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+       value_for_key_or
+         ~default:
+           ({ scaling_strategy = None; utilization_performance_index = None; compute_limits = None }
+             : managed_scaling_policy)
+         managed_scaling_policy_of_yojson "ManagedScalingPolicy" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : put_managed_scaling_policy_input)
 
@@ -1822,7 +1909,7 @@ let port_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_range = option_of_yojson (value_for_key port_of_yojson "MaxRange") _list path;
-     min_range = value_for_key port_of_yojson "MinRange" _list path;
+     min_range = value_for_key_or ~default:0 port_of_yojson "MinRange" _list path;
    }
     : port_range)
 
@@ -1840,7 +1927,7 @@ let block_public_access_configuration_of_yojson tree path =
          (value_for_key port_ranges_of_yojson "PermittedPublicSecurityGroupRuleRanges")
          _list path;
      block_public_security_group_rules =
-       value_for_key boolean__of_yojson "BlockPublicSecurityGroupRules" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "BlockPublicSecurityGroupRules" _list path;
    }
     : block_public_access_configuration)
 
@@ -1848,8 +1935,17 @@ let put_block_public_access_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      block_public_access_configuration =
-       value_for_key block_public_access_configuration_of_yojson "BlockPublicAccessConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:
+           ({
+              properties = None;
+              configurations = None;
+              classification = None;
+              permitted_public_security_group_rule_ranges = None;
+              block_public_security_group_rules = false;
+            }
+             : block_public_access_configuration)
+         block_public_access_configuration_of_yojson "BlockPublicAccessConfiguration" _list path;
    }
     : put_block_public_access_configuration_input)
 
@@ -1864,7 +1960,7 @@ let put_auto_termination_policy_input_of_yojson tree path =
        option_of_yojson
          (value_for_key auto_termination_policy_of_yojson "AutoTerminationPolicy")
          _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : put_auto_termination_policy_input)
 
@@ -1945,9 +2041,17 @@ let put_auto_scaling_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      auto_scaling_policy =
-       value_for_key auto_scaling_policy_of_yojson "AutoScalingPolicy" _list path;
-     instance_group_id = value_for_key instance_group_id_of_yojson "InstanceGroupId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              rules = [];
+              constraints = ({ max_capacity = 0; min_capacity = 0 } : scaling_constraints);
+            }
+             : auto_scaling_policy)
+         auto_scaling_policy_of_yojson "AutoScalingPolicy" _list path;
+     instance_group_id =
+       value_for_key_or ~default:"" instance_group_id_of_yojson "InstanceGroupId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : put_auto_scaling_policy_input)
 
@@ -2153,7 +2257,8 @@ let instance_group_modify_config_of_yojson tree path =
          (value_for_key ec2_instance_ids_to_terminate_list_of_yojson "EC2InstanceIdsToTerminate")
          _list path;
      instance_count = option_of_yojson (value_for_key integer_of_yojson "InstanceCount") _list path;
-     instance_group_id = value_for_key xml_string_max_len256_of_yojson "InstanceGroupId" _list path;
+     instance_group_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "InstanceGroupId" _list path;
    }
     : instance_group_modify_config)
 
@@ -2189,7 +2294,8 @@ let instance_fleet_modify_config_of_yojson tree path =
        option_of_yojson (value_for_key whole_number_of_yojson "TargetSpotCapacity") _list path;
      target_on_demand_capacity =
        option_of_yojson (value_for_key whole_number_of_yojson "TargetOnDemandCapacity") _list path;
-     instance_fleet_id = value_for_key instance_fleet_id_of_yojson "InstanceFleetId" _list path;
+     instance_fleet_id =
+       value_for_key_or ~default:"" instance_fleet_id_of_yojson "InstanceFleetId" _list path;
    }
     : instance_fleet_modify_config)
 
@@ -2197,8 +2303,19 @@ let modify_instance_fleet_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      instance_fleet =
-       value_for_key instance_fleet_modify_config_of_yojson "InstanceFleet" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              context = None;
+              instance_type_configs = None;
+              resize_specifications = None;
+              target_spot_capacity = None;
+              target_on_demand_capacity = None;
+              instance_fleet_id = "";
+            }
+             : instance_fleet_modify_config)
+         instance_fleet_modify_config_of_yojson "InstanceFleet" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : modify_instance_fleet_input)
 
@@ -2219,7 +2336,7 @@ let modify_cluster_input_of_yojson tree path =
        option_of_yojson (value_for_key boolean_object_of_yojson "ExtendedSupport") _list path;
      step_concurrency_level =
        option_of_yojson (value_for_key integer_of_yojson "StepConcurrencyLevel") _list path;
-     cluster_id = value_for_key string__of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" string__of_yojson "ClusterId" _list path;
    }
     : modify_cluster_input)
 
@@ -2241,7 +2358,7 @@ let list_supported_instance_types_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      marker = option_of_yojson (value_for_key string__of_yojson "Marker") _list path;
-     release_label = value_for_key string__of_yojson "ReleaseLabel" _list path;
+     release_label = value_for_key_or ~default:"" string__of_yojson "ReleaseLabel" _list path;
    }
     : list_supported_instance_types_input)
 
@@ -2295,7 +2412,7 @@ let list_steps_input_of_yojson tree path =
      step_ids = option_of_yojson (value_for_key xml_string_list_of_yojson "StepIds") _list path;
      step_states =
        option_of_yojson (value_for_key step_state_list_of_yojson "StepStates") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_steps_input)
 
@@ -2315,7 +2432,7 @@ let list_sessions_input_of_yojson tree path =
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      session_states =
        option_of_yojson (value_for_key session_state_list_of_yojson "SessionStates") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_sessions_input)
 
@@ -2515,7 +2632,7 @@ let list_instances_input_of_yojson tree path =
          _list path;
      instance_group_id =
        option_of_yojson (value_for_key instance_group_id_of_yojson "InstanceGroupId") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_instances_input)
 
@@ -2654,7 +2771,7 @@ let list_instance_groups_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_instance_groups_input)
 
@@ -2796,7 +2913,7 @@ let list_instance_fleets_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_instance_fleets_input)
 
@@ -2938,7 +3055,7 @@ let list_bootstrap_actions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      marker = option_of_yojson (value_for_key marker_of_yojson "Marker") _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_bootstrap_actions_input)
 
@@ -2950,13 +3067,18 @@ let instance_group_detail_of_yojson tree path =
      end_date_time = option_of_yojson (value_for_key date_of_yojson "EndDateTime") _list path;
      ready_date_time = option_of_yojson (value_for_key date_of_yojson "ReadyDateTime") _list path;
      start_date_time = option_of_yojson (value_for_key date_of_yojson "StartDateTime") _list path;
-     creation_date_time = value_for_key date_of_yojson "CreationDateTime" _list path;
+     creation_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "CreationDateTime" _list path;
      last_state_change_reason =
        option_of_yojson (value_for_key xml_string_of_yojson "LastStateChangeReason") _list path;
      state = value_for_key instance_group_state_of_yojson "State" _list path;
-     instance_running_count = value_for_key integer_of_yojson "InstanceRunningCount" _list path;
-     instance_request_count = value_for_key integer_of_yojson "InstanceRequestCount" _list path;
-     instance_type = value_for_key instance_type_of_yojson "InstanceType" _list path;
+     instance_running_count =
+       value_for_key_or ~default:0 integer_of_yojson "InstanceRunningCount" _list path;
+     instance_request_count =
+       value_for_key_or ~default:0 integer_of_yojson "InstanceRequestCount" _list path;
+     instance_type = value_for_key_or ~default:"" instance_type_of_yojson "InstanceType" _list path;
      bid_price =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "BidPrice") _list path;
      instance_role = value_for_key instance_role_type_of_yojson "InstanceRole" _list path;
@@ -2994,13 +3116,15 @@ let job_flow_instances_detail_of_yojson tree path =
        option_of_yojson
          (value_for_key instance_group_detail_list_of_yojson "InstanceGroups")
          _list path;
-     instance_count = value_for_key integer_of_yojson "InstanceCount" _list path;
-     slave_instance_type = value_for_key instance_type_of_yojson "SlaveInstanceType" _list path;
+     instance_count = value_for_key_or ~default:0 integer_of_yojson "InstanceCount" _list path;
+     slave_instance_type =
+       value_for_key_or ~default:"" instance_type_of_yojson "SlaveInstanceType" _list path;
      master_instance_id =
        option_of_yojson (value_for_key xml_string_of_yojson "MasterInstanceId") _list path;
      master_public_dns_name =
        option_of_yojson (value_for_key xml_string_of_yojson "MasterPublicDnsName") _list path;
-     master_instance_type = value_for_key instance_type_of_yojson "MasterInstanceType" _list path;
+     master_instance_type =
+       value_for_key_or ~default:"" instance_type_of_yojson "MasterInstanceType" _list path;
    }
     : job_flow_instances_detail)
 
@@ -3028,7 +3152,10 @@ let job_flow_execution_status_detail_of_yojson tree path =
      end_date_time = option_of_yojson (value_for_key date_of_yojson "EndDateTime") _list path;
      ready_date_time = option_of_yojson (value_for_key date_of_yojson "ReadyDateTime") _list path;
      start_date_time = option_of_yojson (value_for_key date_of_yojson "StartDateTime") _list path;
-     creation_date_time = value_for_key date_of_yojson "CreationDateTime" _list path;
+     creation_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "CreationDateTime" _list path;
      state = value_for_key job_flow_execution_state_of_yojson "State" _list path;
    }
     : job_flow_execution_status_detail)
@@ -3069,7 +3196,27 @@ let job_flow_detail_of_yojson tree path =
          (value_for_key bootstrap_action_detail_list_of_yojson "BootstrapActions")
          _list path;
      steps = option_of_yojson (value_for_key step_detail_list_of_yojson "Steps") _list path;
-     instances = value_for_key job_flow_instances_detail_of_yojson "Instances" _list path;
+     instances =
+       value_for_key_or
+         ~default:
+           ({
+              hadoop_version = None;
+              unhealthy_node_replacement = None;
+              termination_protected = None;
+              keep_job_flow_alive_when_no_steps = None;
+              placement = None;
+              ec2_subnet_id = None;
+              ec2_key_name = None;
+              normalized_instance_hours = None;
+              instance_groups = None;
+              instance_count = 0;
+              slave_instance_type = "";
+              master_instance_id = None;
+              master_public_dns_name = None;
+              master_instance_type = "";
+            }
+             : job_flow_instances_detail)
+         job_flow_instances_detail_of_yojson "Instances" _list path;
      execution_status_detail =
        value_for_key job_flow_execution_status_detail_of_yojson "ExecutionStatusDetail" _list path;
      ami_version =
@@ -3077,8 +3224,9 @@ let job_flow_detail_of_yojson tree path =
      log_encryption_kms_key_id =
        option_of_yojson (value_for_key xml_string_of_yojson "LogEncryptionKmsKeyId") _list path;
      log_uri = option_of_yojson (value_for_key xml_string_of_yojson "LogUri") _list path;
-     name = value_for_key xml_string_max_len256_of_yojson "Name" _list path;
-     job_flow_id = value_for_key xml_string_max_len256_of_yojson "JobFlowId" _list path;
+     name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
+     job_flow_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "JobFlowId" _list path;
    }
     : job_flow_detail)
 
@@ -3113,7 +3261,7 @@ let get_studio_session_mapping_input_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityId") _list path;
-     studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path;
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
    }
     : get_studio_session_mapping_input)
 
@@ -3124,8 +3272,8 @@ let get_session_output_of_yojson tree path =
 let get_session_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     session_id = value_for_key session_id_of_yojson "SessionId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : get_session_input)
 
@@ -3143,15 +3291,15 @@ let get_session_endpoint_output_of_yojson tree path =
      auth_token_expiration_time =
        option_of_yojson (value_for_key date_of_yojson "AuthTokenExpirationTime") _list path;
      auth_token = option_of_yojson (value_for_key sensitive_string_of_yojson "AuthToken") _list path;
-     endpoint = value_for_key xml_string_of_yojson "Endpoint" _list path;
+     endpoint = value_for_key_or ~default:"" xml_string_of_yojson "Endpoint" _list path;
    }
     : get_session_endpoint_output)
 
 let get_session_endpoint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     session_id = value_for_key session_id_of_yojson "SessionId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : get_session_endpoint_input)
 
@@ -3179,7 +3327,7 @@ let get_persistent_app_ui_presigned_url_input_of_yojson tree path =
          (value_for_key persistent_app_ui_type_of_yojson "PersistentAppUIType")
          _list path;
      persistent_app_ui_id =
-       value_for_key xml_string_max_len256_of_yojson "PersistentAppUIId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "PersistentAppUIId" _list path;
    }
     : get_persistent_app_ui_presigned_url_input)
 
@@ -3205,7 +3353,8 @@ let get_on_cluster_app_ui_presigned_url_input_of_yojson tree path =
        option_of_yojson
          (value_for_key on_cluster_app_ui_type_of_yojson "OnClusterAppUIType")
          _list path;
-     cluster_id = value_for_key xml_string_max_len256_of_yojson "ClusterId" _list path;
+     cluster_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "ClusterId" _list path;
    }
     : get_on_cluster_app_ui_presigned_url_input)
 
@@ -3221,7 +3370,7 @@ let get_managed_scaling_policy_output_of_yojson tree path =
 
 let get_managed_scaling_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
     : get_managed_scaling_policy_input)
 
 let get_cluster_session_credentials_output_of_yojson tree path =
@@ -3237,15 +3386,19 @@ let get_cluster_session_credentials_input_of_yojson tree path =
   ({
      execution_role_arn =
        option_of_yojson (value_for_key arn_type_of_yojson "ExecutionRoleArn") _list path;
-     cluster_id = value_for_key xml_string_max_len256_of_yojson "ClusterId" _list path;
+     cluster_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "ClusterId" _list path;
    }
     : get_cluster_session_credentials_input)
 
 let block_public_access_configuration_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     created_by_arn = value_for_key arn_type_of_yojson "CreatedByArn" _list path;
-     creation_date_time = value_for_key date_of_yojson "CreationDateTime" _list path;
+     created_by_arn = value_for_key_or ~default:"" arn_type_of_yojson "CreatedByArn" _list path;
+     creation_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "CreationDateTime" _list path;
    }
     : block_public_access_configuration_metadata)
 
@@ -3253,11 +3406,27 @@ let get_block_public_access_configuration_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      block_public_access_configuration_metadata =
-       value_for_key block_public_access_configuration_metadata_of_yojson
+       value_for_key_or
+         ~default:
+           ({
+              created_by_arn = "";
+              creation_date_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : block_public_access_configuration_metadata)
+         block_public_access_configuration_metadata_of_yojson
          "BlockPublicAccessConfigurationMetadata" _list path;
      block_public_access_configuration =
-       value_for_key block_public_access_configuration_of_yojson "BlockPublicAccessConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:
+           ({
+              properties = None;
+              configurations = None;
+              classification = None;
+              permitted_public_security_group_rule_ranges = None;
+              block_public_security_group_rules = false;
+            }
+             : block_public_access_configuration)
+         block_public_access_configuration_of_yojson "BlockPublicAccessConfiguration" _list path;
    }
     : get_block_public_access_configuration_output)
 
@@ -3277,7 +3446,7 @@ let get_auto_termination_policy_output_of_yojson tree path =
 
 let get_auto_termination_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
     : get_auto_termination_policy_input)
 
 let describe_studio_output_of_yojson tree path =
@@ -3287,7 +3456,9 @@ let describe_studio_output_of_yojson tree path =
 
 let describe_studio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path }
+  ({
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
+   }
     : describe_studio_input)
 
 let describe_step_output_of_yojson tree path =
@@ -3298,8 +3469,8 @@ let describe_step_output_of_yojson tree path =
 let describe_step_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     step_id = value_for_key step_id_of_yojson "StepId" _list path;
-     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
+     step_id = value_for_key_or ~default:"" step_id_of_yojson "StepId" _list path;
+     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
    }
     : describe_step_input)
 
@@ -3316,7 +3487,7 @@ let describe_security_configuration_output_of_yojson tree path =
 
 let describe_security_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key xml_string_of_yojson "Name" _list path }
+  ({ name = value_for_key_or ~default:"" xml_string_of_yojson "Name" _list path }
     : describe_security_configuration_input)
 
 let describe_release_label_output_of_yojson tree path =
@@ -3355,7 +3526,7 @@ let describe_persistent_app_ui_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      persistent_app_ui_id =
-       value_for_key xml_string_max_len256_of_yojson "PersistentAppUIId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "PersistentAppUIId" _list path;
    }
     : describe_persistent_app_ui_input)
 
@@ -3371,7 +3542,7 @@ let describe_notebook_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      notebook_execution_id =
-       value_for_key xml_string_max_len256_of_yojson "NotebookExecutionId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "NotebookExecutionId" _list path;
    }
     : describe_notebook_execution_input)
 
@@ -3523,7 +3694,7 @@ let describe_cluster_output_of_yojson tree path =
 
 let describe_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
     : describe_cluster_input)
 
 let delete_studio_session_mapping_input_of_yojson tree path =
@@ -3534,13 +3705,15 @@ let delete_studio_session_mapping_input_of_yojson tree path =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityId") _list path;
-     studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path;
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
    }
     : delete_studio_session_mapping_input)
 
 let delete_studio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path }
+  ({
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
+   }
     : delete_studio_input)
 
 let delete_security_configuration_output_of_yojson tree path =
@@ -3549,20 +3722,20 @@ let delete_security_configuration_output_of_yojson tree path =
 
 let delete_security_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key xml_string_of_yojson "Name" _list path }
+  ({ name = value_for_key_or ~default:"" xml_string_of_yojson "Name" _list path }
     : delete_security_configuration_input)
 
 let create_studio_session_mapping_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      session_policy_arn =
-       value_for_key xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "SessionPolicyArn" _list path;
      identity_type = value_for_key identity_type_of_yojson "IdentityType" _list path;
      identity_name =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityName") _list path;
      identity_id =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "IdentityId") _list path;
-     studio_id = value_for_key xml_string_max_len256_of_yojson "StudioId" _list path;
+     studio_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "StudioId" _list path;
    }
     : create_studio_session_mapping_input)
 
@@ -3594,35 +3767,42 @@ let create_studio_input_of_yojson tree path =
          (value_for_key xml_string_max_len256_of_yojson "IdpRelayStateParameterName")
          _list path;
      idp_auth_url = option_of_yojson (value_for_key xml_string_of_yojson "IdpAuthUrl") _list path;
-     default_s3_location = value_for_key xml_string_of_yojson "DefaultS3Location" _list path;
+     default_s3_location =
+       value_for_key_or ~default:"" xml_string_of_yojson "DefaultS3Location" _list path;
      engine_security_group_id =
-       value_for_key xml_string_max_len256_of_yojson "EngineSecurityGroupId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "EngineSecurityGroupId" _list
+         path;
      workspace_security_group_id =
-       value_for_key xml_string_max_len256_of_yojson "WorkspaceSecurityGroupId" _list path;
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "WorkspaceSecurityGroupId" _list
+         path;
      user_role = option_of_yojson (value_for_key xml_string_of_yojson "UserRole") _list path;
-     service_role = value_for_key xml_string_of_yojson "ServiceRole" _list path;
-     subnet_ids = value_for_key subnet_id_list_of_yojson "SubnetIds" _list path;
-     vpc_id = value_for_key xml_string_max_len256_of_yojson "VpcId" _list path;
+     service_role = value_for_key_or ~default:"" xml_string_of_yojson "ServiceRole" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_id_list_of_yojson "SubnetIds" _list path;
+     vpc_id = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "VpcId" _list path;
      auth_mode = value_for_key auth_mode_of_yojson "AuthMode" _list path;
      description =
        option_of_yojson (value_for_key xml_string_max_len256_of_yojson "Description") _list path;
-     name = value_for_key xml_string_max_len256_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" xml_string_max_len256_of_yojson "Name" _list path;
    }
     : create_studio_input)
 
 let create_security_configuration_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date_time = value_for_key date_of_yojson "CreationDateTime" _list path;
-     name = value_for_key xml_string_of_yojson "Name" _list path;
+     creation_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "CreationDateTime" _list path;
+     name = value_for_key_or ~default:"" xml_string_of_yojson "Name" _list path;
    }
     : create_security_configuration_output)
 
 let create_security_configuration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     security_configuration = value_for_key string__of_yojson "SecurityConfiguration" _list path;
-     name = value_for_key xml_string_of_yojson "Name" _list path;
+     security_configuration =
+       value_for_key_or ~default:"" string__of_yojson "SecurityConfiguration" _list path;
+     name = value_for_key_or ~default:"" xml_string_of_yojson "Name" _list path;
    }
     : create_security_configuration_input)
 
@@ -3657,7 +3837,8 @@ let create_persistent_app_ui_input_of_yojson tree path =
        option_of_yojson
          (value_for_key emr_containers_config_of_yojson "EMRContainersConfig")
          _list path;
-     target_resource_arn = value_for_key arn_type_of_yojson "TargetResourceArn" _list path;
+     target_resource_arn =
+       value_for_key_or ~default:"" arn_type_of_yojson "TargetResourceArn" _list path;
    }
     : create_persistent_app_ui_input)
 
@@ -3701,8 +3882,9 @@ let cancel_steps_input_of_yojson tree path =
        option_of_yojson
          (value_for_key step_cancellation_option_of_yojson "StepCancellationOption")
          _list path;
-     step_ids = value_for_key step_ids_list_of_yojson "StepIds" _list path;
-     cluster_id = value_for_key xml_string_max_len256_of_yojson "ClusterId" _list path;
+     step_ids = value_for_key_or ~default:[] step_ids_list_of_yojson "StepIds" _list path;
+     cluster_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "ClusterId" _list path;
    }
     : cancel_steps_input)
 
@@ -3714,8 +3896,8 @@ let add_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cluster_id = option_of_yojson (value_for_key cluster_id_of_yojson "ClusterId") _list path;
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
    }
     : add_tags_input)
 
@@ -3729,8 +3911,9 @@ let add_job_flow_steps_input_of_yojson tree path =
   ({
      execution_role_arn =
        option_of_yojson (value_for_key arn_type_of_yojson "ExecutionRoleArn") _list path;
-     steps = value_for_key step_config_list_of_yojson "Steps" _list path;
-     job_flow_id = value_for_key xml_string_max_len256_of_yojson "JobFlowId" _list path;
+     steps = value_for_key_or ~default:[] step_config_list_of_yojson "Steps" _list path;
+     job_flow_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "JobFlowId" _list path;
    }
     : add_job_flow_steps_input)
 
@@ -3750,9 +3933,10 @@ let add_instance_groups_output_of_yojson tree path =
 let add_instance_groups_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     job_flow_id = value_for_key xml_string_max_len256_of_yojson "JobFlowId" _list path;
+     job_flow_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "JobFlowId" _list path;
      instance_groups =
-       value_for_key instance_group_config_list_of_yojson "InstanceGroups" _list path;
+       value_for_key_or ~default:[] instance_group_config_list_of_yojson "InstanceGroups" _list path;
    }
     : add_instance_groups_input)
 
@@ -3771,6 +3955,7 @@ let add_instance_fleet_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      instance_fleet = value_for_key instance_fleet_config_of_yojson "InstanceFleet" _list path;
-     cluster_id = value_for_key xml_string_max_len256_of_yojson "ClusterId" _list path;
+     cluster_id =
+       value_for_key_or ~default:"" xml_string_max_len256_of_yojson "ClusterId" _list path;
    }
     : add_instance_fleet_input)

@@ -81,9 +81,13 @@ let option_status_of_xml i =
   ({
      pending_deletion = ( ! ) r_pending_deletion;
      state = Smaws_Lib.Xml.Parse.required "State" (( ! ) r_state) i;
-     update_version = ( ! ) r_update_version;
-     update_date = Smaws_Lib.Xml.Parse.required "UpdateDate" (( ! ) r_update_date) i;
-     creation_date = Smaws_Lib.Xml.Parse.required "CreationDate" (( ! ) r_creation_date) i;
+     update_version = Some (Stdlib.Option.value (( ! ) r_update_version) ~default:0);
+     update_date =
+       Stdlib.Option.value (( ! ) r_update_date)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     creation_date =
+       Stdlib.Option.value (( ! ) r_creation_date)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
    }
     : option_status)
 
@@ -105,7 +109,7 @@ let access_policies_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options = Stdlib.Option.value (( ! ) r_options) ~default:"";
    }
     : access_policies_status)
 
@@ -144,8 +148,8 @@ let update_service_access_policies_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     access_policies = Smaws_Lib.Xml.Parse.required "AccessPolicies" (( ! ) r_access_policies) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     access_policies = Stdlib.Option.value (( ! ) r_access_policies) ~default:"";
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : update_service_access_policies_request)
 
@@ -274,8 +278,10 @@ let scaling_parameters_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     desired_partition_count = ( ! ) r_desired_partition_count;
-     desired_replication_count = ( ! ) r_desired_replication_count;
+     desired_partition_count =
+       Some (Stdlib.Option.value (( ! ) r_desired_partition_count) ~default:0);
+     desired_replication_count =
+       Some (Stdlib.Option.value (( ! ) r_desired_replication_count) ~default:0);
      desired_instance_type = ( ! ) r_desired_instance_type;
    }
     : scaling_parameters)
@@ -298,7 +304,15 @@ let scaling_parameters_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:
+           ({
+              desired_partition_count = Some 0;
+              desired_replication_count = Some 0;
+              desired_instance_type = None;
+            }
+             : scaling_parameters);
    }
     : scaling_parameters_status)
 
@@ -339,8 +353,15 @@ let update_scaling_parameters_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      scaling_parameters =
-       Smaws_Lib.Xml.Parse.required "ScalingParameters" (( ! ) r_scaling_parameters) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+       Stdlib.Option.value (( ! ) r_scaling_parameters)
+         ~default:
+           ({
+              desired_partition_count = Some 0;
+              desired_replication_count = Some 0;
+              desired_instance_type = None;
+            }
+             : scaling_parameters);
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : update_scaling_parameters_request)
 
@@ -389,7 +410,9 @@ let domain_endpoint_options_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:({ tls_security_policy = None; enforce_http_s = None } : domain_endpoint_options);
    }
     : domain_endpoint_options_status)
 
@@ -428,8 +451,9 @@ let update_domain_endpoint_options_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      domain_endpoint_options =
-       Smaws_Lib.Xml.Parse.required "DomainEndpointOptions" (( ! ) r_domain_endpoint_options) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+       Stdlib.Option.value (( ! ) r_domain_endpoint_options)
+         ~default:({ tls_security_policy = None; enforce_http_s = None } : domain_endpoint_options);
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : update_domain_endpoint_options_request)
 
@@ -466,7 +490,7 @@ let availability_options_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options = Stdlib.Option.value (( ! ) r_options) ~default:false;
    }
     : availability_options_status)
 
@@ -499,8 +523,8 @@ let update_availability_options_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     multi_a_z = Smaws_Lib.Xml.Parse.required "MultiAZ" (( ! ) r_multi_a_z) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     multi_a_z = Stdlib.Option.value (( ! ) r_multi_a_z) ~default:false;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : update_availability_options_request)
 
@@ -659,7 +683,7 @@ let document_suggester_options_of_xml i =
   ({
      sort_expression = ( ! ) r_sort_expression;
      fuzzy_matching = ( ! ) r_fuzzy_matching;
-     source_field = Smaws_Lib.Xml.Parse.required "SourceField" (( ! ) r_source_field) i;
+     source_field = Stdlib.Option.value (( ! ) r_source_field) ~default:"";
    }
     : document_suggester_options)
 
@@ -684,10 +708,12 @@ let suggester_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      document_suggester_options =
-       Smaws_Lib.Xml.Parse.required "DocumentSuggesterOptions"
+       Stdlib.Option.value
          (( ! ) r_document_suggester_options)
-         i;
-     suggester_name = Smaws_Lib.Xml.Parse.required "SuggesterName" (( ! ) r_suggester_name) i;
+         ~default:
+           ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
+             : document_suggester_options);
+     suggester_name = Stdlib.Option.value (( ! ) r_suggester_name) ~default:"";
    }
     : suggester)
 
@@ -706,7 +732,16 @@ let suggester_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:
+           ({
+              document_suggester_options =
+                ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
+                  : document_suggester_options);
+              suggester_name = "";
+            }
+             : suggester);
    }
     : suggester_status)
 
@@ -918,10 +953,8 @@ let limits_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     maximum_partition_count =
-       Smaws_Lib.Xml.Parse.required "MaximumPartitionCount" (( ! ) r_maximum_partition_count) i;
-     maximum_replication_count =
-       Smaws_Lib.Xml.Parse.required "MaximumReplicationCount" (( ! ) r_maximum_replication_count) i;
+     maximum_partition_count = Stdlib.Option.value (( ! ) r_maximum_partition_count) ~default:0;
+     maximum_replication_count = Stdlib.Option.value (( ! ) r_maximum_replication_count) ~default:0;
    }
     : limits)
 
@@ -1427,7 +1460,7 @@ let index_field_of_xml i =
      double_options = ( ! ) r_double_options;
      int_options = ( ! ) r_int_options;
      index_field_type = Smaws_Lib.Xml.Parse.required "IndexFieldType" (( ! ) r_index_field_type) i;
-     index_field_name = Smaws_Lib.Xml.Parse.required "IndexFieldName" (( ! ) r_index_field_name) i;
+     index_field_name = Stdlib.Option.value (( ! ) r_index_field_name) ~default:"";
    }
     : index_field)
 
@@ -1482,7 +1515,7 @@ let index_documents_request_of_xml i =
                  (fun i _ -> domain_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i }
+  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
     : index_documents_request)
 
 let expression_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1506,8 +1539,8 @@ let expression_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     expression_value = Smaws_Lib.Xml.Parse.required "ExpressionValue" (( ! ) r_expression_value) i;
-     expression_name = Smaws_Lib.Xml.Parse.required "ExpressionName" (( ! ) r_expression_name) i;
+     expression_value = Stdlib.Option.value (( ! ) r_expression_value) ~default:"";
+     expression_name = Stdlib.Option.value (( ! ) r_expression_name) ~default:"";
    }
     : expression)
 
@@ -1526,7 +1559,9 @@ let expression_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options =
+       Stdlib.Option.value (( ! ) r_options)
+         ~default:({ expression_value = ""; expression_name = "" } : expression);
    }
     : expression_status)
 
@@ -1638,14 +1673,14 @@ let domain_status_of_xml i =
      search_instance_type = ( ! ) r_search_instance_type;
      processing = ( ! ) r_processing;
      requires_index_documents =
-       Smaws_Lib.Xml.Parse.required "RequiresIndexDocuments" (( ! ) r_requires_index_documents) i;
+       Stdlib.Option.value (( ! ) r_requires_index_documents) ~default:false;
      search_service = ( ! ) r_search_service;
      doc_service = ( ! ) r_doc_service;
      deleted = ( ! ) r_deleted;
      created = ( ! ) r_created;
      ar_n = ( ! ) r_ar_n;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
-     domain_id = Smaws_Lib.Xml.Parse.required "DomainId" (( ! ) r_domain_id) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
+     domain_id = Stdlib.Option.value (( ! ) r_domain_id) ~default:"";
    }
     : domain_status)
 
@@ -1669,7 +1704,7 @@ let describe_suggesters_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ suggesters = Smaws_Lib.Xml.Parse.required "Suggesters" (( ! ) r_suggesters) i }
+  ({ suggesters = Stdlib.Option.value (( ! ) r_suggesters) ~default:[] }
     : describe_suggesters_response)
 
 let describe_suggesters_request_of_xml i =
@@ -1701,7 +1736,7 @@ let describe_suggesters_request_of_xml i =
   ({
      deployed = ( ! ) r_deployed;
      suggester_names = ( ! ) r_suggester_names;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_suggesters_request)
 
@@ -1736,7 +1771,7 @@ let describe_service_access_policies_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      deployed = ( ! ) r_deployed;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_service_access_policies_request)
 
@@ -1768,7 +1803,7 @@ let describe_scaling_parameters_request_of_xml i =
                  (fun i _ -> domain_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i }
+  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
     : describe_scaling_parameters_request)
 
 let describe_index_fields_response_of_xml i =
@@ -1785,7 +1820,7 @@ let describe_index_fields_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ index_fields = Smaws_Lib.Xml.Parse.required "IndexFields" (( ! ) r_index_fields) i }
+  ({ index_fields = Stdlib.Option.value (( ! ) r_index_fields) ~default:[] }
     : describe_index_fields_response)
 
 let describe_index_fields_request_of_xml i =
@@ -1817,7 +1852,7 @@ let describe_index_fields_request_of_xml i =
   ({
      deployed = ( ! ) r_deployed;
      field_names = ( ! ) r_field_names;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_index_fields_request)
 
@@ -1835,7 +1870,7 @@ let describe_expressions_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ expressions = Smaws_Lib.Xml.Parse.required "Expressions" (( ! ) r_expressions) i }
+  ({ expressions = Stdlib.Option.value (( ! ) r_expressions) ~default:[] }
     : describe_expressions_response)
 
 let describe_expressions_request_of_xml i =
@@ -1867,7 +1902,7 @@ let describe_expressions_request_of_xml i =
   ({
      deployed = ( ! ) r_deployed;
      expression_names = ( ! ) r_expression_names;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_expressions_request)
 
@@ -1885,10 +1920,7 @@ let describe_domains_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     domain_status_list =
-       Smaws_Lib.Xml.Parse.required "DomainStatusList" (( ! ) r_domain_status_list) i;
-   }
+  ({ domain_status_list = Stdlib.Option.value (( ! ) r_domain_status_list) ~default:[] }
     : describe_domains_response)
 
 let describe_domains_request_of_xml i =
@@ -1938,7 +1970,7 @@ let describe_domain_endpoint_options_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      deployed = ( ! ) r_deployed;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_domain_endpoint_options_request)
 
@@ -1972,7 +2004,7 @@ let describe_availability_options_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      deployed = ( ! ) r_deployed;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_availability_options_request)
 
@@ -2106,8 +2138,7 @@ let analysis_scheme_of_xml i =
      analysis_options = ( ! ) r_analysis_options;
      analysis_scheme_language =
        Smaws_Lib.Xml.Parse.required "AnalysisSchemeLanguage" (( ! ) r_analysis_scheme_language) i;
-     analysis_scheme_name =
-       Smaws_Lib.Xml.Parse.required "AnalysisSchemeName" (( ! ) r_analysis_scheme_name) i;
+     analysis_scheme_name = Stdlib.Option.value (( ! ) r_analysis_scheme_name) ~default:"";
    }
     : analysis_scheme)
 
@@ -2150,9 +2181,7 @@ let describe_analysis_schemes_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     analysis_schemes = Smaws_Lib.Xml.Parse.required "AnalysisSchemes" (( ! ) r_analysis_schemes) i;
-   }
+  ({ analysis_schemes = Stdlib.Option.value (( ! ) r_analysis_schemes) ~default:[] }
     : describe_analysis_schemes_response)
 
 let describe_analysis_schemes_request_of_xml i =
@@ -2184,7 +2213,7 @@ let describe_analysis_schemes_request_of_xml i =
   ({
      deployed = ( ! ) r_deployed;
      analysis_scheme_names = ( ! ) r_analysis_scheme_names;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : describe_analysis_schemes_request)
 
@@ -2221,8 +2250,8 @@ let delete_suggester_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     suggester_name = Smaws_Lib.Xml.Parse.required "SuggesterName" (( ! ) r_suggester_name) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     suggester_name = Stdlib.Option.value (( ! ) r_suggester_name) ~default:"";
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : delete_suggester_request)
 
@@ -2259,8 +2288,8 @@ let delete_index_field_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     index_field_name = Smaws_Lib.Xml.Parse.required "IndexFieldName" (( ! ) r_index_field_name) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     index_field_name = Stdlib.Option.value (( ! ) r_index_field_name) ~default:"";
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : delete_index_field_request)
 
@@ -2297,8 +2326,8 @@ let delete_expression_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     expression_name = Smaws_Lib.Xml.Parse.required "ExpressionName" (( ! ) r_expression_name) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     expression_name = Stdlib.Option.value (( ! ) r_expression_name) ~default:"";
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : delete_expression_request)
 
@@ -2326,8 +2355,7 @@ let delete_domain_request_of_xml i =
                  (fun i _ -> domain_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i }
-    : delete_domain_request)
+  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" } : delete_domain_request)
 
 let delete_analysis_scheme_response_of_xml i =
   let r_analysis_scheme = ref None in
@@ -2362,9 +2390,8 @@ let delete_analysis_scheme_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     analysis_scheme_name =
-       Smaws_Lib.Xml.Parse.required "AnalysisSchemeName" (( ! ) r_analysis_scheme_name) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     analysis_scheme_name = Stdlib.Option.value (( ! ) r_analysis_scheme_name) ~default:"";
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : delete_analysis_scheme_request)
 
@@ -2399,8 +2426,17 @@ let define_suggester_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     suggester = Smaws_Lib.Xml.Parse.required "Suggester" (( ! ) r_suggester) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     suggester =
+       Stdlib.Option.value (( ! ) r_suggester)
+         ~default:
+           ({
+              document_suggester_options =
+                ({ sort_expression = None; fuzzy_matching = None; source_field = "" }
+                  : document_suggester_options);
+              suggester_name = "";
+            }
+             : suggester);
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_suggester_request)
 
@@ -2438,7 +2474,7 @@ let define_index_field_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      index_field = Smaws_Lib.Xml.Parse.required "IndexField" (( ! ) r_index_field) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_index_field_request)
 
@@ -2473,8 +2509,10 @@ let define_expression_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     expression = Smaws_Lib.Xml.Parse.required "Expression" (( ! ) r_expression) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     expression =
+       Stdlib.Option.value (( ! ) r_expression)
+         ~default:({ expression_value = ""; expression_name = "" } : expression);
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_expression_request)
 
@@ -2512,7 +2550,7 @@ let define_analysis_scheme_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      analysis_scheme = Smaws_Lib.Xml.Parse.required "AnalysisScheme" (( ! ) r_analysis_scheme) i;
-     domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i;
+     domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"";
    }
     : define_analysis_scheme_request)
 
@@ -2540,8 +2578,7 @@ let create_domain_request_of_xml i =
                  (fun i _ -> domain_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i }
-    : create_domain_request)
+  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" } : create_domain_request)
 
 let build_suggesters_response_of_xml i =
   let r_field_names = ref None in
@@ -2568,5 +2605,5 @@ let build_suggesters_request_of_xml i =
                  (fun i _ -> domain_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ domain_name = Smaws_Lib.Xml.Parse.required "DomainName" (( ! ) r_domain_name) i }
+  ({ domain_name = Stdlib.Option.value (( ! ) r_domain_name) ~default:"" }
     : build_suggesters_request)

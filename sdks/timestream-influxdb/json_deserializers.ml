@@ -23,7 +23,8 @@ let validation_exception_of_yojson tree path =
   ({
      reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : validation_exception)
 
@@ -105,16 +106,22 @@ let s3_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      enabled =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "enabled" _list path;
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+         "enabled" _list path;
      bucket_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "bucketName" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "bucketName" _list path;
    }
     : s3_configuration)
 
 let log_delivery_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_configuration = value_for_key s3_configuration_of_yojson "s3Configuration" _list path }
+  ({
+     s3_configuration =
+       value_for_key_or
+         ~default:({ enabled = false; bucket_name = "" } : s3_configuration)
+         s3_configuration_of_yojson "s3Configuration" _list path;
+   }
     : log_delivery_configuration)
 
 let db_cluster_id_of_yojson = string_of_yojson
@@ -141,8 +148,9 @@ let maintenance_schedule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      preferred_maintenance_window =
-       value_for_key maintenance_window_of_yojson "preferredMaintenanceWindow" _list path;
-     timezone = value_for_key iana_timezone_of_yojson "timezone" _list path;
+       value_for_key_or ~default:"" maintenance_window_of_yojson "preferredMaintenanceWindow" _list
+         path;
+     timezone = value_for_key_or ~default:"" iana_timezone_of_yojson "timezone" _list path;
    }
     : maintenance_schedule)
 
@@ -200,7 +208,8 @@ let update_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "publiclyAccessible")
          _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      deployment_type =
        option_of_yojson (value_for_key deployment_type_of_yojson "deploymentType") _list path;
      allocated_storage =
@@ -216,9 +225,9 @@ let update_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : update_db_instance_output)
 
@@ -248,7 +257,8 @@ let update_db_instance_input_of_yojson tree path =
        option_of_yojson
          (value_for_key log_delivery_configuration_of_yojson "logDeliveryConfiguration")
          _list path;
-     identifier = value_for_key db_instance_identifier_of_yojson "identifier" _list path;
+     identifier =
+       value_for_key_or ~default:"" db_instance_identifier_of_yojson "identifier" _list path;
    }
     : update_db_instance_input)
 
@@ -261,7 +271,8 @@ let throttling_exception_of_yojson tree path =
             "retryAfterSeconds")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : throttling_exception)
 
@@ -269,13 +280,14 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -283,7 +295,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -291,13 +304,14 @@ let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : conflict_exception)
 
@@ -305,7 +319,8 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)
 
@@ -364,7 +379,7 @@ let update_db_cluster_input_of_yojson tree path =
        option_of_yojson
          (value_for_key log_delivery_configuration_of_yojson "logDeliveryConfiguration")
          _list path;
-     db_cluster_id = value_for_key db_cluster_id_of_yojson "dbClusterId" _list path;
+     db_cluster_id = value_for_key_or ~default:"" db_cluster_id_of_yojson "dbClusterId" _list path;
    }
     : update_db_cluster_input)
 
@@ -374,8 +389,8 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -397,8 +412,8 @@ let request_tag_map_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key request_tag_map_of_yojson "tags" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] request_tag_map_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -406,7 +421,8 @@ let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -467,7 +483,8 @@ let reboot_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "publiclyAccessible")
          _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      deployment_type =
        option_of_yojson (value_for_key deployment_type_of_yojson "deploymentType") _list path;
      allocated_storage =
@@ -483,15 +500,18 @@ let reboot_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : reboot_db_instance_output)
 
 let reboot_db_instance_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key db_instance_identifier_of_yojson "identifier" _list path }
+  ({
+     identifier =
+       value_for_key_or ~default:"" db_instance_identifier_of_yojson "identifier" _list path;
+   }
     : reboot_db_instance_input)
 
 let reboot_db_cluster_output_of_yojson tree path =
@@ -509,7 +529,7 @@ let reboot_db_cluster_input_of_yojson tree path =
   ({
      instance_ids =
        option_of_yojson (value_for_key db_instance_id_list_of_yojson "instanceIds") _list path;
-     db_cluster_id = value_for_key db_cluster_id_of_yojson "dbClusterId" _list path;
+     db_cluster_id = value_for_key_or ~default:"" db_cluster_id_of_yojson "dbClusterId" _list path;
    }
     : reboot_db_cluster_input)
 
@@ -549,7 +569,9 @@ let duration_type_of_yojson (tree : t) path =
 let duration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "value" _list path;
+     value =
+       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "value"
+         _list path;
      duration_type = value_for_key duration_type_of_yojson "durationType" _list path;
    }
     : duration)
@@ -910,13 +932,13 @@ let influx_d_bv3_enterprise_parameters_of_yojson tree path =
             "compactionRowLimit")
          _list path;
      dedicated_compactor =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "dedicatedCompactor"
-         _list path;
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+         "dedicatedCompactor" _list path;
      query_only_instances =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "queryOnlyInstances"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "queryOnlyInstances" _list path;
      ingest_query_instances =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "ingestQueryInstances" _list path;
      hard_delete_default_duration =
        option_of_yojson (value_for_key duration_of_yojson "hardDeleteDefaultDuration") _list path;
@@ -1095,7 +1117,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let db_parameter_group_id_of_yojson = string_of_yojson
@@ -1108,9 +1130,9 @@ let db_parameter_group_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_parameter_group_name_of_yojson "name" _list path;
-     id = value_for_key db_parameter_group_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_parameter_group_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_parameter_group_id_of_yojson "id" _list path;
    }
     : db_parameter_group_summary)
 
@@ -1121,7 +1143,8 @@ let list_db_parameter_groups_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     items = value_for_key db_parameter_group_summary_list_of_yojson "items" _list path;
+     items =
+       value_for_key_or ~default:[] db_parameter_group_summary_list_of_yojson "items" _list path;
    }
     : list_db_parameter_groups_output)
 
@@ -1151,9 +1174,9 @@ let db_instance_summary_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : db_instance_summary)
 
@@ -1164,7 +1187,7 @@ let list_db_instances_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     items = value_for_key db_instance_summary_list_of_yojson "items" _list path;
+     items = value_for_key_or ~default:[] db_instance_summary_list_of_yojson "items" _list path;
    }
     : list_db_instances_output)
 
@@ -1198,9 +1221,9 @@ let db_instance_for_cluster_summary_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : db_instance_for_cluster_summary)
 
@@ -1211,7 +1234,9 @@ let list_db_instances_for_cluster_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     items = value_for_key db_instance_for_cluster_summary_list_of_yojson "items" _list path;
+     items =
+       value_for_key_or ~default:[] db_instance_for_cluster_summary_list_of_yojson "items" _list
+         path;
    }
     : list_db_instances_for_cluster_output)
 
@@ -1220,7 +1245,7 @@ let list_db_instances_for_cluster_input_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     db_cluster_id = value_for_key db_cluster_id_of_yojson "dbClusterId" _list path;
+     db_cluster_id = value_for_key_or ~default:"" db_cluster_id_of_yojson "dbClusterId" _list path;
    }
     : list_db_instances_for_cluster_input)
 
@@ -1270,9 +1295,9 @@ let db_cluster_summary_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key cluster_status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_cluster_name_of_yojson "name" _list path;
-     id = value_for_key db_cluster_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_cluster_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_cluster_id_of_yojson "id" _list path;
    }
     : db_cluster_summary)
 
@@ -1283,7 +1308,7 @@ let list_db_clusters_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     items = value_for_key db_cluster_summary_list_of_yojson "items" _list path;
+     items = value_for_key_or ~default:[] db_cluster_summary_list_of_yojson "items" _list path;
    }
     : list_db_clusters_output)
 
@@ -1303,15 +1328,18 @@ let get_db_parameter_group_output_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_parameter_group_name_of_yojson "name" _list path;
-     id = value_for_key db_parameter_group_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_parameter_group_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_parameter_group_id_of_yojson "id" _list path;
    }
     : get_db_parameter_group_output)
 
 let get_db_parameter_group_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key db_parameter_group_identifier_of_yojson "identifier" _list path }
+  ({
+     identifier =
+       value_for_key_or ~default:"" db_parameter_group_identifier_of_yojson "identifier" _list path;
+   }
     : get_db_parameter_group_input)
 
 let get_db_instance_output_of_yojson tree path =
@@ -1368,7 +1396,8 @@ let get_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "publiclyAccessible")
          _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      deployment_type =
        option_of_yojson (value_for_key deployment_type_of_yojson "deploymentType") _list path;
      allocated_storage =
@@ -1384,15 +1413,18 @@ let get_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : get_db_instance_output)
 
 let get_db_instance_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key db_instance_identifier_of_yojson "identifier" _list path }
+  ({
+     identifier =
+       value_for_key_or ~default:"" db_instance_identifier_of_yojson "identifier" _list path;
+   }
     : get_db_instance_input)
 
 let cluster_configuration_of_yojson tree path =
@@ -1485,15 +1517,15 @@ let get_db_cluster_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key cluster_status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_cluster_name_of_yojson "name" _list path;
-     id = value_for_key db_cluster_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_cluster_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_cluster_id_of_yojson "id" _list path;
    }
     : get_db_cluster_output)
 
 let get_db_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ db_cluster_id = value_for_key db_cluster_id_of_yojson "dbClusterId" _list path }
+  ({ db_cluster_id = value_for_key_or ~default:"" db_cluster_id_of_yojson "dbClusterId" _list path }
     : get_db_cluster_input)
 
 let delete_db_instance_output_of_yojson tree path =
@@ -1550,7 +1582,8 @@ let delete_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "publiclyAccessible")
          _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      deployment_type =
        option_of_yojson (value_for_key deployment_type_of_yojson "deploymentType") _list path;
      allocated_storage =
@@ -1566,15 +1599,18 @@ let delete_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : delete_db_instance_output)
 
 let delete_db_instance_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifier = value_for_key db_instance_identifier_of_yojson "identifier" _list path }
+  ({
+     identifier =
+       value_for_key_or ~default:"" db_instance_identifier_of_yojson "identifier" _list path;
+   }
     : delete_db_instance_input)
 
 let delete_db_cluster_output_of_yojson tree path =
@@ -1587,7 +1623,7 @@ let delete_db_cluster_output_of_yojson tree path =
 
 let delete_db_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ db_cluster_id = value_for_key db_cluster_id_of_yojson "dbClusterId" _list path }
+  ({ db_cluster_id = value_for_key_or ~default:"" db_cluster_id_of_yojson "dbClusterId" _list path }
     : delete_db_cluster_input)
 
 let create_db_parameter_group_output_of_yojson tree path =
@@ -1598,9 +1634,9 @@ let create_db_parameter_group_output_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_parameter_group_name_of_yojson "name" _list path;
-     id = value_for_key db_parameter_group_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_parameter_group_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_parameter_group_id_of_yojson "id" _list path;
    }
     : create_db_parameter_group_output)
 
@@ -1613,7 +1649,7 @@ let create_db_parameter_group_input_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     name = value_for_key db_parameter_group_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" db_parameter_group_name_of_yojson "name" _list path;
    }
     : create_db_parameter_group_input)
 
@@ -1671,7 +1707,8 @@ let create_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
             "publiclyAccessible")
          _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      deployment_type =
        option_of_yojson (value_for_key deployment_type_of_yojson "deploymentType") _list path;
      allocated_storage =
@@ -1687,9 +1724,9 @@ let create_db_instance_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "endpoint")
          _list path;
      status = option_of_yojson (value_for_key status_of_yojson "status") _list path;
-     arn = value_for_key arn_of_yojson "arn" _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
-     id = value_for_key db_instance_id_of_yojson "id" _list path;
+     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
+     id = value_for_key_or ~default:"" db_instance_id_of_yojson "id" _list path;
    }
     : create_db_instance_output)
 
@@ -1715,7 +1752,8 @@ let create_db_instance_input_of_yojson tree path =
        option_of_yojson
          (value_for_key db_parameter_group_identifier_of_yojson "dbParameterGroupIdentifier")
          _list path;
-     allocated_storage = value_for_key allocated_storage_of_yojson "allocatedStorage" _list path;
+     allocated_storage =
+       value_for_key_or ~default:0 allocated_storage_of_yojson "allocatedStorage" _list path;
      db_storage_type =
        option_of_yojson (value_for_key db_storage_type_of_yojson "dbStorageType") _list path;
      publicly_accessible =
@@ -1724,15 +1762,17 @@ let create_db_instance_input_of_yojson tree path =
             "publiclyAccessible")
          _list path;
      vpc_security_group_ids =
-       value_for_key vpc_security_group_id_list_of_yojson "vpcSecurityGroupIds" _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+       value_for_key_or ~default:[] vpc_security_group_id_list_of_yojson "vpcSecurityGroupIds" _list
+         path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      db_instance_type = value_for_key db_instance_type_of_yojson "dbInstanceType" _list path;
      bucket = option_of_yojson (value_for_key bucket_of_yojson "bucket") _list path;
      organization =
        option_of_yojson (value_for_key organization_of_yojson "organization") _list path;
-     password = value_for_key password_of_yojson "password" _list path;
+     password = value_for_key_or ~default:"" password_of_yojson "password" _list path;
      username = option_of_yojson (value_for_key username_of_yojson "username") _list path;
-     name = value_for_key db_instance_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" db_instance_name_of_yojson "name" _list path;
    }
     : create_db_instance_input)
 
@@ -1765,8 +1805,10 @@ let create_db_cluster_input_of_yojson tree path =
          (value_for_key cluster_deployment_type_of_yojson "deploymentType")
          _list path;
      vpc_security_group_ids =
-       value_for_key vpc_security_group_id_list_of_yojson "vpcSecurityGroupIds" _list path;
-     vpc_subnet_ids = value_for_key vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
+       value_for_key_or ~default:[] vpc_security_group_id_list_of_yojson "vpcSecurityGroupIds" _list
+         path;
+     vpc_subnet_ids =
+       value_for_key_or ~default:[] vpc_subnet_id_list_of_yojson "vpcSubnetIds" _list path;
      publicly_accessible =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
@@ -1788,6 +1830,6 @@ let create_db_cluster_input_of_yojson tree path =
        option_of_yojson (value_for_key organization_of_yojson "organization") _list path;
      password = option_of_yojson (value_for_key password_of_yojson "password") _list path;
      username = option_of_yojson (value_for_key username_of_yojson "username") _list path;
-     name = value_for_key db_cluster_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" db_cluster_name_of_yojson "name" _list path;
    }
     : create_db_cluster_input)

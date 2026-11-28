@@ -373,7 +373,9 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
         |> map ~f:(fun contextParam -> Trait.RulesContextParam contextParam)
     | "smithy.rules#staticContextParams" -> value |> parseStaticContextParams
     | "smithy.rules#operationContextParams" -> value |> parseOperationContextParams
-    | "smithy.api#default" -> Ok Trait.DefaultTrait
+    | "smithy.api#default" -> value |> raw >>| fun default -> Trait.DefaultTrait default
+    | "smithy.api#addedDefault" -> Ok Trait.AddedDefaultTrait
+    | "smithy.api#clientOptional" -> Ok Trait.ClientOptionalTrait
     | "smithy.api#enumValue" -> value |> parseEnumValue
     | "smithy.test#smokeTests" -> Ok Trait.TestSmokeTests
     | "smithy.api#private" -> Ok Trait.PrivateTrait

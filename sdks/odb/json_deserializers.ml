@@ -69,9 +69,11 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -87,7 +89,8 @@ let validation_exception_of_yojson tree path =
          _list path;
      reason = value_for_key validation_exception_reason_of_yojson "reason" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : validation_exception)
 
@@ -109,7 +112,7 @@ let update_odb_peering_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_peering_connection_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "odbPeeringConnectionId" _list path;
      status_reason =
        option_of_yojson
@@ -142,7 +145,7 @@ let update_odb_peering_connection_input_of_yojson tree path =
      display_name =
        option_of_yojson (value_for_key resource_display_name_of_yojson "displayName") _list path;
      odb_peering_connection_id =
-       value_for_key resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
    }
     : update_odb_peering_connection_input)
 
@@ -155,7 +158,8 @@ let throttling_exception_of_yojson tree path =
             "retryAfterSeconds")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : throttling_exception)
 
@@ -163,13 +167,14 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -182,7 +187,8 @@ let internal_server_exception_of_yojson tree path =
             "retryAfterSeconds")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -190,13 +196,14 @@ let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : conflict_exception)
 
@@ -204,7 +211,8 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)
 
@@ -212,8 +220,8 @@ let update_odb_network_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_network_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "odbNetworkId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "odbNetworkId" _list path;
      status_reason =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
@@ -267,7 +275,8 @@ let update_odb_network_input_of_yojson tree path =
        option_of_yojson (value_for_key string_list_of_yojson "peeredCidrsToBeAdded") _list path;
      display_name =
        option_of_yojson (value_for_key resource_display_name_of_yojson "displayName") _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
    }
     : update_odb_network_input)
 
@@ -275,7 +284,7 @@ let update_cloud_exadata_infrastructure_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_exadata_infrastructure_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "cloudExadataInfrastructureId" _list path;
      status_reason =
        option_of_yojson
@@ -394,7 +403,8 @@ let update_cloud_exadata_infrastructure_input_of_yojson tree path =
      maintenance_window =
        option_of_yojson (value_for_key maintenance_window_of_yojson "maintenanceWindow") _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : update_cloud_exadata_infrastructure_input)
 
@@ -444,7 +454,7 @@ let update_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : update_autonomous_database_output)
@@ -535,7 +545,10 @@ let scheduled_operation_details_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
             "scheduledStartTime")
          _list path;
-     day_of_week = value_for_key day_of_week_of_yojson "dayOfWeek" _list path;
+     day_of_week =
+       value_for_key_or
+         ~default:({ name = None } : day_of_week)
+         day_of_week_of_yojson "dayOfWeek" _list path;
    }
     : scheduled_operation_details)
 
@@ -854,7 +867,7 @@ let update_autonomous_database_input_of_yojson tree path =
      admin_password =
        option_of_yojson (value_for_key sensitive_string_of_yojson "adminPassword") _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : update_autonomous_database_input)
 
@@ -862,7 +875,7 @@ let update_autonomous_database_backup_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_backup_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseBackupId" _list path;
      status_reason =
        option_of_yojson
@@ -887,7 +900,7 @@ let update_autonomous_database_backup_input_of_yojson tree path =
             "retentionPeriodInDays")
          _list path;
      autonomous_database_backup_id =
-       value_for_key resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
    }
     : update_autonomous_database_backup_input)
 
@@ -902,8 +915,8 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -929,8 +942,8 @@ let request_tag_map_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key request_tag_map_of_yojson "tags" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] request_tag_map_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -938,16 +951,17 @@ let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      quota_code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "quotaCode" _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -986,7 +1000,7 @@ let switchover_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : switchover_autonomous_database_output)
@@ -996,7 +1010,7 @@ let switchover_autonomous_database_input_of_yojson tree path =
   ({
      peer_db_arn = option_of_yojson (value_for_key resource_arn_of_yojson "peerDbArn") _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : switchover_autonomous_database_input)
 
@@ -1065,15 +1079,17 @@ let stop_db_node_output_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key db_node_resource_status_of_yojson "status") _list path;
      db_node_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "dbNodeId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "dbNodeId" _list path;
    }
     : stop_db_node_output)
 
 let stop_db_node_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_node_id = value_for_key resource_id_of_yojson "dbNodeId" _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     db_node_id = value_for_key_or ~default:"" resource_id_of_yojson "dbNodeId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : stop_db_node_input)
 
@@ -1093,7 +1109,7 @@ let stop_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : stop_autonomous_database_output)
@@ -1102,7 +1118,7 @@ let stop_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : stop_autonomous_database_input)
 
@@ -1115,15 +1131,17 @@ let start_db_node_output_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key db_node_resource_status_of_yojson "status") _list path;
      db_node_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "dbNodeId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "dbNodeId" _list path;
    }
     : start_db_node_output)
 
 let start_db_node_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_node_id = value_for_key resource_id_of_yojson "dbNodeId" _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     db_node_id = value_for_key_or ~default:"" resource_id_of_yojson "dbNodeId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : start_db_node_input)
 
@@ -1143,7 +1161,7 @@ let start_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : start_autonomous_database_output)
@@ -1152,7 +1170,7 @@ let start_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : start_autonomous_database_input)
 
@@ -1185,7 +1203,8 @@ let database_clone_configuration_of_yojson tree path =
   ({
      clone_type = value_for_key clone_type_of_yojson "cloneType" _list path;
      source_autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list
+         path;
    }
     : database_clone_configuration)
 
@@ -1199,7 +1218,8 @@ let restore_from_backup_configuration_of_yojson tree path =
        option_of_yojson (value_for_key integer_list_of_yojson "cloneTableSpaceList") _list path;
      clone_type = value_for_key clone_type_of_yojson "cloneType" _list path;
      autonomous_database_backup_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseBackupId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseBackupId" _list
+         path;
    }
     : restore_from_backup_configuration)
 
@@ -1220,7 +1240,8 @@ let point_in_time_restore_configuration_of_yojson tree path =
          _list path;
      clone_type = value_for_key clone_type_of_yojson "cloneType" _list path;
      source_autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list
+         path;
    }
     : point_in_time_restore_configuration)
 
@@ -1230,7 +1251,7 @@ let cross_region_data_guard_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      source_autonomous_database_arn =
-       value_for_key arn_of_yojson "sourceAutonomousDatabaseArn" _list path;
+       value_for_key_or ~default:"" arn_of_yojson "sourceAutonomousDatabaseArn" _list path;
    }
     : cross_region_data_guard_configuration)
 
@@ -1255,7 +1276,7 @@ let cross_region_disaster_recovery_configuration_of_yojson tree path =
      remote_disaster_recovery_type =
        value_for_key disaster_recovery_type_of_yojson "remoteDisasterRecoveryType" _list path;
      source_autonomous_database_arn =
-       value_for_key arn_of_yojson "sourceAutonomousDatabaseArn" _list path;
+       value_for_key_or ~default:"" arn_of_yojson "sourceAutonomousDatabaseArn" _list path;
    }
     : cross_region_disaster_recovery_configuration)
 
@@ -1282,7 +1303,8 @@ let clone_to_refreshable_configuration_of_yojson tree path =
      refreshable_mode =
        option_of_yojson (value_for_key refreshable_mode_of_yojson "refreshableMode") _list path;
      source_autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "sourceAutonomousDatabaseId" _list
+         path;
    }
     : clone_to_refreshable_configuration)
 
@@ -1320,7 +1342,7 @@ let shrink_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : shrink_autonomous_database_output)
@@ -1329,7 +1351,7 @@ let shrink_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : shrink_autonomous_database_input)
 
@@ -1391,7 +1413,7 @@ let restore_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : restore_autonomous_database_output)
@@ -1400,10 +1422,11 @@ let restore_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      timestamp =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_iso_8601_of_yojson
-         "timestamp" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_iso_8601_of_yojson "timestamp" _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : restore_autonomous_database_input)
 
@@ -1430,15 +1453,17 @@ let reboot_db_node_output_of_yojson tree path =
          _list path;
      status = option_of_yojson (value_for_key db_node_resource_status_of_yojson "status") _list path;
      db_node_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "dbNodeId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "dbNodeId" _list path;
    }
     : reboot_db_node_output)
 
 let reboot_db_node_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_node_id = value_for_key resource_id_of_yojson "dbNodeId" _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     db_node_id = value_for_key_or ~default:"" resource_id_of_yojson "dbNodeId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : reboot_db_node_input)
 
@@ -1458,7 +1483,7 @@ let reboot_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : reboot_autonomous_database_output)
@@ -1471,7 +1496,7 @@ let reboot_autonomous_database_input_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "isOnlineReboot")
          _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : reboot_autonomous_database_input)
 
@@ -1498,19 +1523,20 @@ let okv_encryption_key_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      okv_uri =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "okvUri" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "okvUri" _list path;
      okv_kms_key =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "okvKmsKey" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "okvKmsKey" _list path;
      directory_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "directoryName" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "directoryName" _list path;
      certificate_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "certificateId")
          _list path;
      certificate_directory_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "certificateDirectoryName" _list path;
    }
     : okv_encryption_key_configuration)
@@ -1557,7 +1583,7 @@ let odb_peering_connection_summary_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      odb_peering_connection_id =
-       value_for_key resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
    }
     : odb_peering_connection_summary)
 
@@ -1606,7 +1632,7 @@ let odb_peering_connection_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      odb_peering_connection_id =
-       value_for_key resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
    }
     : odb_peering_connection)
 
@@ -1782,7 +1808,8 @@ let odb_network_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
    }
     : odb_network_summary)
 
@@ -1870,7 +1897,8 @@ let odb_network_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
    }
     : odb_network)
 
@@ -1881,13 +1909,14 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_system_versions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     system_versions = value_for_key system_version_list_of_yojson "systemVersions" _list path;
+     system_versions =
+       value_for_key_or ~default:[] system_version_list_of_yojson "systemVersions" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -1899,10 +1928,11 @@ let list_system_versions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      shape =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "shape" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "shape" _list path;
      gi_version =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "giVersion" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "giVersion" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -1929,7 +1959,7 @@ let gi_version_list_of_yojson tree path = list_of_yojson gi_version_summary_of_y
 let list_gi_versions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     gi_versions = value_for_key gi_version_list_of_yojson "giVersions" _list path;
+     gi_versions = value_for_key_or ~default:[] gi_version_list_of_yojson "giVersions" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2082,7 +2112,8 @@ let db_system_shape_list_of_yojson tree path =
 let list_db_system_shapes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_system_shapes = value_for_key db_system_shape_list_of_yojson "dbSystemShapes" _list path;
+     db_system_shapes =
+       value_for_key_or ~default:[] db_system_shape_list_of_yojson "dbSystemShapes" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2135,8 +2166,8 @@ let list_autonomous_database_versions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_versions =
-       value_for_key autonomous_database_version_list_of_yojson "autonomousDatabaseVersions" _list
-         path;
+       value_for_key_or ~default:[] autonomous_database_version_list_of_yojson
+         "autonomousDatabaseVersions" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2176,7 +2207,7 @@ let list_autonomous_database_character_sets_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_character_sets =
-       value_for_key autonomous_database_character_set_list_of_yojson
+       value_for_key_or ~default:[] autonomous_database_character_set_list_of_yojson
          "autonomousDatabaseCharacterSets" _list path;
      next_token =
        option_of_yojson
@@ -2333,9 +2364,9 @@ let disassociate_iam_role_from_resource_output_of_yojson tree path =
 let disassociate_iam_role_from_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
      aws_integration = value_for_key supported_aws_integration_of_yojson "awsIntegration" _list path;
-     iam_role_arn = value_for_key role_arn_of_yojson "iamRoleArn" _list path;
+     iam_role_arn = value_for_key_or ~default:"" role_arn_of_yojson "iamRoleArn" _list path;
    }
     : disassociate_iam_role_from_resource_input)
 
@@ -2346,9 +2377,9 @@ let associate_iam_role_to_resource_output_of_yojson tree path =
 let associate_iam_role_to_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
      aws_integration = value_for_key supported_aws_integration_of_yojson "awsIntegration" _list path;
-     iam_role_arn = value_for_key role_arn_of_yojson "iamRoleArn" _list path;
+     iam_role_arn = value_for_key_or ~default:"" role_arn_of_yojson "iamRoleArn" _list path;
    }
     : associate_iam_role_to_resource_input)
 
@@ -2360,7 +2391,7 @@ let accept_marketplace_registration_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      marketplace_registration_token =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "marketplaceRegistrationToken" _list path;
    }
     : accept_marketplace_registration_input)
@@ -2369,9 +2400,11 @@ let oci_encryption_key_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vault_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "vaultId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "vaultId" _list path;
      kms_key_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kmsKeyId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "kmsKeyId" _list path;
    }
     : oci_encryption_key_configuration)
 
@@ -2401,7 +2434,8 @@ let list_odb_peering_connections_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_peering_connections =
-       value_for_key odb_peering_connection_list_of_yojson "odbPeeringConnections" _list path;
+       value_for_key_or ~default:[] odb_peering_connection_list_of_yojson "odbPeeringConnections"
+         _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2428,7 +2462,7 @@ let list_odb_peering_connections_input_of_yojson tree path =
 let list_odb_networks_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     odb_networks = value_for_key odb_network_list_of_yojson "odbNetworks" _list path;
+     odb_networks = value_for_key_or ~default:[] odb_network_list_of_yojson "odbNetworks" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2571,7 +2605,7 @@ let db_server_list_of_yojson tree path = list_of_yojson db_server_summary_of_yoj
 let list_db_servers_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_servers = value_for_key db_server_list_of_yojson "dbServers" _list path;
+     db_servers = value_for_key_or ~default:[] db_server_list_of_yojson "dbServers" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2591,7 +2625,8 @@ let list_db_servers_input_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : list_db_servers_input)
 
@@ -2715,7 +2750,7 @@ let db_node_list_of_yojson tree path = list_of_yojson db_node_summary_of_yojson 
 let list_db_nodes_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_nodes = value_for_key db_node_list_of_yojson "dbNodes" _list path;
+     db_nodes = value_for_key_or ~default:[] db_node_list_of_yojson "dbNodes" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2726,7 +2761,8 @@ let list_db_nodes_output_of_yojson tree path =
 let list_db_nodes_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -2997,7 +3033,8 @@ let cloud_vm_cluster_summary_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : cloud_vm_cluster_summary)
 
@@ -3007,7 +3044,8 @@ let cloud_vm_cluster_list_of_yojson tree path =
 let list_cloud_vm_clusters_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cloud_vm_clusters = value_for_key cloud_vm_cluster_list_of_yojson "cloudVmClusters" _list path;
+     cloud_vm_clusters =
+       value_for_key_or ~default:[] cloud_vm_cluster_list_of_yojson "cloudVmClusters" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -3197,7 +3235,8 @@ let cloud_exadata_infrastructure_summary_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : cloud_exadata_infrastructure_summary)
 
@@ -3208,8 +3247,8 @@ let list_cloud_exadata_infrastructures_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_exadata_infrastructures =
-       value_for_key cloud_exadata_infrastructure_list_of_yojson "cloudExadataInfrastructures" _list
-         path;
+       value_for_key_or ~default:[] cloud_exadata_infrastructure_list_of_yojson
+         "cloudExadataInfrastructures" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -3441,7 +3480,7 @@ let cloud_autonomous_vm_cluster_summary_of_yojson tree path =
             "cloudAutonomousVmClusterArn")
          _list path;
      cloud_autonomous_vm_cluster_id =
-       value_for_key resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
    }
     : cloud_autonomous_vm_cluster_summary)
 
@@ -3452,8 +3491,8 @@ let list_cloud_autonomous_vm_clusters_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_autonomous_vm_clusters =
-       value_for_key cloud_autonomous_vm_cluster_list_of_yojson "cloudAutonomousVmClusters" _list
-         path;
+       value_for_key_or ~default:[] cloud_autonomous_vm_cluster_list_of_yojson
+         "cloudAutonomousVmClusters" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -3542,8 +3581,8 @@ let list_autonomous_virtual_machines_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_virtual_machines =
-       value_for_key autonomous_virtual_machine_list_of_yojson "autonomousVirtualMachines" _list
-         path;
+       value_for_key_or ~default:[] autonomous_virtual_machine_list_of_yojson
+         "autonomousVirtualMachines" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -3555,7 +3594,7 @@ let list_autonomous_virtual_machines_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_autonomous_vm_cluster_id =
-       value_for_key resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4294,7 +4333,8 @@ let list_autonomous_databases_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_databases =
-       value_for_key autonomous_database_list_of_yojson "autonomousDatabases" _list path;
+       value_for_key_or ~default:[] autonomous_database_list_of_yojson "autonomousDatabases" _list
+         path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4341,7 +4381,8 @@ let list_autonomous_database_peers_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_peers =
-       value_for_key autonomous_database_peer_list_of_yojson "autonomousDatabasePeers" _list path;
+       value_for_key_or ~default:[] autonomous_database_peer_list_of_yojson
+         "autonomousDatabasePeers" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4353,7 +4394,7 @@ let list_autonomous_database_peers_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4369,7 +4410,8 @@ let list_autonomous_database_clones_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_clones =
-       value_for_key autonomous_database_list_of_yojson "autonomousDatabaseClones" _list path;
+       value_for_key_or ~default:[] autonomous_database_list_of_yojson "autonomousDatabaseClones"
+         _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4381,7 +4423,7 @@ let list_autonomous_database_clones_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4493,8 +4535,8 @@ let list_autonomous_database_backups_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_backups =
-       value_for_key autonomous_database_backup_list_of_yojson "autonomousDatabaseBackups" _list
-         path;
+       value_for_key_or ~default:[] autonomous_database_backup_list_of_yojson
+         "autonomousDatabaseBackups" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4511,7 +4553,8 @@ let list_autonomous_database_backups_input_of_yojson tree path =
        option_of_yojson
          (value_for_key autonomous_database_backup_status_of_yojson "status")
          _list path;
-     autonomous_database_id = value_for_key resource_id_of_yojson "autonomousDatabaseId" _list path;
+     autonomous_database_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "autonomousDatabaseId" _list path;
      next_token =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "nextToken")
@@ -4539,7 +4582,7 @@ let get_odb_peering_connection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_peering_connection_id =
-       value_for_key resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
    }
     : get_odb_peering_connection_input)
 
@@ -4550,7 +4593,10 @@ let get_odb_network_output_of_yojson tree path =
 
 let get_odb_network_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path }
+  ({
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+   }
     : get_odb_network_input)
 
 let db_server_of_yojson tree path =
@@ -4640,9 +4686,10 @@ let get_db_server_output_of_yojson tree path =
 let get_db_server_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_server_id = value_for_key resource_id_of_yojson "dbServerId" _list path;
+     db_server_id = value_for_key_or ~default:"" resource_id_of_yojson "dbServerId" _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : get_db_server_input)
 
@@ -4769,8 +4816,9 @@ let get_db_node_output_of_yojson tree path =
 let get_db_node_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     db_node_id = value_for_key resource_id_of_yojson "dbNodeId" _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     db_node_id = value_for_key_or ~default:"" resource_id_of_yojson "dbNodeId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : get_db_node_input)
 
@@ -4925,7 +4973,8 @@ let cloud_vm_cluster_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
-     cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path;
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
    }
     : cloud_vm_cluster)
 
@@ -4939,7 +4988,10 @@ let get_cloud_vm_cluster_output_of_yojson tree path =
 
 let get_cloud_vm_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path }
+  ({
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
+   }
     : get_cloud_vm_cluster_input)
 
 let cloud_autonomous_vm_cluster_resource_details_of_yojson tree path =
@@ -5014,7 +5066,8 @@ let get_cloud_exadata_infrastructure_unallocated_resources_input_of_yojson tree 
   ({
      db_servers = option_of_yojson (value_for_key string_list_of_yojson "dbServers") _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : get_cloud_exadata_infrastructure_unallocated_resources_input)
 
@@ -5182,7 +5235,8 @@ let cloud_exadata_infrastructure_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : cloud_exadata_infrastructure)
 
@@ -5200,7 +5254,8 @@ let get_cloud_exadata_infrastructure_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : get_cloud_exadata_infrastructure_input)
 
@@ -5414,7 +5469,7 @@ let cloud_autonomous_vm_cluster_of_yojson tree path =
             "cloudAutonomousVmClusterArn")
          _list path;
      cloud_autonomous_vm_cluster_id =
-       value_for_key resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
    }
     : cloud_autonomous_vm_cluster)
 
@@ -5432,7 +5487,7 @@ let get_cloud_autonomous_vm_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_autonomous_vm_cluster_id =
-       value_for_key resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
    }
     : get_cloud_autonomous_vm_cluster_input)
 
@@ -5465,8 +5520,9 @@ let get_autonomous_database_wallet_details_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_wallet_details =
-       value_for_key autonomous_database_wallet_details_of_yojson "autonomousDatabaseWalletDetails"
-         _list path;
+       value_for_key_or
+         ~default:({ time_rotated = None; status = None } : autonomous_database_wallet_details)
+         autonomous_database_wallet_details_of_yojson "autonomousDatabaseWalletDetails" _list path;
    }
     : get_autonomous_database_wallet_details_output)
 
@@ -5474,7 +5530,7 @@ let get_autonomous_database_wallet_details_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : get_autonomous_database_wallet_details_input)
 
@@ -5897,7 +5953,115 @@ let get_autonomous_database_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database =
-       value_for_key autonomous_database_of_yojson "autonomousDatabase" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              time_undeleted = None;
+              next_long_term_backup_time_stamp = None;
+              time_until_reconnect_clone_enabled = None;
+              time_disaster_recovery_role_changed = None;
+              time_reclamation_of_free_autonomous_database = None;
+              time_deletion_of_free_autonomous_database = None;
+              time_of_auto_refresh_start = None;
+              time_of_next_refresh = None;
+              time_of_last_refresh_point = None;
+              time_of_last_refresh = None;
+              time_of_last_failover = None;
+              time_of_last_switchover = None;
+              time_data_guard_role_changed = None;
+              time_local_data_guard_enabled = None;
+              time_maintenance_end = None;
+              time_maintenance_begin = None;
+              time_of_last_backup = None;
+              created_at = None;
+              encryption_summary = None;
+              resource_pool_summary = None;
+              total_backup_storage_size_in_g_bs = None;
+              is_backup_retention_locked = None;
+              long_term_backup_schedule = None;
+              backup_retention_period_in_days = None;
+              clone_table_space_list = None;
+              is_reconnect_clone_enabled = None;
+              auto_refresh_point_lag_in_seconds = None;
+              auto_refresh_frequency_in_seconds = None;
+              refreshable_status = None;
+              refreshable_mode = None;
+              is_refreshable_clone = None;
+              remote_disaster_recovery_configuration = None;
+              local_adg_auto_failover_max_data_loss_limit = None;
+              failed_data_recovery_in_seconds = None;
+              peer_db_ids = None;
+              role = None;
+              local_disaster_recovery_type = None;
+              is_remote_data_guard_enabled = None;
+              is_local_data_guard_enabled = None;
+              standby_allowlisted_ips_source = None;
+              standby_allowlisted_ips = None;
+              allowlisted_ips = None;
+              private_endpoint_label = None;
+              private_endpoint_ip = None;
+              private_endpoint = None;
+              odb_network_arn = None;
+              odb_network_id = None;
+              is_auto_scaling_for_storage_enabled = None;
+              in_memory_area_in_g_bs = None;
+              allocated_storage_size_in_t_bs = None;
+              actual_used_data_storage_size_in_t_bs = None;
+              used_data_storage_size_in_g_bs = None;
+              used_data_storage_size_in_t_bs = None;
+              data_storage_size_in_g_bs = None;
+              data_storage_size_in_t_bs = None;
+              is_auto_scaling_enabled = None;
+              provisionable_cpus = None;
+              memory_per_oracle_compute_unit_in_g_bs = None;
+              cpu_core_count = None;
+              compute_model = None;
+              compute_count = None;
+              resource_pool_leader_id = None;
+              scheduled_operations = None;
+              db_tools_details = None;
+              connection_urls = None;
+              maintenance_target_component = None;
+              availability_zone_id = None;
+              availability_zone = None;
+              operations_insights_status = None;
+              database_management_status = None;
+              data_safe_status = None;
+              local_standby_db = None;
+              standby_db = None;
+              apex_details = None;
+              customer_contacts = None;
+              sql_web_developer_url = None;
+              service_console_url = None;
+              connection_string_details = None;
+              byol_compute_count_limit = None;
+              available_upgrade_versions = None;
+              net_services_architecture = None;
+              autonomous_maintenance_schedule_type = None;
+              is_mtls_connection_required = None;
+              permission_level = None;
+              open_mode = None;
+              license_model = None;
+              database_edition = None;
+              ncharacter_set = None;
+              character_set = None;
+              db_workload = None;
+              db_version = None;
+              database_type = None;
+              status_reason = None;
+              status = None;
+              source_id = None;
+              db_name = None;
+              display_name = None;
+              oci_url = None;
+              ocid = None;
+              percent_progress = None;
+              oci_resource_anchor_name = None;
+              autonomous_database_arn = None;
+              autonomous_database_id = None;
+            }
+             : autonomous_database)
+         autonomous_database_of_yojson "autonomousDatabase" _list path;
    }
     : get_autonomous_database_output)
 
@@ -5905,7 +6069,7 @@ let get_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : get_autonomous_database_input)
 
@@ -5989,7 +6153,7 @@ let get_autonomous_database_backup_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_backup_id =
-       value_for_key resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
    }
     : get_autonomous_database_backup_input)
 
@@ -6011,7 +6175,7 @@ let failover_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : failover_autonomous_database_output)
@@ -6021,7 +6185,7 @@ let failover_autonomous_database_input_of_yojson tree path =
   ({
      peer_db_arn = option_of_yojson (value_for_key resource_arn_of_yojson "peerDbArn") _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : failover_autonomous_database_input)
 
@@ -6033,7 +6197,7 @@ let delete_odb_peering_connection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_peering_connection_id =
-       value_for_key resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbPeeringConnectionId" _list path;
    }
     : delete_odb_peering_connection_input)
 
@@ -6045,9 +6209,10 @@ let delete_odb_network_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delete_associated_resources =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
          "deleteAssociatedResources" _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
    }
     : delete_odb_network_input)
 
@@ -6057,7 +6222,10 @@ let delete_cloud_vm_cluster_output_of_yojson tree path =
 
 let delete_cloud_vm_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cloud_vm_cluster_id = value_for_key resource_id_of_yojson "cloudVmClusterId" _list path }
+  ({
+     cloud_vm_cluster_id =
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudVmClusterId" _list path;
+   }
     : delete_cloud_vm_cluster_input)
 
 let delete_cloud_exadata_infrastructure_output_of_yojson tree path =
@@ -6068,7 +6236,8 @@ let delete_cloud_exadata_infrastructure_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : delete_cloud_exadata_infrastructure_input)
 
@@ -6080,7 +6249,7 @@ let delete_cloud_autonomous_vm_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_autonomous_vm_cluster_id =
-       value_for_key resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "cloudAutonomousVmClusterId" _list path;
    }
     : delete_cloud_autonomous_vm_cluster_input)
 
@@ -6092,7 +6261,7 @@ let delete_autonomous_database_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : delete_autonomous_database_input)
 
@@ -6104,7 +6273,7 @@ let delete_autonomous_database_backup_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_backup_id =
-       value_for_key resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
+       value_for_key_or ~default:"" resource_id_of_yojson "autonomousDatabaseBackupId" _list path;
    }
     : delete_autonomous_database_backup_input)
 
@@ -6112,7 +6281,7 @@ let create_odb_peering_connection_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_peering_connection_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "odbPeeringConnectionId" _list path;
      status_reason =
        option_of_yojson
@@ -6142,8 +6311,10 @@ let create_odb_peering_connection_input_of_yojson tree path =
          _list path;
      display_name =
        option_of_yojson (value_for_key resource_display_name_of_yojson "displayName") _list path;
-     peer_network_id = value_for_key resource_id_or_arn_of_yojson "peerNetworkId" _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     peer_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "peerNetworkId" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
    }
     : create_odb_peering_connection_input)
 
@@ -6151,8 +6322,8 @@ let create_odb_network_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      odb_network_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "odbNetworkId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "odbNetworkId" _list path;
      status_reason =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
@@ -6198,8 +6369,8 @@ let create_odb_network_input_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "backupSubnetCidr")
          _list path;
      client_subnet_cidr =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "clientSubnetCidr"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "clientSubnetCidr" _list path;
      availability_zone_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
@@ -6209,7 +6380,8 @@ let create_odb_network_input_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "availabilityZone")
          _list path;
-     display_name = value_for_key resource_display_name_of_yojson "displayName" _list path;
+     display_name =
+       value_for_key_or ~default:"" resource_display_name_of_yojson "displayName" _list path;
    }
     : create_odb_network_input)
 
@@ -6217,8 +6389,8 @@ let create_cloud_vm_cluster_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_vm_cluster_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "cloudVmClusterId"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "cloudVmClusterId" _list path;
      status_reason =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "statusReason")
@@ -6284,18 +6456,21 @@ let create_cloud_vm_cluster_input_of_yojson tree path =
          (value_for_key data_collection_options_of_yojson "dataCollectionOptions")
          _list path;
      cluster_name = option_of_yojson (value_for_key cluster_name_of_yojson "clusterName") _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
-     ssh_public_keys = value_for_key string_list_of_yojson "sshPublicKeys" _list path;
-     hostname = value_for_key hostname_of_yojson "hostname" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     ssh_public_keys = value_for_key_or ~default:[] string_list_of_yojson "sshPublicKeys" _list path;
+     hostname = value_for_key_or ~default:"" hostname_of_yojson "hostname" _list path;
      gi_version =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "giVersion" _list
-         path;
-     display_name = value_for_key resource_display_name_of_yojson "displayName" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "giVersion" _list path;
+     display_name =
+       value_for_key_or ~default:"" resource_display_name_of_yojson "displayName" _list path;
      cpu_core_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "cpuCoreCount" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "cpuCoreCount" _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : create_cloud_vm_cluster_input)
 
@@ -6303,7 +6478,7 @@ let create_cloud_exadata_infrastructure_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_exadata_infrastructure_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "cloudExadataInfrastructureId" _list path;
      status_reason =
        option_of_yojson
@@ -6331,8 +6506,8 @@ let create_cloud_exadata_infrastructure_input_of_yojson tree path =
      client_token =
        option_of_yojson (value_for_key general_input_string_of_yojson "clientToken") _list path;
      storage_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "storageCount" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "storageCount" _list path;
      maintenance_window =
        option_of_yojson (value_for_key maintenance_window_of_yojson "maintenanceWindow") _list path;
      customer_contacts_to_send_to_oc_i =
@@ -6340,8 +6515,8 @@ let create_cloud_exadata_infrastructure_input_of_yojson tree path =
          (value_for_key customer_contacts_of_yojson "customerContactsToSendToOCI")
          _list path;
      compute_count =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "computeCount" _list
-         path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "computeCount" _list path;
      tags = option_of_yojson (value_for_key request_tag_map_of_yojson "tags") _list path;
      availability_zone_id =
        option_of_yojson
@@ -6352,8 +6527,9 @@ let create_cloud_exadata_infrastructure_input_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "availabilityZone")
          _list path;
-     shape = value_for_key general_input_string_of_yojson "shape" _list path;
-     display_name = value_for_key resource_display_name_of_yojson "displayName" _list path;
+     shape = value_for_key_or ~default:"" general_input_string_of_yojson "shape" _list path;
+     display_name =
+       value_for_key_or ~default:"" resource_display_name_of_yojson "displayName" _list path;
    }
     : create_cloud_exadata_infrastructure_input)
 
@@ -6361,7 +6537,7 @@ let create_cloud_autonomous_vm_cluster_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_autonomous_vm_cluster_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "cloudAutonomousVmClusterId" _list path;
      status_reason =
        option_of_yojson
@@ -6379,7 +6555,7 @@ let create_cloud_autonomous_vm_cluster_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_container_databases =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "totalContainerDatabases" _list path;
      time_zone =
        option_of_yojson
@@ -6397,7 +6573,7 @@ let create_cloud_autonomous_vm_cluster_input_of_yojson tree path =
             "scanListenerPortNonTls")
          _list path;
      memory_per_oracle_compute_unit_in_g_bs =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "memoryPerOracleComputeUnitInGBs" _list path;
      maintenance_window =
        option_of_yojson (value_for_key maintenance_window_of_yojson "maintenanceWindow") _list path;
@@ -6414,17 +6590,20 @@ let create_cloud_autonomous_vm_cluster_input_of_yojson tree path =
          _list path;
      db_servers = option_of_yojson (value_for_key string_list_of_yojson "dbServers") _list path;
      cpu_core_count_per_node =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "cpuCoreCountPerNode"
-         _list path;
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+         "cpuCoreCountPerNode" _list path;
      autonomous_data_storage_size_in_t_bs =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
          "autonomousDataStorageSizeInTBs" _list path;
      client_token =
        option_of_yojson (value_for_key general_input_string_of_yojson "clientToken") _list path;
-     display_name = value_for_key resource_display_name_of_yojson "displayName" _list path;
-     odb_network_id = value_for_key resource_id_or_arn_of_yojson "odbNetworkId" _list path;
+     display_name =
+       value_for_key_or ~default:"" resource_display_name_of_yojson "displayName" _list path;
+     odb_network_id =
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "odbNetworkId" _list path;
      cloud_exadata_infrastructure_id =
-       value_for_key resource_id_or_arn_of_yojson "cloudExadataInfrastructureId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "cloudExadataInfrastructureId"
+         _list path;
    }
     : create_cloud_autonomous_vm_cluster_input)
 
@@ -6434,8 +6613,8 @@ let create_autonomous_database_wallet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_wallet_file =
-       value_for_key autonomous_database_wallet_file_of_yojson "autonomousDatabaseWalletFile" _list
-         path;
+       value_for_key_or ~default:Stdlib.Bytes.empty autonomous_database_wallet_file_of_yojson
+         "autonomousDatabaseWalletFile" _list path;
    }
     : create_autonomous_database_wallet_output)
 
@@ -6444,10 +6623,10 @@ let create_autonomous_database_wallet_input_of_yojson tree path =
   ({
      client_token =
        option_of_yojson (value_for_key general_input_string_of_yojson "clientToken") _list path;
-     password = value_for_key sensitive_string_of_yojson "password" _list path;
+     password = value_for_key_or ~default:"" sensitive_string_of_yojson "password" _list path;
      wallet_type = option_of_yojson (value_for_key wallet_type_of_yojson "walletType") _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : create_autonomous_database_wallet_input)
 
@@ -6467,7 +6646,7 @@ let create_autonomous_database_output_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "displayName")
          _list path;
      autonomous_database_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseId" _list path;
    }
     : create_autonomous_database_output)
@@ -6623,7 +6802,7 @@ let create_autonomous_database_backup_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      autonomous_database_backup_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
          "autonomousDatabaseBackupId" _list path;
      status_reason =
        option_of_yojson
@@ -6651,6 +6830,6 @@ let create_autonomous_database_backup_input_of_yojson tree path =
      display_name =
        option_of_yojson (value_for_key resource_display_name_of_yojson "displayName") _list path;
      autonomous_database_id =
-       value_for_key resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
+       value_for_key_or ~default:"" resource_id_or_arn_of_yojson "autonomousDatabaseId" _list path;
    }
     : create_autonomous_database_backup_input)

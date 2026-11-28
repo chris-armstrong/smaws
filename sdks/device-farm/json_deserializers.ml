@@ -13,10 +13,10 @@ let non_empty_string_of_yojson = string_of_yojson
 let vpc_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vpc_id = value_for_key non_empty_string_of_yojson "vpcId" _list path;
-     subnet_ids = value_for_key vpc_subnet_ids_of_yojson "subnetIds" _list path;
+     vpc_id = value_for_key_or ~default:"" non_empty_string_of_yojson "vpcId" _list path;
+     subnet_ids = value_for_key_or ~default:[] vpc_subnet_ids_of_yojson "subnetIds" _list path;
      security_group_ids =
-       value_for_key vpc_security_group_ids_of_yojson "securityGroupIds" _list path;
+       value_for_key_or ~default:[] vpc_security_group_ids_of_yojson "securityGroupIds" _list path;
    }
     : vpc_config)
 
@@ -155,7 +155,7 @@ let update_vpce_configuration_request_of_yojson tree path =
        option_of_yojson
          (value_for_key vpce_configuration_name_of_yojson "vpceConfigurationName")
          _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_vpce_configuration_request)
 
@@ -192,7 +192,7 @@ let update_upload_request_of_yojson tree path =
      edit_content = option_of_yojson (value_for_key boolean__of_yojson "editContent") _list path;
      content_type = option_of_yojson (value_for_key content_type_of_yojson "contentType") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_upload_request)
 
@@ -209,9 +209,10 @@ let subnet_ids_of_yojson tree path = list_of_yojson non_empty_string_of_yojson t
 let test_grid_vpc_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vpc_id = value_for_key non_empty_string_of_yojson "vpcId" _list path;
-     subnet_ids = value_for_key subnet_ids_of_yojson "subnetIds" _list path;
-     security_group_ids = value_for_key security_group_ids_of_yojson "securityGroupIds" _list path;
+     vpc_id = value_for_key_or ~default:"" non_empty_string_of_yojson "vpcId" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_ids_of_yojson "subnetIds" _list path;
+     security_group_ids =
+       value_for_key_or ~default:[] security_group_ids_of_yojson "securityGroupIds" _list path;
    }
     : test_grid_vpc_config)
 
@@ -246,7 +247,7 @@ let update_test_grid_project_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key resource_name_of_yojson "name") _list path;
-     project_arn = value_for_key device_farm_arn_of_yojson "projectArn" _list path;
+     project_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "projectArn" _list path;
    }
     : update_test_grid_project_request)
 
@@ -262,8 +263,8 @@ let environment_variable_value_of_yojson = string_of_yojson
 let environment_variable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key environment_variable_value_of_yojson "value" _list path;
-     name = value_for_key environment_variable_name_of_yojson "name" _list path;
+     value = value_for_key_or ~default:"" environment_variable_value_of_yojson "value" _list path;
+     name = value_for_key_or ~default:"" environment_variable_name_of_yojson "name" _list path;
    }
     : environment_variable)
 
@@ -316,7 +317,7 @@ let update_project_request_of_yojson tree path =
          (value_for_key job_timeout_minutes_of_yojson "defaultJobTimeoutMinutes")
          _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_project_request)
 
@@ -336,9 +337,9 @@ let network_profile_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      downlink_loss_percent =
-       option_of_yojson (value_for_key percent_integer_of_yojson "downlinkLossPercent") _list path;
+       Some (value_for_key_or ~default:0 percent_integer_of_yojson "downlinkLossPercent" _list path);
      uplink_loss_percent =
-       option_of_yojson (value_for_key percent_integer_of_yojson "uplinkLossPercent") _list path;
+       Some (value_for_key_or ~default:0 percent_integer_of_yojson "uplinkLossPercent" _list path);
      downlink_jitter_ms =
        option_of_yojson (value_for_key long_of_yojson "downlinkJitterMs") _list path;
      uplink_jitter_ms = option_of_yojson (value_for_key long_of_yojson "uplinkJitterMs") _list path;
@@ -384,7 +385,7 @@ let update_network_profile_request_of_yojson tree path =
      type_ = option_of_yojson (value_for_key network_profile_type_of_yojson "type") _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_network_profile_request)
 
@@ -428,7 +429,7 @@ let update_instance_profile_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "packageCleanup") _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_instance_profile_request)
 
@@ -514,7 +515,7 @@ let update_device_pool_request_of_yojson tree path =
      rules = option_of_yojson (value_for_key rules_of_yojson "rules") _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_device_pool_request)
 
@@ -559,7 +560,7 @@ let update_device_instance_request_of_yojson tree path =
      labels = option_of_yojson (value_for_key instance_labels_of_yojson "labels") _list path;
      profile_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "profileArn") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : update_device_instance_request)
 
@@ -573,8 +574,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key device_farm_arn_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n = value_for_key_or ~default:"" device_farm_arn_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -912,8 +913,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -922,8 +923,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key device_farm_arn_of_yojson "ResourceARN" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_ar_n = value_for_key_or ~default:"" device_farm_arn_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -971,8 +972,8 @@ let device_proxy_port_of_yojson = int_of_yojson
 let device_proxy_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     port = value_for_key device_proxy_port_of_yojson "port" _list path;
-     host = value_for_key device_proxy_host_of_yojson "host" _list path;
+     port = value_for_key_or ~default:3128 device_proxy_port_of_yojson "port" _list path;
+     host = value_for_key_or ~default:"" device_proxy_host_of_yojson "host" _list path;
    }
     : device_proxy)
 
@@ -998,8 +999,8 @@ let radios_of_yojson tree path =
 let location_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     longitude = value_for_key double_of_yojson "longitude" _list path;
-     latitude = value_for_key double_of_yojson "latitude" _list path;
+     longitude = value_for_key_or ~default:0. double_of_yojson "longitude" _list path;
+     latitude = value_for_key_or ~default:0. double_of_yojson "latitude" _list path;
    }
     : location)
 
@@ -1045,7 +1046,7 @@ let device_filter_values_of_yojson tree path = list_of_yojson string__of_yojson 
 let device_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key device_filter_values_of_yojson "values" _list path;
+     values = value_for_key_or ~default:[] device_filter_values_of_yojson "values" _list path;
      operator = value_for_key rule_operator_of_yojson "operator" _list path;
      attribute = value_for_key device_filter_attribute_of_yojson "attribute" _list path;
    }
@@ -1132,7 +1133,8 @@ let stop_run_result_of_yojson tree path =
 
 let stop_run_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : stop_run_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : stop_run_request)
 
 let interaction_mode_of_yojson (tree : t) path =
   ((match tree with
@@ -1199,7 +1201,7 @@ let stop_remote_access_session_result_of_yojson tree path =
 
 let stop_remote_access_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : stop_remote_access_session_request)
 
 let job_of_yojson tree path =
@@ -1232,7 +1234,8 @@ let stop_job_result_of_yojson tree path =
 
 let stop_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : stop_job_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : stop_job_request)
 
 let filter_of_yojson = string_of_yojson
 
@@ -1256,8 +1259,8 @@ let schedule_run_result_of_yojson tree path =
 let device_selection_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max_devices = value_for_key integer_of_yojson "maxDevices" _list path;
-     filters = value_for_key device_filters_of_yojson "filters" _list path;
+     max_devices = value_for_key_or ~default:0 integer_of_yojson "maxDevices" _list path;
+     filters = value_for_key_or ~default:[] device_filters_of_yojson "filters" _list path;
    }
     : device_selection_configuration)
 
@@ -1343,7 +1346,8 @@ let schedule_run_request_of_yojson tree path =
      device_pool_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "devicePoolArn") _list path;
      app_arn = option_of_yojson (value_for_key amazon_resource_name_of_yojson "appArn") _list path;
-     project_arn = value_for_key amazon_resource_name_of_yojson "projectArn" _list path;
+     project_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;
    }
     : schedule_run_request)
 
@@ -1500,8 +1504,9 @@ let renew_offering_result_of_yojson tree path =
 let renew_offering_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     quantity = value_for_key integer_of_yojson "quantity" _list path;
-     offering_id = value_for_key offering_identifier_of_yojson "offeringId" _list path;
+     quantity = value_for_key_or ~default:0 integer_of_yojson "quantity" _list path;
+     offering_id =
+       value_for_key_or ~default:"" offering_identifier_of_yojson "offeringId" _list path;
    }
     : renew_offering_request)
 
@@ -1533,8 +1538,9 @@ let purchase_offering_request_of_yojson tree path =
        option_of_yojson
          (value_for_key offering_promotion_identifier_of_yojson "offeringPromotionId")
          _list path;
-     quantity = value_for_key integer_of_yojson "quantity" _list path;
-     offering_id = value_for_key offering_identifier_of_yojson "offeringId" _list path;
+     quantity = value_for_key_or ~default:0 integer_of_yojson "quantity" _list path;
+     offering_id =
+       value_for_key_or ~default:"" offering_identifier_of_yojson "offeringId" _list path;
    }
     : purchase_offering_request)
 
@@ -1593,7 +1599,7 @@ let list_uploads_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
      type_ = option_of_yojson (value_for_key upload_type_of_yojson "type") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_uploads_request)
 
@@ -1612,7 +1618,7 @@ let list_unique_problems_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_unique_problems_request)
 
@@ -1628,7 +1634,7 @@ let list_tests_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_tests_request)
 
@@ -1655,7 +1661,7 @@ let list_test_grid_sessions_request_of_yojson tree path =
        option_of_yojson (value_for_key date_time_of_yojson "creationTimeAfter") _list path;
      status =
        option_of_yojson (value_for_key test_grid_session_status_of_yojson "status") _list path;
-     project_arn = value_for_key device_farm_arn_of_yojson "projectArn" _list path;
+     project_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "projectArn" _list path;
    }
     : list_test_grid_sessions_request)
 
@@ -1677,7 +1683,7 @@ let list_test_grid_session_artifacts_request_of_yojson tree path =
        option_of_yojson
          (value_for_key test_grid_session_artifact_category_of_yojson "type")
          _list path;
-     session_arn = value_for_key device_farm_arn_of_yojson "sessionArn" _list path;
+     session_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "sessionArn" _list path;
    }
     : list_test_grid_session_artifacts_request)
 
@@ -1695,7 +1701,7 @@ let list_test_grid_session_actions_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
      max_result = option_of_yojson (value_for_key max_page_size_of_yojson "maxResult") _list path;
-     session_arn = value_for_key device_farm_arn_of_yojson "sessionArn" _list path;
+     session_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "sessionArn" _list path;
    }
     : list_test_grid_session_actions_request)
 
@@ -1723,7 +1729,9 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key device_farm_arn_of_yojson "ResourceARN" _list path }
+  ({
+     resource_ar_n = value_for_key_or ~default:"" device_farm_arn_of_yojson "ResourceARN" _list path;
+   }
     : list_tags_for_resource_request)
 
 let list_suites_result_of_yojson tree path =
@@ -1738,7 +1746,7 @@ let list_suites_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_suites_request)
 
@@ -1754,7 +1762,7 @@ let list_samples_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_samples_request)
 
@@ -1770,7 +1778,7 @@ let list_runs_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_runs_request)
 
@@ -1789,7 +1797,7 @@ let list_remote_access_sessions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_remote_access_sessions_request)
 
@@ -1874,7 +1882,7 @@ let list_network_profiles_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
      type_ = option_of_yojson (value_for_key network_profile_type_of_yojson "type") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_network_profiles_request)
 
@@ -1892,7 +1900,7 @@ let list_jobs_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_jobs_request)
 
@@ -1949,7 +1957,7 @@ let list_device_pools_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
      type_ = option_of_yojson (value_for_key device_pool_type_of_yojson "type") _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_device_pools_request)
 
@@ -2041,7 +2049,7 @@ let list_artifacts_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "nextToken") _list path;
      type_ = value_for_key artifact_category_of_yojson "type" _list path;
-     arn = value_for_key amazon_resource_name_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path;
    }
     : list_artifacts_request)
 
@@ -2053,9 +2061,10 @@ let install_to_remote_access_session_result_of_yojson tree path =
 let install_to_remote_access_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     app_arn = value_for_key amazon_resource_name_of_yojson "appArn" _list path;
+     app_arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "appArn" _list path;
      remote_access_session_arn =
-       value_for_key amazon_resource_name_of_yojson "remoteAccessSessionArn" _list path;
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "remoteAccessSessionArn" _list
+         path;
    }
     : install_to_remote_access_session_request)
 
@@ -2080,7 +2089,7 @@ let get_vpce_configuration_result_of_yojson tree path =
 
 let get_vpce_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_vpce_configuration_request)
 
 let get_upload_result_of_yojson tree path =
@@ -2090,7 +2099,8 @@ let get_upload_result_of_yojson tree path =
 
 let get_upload_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_upload_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_upload_request)
 
 let get_test_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2098,7 +2108,8 @@ let get_test_result_of_yojson tree path =
 
 let get_test_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_test_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_test_request)
 
 let get_test_grid_session_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2129,7 +2140,7 @@ let get_test_grid_project_result_of_yojson tree path =
 
 let get_test_grid_project_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ project_arn = value_for_key device_farm_arn_of_yojson "projectArn" _list path }
+  ({ project_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "projectArn" _list path }
     : get_test_grid_project_request)
 
 let get_suite_result_of_yojson tree path =
@@ -2139,7 +2150,8 @@ let get_suite_result_of_yojson tree path =
 
 let get_suite_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_suite_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_suite_request)
 
 let get_run_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2147,7 +2159,8 @@ let get_run_result_of_yojson tree path =
 
 let get_run_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_run_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_run_request)
 
 let get_remote_access_session_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2161,7 +2174,7 @@ let get_remote_access_session_result_of_yojson tree path =
 
 let get_remote_access_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_remote_access_session_request)
 
 let get_project_result_of_yojson tree path =
@@ -2171,7 +2184,8 @@ let get_project_result_of_yojson tree path =
 
 let get_project_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_project_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_project_request)
 
 let get_offering_status_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2200,7 +2214,7 @@ let get_network_profile_result_of_yojson tree path =
 
 let get_network_profile_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_network_profile_request)
 
 let get_job_result_of_yojson tree path =
@@ -2209,7 +2223,8 @@ let get_job_result_of_yojson tree path =
 
 let get_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_job_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_job_request)
 
 let get_instance_profile_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2221,7 +2236,7 @@ let get_instance_profile_result_of_yojson tree path =
 
 let get_instance_profile_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_instance_profile_request)
 
 let get_device_result_of_yojson tree path =
@@ -2231,7 +2246,8 @@ let get_device_result_of_yojson tree path =
 
 let get_device_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : get_device_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : get_device_request)
 
 let get_device_pool_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2240,7 +2256,7 @@ let get_device_pool_result_of_yojson tree path =
 
 let get_device_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_device_pool_request)
 
 let device_pool_compatibility_result_of_yojson tree path =
@@ -2284,7 +2300,8 @@ let get_device_pool_compatibility_request_of_yojson tree path =
      test = option_of_yojson (value_for_key schedule_run_test_of_yojson "test") _list path;
      test_type = option_of_yojson (value_for_key test_type_of_yojson "testType") _list path;
      app_arn = option_of_yojson (value_for_key amazon_resource_name_of_yojson "appArn") _list path;
-     device_pool_arn = value_for_key amazon_resource_name_of_yojson "devicePoolArn" _list path;
+     device_pool_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "devicePoolArn" _list path;
    }
     : get_device_pool_compatibility_request)
 
@@ -2298,7 +2315,7 @@ let get_device_instance_result_of_yojson tree path =
 
 let get_device_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : get_device_instance_request)
 
 let aws_account_number_of_yojson = string_of_yojson
@@ -2350,7 +2367,7 @@ let delete_vpce_configuration_result_of_yojson tree path =
 
 let delete_vpce_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : delete_vpce_configuration_request)
 
 let delete_upload_result_of_yojson tree path =
@@ -2359,7 +2376,8 @@ let delete_upload_result_of_yojson tree path =
 
 let delete_upload_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : delete_upload_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : delete_upload_request)
 
 let cannot_delete_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2372,7 +2390,7 @@ let delete_test_grid_project_result_of_yojson tree path =
 
 let delete_test_grid_project_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ project_arn = value_for_key device_farm_arn_of_yojson "projectArn" _list path }
+  ({ project_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "projectArn" _list path }
     : delete_test_grid_project_request)
 
 let delete_run_result_of_yojson tree path =
@@ -2381,7 +2399,8 @@ let delete_run_result_of_yojson tree path =
 
 let delete_run_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : delete_run_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : delete_run_request)
 
 let delete_remote_access_session_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2389,7 +2408,7 @@ let delete_remote_access_session_result_of_yojson tree path =
 
 let delete_remote_access_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : delete_remote_access_session_request)
 
 let delete_project_result_of_yojson tree path =
@@ -2398,7 +2417,8 @@ let delete_project_result_of_yojson tree path =
 
 let delete_project_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path } : delete_project_request)
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
+    : delete_project_request)
 
 let delete_network_profile_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2406,7 +2426,7 @@ let delete_network_profile_result_of_yojson tree path =
 
 let delete_network_profile_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : delete_network_profile_request)
 
 let delete_instance_profile_result_of_yojson tree path =
@@ -2415,7 +2435,7 @@ let delete_instance_profile_result_of_yojson tree path =
 
 let delete_instance_profile_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : delete_instance_profile_request)
 
 let delete_device_pool_result_of_yojson tree path =
@@ -2424,7 +2444,7 @@ let delete_device_pool_result_of_yojson tree path =
 
 let delete_device_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key amazon_resource_name_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "arn" _list path }
     : delete_device_pool_request)
 
 let create_vpce_configuration_result_of_yojson tree path =
@@ -2442,10 +2462,13 @@ let create_vpce_configuration_request_of_yojson tree path =
        option_of_yojson
          (value_for_key vpce_configuration_description_of_yojson "vpceConfigurationDescription")
          _list path;
-     service_dns_name = value_for_key service_dns_name_of_yojson "serviceDnsName" _list path;
-     vpce_service_name = value_for_key vpce_service_name_of_yojson "vpceServiceName" _list path;
+     service_dns_name =
+       value_for_key_or ~default:"" service_dns_name_of_yojson "serviceDnsName" _list path;
+     vpce_service_name =
+       value_for_key_or ~default:"" vpce_service_name_of_yojson "vpceServiceName" _list path;
      vpce_configuration_name =
-       value_for_key vpce_configuration_name_of_yojson "vpceConfigurationName" _list path;
+       value_for_key_or ~default:"" vpce_configuration_name_of_yojson "vpceConfigurationName" _list
+         path;
    }
     : create_vpce_configuration_request)
 
@@ -2459,8 +2482,9 @@ let create_upload_request_of_yojson tree path =
   ({
      content_type = option_of_yojson (value_for_key content_type_of_yojson "contentType") _list path;
      type_ = value_for_key upload_type_of_yojson "type" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     project_arn = value_for_key amazon_resource_name_of_yojson "projectArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     project_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;
    }
     : create_upload_request)
 
@@ -2476,8 +2500,9 @@ let create_test_grid_url_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      expires_in_seconds =
-       value_for_key test_grid_url_expires_in_seconds_input_of_yojson "expiresInSeconds" _list path;
-     project_arn = value_for_key device_farm_arn_of_yojson "projectArn" _list path;
+       value_for_key_or ~default:0 test_grid_url_expires_in_seconds_input_of_yojson
+         "expiresInSeconds" _list path;
+     project_arn = value_for_key_or ~default:"" device_farm_arn_of_yojson "projectArn" _list path;
    }
     : create_test_grid_url_request)
 
@@ -2496,7 +2521,7 @@ let create_test_grid_project_request_of_yojson tree path =
        option_of_yojson (value_for_key test_grid_vpc_config_of_yojson "vpcConfig") _list path;
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "description") _list path;
-     name = value_for_key resource_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
    }
     : create_test_grid_project_request)
 
@@ -2543,8 +2568,9 @@ let create_remote_access_session_request_of_yojson tree path =
      instance_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "instanceArn") _list path;
      app_arn = option_of_yojson (value_for_key amazon_resource_name_of_yojson "appArn") _list path;
-     device_arn = value_for_key amazon_resource_name_of_yojson "deviceArn" _list path;
-     project_arn = value_for_key amazon_resource_name_of_yojson "projectArn" _list path;
+     device_arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "deviceArn" _list path;
+     project_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;
    }
     : create_remote_access_session_request)
 
@@ -2569,7 +2595,7 @@ let create_project_request_of_yojson tree path =
        option_of_yojson
          (value_for_key job_timeout_minutes_of_yojson "defaultJobTimeoutMinutes")
          _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : create_project_request)
 
@@ -2600,8 +2626,9 @@ let create_network_profile_request_of_yojson tree path =
        option_of_yojson (value_for_key long_of_yojson "uplinkBandwidthBits") _list path;
      type_ = option_of_yojson (value_for_key network_profile_type_of_yojson "type") _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     project_arn = value_for_key amazon_resource_name_of_yojson "projectArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     project_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;
    }
     : create_network_profile_request)
 
@@ -2625,7 +2652,7 @@ let create_instance_profile_request_of_yojson tree path =
      package_cleanup =
        option_of_yojson (value_for_key boolean__of_yojson "packageCleanup") _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : create_instance_profile_request)
 
@@ -2638,9 +2665,10 @@ let create_device_pool_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_devices = option_of_yojson (value_for_key integer_of_yojson "maxDevices") _list path;
-     rules = value_for_key rules_of_yojson "rules" _list path;
+     rules = value_for_key_or ~default:[] rules_of_yojson "rules" _list path;
      description = option_of_yojson (value_for_key message_of_yojson "description") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     project_arn = value_for_key amazon_resource_name_of_yojson "projectArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     project_arn =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "projectArn" _list path;
    }
     : create_device_pool_request)

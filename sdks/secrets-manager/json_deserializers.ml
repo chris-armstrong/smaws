@@ -51,7 +51,8 @@ let validate_resource_policy_response_of_yojson tree path =
          (value_for_key validation_errors_type_of_yojson "ValidationErrors")
          _list path;
      policy_validation_passed =
-       option_of_yojson (value_for_key boolean_type_of_yojson "PolicyValidationPassed") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_type_of_yojson "PolicyValidationPassed" _list path);
    }
     : validate_resource_policy_response)
 
@@ -62,7 +63,8 @@ let validate_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_policy =
-       value_for_key non_empty_resource_policy_type_of_yojson "ResourcePolicy" _list path;
+       value_for_key_or ~default:"" non_empty_resource_policy_type_of_yojson "ResourcePolicy" _list
+         path;
      secret_id = option_of_yojson (value_for_key secret_id_type_of_yojson "SecretId") _list path;
    }
     : validate_resource_policy_request)
@@ -97,8 +99,9 @@ let update_secret_version_stage_request_of_yojson tree path =
        option_of_yojson
          (value_for_key secret_version_id_type_of_yojson "RemoveFromVersionId")
          _list path;
-     version_stage = value_for_key secret_version_stage_type_of_yojson "VersionStage" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     version_stage =
+       value_for_key_or ~default:"" secret_version_stage_type_of_yojson "VersionStage" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : update_secret_version_stage_request)
 
@@ -154,7 +157,7 @@ let update_secret_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_type_of_yojson "ClientRequestToken")
          _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : update_secret_request)
 
@@ -164,8 +167,8 @@ let tag_key_list_type_of_yojson tree path = list_of_yojson tag_key_type_of_yojso
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_type_of_yojson "TagKeys" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_type_of_yojson "TagKeys" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : untag_resource_request)
 
@@ -184,8 +187,8 @@ let tag_list_type_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_type_of_yojson "Tags" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     tags = value_for_key_or ~default:[] tag_list_type_of_yojson "Tags" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : tag_resource_request)
 
@@ -196,7 +199,7 @@ let stop_replication_to_replica_response_of_yojson tree path =
 
 let stop_replication_to_replica_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : stop_replication_to_replica_request)
 
 let rotate_secret_response_of_yojson tree path =
@@ -275,7 +278,7 @@ let rotate_secret_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_type_of_yojson "ClientRequestToken")
          _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : rotate_secret_request)
 
@@ -289,7 +292,7 @@ let restore_secret_response_of_yojson tree path =
 
 let restore_secret_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : restore_secret_request)
 
 let region_type_of_yojson = string_of_yojson
@@ -355,8 +358,9 @@ let replicate_secret_to_regions_request_of_yojson tree path =
          (value_for_key boolean_type_of_yojson "ForceOverwriteReplicaSecret")
          _list path;
      add_replica_regions =
-       value_for_key add_replica_region_list_type_of_yojson "AddReplicaRegions" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+       value_for_key_or ~default:[] add_replica_region_list_type_of_yojson "AddReplicaRegions" _list
+         path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : replicate_secret_to_regions_request)
 
@@ -378,8 +382,9 @@ let remove_regions_from_replication_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      remove_replica_regions =
-       value_for_key remove_replica_region_list_type_of_yojson "RemoveReplicaRegions" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+       value_for_key_or ~default:[] remove_replica_region_list_type_of_yojson "RemoveReplicaRegions"
+         _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : remove_regions_from_replication_request)
 
@@ -419,7 +424,7 @@ let put_secret_value_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_type_of_yojson "ClientRequestToken")
          _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : put_secret_value_request)
 
@@ -442,8 +447,9 @@ let put_resource_policy_request_of_yojson tree path =
      block_public_policy =
        option_of_yojson (value_for_key boolean_type_of_yojson "BlockPublicPolicy") _list path;
      resource_policy =
-       value_for_key non_empty_resource_policy_type_of_yojson "ResourcePolicy" _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+       value_for_key_or ~default:"" non_empty_resource_policy_type_of_yojson "ResourcePolicy" _list
+         path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : put_resource_policy_request)
 
@@ -501,7 +507,7 @@ let list_secret_version_ids_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_type_of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key max_results_type_of_yojson "MaxResults") _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : list_secret_version_ids_request)
 
@@ -680,7 +686,7 @@ let get_secret_value_request_of_yojson tree path =
          _list path;
      version_id =
        option_of_yojson (value_for_key secret_version_id_type_of_yojson "VersionId") _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : get_secret_value_request)
 
@@ -698,7 +704,7 @@ let get_resource_policy_response_of_yojson tree path =
 
 let get_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : get_resource_policy_request)
 
 let random_password_type_of_yojson = string_of_yojson
@@ -816,7 +822,7 @@ let describe_secret_response_of_yojson tree path =
 
 let describe_secret_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : describe_secret_request)
 
 let deletion_date_type_of_yojson = timestamp_epoch_seconds_of_yojson
@@ -844,7 +850,7 @@ let delete_secret_request_of_yojson tree path =
        option_of_yojson
          (value_for_key recovery_window_in_days_type_of_yojson "RecoveryWindowInDays")
          _list path;
-     secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path;
+     secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path;
    }
     : delete_secret_request)
 
@@ -858,7 +864,7 @@ let delete_resource_policy_response_of_yojson tree path =
 
 let delete_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : delete_resource_policy_request)
 
 let create_secret_response_of_yojson tree path =
@@ -899,7 +905,7 @@ let create_secret_request_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_type_of_yojson "ClientRequestToken")
          _list path;
-     name = value_for_key name_type_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" name_type_of_yojson "Name" _list path;
    }
     : create_secret_request)
 
@@ -915,7 +921,7 @@ let cancel_rotate_secret_response_of_yojson tree path =
 
 let cancel_rotate_secret_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ secret_id = value_for_key secret_id_type_of_yojson "SecretId" _list path }
+  ({ secret_id = value_for_key_or ~default:"" secret_id_type_of_yojson "SecretId" _list path }
     : cancel_rotate_secret_request)
 
 let secret_value_entry_of_yojson tree path =

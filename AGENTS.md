@@ -77,7 +77,7 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 | Protocol | Generation | Runtime impl | Covers |
 |----------|-----------|--------------|--------|
-| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. Passes smithy `aws.protocoltests.json10` suite, except skipped `@default` population, required-member error correction and `awsQueryCompatible` tests |
+| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. Passes smithy `aws.protocoltests.json10` suite, except two skipped tests that expect unset members to be sent with their `@default` (smaws omits them by design) and `awsQueryCompatible`. Absent response members get their `@default` and missing `@required` members are error-corrected (`codegen/Defaults.ml`) |
 | AwsJson 1.1 | Done | same | All modelled services using AwsJson 1.0/1.1 are generated (168 total). Passes smithy `aws.protocoltests.json` suite. Pending: request compression |
 | AwsQuery | Done (core) | `smaws_lib/protocols_impl/AwsQuery.ml` | All modelled services using this protocol are generated (CloudFormation, IAM, SNS, …). Passes smithy `aws.protocoltests.query` suite. Pending: idempotency-token auto-fill, request compression |
 | restJson 1 | Not started | — | ~224 services |

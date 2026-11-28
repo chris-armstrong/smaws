@@ -26,8 +26,9 @@ let service_setting_value_of_yojson = string_of_yojson
 let update_service_setting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     setting_value = value_for_key service_setting_value_of_yojson "SettingValue" _list path;
-     setting_id = value_for_key service_setting_id_of_yojson "SettingId" _list path;
+     setting_value =
+       value_for_key_or ~default:"" service_setting_value_of_yojson "SettingValue" _list path;
+     setting_id = value_for_key_or ~default:"" service_setting_id_of_yojson "SettingId" _list path;
    }
     : update_service_setting_request)
 
@@ -77,8 +78,8 @@ let resource_data_sync_aws_organizations_source_of_yojson tree path =
          (value_for_key resource_data_sync_organizational_unit_list_of_yojson "OrganizationalUnits")
          _list path;
      organization_source_type =
-       value_for_key resource_data_sync_organization_source_type_of_yojson "OrganizationSourceType"
-         _list path;
+       value_for_key_or ~default:"" resource_data_sync_organization_source_type_of_yojson
+         "OrganizationSourceType" _list path;
    }
     : resource_data_sync_aws_organizations_source)
 
@@ -94,31 +95,45 @@ let resource_data_sync_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      enable_all_ops_data_sources =
-       option_of_yojson
-         (value_for_key resource_data_sync_enable_all_ops_data_sources_of_yojson
-            "EnableAllOpsDataSources")
-         _list path;
+       Some
+         (value_for_key_or ~default:false resource_data_sync_enable_all_ops_data_sources_of_yojson
+            "EnableAllOpsDataSources" _list path);
      include_future_regions =
-       option_of_yojson
-         (value_for_key resource_data_sync_include_future_regions_of_yojson "IncludeFutureRegions")
-         _list path;
+       Some
+         (value_for_key_or ~default:false resource_data_sync_include_future_regions_of_yojson
+            "IncludeFutureRegions" _list path);
      source_regions =
-       value_for_key resource_data_sync_source_region_list_of_yojson "SourceRegions" _list path;
+       value_for_key_or ~default:[] resource_data_sync_source_region_list_of_yojson "SourceRegions"
+         _list path;
      aws_organizations_source =
        option_of_yojson
          (value_for_key resource_data_sync_aws_organizations_source_of_yojson
             "AwsOrganizationsSource")
          _list path;
-     source_type = value_for_key resource_data_sync_source_type_of_yojson "SourceType" _list path;
+     source_type =
+       value_for_key_or ~default:"" resource_data_sync_source_type_of_yojson "SourceType" _list path;
    }
     : resource_data_sync_source)
 
 let update_resource_data_sync_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sync_source = value_for_key resource_data_sync_source_of_yojson "SyncSource" _list path;
-     sync_type = value_for_key resource_data_sync_type_of_yojson "SyncType" _list path;
-     sync_name = value_for_key resource_data_sync_name_of_yojson "SyncName" _list path;
+     sync_source =
+       value_for_key_or
+         ~default:
+           ({
+              enable_all_ops_data_sources = Some false;
+              include_future_regions = Some false;
+              source_regions = [];
+              aws_organizations_source = None;
+              source_type = "";
+            }
+             : resource_data_sync_source)
+         resource_data_sync_source_of_yojson "SyncSource" _list path;
+     sync_type =
+       value_for_key_or ~default:"" resource_data_sync_type_of_yojson "SyncType" _list path;
+     sync_name =
+       value_for_key_or ~default:"" resource_data_sync_name_of_yojson "SyncName" _list path;
    }
     : update_resource_data_sync_request)
 
@@ -202,7 +217,7 @@ let patch_filter_value_list_of_yojson tree path =
 let patch_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key patch_filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] patch_filter_value_list_of_yojson "Values" _list path;
      key = value_for_key patch_filter_key_of_yojson "Key" _list path;
    }
     : patch_filter)
@@ -211,7 +226,10 @@ let patch_filter_list_of_yojson tree path = list_of_yojson patch_filter_of_yojso
 
 let patch_filter_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ patch_filters = value_for_key patch_filter_list_of_yojson "PatchFilters" _list path }
+  ({
+     patch_filters =
+       value_for_key_or ~default:[] patch_filter_list_of_yojson "PatchFilters" _list path;
+   }
     : patch_filter_group)
 
 let patch_compliance_level_of_yojson (tree : t) path =
@@ -247,7 +265,10 @@ let patch_rule_of_yojson tree path =
        option_of_yojson
          (value_for_key patch_compliance_level_of_yojson "ComplianceLevel")
          _list path;
-     patch_filter_group = value_for_key patch_filter_group_of_yojson "PatchFilterGroup" _list path;
+     patch_filter_group =
+       value_for_key_or
+         ~default:({ patch_filters = [] } : patch_filter_group)
+         patch_filter_group_of_yojson "PatchFilterGroup" _list path;
    }
     : patch_rule)
 
@@ -255,7 +276,7 @@ let patch_rule_list_of_yojson tree path = list_of_yojson patch_rule_of_yojson tr
 
 let patch_rule_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ patch_rules = value_for_key patch_rule_list_of_yojson "PatchRules" _list path }
+  ({ patch_rules = value_for_key_or ~default:[] patch_rule_list_of_yojson "PatchRules" _list path }
     : patch_rule_group)
 
 let patch_id_of_yojson = string_of_yojson
@@ -283,9 +304,11 @@ let patch_source_configuration_of_yojson = string_of_yojson
 let patch_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration = value_for_key patch_source_configuration_of_yojson "Configuration" _list path;
-     products = value_for_key patch_source_product_list_of_yojson "Products" _list path;
-     name = value_for_key patch_source_name_of_yojson "Name" _list path;
+     configuration =
+       value_for_key_or ~default:"" patch_source_configuration_of_yojson "Configuration" _list path;
+     products =
+       value_for_key_or ~default:[] patch_source_product_list_of_yojson "Products" _list path;
+     name = value_for_key_or ~default:"" patch_source_name_of_yojson "Name" _list path;
    }
     : patch_source)
 
@@ -368,7 +391,7 @@ let update_patch_baseline_request_of_yojson tree path =
      global_filters =
        option_of_yojson (value_for_key patch_filter_group_of_yojson "GlobalFilters") _list path;
      name = option_of_yojson (value_for_key baseline_name_of_yojson "Name") _list path;
-     baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path;
+     baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path;
    }
     : update_patch_baseline_request)
 
@@ -411,7 +434,8 @@ let update_ops_metadata_request_of_yojson tree path =
          _list path;
      metadata_to_update =
        option_of_yojson (value_for_key metadata_map_of_yojson "MetadataToUpdate") _list path;
-     ops_metadata_arn = value_for_key ops_metadata_arn_of_yojson "OpsMetadataArn" _list path;
+     ops_metadata_arn =
+       value_for_key_or ~default:"" ops_metadata_arn_of_yojson "OpsMetadataArn" _list path;
    }
     : update_ops_metadata_request)
 
@@ -479,7 +503,8 @@ let ops_item_priority_of_yojson = int_of_yojson
 
 let related_ops_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ops_item_id = value_for_key string__of_yojson "OpsItemId" _list path } : related_ops_item)
+  ({ ops_item_id = value_for_key_or ~default:"" string__of_yojson "OpsItemId" _list path }
+    : related_ops_item)
 
 let related_ops_items_of_yojson tree path = list_of_yojson related_ops_item_of_yojson tree path
 
@@ -531,7 +556,7 @@ let update_ops_item_request_of_yojson tree path =
      severity = option_of_yojson (value_for_key ops_item_severity_of_yojson "Severity") _list path;
      category = option_of_yojson (value_for_key ops_item_category_of_yojson "Category") _list path;
      title = option_of_yojson (value_for_key ops_item_title_of_yojson "Title") _list path;
-     ops_item_id = value_for_key ops_item_id_of_yojson "OpsItemId" _list path;
+     ops_item_id = value_for_key_or ~default:"" ops_item_id_of_yojson "OpsItemId" _list path;
      status = option_of_yojson (value_for_key ops_item_status_of_yojson "Status") _list path;
      related_ops_items =
        option_of_yojson (value_for_key related_ops_items_of_yojson "RelatedOpsItems") _list path;
@@ -564,7 +589,7 @@ let ops_item_limit_exceeded_exception_of_yojson tree path =
   ({
      message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
      limit_type = option_of_yojson (value_for_key string__of_yojson "LimitType") _list path;
-     limit = option_of_yojson (value_for_key integer_of_yojson "Limit") _list path;
+     limit = Some (value_for_key_or ~default:0 integer_of_yojson "Limit" _list path);
      resource_types =
        option_of_yojson
          (value_for_key ops_item_parameter_names_list_of_yojson "ResourceTypes")
@@ -611,8 +636,9 @@ let iam_role_of_yojson = string_of_yojson
 let update_managed_instance_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     iam_role = value_for_key iam_role_of_yojson "IamRole" _list path;
-     instance_id = value_for_key managed_instance_id_of_yojson "InstanceId" _list path;
+     iam_role = value_for_key_or ~default:"" iam_role_of_yojson "IamRole" _list path;
+     instance_id =
+       value_for_key_or ~default:"" managed_instance_id_of_yojson "InstanceId" _list path;
    }
     : update_managed_instance_role_request)
 
@@ -667,9 +693,9 @@ let cloud_watch_output_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cloud_watch_output_enabled =
-       option_of_yojson
-         (value_for_key cloud_watch_output_enabled_of_yojson "CloudWatchOutputEnabled")
-         _list path;
+       Some
+         (value_for_key_or ~default:false cloud_watch_output_enabled_of_yojson
+            "CloudWatchOutputEnabled" _list path);
      cloud_watch_log_group_name =
        option_of_yojson
          (value_for_key cloud_watch_log_group_name_of_yojson "CloudWatchLogGroupName")
@@ -861,10 +887,11 @@ let s3_region_of_yojson = string_of_yojson
 let logging_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     s3_region = value_for_key s3_region_of_yojson "S3Region" _list path;
+     s3_region = value_for_key_or ~default:"" s3_region_of_yojson "S3Region" _list path;
      s3_key_prefix =
        option_of_yojson (value_for_key s3_key_prefix_of_yojson "S3KeyPrefix") _list path;
-     s3_bucket_name = value_for_key s3_bucket_name_of_yojson "S3BucketName" _list path;
+     s3_bucket_name =
+       value_for_key_or ~default:"" s3_bucket_name_of_yojson "S3BucketName" _list path;
    }
     : logging_info)
 
@@ -886,16 +913,16 @@ let alarm_name_of_yojson = string_of_yojson
 
 let alarm_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key alarm_name_of_yojson "Name" _list path } : alarm)
+  ({ name = value_for_key_or ~default:"" alarm_name_of_yojson "Name" _list path } : alarm)
 
 let alarm_list_of_yojson tree path = list_of_yojson alarm_of_yojson tree path
 
 let alarm_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     alarms = value_for_key alarm_list_of_yojson "Alarms" _list path;
+     alarms = value_for_key_or ~default:[] alarm_list_of_yojson "Alarms" _list path;
      ignore_poll_alarm_failure =
-       option_of_yojson (value_for_key boolean__of_yojson "IgnorePollAlarmFailure") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IgnorePollAlarmFailure" _list path);
    }
     : alarm_configuration)
 
@@ -920,9 +947,9 @@ let update_maintenance_window_task_result_of_yojson tree path =
      max_concurrency =
        option_of_yojson (value_for_key max_concurrency_of_yojson "MaxConcurrency") _list path;
      priority =
-       option_of_yojson
-         (value_for_key maintenance_window_task_priority_of_yojson "Priority")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 maintenance_window_task_priority_of_yojson "Priority" _list
+            path);
      task_invocation_parameters =
        option_of_yojson
          (value_for_key maintenance_window_task_invocation_parameters_of_yojson
@@ -985,8 +1012,9 @@ let update_maintenance_window_task_request_of_yojson tree path =
      task_arn =
        option_of_yojson (value_for_key maintenance_window_task_arn_of_yojson "TaskArn") _list path;
      targets = option_of_yojson (value_for_key targets_of_yojson "Targets") _list path;
-     window_task_id = value_for_key maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_task_id =
+       value_for_key_or ~default:"" maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : update_maintenance_window_task_request)
 
@@ -1026,8 +1054,9 @@ let update_maintenance_window_target_request_of_yojson tree path =
        option_of_yojson (value_for_key owner_information_of_yojson "OwnerInformation") _list path;
      targets = option_of_yojson (value_for_key targets_of_yojson "Targets") _list path;
      window_target_id =
-       value_for_key maintenance_window_target_id_of_yojson "WindowTargetId" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+       value_for_key_or ~default:"" maintenance_window_target_id_of_yojson "WindowTargetId" _list
+         path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : update_maintenance_window_target_request)
 
@@ -1044,14 +1073,14 @@ let update_maintenance_window_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      enabled =
-       option_of_yojson (value_for_key maintenance_window_enabled_of_yojson "Enabled") _list path;
+       Some
+         (value_for_key_or ~default:false maintenance_window_enabled_of_yojson "Enabled" _list path);
      allow_unassociated_targets =
-       option_of_yojson
-         (value_for_key maintenance_window_allow_unassociated_targets_of_yojson
-            "AllowUnassociatedTargets")
-         _list path;
+       Some
+         (value_for_key_or ~default:false maintenance_window_allow_unassociated_targets_of_yojson
+            "AllowUnassociatedTargets" _list path);
      cutoff =
-       option_of_yojson (value_for_key maintenance_window_cutoff_of_yojson "Cutoff") _list path;
+       Some (value_for_key_or ~default:0 maintenance_window_cutoff_of_yojson "Cutoff" _list path);
      duration =
        option_of_yojson
          (value_for_key maintenance_window_duration_hours_of_yojson "Duration")
@@ -1124,7 +1153,7 @@ let update_maintenance_window_request_of_yojson tree path =
          (value_for_key maintenance_window_description_of_yojson "Description")
          _list path;
      name = option_of_yojson (value_for_key maintenance_window_name_of_yojson "Name") _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : update_maintenance_window_request)
 
@@ -1237,8 +1266,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -1262,7 +1291,7 @@ let document_requires_of_yojson tree path =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
      require_type = option_of_yojson (value_for_key require_type_of_yojson "RequireType") _list path;
      version = option_of_yojson (value_for_key document_version_of_yojson "Version") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : document_requires)
 
@@ -1418,10 +1447,10 @@ let update_document_request_of_yojson tree path =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
      display_name =
        option_of_yojson (value_for_key document_display_name_of_yojson "DisplayName") _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
      attachments =
        option_of_yojson (value_for_key attachments_source_list_of_yojson "Attachments") _list path;
-     content = value_for_key document_content_of_yojson "Content" _list path;
+     content = value_for_key_or ~default:"" document_content_of_yojson "Content" _list path;
    }
     : update_document_request)
 
@@ -1480,7 +1509,7 @@ let update_document_metadata_request_of_yojson tree path =
      document_reviews = value_for_key document_reviews_of_yojson "DocumentReviews" _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : update_document_metadata_request)
 
@@ -1527,8 +1556,9 @@ let document_version_number_of_yojson = string_of_yojson
 let update_document_default_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     document_version = value_for_key document_version_number_of_yojson "DocumentVersion" _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     document_version =
+       value_for_key_or ~default:"" document_version_number_of_yojson "DocumentVersion" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : update_document_default_version_request)
 
@@ -1584,9 +1614,12 @@ let association_status_of_yojson tree path =
   ({
      additional_info =
        option_of_yojson (value_for_key status_additional_info_of_yojson "AdditionalInfo") _list path;
-     message = value_for_key status_message_of_yojson "Message" _list path;
+     message = value_for_key_or ~default:"" status_message_of_yojson "Message" _list path;
      name = value_for_key association_status_name_of_yojson "Name" _list path;
-     date = value_for_key date_time_of_yojson "Date" _list path;
+     date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "Date" _list path;
    }
     : association_status)
 
@@ -1684,9 +1717,9 @@ let target_location_of_yojson tree path =
      exclude_accounts =
        option_of_yojson (value_for_key exclude_accounts_of_yojson "ExcludeAccounts") _list path;
      include_child_organization_units =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "IncludeChildOrganizationUnits")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "IncludeChildOrganizationUnits" _list
+            path);
      target_location_alarm_configuration =
        option_of_yojson
          (value_for_key alarm_configuration_of_yojson "TargetLocationAlarmConfiguration")
@@ -1729,7 +1762,7 @@ let alarm_state_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      state = value_for_key external_alarm_state_of_yojson "State" _list path;
-     name = value_for_key alarm_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" alarm_name_of_yojson "Name" _list path;
    }
     : alarm_state_information)
 
@@ -1765,9 +1798,9 @@ let association_description_of_yojson tree path =
          (value_for_key calendar_name_or_arn_list_of_yojson "CalendarNames")
          _list path;
      apply_only_at_cron_interval =
-       option_of_yojson
-         (value_for_key apply_only_at_cron_interval_of_yojson "ApplyOnlyAtCronInterval")
-         _list path;
+       Some
+         (value_for_key_or ~default:false apply_only_at_cron_interval_of_yojson
+            "ApplyOnlyAtCronInterval" _list path);
      sync_compliance =
        option_of_yojson
          (value_for_key association_sync_compliance_of_yojson "SyncCompliance")
@@ -1832,8 +1865,8 @@ let update_association_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      association_status = value_for_key association_status_of_yojson "AssociationStatus" _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : update_association_status_request)
 
@@ -1916,7 +1949,8 @@ let update_association_request_of_yojson tree path =
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
      parameters = option_of_yojson (value_for_key parameters_of_yojson "Parameters") _list path;
-     association_id = value_for_key association_id_of_yojson "AssociationId" _list path;
+     association_id =
+       value_for_key_or ~default:"" association_id_of_yojson "AssociationId" _list path;
    }
     : update_association_request)
 
@@ -2024,9 +2058,10 @@ let ps_parameter_version_of_yojson = long_of_yojson
 let unlabel_parameter_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     labels = value_for_key parameter_label_list_of_yojson "Labels" _list path;
-     parameter_version = value_for_key ps_parameter_version_of_yojson "ParameterVersion" _list path;
-     name = value_for_key ps_parameter_name_of_yojson "Name" _list path;
+     labels = value_for_key_or ~default:[] parameter_label_list_of_yojson "Labels" _list path;
+     parameter_version =
+       value_for_key_or ~default:0L ps_parameter_version_of_yojson "ParameterVersion" _list path;
+     name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path;
    }
     : unlabel_parameter_version_request)
 
@@ -2060,7 +2095,7 @@ let throttling_exception_of_yojson tree path =
   ({
      service_code = option_of_yojson (value_for_key string__of_yojson "ServiceCode") _list path;
      quota_code = option_of_yojson (value_for_key string__of_yojson "QuotaCode") _list path;
-     message = value_for_key string__of_yojson "Message" _list path;
+     message = value_for_key_or ~default:"" string__of_yojson "Message" _list path;
    }
     : throttling_exception)
 
@@ -2073,14 +2108,14 @@ let terminate_session_response_of_yojson tree path =
 
 let terminate_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ session_id = value_for_key session_id_of_yojson "SessionId" _list path }
+  ({ session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path }
     : terminate_session_request)
 
 let target_preview_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_type = option_of_yojson (value_for_key string__of_yojson "TargetType") _list path;
-     count = option_of_yojson (value_for_key integer_of_yojson "Count") _list path;
+     count = Some (value_for_key_or ~default:0 integer_of_yojson "Count" _list path);
    }
     : target_preview)
 
@@ -2131,7 +2166,8 @@ let stop_automation_execution_request_of_yojson tree path =
   ({
      type_ = option_of_yojson (value_for_key stop_type_of_yojson "Type") _list path;
      automation_execution_id =
-       value_for_key automation_execution_id_of_yojson "AutomationExecutionId" _list path;
+       value_for_key_or ~default:"" automation_execution_id_of_yojson "AutomationExecutionId" _list
+         path;
    }
     : stop_automation_execution_request)
 
@@ -2287,7 +2323,8 @@ let step_execution_filter_key_of_yojson (tree : t) path =
 let step_execution_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key step_execution_filter_value_list_of_yojson "Values" _list path;
+     values =
+       value_for_key_or ~default:[] step_execution_filter_value_list_of_yojson "Values" _list path;
      key = value_for_key step_execution_filter_key_of_yojson "Key" _list path;
    }
     : step_execution_filter)
@@ -2327,7 +2364,7 @@ let start_session_request_of_yojson tree path =
      reason = option_of_yojson (value_for_key session_reason_of_yojson "Reason") _list path;
      document_name =
        option_of_yojson (value_for_key document_ar_n_of_yojson "DocumentName") _list path;
-     target = value_for_key session_target_of_yojson "Target" _list path;
+     target = value_for_key_or ~default:"" session_target_of_yojson "Target" _list path;
    }
     : start_session_request)
 
@@ -2377,7 +2414,7 @@ let start_execution_preview_request_of_yojson tree path =
        option_of_yojson (value_for_key execution_inputs_of_yojson "ExecutionInputs") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     document_name = value_for_key document_name_of_yojson "DocumentName" _list path;
+     document_name = value_for_key_or ~default:"" document_name_of_yojson "DocumentName" _list path;
    }
     : start_execution_preview_request)
 
@@ -2412,7 +2449,7 @@ let runbook_of_yojson tree path =
        option_of_yojson (value_for_key automation_parameter_map_of_yojson "Parameters") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     document_name = value_for_key document_ar_n_of_yojson "DocumentName" _list path;
+     document_name = value_for_key_or ~default:"" document_ar_n_of_yojson "DocumentName" _list path;
    }
     : runbook)
 
@@ -2427,7 +2464,7 @@ let start_change_request_execution_request_of_yojson tree path =
      scheduled_end_time =
        option_of_yojson (value_for_key date_time_of_yojson "ScheduledEndTime") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     runbooks = value_for_key runbooks_of_yojson "Runbooks" _list path;
+     runbooks = value_for_key_or ~default:[] runbooks_of_yojson "Runbooks" _list path;
      auto_approve = option_of_yojson (value_for_key boolean__of_yojson "AutoApprove") _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_token_of_yojson "ClientToken") _list path;
@@ -2437,7 +2474,7 @@ let start_change_request_execution_request_of_yojson tree path =
        option_of_yojson (value_for_key automation_parameter_map_of_yojson "Parameters") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     document_name = value_for_key document_ar_n_of_yojson "DocumentName" _list path;
+     document_name = value_for_key_or ~default:"" document_ar_n_of_yojson "DocumentName" _list path;
      scheduled_time =
        option_of_yojson (value_for_key date_time_of_yojson "ScheduledTime") _list path;
    }
@@ -2527,7 +2564,7 @@ let start_automation_execution_request_of_yojson tree path =
        option_of_yojson (value_for_key automation_parameter_map_of_yojson "Parameters") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     document_name = value_for_key document_ar_n_of_yojson "DocumentName" _list path;
+     document_name = value_for_key_or ~default:"" document_ar_n_of_yojson "DocumentName" _list path;
    }
     : start_automation_execution_request)
 
@@ -2539,7 +2576,10 @@ let association_id_list_of_yojson tree path = list_of_yojson association_id_of_y
 
 let start_associations_once_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ association_ids = value_for_key association_id_list_of_yojson "AssociationIds" _list path }
+  ({
+     association_ids =
+       value_for_key_or ~default:[] association_id_list_of_yojson "AssociationIds" _list path;
+   }
     : start_associations_once_request)
 
 let invalid_association_of_yojson tree path =
@@ -2561,19 +2601,19 @@ let start_access_request_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     targets = value_for_key targets_of_yojson "Targets" _list path;
-     reason = value_for_key string1to256_of_yojson "Reason" _list path;
+     targets = value_for_key_or ~default:[] targets_of_yojson "Targets" _list path;
+     reason = value_for_key_or ~default:"" string1to256_of_yojson "Reason" _list path;
    }
     : start_access_request_request)
 
 let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     service_code = value_for_key string__of_yojson "ServiceCode" _list path;
-     quota_code = value_for_key string__of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" string__of_yojson "ServiceCode" _list path;
+     quota_code = value_for_key_or ~default:"" string__of_yojson "QuotaCode" _list path;
      resource_type = option_of_yojson (value_for_key string__of_yojson "ResourceType") _list path;
      resource_id = option_of_yojson (value_for_key string__of_yojson "ResourceId") _list path;
-     message = value_for_key string__of_yojson "Message" _list path;
+     message = value_for_key_or ~default:"" string__of_yojson "Message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -2584,7 +2624,8 @@ let resource_not_found_exception_of_yojson tree path =
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "Message" _list path } : access_denied_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "Message" _list path }
+    : access_denied_exception)
 
 let standard_output_content_of_yojson = string_of_yojson
 let standard_error_content_of_yojson = string_of_yojson
@@ -2623,23 +2664,23 @@ let severity_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unspecified_count =
-       option_of_yojson
-         (value_for_key compliance_summary_count_of_yojson "UnspecifiedCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "UnspecifiedCount" _list
+            path);
      informational_count =
-       option_of_yojson
-         (value_for_key compliance_summary_count_of_yojson "InformationalCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "InformationalCount" _list
+            path);
      low_count =
-       option_of_yojson (value_for_key compliance_summary_count_of_yojson "LowCount") _list path;
+       Some (value_for_key_or ~default:0 compliance_summary_count_of_yojson "LowCount" _list path);
      medium_count =
-       option_of_yojson (value_for_key compliance_summary_count_of_yojson "MediumCount") _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "MediumCount" _list path);
      high_count =
-       option_of_yojson (value_for_key compliance_summary_count_of_yojson "HighCount") _list path;
+       Some (value_for_key_or ~default:0 compliance_summary_count_of_yojson "HighCount" _list path);
      critical_count =
-       option_of_yojson
-         (value_for_key compliance_summary_count_of_yojson "CriticalCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "CriticalCount" _list path);
    }
     : severity_summary)
 
@@ -2741,7 +2782,7 @@ let session_filter_key_of_yojson (tree : t) path =
 let session_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key session_filter_value_of_yojson "value" _list path;
+     value = value_for_key_or ~default:"" session_filter_value_of_yojson "value" _list path;
      key = value_for_key session_filter_key_of_yojson "key" _list path;
    }
     : session_filter)
@@ -2808,13 +2849,14 @@ let command_of_yojson tree path =
          _list path;
      service_role = option_of_yojson (value_for_key service_role_of_yojson "ServiceRole") _list path;
      delivery_timed_out_count =
-       option_of_yojson
-         (value_for_key delivery_timed_out_count_of_yojson "DeliveryTimedOutCount")
-         _list path;
-     error_count = option_of_yojson (value_for_key error_count_of_yojson "ErrorCount") _list path;
+       Some
+         (value_for_key_or ~default:0 delivery_timed_out_count_of_yojson "DeliveryTimedOutCount"
+            _list path);
+     error_count = Some (value_for_key_or ~default:0 error_count_of_yojson "ErrorCount" _list path);
      completed_count =
-       option_of_yojson (value_for_key completed_count_of_yojson "CompletedCount") _list path;
-     target_count = option_of_yojson (value_for_key target_count_of_yojson "TargetCount") _list path;
+       Some (value_for_key_or ~default:0 completed_count_of_yojson "CompletedCount" _list path);
+     target_count =
+       Some (value_for_key_or ~default:0 target_count_of_yojson "TargetCount" _list path);
      max_errors = option_of_yojson (value_for_key max_errors_of_yojson "MaxErrors") _list path;
      max_concurrency =
        option_of_yojson (value_for_key max_concurrency_of_yojson "MaxConcurrency") _list path;
@@ -2884,7 +2926,7 @@ let send_command_request_of_yojson tree path =
        option_of_yojson (value_for_key document_hash_of_yojson "DocumentHash") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     document_name = value_for_key document_ar_n_of_yojson "DocumentName" _list path;
+     document_name = value_for_key_or ~default:"" document_ar_n_of_yojson "DocumentName" _list path;
      targets = option_of_yojson (value_for_key targets_of_yojson "Targets") _list path;
      instance_ids =
        option_of_yojson (value_for_key instance_id_list_of_yojson "InstanceIds") _list path;
@@ -2920,7 +2962,8 @@ let send_automation_signal_request_of_yojson tree path =
        option_of_yojson (value_for_key automation_parameter_map_of_yojson "Payload") _list path;
      signal_type = value_for_key signal_type_of_yojson "SignalType" _list path;
      automation_execution_id =
-       value_for_key automation_execution_id_of_yojson "AutomationExecutionId" _list path;
+       value_for_key_or ~default:"" automation_execution_id_of_yojson "AutomationExecutionId" _list
+         path;
    }
     : send_automation_signal_request)
 
@@ -2966,12 +3009,15 @@ let resume_session_response_of_yojson tree path =
 
 let resume_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ session_id = value_for_key session_id_of_yojson "SessionId" _list path }
+  ({ session_id = value_for_key_or ~default:"" session_id_of_yojson "SessionId" _list path }
     : resume_session_request)
 
 let result_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path }
+  ({
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
+   }
     : result_attribute)
 
 let result_attribute_list_of_yojson tree path = list_of_yojson result_attribute_of_yojson tree path
@@ -3018,7 +3064,7 @@ let resource_policy_limit_exceeded_exception_of_yojson tree path =
   ({
      message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
      limit_type = option_of_yojson (value_for_key string__of_yojson "LimitType") _list path;
-     limit = option_of_yojson (value_for_key integer_of_yojson "Limit") _list path;
+     limit = Some (value_for_key_or ~default:0 integer_of_yojson "Limit" _list path);
    }
     : resource_policy_limit_exceeded_exception)
 
@@ -3055,15 +3101,14 @@ let resource_data_sync_source_with_state_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      enable_all_ops_data_sources =
-       option_of_yojson
-         (value_for_key resource_data_sync_enable_all_ops_data_sources_of_yojson
-            "EnableAllOpsDataSources")
-         _list path;
+       Some
+         (value_for_key_or ~default:false resource_data_sync_enable_all_ops_data_sources_of_yojson
+            "EnableAllOpsDataSources" _list path);
      state = option_of_yojson (value_for_key resource_data_sync_state_of_yojson "State") _list path;
      include_future_regions =
-       option_of_yojson
-         (value_for_key resource_data_sync_include_future_regions_of_yojson "IncludeFutureRegions")
-         _list path;
+       Some
+         (value_for_key_or ~default:false resource_data_sync_include_future_regions_of_yojson
+            "IncludeFutureRegions" _list path);
      source_regions =
        option_of_yojson
          (value_for_key resource_data_sync_source_region_list_of_yojson "SourceRegions")
@@ -3119,11 +3164,14 @@ let resource_data_sync_s3_destination_of_yojson tree path =
        option_of_yojson
          (value_for_key resource_data_sync_awskms_key_ar_n_of_yojson "AWSKMSKeyARN")
          _list path;
-     region = value_for_key resource_data_sync_s3_region_of_yojson "Region" _list path;
+     region =
+       value_for_key_or ~default:"" resource_data_sync_s3_region_of_yojson "Region" _list path;
      sync_format = value_for_key resource_data_sync_s3_format_of_yojson "SyncFormat" _list path;
      prefix =
        option_of_yojson (value_for_key resource_data_sync_s3_prefix_of_yojson "Prefix") _list path;
-     bucket_name = value_for_key resource_data_sync_s3_bucket_name_of_yojson "BucketName" _list path;
+     bucket_name =
+       value_for_key_or ~default:"" resource_data_sync_s3_bucket_name_of_yojson "BucketName" _list
+         path;
    }
     : resource_data_sync_s3_destination)
 
@@ -3243,7 +3291,10 @@ let compliance_execution_summary_of_yojson tree path =
          _list path;
      execution_id =
        option_of_yojson (value_for_key compliance_execution_id_of_yojson "ExecutionId") _list path;
-     execution_time = value_for_key date_time_of_yojson "ExecutionTime" _list path;
+     execution_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "ExecutionTime" _list path;
    }
     : compliance_execution_summary)
 
@@ -3253,9 +3304,8 @@ let compliant_summary_of_yojson tree path =
      severity_summary =
        option_of_yojson (value_for_key severity_summary_of_yojson "SeveritySummary") _list path;
      compliant_count =
-       option_of_yojson
-         (value_for_key compliance_summary_count_of_yojson "CompliantCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "CompliantCount" _list path);
    }
     : compliant_summary)
 
@@ -3265,9 +3315,9 @@ let non_compliant_summary_of_yojson tree path =
      severity_summary =
        option_of_yojson (value_for_key severity_summary_of_yojson "SeveritySummary") _list path;
      non_compliant_count =
-       option_of_yojson
-         (value_for_key compliance_summary_count_of_yojson "NonCompliantCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 compliance_summary_count_of_yojson "NonCompliantCount" _list
+            path);
    }
     : non_compliant_summary)
 
@@ -3304,7 +3354,7 @@ let resource_arn_string_of_yojson = string_of_yojson
 let resolved_targets_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean__of_yojson "Truncated") _list path;
+     truncated = Some (value_for_key_or ~default:false boolean__of_yojson "Truncated" _list path);
      parameter_values =
        option_of_yojson (value_for_key target_parameter_list_of_yojson "ParameterValues") _list path;
    }
@@ -3320,7 +3370,7 @@ let reset_service_setting_result_of_yojson tree path =
 
 let reset_service_setting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ setting_id = value_for_key service_setting_id_of_yojson "SettingId" _list path }
+  ({ setting_id = value_for_key_or ~default:"" service_setting_id_of_yojson "SettingId" _list path }
     : reset_service_setting_request)
 
 let remove_tags_from_resource_result_of_yojson tree path =
@@ -3332,8 +3382,8 @@ let key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let remove_tags_from_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key key_list_of_yojson "TagKeys" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tag_keys = value_for_key_or ~default:[] key_list_of_yojson "TagKeys" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
      resource_type = value_for_key resource_type_for_tagging_of_yojson "ResourceType" _list path;
    }
     : remove_tags_from_resource_request)
@@ -3354,8 +3404,8 @@ let registration_metadata_key_of_yojson = string_of_yojson
 let registration_metadata_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key registration_metadata_value_of_yojson "Value" _list path;
-     key = value_for_key registration_metadata_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" registration_metadata_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" registration_metadata_key_of_yojson "Key" _list path;
    }
     : registration_metadata_item)
 
@@ -3425,9 +3475,10 @@ let register_task_with_maintenance_window_request_of_yojson tree path =
      task_type = value_for_key maintenance_window_task_type_of_yojson "TaskType" _list path;
      service_role_arn =
        option_of_yojson (value_for_key service_role_of_yojson "ServiceRoleArn") _list path;
-     task_arn = value_for_key maintenance_window_task_arn_of_yojson "TaskArn" _list path;
+     task_arn =
+       value_for_key_or ~default:"" maintenance_window_task_arn_of_yojson "TaskArn" _list path;
      targets = option_of_yojson (value_for_key targets_of_yojson "Targets") _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : register_task_with_maintenance_window_request)
 
@@ -3467,10 +3518,10 @@ let register_target_with_maintenance_window_request_of_yojson tree path =
      name = option_of_yojson (value_for_key maintenance_window_name_of_yojson "Name") _list path;
      owner_information =
        option_of_yojson (value_for_key owner_information_of_yojson "OwnerInformation") _list path;
-     targets = value_for_key targets_of_yojson "Targets" _list path;
+     targets = value_for_key_or ~default:[] targets_of_yojson "Targets" _list path;
      resource_type =
        value_for_key maintenance_window_resource_type_of_yojson "ResourceType" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : register_target_with_maintenance_window_request)
 
@@ -3487,8 +3538,8 @@ let register_patch_baseline_for_patch_group_result_of_yojson tree path =
 let register_patch_baseline_for_patch_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path;
-     baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path;
+     patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path;
+     baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path;
    }
     : register_patch_baseline_for_patch_group_request)
 
@@ -3504,7 +3555,7 @@ let register_default_patch_baseline_result_of_yojson tree path =
 
 let register_default_patch_baseline_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path }
+  ({ baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path }
     : register_default_patch_baseline_request)
 
 let region_list_of_yojson tree path = list_of_yojson region_of_yojson tree path
@@ -3536,8 +3587,9 @@ let put_resource_policy_request_of_yojson tree path =
   ({
      policy_hash = option_of_yojson (value_for_key policy_hash_of_yojson "PolicyHash") _list path;
      policy_id = option_of_yojson (value_for_key policy_id_of_yojson "PolicyId") _list path;
-     policy = value_for_key policy_of_yojson "Policy" _list path;
-     resource_arn = value_for_key resource_arn_string_of_yojson "ResourceArn" _list path;
+     policy = value_for_key_or ~default:"" policy_of_yojson "Policy" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" resource_arn_string_of_yojson "ResourceArn" _list path;
    }
     : put_resource_policy_request)
 
@@ -3560,7 +3612,8 @@ let put_parameter_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tier = option_of_yojson (value_for_key parameter_tier_of_yojson "Tier") _list path;
-     version = option_of_yojson (value_for_key ps_parameter_version_of_yojson "Version") _list path;
+     version =
+       Some (value_for_key_or ~default:0L ps_parameter_version_of_yojson "Version" _list path);
    }
     : put_parameter_result)
 
@@ -3595,10 +3648,10 @@ let put_parameter_request_of_yojson tree path =
      overwrite = option_of_yojson (value_for_key boolean__of_yojson "Overwrite") _list path;
      key_id = option_of_yojson (value_for_key parameter_key_id_of_yojson "KeyId") _list path;
      type_ = option_of_yojson (value_for_key parameter_type_of_yojson "Type") _list path;
-     value = value_for_key ps_parameter_value_of_yojson "Value" _list path;
+     value = value_for_key_or ~default:"" ps_parameter_value_of_yojson "Value" _list path;
      description =
        option_of_yojson (value_for_key parameter_description_of_yojson "Description") _list path;
-     name = value_for_key ps_parameter_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path;
    }
     : put_parameter_request)
 
@@ -3699,10 +3752,13 @@ let inventory_item_of_yojson tree path =
        option_of_yojson
          (value_for_key inventory_item_content_hash_of_yojson "ContentHash")
          _list path;
-     capture_time = value_for_key inventory_item_capture_time_of_yojson "CaptureTime" _list path;
+     capture_time =
+       value_for_key_or ~default:"" inventory_item_capture_time_of_yojson "CaptureTime" _list path;
      schema_version =
-       value_for_key inventory_item_schema_version_of_yojson "SchemaVersion" _list path;
-     type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path;
+       value_for_key_or ~default:"" inventory_item_schema_version_of_yojson "SchemaVersion" _list
+         path;
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
    }
     : inventory_item)
 
@@ -3711,8 +3767,8 @@ let inventory_item_list_of_yojson tree path = list_of_yojson inventory_item_of_y
 let put_inventory_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     items = value_for_key inventory_item_list_of_yojson "Items" _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     items = value_for_key_or ~default:[] inventory_item_list_of_yojson "Items" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : put_inventory_request)
 
@@ -3804,12 +3860,23 @@ let put_compliance_items_request_of_yojson tree path =
        option_of_yojson
          (value_for_key compliance_item_content_hash_of_yojson "ItemContentHash")
          _list path;
-     items = value_for_key compliance_item_entry_list_of_yojson "Items" _list path;
+     items = value_for_key_or ~default:[] compliance_item_entry_list_of_yojson "Items" _list path;
      execution_summary =
-       value_for_key compliance_execution_summary_of_yojson "ExecutionSummary" _list path;
-     compliance_type = value_for_key compliance_type_name_of_yojson "ComplianceType" _list path;
-     resource_type = value_for_key compliance_resource_type_of_yojson "ResourceType" _list path;
-     resource_id = value_for_key compliance_resource_id_of_yojson "ResourceId" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              execution_type = None;
+              execution_id = None;
+              execution_time = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+            }
+             : compliance_execution_summary)
+         compliance_execution_summary_of_yojson "ExecutionSummary" _list path;
+     compliance_type =
+       value_for_key_or ~default:"" compliance_type_name_of_yojson "ComplianceType" _list path;
+     resource_type =
+       value_for_key_or ~default:"" compliance_resource_type_of_yojson "ResourceType" _list path;
+     resource_id =
+       value_for_key_or ~default:"" compliance_resource_id_of_yojson "ResourceId" _list path;
    }
     : put_compliance_items_request)
 
@@ -3821,12 +3888,13 @@ let compliance_type_count_limit_exceeded_exception_of_yojson tree path =
 let progress_counters_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     timed_out_steps = option_of_yojson (value_for_key integer_of_yojson "TimedOutSteps") _list path;
+     timed_out_steps =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TimedOutSteps" _list path);
      cancelled_steps =
-       option_of_yojson (value_for_key integer_of_yojson "CancelledSteps") _list path;
-     failed_steps = option_of_yojson (value_for_key integer_of_yojson "FailedSteps") _list path;
-     success_steps = option_of_yojson (value_for_key integer_of_yojson "SuccessSteps") _list path;
-     total_steps = option_of_yojson (value_for_key integer_of_yojson "TotalSteps") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "CancelledSteps" _list path);
+     failed_steps = Some (value_for_key_or ~default:0 integer_of_yojson "FailedSteps" _list path);
+     success_steps = Some (value_for_key_or ~default:0 integer_of_yojson "SuccessSteps" _list path);
+     total_steps = Some (value_for_key_or ~default:0 integer_of_yojson "TotalSteps" _list path);
    }
     : progress_counters)
 
@@ -3977,7 +4045,7 @@ let patch_of_yojson tree path =
      arch = option_of_yojson (value_for_key patch_arch_of_yojson "Arch") _list path;
      release = option_of_yojson (value_for_key patch_release_of_yojson "Release") _list path;
      version = option_of_yojson (value_for_key patch_version_of_yojson "Version") _list path;
-     epoch = option_of_yojson (value_for_key patch_epoch_of_yojson "Epoch") _list path;
+     epoch = Some (value_for_key_or ~default:0 patch_epoch_of_yojson "Epoch" _list path);
      name = option_of_yojson (value_for_key patch_name_of_yojson "Name") _list path;
      cve_ids = option_of_yojson (value_for_key patch_cve_id_list_of_yojson "CVEIds") _list path;
      bugzilla_ids =
@@ -4017,7 +4085,8 @@ let patch_baseline_identity_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      default_baseline =
-       option_of_yojson (value_for_key default_baseline_of_yojson "DefaultBaseline") _list path;
+       Some
+         (value_for_key_or ~default:false default_baseline_of_yojson "DefaultBaseline" _list path);
      baseline_description =
        option_of_yojson
          (value_for_key baseline_description_of_yojson "BaselineDescription")
@@ -4071,12 +4140,16 @@ let patch_compliance_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cve_ids = option_of_yojson (value_for_key patch_cve_ids_of_yojson "CVEIds") _list path;
-     installed_time = value_for_key date_time_of_yojson "InstalledTime" _list path;
+     installed_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "InstalledTime" _list path;
      state = value_for_key patch_compliance_data_state_of_yojson "State" _list path;
-     severity = value_for_key patch_severity_of_yojson "Severity" _list path;
-     classification = value_for_key patch_classification_of_yojson "Classification" _list path;
-     kb_id = value_for_key patch_kb_number_of_yojson "KBId" _list path;
-     title = value_for_key patch_title_of_yojson "Title" _list path;
+     severity = value_for_key_or ~default:"" patch_severity_of_yojson "Severity" _list path;
+     classification =
+       value_for_key_or ~default:"" patch_classification_of_yojson "Classification" _list path;
+     kb_id = value_for_key_or ~default:"" patch_kb_number_of_yojson "KBId" _list path;
+     title = value_for_key_or ~default:"" patch_title_of_yojson "Title" _list path;
    }
     : patch_compliance_data)
 
@@ -4107,7 +4180,8 @@ let parameters_filter_key_of_yojson (tree : t) path =
 let parameters_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key parameters_filter_value_list_of_yojson "Values" _list path;
+     values =
+       value_for_key_or ~default:[] parameters_filter_value_list_of_yojson "Values" _list path;
      key = value_for_key parameters_filter_key_of_yojson "Key" _list path;
    }
     : parameters_filter)
@@ -4137,7 +4211,7 @@ let parameter_string_filter_of_yojson tree path =
          _list path;
      option_ =
        option_of_yojson (value_for_key parameter_string_query_option_of_yojson "Option") _list path;
-     key = value_for_key parameter_string_filter_key_of_yojson "Key" _list path;
+     key = value_for_key_or ~default:"" parameter_string_filter_key_of_yojson "Key" _list path;
    }
     : parameter_string_filter)
 
@@ -4166,7 +4240,8 @@ let parameter_metadata_of_yojson tree path =
      policies =
        option_of_yojson (value_for_key parameter_policy_list_of_yojson "Policies") _list path;
      tier = option_of_yojson (value_for_key parameter_tier_of_yojson "Tier") _list path;
-     version = option_of_yojson (value_for_key ps_parameter_version_of_yojson "Version") _list path;
+     version =
+       Some (value_for_key_or ~default:0L ps_parameter_version_of_yojson "Version" _list path);
      allowed_pattern =
        option_of_yojson (value_for_key allowed_pattern_of_yojson "AllowedPattern") _list path;
      description =
@@ -4198,7 +4273,8 @@ let parameter_of_yojson tree path =
      source_result = option_of_yojson (value_for_key string__of_yojson "SourceResult") _list path;
      selector =
        option_of_yojson (value_for_key ps_parameter_selector_of_yojson "Selector") _list path;
-     version = option_of_yojson (value_for_key ps_parameter_version_of_yojson "Version") _list path;
+     version =
+       Some (value_for_key_or ~default:0L ps_parameter_version_of_yojson "Version" _list path);
      value = option_of_yojson (value_for_key ps_parameter_value_of_yojson "Value") _list path;
      type_ = option_of_yojson (value_for_key parameter_type_of_yojson "Type") _list path;
      name = option_of_yojson (value_for_key ps_parameter_name_of_yojson "Name") _list path;
@@ -4216,7 +4292,8 @@ let parameter_history_of_yojson tree path =
        option_of_yojson (value_for_key parameter_policy_list_of_yojson "Policies") _list path;
      tier = option_of_yojson (value_for_key parameter_tier_of_yojson "Tier") _list path;
      labels = option_of_yojson (value_for_key parameter_label_list_of_yojson "Labels") _list path;
-     version = option_of_yojson (value_for_key ps_parameter_version_of_yojson "Version") _list path;
+     version =
+       Some (value_for_key_or ~default:0L ps_parameter_version_of_yojson "Version" _list path);
      allowed_pattern =
        option_of_yojson (value_for_key allowed_pattern_of_yojson "AllowedPattern") _list path;
      value = option_of_yojson (value_for_key ps_parameter_value_of_yojson "Value") _list path;
@@ -4252,7 +4329,7 @@ let ops_data_type_name_of_yojson = string_of_yojson
 
 let ops_result_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ type_name = value_for_key ops_data_type_name_of_yojson "TypeName" _list path }
+  ({ type_name = value_for_key_or ~default:"" ops_data_type_name_of_yojson "TypeName" _list path }
     : ops_result_attribute)
 
 let ops_result_attribute_list_of_yojson tree path =
@@ -4292,8 +4369,9 @@ let ops_metadata_filter_key_of_yojson = string_of_yojson
 let ops_metadata_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key ops_metadata_filter_value_list_of_yojson "Values" _list path;
-     key = value_for_key ops_metadata_filter_key_of_yojson "Key" _list path;
+     values =
+       value_for_key_or ~default:[] ops_metadata_filter_value_list_of_yojson "Values" _list path;
+     key = value_for_key_or ~default:"" ops_metadata_filter_key_of_yojson "Key" _list path;
    }
     : ops_metadata_filter)
 
@@ -4373,7 +4451,9 @@ let ops_item_related_items_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operator = value_for_key ops_item_related_items_filter_operator_of_yojson "Operator" _list path;
-     values = value_for_key ops_item_related_items_filter_values_of_yojson "Values" _list path;
+     values =
+       value_for_key_or ~default:[] ops_item_related_items_filter_values_of_yojson "Values" _list
+         path;
      key = value_for_key ops_item_related_items_filter_key_of_yojson "Key" _list path;
    }
     : ops_item_related_items_filter)
@@ -4508,7 +4588,7 @@ let ops_item_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operator = value_for_key ops_item_filter_operator_of_yojson "Operator" _list path;
-     values = value_for_key ops_item_filter_values_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] ops_item_filter_values_of_yojson "Values" _list path;
      key = value_for_key ops_item_filter_key_of_yojson "Key" _list path;
    }
     : ops_item_filter)
@@ -4561,7 +4641,8 @@ let ops_item_event_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      operator = value_for_key ops_item_event_filter_operator_of_yojson "Operator" _list path;
-     values = value_for_key ops_item_event_filter_values_of_yojson "Values" _list path;
+     values =
+       value_for_key_or ~default:[] ops_item_event_filter_values_of_yojson "Values" _list path;
      key = value_for_key ops_item_event_filter_key_of_yojson "Key" _list path;
    }
     : ops_item_event_filter)
@@ -4635,8 +4716,8 @@ let ops_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key ops_filter_operator_type_of_yojson "Type") _list path;
-     values = value_for_key ops_filter_value_list_of_yojson "Values" _list path;
-     key = value_for_key ops_filter_key_of_yojson "Key" _list path;
+     values = value_for_key_or ~default:[] ops_filter_value_list_of_yojson "Values" _list path;
+     key = value_for_key_or ~default:"" ops_filter_key_of_yojson "Key" _list path;
    }
     : ops_filter)
 
@@ -4840,7 +4921,7 @@ let node_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key node_filter_operator_type_of_yojson "Type") _list path;
-     values = value_for_key node_filter_value_list_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] node_filter_value_list_of_yojson "Values" _list path;
      key = value_for_key node_filter_key_of_yojson "Key" _list path;
    }
     : node_filter)
@@ -4911,7 +4992,7 @@ let modify_document_permission_request_of_yojson tree path =
      account_ids_to_add =
        option_of_yojson (value_for_key account_id_list_of_yojson "AccountIdsToAdd") _list path;
      permission_type = value_for_key document_permission_type_of_yojson "PermissionType" _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : modify_document_permission_request)
 
@@ -4973,9 +5054,9 @@ let maintenance_window_task_of_yojson tree path =
        option_of_yojson (value_for_key service_role_of_yojson "ServiceRoleArn") _list path;
      logging_info = option_of_yojson (value_for_key logging_info_of_yojson "LoggingInfo") _list path;
      priority =
-       option_of_yojson
-         (value_for_key maintenance_window_task_priority_of_yojson "Priority")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 maintenance_window_task_priority_of_yojson "Priority" _list
+            path);
      task_parameters =
        option_of_yojson
          (value_for_key maintenance_window_task_parameters_of_yojson "TaskParameters")
@@ -5053,13 +5134,14 @@ let maintenance_window_identity_of_yojson tree path =
      schedule =
        option_of_yojson (value_for_key maintenance_window_schedule_of_yojson "Schedule") _list path;
      cutoff =
-       option_of_yojson (value_for_key maintenance_window_cutoff_of_yojson "Cutoff") _list path;
+       Some (value_for_key_or ~default:0 maintenance_window_cutoff_of_yojson "Cutoff" _list path);
      duration =
        option_of_yojson
          (value_for_key maintenance_window_duration_hours_of_yojson "Duration")
          _list path;
      enabled =
-       option_of_yojson (value_for_key maintenance_window_enabled_of_yojson "Enabled") _list path;
+       Some
+         (value_for_key_or ~default:false maintenance_window_enabled_of_yojson "Enabled" _list path);
      description =
        option_of_yojson
          (value_for_key maintenance_window_description_of_yojson "Description")
@@ -5241,7 +5323,7 @@ let list_tags_for_resource_result_of_yojson tree path =
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
      resource_type = value_for_key resource_type_for_tagging_of_yojson "ResourceType" _list path;
    }
     : list_tags_for_resource_request)
@@ -5418,7 +5500,8 @@ let list_nodes_summary_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     aggregators = value_for_key node_aggregator_list_of_yojson "Aggregators" _list path;
+     aggregators =
+       value_for_key_or ~default:[] node_aggregator_list_of_yojson "Aggregators" _list path;
      filters = option_of_yojson (value_for_key node_filter_list_of_yojson "Filters") _list path;
      sync_name =
        option_of_yojson (value_for_key resource_data_sync_name_of_yojson "SyncName") _list path;
@@ -5494,8 +5577,8 @@ let inventory_filter_of_yojson tree path =
   ({
      type_ =
        option_of_yojson (value_for_key inventory_query_operator_type_of_yojson "Type") _list path;
-     values = value_for_key inventory_filter_value_list_of_yojson "Values" _list path;
-     key = value_for_key inventory_filter_key_of_yojson "Key" _list path;
+     values = value_for_key_or ~default:[] inventory_filter_value_list_of_yojson "Values" _list path;
+     key = value_for_key_or ~default:"" inventory_filter_key_of_yojson "Key" _list path;
    }
     : inventory_filter)
 
@@ -5507,8 +5590,9 @@ let list_inventory_entries_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      filters = option_of_yojson (value_for_key inventory_filter_list_of_yojson "Filters") _list path;
-     type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : list_inventory_entries_request)
 
@@ -5572,7 +5656,7 @@ let document_filter_value_of_yojson = string_of_yojson
 let document_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key document_filter_value_of_yojson "value" _list path;
+     value = value_for_key_or ~default:"" document_filter_value_of_yojson "value" _list path;
      key = value_for_key document_filter_key_of_yojson "key" _list path;
    }
     : document_filter)
@@ -5632,7 +5716,7 @@ let document_version_info_of_yojson tree path =
      document_format =
        option_of_yojson (value_for_key document_format_of_yojson "DocumentFormat") _list path;
      is_default_version =
-       option_of_yojson (value_for_key boolean__of_yojson "IsDefaultVersion") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsDefaultVersion" _list path);
      created_date = option_of_yojson (value_for_key date_time_of_yojson "CreatedDate") _list path;
      version_name =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
@@ -5663,7 +5747,7 @@ let list_document_versions_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : list_document_versions_request)
 
@@ -5725,7 +5809,7 @@ let list_document_metadata_history_request_of_yojson tree path =
      metadata = value_for_key document_metadata_enum_of_yojson "Metadata" _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : list_document_metadata_history_request)
 
@@ -5853,7 +5937,7 @@ let command_filter_value_of_yojson = string_of_yojson
 let command_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key command_filter_value_of_yojson "value" _list path;
+     value = value_for_key_or ~default:"" command_filter_value_of_yojson "value" _list path;
      key = value_for_key command_filter_key_of_yojson "key" _list path;
    }
     : command_filter)
@@ -5931,7 +6015,7 @@ let command_plugin_of_yojson tree path =
      response_start_date_time =
        option_of_yojson (value_for_key date_time_of_yojson "ResponseStartDateTime") _list path;
      response_code =
-       option_of_yojson (value_for_key response_code_of_yojson "ResponseCode") _list path;
+       Some (value_for_key_or ~default:0 response_code_of_yojson "ResponseCode" _list path);
      status_details =
        option_of_yojson (value_for_key status_details_of_yojson "StatusDetails") _list path;
      status = option_of_yojson (value_for_key command_plugin_status_of_yojson "Status") _list path;
@@ -6069,7 +6153,7 @@ let association_filter_value_of_yojson = string_of_yojson
 let association_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key association_filter_value_of_yojson "value" _list path;
+     value = value_for_key_or ~default:"" association_filter_value_of_yojson "value" _list path;
      key = value_for_key association_filter_key_of_yojson "key" _list path;
    }
     : association_filter)
@@ -6108,9 +6192,9 @@ let association_version_info_of_yojson tree path =
          (value_for_key calendar_name_or_arn_list_of_yojson "CalendarNames")
          _list path;
      apply_only_at_cron_interval =
-       option_of_yojson
-         (value_for_key apply_only_at_cron_interval_of_yojson "ApplyOnlyAtCronInterval")
-         _list path;
+       Some
+         (value_for_key_or ~default:false apply_only_at_cron_interval_of_yojson
+            "ApplyOnlyAtCronInterval" _list path);
      sync_compliance =
        option_of_yojson
          (value_for_key association_sync_compliance_of_yojson "SyncCompliance")
@@ -6166,7 +6250,8 @@ let list_association_versions_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     association_id = value_for_key association_id_of_yojson "AssociationId" _list path;
+     association_id =
+       value_for_key_or ~default:"" association_id_of_yojson "AssociationId" _list path;
    }
     : list_association_versions_request)
 
@@ -6174,7 +6259,8 @@ let label_parameter_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      parameter_version =
-       option_of_yojson (value_for_key ps_parameter_version_of_yojson "ParameterVersion") _list path;
+       Some
+         (value_for_key_or ~default:0L ps_parameter_version_of_yojson "ParameterVersion" _list path);
      invalid_labels =
        option_of_yojson (value_for_key parameter_label_list_of_yojson "InvalidLabels") _list path;
    }
@@ -6183,10 +6269,10 @@ let label_parameter_version_result_of_yojson tree path =
 let label_parameter_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     labels = value_for_key parameter_label_list_of_yojson "Labels" _list path;
+     labels = value_for_key_or ~default:[] parameter_label_list_of_yojson "Labels" _list path;
      parameter_version =
        option_of_yojson (value_for_key ps_parameter_version_of_yojson "ParameterVersion") _list path;
-     name = value_for_key ps_parameter_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path;
    }
     : label_parameter_version_request)
 
@@ -6212,7 +6298,7 @@ let inventory_schema_delete_option_of_yojson (tree : t) path =
 let inventory_result_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     content = value_for_key inventory_item_entry_list_of_yojson "Content" _list path;
+     content = value_for_key_or ~default:[] inventory_item_entry_list_of_yojson "Content" _list path;
      content_hash =
        option_of_yojson
          (value_for_key inventory_item_content_hash_of_yojson "ContentHash")
@@ -6222,8 +6308,10 @@ let inventory_result_item_of_yojson tree path =
          (value_for_key inventory_item_capture_time_of_yojson "CaptureTime")
          _list path;
      schema_version =
-       value_for_key inventory_item_schema_version_of_yojson "SchemaVersion" _list path;
-     type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path;
+       value_for_key_or ~default:"" inventory_item_schema_version_of_yojson "SchemaVersion" _list
+         path;
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
    }
     : inventory_result_item)
 
@@ -6262,7 +6350,7 @@ let inventory_item_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      data_type = value_for_key inventory_attribute_data_type_of_yojson "DataType" _list path;
-     name = value_for_key inventory_item_attribute_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" inventory_item_attribute_name_of_yojson "Name" _list path;
    }
     : inventory_item_attribute)
 
@@ -6276,10 +6364,12 @@ let inventory_item_schema_of_yojson tree path =
        option_of_yojson
          (value_for_key inventory_type_display_name_of_yojson "DisplayName")
          _list path;
-     attributes = value_for_key inventory_item_attribute_list_of_yojson "Attributes" _list path;
+     attributes =
+       value_for_key_or ~default:[] inventory_item_attribute_list_of_yojson "Attributes" _list path;
      version =
        option_of_yojson (value_for_key inventory_item_schema_version_of_yojson "Version") _list path;
-     type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path;
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
    }
     : inventory_item_schema)
 
@@ -6291,8 +6381,8 @@ let inventory_group_name_of_yojson = string_of_yojson
 let inventory_group_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     filters = value_for_key inventory_filter_list_of_yojson "Filters" _list path;
-     name = value_for_key inventory_group_name_of_yojson "Name" _list path;
+     filters = value_for_key_or ~default:[] inventory_filter_list_of_yojson "Filters" _list path;
+     name = value_for_key_or ~default:"" inventory_group_name_of_yojson "Name" _list path;
    }
     : inventory_group)
 
@@ -6315,8 +6405,8 @@ let inventory_deletion_summary_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      remaining_count =
-       option_of_yojson (value_for_key remaining_count_of_yojson "RemainingCount") _list path;
-     count = option_of_yojson (value_for_key resource_count_of_yojson "Count") _list path;
+       Some (value_for_key_or ~default:0 remaining_count_of_yojson "RemainingCount" _list path);
+     count = Some (value_for_key_or ~default:0 resource_count_of_yojson "Count" _list path);
      version =
        option_of_yojson (value_for_key inventory_item_schema_version_of_yojson "Version") _list path;
    }
@@ -6333,8 +6423,8 @@ let inventory_deletion_summary_of_yojson tree path =
          (value_for_key inventory_deletion_summary_items_of_yojson "SummaryItems")
          _list path;
      remaining_count =
-       option_of_yojson (value_for_key remaining_count_of_yojson "RemainingCount") _list path;
-     total_count = option_of_yojson (value_for_key total_count_of_yojson "TotalCount") _list path;
+       Some (value_for_key_or ~default:0 remaining_count_of_yojson "RemainingCount" _list path);
+     total_count = Some (value_for_key_or ~default:0 total_count_of_yojson "TotalCount" _list path);
    }
     : inventory_deletion_summary)
 
@@ -6492,8 +6582,10 @@ let instance_property_string_filter_of_yojson tree path =
        option_of_yojson
          (value_for_key instance_property_filter_operator_of_yojson "Operator")
          _list path;
-     values = value_for_key instance_property_filter_value_set_of_yojson "Values" _list path;
-     key = value_for_key instance_property_string_filter_key_of_yojson "Key" _list path;
+     values =
+       value_for_key_or ~default:[] instance_property_filter_value_set_of_yojson "Values" _list path;
+     key =
+       value_for_key_or ~default:"" instance_property_string_filter_key_of_yojson "Key" _list path;
    }
     : instance_property_string_filter)
 
@@ -6520,7 +6612,9 @@ let instance_property_filter_key_of_yojson (tree : t) path =
 let instance_property_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value_set = value_for_key instance_property_filter_value_set_of_yojson "valueSet" _list path;
+     value_set =
+       value_for_key_or ~default:[] instance_property_filter_value_set_of_yojson "valueSet" _list
+         path;
      key = value_for_key instance_property_filter_key_of_yojson "key" _list path;
    }
     : instance_property_filter)
@@ -6626,26 +6720,32 @@ let instance_patch_state_of_yojson tree path =
          (value_for_key date_time_of_yojson "LastNoRebootInstallOperationTime")
          _list path;
      operation = value_for_key patch_operation_type_of_yojson "Operation" _list path;
-     operation_end_time = value_for_key date_time_of_yojson "OperationEndTime" _list path;
-     operation_start_time = value_for_key date_time_of_yojson "OperationStartTime" _list path;
+     operation_end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "OperationEndTime" _list path;
+     operation_start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "OperationStartTime" _list path;
      available_security_update_count =
        option_of_yojson
          (value_for_key patch_available_security_update_count_of_yojson
             "AvailableSecurityUpdateCount")
          _list path;
      not_applicable_count =
-       option_of_yojson
-         (value_for_key patch_not_applicable_count_of_yojson "NotApplicableCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 patch_not_applicable_count_of_yojson "NotApplicableCount"
+            _list path);
      unreported_not_applicable_count =
        option_of_yojson
          (value_for_key patch_unreported_not_applicable_count_of_yojson
             "UnreportedNotApplicableCount")
          _list path;
      failed_count =
-       option_of_yojson (value_for_key patch_failed_count_of_yojson "FailedCount") _list path;
+       Some (value_for_key_or ~default:0 patch_failed_count_of_yojson "FailedCount" _list path);
      missing_count =
-       option_of_yojson (value_for_key patch_missing_count_of_yojson "MissingCount") _list path;
+       Some (value_for_key_or ~default:0 patch_missing_count_of_yojson "MissingCount" _list path);
      installed_rejected_count =
        option_of_yojson
          (value_for_key patch_installed_rejected_count_of_yojson "InstalledRejectedCount")
@@ -6655,11 +6755,12 @@ let instance_patch_state_of_yojson tree path =
          (value_for_key patch_installed_pending_reboot_count_of_yojson "InstalledPendingRebootCount")
          _list path;
      installed_other_count =
-       option_of_yojson
-         (value_for_key patch_installed_other_count_of_yojson "InstalledOtherCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 patch_installed_other_count_of_yojson "InstalledOtherCount"
+            _list path);
      installed_count =
-       option_of_yojson (value_for_key patch_installed_count_of_yojson "InstalledCount") _list path;
+       Some
+         (value_for_key_or ~default:0 patch_installed_count_of_yojson "InstalledCount" _list path);
      owner_information =
        option_of_yojson (value_for_key owner_information_of_yojson "OwnerInformation") _list path;
      install_override_list =
@@ -6667,9 +6768,9 @@ let instance_patch_state_of_yojson tree path =
          (value_for_key install_override_list_of_yojson "InstallOverrideList")
          _list path;
      snapshot_id = option_of_yojson (value_for_key snapshot_id_of_yojson "SnapshotId") _list path;
-     baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path;
-     patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path;
+     patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : instance_patch_state)
 
@@ -6702,8 +6803,9 @@ let instance_patch_state_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key instance_patch_state_operator_type_of_yojson "Type" _list path;
-     values = value_for_key instance_patch_state_filter_values_of_yojson "Values" _list path;
-     key = value_for_key instance_patch_state_filter_key_of_yojson "Key" _list path;
+     values =
+       value_for_key_or ~default:[] instance_patch_state_filter_values_of_yojson "Values" _list path;
+     key = value_for_key_or ~default:"" instance_patch_state_filter_key_of_yojson "Key" _list path;
    }
     : instance_patch_state_filter)
 
@@ -6719,8 +6821,12 @@ let instance_information_filter_value_set_of_yojson tree path =
 let instance_information_string_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key instance_information_filter_value_set_of_yojson "Values" _list path;
-     key = value_for_key instance_information_string_filter_key_of_yojson "Key" _list path;
+     values =
+       value_for_key_or ~default:[] instance_information_filter_value_set_of_yojson "Values" _list
+         path;
+     key =
+       value_for_key_or ~default:"" instance_information_string_filter_key_of_yojson "Key" _list
+         path;
    }
     : instance_information_string_filter)
 
@@ -6794,7 +6900,9 @@ let instance_information_filter_key_of_yojson (tree : t) path =
 let instance_information_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value_set = value_for_key instance_information_filter_value_set_of_yojson "valueSet" _list path;
+     value_set =
+       value_for_key_or ~default:[] instance_information_filter_value_set_of_yojson "valueSet" _list
+         path;
      key = value_for_key instance_information_filter_key_of_yojson "key" _list path;
    }
     : instance_information_filter)
@@ -6877,7 +6985,7 @@ let get_service_setting_result_of_yojson tree path =
 
 let get_service_setting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ setting_id = value_for_key service_setting_id_of_yojson "SettingId" _list path }
+  ({ setting_id = value_for_key_or ~default:"" service_setting_id_of_yojson "SettingId" _list path }
     : get_service_setting_request)
 
 let get_resource_policies_response_entry_of_yojson tree path =
@@ -6911,7 +7019,8 @@ let get_resource_policies_request_of_yojson tree path =
          (value_for_key resource_policy_max_results_of_yojson "MaxResults")
          _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     resource_arn = value_for_key resource_arn_string_of_yojson "ResourceArn" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" resource_arn_string_of_yojson "ResourceArn" _list path;
    }
     : get_resource_policies_request)
 
@@ -6956,7 +7065,7 @@ let get_patch_baseline_result_of_yojson tree path =
 
 let get_patch_baseline_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path }
+  ({ baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path }
     : get_patch_baseline_request)
 
 let get_patch_baseline_for_patch_group_result_of_yojson tree path =
@@ -6974,7 +7083,7 @@ let get_patch_baseline_for_patch_group_request_of_yojson tree path =
   ({
      operating_system =
        option_of_yojson (value_for_key operating_system_of_yojson "OperatingSystem") _list path;
-     patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path;
+     patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path;
    }
     : get_patch_baseline_for_patch_group_request)
 
@@ -6992,7 +7101,7 @@ let get_parameters_request_of_yojson tree path =
   ({
      with_decryption =
        option_of_yojson (value_for_key boolean__of_yojson "WithDecryption") _list path;
-     names = value_for_key parameter_name_list_of_yojson "Names" _list path;
+     names = value_for_key_or ~default:[] parameter_name_list_of_yojson "Names" _list path;
    }
     : get_parameters_request)
 
@@ -7021,7 +7130,7 @@ let get_parameters_by_path_request_of_yojson tree path =
          (value_for_key parameter_string_filter_list_of_yojson "ParameterFilters")
          _list path;
      recursive = option_of_yojson (value_for_key boolean__of_yojson "Recursive") _list path;
-     path = value_for_key ps_parameter_name_of_yojson "Path" _list path;
+     path = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Path" _list path;
    }
     : get_parameters_by_path_request)
 
@@ -7035,7 +7144,7 @@ let get_parameter_request_of_yojson tree path =
   ({
      with_decryption =
        option_of_yojson (value_for_key boolean__of_yojson "WithDecryption") _list path;
-     name = value_for_key ps_parameter_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path;
    }
     : get_parameter_request)
 
@@ -7055,7 +7164,7 @@ let get_parameter_history_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      with_decryption =
        option_of_yojson (value_for_key boolean__of_yojson "WithDecryption") _list path;
-     name = value_for_key ps_parameter_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path;
    }
     : get_parameter_history_request)
 
@@ -7104,7 +7213,8 @@ let get_ops_metadata_request_of_yojson tree path =
        option_of_yojson
          (value_for_key get_ops_metadata_max_results_of_yojson "MaxResults")
          _list path;
-     ops_metadata_arn = value_for_key ops_metadata_arn_of_yojson "OpsMetadataArn" _list path;
+     ops_metadata_arn =
+       value_for_key_or ~default:"" ops_metadata_arn_of_yojson "OpsMetadataArn" _list path;
    }
     : get_ops_metadata_request)
 
@@ -7117,7 +7227,7 @@ let get_ops_item_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      ops_item_arn = option_of_yojson (value_for_key ops_item_arn_of_yojson "OpsItemArn") _list path;
-     ops_item_id = value_for_key ops_item_id_of_yojson "OpsItemId" _list path;
+     ops_item_id = value_for_key_or ~default:"" ops_item_id_of_yojson "OpsItemId" _list path;
    }
     : get_ops_item_request)
 
@@ -7142,9 +7252,9 @@ let get_maintenance_window_task_result_of_yojson tree path =
      max_concurrency =
        option_of_yojson (value_for_key max_concurrency_of_yojson "MaxConcurrency") _list path;
      priority =
-       option_of_yojson
-         (value_for_key maintenance_window_task_priority_of_yojson "Priority")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 maintenance_window_task_priority_of_yojson "Priority" _list
+            path);
      task_invocation_parameters =
        option_of_yojson
          (value_for_key maintenance_window_task_invocation_parameters_of_yojson
@@ -7173,8 +7283,9 @@ let get_maintenance_window_task_result_of_yojson tree path =
 let get_maintenance_window_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     window_task_id = value_for_key maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_task_id =
+       value_for_key_or ~default:"" maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : get_maintenance_window_task_request)
 
@@ -7184,14 +7295,14 @@ let get_maintenance_window_result_of_yojson tree path =
      modified_date = option_of_yojson (value_for_key date_time_of_yojson "ModifiedDate") _list path;
      created_date = option_of_yojson (value_for_key date_time_of_yojson "CreatedDate") _list path;
      enabled =
-       option_of_yojson (value_for_key maintenance_window_enabled_of_yojson "Enabled") _list path;
+       Some
+         (value_for_key_or ~default:false maintenance_window_enabled_of_yojson "Enabled" _list path);
      allow_unassociated_targets =
-       option_of_yojson
-         (value_for_key maintenance_window_allow_unassociated_targets_of_yojson
-            "AllowUnassociatedTargets")
-         _list path;
+       Some
+         (value_for_key_or ~default:false maintenance_window_allow_unassociated_targets_of_yojson
+            "AllowUnassociatedTargets" _list path);
      cutoff =
-       option_of_yojson (value_for_key maintenance_window_cutoff_of_yojson "Cutoff") _list path;
+       Some (value_for_key_or ~default:0 maintenance_window_cutoff_of_yojson "Cutoff" _list path);
      duration =
        option_of_yojson
          (value_for_key maintenance_window_duration_hours_of_yojson "Duration")
@@ -7230,7 +7341,9 @@ let get_maintenance_window_result_of_yojson tree path =
 
 let get_maintenance_window_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path }
+  ({
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
+   }
     : get_maintenance_window_request)
 
 let get_maintenance_window_execution_task_result_of_yojson tree path =
@@ -7258,9 +7371,9 @@ let get_maintenance_window_execution_task_result_of_yojson tree path =
      max_concurrency =
        option_of_yojson (value_for_key max_concurrency_of_yojson "MaxConcurrency") _list path;
      priority =
-       option_of_yojson
-         (value_for_key maintenance_window_task_priority_of_yojson "Priority")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 maintenance_window_task_priority_of_yojson "Priority" _list
+            path);
      task_parameters =
        option_of_yojson
          (value_for_key maintenance_window_task_parameters_list_of_yojson "TaskParameters")
@@ -7284,9 +7397,12 @@ let get_maintenance_window_execution_task_result_of_yojson tree path =
 let get_maintenance_window_execution_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     task_id = value_for_key maintenance_window_execution_task_id_of_yojson "TaskId" _list path;
+     task_id =
+       value_for_key_or ~default:"" maintenance_window_execution_task_id_of_yojson "TaskId" _list
+         path;
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : get_maintenance_window_execution_task_request)
 
@@ -7339,11 +7455,14 @@ let get_maintenance_window_execution_task_invocation_request_of_yojson tree path
   let _list = assoc_of_yojson tree path in
   ({
      invocation_id =
-       value_for_key maintenance_window_execution_task_invocation_id_of_yojson "InvocationId" _list
+       value_for_key_or ~default:"" maintenance_window_execution_task_invocation_id_of_yojson
+         "InvocationId" _list path;
+     task_id =
+       value_for_key_or ~default:"" maintenance_window_execution_task_id_of_yojson "TaskId" _list
          path;
-     task_id = value_for_key maintenance_window_execution_task_id_of_yojson "TaskId" _list path;
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : get_maintenance_window_execution_task_invocation_request)
 
@@ -7375,7 +7494,8 @@ let get_maintenance_window_execution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : get_maintenance_window_execution_request)
 
@@ -7450,7 +7570,8 @@ let execution_preview_status_of_yojson (tree : t) path =
 let automation_execution_preview_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     total_accounts = option_of_yojson (value_for_key integer_of_yojson "TotalAccounts") _list path;
+     total_accounts =
+       Some (value_for_key_or ~default:0 integer_of_yojson "TotalAccounts" _list path);
      target_previews =
        option_of_yojson (value_for_key target_preview_list_of_yojson "TargetPreviews") _list path;
      regions = option_of_yojson (value_for_key region_list_of_yojson "Regions") _list path;
@@ -7486,7 +7607,7 @@ let get_execution_preview_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_preview_id =
-       value_for_key execution_preview_id_of_yojson "ExecutionPreviewId" _list path;
+       value_for_key_or ~default:"" execution_preview_id_of_yojson "ExecutionPreviewId" _list path;
    }
     : get_execution_preview_request)
 
@@ -7510,7 +7631,7 @@ let attachment_content_of_yojson tree path =
      hash_type =
        option_of_yojson (value_for_key attachment_hash_type_of_yojson "HashType") _list path;
      hash = option_of_yojson (value_for_key attachment_hash_of_yojson "Hash") _list path;
-     size = option_of_yojson (value_for_key content_length_of_yojson "Size") _list path;
+     size = Some (value_for_key_or ~default:0L content_length_of_yojson "Size" _list path);
      name = option_of_yojson (value_for_key attachment_name_of_yojson "Name") _list path;
    }
     : attachment_content)
@@ -7559,7 +7680,7 @@ let get_document_request_of_yojson tree path =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
      version_name =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : get_document_request)
 
@@ -7585,9 +7706,9 @@ let baseline_override_of_yojson tree path =
          _list path;
      sources = option_of_yojson (value_for_key patch_source_list_of_yojson "Sources") _list path;
      approved_patches_enable_non_security =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "ApprovedPatchesEnableNonSecurity")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "ApprovedPatchesEnableNonSecurity"
+            _list path);
      rejected_patches_action =
        option_of_yojson (value_for_key patch_action_of_yojson "RejectedPatchesAction") _list path;
      rejected_patches =
@@ -7614,8 +7735,8 @@ let get_deployable_patch_snapshot_for_instance_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "UseS3DualStackEndpoint") _list path;
      baseline_override =
        option_of_yojson (value_for_key baseline_override_of_yojson "BaselineOverride") _list path;
-     snapshot_id = value_for_key snapshot_id_of_yojson "SnapshotId" _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     snapshot_id = value_for_key_or ~default:"" snapshot_id_of_yojson "SnapshotId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : get_deployable_patch_snapshot_for_instance_request)
 
@@ -7655,7 +7776,7 @@ let get_connection_status_response_of_yojson tree path =
 
 let get_connection_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ target = value_for_key session_target_of_yojson "Target" _list path }
+  ({ target = value_for_key_or ~default:"" session_target_of_yojson "Target" _list path }
     : get_connection_status_request)
 
 let get_command_invocation_result_of_yojson tree path =
@@ -7690,7 +7811,7 @@ let get_command_invocation_result_of_yojson tree path =
          (value_for_key string_date_time_of_yojson "ExecutionStartDateTime")
          _list path;
      response_code =
-       option_of_yojson (value_for_key response_code_of_yojson "ResponseCode") _list path;
+       Some (value_for_key_or ~default:0 response_code_of_yojson "ResponseCode" _list path);
      plugin_name =
        option_of_yojson (value_for_key command_plugin_name_of_yojson "PluginName") _list path;
      document_version =
@@ -7708,8 +7829,8 @@ let get_command_invocation_request_of_yojson tree path =
   ({
      plugin_name =
        option_of_yojson (value_for_key command_plugin_name_of_yojson "PluginName") _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
-     command_id = value_for_key command_id_of_yojson "CommandId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
+     command_id = value_for_key_or ~default:"" command_id_of_yojson "CommandId" _list path;
    }
     : get_command_invocation_request)
 
@@ -7736,7 +7857,8 @@ let get_calendar_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      at_time = option_of_yojson (value_for_key iso8601_string_of_yojson "AtTime") _list path;
-     calendar_names = value_for_key calendar_name_or_arn_list_of_yojson "CalendarNames" _list path;
+     calendar_names =
+       value_for_key_or ~default:[] calendar_name_or_arn_list_of_yojson "CalendarNames" _list path;
    }
     : get_calendar_state_request)
 
@@ -7807,7 +7929,8 @@ let automation_execution_of_yojson tree path =
      parameters =
        option_of_yojson (value_for_key automation_parameter_map_of_yojson "Parameters") _list path;
      step_executions_truncated =
-       option_of_yojson (value_for_key boolean__of_yojson "StepExecutionsTruncated") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "StepExecutionsTruncated" _list path);
      step_executions =
        option_of_yojson (value_for_key step_execution_list_of_yojson "StepExecutions") _list path;
      automation_execution_status =
@@ -7843,7 +7966,8 @@ let get_automation_execution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      automation_execution_id =
-       value_for_key automation_execution_id_of_yojson "AutomationExecutionId" _list path;
+       value_for_key_or ~default:"" automation_execution_id_of_yojson "AutomationExecutionId" _list
+         path;
    }
     : get_automation_execution_request)
 
@@ -7853,10 +7977,16 @@ let access_key_secret_type_of_yojson = string_of_yojson
 let credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     expiration_time = value_for_key date_time_of_yojson "ExpirationTime" _list path;
-     session_token = value_for_key session_token_type_of_yojson "SessionToken" _list path;
-     secret_access_key = value_for_key access_key_secret_type_of_yojson "SecretAccessKey" _list path;
-     access_key_id = value_for_key access_key_id_type_of_yojson "AccessKeyId" _list path;
+     expiration_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_time_of_yojson "ExpirationTime" _list path;
+     session_token =
+       value_for_key_or ~default:"" session_token_type_of_yojson "SessionToken" _list path;
+     secret_access_key =
+       value_for_key_or ~default:"" access_key_secret_type_of_yojson "SecretAccessKey" _list path;
+     access_key_id =
+       value_for_key_or ~default:"" access_key_id_type_of_yojson "AccessKeyId" _list path;
    }
     : credentials)
 
@@ -7885,7 +8015,10 @@ let get_access_token_response_of_yojson tree path =
 
 let get_access_token_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ access_request_id = value_for_key access_request_id_of_yojson "AccessRequestId" _list path }
+  ({
+     access_request_id =
+       value_for_key_or ~default:"" access_request_id_of_yojson "AccessRequestId" _list path;
+   }
     : get_access_token_request)
 
 let fault_of_yojson (tree : t) path =
@@ -7916,9 +8049,9 @@ let create_association_batch_request_entry_of_yojson tree path =
          (value_for_key calendar_name_or_arn_list_of_yojson "CalendarNames")
          _list path;
      apply_only_at_cron_interval =
-       option_of_yojson
-         (value_for_key apply_only_at_cron_interval_of_yojson "ApplyOnlyAtCronInterval")
-         _list path;
+       Some
+         (value_for_key_or ~default:false apply_only_at_cron_interval_of_yojson
+            "ApplyOnlyAtCronInterval" _list path);
      sync_compliance =
        option_of_yojson
          (value_for_key association_sync_compliance_of_yojson "SyncCompliance")
@@ -7949,7 +8082,7 @@ let create_association_batch_request_entry_of_yojson tree path =
          _list path;
      parameters = option_of_yojson (value_for_key parameters_of_yojson "Parameters") _list path;
      instance_id = option_of_yojson (value_for_key instance_id_of_yojson "InstanceId") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : create_association_batch_request_entry)
 
@@ -7998,8 +8131,9 @@ let disassociate_ops_item_related_item_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      association_id =
-       value_for_key ops_item_related_item_association_id_of_yojson "AssociationId" _list path;
-     ops_item_id = value_for_key ops_item_id_of_yojson "OpsItemId" _list path;
+       value_for_key_or ~default:"" ops_item_related_item_association_id_of_yojson "AssociationId"
+         _list path;
+     ops_item_id = value_for_key_or ~default:"" ops_item_id_of_yojson "OpsItemId" _list path;
    }
     : disassociate_ops_item_related_item_request)
 
@@ -8090,13 +8224,13 @@ let describe_patch_group_state_result_of_yojson tree path =
          (value_for_key integer_of_yojson "InstancesWithUnreportedNotApplicablePatches")
          _list path;
      instances_with_not_applicable_patches =
-       option_of_yojson
-         (value_for_key integer_of_yojson "InstancesWithNotApplicablePatches")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "InstancesWithNotApplicablePatches" _list
+            path);
      instances_with_failed_patches =
-       option_of_yojson (value_for_key integer_of_yojson "InstancesWithFailedPatches") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "InstancesWithFailedPatches" _list path);
      instances_with_missing_patches =
-       option_of_yojson (value_for_key integer_of_yojson "InstancesWithMissingPatches") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "InstancesWithMissingPatches" _list path);
      instances_with_installed_rejected_patches =
        option_of_yojson
          (value_for_key instances_count_of_yojson "InstancesWithInstalledRejectedPatches")
@@ -8106,18 +8240,19 @@ let describe_patch_group_state_result_of_yojson tree path =
          (value_for_key instances_count_of_yojson "InstancesWithInstalledPendingRebootPatches")
          _list path;
      instances_with_installed_other_patches =
-       option_of_yojson
-         (value_for_key integer_of_yojson "InstancesWithInstalledOtherPatches")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "InstancesWithInstalledOtherPatches" _list
+            path);
      instances_with_installed_patches =
-       option_of_yojson (value_for_key integer_of_yojson "InstancesWithInstalledPatches") _list path;
-     instances = option_of_yojson (value_for_key integer_of_yojson "Instances") _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "InstancesWithInstalledPatches" _list path);
+     instances = Some (value_for_key_or ~default:0 integer_of_yojson "Instances" _list path);
    }
     : describe_patch_group_state_result)
 
 let describe_patch_group_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path }
+  ({ patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path }
     : describe_patch_group_state_request)
 
 let describe_patch_baselines_result_of_yojson tree path =
@@ -8235,7 +8370,7 @@ let describe_maintenance_windows_for_target_request_of_yojson tree path =
          _list path;
      resource_type =
        value_for_key maintenance_window_resource_type_of_yojson "ResourceType" _list path;
-     targets = value_for_key targets_of_yojson "Targets" _list path;
+     targets = value_for_key_or ~default:[] targets_of_yojson "Targets" _list path;
    }
     : describe_maintenance_windows_for_target_request)
 
@@ -8260,7 +8395,7 @@ let describe_maintenance_window_tasks_request_of_yojson tree path =
        option_of_yojson
          (value_for_key maintenance_window_filter_list_of_yojson "Filters")
          _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : describe_maintenance_window_tasks_request)
 
@@ -8287,7 +8422,7 @@ let describe_maintenance_window_targets_request_of_yojson tree path =
        option_of_yojson
          (value_for_key maintenance_window_filter_list_of_yojson "Filters")
          _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : describe_maintenance_window_targets_request)
 
@@ -8347,7 +8482,7 @@ let describe_maintenance_window_executions_request_of_yojson tree path =
        option_of_yojson
          (value_for_key maintenance_window_filter_list_of_yojson "Filters")
          _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : describe_maintenance_window_executions_request)
 
@@ -8376,7 +8511,8 @@ let describe_maintenance_window_execution_tasks_request_of_yojson tree path =
          (value_for_key maintenance_window_filter_list_of_yojson "Filters")
          _list path;
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : describe_maintenance_window_execution_tasks_request)
 
@@ -8404,9 +8540,12 @@ let describe_maintenance_window_execution_task_invocations_request_of_yojson tre
        option_of_yojson
          (value_for_key maintenance_window_filter_list_of_yojson "Filters")
          _list path;
-     task_id = value_for_key maintenance_window_execution_task_id_of_yojson "TaskId" _list path;
+     task_id =
+       value_for_key_or ~default:"" maintenance_window_execution_task_id_of_yojson "TaskId" _list
+         path;
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : describe_maintenance_window_execution_task_invocations_request)
 
@@ -8483,7 +8622,7 @@ let describe_instance_patches_request_of_yojson tree path =
        option_of_yojson
          (value_for_key patch_orchestrator_filter_list_of_yojson "Filters")
          _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : describe_instance_patches_request)
 
@@ -8506,7 +8645,7 @@ let describe_instance_patch_states_request_of_yojson tree path =
          (value_for_key patch_compliance_max_results_of_yojson "MaxResults")
          _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     instance_ids = value_for_key instance_id_list_of_yojson "InstanceIds" _list path;
+     instance_ids = value_for_key_or ~default:[] instance_id_list_of_yojson "InstanceIds" _list path;
    }
     : describe_instance_patch_states_request)
 
@@ -8533,7 +8672,7 @@ let describe_instance_patch_states_for_patch_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key instance_patch_state_filter_list_of_yojson "Filters")
          _list path;
-     patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path;
+     patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path;
    }
     : describe_instance_patch_states_for_patch_group_request)
 
@@ -8581,7 +8720,7 @@ let describe_instance_associations_status_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : describe_instance_associations_status_request)
 
@@ -8600,7 +8739,7 @@ let describe_effective_patches_for_patch_baseline_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key patch_baseline_max_results_of_yojson "MaxResults") _list path;
-     baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path;
+     baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path;
    }
     : describe_effective_patches_for_patch_baseline_request)
 
@@ -8623,7 +8762,7 @@ let describe_effective_instance_associations_request_of_yojson tree path =
        option_of_yojson
          (value_for_key effective_instance_association_max_results_of_yojson "MaxResults")
          _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
    }
     : describe_effective_instance_associations_request)
 
@@ -8642,7 +8781,7 @@ let describe_document_request_of_yojson tree path =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : describe_document_request)
 
@@ -8682,7 +8821,7 @@ let describe_document_permission_request_of_yojson tree path =
          (value_for_key document_permission_max_results_of_yojson "MaxResults")
          _list path;
      permission_type = value_for_key document_permission_type_of_yojson "PermissionType" _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : describe_document_permission_request)
 
@@ -8725,7 +8864,8 @@ let describe_automation_step_executions_request_of_yojson tree path =
      filters =
        option_of_yojson (value_for_key step_execution_filter_list_of_yojson "Filters") _list path;
      automation_execution_id =
-       value_for_key automation_execution_id_of_yojson "AutomationExecutionId" _list path;
+       value_for_key_or ~default:"" automation_execution_id_of_yojson "AutomationExecutionId" _list
+         path;
    }
     : describe_automation_step_executions_request)
 
@@ -8852,7 +8992,9 @@ let automation_execution_filter_value_list_of_yojson tree path =
 let automation_execution_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key automation_execution_filter_value_list_of_yojson "Values" _list path;
+     values =
+       value_for_key_or ~default:[] automation_execution_filter_value_list_of_yojson "Values" _list
+         path;
      key = value_for_key automation_execution_filter_key_of_yojson "Key" _list path;
    }
     : automation_execution_filter)
@@ -8972,7 +9114,8 @@ let association_execution_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key association_filter_operator_type_of_yojson "Type" _list path;
-     value = value_for_key association_execution_filter_value_of_yojson "Value" _list path;
+     value =
+       value_for_key_or ~default:"" association_execution_filter_value_of_yojson "Value" _list path;
      key = value_for_key association_execution_filter_key_of_yojson "Key" _list path;
    }
     : association_execution_filter)
@@ -8989,7 +9132,8 @@ let describe_association_executions_request_of_yojson tree path =
        option_of_yojson
          (value_for_key association_execution_filter_list_of_yojson "Filters")
          _list path;
-     association_id = value_for_key association_id_of_yojson "AssociationId" _list path;
+     association_id =
+       value_for_key_or ~default:"" association_id_of_yojson "AssociationId" _list path;
    }
     : describe_association_executions_request)
 
@@ -9054,7 +9198,9 @@ let association_execution_targets_filter_value_of_yojson = string_of_yojson
 let association_execution_targets_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key association_execution_targets_filter_value_of_yojson "Value" _list path;
+     value =
+       value_for_key_or ~default:"" association_execution_targets_filter_value_of_yojson "Value"
+         _list path;
      key = value_for_key association_execution_targets_filter_key_of_yojson "Key" _list path;
    }
     : association_execution_targets_filter)
@@ -9071,8 +9217,10 @@ let describe_association_execution_targets_request_of_yojson tree path =
        option_of_yojson
          (value_for_key association_execution_targets_filter_list_of_yojson "Filters")
          _list path;
-     execution_id = value_for_key association_execution_id_of_yojson "ExecutionId" _list path;
-     association_id = value_for_key association_id_of_yojson "AssociationId" _list path;
+     execution_id =
+       value_for_key_or ~default:"" association_execution_id_of_yojson "ExecutionId" _list path;
+     association_id =
+       value_for_key_or ~default:"" association_id_of_yojson "AssociationId" _list path;
    }
     : describe_association_execution_targets_request)
 
@@ -9090,7 +9238,7 @@ let activation_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      created_date = option_of_yojson (value_for_key created_date_of_yojson "CreatedDate") _list path;
-     expired = option_of_yojson (value_for_key boolean__of_yojson "Expired") _list path;
+     expired = Some (value_for_key_or ~default:false boolean__of_yojson "Expired" _list path);
      expiration_date =
        option_of_yojson (value_for_key expiration_date_of_yojson "ExpirationDate") _list path;
      registrations_count =
@@ -9175,8 +9323,9 @@ let deregister_task_from_maintenance_window_result_of_yojson tree path =
 let deregister_task_from_maintenance_window_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     window_task_id = value_for_key maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+     window_task_id =
+       value_for_key_or ~default:"" maintenance_window_task_id_of_yojson "WindowTaskId" _list path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : deregister_task_from_maintenance_window_request)
 
@@ -9197,8 +9346,9 @@ let deregister_target_from_maintenance_window_request_of_yojson tree path =
   ({
      safe = option_of_yojson (value_for_key boolean__of_yojson "Safe") _list path;
      window_target_id =
-       value_for_key maintenance_window_target_id_of_yojson "WindowTargetId" _list path;
-     window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path;
+       value_for_key_or ~default:"" maintenance_window_target_id_of_yojson "WindowTargetId" _list
+         path;
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
    }
     : deregister_target_from_maintenance_window_request)
 
@@ -9213,8 +9363,8 @@ let deregister_patch_baseline_for_patch_group_result_of_yojson tree path =
 let deregister_patch_baseline_for_patch_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     patch_group = value_for_key patch_group_of_yojson "PatchGroup" _list path;
-     baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path;
+     patch_group = value_for_key_or ~default:"" patch_group_of_yojson "PatchGroup" _list path;
+     baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path;
    }
     : deregister_patch_baseline_for_patch_group_request)
 
@@ -9224,7 +9374,10 @@ let deregister_managed_instance_result_of_yojson tree path =
 
 let deregister_managed_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_id = value_for_key managed_instance_id_of_yojson "InstanceId" _list path }
+  ({
+     instance_id =
+       value_for_key_or ~default:"" managed_instance_id_of_yojson "InstanceId" _list path;
+   }
     : deregister_managed_instance_request)
 
 let delete_resource_policy_response_of_yojson tree path =
@@ -9234,9 +9387,10 @@ let delete_resource_policy_response_of_yojson tree path =
 let delete_resource_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     policy_hash = value_for_key policy_hash_of_yojson "PolicyHash" _list path;
-     policy_id = value_for_key policy_id_of_yojson "PolicyId" _list path;
-     resource_arn = value_for_key resource_arn_string_of_yojson "ResourceArn" _list path;
+     policy_hash = value_for_key_or ~default:"" policy_hash_of_yojson "PolicyHash" _list path;
+     policy_id = value_for_key_or ~default:"" policy_id_of_yojson "PolicyId" _list path;
+     resource_arn =
+       value_for_key_or ~default:"" resource_arn_string_of_yojson "ResourceArn" _list path;
    }
     : delete_resource_policy_request)
 
@@ -9249,7 +9403,8 @@ let delete_resource_data_sync_request_of_yojson tree path =
   ({
      sync_type =
        option_of_yojson (value_for_key resource_data_sync_type_of_yojson "SyncType") _list path;
-     sync_name = value_for_key resource_data_sync_name_of_yojson "SyncName" _list path;
+     sync_name =
+       value_for_key_or ~default:"" resource_data_sync_name_of_yojson "SyncName" _list path;
    }
     : delete_resource_data_sync_request)
 
@@ -9260,7 +9415,7 @@ let delete_patch_baseline_result_of_yojson tree path =
 
 let delete_patch_baseline_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ baseline_id = value_for_key baseline_id_of_yojson "BaselineId" _list path }
+  ({ baseline_id = value_for_key_or ~default:"" baseline_id_of_yojson "BaselineId" _list path }
     : delete_patch_baseline_request)
 
 let delete_parameters_result_of_yojson tree path =
@@ -9275,7 +9430,7 @@ let delete_parameters_result_of_yojson tree path =
 
 let delete_parameters_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ names = value_for_key parameter_name_list_of_yojson "Names" _list path }
+  ({ names = value_for_key_or ~default:[] parameter_name_list_of_yojson "Names" _list path }
     : delete_parameters_request)
 
 let delete_parameter_result_of_yojson tree path =
@@ -9284,7 +9439,7 @@ let delete_parameter_result_of_yojson tree path =
 
 let delete_parameter_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key ps_parameter_name_of_yojson "Name" _list path }
+  ({ name = value_for_key_or ~default:"" ps_parameter_name_of_yojson "Name" _list path }
     : delete_parameter_request)
 
 let delete_ops_metadata_result_of_yojson tree path =
@@ -9293,7 +9448,10 @@ let delete_ops_metadata_result_of_yojson tree path =
 
 let delete_ops_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ops_metadata_arn = value_for_key ops_metadata_arn_of_yojson "OpsMetadataArn" _list path }
+  ({
+     ops_metadata_arn =
+       value_for_key_or ~default:"" ops_metadata_arn_of_yojson "OpsMetadataArn" _list path;
+   }
     : delete_ops_metadata_request)
 
 let delete_ops_item_response_of_yojson tree path =
@@ -9302,7 +9460,7 @@ let delete_ops_item_response_of_yojson tree path =
 
 let delete_ops_item_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ops_item_id = value_for_key ops_item_id_of_yojson "OpsItemId" _list path }
+  ({ ops_item_id = value_for_key_or ~default:"" ops_item_id_of_yojson "OpsItemId" _list path }
     : delete_ops_item_request)
 
 let delete_maintenance_window_result_of_yojson tree path =
@@ -9315,7 +9473,9 @@ let delete_maintenance_window_result_of_yojson tree path =
 
 let delete_maintenance_window_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ window_id = value_for_key maintenance_window_id_of_yojson "WindowId" _list path }
+  ({
+     window_id = value_for_key_or ~default:"" maintenance_window_id_of_yojson "WindowId" _list path;
+   }
     : delete_maintenance_window_request)
 
 let delete_inventory_result_of_yojson tree path =
@@ -9340,7 +9500,8 @@ let delete_inventory_request_of_yojson tree path =
        option_of_yojson
          (value_for_key inventory_schema_delete_option_of_yojson "SchemaDeleteOption")
          _list path;
-     type_name = value_for_key inventory_item_type_name_of_yojson "TypeName" _list path;
+     type_name =
+       value_for_key_or ~default:"" inventory_item_type_name_of_yojson "TypeName" _list path;
    }
     : delete_inventory_request)
 
@@ -9356,7 +9517,7 @@ let delete_document_request_of_yojson tree path =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
    }
     : delete_document_request)
 
@@ -9384,7 +9545,9 @@ let delete_activation_result_of_yojson tree path =
 
 let delete_activation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ activation_id = value_for_key activation_id_of_yojson "ActivationId" _list path }
+  ({
+     activation_id = value_for_key_or ~default:"" activation_id_of_yojson "ActivationId" _list path;
+   }
     : delete_activation_request)
 
 let create_resource_data_sync_result_of_yojson tree path =
@@ -9402,7 +9565,8 @@ let create_resource_data_sync_request_of_yojson tree path =
        option_of_yojson
          (value_for_key resource_data_sync_s3_destination_of_yojson "S3Destination")
          _list path;
-     sync_name = value_for_key resource_data_sync_name_of_yojson "SyncName" _list path;
+     sync_name =
+       value_for_key_or ~default:"" resource_data_sync_name_of_yojson "SyncName" _list path;
    }
     : create_resource_data_sync_request)
 
@@ -9441,7 +9605,7 @@ let create_patch_baseline_request_of_yojson tree path =
        option_of_yojson (value_for_key patch_rule_group_of_yojson "ApprovalRules") _list path;
      global_filters =
        option_of_yojson (value_for_key patch_filter_group_of_yojson "GlobalFilters") _list path;
-     name = value_for_key baseline_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" baseline_name_of_yojson "Name" _list path;
      operating_system =
        option_of_yojson (value_for_key operating_system_of_yojson "OperatingSystem") _list path;
    }
@@ -9460,7 +9624,8 @@ let create_ops_metadata_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      metadata = option_of_yojson (value_for_key metadata_map_of_yojson "Metadata") _list path;
-     resource_id = value_for_key ops_metadata_resource_id_of_yojson "ResourceId" _list path;
+     resource_id =
+       value_for_key_or ~default:"" ops_metadata_resource_id_of_yojson "ResourceId" _list path;
    }
     : create_ops_metadata_request)
 
@@ -9488,8 +9653,8 @@ let create_ops_item_request_of_yojson tree path =
      severity = option_of_yojson (value_for_key ops_item_severity_of_yojson "Severity") _list path;
      category = option_of_yojson (value_for_key ops_item_category_of_yojson "Category") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     title = value_for_key ops_item_title_of_yojson "Title" _list path;
-     source = value_for_key ops_item_source_of_yojson "Source" _list path;
+     title = value_for_key_or ~default:"" ops_item_title_of_yojson "Title" _list path;
+     source = value_for_key_or ~default:"" ops_item_source_of_yojson "Source" _list path;
      related_ops_items =
        option_of_yojson (value_for_key related_ops_items_of_yojson "RelatedOpsItems") _list path;
      priority = option_of_yojson (value_for_key ops_item_priority_of_yojson "Priority") _list path;
@@ -9501,7 +9666,8 @@ let create_ops_item_request_of_yojson tree path =
          _list path;
      ops_item_type =
        option_of_yojson (value_for_key ops_item_type_of_yojson "OpsItemType") _list path;
-     description = value_for_key ops_item_description_of_yojson "Description" _list path;
+     description =
+       value_for_key_or ~default:"" ops_item_description_of_yojson "Description" _list path;
    }
     : create_ops_item_request)
 
@@ -9519,10 +9685,11 @@ let create_maintenance_window_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      allow_unassociated_targets =
-       value_for_key maintenance_window_allow_unassociated_targets_of_yojson
+       value_for_key_or ~default:false maintenance_window_allow_unassociated_targets_of_yojson
          "AllowUnassociatedTargets" _list path;
-     cutoff = value_for_key maintenance_window_cutoff_of_yojson "Cutoff" _list path;
-     duration = value_for_key maintenance_window_duration_hours_of_yojson "Duration" _list path;
+     cutoff = value_for_key_or ~default:0 maintenance_window_cutoff_of_yojson "Cutoff" _list path;
+     duration =
+       value_for_key_or ~default:0 maintenance_window_duration_hours_of_yojson "Duration" _list path;
      schedule_offset =
        option_of_yojson
          (value_for_key maintenance_window_offset_of_yojson "ScheduleOffset")
@@ -9531,7 +9698,8 @@ let create_maintenance_window_request_of_yojson tree path =
        option_of_yojson
          (value_for_key maintenance_window_timezone_of_yojson "ScheduleTimezone")
          _list path;
-     schedule = value_for_key maintenance_window_schedule_of_yojson "Schedule" _list path;
+     schedule =
+       value_for_key_or ~default:"" maintenance_window_schedule_of_yojson "Schedule" _list path;
      end_date =
        option_of_yojson
          (value_for_key maintenance_window_string_date_time_of_yojson "EndDate")
@@ -9544,7 +9712,7 @@ let create_maintenance_window_request_of_yojson tree path =
        option_of_yojson
          (value_for_key maintenance_window_description_of_yojson "Description")
          _list path;
-     name = value_for_key maintenance_window_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" maintenance_window_name_of_yojson "Name" _list path;
    }
     : create_maintenance_window_request)
 
@@ -9571,12 +9739,12 @@ let create_document_request_of_yojson tree path =
        option_of_yojson (value_for_key document_version_name_of_yojson "VersionName") _list path;
      display_name =
        option_of_yojson (value_for_key document_display_name_of_yojson "DisplayName") _list path;
-     name = value_for_key document_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_name_of_yojson "Name" _list path;
      attachments =
        option_of_yojson (value_for_key attachments_source_list_of_yojson "Attachments") _list path;
      requires =
        option_of_yojson (value_for_key document_requires_list_of_yojson "Requires") _list path;
-     content = value_for_key document_content_of_yojson "Content" _list path;
+     content = value_for_key_or ~default:"" document_content_of_yojson "Content" _list path;
    }
     : create_document_request)
 
@@ -9647,7 +9815,7 @@ let create_association_request_of_yojson tree path =
      instance_id = option_of_yojson (value_for_key instance_id_of_yojson "InstanceId") _list path;
      document_version =
        option_of_yojson (value_for_key document_version_of_yojson "DocumentVersion") _list path;
-     name = value_for_key document_ar_n_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" document_ar_n_of_yojson "Name" _list path;
    }
     : create_association_request)
 
@@ -9677,7 +9845,9 @@ let create_association_batch_request_of_yojson tree path =
          (value_for_key association_dispatch_assume_role_arn_of_yojson
             "AssociationDispatchAssumeRole")
          _list path;
-     entries = value_for_key create_association_batch_request_entries_of_yojson "Entries" _list path;
+     entries =
+       value_for_key_or ~default:[] create_association_batch_request_entries_of_yojson "Entries"
+         _list path;
    }
     : create_association_batch_request)
 
@@ -9713,7 +9883,7 @@ let create_activation_request_of_yojson tree path =
        option_of_yojson (value_for_key expiration_date_of_yojson "ExpirationDate") _list path;
      registration_limit =
        option_of_yojson (value_for_key registration_limit_of_yojson "RegistrationLimit") _list path;
-     iam_role = value_for_key iam_role_of_yojson "IamRole" _list path;
+     iam_role = value_for_key_or ~default:"" iam_role_of_yojson "IamRole" _list path;
      default_instance_name =
        option_of_yojson
          (value_for_key default_instance_name_of_yojson "DefaultInstanceName")
@@ -9737,7 +9907,8 @@ let cancel_maintenance_window_execution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      window_execution_id =
-       value_for_key maintenance_window_execution_id_of_yojson "WindowExecutionId" _list path;
+       value_for_key_or ~default:"" maintenance_window_execution_id_of_yojson "WindowExecutionId"
+         _list path;
    }
     : cancel_maintenance_window_execution_request)
 
@@ -9750,7 +9921,7 @@ let cancel_command_request_of_yojson tree path =
   ({
      instance_ids =
        option_of_yojson (value_for_key instance_id_list_of_yojson "InstanceIds") _list path;
-     command_id = value_for_key command_id_of_yojson "CommandId" _list path;
+     command_id = value_for_key_or ~default:"" command_id_of_yojson "CommandId" _list path;
    }
     : cancel_command_request)
 
@@ -9768,14 +9939,15 @@ let associate_ops_item_related_item_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_uri =
-       value_for_key ops_item_related_item_association_resource_uri_of_yojson "ResourceUri" _list
-         path;
+       value_for_key_or ~default:"" ops_item_related_item_association_resource_uri_of_yojson
+         "ResourceUri" _list path;
      resource_type =
-       value_for_key ops_item_related_item_association_resource_type_of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" ops_item_related_item_association_resource_type_of_yojson
+         "ResourceType" _list path;
      association_type =
-       value_for_key ops_item_related_item_association_type_of_yojson "AssociationType" _list path;
-     ops_item_id = value_for_key ops_item_id_of_yojson "OpsItemId" _list path;
+       value_for_key_or ~default:"" ops_item_related_item_association_type_of_yojson
+         "AssociationType" _list path;
+     ops_item_id = value_for_key_or ~default:"" ops_item_id_of_yojson "OpsItemId" _list path;
    }
     : associate_ops_item_related_item_request)
 
@@ -9786,8 +9958,8 @@ let add_tags_to_resource_result_of_yojson tree path =
 let add_tags_to_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
      resource_type = value_for_key resource_type_for_tagging_of_yojson "ResourceType" _list path;
    }
     : add_tags_to_resource_request)

@@ -55,7 +55,10 @@ let lambda_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      behavior =
-       option_of_yojson (value_for_key lambda_ungraceful_behavior_of_yojson "behavior") _list path;
+       Some
+         (value_for_key_or
+            ~default:(SKIP : lambda_ungraceful_behavior)
+            lambda_ungraceful_behavior_of_yojson "behavior" _list path);
    }
     : lambda_ungraceful)
 
@@ -66,13 +69,13 @@ let custom_action_lambda_configuration_of_yojson tree path =
        option_of_yojson (value_for_key lambda_ungraceful_of_yojson "ungraceful") _list path;
      region_to_run = value_for_key region_to_run_in_of_yojson "regionToRun" _list path;
      retry_interval_minutes =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.float__of_yojson "retryIntervalMinutes"
-         _list path;
-     lambdas = value_for_key lambda_list_of_yojson "lambdas" _list path;
+       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.float__of_yojson
+         "retryIntervalMinutes" _list path;
+     lambdas = value_for_key_or ~default:[] lambda_list_of_yojson "lambdas" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : custom_action_lambda_configuration)
 
@@ -97,7 +100,7 @@ let ec2_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      minimum_success_percentage =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "minimumSuccessPercentage" _list path;
    }
     : ec2_ungraceful)
@@ -116,19 +119,20 @@ let ec2_asg_capacity_increase_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key ec2_asg_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : ec2_asg_capacity_monitoring_approach)
+            ec2_asg_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful = option_of_yojson (value_for_key ec2_ungraceful_of_yojson "ungraceful") _list path;
-     asgs = value_for_key asg_list_of_yojson "asgs" _list path;
+     asgs = value_for_key_or ~default:[] asg_list_of_yojson "asgs" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : ec2_asg_capacity_increase_configuration)
 
@@ -137,11 +141,11 @@ let role_arn_of_yojson = string_of_yojson
 let execution_approval_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     approval_role = value_for_key role_arn_of_yojson "approvalRole" _list path;
+     approval_role = value_for_key_or ~default:"" role_arn_of_yojson "approvalRole" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : execution_approval_configuration)
 
@@ -162,7 +166,7 @@ let arc_routing_control_state_of_yojson tree path =
   ({
      state = value_for_key routing_control_state_change_of_yojson "state" _list path;
      routing_control_arn =
-       value_for_key routing_control_arn_of_yojson "routingControlArn" _list path;
+       value_for_key_or ~default:"" routing_control_arn_of_yojson "routingControlArn" _list path;
    }
     : arc_routing_control_state)
 
@@ -177,7 +181,8 @@ let arc_routing_control_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      region_and_routing_controls =
-       value_for_key region_and_routing_controls_of_yojson "regionAndRoutingControls" _list path;
+       value_for_key_or ~default:[] region_and_routing_controls_of_yojson "regionAndRoutingControls"
+         _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -185,9 +190,9 @@ let arc_routing_control_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : arc_routing_control_configuration)
 
@@ -228,12 +233,16 @@ let global_aurora_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      database_cluster_arns =
-       value_for_key aurora_cluster_arns_of_yojson "databaseClusterArns" _list path;
+       value_for_key_or ~default:[] aurora_cluster_arns_of_yojson "databaseClusterArns" _list path;
      global_cluster_identifier =
-       value_for_key global_cluster_identifier_of_yojson "globalClusterIdentifier" _list path;
+       value_for_key_or ~default:"" global_cluster_identifier_of_yojson "globalClusterIdentifier"
+         _list path;
      ungraceful =
        option_of_yojson (value_for_key global_aurora_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key global_aurora_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : global_aurora_default_behavior)
+         global_aurora_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -241,9 +250,9 @@ let global_aurora_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : global_aurora_configuration)
 
@@ -252,7 +261,7 @@ let plan_arn_of_yojson = string_of_yojson
 let region_switch_plan_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -287,7 +296,7 @@ let ecs_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      minimum_success_percentage =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "minimumSuccessPercentage" _list path;
    }
     : ecs_ungraceful)
@@ -306,19 +315,20 @@ let ecs_capacity_increase_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key ecs_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : ecs_capacity_monitoring_approach)
+            ecs_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful = option_of_yojson (value_for_key ecs_ungraceful_of_yojson "ungraceful") _list path;
-     services = value_for_key service_list_of_yojson "services" _list path;
+     services = value_for_key_or ~default:[] service_list_of_yojson "services" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : ecs_capacity_increase_configuration)
 
@@ -326,10 +336,11 @@ let kubernetes_resource_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kind =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kind" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "kind"
+         _list path;
      api_version =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "apiVersion" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "apiVersion" _list path;
    }
     : kubernetes_resource_type)
 
@@ -343,8 +354,9 @@ let kubernetes_scaling_resource_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "hpaName")
          _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
-     namespace = value_for_key kubernetes_namespace_of_yojson "namespace" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
+         _list path;
+     namespace = value_for_key_or ~default:"" kubernetes_namespace_of_yojson "namespace" _list path;
    }
     : kubernetes_scaling_resource)
 
@@ -365,7 +377,7 @@ let eks_cluster_arn_of_yojson = string_of_yojson
 let eks_cluster_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cluster_arn = value_for_key eks_cluster_arn_of_yojson "clusterArn" _list path;
+     cluster_arn = value_for_key_or ~default:"" eks_cluster_arn_of_yojson "clusterArn" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -381,7 +393,7 @@ let eks_resource_scaling_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      minimum_success_percentage =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "minimumSuccessPercentage" _list path;
    }
     : eks_resource_scaling_ungraceful)
@@ -399,13 +411,14 @@ let eks_resource_scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      capacity_monitoring_approach =
-       option_of_yojson
-         (value_for_key eks_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SAMPLED_MAX_IN_LAST_24_HOURS : eks_capacity_monitoring_approach)
+            eks_capacity_monitoring_approach_of_yojson "capacityMonitoringApproach" _list path);
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      ungraceful =
        option_of_yojson
          (value_for_key eks_resource_scaling_ungraceful_of_yojson "ungraceful")
@@ -416,11 +429,13 @@ let eks_resource_scaling_configuration_of_yojson tree path =
          (value_for_key kubernetes_scaling_apps_of_yojson "scalingResources")
          _list path;
      kubernetes_resource_type =
-       value_for_key kubernetes_resource_type_of_yojson "kubernetesResourceType" _list path;
+       value_for_key_or
+         ~default:({ kind = ""; api_version = "" } : kubernetes_resource_type)
+         kubernetes_resource_type_of_yojson "kubernetesResourceType" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : eks_resource_scaling_configuration)
 
@@ -449,8 +464,10 @@ let route53_health_check_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key route53_resource_record_set_list_of_yojson "recordSets")
          _list path;
-     record_name = value_for_key route53_record_name_of_yojson "recordName" _list path;
-     hosted_zone_id = value_for_key route53_hosted_zone_id_of_yojson "hostedZoneId" _list path;
+     record_name =
+       value_for_key_or ~default:"" route53_record_name_of_yojson "recordName" _list path;
+     hosted_zone_id =
+       value_for_key_or ~default:"" route53_hosted_zone_id_of_yojson "hostedZoneId" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -458,9 +475,9 @@ let route53_health_check_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : route53_health_check_configuration)
 
@@ -503,13 +520,17 @@ let document_db_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      database_cluster_arns =
-       value_for_key document_db_cluster_arns_of_yojson "databaseClusterArns" _list path;
-     global_cluster_identifier =
-       value_for_key document_db_global_cluster_identifier_of_yojson "globalClusterIdentifier" _list
+       value_for_key_or ~default:[] document_db_cluster_arns_of_yojson "databaseClusterArns" _list
          path;
+     global_cluster_identifier =
+       value_for_key_or ~default:"" document_db_global_cluster_identifier_of_yojson
+         "globalClusterIdentifier" _list path;
      ungraceful =
        option_of_yojson (value_for_key document_db_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key document_db_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : document_db_default_behavior)
+         document_db_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -517,9 +538,9 @@ let document_db_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : document_db_configuration)
 
@@ -532,7 +553,7 @@ let rds_promote_read_replica_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      db_instance_arn_map =
-       value_for_key rds_db_instance_arn_map_of_yojson "dbInstanceArnMap" _list path;
+       value_for_key_or ~default:[] rds_db_instance_arn_map_of_yojson "dbInstanceArnMap" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -540,9 +561,9 @@ let rds_promote_read_replica_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : rds_promote_read_replica_configuration)
 
@@ -550,7 +571,7 @@ let rds_create_cross_region_replica_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      db_instance_arn_map =
-       value_for_key rds_db_instance_arn_map_of_yojson "dbInstanceArnMap" _list path;
+       value_for_key_or ~default:[] rds_db_instance_arn_map_of_yojson "dbInstanceArnMap" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -558,9 +579,9 @@ let rds_create_cross_region_replica_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : rds_create_cross_region_replica_configuration)
 
@@ -579,7 +600,7 @@ let event_source_mapping_arn_of_yojson = string_of_yojson
 let event_source_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key event_source_mapping_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" event_source_mapping_arn_of_yojson "arn" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -607,9 +628,10 @@ let lambda_event_source_mapping_ungraceful_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      behavior =
-       option_of_yojson
-         (value_for_key lambda_event_source_mapping_ungraceful_behavior_of_yojson "behavior")
-         _list path;
+       Some
+         (value_for_key_or
+            ~default:(SKIP : lambda_event_source_mapping_ungraceful_behavior)
+            lambda_event_source_mapping_ungraceful_behavior_of_yojson "behavior" _list path);
    }
     : lambda_event_source_mapping_ungraceful)
 
@@ -621,13 +643,13 @@ let lambda_event_source_mapping_configuration_of_yojson tree path =
          (value_for_key lambda_event_source_mapping_ungraceful_of_yojson "ungraceful")
          _list path;
      region_event_source_mappings =
-       value_for_key region_event_source_mapping_map_of_yojson "regionEventSourceMappings" _list
-         path;
+       value_for_key_or ~default:[] region_event_source_mapping_map_of_yojson
+         "regionEventSourceMappings" _list path;
      action = value_for_key event_source_mapping_action_of_yojson "action" _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : lambda_event_source_mapping_configuration)
 
@@ -638,13 +660,15 @@ let aurora_serverless_scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_percent =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "targetPercent")
-         _list path;
+       Some
+         (value_for_key_or ~default:100 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "targetPercent" _list path);
      region_database_cluster_arns =
-       value_for_key region_aurora_cluster_map_of_yojson "regionDatabaseClusterArns" _list path;
+       value_for_key_or ~default:[] region_aurora_cluster_map_of_yojson "regionDatabaseClusterArns"
+         _list path;
      global_cluster_identifier =
-       value_for_key global_cluster_identifier_of_yojson "globalClusterIdentifier" _list path;
+       value_for_key_or ~default:"" global_cluster_identifier_of_yojson "globalClusterIdentifier"
+         _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -652,9 +676,9 @@ let aurora_serverless_scaling_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : aurora_serverless_scaling_configuration)
 
@@ -667,11 +691,14 @@ let aurora_provisioned_scaling_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      instance_arns =
-       value_for_key region_aurora_instance_arn_map_of_yojson "instanceArns" _list path;
+       value_for_key_or ~default:[] region_aurora_instance_arn_map_of_yojson "instanceArns" _list
+         path;
      region_database_cluster_arns =
-       value_for_key region_aurora_cluster_map_of_yojson "regionDatabaseClusterArns" _list path;
+       value_for_key_or ~default:[] region_aurora_cluster_map_of_yojson "regionDatabaseClusterArns"
+         _list path;
      global_cluster_identifier =
-       value_for_key global_cluster_identifier_of_yojson "globalClusterIdentifier" _list path;
+       value_for_key_or ~default:"" global_cluster_identifier_of_yojson "globalClusterIdentifier"
+         _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -679,9 +706,9 @@ let aurora_provisioned_scaling_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : aurora_provisioned_scaling_configuration)
 
@@ -724,13 +751,17 @@ let neptune_global_database_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      region_database_cluster_arns =
-       value_for_key region_neptune_cluster_arn_map_of_yojson "regionDatabaseClusterArns" _list path;
+       value_for_key_or ~default:[] region_neptune_cluster_arn_map_of_yojson
+         "regionDatabaseClusterArns" _list path;
      global_cluster_identifier =
-       value_for_key neptune_global_cluster_identifier_of_yojson "globalClusterIdentifier" _list
-         path;
+       value_for_key_or ~default:"" neptune_global_cluster_identifier_of_yojson
+         "globalClusterIdentifier" _list path;
      ungraceful =
        option_of_yojson (value_for_key neptune_ungraceful_of_yojson "ungraceful") _list path;
-     behavior = value_for_key neptune_default_behavior_of_yojson "behavior" _list path;
+     behavior =
+       value_for_key_or
+         ~default:(SWITCHOVER_ONLY : neptune_default_behavior)
+         neptune_default_behavior_of_yojson "behavior" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -738,9 +769,9 @@ let neptune_global_database_configuration_of_yojson tree path =
      cross_account_role =
        option_of_yojson (value_for_key iam_role_arn_of_yojson "crossAccountRole") _list path;
      timeout_minutes =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "timeoutMinutes")
-         _list path;
+       Some
+         (value_for_key_or ~default:60 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "timeoutMinutes" _list path);
    }
     : neptune_global_database_configuration)
 
@@ -812,7 +843,7 @@ let rec execution_block_configuration_of_yojson (tree : t) path =
 
 and parallel_execution_block_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ steps = value_for_key steps_of_yojson "steps" _list path }
+  ({ steps = value_for_key_or ~default:[] steps_of_yojson "steps" _list path }
     : parallel_execution_block_configuration)
 
 and step_of_yojson tree path =
@@ -827,7 +858,7 @@ and step_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     name = value_for_key step_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" step_name_of_yojson "name" _list path;
    }
     : step)
 
@@ -865,8 +896,8 @@ let associated_alarm_of_yojson tree path =
   ({
      alarm_type = value_for_key alarm_type_of_yojson "alarmType" _list path;
      resource_identifier =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceIdentifier"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "resourceIdentifier" _list path;
      external_id =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "externalId")
@@ -894,8 +925,8 @@ let trigger_condition_of_yojson tree path =
   ({
      condition = value_for_key alarm_condition_of_yojson "condition" _list path;
      associated_alarm_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "associatedAlarmName"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "associatedAlarmName" _list path;
    }
     : trigger_condition)
 
@@ -906,11 +937,12 @@ let trigger_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      min_delay_minutes_between_executions =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
          "minDelayMinutesBetweenExecutions" _list path;
-     conditions = value_for_key trigger_condition_list_of_yojson "conditions" _list path;
+     conditions =
+       value_for_key_or ~default:[] trigger_condition_list_of_yojson "conditions" _list path;
      action = value_for_key workflow_target_action_of_yojson "action" _list path;
-     target_region = value_for_key region_of_yojson "targetRegion" _list path;
+     target_region = value_for_key_or ~default:"" region_of_yojson "targetRegion" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
@@ -975,11 +1007,11 @@ let plan_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "version")
          _list path;
-     owner = value_for_key account_id_of_yojson "owner" _list path;
+     owner = value_for_key_or ~default:"" account_id_of_yojson "owner" _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
      recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
-     regions = value_for_key region_list_of_yojson "regions" _list path;
-     name = value_for_key plan_name_of_yojson "name" _list path;
+     regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
+     name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
      report_configuration =
        option_of_yojson
          (value_for_key report_configuration_of_yojson "reportConfiguration")
@@ -992,13 +1024,13 @@ let plan_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
             "recoveryTimeObjectiveMinutes")
          _list path;
-     execution_role = value_for_key iam_role_arn_of_yojson "executionRole" _list path;
-     workflows = value_for_key workflow_list_of_yojson "workflows" _list path;
+     execution_role = value_for_key_or ~default:"" iam_role_arn_of_yojson "executionRole" _list path;
+     workflows = value_for_key_or ~default:[] workflow_list_of_yojson "workflows" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : plan)
 
@@ -1022,13 +1054,13 @@ let update_plan_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
             "recoveryTimeObjectiveMinutes")
          _list path;
-     execution_role = value_for_key iam_role_arn_of_yojson "executionRole" _list path;
-     workflows = value_for_key workflow_list_of_yojson "workflows" _list path;
+     execution_role = value_for_key_or ~default:"" iam_role_arn_of_yojson "executionRole" _list path;
+     workflows = value_for_key_or ~default:[] workflow_list_of_yojson "workflows" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : update_plan_request)
 
@@ -1055,10 +1087,11 @@ let update_plan_execution_step_request_of_yojson tree path =
      action_to_take =
        value_for_key update_plan_execution_step_action_of_yojson "actionToTake" _list path;
      step_name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "stepName" _list path;
-     comment = value_for_key execution_comment_of_yojson "comment" _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "stepName" _list path;
+     comment = value_for_key_or ~default:"" execution_comment_of_yojson "comment" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : update_plan_execution_step_request)
 
@@ -1066,7 +1099,8 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -1074,7 +1108,8 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : access_denied_exception)
 
@@ -1099,8 +1134,8 @@ let update_plan_execution_request_of_yojson tree path =
   ({
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
      action = value_for_key update_plan_execution_action_of_yojson "action" _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : update_plan_execution_request)
 
@@ -1108,7 +1143,8 @@ let illegal_state_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : illegal_state_exception)
 
@@ -1122,8 +1158,9 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_tag_keys = value_for_key tag_keys_of_yojson "resourceTagKeys" _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     resource_tag_keys =
+       value_for_key_or ~default:[] tag_keys_of_yojson "resourceTagKeys" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : untag_resource_request)
 
@@ -1131,7 +1168,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : internal_server_exception)
 
@@ -1145,8 +1183,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tags_of_yojson "tags" _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : tag_resource_request)
 
@@ -1241,9 +1279,9 @@ let start_plan_execution_request_of_yojson tree path =
      mode = option_of_yojson (value_for_key execution_mode_of_yojson "mode") _list path;
      action = value_for_key execution_action_of_yojson "action" _list path;
      target_region =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "targetRegion" _list
-         path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "targetRegion" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : start_plan_execution_request)
 
@@ -1251,7 +1289,8 @@ let illegal_argument_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : illegal_argument_exception)
 
@@ -1281,13 +1320,15 @@ let route53_health_check_id_of_yojson = string_of_yojson
 let route53_health_check_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     region = value_for_key region_of_yojson "region" _list path;
+     region = value_for_key_or ~default:"" region_of_yojson "region" _list path;
      status =
        option_of_yojson (value_for_key route53_health_check_status_of_yojson "status") _list path;
      health_check_id =
        option_of_yojson (value_for_key route53_health_check_id_of_yojson "healthCheckId") _list path;
-     record_name = value_for_key route53_record_name_of_yojson "recordName" _list path;
-     hosted_zone_id = value_for_key route53_hosted_zone_id_of_yojson "hostedZoneId" _list path;
+     record_name =
+       value_for_key_or ~default:"" route53_record_name_of_yojson "recordName" _list path;
+     hosted_zone_id =
+       value_for_key_or ~default:"" route53_hosted_zone_id_of_yojson "hostedZoneId" _list path;
    }
     : route53_health_check)
 
@@ -1324,16 +1365,19 @@ let resource_warning_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      warning_message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "warningMessage"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "warningMessage" _list path;
      warning_updated_time =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "warningUpdatedTime" _list path;
      warning_status = value_for_key resource_warning_status_of_yojson "warningStatus" _list path;
      resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "resourceArn") _list path;
      step_name = option_of_yojson (value_for_key step_name_of_yojson "stepName") _list path;
      version =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "version" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "version" _list path;
      workflow = option_of_yojson (value_for_key minimal_workflow_of_yojson "workflow") _list path;
    }
     : resource_warning)
@@ -1400,10 +1444,10 @@ let abbreviated_plan_of_yojson tree path =
          _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
      recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
-     regions = value_for_key region_list_of_yojson "regions" _list path;
-     name = value_for_key plan_name_of_yojson "name" _list path;
-     owner = value_for_key account_id_of_yojson "owner" _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
+     name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
+     owner = value_for_key_or ~default:"" account_id_of_yojson "owner" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : abbreviated_plan)
 
@@ -1418,7 +1462,8 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key plan_arn_of_yojson "arn" _list path } : list_tags_for_resource_request)
+  ({ arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path }
+    : list_tags_for_resource_request)
 
 let list_route53_health_checks_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1440,7 +1485,7 @@ let list_route53_health_checks_request_of_yojson tree path =
        option_of_yojson (value_for_key route53_record_name_of_yojson "recordName") _list path;
      hosted_zone_id =
        option_of_yojson (value_for_key route53_hosted_zone_id_of_yojson "hostedZoneId") _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : list_route53_health_checks_request)
 
@@ -1464,7 +1509,7 @@ let list_route53_health_checks_in_region_request_of_yojson tree path =
        option_of_yojson (value_for_key route53_record_name_of_yojson "recordName") _list path;
      hosted_zone_id =
        option_of_yojson (value_for_key route53_hosted_zone_id_of_yojson "hostedZoneId") _list path;
-     arn = value_for_key plan_arn_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path;
    }
     : list_route53_health_checks_in_region_request)
 
@@ -1531,8 +1576,8 @@ let abbreviated_execution_of_yojson tree path =
             "recoveryExecutionId")
          _list path;
      execution_region =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "executionRegion"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "executionRegion" _list path;
      execution_action = value_for_key execution_action_of_yojson "executionAction" _list path;
      execution_state = value_for_key execution_state_of_yojson "executionState" _list path;
      mode = value_for_key execution_mode_of_yojson "mode" _list path;
@@ -1542,8 +1587,10 @@ let abbreviated_execution_of_yojson tree path =
             "endTime")
          _list path;
      start_time =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "startTime" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "startTime" _list
+         path;
      comment =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "comment")
@@ -1557,8 +1604,8 @@ let abbreviated_execution_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "version")
          _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : abbreviated_execution)
 
@@ -1591,7 +1638,7 @@ let list_plan_executions_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_executions_max_results_of_yojson "maxResults")
          _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : list_plan_executions_request)
 
@@ -1639,7 +1686,8 @@ let execution_event_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "previousEventId")
          _list path;
      event_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "eventId" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "eventId" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
@@ -1690,8 +1738,8 @@ let list_plan_execution_events_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_execution_events_max_results_of_yojson "maxResults")
          _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : list_plan_execution_events_request)
 
@@ -1701,7 +1749,7 @@ let get_plan_response_of_yojson tree path =
 
 let get_plan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key plan_arn_of_yojson "arn" _list path } : get_plan_request)
+  ({ arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path } : get_plan_request)
 
 let get_plan_in_region_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1710,7 +1758,8 @@ let get_plan_in_region_response_of_yojson tree path =
 
 let get_plan_in_region_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key plan_arn_of_yojson "arn" _list path } : get_plan_in_region_request)
+  ({ arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path }
+    : get_plan_in_region_request)
 
 let get_plan_execution_step_states_max_results_of_yojson = int_of_yojson
 
@@ -1751,8 +1800,8 @@ let get_plan_execution_response_of_yojson tree path =
             "recoveryExecutionId")
          _list path;
      execution_region =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "executionRegion"
-         _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "executionRegion" _list path;
      execution_action = value_for_key execution_action_of_yojson "executionAction" _list path;
      execution_state = value_for_key execution_state_of_yojson "executionState" _list path;
      mode = value_for_key execution_mode_of_yojson "mode" _list path;
@@ -1762,8 +1811,10 @@ let get_plan_execution_response_of_yojson tree path =
             "endTime")
          _list path;
      start_time =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
-         "startTime" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson "startTime" _list
+         path;
      comment =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "comment")
@@ -1777,8 +1828,8 @@ let get_plan_execution_response_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "version")
          _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : get_plan_execution_response)
 
@@ -1793,8 +1844,8 @@ let get_plan_execution_request_of_yojson tree path =
        option_of_yojson
          (value_for_key get_plan_execution_step_states_max_results_of_yojson "maxResults")
          _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : get_plan_execution_request)
 
@@ -1827,7 +1878,7 @@ let get_plan_evaluation_status_response_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
             "lastEvaluationTime")
          _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : get_plan_evaluation_status_response)
 
@@ -1836,7 +1887,7 @@ let get_plan_evaluation_status_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : get_plan_evaluation_status_request)
 
@@ -1846,7 +1897,7 @@ let delete_plan_response_of_yojson tree path =
 
 let delete_plan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key plan_arn_of_yojson "arn" _list path } : delete_plan_request)
+  ({ arn = value_for_key_or ~default:"" plan_arn_of_yojson "arn" _list path } : delete_plan_request)
 
 let create_plan_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1859,8 +1910,8 @@ let create_plan_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "tags") _list path;
      primary_region = option_of_yojson (value_for_key region_of_yojson "primaryRegion") _list path;
      recovery_approach = value_for_key recovery_approach_of_yojson "recoveryApproach" _list path;
-     regions = value_for_key region_list_of_yojson "regions" _list path;
-     name = value_for_key plan_name_of_yojson "name" _list path;
+     regions = value_for_key_or ~default:[] region_list_of_yojson "regions" _list path;
+     name = value_for_key_or ~default:"" plan_name_of_yojson "name" _list path;
      report_configuration =
        option_of_yojson
          (value_for_key report_configuration_of_yojson "reportConfiguration")
@@ -1873,8 +1924,8 @@ let create_plan_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
             "recoveryTimeObjectiveMinutes")
          _list path;
-     execution_role = value_for_key iam_role_arn_of_yojson "executionRole" _list path;
-     workflows = value_for_key workflow_list_of_yojson "workflows" _list path;
+     execution_role = value_for_key_or ~default:"" iam_role_arn_of_yojson "executionRole" _list path;
+     workflows = value_for_key_or ~default:[] workflow_list_of_yojson "workflows" _list path;
      description =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
@@ -1890,8 +1941,8 @@ let cancel_plan_execution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : cancel_plan_execution_request)
 
@@ -1913,8 +1964,8 @@ let approve_plan_execution_step_request_of_yojson tree path =
   ({
      comment = option_of_yojson (value_for_key execution_comment_of_yojson "comment") _list path;
      approval = value_for_key approval_of_yojson "approval" _list path;
-     step_name = value_for_key step_name_of_yojson "stepName" _list path;
-     execution_id = value_for_key execution_id_of_yojson "executionId" _list path;
-     plan_arn = value_for_key plan_arn_of_yojson "planArn" _list path;
+     step_name = value_for_key_or ~default:"" step_name_of_yojson "stepName" _list path;
+     execution_id = value_for_key_or ~default:"" execution_id_of_yojson "executionId" _list path;
+     plan_arn = value_for_key_or ~default:"" plan_arn_of_yojson "planArn" _list path;
    }
     : approve_plan_execution_step_request)
