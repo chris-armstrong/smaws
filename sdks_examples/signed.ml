@@ -31,7 +31,9 @@ let _ =
             ]
           in
           Fmt.pr "before signing@.";
-          let headers = Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body in
+          let headers =
+            Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body ()
+          in
           let body = `String body in
 
           let ( let* ) res map = Result.map map res in
