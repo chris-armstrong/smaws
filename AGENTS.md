@@ -113,6 +113,8 @@ vendored from smithy (source commit in `smaws_lib/dune`).
    module ServiceName = Smaws_Client_ServiceName
    ```
 7. Run `dune build` then `dune fmt` to verify.
+8. Refresh the endpoint tests' model list: `dune runtest endpoint_tests` reports a diff on
+   `endpoint_tests/dune.inc`; accept it with `dune promote`.
 
 The service's protocol must be implemented before generation will produce working code — check the table above.
 

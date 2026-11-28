@@ -1,5 +1,6 @@
 ; Runs the smithy.rules#endpointTests of every generated SDK. The SDKs and their models are
-; read from the per-service dune files, so new SDKs are picked up automatically.
+; read from the per-service dune files, so new SDKs are picked up automatically; the
+; dependencies on exactly those models live in dune.inc, which is kept up to date below.
 
 (rule
  (target registry.ml)
@@ -10,9 +11,25 @@
    %{target}
    (run %{exe:gen/gen_registry.exe} registry %{deps}))))
 
+(include dune.inc)
+
+(rule
+ (target dune.inc.gen)
+ (deps
+  (glob_files_rec ../sdks/dune))
+ (action
+  (with-stdout-to
+   %{target}
+   (run %{exe:gen/gen_registry.exe} models-alias %{deps}))))
+
+(rule
+ (alias runtest)
+ (action
+  (diff dune.inc dune.inc.gen)))
+
 (test
  (name endpoint_tests)
  (modules endpoint_tests registry)
  (libraries smaws-clients smaws_parse smithy_ast yojson alcotest)
  (deps
-  (glob_files_rec ../api-models-aws/models/*.json)))
+  (alias endpoint_models)))
