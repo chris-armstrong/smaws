@@ -107,71 +107,83 @@ let error_to_string = function
 
 let pp_error fmt e = Fmt.pf fmt "%s" (error_to_string e)
 
-let request_with_metadata (type http_t) ~(shape_name : string) ~(service : Service.descriptor)
-    ~(context : http_t Context.t) ~(input : json_type)
+let endpoint_failure message =
+  ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
+    { Response.request_id = None } )
+
+let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
+    ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)
     ~(output_deserializer : json_type -> string list -> 'res)
     ~(error_deserializer : json_type -> string list -> 'error) =
   let open Json.DeserializeHelpers in
   let ( let* ) = Result.bind in
   let ( let+ ) res map = Result.map map res in
   let config = Context.config context in
-  let uri = Service.makeUri ~config ~service in
-  let body = json_to_string input in
-  let service_version =
-    match service.protocol with
-    | Service.AwsJson_1_0 -> "application/x-amz-json-1.0"
-    | Service.AwsJson_1_1 -> "application/x-amz-json-1.1"
-    | _ -> failwith "Unsupported service protocol"
-  in
-  let headers = [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ] in
-  let auth = config.resolveAuth () in
-  let region = config.resolveRegion () in
-  let headers = Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body () in
-  let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
-  let http = Context.http context in
-  match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with
-  | Ok (response, body) -> begin
-      let response_headers = Http.Response.headers response in
-      let request_id =
-        let find ~f headers =
-          List.find_map
-            (fun (k, v) -> if f (String.lowercase_ascii k) then Some v else None)
-            headers
-        in
-        match find ~f:(String.equal "x-amzn-requestid") response_headers with
-        | Some _ as v -> v
-        | None -> find ~f:(String.equal "x-amz-request-id") response_headers
+  match Service.request_endpoint ~params:endpoint_params ~config ~service () with
+  | Error message -> Error (endpoint_failure message)
+  | Ok endpoint -> (
+      let uri = endpoint.uri in
+      let body = json_to_string input in
+      let service_version =
+        match service.protocol with
+        | Service.AwsJson_1_0 -> "application/x-amz-json-1.0"
+        | Service.AwsJson_1_1 -> "application/x-amz-json-1.1"
+        | _ -> failwith "Unsupported service protocol"
       in
-      let body = body |> Http.Body.to_string in
-
-      let body_res =
-        match body with
-        | Some body when not (String.equal (String.trim body) "") ->
-            Fmt.pr "Response body: %s" body;
-
-            body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
-        | _ -> `Assoc []
+      let headers =
+        endpoint.headers @ [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ]
       in
+      let headers =
+        Sign.sign_request_v4 ?signing_name:endpoint.signing_name
+          ?signing_region:endpoint.signing_region ~config ~service ~uri ~method_:`POST ~headers
+          ~body ()
+      in
+      let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
+      let http = Context.http context in
+      match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with
+      | Ok (response, body) -> begin
+          let response_headers = Http.Response.headers response in
+          let request_id =
+            let find ~f headers =
+              List.find_map
+                (fun (k, v) -> if f (String.lowercase_ascii k) then Some v else None)
+                headers
+            in
+            match find ~f:(String.equal "x-amzn-requestid") response_headers with
+            | Some _ as v -> v
+            | None -> find ~f:(String.equal "x-amz-request-id") response_headers
+          in
+          let body = body |> Http.Body.to_string in
 
-      match response |> Http.Response.status with
-      | x when x >= 200 && x < 300 ->
-          (deserialize_res output_deserializer) body_res
-          |> Result.map (fun result -> { Response.response = result; metadata = { request_id } })
-          |> Result.map_error (fun e -> (`JsonParseError e, { Response.request_id }))
-      | _ -> (
-          let error_body = ensure_error_type ~headers:response_headers body_res in
-          let metadata = { Response.request_id } in
-          match (deserialize_res error_deserializer) error_body with
-          | Ok error -> Error (error, metadata)
-          | Error error -> Error (`JsonParseError error, metadata))
-    end
-  | Error error -> Error (`HttpError error, { Response.request_id = None })
+          let body_res =
+            match body with
+            | Some body when not (String.equal (String.trim body) "") ->
+                Fmt.pr "Response body: %s" body;
 
-let request (type http_t) ~(shape_name : string) ~(service : Service.descriptor)
-    ~(context : http_t Context.t) ~(input : json_type)
+                body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
+            | _ -> `Assoc []
+          in
+
+          match response |> Http.Response.status with
+          | x when x >= 200 && x < 300 ->
+              (deserialize_res output_deserializer) body_res
+              |> Result.map (fun result ->
+                  { Response.response = result; metadata = { request_id } })
+              |> Result.map_error (fun e -> (`JsonParseError e, { Response.request_id }))
+          | _ -> (
+              let error_body = ensure_error_type ~headers:response_headers body_res in
+              let metadata = { Response.request_id } in
+              match (deserialize_res error_deserializer) error_body with
+              | Ok error -> Error (error, metadata)
+              | Error error -> Error (`JsonParseError error, metadata))
+        end
+      | Error error -> Error (`HttpError error, { Response.request_id = None }))
+
+let request (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
+    ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)
     ~(output_deserializer : json_type -> string list -> 'res)
     ~(error_deserializer : json_type -> string list -> 'error) =
-  request_with_metadata ~shape_name ~service ~context ~input ~output_deserializer
+  request_with_metadata ~endpoint_params ~shape_name ~service ~context ~input ~output_deserializer
     ~error_deserializer
   |> Result.map (fun { Response.response; _ } -> response)
   |> Result.map_error (fun (error, _) -> error)

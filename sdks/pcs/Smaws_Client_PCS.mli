@@ -1207,7 +1207,7 @@ end
    group including the configurations for networking, compute nodes, and settings specific to your \
    scheduler (such as Slurm).\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateQueue : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1252,6 +1252,10 @@ end
 [@@ocaml.doc
   "Updates the compute node group configuration of a queue. Use this API to change the compute \
    node groups that the queue can send jobs to.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

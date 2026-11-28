@@ -25,7 +25,7 @@ module BatchCheckLayerAvailability = struct
 
   let request context (request : batch_check_layer_availability_request) =
     let input = Json_serializers.batch_check_layer_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchCheckLayerAvailability" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.batch_check_layer_availability_response_of_yojson
@@ -33,7 +33,7 @@ module BatchCheckLayerAvailability = struct
 
   let request_with_metadata context (request : batch_check_layer_availability_request) =
     let input = Json_serializers.batch_check_layer_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchCheckLayerAvailability" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.batch_check_layer_availability_response_of_yojson
@@ -64,14 +64,14 @@ module BatchDeleteImage = struct
 
   let request context (request : batch_delete_image_request) =
     let input = Json_serializers.batch_delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchDeleteImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_image_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_image_request) =
     let input = Json_serializers.batch_delete_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchDeleteImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_image_response_of_yojson
       ~error_deserializer
@@ -108,13 +108,13 @@ module BatchGetImage = struct
 
   let request context (request : batch_get_image_request) =
     let input = Json_serializers.batch_get_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchGetImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_image_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : batch_get_image_request) =
     let input = Json_serializers.batch_get_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchGetImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_image_response_of_yojson ~error_deserializer
 end
@@ -148,7 +148,7 @@ module BatchGetRepositoryScanningConfiguration = struct
     let input =
       Json_serializers.batch_get_repository_scanning_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchGetRepositoryScanningConfiguration"
       ~service ~context ~input
       ~output_deserializer:
@@ -160,7 +160,7 @@ module BatchGetRepositoryScanningConfiguration = struct
     let input =
       Json_serializers.batch_get_repository_scanning_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.BatchGetRepositoryScanningConfiguration"
       ~service ~context ~input
       ~output_deserializer:
@@ -212,14 +212,14 @@ module CompleteLayerUpload = struct
 
   let request context (request : complete_layer_upload_request) =
     let input = Json_serializers.complete_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CompleteLayerUpload" ~service ~context
       ~input ~output_deserializer:Json_deserializers.complete_layer_upload_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : complete_layer_upload_request) =
     let input = Json_serializers.complete_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CompleteLayerUpload" ~service ~context
       ~input ~output_deserializer:Json_deserializers.complete_layer_upload_response_of_yojson
       ~error_deserializer
@@ -274,7 +274,7 @@ module CreatePullThroughCacheRule = struct
 
   let request context (request : create_pull_through_cache_rule_request) =
     let input = Json_serializers.create_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.create_pull_through_cache_rule_response_of_yojson
@@ -282,7 +282,7 @@ module CreatePullThroughCacheRule = struct
 
   let request_with_metadata context (request : create_pull_through_cache_rule_request) =
     let input = Json_serializers.create_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.create_pull_through_cache_rule_response_of_yojson
@@ -325,14 +325,14 @@ module CreateRepository = struct
 
   let request context (request : create_repository_request) =
     let input = Json_serializers.create_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreateRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_repository_request) =
     let input = Json_serializers.create_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreateRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_response_of_yojson
       ~error_deserializer
@@ -368,7 +368,7 @@ module CreateRepositoryCreationTemplate = struct
 
   let request context (request : create_repository_creation_template_request) =
     let input = Json_serializers.create_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreateRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_creation_template_response_of_yojson
@@ -376,7 +376,7 @@ module CreateRepositoryCreationTemplate = struct
 
   let request_with_metadata context (request : create_repository_creation_template_request) =
     let input = Json_serializers.create_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.CreateRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.create_repository_creation_template_response_of_yojson
@@ -414,14 +414,14 @@ module DeleteLifecyclePolicy = struct
 
   let request context (request : delete_lifecycle_policy_request) =
     let input = Json_serializers.delete_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteLifecyclePolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_lifecycle_policy_request) =
     let input = Json_serializers.delete_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteLifecyclePolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_lifecycle_policy_response_of_yojson
       ~error_deserializer
@@ -455,7 +455,7 @@ module DeletePullThroughCacheRule = struct
 
   let request context (request : delete_pull_through_cache_rule_request) =
     let input = Json_serializers.delete_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeletePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_pull_through_cache_rule_response_of_yojson
@@ -463,7 +463,7 @@ module DeletePullThroughCacheRule = struct
 
   let request_with_metadata context (request : delete_pull_through_cache_rule_request) =
     let input = Json_serializers.delete_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeletePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_pull_through_cache_rule_response_of_yojson
@@ -497,14 +497,14 @@ module DeleteRegistryPolicy = struct
 
   let request context (request : delete_registry_policy_request) =
     let input = Json_serializers.delete_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRegistryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_registry_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_registry_policy_request) =
     let input = Json_serializers.delete_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRegistryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_registry_policy_response_of_yojson
       ~error_deserializer
@@ -540,14 +540,14 @@ module DeleteRepository = struct
 
   let request context (request : delete_repository_request) =
     let input = Json_serializers.delete_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_repository_request) =
     let input = Json_serializers.delete_repository_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepository" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_response_of_yojson
       ~error_deserializer
@@ -580,7 +580,7 @@ module DeleteRepositoryCreationTemplate = struct
 
   let request context (request : delete_repository_creation_template_request) =
     let input = Json_serializers.delete_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_creation_template_response_of_yojson
@@ -588,7 +588,7 @@ module DeleteRepositoryCreationTemplate = struct
 
   let request_with_metadata context (request : delete_repository_creation_template_request) =
     let input = Json_serializers.delete_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_repository_creation_template_response_of_yojson
@@ -623,14 +623,14 @@ module DeleteRepositoryPolicy = struct
 
   let request context (request : delete_repository_policy_request) =
     let input = Json_serializers.delete_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_repository_policy_request) =
     let input = Json_serializers.delete_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_repository_policy_response_of_yojson
       ~error_deserializer
@@ -660,7 +660,7 @@ module DeleteSigningConfiguration = struct
 
   let request context (request : delete_signing_configuration_request) =
     let input = Json_serializers.delete_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteSigningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_signing_configuration_response_of_yojson
@@ -668,7 +668,7 @@ module DeleteSigningConfiguration = struct
 
   let request_with_metadata context (request : delete_signing_configuration_request) =
     let input = Json_serializers.delete_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeleteSigningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.delete_signing_configuration_response_of_yojson
@@ -705,7 +705,7 @@ module DeregisterPullTimeUpdateExclusion = struct
 
   let request context (request : deregister_pull_time_update_exclusion_request) =
     let input = Json_serializers.deregister_pull_time_update_exclusion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeregisterPullTimeUpdateExclusion" ~service
       ~context ~input
       ~output_deserializer:
@@ -714,7 +714,7 @@ module DeregisterPullTimeUpdateExclusion = struct
 
   let request_with_metadata context (request : deregister_pull_time_update_exclusion_request) =
     let input = Json_serializers.deregister_pull_time_update_exclusion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DeregisterPullTimeUpdateExclusion" ~service
       ~context ~input
       ~output_deserializer:
@@ -752,7 +752,7 @@ module DescribeImageReplicationStatus = struct
 
   let request context (request : describe_image_replication_status_request) =
     let input = Json_serializers.describe_image_replication_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageReplicationStatus" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_replication_status_response_of_yojson
@@ -760,7 +760,7 @@ module DescribeImageReplicationStatus = struct
 
   let request_with_metadata context (request : describe_image_replication_status_request) =
     let input = Json_serializers.describe_image_replication_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageReplicationStatus" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_replication_status_response_of_yojson
@@ -800,14 +800,14 @@ module DescribeImageScanFindings = struct
 
   let request context (request : describe_image_scan_findings_request) =
     let input = Json_serializers.describe_image_scan_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageScanFindings" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_image_scan_findings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_image_scan_findings_request) =
     let input = Json_serializers.describe_image_scan_findings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageScanFindings" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_image_scan_findings_response_of_yojson
       ~error_deserializer
@@ -843,7 +843,7 @@ module DescribeImageSigningStatus = struct
 
   let request context (request : describe_image_signing_status_request) =
     let input = Json_serializers.describe_image_signing_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageSigningStatus" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_signing_status_response_of_yojson
@@ -851,7 +851,7 @@ module DescribeImageSigningStatus = struct
 
   let request_with_metadata context (request : describe_image_signing_status_request) =
     let input = Json_serializers.describe_image_signing_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImageSigningStatus" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_signing_status_response_of_yojson
@@ -885,13 +885,13 @@ module DescribeImages = struct
 
   let request context (request : describe_images_request) =
     let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_images_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_images_request) =
     let input = Json_serializers.describe_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_images_response_of_yojson ~error_deserializer
 end
@@ -924,7 +924,7 @@ module DescribePullThroughCacheRules = struct
 
   let request context (request : describe_pull_through_cache_rules_request) =
     let input = Json_serializers.describe_pull_through_cache_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribePullThroughCacheRules" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_pull_through_cache_rules_response_of_yojson
@@ -932,7 +932,7 @@ module DescribePullThroughCacheRules = struct
 
   let request_with_metadata context (request : describe_pull_through_cache_rules_request) =
     let input = Json_serializers.describe_pull_through_cache_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribePullThroughCacheRules" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.describe_pull_through_cache_rules_response_of_yojson
@@ -962,14 +962,14 @@ module DescribeRegistry = struct
 
   let request context (request : describe_registry_request) =
     let input = Json_serializers.describe_registry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRegistry" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registry_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registry_request) =
     let input = Json_serializers.describe_registry_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRegistry" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registry_response_of_yojson
       ~error_deserializer
@@ -999,14 +999,14 @@ module DescribeRepositories = struct
 
   let request context (request : describe_repositories_request) =
     let input = Json_serializers.describe_repositories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRepositories" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_repositories_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_repositories_request) =
     let input = Json_serializers.describe_repositories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRepositories" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_repositories_response_of_yojson
       ~error_deserializer
@@ -1035,7 +1035,7 @@ module DescribeRepositoryCreationTemplates = struct
 
   let request context (request : describe_repository_creation_templates_request) =
     let input = Json_serializers.describe_repository_creation_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRepositoryCreationTemplates"
       ~service ~context ~input
       ~output_deserializer:
@@ -1044,7 +1044,7 @@ module DescribeRepositoryCreationTemplates = struct
 
   let request_with_metadata context (request : describe_repository_creation_templates_request) =
     let input = Json_serializers.describe_repository_creation_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.DescribeRepositoryCreationTemplates"
       ~service ~context ~input
       ~output_deserializer:
@@ -1075,14 +1075,14 @@ module GetAccountSetting = struct
 
   let request context (request : get_account_setting_request) =
     let input = Json_serializers.get_account_setting_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetAccountSetting" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_account_setting_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_account_setting_request) =
     let input = Json_serializers.get_account_setting_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetAccountSetting" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_account_setting_response_of_yojson
       ~error_deserializer
@@ -1108,14 +1108,14 @@ module GetAuthorizationToken = struct
 
   let request context (request : get_authorization_token_request) =
     let input = Json_serializers.get_authorization_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetAuthorizationToken" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_authorization_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_authorization_token_request) =
     let input = Json_serializers.get_authorization_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetAuthorizationToken" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_authorization_token_response_of_yojson
       ~error_deserializer
@@ -1157,14 +1157,14 @@ module GetDownloadUrlForLayer = struct
 
   let request context (request : get_download_url_for_layer_request) =
     let input = Json_serializers.get_download_url_for_layer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetDownloadUrlForLayer" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_download_url_for_layer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_download_url_for_layer_request) =
     let input = Json_serializers.get_download_url_for_layer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetDownloadUrlForLayer" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_download_url_for_layer_response_of_yojson
       ~error_deserializer
@@ -1201,14 +1201,14 @@ module GetLifecyclePolicy = struct
 
   let request context (request : get_lifecycle_policy_request) =
     let input = Json_serializers.get_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_lifecycle_policy_request) =
     let input = Json_serializers.get_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lifecycle_policy_response_of_yojson
       ~error_deserializer
@@ -1246,14 +1246,14 @@ module GetLifecyclePolicyPreview = struct
 
   let request context (request : get_lifecycle_policy_preview_request) =
     let input = Json_serializers.get_lifecycle_policy_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicyPreview" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_lifecycle_policy_preview_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_lifecycle_policy_preview_request) =
     let input = Json_serializers.get_lifecycle_policy_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetLifecyclePolicyPreview" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_lifecycle_policy_preview_response_of_yojson
       ~error_deserializer
@@ -1286,14 +1286,14 @@ module GetRegistryPolicy = struct
 
   let request context (request : get_registry_policy_request) =
     let input = Json_serializers.get_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRegistryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_registry_policy_request) =
     let input = Json_serializers.get_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRegistryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_policy_response_of_yojson
       ~error_deserializer
@@ -1322,7 +1322,7 @@ module GetRegistryScanningConfiguration = struct
 
   let request context (request : get_registry_scanning_configuration_request) =
     let input = Json_serializers.get_registry_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRegistryScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_scanning_configuration_response_of_yojson
@@ -1330,7 +1330,7 @@ module GetRegistryScanningConfiguration = struct
 
   let request_with_metadata context (request : get_registry_scanning_configuration_request) =
     let input = Json_serializers.get_registry_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRegistryScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_scanning_configuration_response_of_yojson
@@ -1365,14 +1365,14 @@ module GetRepositoryPolicy = struct
 
   let request context (request : get_repository_policy_request) =
     let input = Json_serializers.get_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_repository_policy_request) =
     let input = Json_serializers.get_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_repository_policy_response_of_yojson
       ~error_deserializer
@@ -1406,14 +1406,14 @@ module GetSigningConfiguration = struct
 
   let request context (request : get_signing_configuration_request) =
     let input = Json_serializers.get_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetSigningConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_signing_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_signing_configuration_request) =
     let input = Json_serializers.get_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.GetSigningConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_signing_configuration_response_of_yojson
       ~error_deserializer
@@ -1445,14 +1445,14 @@ module InitiateLayerUpload = struct
 
   let request context (request : initiate_layer_upload_request) =
     let input = Json_serializers.initiate_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.InitiateLayerUpload" ~service ~context
       ~input ~output_deserializer:Json_deserializers.initiate_layer_upload_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : initiate_layer_upload_request) =
     let input = Json_serializers.initiate_layer_upload_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.InitiateLayerUpload" ~service ~context
       ~input ~output_deserializer:Json_deserializers.initiate_layer_upload_response_of_yojson
       ~error_deserializer
@@ -1491,14 +1491,14 @@ module ListImageReferrers = struct
 
   let request context (request : list_image_referrers_request) =
     let input = Json_serializers.list_image_referrers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListImageReferrers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_image_referrers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_image_referrers_request) =
     let input = Json_serializers.list_image_referrers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListImageReferrers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_image_referrers_response_of_yojson
       ~error_deserializer
@@ -1528,13 +1528,13 @@ module ListImages = struct
 
   let request context (request : list_images_request) =
     let input = Json_serializers.list_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_images_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_images_request) =
     let input = Json_serializers.list_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_images_response_of_yojson ~error_deserializer
 end
@@ -1565,7 +1565,7 @@ module ListPullTimeUpdateExclusions = struct
 
   let request context (request : list_pull_time_update_exclusions_request) =
     let input = Json_serializers.list_pull_time_update_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListPullTimeUpdateExclusions" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_pull_time_update_exclusions_response_of_yojson
@@ -1573,7 +1573,7 @@ module ListPullTimeUpdateExclusions = struct
 
   let request_with_metadata context (request : list_pull_time_update_exclusions_request) =
     let input = Json_serializers.list_pull_time_update_exclusions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListPullTimeUpdateExclusions" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_pull_time_update_exclusions_response_of_yojson
@@ -1604,14 +1604,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListTagsForResource" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ListTagsForResource" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1643,14 +1643,14 @@ module PutAccountSetting = struct
 
   let request context (request : put_account_setting_request) =
     let input = Json_serializers.put_account_setting_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutAccountSetting" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_account_setting_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_account_setting_request) =
     let input = Json_serializers.put_account_setting_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutAccountSetting" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_account_setting_response_of_yojson
       ~error_deserializer
@@ -1705,13 +1705,13 @@ module PutImage = struct
 
   let request context (request : put_image_request) =
     let input = Json_serializers.put_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImage"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_image_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_image_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_image_request) =
     let input = Json_serializers.put_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_image_response_of_yojson ~error_deserializer
 end
@@ -1743,7 +1743,7 @@ module PutImageScanningConfiguration = struct
 
   let request context (request : put_image_scanning_configuration_request) =
     let input = Json_serializers.put_image_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImageScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_image_scanning_configuration_response_of_yojson
@@ -1751,7 +1751,7 @@ module PutImageScanningConfiguration = struct
 
   let request_with_metadata context (request : put_image_scanning_configuration_request) =
     let input = Json_serializers.put_image_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImageScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_image_scanning_configuration_response_of_yojson
@@ -1782,14 +1782,14 @@ module PutImageTagMutability = struct
 
   let request context (request : put_image_tag_mutability_request) =
     let input = Json_serializers.put_image_tag_mutability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImageTagMutability" ~service ~context
       ~input ~output_deserializer:Json_deserializers.put_image_tag_mutability_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_image_tag_mutability_request) =
     let input = Json_serializers.put_image_tag_mutability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutImageTagMutability" ~service ~context
       ~input ~output_deserializer:Json_deserializers.put_image_tag_mutability_response_of_yojson
       ~error_deserializer
@@ -1822,14 +1822,14 @@ module PutLifecyclePolicy = struct
 
   let request context (request : put_lifecycle_policy_request) =
     let input = Json_serializers.put_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_lifecycle_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_lifecycle_policy_request) =
     let input = Json_serializers.put_lifecycle_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_lifecycle_policy_response_of_yojson
       ~error_deserializer
@@ -1858,14 +1858,14 @@ module PutRegistryPolicy = struct
 
   let request context (request : put_registry_policy_request) =
     let input = Json_serializers.put_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutRegistryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_registry_policy_request) =
     let input = Json_serializers.put_registry_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutRegistryPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_policy_response_of_yojson
       ~error_deserializer
@@ -1899,7 +1899,7 @@ module PutRegistryScanningConfiguration = struct
 
   let request context (request : put_registry_scanning_configuration_request) =
     let input = Json_serializers.put_registry_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutRegistryScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_scanning_configuration_response_of_yojson
@@ -1907,7 +1907,7 @@ module PutRegistryScanningConfiguration = struct
 
   let request_with_metadata context (request : put_registry_scanning_configuration_request) =
     let input = Json_serializers.put_registry_scanning_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutRegistryScanningConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_registry_scanning_configuration_response_of_yojson
@@ -1937,7 +1937,7 @@ module PutReplicationConfiguration = struct
 
   let request context (request : put_replication_configuration_request) =
     let input = Json_serializers.put_replication_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutReplicationConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_replication_configuration_response_of_yojson
@@ -1945,7 +1945,7 @@ module PutReplicationConfiguration = struct
 
   let request_with_metadata context (request : put_replication_configuration_request) =
     let input = Json_serializers.put_replication_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutReplicationConfiguration" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.put_replication_configuration_response_of_yojson
@@ -1975,14 +1975,14 @@ module PutSigningConfiguration = struct
 
   let request context (request : put_signing_configuration_request) =
     let input = Json_serializers.put_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutSigningConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.put_signing_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_signing_configuration_request) =
     let input = Json_serializers.put_signing_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.PutSigningConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.put_signing_configuration_response_of_yojson
       ~error_deserializer
@@ -2018,7 +2018,7 @@ module RegisterPullTimeUpdateExclusion = struct
 
   let request context (request : register_pull_time_update_exclusion_request) =
     let input = Json_serializers.register_pull_time_update_exclusion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.RegisterPullTimeUpdateExclusion" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.register_pull_time_update_exclusion_response_of_yojson
@@ -2026,7 +2026,7 @@ module RegisterPullTimeUpdateExclusion = struct
 
   let request_with_metadata context (request : register_pull_time_update_exclusion_request) =
     let input = Json_serializers.register_pull_time_update_exclusion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.RegisterPullTimeUpdateExclusion" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.register_pull_time_update_exclusion_response_of_yojson
@@ -2057,14 +2057,14 @@ module SetRepositoryPolicy = struct
 
   let request context (request : set_repository_policy_request) =
     let input = Json_serializers.set_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.SetRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.set_repository_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_repository_policy_request) =
     let input = Json_serializers.set_repository_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.SetRepositoryPolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.set_repository_policy_response_of_yojson
       ~error_deserializer
@@ -2110,14 +2110,14 @@ module StartImageScan = struct
 
   let request context (request : start_image_scan_request) =
     let input = Json_serializers.start_image_scan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.StartImageScan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_image_scan_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_image_scan_request) =
     let input = Json_serializers.start_image_scan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.StartImageScan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_image_scan_response_of_yojson
       ~error_deserializer
@@ -2159,7 +2159,7 @@ module StartLifecyclePolicyPreview = struct
 
   let request context (request : start_lifecycle_policy_preview_request) =
     let input = Json_serializers.start_lifecycle_policy_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.StartLifecyclePolicyPreview" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.start_lifecycle_policy_preview_response_of_yojson
@@ -2167,7 +2167,7 @@ module StartLifecyclePolicyPreview = struct
 
   let request_with_metadata context (request : start_lifecycle_policy_preview_request) =
     let input = Json_serializers.start_lifecycle_policy_preview_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.StartLifecyclePolicyPreview" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.start_lifecycle_policy_preview_response_of_yojson
@@ -2205,13 +2205,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -2247,13 +2247,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -2294,14 +2294,14 @@ module UpdateImageStorageClass = struct
 
   let request context (request : update_image_storage_class_request) =
     let input = Json_serializers.update_image_storage_class_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdateImageStorageClass" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_image_storage_class_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_image_storage_class_request) =
     let input = Json_serializers.update_image_storage_class_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdateImageStorageClass" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_image_storage_class_response_of_yojson
       ~error_deserializer
@@ -2348,7 +2348,7 @@ module UpdatePullThroughCacheRule = struct
 
   let request context (request : update_pull_through_cache_rule_request) =
     let input = Json_serializers.update_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_pull_through_cache_rule_response_of_yojson
@@ -2356,7 +2356,7 @@ module UpdatePullThroughCacheRule = struct
 
   let request_with_metadata context (request : update_pull_through_cache_rule_request) =
     let input = Json_serializers.update_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_pull_through_cache_rule_response_of_yojson
@@ -2390,7 +2390,7 @@ module UpdateRepositoryCreationTemplate = struct
 
   let request context (request : update_repository_creation_template_request) =
     let input = Json_serializers.update_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdateRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_repository_creation_template_response_of_yojson
@@ -2398,7 +2398,7 @@ module UpdateRepositoryCreationTemplate = struct
 
   let request_with_metadata context (request : update_repository_creation_template_request) =
     let input = Json_serializers.update_repository_creation_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UpdateRepositoryCreationTemplate" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.update_repository_creation_template_response_of_yojson
@@ -2442,14 +2442,14 @@ module UploadLayerPart = struct
 
   let request context (request : upload_layer_part_request) =
     let input = Json_serializers.upload_layer_part_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UploadLayerPart" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_layer_part_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : upload_layer_part_request) =
     let input = Json_serializers.upload_layer_part_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.UploadLayerPart" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_layer_part_response_of_yojson
       ~error_deserializer
@@ -2483,7 +2483,7 @@ module ValidatePullThroughCacheRule = struct
 
   let request context (request : validate_pull_through_cache_rule_request) =
     let input = Json_serializers.validate_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ValidatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.validate_pull_through_cache_rule_response_of_yojson
@@ -2491,7 +2491,7 @@ module ValidatePullThroughCacheRule = struct
 
   let request_with_metadata context (request : validate_pull_through_cache_rule_request) =
     let input = Json_serializers.validate_pull_through_cache_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonEC2ContainerRegistry_V20150921.ValidatePullThroughCacheRule" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.validate_pull_through_cache_rule_response_of_yojson

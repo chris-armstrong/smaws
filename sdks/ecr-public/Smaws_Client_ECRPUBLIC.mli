@@ -1245,7 +1245,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Deletes specified tags from a resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UploadLayerPart : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1301,6 +1301,10 @@ end
    push images.\n\
   \   \n\
   \    "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

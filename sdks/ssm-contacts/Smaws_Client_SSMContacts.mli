@@ -1884,7 +1884,7 @@ module UpdateContactChannel : sig
 end
 [@@ocaml.doc "Updates a contact's contact channel.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateRotation : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1924,6 +1924,10 @@ module UpdateRotation : sig
     result
 end
 [@@ocaml.doc "Updates the information specified for an on-call rotation.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

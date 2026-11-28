@@ -1133,7 +1133,7 @@ end
   "Modifies the parameters of a parameter group. You can modify up to 20 parameters in a single \
    request by submitting a list parameter name and value pairs.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSubnetGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1173,6 +1173,10 @@ module UpdateSubnetGroup : sig
     result
 end
 [@@ocaml.doc "Modifies an existing subnet group.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -35,14 +35,14 @@ module AssociateEntitiesToExperience = struct
 
   let request context (request : associate_entities_to_experience_request) =
     let input = Json_serializers.associate_entities_to_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.AssociateEntitiesToExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_entities_to_experience_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_entities_to_experience_request) =
     let input = Json_serializers.associate_entities_to_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.AssociateEntitiesToExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_entities_to_experience_response_of_yojson
       ~error_deserializer
@@ -82,14 +82,14 @@ module AssociatePersonasToEntities = struct
 
   let request context (request : associate_personas_to_entities_request) =
     let input = Json_serializers.associate_personas_to_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.AssociatePersonasToEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_personas_to_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_personas_to_entities_request) =
     let input = Json_serializers.associate_personas_to_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.AssociatePersonasToEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_personas_to_entities_response_of_yojson
       ~error_deserializer
@@ -128,14 +128,14 @@ module BatchDeleteDocument = struct
 
   let request context (request : batch_delete_document_request) =
     let input = Json_serializers.batch_delete_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.BatchDeleteDocument"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.BatchDeleteDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_document_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_document_request) =
     let input = Json_serializers.batch_delete_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchDeleteDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_document_response_of_yojson
       ~error_deserializer
@@ -171,14 +171,14 @@ module BatchDeleteFeaturedResultsSet = struct
 
   let request context (request : batch_delete_featured_results_set_request) =
     let input = Json_serializers.batch_delete_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchDeleteFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_featured_results_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_featured_results_set_request) =
     let input = Json_serializers.batch_delete_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchDeleteFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_featured_results_set_response_of_yojson
       ~error_deserializer
@@ -217,14 +217,14 @@ module BatchGetDocumentStatus = struct
 
   let request context (request : batch_get_document_status_request) =
     let input = Json_serializers.batch_get_document_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchGetDocumentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_document_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_document_status_request) =
     let input = Json_serializers.batch_get_document_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchGetDocumentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_document_status_response_of_yojson
       ~error_deserializer
@@ -267,14 +267,14 @@ module BatchPutDocument = struct
 
   let request context (request : batch_put_document_request) =
     let input = Json_serializers.batch_put_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.BatchPutDocument"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.BatchPutDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_put_document_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_put_document_request) =
     let input = Json_serializers.batch_put_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.BatchPutDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_put_document_response_of_yojson
       ~error_deserializer
@@ -313,14 +313,14 @@ module ClearQuerySuggestions = struct
 
   let request context (request : clear_query_suggestions_request) =
     let input = Json_serializers.clear_query_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ClearQuerySuggestions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ClearQuerySuggestions" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : clear_query_suggestions_request) =
     let input = Json_serializers.clear_query_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ClearQuerySuggestions" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -363,7 +363,7 @@ module CreateAccessControlConfiguration = struct
 
   let request context (request : create_access_control_configuration_request) =
     let input = Json_serializers.create_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_access_control_configuration_response_of_yojson
@@ -371,7 +371,7 @@ module CreateAccessControlConfiguration = struct
 
   let request_with_metadata context (request : create_access_control_configuration_request) =
     let input = Json_serializers.create_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_access_control_configuration_response_of_yojson
@@ -419,14 +419,14 @@ module CreateDataSource = struct
 
   let request context (request : create_data_source_request) =
     let input = Json_serializers.create_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.CreateDataSource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.CreateDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_source_request) =
     let input = Json_serializers.create_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_source_response_of_yojson
       ~error_deserializer
@@ -469,14 +469,14 @@ module CreateExperience = struct
 
   let request context (request : create_experience_request) =
     let input = Json_serializers.create_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.CreateExperience"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.CreateExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_experience_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_experience_request) =
     let input = Json_serializers.create_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_experience_response_of_yojson
       ~error_deserializer
@@ -519,13 +519,13 @@ module CreateFaq = struct
 
   let request context (request : create_faq_request) =
     let input = Json_serializers.create_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.CreateFaq" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_faq_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.CreateFaq" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_faq_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_faq_request) =
     let input = Json_serializers.create_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateFaq" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_faq_response_of_yojson ~error_deserializer
 end
@@ -567,14 +567,14 @@ module CreateFeaturedResultsSet = struct
 
   let request context (request : create_featured_results_set_request) =
     let input = Json_serializers.create_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_featured_results_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_featured_results_set_request) =
     let input = Json_serializers.create_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_featured_results_set_response_of_yojson
       ~error_deserializer
@@ -617,13 +617,13 @@ module CreateIndex = struct
 
   let request context (request : create_index_request) =
     let input = Json_serializers.create_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.CreateIndex" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_index_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.CreateIndex" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_index_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_index_request) =
     let input = Json_serializers.create_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateIndex" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_index_response_of_yojson ~error_deserializer
 end
@@ -665,7 +665,7 @@ module CreateQuerySuggestionsBlockList = struct
 
   let request context (request : create_query_suggestions_block_list_request) =
     let input = Json_serializers.create_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateQuerySuggestionsBlockList" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_query_suggestions_block_list_response_of_yojson
@@ -673,7 +673,7 @@ module CreateQuerySuggestionsBlockList = struct
 
   let request_with_metadata context (request : create_query_suggestions_block_list_request) =
     let input = Json_serializers.create_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateQuerySuggestionsBlockList" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_query_suggestions_block_list_response_of_yojson
@@ -717,14 +717,14 @@ module CreateThesaurus = struct
 
   let request context (request : create_thesaurus_request) =
     let input = Json_serializers.create_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.CreateThesaurus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.CreateThesaurus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_thesaurus_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_thesaurus_request) =
     let input = Json_serializers.create_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.CreateThesaurus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_thesaurus_response_of_yojson
       ~error_deserializer
@@ -763,7 +763,7 @@ module DeleteAccessControlConfiguration = struct
 
   let request context (request : delete_access_control_configuration_request) =
     let input = Json_serializers.delete_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_access_control_configuration_response_of_yojson
@@ -771,7 +771,7 @@ module DeleteAccessControlConfiguration = struct
 
   let request_with_metadata context (request : delete_access_control_configuration_request) =
     let input = Json_serializers.delete_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_access_control_configuration_response_of_yojson
@@ -811,14 +811,14 @@ module DeleteDataSource = struct
 
   let request context (request : delete_data_source_request) =
     let input = Json_serializers.delete_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DeleteDataSource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DeleteDataSource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_data_source_request) =
     let input = Json_serializers.delete_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteDataSource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -857,14 +857,14 @@ module DeleteExperience = struct
 
   let request context (request : delete_experience_request) =
     let input = Json_serializers.delete_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DeleteExperience"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DeleteExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_experience_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_experience_request) =
     let input = Json_serializers.delete_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_experience_response_of_yojson
       ~error_deserializer
@@ -903,13 +903,14 @@ module DeleteFaq = struct
 
   let request context (request : delete_faq_request) =
     let input = Json_serializers.delete_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DeleteFaq" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DeleteFaq" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_faq_request) =
     let input = Json_serializers.delete_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteFaq" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -948,13 +949,14 @@ module DeleteIndex = struct
 
   let request context (request : delete_index_request) =
     let input = Json_serializers.delete_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DeleteIndex" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DeleteIndex" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_index_request) =
     let input = Json_serializers.delete_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteIndex" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -993,14 +995,14 @@ module DeletePrincipalMapping = struct
 
   let request context (request : delete_principal_mapping_request) =
     let input = Json_serializers.delete_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeletePrincipalMapping" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_principal_mapping_request) =
     let input = Json_serializers.delete_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeletePrincipalMapping" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1039,14 +1041,14 @@ module DeleteQuerySuggestionsBlockList = struct
 
   let request context (request : delete_query_suggestions_block_list_request) =
     let input = Json_serializers.delete_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteQuerySuggestionsBlockList" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_query_suggestions_block_list_request) =
     let input = Json_serializers.delete_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteQuerySuggestionsBlockList" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1085,14 +1087,14 @@ module DeleteThesaurus = struct
 
   let request context (request : delete_thesaurus_request) =
     let input = Json_serializers.delete_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DeleteThesaurus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DeleteThesaurus" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_thesaurus_request) =
     let input = Json_serializers.delete_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DeleteThesaurus" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1128,7 +1130,7 @@ module DescribeAccessControlConfiguration = struct
 
   let request context (request : describe_access_control_configuration_request) =
     let input = Json_serializers.describe_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -1137,7 +1139,7 @@ module DescribeAccessControlConfiguration = struct
 
   let request_with_metadata context (request : describe_access_control_configuration_request) =
     let input = Json_serializers.describe_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -1175,14 +1177,14 @@ module DescribeDataSource = struct
 
   let request context (request : describe_data_source_request) =
     let input = Json_serializers.describe_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DescribeDataSource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DescribeDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_source_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_data_source_request) =
     let input = Json_serializers.describe_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeDataSource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_source_response_of_yojson
       ~error_deserializer
@@ -1218,14 +1220,14 @@ module DescribeExperience = struct
 
   let request context (request : describe_experience_request) =
     let input = Json_serializers.describe_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DescribeExperience"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DescribeExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_experience_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_experience_request) =
     let input = Json_serializers.describe_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeExperience" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_experience_response_of_yojson
       ~error_deserializer
@@ -1261,13 +1263,13 @@ module DescribeFaq = struct
 
   let request context (request : describe_faq_request) =
     let input = Json_serializers.describe_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DescribeFaq" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_faq_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DescribeFaq" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_faq_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_faq_request) =
     let input = Json_serializers.describe_faq_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeFaq" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_faq_response_of_yojson ~error_deserializer
 end
@@ -1302,14 +1304,14 @@ module DescribeFeaturedResultsSet = struct
 
   let request context (request : describe_featured_results_set_request) =
     let input = Json_serializers.describe_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_featured_results_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_featured_results_set_request) =
     let input = Json_serializers.describe_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_featured_results_set_response_of_yojson
       ~error_deserializer
@@ -1345,13 +1347,13 @@ module DescribeIndex = struct
 
   let request context (request : describe_index_request) =
     let input = Json_serializers.describe_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DescribeIndex"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DescribeIndex" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_index_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_index_request) =
     let input = Json_serializers.describe_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeIndex" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_index_response_of_yojson ~error_deserializer
 end
@@ -1386,14 +1388,14 @@ module DescribePrincipalMapping = struct
 
   let request context (request : describe_principal_mapping_request) =
     let input = Json_serializers.describe_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribePrincipalMapping" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_principal_mapping_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_principal_mapping_request) =
     let input = Json_serializers.describe_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribePrincipalMapping" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_principal_mapping_response_of_yojson
       ~error_deserializer
@@ -1429,7 +1431,7 @@ module DescribeQuerySuggestionsBlockList = struct
 
   let request context (request : describe_query_suggestions_block_list_request) =
     let input = Json_serializers.describe_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeQuerySuggestionsBlockList" ~service ~context
       ~input
       ~output_deserializer:
@@ -1438,7 +1440,7 @@ module DescribeQuerySuggestionsBlockList = struct
 
   let request_with_metadata context (request : describe_query_suggestions_block_list_request) =
     let input = Json_serializers.describe_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeQuerySuggestionsBlockList" ~service ~context
       ~input
       ~output_deserializer:
@@ -1476,14 +1478,14 @@ module DescribeQuerySuggestionsConfig = struct
 
   let request context (request : describe_query_suggestions_config_request) =
     let input = Json_serializers.describe_query_suggestions_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeQuerySuggestionsConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_query_suggestions_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_query_suggestions_config_request) =
     let input = Json_serializers.describe_query_suggestions_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeQuerySuggestionsConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_query_suggestions_config_response_of_yojson
       ~error_deserializer
@@ -1519,14 +1521,14 @@ module DescribeThesaurus = struct
 
   let request context (request : describe_thesaurus_request) =
     let input = Json_serializers.describe_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.DescribeThesaurus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.DescribeThesaurus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_thesaurus_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_thesaurus_request) =
     let input = Json_serializers.describe_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DescribeThesaurus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_thesaurus_response_of_yojson
       ~error_deserializer
@@ -1562,7 +1564,7 @@ module DisassociateEntitiesFromExperience = struct
 
   let request context (request : disassociate_entities_from_experience_request) =
     let input = Json_serializers.disassociate_entities_from_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DisassociateEntitiesFromExperience" ~service ~context
       ~input
       ~output_deserializer:
@@ -1571,7 +1573,7 @@ module DisassociateEntitiesFromExperience = struct
 
   let request_with_metadata context (request : disassociate_entities_from_experience_request) =
     let input = Json_serializers.disassociate_entities_from_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DisassociateEntitiesFromExperience" ~service ~context
       ~input
       ~output_deserializer:
@@ -1609,7 +1611,7 @@ module DisassociatePersonasFromEntities = struct
 
   let request context (request : disassociate_personas_from_entities_request) =
     let input = Json_serializers.disassociate_personas_from_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DisassociatePersonasFromEntities" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_personas_from_entities_response_of_yojson
@@ -1617,7 +1619,7 @@ module DisassociatePersonasFromEntities = struct
 
   let request_with_metadata context (request : disassociate_personas_from_entities_request) =
     let input = Json_serializers.disassociate_personas_from_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.DisassociatePersonasFromEntities" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_personas_from_entities_response_of_yojson
@@ -1661,14 +1663,14 @@ module GetQuerySuggestions = struct
 
   let request context (request : get_query_suggestions_request) =
     let input = Json_serializers.get_query_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.GetQuerySuggestions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.GetQuerySuggestions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_query_suggestions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_query_suggestions_request) =
     let input = Json_serializers.get_query_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.GetQuerySuggestions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_query_suggestions_response_of_yojson
       ~error_deserializer
@@ -1702,13 +1704,13 @@ module GetSnapshots = struct
 
   let request context (request : get_snapshots_request) =
     let input = Json_serializers.get_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.GetSnapshots" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_snapshots_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.GetSnapshots" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_snapshots_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_snapshots_request) =
     let input = Json_serializers.get_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.GetSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_snapshots_response_of_yojson ~error_deserializer
 end
@@ -1743,7 +1745,7 @@ module ListAccessControlConfigurations = struct
 
   let request context (request : list_access_control_configurations_request) =
     let input = Json_serializers.list_access_control_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListAccessControlConfigurations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_access_control_configurations_response_of_yojson
@@ -1751,7 +1753,7 @@ module ListAccessControlConfigurations = struct
 
   let request_with_metadata context (request : list_access_control_configurations_request) =
     let input = Json_serializers.list_access_control_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListAccessControlConfigurations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_access_control_configurations_response_of_yojson
@@ -1791,14 +1793,14 @@ module ListDataSourceSyncJobs = struct
 
   let request context (request : list_data_source_sync_jobs_request) =
     let input = Json_serializers.list_data_source_sync_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListDataSourceSyncJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_source_sync_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_source_sync_jobs_request) =
     let input = Json_serializers.list_data_source_sync_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListDataSourceSyncJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_source_sync_jobs_response_of_yojson
       ~error_deserializer
@@ -1834,14 +1836,14 @@ module ListDataSources = struct
 
   let request context (request : list_data_sources_request) =
     let input = Json_serializers.list_data_sources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListDataSources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListDataSources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_sources_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_sources_request) =
     let input = Json_serializers.list_data_sources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListDataSources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_sources_response_of_yojson
       ~error_deserializer
@@ -1877,14 +1879,14 @@ module ListEntityPersonas = struct
 
   let request context (request : list_entity_personas_request) =
     let input = Json_serializers.list_entity_personas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListEntityPersonas"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListEntityPersonas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_personas_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_entity_personas_request) =
     let input = Json_serializers.list_entity_personas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListEntityPersonas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entity_personas_response_of_yojson
       ~error_deserializer
@@ -1920,14 +1922,14 @@ module ListExperienceEntities = struct
 
   let request context (request : list_experience_entities_request) =
     let input = Json_serializers.list_experience_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListExperienceEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_experience_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_experience_entities_request) =
     let input = Json_serializers.list_experience_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListExperienceEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_experience_entities_response_of_yojson
       ~error_deserializer
@@ -1963,14 +1965,14 @@ module ListExperiences = struct
 
   let request context (request : list_experiences_request) =
     let input = Json_serializers.list_experiences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListExperiences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListExperiences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_experiences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_experiences_request) =
     let input = Json_serializers.list_experiences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListExperiences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_experiences_response_of_yojson
       ~error_deserializer
@@ -2006,13 +2008,13 @@ module ListFaqs = struct
 
   let request context (request : list_faqs_request) =
     let input = Json_serializers.list_faqs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListFaqs" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_faqs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListFaqs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_faqs_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_faqs_request) =
     let input = Json_serializers.list_faqs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListFaqs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_faqs_response_of_yojson ~error_deserializer
 end
@@ -2047,14 +2049,14 @@ module ListFeaturedResultsSets = struct
 
   let request context (request : list_featured_results_sets_request) =
     let input = Json_serializers.list_featured_results_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListFeaturedResultsSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_featured_results_sets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_featured_results_sets_request) =
     let input = Json_serializers.list_featured_results_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListFeaturedResultsSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_featured_results_sets_response_of_yojson
       ~error_deserializer
@@ -2093,14 +2095,14 @@ module ListGroupsOlderThanOrderingId = struct
 
   let request context (request : list_groups_older_than_ordering_id_request) =
     let input = Json_serializers.list_groups_older_than_ordering_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListGroupsOlderThanOrderingId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_older_than_ordering_id_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_groups_older_than_ordering_id_request) =
     let input = Json_serializers.list_groups_older_than_ordering_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListGroupsOlderThanOrderingId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_older_than_ordering_id_response_of_yojson
       ~error_deserializer
@@ -2132,13 +2134,13 @@ module ListIndices = struct
 
   let request context (request : list_indices_request) =
     let input = Json_serializers.list_indices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListIndices" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_indices_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListIndices" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_indices_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_indices_request) =
     let input = Json_serializers.list_indices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListIndices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_indices_response_of_yojson ~error_deserializer
 end
@@ -2173,14 +2175,14 @@ module ListQuerySuggestionsBlockLists = struct
 
   let request context (request : list_query_suggestions_block_lists_request) =
     let input = Json_serializers.list_query_suggestions_block_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListQuerySuggestionsBlockLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_query_suggestions_block_lists_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_query_suggestions_block_lists_request) =
     let input = Json_serializers.list_query_suggestions_block_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListQuerySuggestionsBlockLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_query_suggestions_block_lists_response_of_yojson
       ~error_deserializer
@@ -2216,14 +2218,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2259,13 +2261,13 @@ module ListThesauri = struct
 
   let request context (request : list_thesauri_request) =
     let input = Json_serializers.list_thesauri_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.ListThesauri" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_thesauri_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.ListThesauri" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_thesauri_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_thesauri_request) =
     let input = Json_serializers.list_thesauri_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.ListThesauri" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_thesauri_response_of_yojson ~error_deserializer
 end
@@ -2307,14 +2309,14 @@ module PutPrincipalMapping = struct
 
   let request context (request : put_principal_mapping_request) =
     let input = Json_serializers.put_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.PutPrincipalMapping"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.PutPrincipalMapping" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_principal_mapping_request) =
     let input = Json_serializers.put_principal_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.PutPrincipalMapping" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2357,15 +2359,15 @@ module Query = struct
 
   let request context (request : query_request) =
     let input = Json_serializers.query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.Query" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.query_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.Query" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.query_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : query_request) =
     let input = Json_serializers.query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSKendraFrontendService.Query"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.query_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.Query" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.query_result_of_yojson ~error_deserializer
 end
 
 module Retrieve = struct
@@ -2405,13 +2407,13 @@ module Retrieve = struct
 
   let request context (request : retrieve_request) =
     let input = Json_serializers.retrieve_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.Retrieve" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.retrieve_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.Retrieve" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.retrieve_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : retrieve_request) =
     let input = Json_serializers.retrieve_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.Retrieve" ~service ~context ~input
       ~output_deserializer:Json_deserializers.retrieve_result_of_yojson ~error_deserializer
 end
@@ -2452,14 +2454,14 @@ module StartDataSourceSyncJob = struct
 
   let request context (request : start_data_source_sync_job_request) =
     let input = Json_serializers.start_data_source_sync_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.StartDataSourceSyncJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_data_source_sync_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_data_source_sync_job_request) =
     let input = Json_serializers.start_data_source_sync_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.StartDataSourceSyncJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_data_source_sync_job_response_of_yojson
       ~error_deserializer
@@ -2495,14 +2497,14 @@ module StopDataSourceSyncJob = struct
 
   let request context (request : stop_data_source_sync_job_request) =
     let input = Json_serializers.stop_data_source_sync_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.StopDataSourceSyncJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.StopDataSourceSyncJob" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_data_source_sync_job_request) =
     let input = Json_serializers.stop_data_source_sync_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.StopDataSourceSyncJob" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2542,14 +2544,14 @@ module SubmitFeedback = struct
 
   let request context (request : submit_feedback_request) =
     let input = Json_serializers.submit_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.SubmitFeedback"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.SubmitFeedback" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : submit_feedback_request) =
     let input = Json_serializers.submit_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.SubmitFeedback" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2585,13 +2587,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -2626,13 +2628,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -2674,7 +2676,7 @@ module UpdateAccessControlConfiguration = struct
 
   let request context (request : update_access_control_configuration_request) =
     let input = Json_serializers.update_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_access_control_configuration_response_of_yojson
@@ -2682,7 +2684,7 @@ module UpdateAccessControlConfiguration = struct
 
   let request_with_metadata context (request : update_access_control_configuration_request) =
     let input = Json_serializers.update_access_control_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateAccessControlConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_access_control_configuration_response_of_yojson
@@ -2722,14 +2724,14 @@ module UpdateDataSource = struct
 
   let request context (request : update_data_source_request) =
     let input = Json_serializers.update_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.UpdateDataSource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.UpdateDataSource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_data_source_request) =
     let input = Json_serializers.update_data_source_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateDataSource" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2768,14 +2770,14 @@ module UpdateExperience = struct
 
   let request context (request : update_experience_request) =
     let input = Json_serializers.update_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.UpdateExperience"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.UpdateExperience" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_experience_request) =
     let input = Json_serializers.update_experience_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateExperience" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2815,14 +2817,14 @@ module UpdateFeaturedResultsSet = struct
 
   let request context (request : update_featured_results_set_request) =
     let input = Json_serializers.update_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_featured_results_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_featured_results_set_request) =
     let input = Json_serializers.update_featured_results_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateFeaturedResultsSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_featured_results_set_response_of_yojson
       ~error_deserializer
@@ -2865,13 +2867,14 @@ module UpdateIndex = struct
 
   let request context (request : update_index_request) =
     let input = Json_serializers.update_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.UpdateIndex" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.UpdateIndex" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_index_request) =
     let input = Json_serializers.update_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateIndex" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2910,14 +2913,14 @@ module UpdateQuerySuggestionsBlockList = struct
 
   let request context (request : update_query_suggestions_block_list_request) =
     let input = Json_serializers.update_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateQuerySuggestionsBlockList" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_query_suggestions_block_list_request) =
     let input = Json_serializers.update_query_suggestions_block_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateQuerySuggestionsBlockList" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2956,14 +2959,14 @@ module UpdateQuerySuggestionsConfig = struct
 
   let request context (request : update_query_suggestions_config_request) =
     let input = Json_serializers.update_query_suggestions_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateQuerySuggestionsConfig" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_query_suggestions_config_request) =
     let input = Json_serializers.update_query_suggestions_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateQuerySuggestionsConfig" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3002,14 +3005,14 @@ module UpdateThesaurus = struct
 
   let request context (request : update_thesaurus_request) =
     let input = Json_serializers.update_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSKendraFrontendService.UpdateThesaurus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSKendraFrontendService.UpdateThesaurus" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_thesaurus_request) =
     let input = Json_serializers.update_thesaurus_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSKendraFrontendService.UpdateThesaurus" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer

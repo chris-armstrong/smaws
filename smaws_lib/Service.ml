@@ -5,6 +5,8 @@ type descriptor = {
   endpointPrefix : string;
   version : string;
   protocol : protocol;
+  endpoint_resolver : Endpoints.resolver option;
+      (** Compiled from the model's endpoint rule set; [None] falls back to {!makeUri} *)
 }
 
 let makeUri ~(config : Config.t) ~(service : descriptor) =
@@ -19,3 +21,48 @@ let makeUri ~(config : Config.t) ~(service : descriptor) =
       |> Option.map (fun uri -> Uri.resolve "https" default_uri uri)
       |> Option.value ~default:default_uri
   | None -> default_uri
+
+type endpoint = {
+  uri : Uri.t;
+  headers : (string * string) list;
+  signing_name : string option;
+  signing_region : string option;
+}
+
+(** Values for the endpoint built-ins this SDK can supply from its configuration. *)
+let endpoint_built_ins (config : Config.t) : Endpoints.params =
+  let custom_endpoint =
+    Option.bind config.endpoint (fun endpoint -> endpoint.uri)
+    |> Option.map (fun uri ->
+        let uri = if Uri.scheme uri = None then Uri.with_scheme uri (Some "https") else uri in
+        ("SDK::Endpoint", Endpoints.String (Uri.to_string uri)))
+  in
+  [
+    ("AWS::Region", Endpoints.String (config.resolveRegion ()));
+    ("AWS::UseFIPS", Endpoints.Bool config.use_fips);
+    ("AWS::UseDualStack", Endpoints.Bool config.use_dual_stack);
+  ]
+  @ Option.to_list custom_endpoint
+
+(** Resolve the endpoint of a request. [params] are the operation's context parameters; they take
+    precedence over the built-ins derived from [config]. *)
+let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
+  match service.endpoint_resolver with
+  | None ->
+      Ok
+        { uri = makeUri ~config ~service; headers = []; signing_name = None; signing_region = None }
+  | Some resolver ->
+      resolver (params @ endpoint_built_ins config)
+      |> Result.map (fun (endpoint : Endpoints.t) ->
+          let uri = Uri.of_string endpoint.url in
+          let uri = if Uri.path uri = "" then Uri.with_path uri "/" else uri in
+          let sigv4 = Endpoints.sigv4 endpoint in
+          {
+            uri;
+            headers =
+              List.concat_map
+                (fun (name, values) -> List.map (fun value -> (name, value)) values)
+                endpoint.headers;
+            signing_name = Option.bind sigv4 (fun s -> s.signing_name);
+            signing_region = Option.bind sigv4 (fun s -> s.signing_region);
+          })

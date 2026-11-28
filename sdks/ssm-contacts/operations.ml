@@ -31,15 +31,15 @@ module AcceptPage = struct
 
   let request context (request : accept_page_request) =
     let input = Json_serializers.accept_page_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.AcceptPage" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.accept_page_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.AcceptPage"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.accept_page_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : accept_page_request) =
     let input = Json_serializers.accept_page_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.AcceptPage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.accept_page_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.AcceptPage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.accept_page_result_of_yojson ~error_deserializer
 end
 
 module ActivateContactChannel = struct
@@ -72,14 +72,14 @@ module ActivateContactChannel = struct
 
   let request context (request : activate_contact_channel_request) =
     let input = Json_serializers.activate_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ActivateContactChannel" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ActivateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.activate_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : activate_contact_channel_request) =
     let input = Json_serializers.activate_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.ActivateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.activate_contact_channel_result_of_yojson
       ~error_deserializer
@@ -122,14 +122,14 @@ module CreateContact = struct
 
   let request context (request : create_contact_request) =
     let input = Json_serializers.create_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.CreateContact" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_contact_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.CreateContact"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_contact_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_contact_request) =
     let input = Json_serializers.create_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.CreateContact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.CreateContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_contact_result_of_yojson ~error_deserializer
 end
 
@@ -166,15 +166,15 @@ module CreateContactChannel = struct
 
   let request context (request : create_contact_channel_request) =
     let input = Json_serializers.create_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.CreateContactChannel" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.CreateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_contact_channel_request) =
     let input = Json_serializers.create_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.CreateContactChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.CreateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_contact_channel_result_of_yojson
       ~error_deserializer
 end
@@ -213,14 +213,14 @@ module CreateRotation = struct
 
   let request context (request : create_rotation_request) =
     let input = Json_serializers.create_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.CreateRotation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_rotation_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.CreateRotation"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_rotation_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_rotation_request) =
     let input = Json_serializers.create_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.CreateRotation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.CreateRotation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_rotation_result_of_yojson ~error_deserializer
 end
 
@@ -258,14 +258,14 @@ module CreateRotationOverride = struct
 
   let request context (request : create_rotation_override_request) =
     let input = Json_serializers.create_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.CreateRotationOverride" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.CreateRotationOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_rotation_override_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_rotation_override_request) =
     let input = Json_serializers.create_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.CreateRotationOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_rotation_override_result_of_yojson
       ~error_deserializer
@@ -301,14 +301,14 @@ module DeactivateContactChannel = struct
 
   let request context (request : deactivate_contact_channel_request) =
     let input = Json_serializers.deactivate_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DeactivateContactChannel" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeactivateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deactivate_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deactivate_contact_channel_request) =
     let input = Json_serializers.deactivate_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.DeactivateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deactivate_contact_channel_result_of_yojson
       ~error_deserializer
@@ -347,14 +347,14 @@ module DeleteContact = struct
 
   let request context (request : delete_contact_request) =
     let input = Json_serializers.delete_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DeleteContact" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_contact_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.DeleteContact"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_contact_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_contact_request) =
     let input = Json_serializers.delete_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.DeleteContact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeleteContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_contact_result_of_yojson ~error_deserializer
 end
 
@@ -388,15 +388,15 @@ module DeleteContactChannel = struct
 
   let request context (request : delete_contact_channel_request) =
     let input = Json_serializers.delete_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DeleteContactChannel" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeleteContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_contact_channel_request) =
     let input = Json_serializers.delete_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.DeleteContactChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeleteContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_contact_channel_result_of_yojson
       ~error_deserializer
 end
@@ -434,14 +434,14 @@ module DeleteRotation = struct
 
   let request context (request : delete_rotation_request) =
     let input = Json_serializers.delete_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DeleteRotation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_rotation_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.DeleteRotation"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_rotation_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_rotation_request) =
     let input = Json_serializers.delete_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.DeleteRotation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeleteRotation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_rotation_result_of_yojson ~error_deserializer
 end
 
@@ -475,14 +475,14 @@ module DeleteRotationOverride = struct
 
   let request context (request : delete_rotation_override_request) =
     let input = Json_serializers.delete_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DeleteRotationOverride" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DeleteRotationOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_rotation_override_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_rotation_override_request) =
     let input = Json_serializers.delete_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.DeleteRotationOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_rotation_override_result_of_yojson
       ~error_deserializer
@@ -522,14 +522,15 @@ module DescribeEngagement = struct
 
   let request context (request : describe_engagement_request) =
     let input = Json_serializers.describe_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DescribeEngagement" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_engagement_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DescribeEngagement" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_engagement_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_engagement_request) =
     let input = Json_serializers.describe_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.DescribeEngagement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DescribeEngagement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_engagement_result_of_yojson
       ~error_deserializer
 end
@@ -568,14 +569,14 @@ module DescribePage = struct
 
   let request context (request : describe_page_request) =
     let input = Json_serializers.describe_page_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.DescribePage" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_page_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.DescribePage"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_page_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_page_request) =
     let input = Json_serializers.describe_page_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.DescribePage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.DescribePage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_page_result_of_yojson ~error_deserializer
 end
 
@@ -613,15 +614,15 @@ module GetContact = struct
 
   let request context (request : get_contact_request) =
     let input = Json_serializers.get_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.GetContact" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_contact_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.GetContact"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.get_contact_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_contact_request) =
     let input = Json_serializers.get_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.GetContact" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_contact_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetContact" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_contact_result_of_yojson ~error_deserializer
 end
 
 module GetContactChannel = struct
@@ -658,14 +659,15 @@ module GetContactChannel = struct
 
   let request context (request : get_contact_channel_request) =
     let input = Json_serializers.get_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.GetContactChannel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_contact_channel_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetContactChannel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_contact_channel_request) =
     let input = Json_serializers.get_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.GetContactChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_contact_channel_result_of_yojson
       ~error_deserializer
 end
@@ -700,14 +702,15 @@ module GetContactPolicy = struct
 
   let request context (request : get_contact_policy_request) =
     let input = Json_serializers.get_contact_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.GetContactPolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_contact_policy_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetContactPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_contact_policy_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_contact_policy_request) =
     let input = Json_serializers.get_contact_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.GetContactPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetContactPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_contact_policy_result_of_yojson
       ~error_deserializer
 end
@@ -742,15 +745,15 @@ module GetRotation = struct
 
   let request context (request : get_rotation_request) =
     let input = Json_serializers.get_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.GetRotation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_rotation_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.GetRotation"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.get_rotation_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_rotation_request) =
     let input = Json_serializers.get_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.GetRotation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_rotation_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetRotation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_rotation_result_of_yojson ~error_deserializer
 end
 
 module GetRotationOverride = struct
@@ -783,14 +786,15 @@ module GetRotationOverride = struct
 
   let request context (request : get_rotation_override_request) =
     let input = Json_serializers.get_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.GetRotationOverride" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_rotation_override_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetRotationOverride" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_rotation_override_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_rotation_override_request) =
     let input = Json_serializers.get_rotation_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.GetRotationOverride"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.GetRotationOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_rotation_override_result_of_yojson
       ~error_deserializer
 end
@@ -829,14 +833,15 @@ module ListContactChannels = struct
 
   let request context (request : list_contact_channels_request) =
     let input = Json_serializers.list_contact_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListContactChannels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_contact_channels_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListContactChannels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_contact_channels_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_contact_channels_request) =
     let input = Json_serializers.list_contact_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListContactChannels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListContactChannels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_contact_channels_result_of_yojson
       ~error_deserializer
 end
@@ -867,14 +872,14 @@ module ListContacts = struct
 
   let request context (request : list_contacts_request) =
     let input = Json_serializers.list_contacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListContacts" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_contacts_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.ListContacts"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_contacts_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_contacts_request) =
     let input = Json_serializers.list_contacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListContacts"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListContacts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_contacts_result_of_yojson ~error_deserializer
 end
 
@@ -904,14 +909,14 @@ module ListEngagements = struct
 
   let request context (request : list_engagements_request) =
     let input = Json_serializers.list_engagements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListEngagements" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_engagements_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListEngagements" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_engagements_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_engagements_request) =
     let input = Json_serializers.list_engagements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListEngagements"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListEngagements" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_engagements_result_of_yojson ~error_deserializer
 end
 
@@ -945,14 +950,15 @@ module ListPageReceipts = struct
 
   let request context (request : list_page_receipts_request) =
     let input = Json_serializers.list_page_receipts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListPageReceipts" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_page_receipts_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPageReceipts" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_page_receipts_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_page_receipts_request) =
     let input = Json_serializers.list_page_receipts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListPageReceipts"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPageReceipts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_page_receipts_result_of_yojson
       ~error_deserializer
 end
@@ -987,14 +993,15 @@ module ListPageResolutions = struct
 
   let request context (request : list_page_resolutions_request) =
     let input = Json_serializers.list_page_resolutions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListPageResolutions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_page_resolutions_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPageResolutions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_page_resolutions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_page_resolutions_request) =
     let input = Json_serializers.list_page_resolutions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListPageResolutions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPageResolutions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_page_resolutions_result_of_yojson
       ~error_deserializer
 end
@@ -1029,14 +1036,15 @@ module ListPagesByContact = struct
 
   let request context (request : list_pages_by_contact_request) =
     let input = Json_serializers.list_pages_by_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListPagesByContact" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_pages_by_contact_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPagesByContact" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_pages_by_contact_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_pages_by_contact_request) =
     let input = Json_serializers.list_pages_by_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListPagesByContact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPagesByContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pages_by_contact_result_of_yojson
       ~error_deserializer
 end
@@ -1071,14 +1079,14 @@ module ListPagesByEngagement = struct
 
   let request context (request : list_pages_by_engagement_request) =
     let input = Json_serializers.list_pages_by_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListPagesByEngagement" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPagesByEngagement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pages_by_engagement_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_pages_by_engagement_request) =
     let input = Json_serializers.list_pages_by_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.ListPagesByEngagement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pages_by_engagement_result_of_yojson
       ~error_deserializer
@@ -1110,14 +1118,14 @@ module ListPreviewRotationShifts = struct
 
   let request context (request : list_preview_rotation_shifts_request) =
     let input = Json_serializers.list_preview_rotation_shifts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListPreviewRotationShifts" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListPreviewRotationShifts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_preview_rotation_shifts_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_preview_rotation_shifts_request) =
     let input = Json_serializers.list_preview_rotation_shifts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.ListPreviewRotationShifts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_preview_rotation_shifts_result_of_yojson
       ~error_deserializer
@@ -1153,14 +1161,14 @@ module ListRotationOverrides = struct
 
   let request context (request : list_rotation_overrides_request) =
     let input = Json_serializers.list_rotation_overrides_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListRotationOverrides" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListRotationOverrides" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rotation_overrides_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_rotation_overrides_request) =
     let input = Json_serializers.list_rotation_overrides_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"SSMContacts.ListRotationOverrides" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rotation_overrides_result_of_yojson
       ~error_deserializer
@@ -1196,14 +1204,14 @@ module ListRotations = struct
 
   let request context (request : list_rotations_request) =
     let input = Json_serializers.list_rotations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListRotations" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_rotations_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.ListRotations"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_rotations_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_rotations_request) =
     let input = Json_serializers.list_rotations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListRotations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListRotations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rotations_result_of_yojson ~error_deserializer
 end
 
@@ -1240,14 +1248,15 @@ module ListRotationShifts = struct
 
   let request context (request : list_rotation_shifts_request) =
     let input = Json_serializers.list_rotation_shifts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListRotationShifts" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_rotation_shifts_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListRotationShifts" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_rotation_shifts_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_rotation_shifts_request) =
     let input = Json_serializers.list_rotation_shifts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListRotationShifts"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListRotationShifts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_rotation_shifts_result_of_yojson
       ~error_deserializer
 end
@@ -1282,15 +1291,15 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.ListTagsForResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
       ~error_deserializer
 end
@@ -1328,14 +1337,15 @@ module PutContactPolicy = struct
 
   let request context (request : put_contact_policy_request) =
     let input = Json_serializers.put_contact_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.PutContactPolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_contact_policy_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.PutContactPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_contact_policy_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_contact_policy_request) =
     let input = Json_serializers.put_contact_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.PutContactPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.PutContactPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_contact_policy_result_of_yojson
       ~error_deserializer
 end
@@ -1378,14 +1388,15 @@ module SendActivationCode = struct
 
   let request context (request : send_activation_code_request) =
     let input = Json_serializers.send_activation_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.SendActivationCode" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.send_activation_code_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.SendActivationCode" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.send_activation_code_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_activation_code_request) =
     let input = Json_serializers.send_activation_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.SendActivationCode"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.SendActivationCode" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_activation_code_result_of_yojson
       ~error_deserializer
 end
@@ -1424,14 +1435,14 @@ module StartEngagement = struct
 
   let request context (request : start_engagement_request) =
     let input = Json_serializers.start_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.StartEngagement" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_engagement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.StartEngagement" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_engagement_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_engagement_request) =
     let input = Json_serializers.start_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.StartEngagement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.StartEngagement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_engagement_result_of_yojson ~error_deserializer
 end
 
@@ -1465,14 +1476,14 @@ module StopEngagement = struct
 
   let request context (request : stop_engagement_request) =
     let input = Json_serializers.stop_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.StopEngagement" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.stop_engagement_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.StopEngagement"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_engagement_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_engagement_request) =
     let input = Json_serializers.stop_engagement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.StopEngagement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.StopEngagement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_engagement_result_of_yojson ~error_deserializer
 end
 
@@ -1510,15 +1521,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.TagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.TagResource"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -1551,14 +1562,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.UntagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.UntagResource"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
 end
 
@@ -1600,14 +1611,14 @@ module UpdateContact = struct
 
   let request context (request : update_contact_request) =
     let input = Json_serializers.update_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.UpdateContact" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_contact_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.UpdateContact"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_contact_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_contact_request) =
     let input = Json_serializers.update_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.UpdateContact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.UpdateContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_contact_result_of_yojson ~error_deserializer
 end
 
@@ -1648,15 +1659,15 @@ module UpdateContactChannel = struct
 
   let request context (request : update_contact_channel_request) =
     let input = Json_serializers.update_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.UpdateContactChannel" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"SSMContacts.UpdateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_contact_channel_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_contact_channel_request) =
     let input = Json_serializers.update_contact_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.UpdateContactChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.UpdateContactChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_contact_channel_result_of_yojson
       ~error_deserializer
 end
@@ -1694,13 +1705,13 @@ module UpdateRotation = struct
 
   let request context (request : update_rotation_request) =
     let input = Json_serializers.update_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"SSMContacts.UpdateRotation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_rotation_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"SSMContacts.UpdateRotation"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_rotation_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_rotation_request) =
     let input = Json_serializers.update_rotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"SSMContacts.UpdateRotation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"SSMContacts.UpdateRotation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_rotation_result_of_yojson ~error_deserializer
 end

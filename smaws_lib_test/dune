@@ -38,6 +38,23 @@
  (libraries Smaws_Lib alcotest))
 
 (test
+ (name endpoints_test)
+ (modules endpoints_test)
+ (libraries Smaws_Lib alcotest))
+
+(test
+ (name endpoint_wiring_test)
+ (modules endpoint_wiring_test)
+ (libraries
+  Smaws_Lib
+  smaws-clients.dynamodb
+  smaws-clients.acm
+  smaws-clients.sts
+  str
+  alcotest
+  Smaws_Test_Support_Lib))
+
+(test
  (name sign_test)
  (modules sign_test)
  (libraries Smaws_Lib alcotest str uri))

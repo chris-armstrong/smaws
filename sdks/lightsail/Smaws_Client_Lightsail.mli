@@ -9889,7 +9889,7 @@ end
    Lightsail Developer Guide}.\n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateRelationalDatabaseParameters : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -9948,6 +9948,10 @@ end
    {{:https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-controlling-access-using-tags}Amazon \
    Lightsail Developer Guide}.\n\
   \  "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

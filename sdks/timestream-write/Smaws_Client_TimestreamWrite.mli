@@ -1179,7 +1179,7 @@ end
    sample} for details.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module WriteRecords : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1263,6 +1263,10 @@ end
    [Version] to [3]. Any further updates would need to send a version number greater than [3], or \
    the update requests would receive a [RejectedRecordsException]. \n\
   \      "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

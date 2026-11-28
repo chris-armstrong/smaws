@@ -255,7 +255,7 @@ module TagResource : sig
 end
 [@@ocaml.doc "Associates a set of tags with a report definition.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -286,6 +286,10 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc "Disassociates a set of tags from a report definition.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

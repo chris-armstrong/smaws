@@ -3127,7 +3127,7 @@ end
    status that's updated is the same as the existing tag status, the request doesn't fail. \
    Instead, it doesn't have any effect on the tag status (for example, activating the active tag). \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateCostCategoryDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3161,6 +3161,10 @@ end
   "Updates an existing cost category. Changes made to the cost category rules will be used to \
    categorize the current month\226\128\153s expenses and future expenses. This won\226\128\153t \
    change categorization for the previous months.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
