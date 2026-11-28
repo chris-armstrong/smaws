@@ -32,7 +32,9 @@
   (digestif
    (>= "1.1.4"))
   (ppx_deriving
-   (>= "5.0" :with-dev-setup))
+   (and
+    (>= "5.0")
+    :build))
   ocamlgraph
   (markup
    (>= "1.0.3"))
