@@ -127,6 +127,14 @@ missing values").
   - *Overall:* response filling matches smaws (except `@addedDefault`, which Rust fills), and
     Rust sends more defaults than smaws on requests. In both SDKs, a filled default read from a
     response and passed back into a request is sent as an explicit value.
+- **Compared with the AWS SDK for Go v2 (smithy-go):**
+  - *Types:* nullability mode `CLIENT_ZERO_VALUE_V1_NO_INPUT` "for API stability"
+    (`GoPointableIndex.java`). Almost every member, required ones included, is a pointer.
+  - *Behaviour:* no error correction (an absent member stays `nil`), defaults are neither filled
+    nor sent, and `nil` means not sent. The protocol tests for defaults and error correction are
+    skipped (`ProtocolUtils.java`: "We don't populate default values if none are sent by the
+    server").
+  - *Relative to smaws:* Go is stricter on responses and matches smaws on requests.
 
 ## Adding a new SDK
 
