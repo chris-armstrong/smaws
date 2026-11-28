@@ -238,12 +238,7 @@ let web_app_vpc_config_of_yojson tree path =
 let web_app_unit_count_of_yojson = int_of_yojson
 
 let web_app_units_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Provisioned" -> Provisioned (web_app_unit_count_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "WebAppUnits" unknown)
@@ -265,12 +260,7 @@ let identity_center_config_of_yojson tree path =
     : identity_center_config)
 
 let web_app_identity_provider_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "IdentityCenterConfig" -> IdentityCenterConfig (identity_center_config_of_yojson value_ path)
    | _ as unknown ->
@@ -300,12 +290,7 @@ let web_app_endpoint_policy_of_yojson (tree : t) path =
     : web_app_endpoint_policy)
 
 let web_app_endpoint_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Vpc" -> Vpc (web_app_vpc_config_of_yojson value_ path)
    | _ as unknown ->
@@ -355,12 +340,7 @@ let update_web_app_identity_center_config_of_yojson tree path =
     : update_web_app_identity_center_config)
 
 let update_web_app_identity_provider_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "IdentityCenterConfig" ->
        IdentityCenterConfig (update_web_app_identity_center_config_of_yojson value_ path)
@@ -370,12 +350,7 @@ let update_web_app_identity_provider_details_of_yojson (tree : t) path =
     : update_web_app_identity_provider_details)
 
 let update_web_app_endpoint_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Vpc" -> Vpc (update_web_app_vpc_config_of_yojson value_ path)
    | _ as unknown ->
@@ -977,12 +952,7 @@ let sftp_connector_config_of_yojson tree path =
 let connector_security_policy_name_of_yojson = string_of_yojson
 
 let update_connector_egress_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "VpcLattice" -> VpcLattice (update_connector_vpc_lattice_egress_config_of_yojson value_ path)
    | _ as unknown ->
@@ -2338,12 +2308,7 @@ let described_identity_center_config_of_yojson tree path =
     : described_identity_center_config)
 
 let described_web_app_identity_provider_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "IdentityCenterConfig" ->
        IdentityCenterConfig (described_identity_center_config_of_yojson value_ path)
@@ -2353,12 +2318,7 @@ let described_web_app_identity_provider_details_of_yojson (tree : t) path =
     : described_web_app_identity_provider_details)
 
 let described_web_app_endpoint_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Vpc" -> Vpc (described_web_app_vpc_config_of_yojson value_ path)
    | _ as unknown ->
@@ -2517,12 +2477,7 @@ let described_connector_vpc_lattice_egress_config_of_yojson tree path =
     : described_connector_vpc_lattice_egress_config)
 
 let described_connector_egress_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "VpcLattice" ->
        VpcLattice (described_connector_vpc_lattice_egress_config_of_yojson value_ path)
@@ -2961,12 +2916,7 @@ let connector_vpc_lattice_egress_config_of_yojson tree path =
     : connector_vpc_lattice_egress_config)
 
 let connector_egress_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "VpcLattice" -> VpcLattice (connector_vpc_lattice_egress_config_of_yojson value_ path)
    | _ as unknown ->

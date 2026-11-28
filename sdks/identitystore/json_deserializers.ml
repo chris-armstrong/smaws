@@ -326,12 +326,7 @@ let throttling_exception_of_yojson tree path =
 let next_token_of_yojson = string_of_yojson
 
 let member_id_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UserId" -> UserId (resource_id_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "MemberId" unknown)
@@ -510,12 +505,7 @@ let get_user_id_response_of_yojson tree path =
     : get_user_id_response)
 
 let alternate_identifier_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UniqueAttribute" -> UniqueAttribute (unique_attribute_of_yojson value_ path)
    | "ExternalId" -> ExternalId (external_id_of_yojson value_ path)

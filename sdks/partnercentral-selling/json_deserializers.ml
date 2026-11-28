@@ -1331,12 +1331,7 @@ let prospecting_result_of_yojson tree path =
     : prospecting_result)
 
 let update_engagement_context_payload_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ProspectingResult" -> ProspectingResult (prospecting_result_of_yojson value_ path)
    | "CustomerProject" -> CustomerProject (customer_projects_context_of_yojson value_ path)
@@ -2320,12 +2315,7 @@ let aws_opportunity_summary_full_view_of_yojson tree path =
     : aws_opportunity_summary_full_view)
 
 let resource_snapshot_payload_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "AwsOpportunitySummaryFullView" ->
        AwsOpportunitySummaryFullView (aws_opportunity_summary_full_view_of_yojson value_ path)
@@ -2425,12 +2415,7 @@ let account_receiver_of_yojson tree path =
     : account_receiver)
 
 let receiver_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Account" -> Account (account_receiver_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "Receiver" unknown)
@@ -2578,12 +2563,7 @@ let lead_invitation_payload_of_yojson tree path =
     : lead_invitation_payload)
 
 let payload_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "LeadInvitation" -> LeadInvitation (lead_invitation_payload_of_yojson value_ path)
    | "OpportunityInvitation" ->
@@ -3690,12 +3670,7 @@ let get_opportunity_request_of_yojson tree path =
 let engagement_description_of_yojson = string_of_yojson
 
 let engagement_context_payload_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ProspectingResult" -> ProspectingResult (prospecting_result_of_yojson value_ path)
    | "Lead" -> Lead (lead_context_of_yojson value_ path)

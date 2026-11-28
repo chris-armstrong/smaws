@@ -69,12 +69,7 @@ let oidc_jwt_update_configuration_of_yojson tree path =
     : oidc_jwt_update_configuration)
 
 let trusted_token_issuer_update_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "OidcJwtConfiguration" ->
        OidcJwtConfiguration (oidc_jwt_update_configuration_of_yojson value_ path)
@@ -413,12 +408,7 @@ let oidc_jwt_configuration_of_yojson tree path =
     : oidc_jwt_configuration)
 
 let trusted_token_issuer_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "OidcJwtConfiguration" -> OidcJwtConfiguration (oidc_jwt_configuration_of_yojson value_ path)
    | _ as unknown ->
@@ -2112,12 +2102,7 @@ let jwt_bearer_grant_of_yojson tree path =
     : jwt_bearer_grant)
 
 let grant_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "TokenExchange" -> TokenExchange (token_exchange_grant_of_yojson value_ path)
    | "RefreshToken" -> RefreshToken (refresh_token_grant_of_yojson value_ path)
@@ -2152,12 +2137,7 @@ let iam_authentication_method_of_yojson tree path =
     : iam_authentication_method)
 
 let authentication_method_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Iam" -> Iam (iam_authentication_method_of_yojson value_ path)
    | _ as unknown ->

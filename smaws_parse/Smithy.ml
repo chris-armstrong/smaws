@@ -561,5 +561,71 @@ let parseShape name shape =
           let open Shape in
           { name; descriptor }))
 
+(* Published AWS service models are already flattened, but the protocol-test
+   model is not: copy members and traits inherited from mixins into each shape
+   and drop the mixin shapes themselves, as Smithy's model flattening does. *)
+let flattenMixins (shapes : Yojson.Safe.t) =
+  let fields = function `Assoc fields -> fields | _ -> [] in
+  let find name json = List.Assoc.find (fields json) ~equal:String.equal name in
+  let override base overrides =
+    List.map base ~f:(fun (key, value) ->
+        (key, List.Assoc.find overrides ~equal:String.equal key |> Option.value ~default:value))
+    @ List.filter overrides ~f:(fun (key, _) -> not (List.Assoc.mem base ~equal:String.equal key))
+  in
+  let merge_members inherited local =
+    override inherited
+      (List.map local ~f:(fun (name, member) ->
+           ( name,
+             List.Assoc.find inherited ~equal:String.equal name
+             |> Option.value_map ~default:member ~f:(fun inherited_member ->
+                 `Assoc
+                   (override (fields inherited_member)
+                      [
+                        ( "traits",
+                          `Assoc
+                            (override
+                               (fields
+                                  (find "traits" inherited_member |> Option.value ~default:`Null))
+                               (fields (find "traits" member |> Option.value ~default:`Null))) );
+                      ])) )))
+  in
+  let rec flatten shape =
+    match find "mixins" shape with
+    | Some (`List mixins) ->
+        let parents =
+          List.filter_map mixins ~f:(fun mixin ->
+              match find "target" mixin with
+              | Some (`String target) -> find target shapes |> Option.map ~f:flatten
+              | _ -> None)
+        in
+        let section name json = find name json |> Option.value_map ~default:[] ~f:fields in
+        let inherited_traits =
+          List.concat_map parents ~f:(section "traits")
+          |> List.filter ~f:(fun (name, _) -> not (String.equal name "smithy.api#mixin"))
+        in
+        let inherited_members =
+          List.fold parents ~init:[] ~f:(fun acc parent -> override acc (section "members" parent))
+        in
+        `Assoc
+          (override
+             (List.filter (fields shape) ~f:(fun (key, _) -> not (String.equal key "mixins")))
+             [
+               ("members", `Assoc (merge_members inherited_members (section "members" shape)));
+               ("traits", `Assoc (override inherited_traits (section "traits" shape)));
+             ])
+    | _ -> shape
+  in
+  let is_mixin shape =
+    find "traits" shape |> Option.bind ~f:(find "smithy.api#mixin") |> Option.is_some
+  in
+  `Assoc
+    (fields shapes
+    |> List.filter ~f:(fun (_, shape) -> not (is_mixin shape))
+    |> List.map ~f:(fun (name, shape) -> (name, flatten shape)))
+
 let parseShapes shapesModel = parseRecord parseShape shapesModel
-let parseModel baseModel = baseModel |> parseObject |> field "shapes" |> parseShapes
+
+let parseModel baseModel =
+  baseModel |> parseObject |> field "shapes"
+  |> Result.map ~f:(fun shapes -> { shapes with tree = flattenMixins shapes.tree })
+  |> parseShapes

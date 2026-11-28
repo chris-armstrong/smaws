@@ -62,12 +62,7 @@ let x12_element_requirement_validation_rule_of_yojson tree path =
     : x12_element_requirement_validation_rule)
 
 let x12_validation_rule_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "elementRequirementValidationRule" ->
        ElementRequirementValidationRule
@@ -728,12 +723,7 @@ let file_format_of_yojson (tree : t) path =
 let mapping_template_of_yojson = string_of_yojson
 
 let edi_type_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12Details" -> X12Details (x12_details_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "EdiType" unknown)
@@ -750,12 +740,7 @@ let from_format_of_yojson (tree : t) path =
     : from_format)
 
 let format_options_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "FormatOptions" unknown)
@@ -992,12 +977,7 @@ let capability_id_of_yojson = string_of_yojson
 let partnership_capabilities_of_yojson tree path = list_of_yojson capability_id_of_yojson tree path
 
 let outbound_edi_options_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_envelope_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "OutboundEdiOptions" unknown)
@@ -1094,12 +1074,7 @@ let edi_configuration_of_yojson tree path =
     : edi_configuration)
 
 let capability_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "edi" -> Edi (edi_configuration_of_yojson value_ path)
    | _ as unknown ->
@@ -1268,12 +1243,7 @@ let conversion_source_format_of_yojson (tree : t) path =
     : conversion_source_format)
 
 let input_file_source_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "fileContent" ->
        FileContent (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
@@ -1298,12 +1268,7 @@ let conversion_target_format_of_yojson (tree : t) path =
     : conversion_target_format)
 
 let conversion_target_format_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
    | _ as unknown ->
@@ -1311,12 +1276,7 @@ let conversion_target_format_details_of_yojson (tree : t) path =
     : conversion_target_format_details)
 
 let output_sample_file_source_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "fileLocation" -> FileLocation (s3_location_of_yojson value_ path)
    | _ as unknown ->
@@ -1349,12 +1309,7 @@ let test_conversion_request_of_yojson tree path =
     : test_conversion_request)
 
 let template_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "x12" -> X12 (x12_details_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "TemplateDetails" unknown)

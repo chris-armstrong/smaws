@@ -288,10 +288,19 @@ module DeserializeHelpers = struct
       | _ -> raise (deserialize_wrong_type_error path "timestamp(http-date)"))
     |> Option.get_or_exn ~exn:(JsonDeserializeError (CustomError "invalid timestamp"))
 
+  (* A structure member explicitly set to null is treated as absent. *)
   let value_for_key converter key (l : (string * t) list) path =
     match List.assoc_opt key l with
+    | Some `Null | None ->
+        raise (JsonDeserializeError (NoValueError (path_to_string (key :: path))))
     | Some value -> converter value (key :: path)
-    | None -> raise (JsonDeserializeError (NoValueError (path_to_string (key :: path))))
+
+  (* The set member of a union object. Clients must ignore a [__type] tag and
+     members explicitly set to null. *)
+  let union_member_of_yojson (tree : t) path =
+    assoc_of_yojson tree path
+    |> List.find_opt (function "__type", _ | _, `Null -> false | _ -> true)
+    |> Option.get_or_exn ~exn:(deserialize_wrong_type_error path "union")
 
   let option_of_yojson (converter : (string * t) list -> string list -> 'a)
       (tree : (string * t) list) path =

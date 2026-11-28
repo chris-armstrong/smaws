@@ -55,9 +55,12 @@ protocols, which together cover a significant number of SDKs but have not
 been thoroughly tested for completeness or compliance. (If you know of good
 compliance suites for AWS service implementations, please reach out!)
 
-The AwsQuery protocol passes the smithy `aws.protocoltests.query` conformance
-suite (request serialisation, response deserialisation, and typed error
-responses).
+The AwsQuery, AwsJson 1.0 and AwsJson 1.1 protocols are checked against the
+smithy conformance suites (`aws.protocoltests.query`, `aws.protocoltests.json10`,
+`aws.protocoltests.json`): request serialisation, response deserialisation and
+typed error responses. A few tests for unimplemented features (`@default`
+value population, error correction of missing required members,
+`awsQueryCompatible`, gzip request compression) are skipped.
 
 * acm
 * apprunner
@@ -98,7 +101,7 @@ responses).
 * wafv2
 * workmail
 
-Note that we do not have any compliance suites to test our implementations for each service - if you have any ideas, please get in touch.
+Beyond the smithy protocol suites, we do not have compliance suites to test our implementations for each service - if you have any ideas, please get in touch.
 ## Developing
 
 See the [Developers Guide](DEVELOPERS.md)
