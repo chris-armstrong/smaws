@@ -24,6 +24,7 @@ let service =
       version = "2015-08-30";
       protocol = AwsJson_1_0;
       endpoint_resolver = None;
+      query_compatible = false;
     }
 
 let signature headers =

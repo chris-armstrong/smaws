@@ -68,16 +68,35 @@ let error_name_from_body body_json =
             (match assoc_find "code" fields with Some (`String s) -> Some s | _ -> None))
   | _ -> None
 
-let ensure_error_type ~(headers : Http.headers) (body_json : json_type) : json_type =
-  let name_from_headers = error_name_from_headers headers in
-  let name_from_body = error_name_from_body body_json in
-  let name = match name_from_headers with Some n -> Some n | None -> name_from_body in
+let error_name ~(headers : Http.headers) (body_json : json_type) =
+  match error_name_from_headers headers with
+  | Some _ as name -> name
+  | None -> error_name_from_body body_json
+
+let with_error_type name (body_json : json_type) : json_type =
   match name with
   | Some name -> (
       match body_json with
       | `Assoc fields -> `Assoc (("__type", `String name) :: List.remove_assoc "__type" fields)
       | _ -> `Assoc [ ("__type", `String name) ])
   | None -> body_json
+
+(** The [Code;Fault] pair of the [x-amzn-query-error] header sent by awsQuery-compatible services.
+    The error shape is still identified by [__type]; this code is the one awsQuery clients saw. *)
+let query_error_from_headers headers =
+  Option.bind (find_header ~name:"x-amzn-query-error" headers) (fun value ->
+      let code, fault =
+        match String.index_opt value ';' with
+        | Some i ->
+            (String.sub value 0 i, Some (String.sub value (i + 1) (String.length value - i - 1)))
+        | None -> (value, None)
+      in
+      if String.equal code "" then None else Some (code, fault))
+
+let error_metadata ~(service : Service.descriptor) ~headers ~error_name request_id =
+  match if service.query_compatible then query_error_from_headers headers else None with
+  | Some (code, error_type) -> Response.make_metadata ~error_code:code ?error_type request_id
+  | None -> Response.make_metadata ?error_code:error_name request_id
 
 module Errors = struct
   open AwsErrors
@@ -108,8 +127,7 @@ let error_to_string = function
 let pp_error fmt e = Fmt.pf fmt "%s" (error_to_string e)
 
 let endpoint_failure message =
-  ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
-    { Response.request_id = None } )
+  (`HttpError (Http.HttpException (Endpoints.Endpoint_error message)), Response.make_metadata None)
 
 let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
     ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)
@@ -131,7 +149,9 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
         | _ -> failwith "Unsupported service protocol"
       in
       let headers =
-        endpoint.headers @ [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ]
+        endpoint.headers
+        @ [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ]
+        @ if service.query_compatible then [ ("x-amzn-query-mode", "true") ] else []
       in
       let headers =
         Sign.sign_request_v4 ?signing_name:endpoint.signing_name
@@ -168,16 +188,19 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
           | x when x >= 200 && x < 300 ->
               (deserialize_res output_deserializer) body_res
               |> Result.map (fun result ->
-                  { Response.response = result; metadata = { request_id } })
-              |> Result.map_error (fun e -> (`JsonParseError e, { Response.request_id }))
+                  { Response.response = result; metadata = Response.make_metadata request_id })
+              |> Result.map_error (fun e -> (`JsonParseError e, Response.make_metadata request_id))
           | _ -> (
-              let error_body = ensure_error_type ~headers:response_headers body_res in
-              let metadata = { Response.request_id } in
+              let error_name = error_name ~headers:response_headers body_res in
+              let error_body = with_error_type error_name body_res in
+              let metadata =
+                error_metadata ~service ~headers:response_headers ~error_name request_id
+              in
               match (deserialize_res error_deserializer) error_body with
               | Ok error -> Error (error, metadata)
               | Error error -> Error (`JsonParseError error, metadata))
         end
-      | Error error -> Error (`HttpError error, { Response.request_id = None }))
+      | Error error -> Error (`HttpError error, Response.make_metadata None))
 
 let request (type http_t) ~(endpoint_params : Endpoints.params) ~(shape_name : string)
     ~(service : Service.descriptor) ~(context : http_t Context.t) ~(input : json_type)

@@ -26,6 +26,7 @@ let _ =
                 version = "";
                 protocol = AwsJson_1_0;
                 endpoint_resolver = None;
+                query_compatible = false;
               }
           in
           let uri = Service.makeUri ~config ~service in

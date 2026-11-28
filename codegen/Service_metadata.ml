@@ -36,6 +36,12 @@ let stri_service_metadata (service : Ast.Shape.serviceShapeDetails) =
   let resolver_expr =
     match rule_set traits with Some _ -> [%expr Some resolve_endpoint] | None -> [%expr None]
   in
+  let query_compatible_expr =
+    B.ebool
+      (List.exists traits ~f:(function
+        | Ast.Trait.AwsProtocolAwsQueryCompatibleTrait -> true
+        | _ -> false))
+  in
 
   let service_expr =
     [%expr
@@ -46,6 +52,7 @@ let stri_service_metadata (service : Ast.Shape.serviceShapeDetails) =
           version = [%e version_expr];
           protocol = [%e protocol_expr];
           endpoint_resolver = [%e resolver_expr];
+          query_compatible = [%e query_compatible_expr];
         }]
   in
   let service_metadata_letop = [%stri let service = [%e service_expr]] in

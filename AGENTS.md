@@ -72,7 +72,7 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 | Protocol | Generation | Runtime impl | Covers |
 |----------|-----------|--------------|--------|
-| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated |
+| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. `awsQueryCompatible` (SQS): sends `x-amzn-query-mode: true`; the `x-amzn-query-error` code/fault go to `Response.metadata.error_code`/`error_type` |
 | AwsJson 1.1 | Done | same | All modelled services using AwsJson 1.0/1.1 are generated (168 total) |
 | AwsQuery | Done (core) | `smaws_lib/protocols_impl/AwsQuery.ml` | All modelled services using this protocol are generated (CloudFormation, IAM, SNS, …). Passes smithy `aws.protocoltests.query` suite. Pending: idempotency-token auto-fill, request compression |
 | restJson 1 | Not started | — | ~224 services |

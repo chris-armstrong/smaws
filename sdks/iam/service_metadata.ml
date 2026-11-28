@@ -587,4 +587,5 @@ let service =
     version = "2010-05-08";
     protocol = Smaws_Lib.Service.AwsQuery;
     endpoint_resolver = Some resolve_endpoint;
+    query_compatible = false;
   }

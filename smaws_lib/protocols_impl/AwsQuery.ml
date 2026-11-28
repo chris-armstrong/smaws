@@ -319,7 +319,7 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
   | Error message ->
       Error
         ( `HttpError (Http.HttpException (Endpoints.Endpoint_error message)),
-          { Response_record.request_id = None } )
+          Response_record.make_metadata None )
   | Ok endpoint -> (
       let uri = endpoint.uri in
       let body_values = ("Action", [ action ]) :: ("Version", [ service.version ]) :: fields in
@@ -343,19 +343,28 @@ let request_with_metadata (type http_t) ~(endpoint_params : Endpoints.params) ~(
               Response.parse_xml_ok_response ~action ~xmlNamespace ~body
                 ~resultParser:output_deserializer
               |> Result.map (fun (result, request_id) ->
-                  { Response_record.response = result; metadata = { request_id } })
+                  {
+                    Response_record.response = result;
+                    metadata = Response_record.make_metadata request_id;
+                  })
               |> Result.map_error (fun (Xml.Parse.XmlParseError msg) ->
-                  (`XmlParseError msg, { Response_record.request_id = None }))
+                  (`XmlParseError msg, Response_record.make_metadata None))
           | _ -> (
               match Response.parse_xml_error_response ~body with
               | Ok (error, request_id) ->
-                  let metadata = { Response_record.request_id } in
+                  let error_type =
+                    match error.errorType with
+                    | Error.Sender -> "Sender"
+                    | Error.Receiver -> "Receiver"
+                  in
+                  let metadata =
+                    Response_record.make_metadata ~error_code:error.code ~error_type request_id
+                  in
                   Error (error_deserializer error ~body, metadata)
               | Error (Xml.Parse.XmlParseError msg) ->
-                  Error (`XmlParseError msg, { Response_record.request_id = None }))
+                  Error (`XmlParseError msg, Response_record.make_metadata None))
         end
-      | Error http_failure -> Error (`HttpError http_failure, { Response_record.request_id = None })
-      )
+      | Error http_failure -> Error (`HttpError http_failure, Response_record.make_metadata None))
 
 let request (type http_t) ~(endpoint_params : Endpoints.params) ~(action : string)
     ~(xmlNamespace : string) ~(service : Service.descriptor) ~(context : http_t Context.t)

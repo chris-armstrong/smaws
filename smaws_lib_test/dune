@@ -58,3 +58,13 @@
  (name sign_test)
  (modules sign_test)
  (libraries Smaws_Lib alcotest str uri))
+
+(test
+ (name aws_json_query_compatible_test)
+ (modules aws_json_query_compatible_test)
+ (libraries
+  model_tests_protocols
+  Smaws_Lib
+  eio_main
+  alcotest
+  Smaws_Test_Support_Lib))

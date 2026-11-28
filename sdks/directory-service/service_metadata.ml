@@ -150,4 +150,5 @@ let service =
     version = "2015-04-16";
     protocol = Smaws_Lib.Service.AwsJson_1_1;
     endpoint_resolver = Some resolve_endpoint;
+    query_compatible = false;
   }

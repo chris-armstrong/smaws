@@ -7,6 +7,10 @@ type descriptor = {
   protocol : protocol;
   endpoint_resolver : Endpoints.resolver option;
       (** Compiled from the model's endpoint rule set; [None] falls back to {!makeUri} *)
+  query_compatible : bool;
+      (** The service carries [aws.protocols#awsQueryCompatible]: awsJson requests send
+          [x-amzn-query-mode: true] and error responses report their awsQuery code in
+          [x-amzn-query-error] *)
 }
 
 let makeUri ~(config : Config.t) ~(service : descriptor) =

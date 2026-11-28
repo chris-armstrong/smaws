@@ -163,6 +163,7 @@ let descriptor endpoint_resolver : Service.descriptor =
     version = "1";
     protocol = AwsJson_1_0;
     endpoint_resolver;
+    query_compatible = false;
   }
 
 let config ?endpoint ?(use_fips = false) region =
