@@ -154,7 +154,12 @@ let getShapeTargets shapes =
   List.map shapes ~f:(fun (shape : Shape.t) -> (shape, getTargets shape.descriptor))
 
 module ShapeWithTargetGraph = struct
-  type t = shapeWithTarget list
+  type t = { vertices : shapeWithTarget list; by_name : (string, shapeWithTarget) Hashtbl.t }
+
+  let create vertices =
+    let by_name = Hashtbl.create (module String) ~size:(List.length vertices) in
+    List.iter vertices ~f:(fun shape -> ignore (Hashtbl.add by_name ~key:shape.name ~data:shape));
+    { vertices; by_name }
 
   module V = struct
     type t = shapeWithTarget
@@ -164,24 +169,21 @@ module ShapeWithTargetGraph = struct
     let equal x y = String.equal x.name y.name
   end
 
-  let iter_vertex (iterator : V.t -> unit) (x : t) = List.iter x ~f:iterator
+  let iter_vertex (iterator : V.t -> unit) (g : t) = List.iter g.vertices ~f:iterator
 
-  let iter_succ iterator x y =
+  let iter_succ iterator g y =
     let { targets; _ } = y in
     List.iter targets ~f:(fun target_name ->
-        try
-          let target =
-            List.find_exn x ~f:(fun iter_target -> String.equal iter_target.name target_name)
-          in
-          iterator target
-        with Not_found_s _ ->
-          Fmt.pr "Could not find dependency target %s for %s\n" target_name y.name)
+        match Hashtbl.find g.by_name target_name with
+        | Some target -> iterator target
+        | None -> Fmt.pr "Could not find dependency target %s for %s\n" target_name y.name)
 end
 
 module ShapeWithTargetComponents = Graph.Components.Make (ShapeWithTargetGraph)
 
 let order shapesWithTargets =
-  let partitions = ShapeWithTargetComponents.scc_list (shapesWithTargets @ smithyImplicitShapes) in
+  let graph = ShapeWithTargetGraph.create (shapesWithTargets @ smithyImplicitShapes) in
+  let partitions = ShapeWithTargetComponents.scc_list graph in
   List.filter_map partitions ~f:(fun partition ->
       match partition with
       | [] -> None
