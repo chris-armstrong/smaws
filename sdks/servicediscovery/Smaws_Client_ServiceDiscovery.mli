@@ -1545,7 +1545,7 @@ end
    in all the records and health checks that were created by using the specified service.\n\
   \    "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateServiceAttributes : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1576,6 +1576,10 @@ module UpdateServiceAttributes : sig
     result
 end
 [@@ocaml.doc "Submits a request to update a specified service to add service-level attributes.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

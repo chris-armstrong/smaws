@@ -25,14 +25,14 @@ module AcceptPortfolioShare = struct
 
   let request context (request : accept_portfolio_share_input) =
     let input = Json_serializers.accept_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AcceptPortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_portfolio_share_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : accept_portfolio_share_input) =
     let input = Json_serializers.accept_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AcceptPortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_portfolio_share_output_of_yojson
       ~error_deserializer
@@ -66,14 +66,14 @@ module AssociateBudgetWithResource = struct
 
   let request context (request : associate_budget_with_resource_input) =
     let input = Json_serializers.associate_budget_with_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateBudgetWithResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_budget_with_resource_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_budget_with_resource_input) =
     let input = Json_serializers.associate_budget_with_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateBudgetWithResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_budget_with_resource_output_of_yojson
       ~error_deserializer
@@ -103,7 +103,7 @@ module AssociatePrincipalWithPortfolio = struct
 
   let request context (request : associate_principal_with_portfolio_input) =
     let input = Json_serializers.associate_principal_with_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociatePrincipalWithPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_principal_with_portfolio_output_of_yojson
@@ -111,7 +111,7 @@ module AssociatePrincipalWithPortfolio = struct
 
   let request_with_metadata context (request : associate_principal_with_portfolio_input) =
     let input = Json_serializers.associate_principal_with_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociatePrincipalWithPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_principal_with_portfolio_output_of_yojson
@@ -142,7 +142,7 @@ module AssociateProductWithPortfolio = struct
 
   let request context (request : associate_product_with_portfolio_input) =
     let input = Json_serializers.associate_product_with_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateProductWithPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_product_with_portfolio_output_of_yojson
@@ -150,7 +150,7 @@ module AssociateProductWithPortfolio = struct
 
   let request_with_metadata context (request : associate_product_with_portfolio_input) =
     let input = Json_serializers.associate_product_with_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateProductWithPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_product_with_portfolio_output_of_yojson
@@ -187,7 +187,7 @@ module AssociateServiceActionWithProvisioningArtifact = struct
     let input =
       Json_serializers.associate_service_action_with_provisioning_artifact_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateServiceActionWithProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -199,7 +199,7 @@ module AssociateServiceActionWithProvisioningArtifact = struct
     let input =
       Json_serializers.associate_service_action_with_provisioning_artifact_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateServiceActionWithProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -243,7 +243,7 @@ module AssociateTagOptionWithResource = struct
 
   let request context (request : associate_tag_option_with_resource_input) =
     let input = Json_serializers.associate_tag_option_with_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateTagOptionWithResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_tag_option_with_resource_output_of_yojson
@@ -251,7 +251,7 @@ module AssociateTagOptionWithResource = struct
 
   let request_with_metadata context (request : associate_tag_option_with_resource_input) =
     let input = Json_serializers.associate_tag_option_with_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.AssociateTagOptionWithResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.associate_tag_option_with_resource_output_of_yojson
@@ -278,7 +278,7 @@ module BatchAssociateServiceActionWithProvisioningArtifact = struct
       Json_serializers.batch_associate_service_action_with_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.BatchAssociateServiceActionWithProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -292,7 +292,7 @@ module BatchAssociateServiceActionWithProvisioningArtifact = struct
       Json_serializers.batch_associate_service_action_with_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.BatchAssociateServiceActionWithProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -322,7 +322,7 @@ module BatchDisassociateServiceActionFromProvisioningArtifact = struct
       Json_serializers.batch_disassociate_service_action_from_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:
         "AWS242ServiceCatalogService.BatchDisassociateServiceActionFromProvisioningArtifact"
       ~service ~context ~input
@@ -337,7 +337,7 @@ module BatchDisassociateServiceActionFromProvisioningArtifact = struct
       Json_serializers.batch_disassociate_service_action_from_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:
         "AWS242ServiceCatalogService.BatchDisassociateServiceActionFromProvisioningArtifact"
       ~service ~context ~input
@@ -368,13 +368,13 @@ module CopyProduct = struct
 
   let request context (request : copy_product_input) =
     let input = Json_serializers.copy_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.CopyProduct"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.copy_product_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.CopyProduct" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.copy_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : copy_product_input) =
     let input = Json_serializers.copy_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CopyProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_product_output_of_yojson ~error_deserializer
 end
@@ -407,13 +407,13 @@ module CreateConstraint = struct
 
   let request context (request : create_constraint_input) =
     let input = Json_serializers.create_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.CreateConstraint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.CreateConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_constraint_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_constraint_input) =
     let input = Json_serializers.create_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_constraint_output_of_yojson ~error_deserializer
 end
@@ -443,13 +443,13 @@ module CreatePortfolio = struct
 
   let request context (request : create_portfolio_input) =
     let input = Json_serializers.create_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.CreatePortfolio"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.CreatePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_portfolio_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_portfolio_input) =
     let input = Json_serializers.create_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreatePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_portfolio_output_of_yojson ~error_deserializer
 end
@@ -486,14 +486,14 @@ module CreatePortfolioShare = struct
 
   let request context (request : create_portfolio_share_input) =
     let input = Json_serializers.create_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreatePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_portfolio_share_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_portfolio_share_input) =
     let input = Json_serializers.create_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreatePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_portfolio_share_output_of_yojson
       ~error_deserializer
@@ -524,13 +524,13 @@ module CreateProduct = struct
 
   let request context (request : create_product_input) =
     let input = Json_serializers.create_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.CreateProduct"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.CreateProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_product_input) =
     let input = Json_serializers.create_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_product_output_of_yojson ~error_deserializer
 end
@@ -559,7 +559,7 @@ module CreateProvisionedProductPlan = struct
 
   let request context (request : create_provisioned_product_plan_input) =
     let input = Json_serializers.create_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_provisioned_product_plan_output_of_yojson
@@ -567,7 +567,7 @@ module CreateProvisionedProductPlan = struct
 
   let request_with_metadata context (request : create_provisioned_product_plan_input) =
     let input = Json_serializers.create_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_provisioned_product_plan_output_of_yojson
@@ -598,14 +598,14 @@ module CreateProvisioningArtifact = struct
 
   let request context (request : create_provisioning_artifact_input) =
     let input = Json_serializers.create_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_provisioning_artifact_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_provisioning_artifact_input) =
     let input = Json_serializers.create_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_provisioning_artifact_output_of_yojson
       ~error_deserializer
@@ -631,14 +631,14 @@ module CreateServiceAction = struct
 
   let request context (request : create_service_action_input) =
     let input = Json_serializers.create_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_service_action_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_service_action_input) =
     let input = Json_serializers.create_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_service_action_output_of_yojson
       ~error_deserializer
@@ -669,13 +669,13 @@ module CreateTagOption = struct
 
   let request context (request : create_tag_option_input) =
     let input = Json_serializers.create_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.CreateTagOption"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.CreateTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_tag_option_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_tag_option_input) =
     let input = Json_serializers.create_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.CreateTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_tag_option_output_of_yojson ~error_deserializer
 end
@@ -701,13 +701,13 @@ module DeleteConstraint = struct
 
   let request context (request : delete_constraint_input) =
     let input = Json_serializers.delete_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DeleteConstraint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DeleteConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_constraint_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_constraint_input) =
     let input = Json_serializers.delete_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_constraint_output_of_yojson ~error_deserializer
 end
@@ -741,13 +741,13 @@ module DeletePortfolio = struct
 
   let request context (request : delete_portfolio_input) =
     let input = Json_serializers.delete_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DeletePortfolio"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DeletePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_portfolio_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_portfolio_input) =
     let input = Json_serializers.delete_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeletePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_portfolio_output_of_yojson ~error_deserializer
 end
@@ -781,14 +781,14 @@ module DeletePortfolioShare = struct
 
   let request context (request : delete_portfolio_share_input) =
     let input = Json_serializers.delete_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeletePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_portfolio_share_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_portfolio_share_input) =
     let input = Json_serializers.delete_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeletePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_portfolio_share_output_of_yojson
       ~error_deserializer
@@ -823,13 +823,13 @@ module DeleteProduct = struct
 
   let request context (request : delete_product_input) =
     let input = Json_serializers.delete_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DeleteProduct"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DeleteProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_product_input) =
     let input = Json_serializers.delete_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_product_output_of_yojson ~error_deserializer
 end
@@ -855,7 +855,7 @@ module DeleteProvisionedProductPlan = struct
 
   let request context (request : delete_provisioned_product_plan_input) =
     let input = Json_serializers.delete_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_provisioned_product_plan_output_of_yojson
@@ -863,7 +863,7 @@ module DeleteProvisionedProductPlan = struct
 
   let request_with_metadata context (request : delete_provisioned_product_plan_input) =
     let input = Json_serializers.delete_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_provisioned_product_plan_output_of_yojson
@@ -894,14 +894,14 @@ module DeleteProvisioningArtifact = struct
 
   let request context (request : delete_provisioning_artifact_input) =
     let input = Json_serializers.delete_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_provisioning_artifact_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_provisioning_artifact_input) =
     let input = Json_serializers.delete_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_provisioning_artifact_output_of_yojson
       ~error_deserializer
@@ -931,14 +931,14 @@ module DeleteServiceAction = struct
 
   let request context (request : delete_service_action_input) =
     let input = Json_serializers.delete_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_service_action_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_service_action_input) =
     let input = Json_serializers.delete_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_service_action_output_of_yojson
       ~error_deserializer
@@ -969,13 +969,13 @@ module DeleteTagOption = struct
 
   let request context (request : delete_tag_option_input) =
     let input = Json_serializers.delete_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DeleteTagOption"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DeleteTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_tag_option_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_tag_option_input) =
     let input = Json_serializers.delete_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DeleteTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_tag_option_output_of_yojson ~error_deserializer
 end
@@ -997,14 +997,14 @@ module DescribeConstraint = struct
 
   let request context (request : describe_constraint_input) =
     let input = Json_serializers.describe_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DescribeConstraint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DescribeConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_constraint_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_constraint_input) =
     let input = Json_serializers.describe_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_constraint_output_of_yojson
       ~error_deserializer
@@ -1027,14 +1027,14 @@ module DescribeCopyProductStatus = struct
 
   let request context (request : describe_copy_product_status_input) =
     let input = Json_serializers.describe_copy_product_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeCopyProductStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_copy_product_status_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_copy_product_status_input) =
     let input = Json_serializers.describe_copy_product_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeCopyProductStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_copy_product_status_output_of_yojson
       ~error_deserializer
@@ -1057,14 +1057,14 @@ module DescribePortfolio = struct
 
   let request context (request : describe_portfolio_input) =
     let input = Json_serializers.describe_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DescribePortfolio"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DescribePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_portfolio_input) =
     let input = Json_serializers.describe_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_output_of_yojson
       ~error_deserializer
@@ -1096,7 +1096,7 @@ module DescribePortfolioShareStatus = struct
 
   let request context (request : describe_portfolio_share_status_input) =
     let input = Json_serializers.describe_portfolio_share_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribePortfolioShareStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_share_status_output_of_yojson
@@ -1104,7 +1104,7 @@ module DescribePortfolioShareStatus = struct
 
   let request_with_metadata context (request : describe_portfolio_share_status_input) =
     let input = Json_serializers.describe_portfolio_share_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribePortfolioShareStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_share_status_output_of_yojson
@@ -1132,14 +1132,14 @@ module DescribePortfolioShares = struct
 
   let request context (request : describe_portfolio_shares_input) =
     let input = Json_serializers.describe_portfolio_shares_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribePortfolioShares" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_shares_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_portfolio_shares_input) =
     let input = Json_serializers.describe_portfolio_shares_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribePortfolioShares" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_portfolio_shares_output_of_yojson
       ~error_deserializer
@@ -1166,13 +1166,13 @@ module DescribeProduct = struct
 
   let request context (request : describe_product_input) =
     let input = Json_serializers.describe_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DescribeProduct"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DescribeProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_product_input) =
     let input = Json_serializers.describe_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_output_of_yojson ~error_deserializer
 end
@@ -1198,14 +1198,14 @@ module DescribeProductAsAdmin = struct
 
   let request context (request : describe_product_as_admin_input) =
     let input = Json_serializers.describe_product_as_admin_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProductAsAdmin" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_as_admin_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_product_as_admin_input) =
     let input = Json_serializers.describe_product_as_admin_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProductAsAdmin" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_as_admin_output_of_yojson
       ~error_deserializer
@@ -1232,14 +1232,14 @@ module DescribeProductView = struct
 
   let request context (request : describe_product_view_input) =
     let input = Json_serializers.describe_product_view_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProductView" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_view_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_product_view_input) =
     let input = Json_serializers.describe_product_view_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProductView" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_product_view_output_of_yojson
       ~error_deserializer
@@ -1266,14 +1266,14 @@ module DescribeProvisionedProduct = struct
 
   let request context (request : describe_provisioned_product_input) =
     let input = Json_serializers.describe_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_provisioned_product_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_provisioned_product_input) =
     let input = Json_serializers.describe_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_provisioned_product_output_of_yojson
       ~error_deserializer
@@ -1300,7 +1300,7 @@ module DescribeProvisionedProductPlan = struct
 
   let request context (request : describe_provisioned_product_plan_input) =
     let input = Json_serializers.describe_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_provisioned_product_plan_output_of_yojson
@@ -1308,7 +1308,7 @@ module DescribeProvisionedProductPlan = struct
 
   let request_with_metadata context (request : describe_provisioned_product_plan_input) =
     let input = Json_serializers.describe_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_provisioned_product_plan_output_of_yojson
@@ -1336,14 +1336,14 @@ module DescribeProvisioningArtifact = struct
 
   let request context (request : describe_provisioning_artifact_input) =
     let input = Json_serializers.describe_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisioningArtifact" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_provisioning_artifact_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_provisioning_artifact_input) =
     let input = Json_serializers.describe_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisioningArtifact" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_provisioning_artifact_output_of_yojson
       ~error_deserializer
@@ -1370,7 +1370,7 @@ module DescribeProvisioningParameters = struct
 
   let request context (request : describe_provisioning_parameters_input) =
     let input = Json_serializers.describe_provisioning_parameters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisioningParameters" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_provisioning_parameters_output_of_yojson
@@ -1378,7 +1378,7 @@ module DescribeProvisioningParameters = struct
 
   let request_with_metadata context (request : describe_provisioning_parameters_input) =
     let input = Json_serializers.describe_provisioning_parameters_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeProvisioningParameters" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_provisioning_parameters_output_of_yojson
@@ -1402,13 +1402,13 @@ module DescribeRecord = struct
 
   let request context (request : describe_record_input) =
     let input = Json_serializers.describe_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DescribeRecord"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DescribeRecord" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_record_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_record_input) =
     let input = Json_serializers.describe_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeRecord" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_record_output_of_yojson ~error_deserializer
 end
@@ -1430,14 +1430,14 @@ module DescribeServiceAction = struct
 
   let request context (request : describe_service_action_input) =
     let input = Json_serializers.describe_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_service_action_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_service_action_input) =
     let input = Json_serializers.describe_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_service_action_output_of_yojson
       ~error_deserializer
@@ -1466,7 +1466,7 @@ module DescribeServiceActionExecutionParameters = struct
     let input =
       Json_serializers.describe_service_action_execution_parameters_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeServiceActionExecutionParameters" ~service
       ~context ~input
       ~output_deserializer:
@@ -1477,7 +1477,7 @@ module DescribeServiceActionExecutionParameters = struct
     let input =
       Json_serializers.describe_service_action_execution_parameters_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeServiceActionExecutionParameters" ~service
       ~context ~input
       ~output_deserializer:
@@ -1507,14 +1507,14 @@ module DescribeTagOption = struct
 
   let request context (request : describe_tag_option_input) =
     let input = Json_serializers.describe_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.DescribeTagOption"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.DescribeTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_tag_option_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_tag_option_input) =
     let input = Json_serializers.describe_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DescribeTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_tag_option_output_of_yojson
       ~error_deserializer
@@ -1545,7 +1545,7 @@ module DisableAWSOrganizationsAccess = struct
 
   let request context (request : disable_aws_organizations_access_input) =
     let input = Json_serializers.disable_aws_organizations_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisableAWSOrganizationsAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disable_aws_organizations_access_output_of_yojson
@@ -1553,7 +1553,7 @@ module DisableAWSOrganizationsAccess = struct
 
   let request_with_metadata context (request : disable_aws_organizations_access_input) =
     let input = Json_serializers.disable_aws_organizations_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisableAWSOrganizationsAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disable_aws_organizations_access_output_of_yojson
@@ -1577,7 +1577,7 @@ module DisassociateBudgetFromResource = struct
 
   let request context (request : disassociate_budget_from_resource_input) =
     let input = Json_serializers.disassociate_budget_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateBudgetFromResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_budget_from_resource_output_of_yojson
@@ -1585,7 +1585,7 @@ module DisassociateBudgetFromResource = struct
 
   let request_with_metadata context (request : disassociate_budget_from_resource_input) =
     let input = Json_serializers.disassociate_budget_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateBudgetFromResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_budget_from_resource_output_of_yojson
@@ -1613,7 +1613,7 @@ module DisassociatePrincipalFromPortfolio = struct
 
   let request context (request : disassociate_principal_from_portfolio_input) =
     let input = Json_serializers.disassociate_principal_from_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociatePrincipalFromPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_principal_from_portfolio_output_of_yojson
@@ -1621,7 +1621,7 @@ module DisassociatePrincipalFromPortfolio = struct
 
   let request_with_metadata context (request : disassociate_principal_from_portfolio_input) =
     let input = Json_serializers.disassociate_principal_from_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociatePrincipalFromPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_principal_from_portfolio_output_of_yojson
@@ -1652,7 +1652,7 @@ module DisassociateProductFromPortfolio = struct
 
   let request context (request : disassociate_product_from_portfolio_input) =
     let input = Json_serializers.disassociate_product_from_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateProductFromPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_product_from_portfolio_output_of_yojson
@@ -1660,7 +1660,7 @@ module DisassociateProductFromPortfolio = struct
 
   let request_with_metadata context (request : disassociate_product_from_portfolio_input) =
     let input = Json_serializers.disassociate_product_from_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateProductFromPortfolio" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_product_from_portfolio_output_of_yojson
@@ -1691,7 +1691,7 @@ module DisassociateServiceActionFromProvisioningArtifact = struct
       Json_serializers.disassociate_service_action_from_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateServiceActionFromProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -1704,7 +1704,7 @@ module DisassociateServiceActionFromProvisioningArtifact = struct
       Json_serializers.disassociate_service_action_from_provisioning_artifact_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateServiceActionFromProvisioningArtifact"
       ~service ~context ~input
       ~output_deserializer:
@@ -1734,7 +1734,7 @@ module DisassociateTagOptionFromResource = struct
 
   let request context (request : disassociate_tag_option_from_resource_input) =
     let input = Json_serializers.disassociate_tag_option_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateTagOptionFromResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_tag_option_from_resource_output_of_yojson
@@ -1742,7 +1742,7 @@ module DisassociateTagOptionFromResource = struct
 
   let request_with_metadata context (request : disassociate_tag_option_from_resource_input) =
     let input = Json_serializers.disassociate_tag_option_from_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.DisassociateTagOptionFromResource" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_tag_option_from_resource_output_of_yojson
@@ -1774,7 +1774,7 @@ module EnableAWSOrganizationsAccess = struct
 
   let request context (request : enable_aws_organizations_access_input) =
     let input = Json_serializers.enable_aws_organizations_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.EnableAWSOrganizationsAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.enable_aws_organizations_access_output_of_yojson
@@ -1782,7 +1782,7 @@ module EnableAWSOrganizationsAccess = struct
 
   let request_with_metadata context (request : enable_aws_organizations_access_input) =
     let input = Json_serializers.enable_aws_organizations_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.EnableAWSOrganizationsAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.enable_aws_organizations_access_output_of_yojson
@@ -1813,7 +1813,7 @@ module ExecuteProvisionedProductPlan = struct
 
   let request context (request : execute_provisioned_product_plan_input) =
     let input = Json_serializers.execute_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ExecuteProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.execute_provisioned_product_plan_output_of_yojson
@@ -1821,7 +1821,7 @@ module ExecuteProvisionedProductPlan = struct
 
   let request_with_metadata context (request : execute_provisioned_product_plan_input) =
     let input = Json_serializers.execute_provisioned_product_plan_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ExecuteProvisionedProductPlan" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.execute_provisioned_product_plan_output_of_yojson
@@ -1854,7 +1854,7 @@ module ExecuteProvisionedProductServiceAction = struct
     let input =
       Json_serializers.execute_provisioned_product_service_action_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ExecuteProvisionedProductServiceAction" ~service
       ~context ~input
       ~output_deserializer:
@@ -1865,7 +1865,7 @@ module ExecuteProvisionedProductServiceAction = struct
     let input =
       Json_serializers.execute_provisioned_product_service_action_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ExecuteProvisionedProductServiceAction" ~service
       ~context ~input
       ~output_deserializer:
@@ -1895,7 +1895,7 @@ module GetAWSOrganizationsAccessStatus = struct
 
   let request context (request : get_aws_organizations_access_status_input) =
     let input = Json_serializers.get_aws_organizations_access_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.GetAWSOrganizationsAccessStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_aws_organizations_access_status_output_of_yojson
@@ -1903,7 +1903,7 @@ module GetAWSOrganizationsAccessStatus = struct
 
   let request_with_metadata context (request : get_aws_organizations_access_status_input) =
     let input = Json_serializers.get_aws_organizations_access_status_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.GetAWSOrganizationsAccessStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_aws_organizations_access_status_output_of_yojson
@@ -1931,7 +1931,7 @@ module GetProvisionedProductOutputs = struct
 
   let request context (request : get_provisioned_product_outputs_input) =
     let input = Json_serializers.get_provisioned_product_outputs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.GetProvisionedProductOutputs" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_provisioned_product_outputs_output_of_yojson
@@ -1939,7 +1939,7 @@ module GetProvisionedProductOutputs = struct
 
   let request_with_metadata context (request : get_provisioned_product_outputs_input) =
     let input = Json_serializers.get_provisioned_product_outputs_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.GetProvisionedProductOutputs" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_provisioned_product_outputs_output_of_yojson
@@ -1974,14 +1974,14 @@ module ImportAsProvisionedProduct = struct
 
   let request context (request : import_as_provisioned_product_input) =
     let input = Json_serializers.import_as_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ImportAsProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_as_provisioned_product_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_as_provisioned_product_input) =
     let input = Json_serializers.import_as_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ImportAsProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_as_provisioned_product_output_of_yojson
       ~error_deserializer
@@ -2009,14 +2009,14 @@ module ListAcceptedPortfolioShares = struct
 
   let request context (request : list_accepted_portfolio_shares_input) =
     let input = Json_serializers.list_accepted_portfolio_shares_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListAcceptedPortfolioShares" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_accepted_portfolio_shares_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_accepted_portfolio_shares_input) =
     let input = Json_serializers.list_accepted_portfolio_shares_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListAcceptedPortfolioShares" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_accepted_portfolio_shares_output_of_yojson
       ~error_deserializer
@@ -2043,14 +2043,14 @@ module ListBudgetsForResource = struct
 
   let request context (request : list_budgets_for_resource_input) =
     let input = Json_serializers.list_budgets_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListBudgetsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_budgets_for_resource_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_budgets_for_resource_input) =
     let input = Json_serializers.list_budgets_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListBudgetsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_budgets_for_resource_output_of_yojson
       ~error_deserializer
@@ -2077,14 +2077,14 @@ module ListConstraintsForPortfolio = struct
 
   let request context (request : list_constraints_for_portfolio_input) =
     let input = Json_serializers.list_constraints_for_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListConstraintsForPortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_constraints_for_portfolio_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_constraints_for_portfolio_input) =
     let input = Json_serializers.list_constraints_for_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListConstraintsForPortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_constraints_for_portfolio_output_of_yojson
       ~error_deserializer
@@ -2111,13 +2111,13 @@ module ListLaunchPaths = struct
 
   let request context (request : list_launch_paths_input) =
     let input = Json_serializers.list_launch_paths_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ListLaunchPaths"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ListLaunchPaths" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_launch_paths_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_launch_paths_input) =
     let input = Json_serializers.list_launch_paths_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListLaunchPaths" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_launch_paths_output_of_yojson ~error_deserializer
 end
@@ -2148,7 +2148,7 @@ module ListOrganizationPortfolioAccess = struct
 
   let request context (request : list_organization_portfolio_access_input) =
     let input = Json_serializers.list_organization_portfolio_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListOrganizationPortfolioAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_organization_portfolio_access_output_of_yojson
@@ -2156,7 +2156,7 @@ module ListOrganizationPortfolioAccess = struct
 
   let request_with_metadata context (request : list_organization_portfolio_access_input) =
     let input = Json_serializers.list_organization_portfolio_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListOrganizationPortfolioAccess" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_organization_portfolio_access_output_of_yojson
@@ -2184,14 +2184,14 @@ module ListPortfolioAccess = struct
 
   let request context (request : list_portfolio_access_input) =
     let input = Json_serializers.list_portfolio_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPortfolioAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolio_access_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_portfolio_access_input) =
     let input = Json_serializers.list_portfolio_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPortfolioAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolio_access_output_of_yojson
       ~error_deserializer
@@ -2214,13 +2214,13 @@ module ListPortfolios = struct
 
   let request context (request : list_portfolios_input) =
     let input = Json_serializers.list_portfolios_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ListPortfolios"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ListPortfolios" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolios_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_portfolios_input) =
     let input = Json_serializers.list_portfolios_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPortfolios" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolios_output_of_yojson ~error_deserializer
 end
@@ -2246,14 +2246,14 @@ module ListPortfoliosForProduct = struct
 
   let request context (request : list_portfolios_for_product_input) =
     let input = Json_serializers.list_portfolios_for_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPortfoliosForProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolios_for_product_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_portfolios_for_product_input) =
     let input = Json_serializers.list_portfolios_for_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPortfoliosForProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_portfolios_for_product_output_of_yojson
       ~error_deserializer
@@ -2280,14 +2280,14 @@ module ListPrincipalsForPortfolio = struct
 
   let request context (request : list_principals_for_portfolio_input) =
     let input = Json_serializers.list_principals_for_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPrincipalsForPortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_principals_for_portfolio_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_principals_for_portfolio_input) =
     let input = Json_serializers.list_principals_for_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListPrincipalsForPortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_principals_for_portfolio_output_of_yojson
       ~error_deserializer
@@ -2314,14 +2314,14 @@ module ListProvisionedProductPlans = struct
 
   let request context (request : list_provisioned_product_plans_input) =
     let input = Json_serializers.list_provisioned_product_plans_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisionedProductPlans" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_provisioned_product_plans_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_provisioned_product_plans_input) =
     let input = Json_serializers.list_provisioned_product_plans_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisionedProductPlans" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_provisioned_product_plans_output_of_yojson
       ~error_deserializer
@@ -2348,14 +2348,14 @@ module ListProvisioningArtifacts = struct
 
   let request context (request : list_provisioning_artifacts_input) =
     let input = Json_serializers.list_provisioning_artifacts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisioningArtifacts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_provisioning_artifacts_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_provisioning_artifacts_input) =
     let input = Json_serializers.list_provisioning_artifacts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisioningArtifacts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_provisioning_artifacts_output_of_yojson
       ~error_deserializer
@@ -2384,7 +2384,7 @@ module ListProvisioningArtifactsForServiceAction = struct
     let input =
       Json_serializers.list_provisioning_artifacts_for_service_action_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisioningArtifactsForServiceAction" ~service
       ~context ~input
       ~output_deserializer:
@@ -2396,7 +2396,7 @@ module ListProvisioningArtifactsForServiceAction = struct
     let input =
       Json_serializers.list_provisioning_artifacts_for_service_action_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListProvisioningArtifactsForServiceAction" ~service
       ~context ~input
       ~output_deserializer:
@@ -2421,14 +2421,14 @@ module ListRecordHistory = struct
 
   let request context (request : list_record_history_input) =
     let input = Json_serializers.list_record_history_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ListRecordHistory"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ListRecordHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_record_history_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_record_history_input) =
     let input = Json_serializers.list_record_history_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListRecordHistory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_record_history_output_of_yojson
       ~error_deserializer
@@ -2460,14 +2460,14 @@ module ListResourcesForTagOption = struct
 
   let request context (request : list_resources_for_tag_option_input) =
     let input = Json_serializers.list_resources_for_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListResourcesForTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resources_for_tag_option_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resources_for_tag_option_input) =
     let input = Json_serializers.list_resources_for_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListResourcesForTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resources_for_tag_option_output_of_yojson
       ~error_deserializer
@@ -2490,14 +2490,14 @@ module ListServiceActions = struct
 
   let request context (request : list_service_actions_input) =
     let input = Json_serializers.list_service_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ListServiceActions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ListServiceActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_service_actions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_service_actions_input) =
     let input = Json_serializers.list_service_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListServiceActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_service_actions_output_of_yojson
       ~error_deserializer
@@ -2526,7 +2526,7 @@ module ListServiceActionsForProvisioningArtifact = struct
     let input =
       Json_serializers.list_service_actions_for_provisioning_artifact_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListServiceActionsForProvisioningArtifact" ~service
       ~context ~input
       ~output_deserializer:
@@ -2538,7 +2538,7 @@ module ListServiceActionsForProvisioningArtifact = struct
     let input =
       Json_serializers.list_service_actions_for_provisioning_artifact_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListServiceActionsForProvisioningArtifact" ~service
       ~context ~input
       ~output_deserializer:
@@ -2569,7 +2569,7 @@ module ListStackInstancesForProvisionedProduct = struct
     let input =
       Json_serializers.list_stack_instances_for_provisioned_product_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListStackInstancesForProvisionedProduct" ~service
       ~context ~input
       ~output_deserializer:
@@ -2580,7 +2580,7 @@ module ListStackInstancesForProvisionedProduct = struct
     let input =
       Json_serializers.list_stack_instances_for_provisioned_product_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListStackInstancesForProvisionedProduct" ~service
       ~context ~input
       ~output_deserializer:
@@ -2610,13 +2610,13 @@ module ListTagOptions = struct
 
   let request context (request : list_tag_options_input) =
     let input = Json_serializers.list_tag_options_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ListTagOptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ListTagOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tag_options_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_tag_options_input) =
     let input = Json_serializers.list_tag_options_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ListTagOptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tag_options_output_of_yojson ~error_deserializer
 end
@@ -2644,7 +2644,7 @@ module NotifyProvisionProductEngineWorkflowResult = struct
     let input =
       Json_serializers.notify_provision_product_engine_workflow_result_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.NotifyProvisionProductEngineWorkflowResult" ~service
       ~context ~input
       ~output_deserializer:
@@ -2656,7 +2656,7 @@ module NotifyProvisionProductEngineWorkflowResult = struct
     let input =
       Json_serializers.notify_provision_product_engine_workflow_result_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.NotifyProvisionProductEngineWorkflowResult" ~service
       ~context ~input
       ~output_deserializer:
@@ -2689,7 +2689,7 @@ module NotifyTerminateProvisionedProductEngineWorkflowResult = struct
       Json_serializers.notify_terminate_provisioned_product_engine_workflow_result_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:
         "AWS242ServiceCatalogService.NotifyTerminateProvisionedProductEngineWorkflowResult"
       ~service ~context ~input
@@ -2704,7 +2704,7 @@ module NotifyTerminateProvisionedProductEngineWorkflowResult = struct
       Json_serializers.notify_terminate_provisioned_product_engine_workflow_result_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:
         "AWS242ServiceCatalogService.NotifyTerminateProvisionedProductEngineWorkflowResult"
       ~service ~context ~input
@@ -2738,7 +2738,7 @@ module NotifyUpdateProvisionedProductEngineWorkflowResult = struct
       Json_serializers.notify_update_provisioned_product_engine_workflow_result_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.NotifyUpdateProvisionedProductEngineWorkflowResult"
       ~service ~context ~input
       ~output_deserializer:
@@ -2751,7 +2751,7 @@ module NotifyUpdateProvisionedProductEngineWorkflowResult = struct
       Json_serializers.notify_update_provisioned_product_engine_workflow_result_input_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.NotifyUpdateProvisionedProductEngineWorkflowResult"
       ~service ~context ~input
       ~output_deserializer:
@@ -2784,13 +2784,13 @@ module ProvisionProduct = struct
 
   let request context (request : provision_product_input) =
     let input = Json_serializers.provision_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.ProvisionProduct"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.ProvisionProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.provision_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : provision_product_input) =
     let input = Json_serializers.provision_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ProvisionProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.provision_product_output_of_yojson ~error_deserializer
 end
@@ -2812,14 +2812,14 @@ module RejectPortfolioShare = struct
 
   let request context (request : reject_portfolio_share_input) =
     let input = Json_serializers.reject_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.RejectPortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_portfolio_share_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reject_portfolio_share_input) =
     let input = Json_serializers.reject_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.RejectPortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_portfolio_share_output_of_yojson
       ~error_deserializer
@@ -2842,14 +2842,14 @@ module ScanProvisionedProducts = struct
 
   let request context (request : scan_provisioned_products_input) =
     let input = Json_serializers.scan_provisioned_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ScanProvisionedProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.scan_provisioned_products_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : scan_provisioned_products_input) =
     let input = Json_serializers.scan_provisioned_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.ScanProvisionedProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.scan_provisioned_products_output_of_yojson
       ~error_deserializer
@@ -2872,13 +2872,13 @@ module SearchProducts = struct
 
   let request context (request : search_products_input) =
     let input = Json_serializers.search_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.SearchProducts"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.SearchProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_products_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_products_input) =
     let input = Json_serializers.search_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.SearchProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_products_output_of_yojson ~error_deserializer
 end
@@ -2904,14 +2904,14 @@ module SearchProductsAsAdmin = struct
 
   let request context (request : search_products_as_admin_input) =
     let input = Json_serializers.search_products_as_admin_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.SearchProductsAsAdmin" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_products_as_admin_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_products_as_admin_input) =
     let input = Json_serializers.search_products_as_admin_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.SearchProductsAsAdmin" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_products_as_admin_output_of_yojson
       ~error_deserializer
@@ -2934,14 +2934,14 @@ module SearchProvisionedProducts = struct
 
   let request context (request : search_provisioned_products_input) =
     let input = Json_serializers.search_provisioned_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.SearchProvisionedProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_provisioned_products_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_provisioned_products_input) =
     let input = Json_serializers.search_provisioned_products_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.SearchProvisionedProducts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_provisioned_products_output_of_yojson
       ~error_deserializer
@@ -2964,14 +2964,14 @@ module TerminateProvisionedProduct = struct
 
   let request context (request : terminate_provisioned_product_input) =
     let input = Json_serializers.terminate_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.TerminateProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_provisioned_product_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : terminate_provisioned_product_input) =
     let input = Json_serializers.terminate_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.TerminateProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_provisioned_product_output_of_yojson
       ~error_deserializer
@@ -2998,13 +2998,13 @@ module UpdateConstraint = struct
 
   let request context (request : update_constraint_input) =
     let input = Json_serializers.update_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.UpdateConstraint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.UpdateConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_constraint_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_constraint_input) =
     let input = Json_serializers.update_constraint_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateConstraint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_constraint_output_of_yojson ~error_deserializer
 end
@@ -3038,13 +3038,13 @@ module UpdatePortfolio = struct
 
   let request context (request : update_portfolio_input) =
     let input = Json_serializers.update_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.UpdatePortfolio"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.UpdatePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_portfolio_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_portfolio_input) =
     let input = Json_serializers.update_portfolio_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdatePortfolio" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_portfolio_output_of_yojson ~error_deserializer
 end
@@ -3078,14 +3078,14 @@ module UpdatePortfolioShare = struct
 
   let request context (request : update_portfolio_share_input) =
     let input = Json_serializers.update_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdatePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_portfolio_share_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_portfolio_share_input) =
     let input = Json_serializers.update_portfolio_share_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdatePortfolioShare" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_portfolio_share_output_of_yojson
       ~error_deserializer
@@ -3117,13 +3117,13 @@ module UpdateProduct = struct
 
   let request context (request : update_product_input) =
     let input = Json_serializers.update_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.UpdateProduct"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.UpdateProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_product_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_product_input) =
     let input = Json_serializers.update_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_product_output_of_yojson ~error_deserializer
 end
@@ -3149,14 +3149,14 @@ module UpdateProvisionedProduct = struct
 
   let request context (request : update_provisioned_product_input) =
     let input = Json_serializers.update_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_provisioned_product_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_provisioned_product_input) =
     let input = Json_serializers.update_provisioned_product_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisionedProduct" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_provisioned_product_output_of_yojson
       ~error_deserializer
@@ -3186,7 +3186,7 @@ module UpdateProvisionedProductProperties = struct
 
   let request context (request : update_provisioned_product_properties_input) =
     let input = Json_serializers.update_provisioned_product_properties_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisionedProductProperties" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_provisioned_product_properties_output_of_yojson
@@ -3194,7 +3194,7 @@ module UpdateProvisionedProductProperties = struct
 
   let request_with_metadata context (request : update_provisioned_product_properties_input) =
     let input = Json_serializers.update_provisioned_product_properties_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisionedProductProperties" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_provisioned_product_properties_output_of_yojson
@@ -3222,14 +3222,14 @@ module UpdateProvisioningArtifact = struct
 
   let request context (request : update_provisioning_artifact_input) =
     let input = Json_serializers.update_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_provisioning_artifact_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_provisioning_artifact_input) =
     let input = Json_serializers.update_provisioning_artifact_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateProvisioningArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_provisioning_artifact_output_of_yojson
       ~error_deserializer
@@ -3256,14 +3256,14 @@ module UpdateServiceAction = struct
 
   let request context (request : update_service_action_input) =
     let input = Json_serializers.update_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_service_action_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_service_action_input) =
     let input = Json_serializers.update_service_action_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateServiceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_service_action_output_of_yojson
       ~error_deserializer
@@ -3299,13 +3299,13 @@ module UpdateTagOption = struct
 
   let request context (request : update_tag_option_input) =
     let input = Json_serializers.update_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWS242ServiceCatalogService.UpdateTagOption"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWS242ServiceCatalogService.UpdateTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_tag_option_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_tag_option_input) =
     let input = Json_serializers.update_tag_option_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWS242ServiceCatalogService.UpdateTagOption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_tag_option_output_of_yojson ~error_deserializer
 end

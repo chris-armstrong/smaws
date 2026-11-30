@@ -30,14 +30,14 @@ module DeleteScalingPolicy = struct
 
   let request context (request : delete_scaling_policy_request) =
     let input = Json_serializers.delete_scaling_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.DeleteScalingPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.DeleteScalingPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scaling_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_scaling_policy_request) =
     let input = Json_serializers.delete_scaling_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DeleteScalingPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scaling_policy_response_of_yojson
       ~error_deserializer
@@ -72,14 +72,14 @@ module DeleteScheduledAction = struct
 
   let request context (request : delete_scheduled_action_request) =
     let input = Json_serializers.delete_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.DeleteScheduledAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.DeleteScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_scheduled_action_request) =
     let input = Json_serializers.delete_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DeleteScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -114,14 +114,14 @@ module DeregisterScalableTarget = struct
 
   let request context (request : deregister_scalable_target_request) =
     let input = Json_serializers.deregister_scalable_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DeregisterScalableTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_scalable_target_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_scalable_target_request) =
     let input = Json_serializers.deregister_scalable_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DeregisterScalableTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_scalable_target_response_of_yojson
       ~error_deserializer
@@ -157,14 +157,14 @@ module DescribeScalableTargets = struct
 
   let request context (request : describe_scalable_targets_request) =
     let input = Json_serializers.describe_scalable_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalableTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scalable_targets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_scalable_targets_request) =
     let input = Json_serializers.describe_scalable_targets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalableTargets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scalable_targets_response_of_yojson
       ~error_deserializer
@@ -200,14 +200,14 @@ module DescribeScalingActivities = struct
 
   let request context (request : describe_scaling_activities_request) =
     let input = Json_serializers.describe_scaling_activities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalingActivities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_activities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_scaling_activities_request) =
     let input = Json_serializers.describe_scaling_activities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalingActivities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_activities_response_of_yojson
       ~error_deserializer
@@ -248,14 +248,14 @@ module DescribeScalingPolicies = struct
 
   let request context (request : describe_scaling_policies_request) =
     let input = Json_serializers.describe_scaling_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalingPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_policies_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_scaling_policies_request) =
     let input = Json_serializers.describe_scaling_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScalingPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_policies_response_of_yojson
       ~error_deserializer
@@ -291,14 +291,14 @@ module DescribeScheduledActions = struct
 
   let request context (request : describe_scheduled_actions_request) =
     let input = Json_serializers.describe_scheduled_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScheduledActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scheduled_actions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_scheduled_actions_request) =
     let input = Json_serializers.describe_scheduled_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.DescribeScheduledActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scheduled_actions_response_of_yojson
       ~error_deserializer
@@ -324,14 +324,14 @@ module GetPredictiveScalingForecast = struct
 
   let request context (request : get_predictive_scaling_forecast_request) =
     let input = Json_serializers.get_predictive_scaling_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.GetPredictiveScalingForecast" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_predictive_scaling_forecast_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_predictive_scaling_forecast_request) =
     let input = Json_serializers.get_predictive_scaling_forecast_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.GetPredictiveScalingForecast" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_predictive_scaling_forecast_response_of_yojson
       ~error_deserializer
@@ -355,14 +355,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -405,14 +405,14 @@ module PutScalingPolicy = struct
 
   let request context (request : put_scaling_policy_request) =
     let input = Json_serializers.put_scaling_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.PutScalingPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.PutScalingPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_scaling_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_scaling_policy_request) =
     let input = Json_serializers.put_scaling_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.PutScalingPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_scaling_policy_response_of_yojson
       ~error_deserializer
@@ -450,14 +450,14 @@ module PutScheduledAction = struct
 
   let request context (request : put_scheduled_action_request) =
     let input = Json_serializers.put_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.PutScheduledAction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.PutScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_scheduled_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_scheduled_action_request) =
     let input = Json_serializers.put_scheduled_action_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.PutScheduledAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_scheduled_action_response_of_yojson
       ~error_deserializer
@@ -491,14 +491,14 @@ module RegisterScalableTarget = struct
 
   let request context (request : register_scalable_target_request) =
     let input = Json_serializers.register_scalable_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.RegisterScalableTarget"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.RegisterScalableTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_scalable_target_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_scalable_target_request) =
     let input = Json_serializers.register_scalable_target_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.RegisterScalableTarget" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_scalable_target_response_of_yojson
       ~error_deserializer
@@ -528,13 +528,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -560,13 +560,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AnyScaleFrontendService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AnyScaleFrontendService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AnyScaleFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end

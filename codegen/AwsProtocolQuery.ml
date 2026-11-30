@@ -1059,8 +1059,9 @@ module Operations = struct
 
   let generate_request_handler ~name ~operation_name
       ~(operation_shape : Ast.Shape.operationShapeDetails) ~alias_context ~xml_namespace
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let action_name = Util.symbolName operation_name in
+    let endpoint_params = Endpoint_params.generate ~shape_resolver ~operation_shape in
     let input_serializer =
       operation_shape.input
       |> Option.value_map ~default:[%expr []] ~f:(fun input_name ->
@@ -1105,9 +1106,9 @@ module Operations = struct
     let shape_func_body ~with_metadata =
       [%expr
         let fields = [%e input_serializer] in
-        [%e request_func ~with_metadata] ~action:[%e const_str action_name]
-          ~xmlNamespace:[%e const_str xml_namespace] ~service ~context ~fields
-          ~output_deserializer:[%e output_deserializer] ~error_deserializer]
+        [%e request_func ~with_metadata] ~endpoint_params:[%e endpoint_params]
+          ~action:[%e const_str action_name] ~xmlNamespace:[%e const_str xml_namespace] ~service
+          ~context ~fields ~output_deserializer:[%e output_deserializer] ~error_deserializer]
     in
     let shape_func ~with_metadata =
       Option.value_map operation_shape.input ~default:(shape_func_body ~with_metadata)
@@ -1129,7 +1130,7 @@ module Operations = struct
     let module_name = SafeNames.safeConstructorName operation_name in
     let request_handlers =
       generate_request_handler ~name ~operation_name ~operation_shape ~alias_context ~xml_namespace
-        ~namespace_resolver ()
+        ~namespace_resolver ~shape_resolver ()
     in
     let error_handler =
       generate_error_handler ~operation_shape ~namespace_resolver ~shape_resolver ()

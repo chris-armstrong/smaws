@@ -1296,7 +1296,7 @@ end
   "Allows you to update the status of a sync blocker, resolving the blocker and allowing syncing \
    to continue.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSyncConfiguration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1340,6 +1340,10 @@ module UpdateSyncConfiguration : sig
 end
 [@@ocaml.doc
   "Updates the sync configuration for your connection and a specified external Git repository.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1673,7 +1673,7 @@ module StopDataCollectionByAgentIds : sig
 end
 [@@ocaml.doc "Instructs the specified agents to stop collecting data.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateApplication : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1710,6 +1710,10 @@ module UpdateApplication : sig
     result
 end
 [@@ocaml.doc "Updates metadata about an application.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

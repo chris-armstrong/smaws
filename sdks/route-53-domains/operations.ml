@@ -27,7 +27,7 @@ module AcceptDomainTransferFromAnotherAwsAccount = struct
     let input =
       Json_serializers.accept_domain_transfer_from_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.AcceptDomainTransferFromAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -39,7 +39,7 @@ module AcceptDomainTransferFromAnotherAwsAccount = struct
     let input =
       Json_serializers.accept_domain_transfer_from_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.AcceptDomainTransferFromAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -77,7 +77,7 @@ module AssociateDelegationSignerToDomain = struct
 
   let request context (request : associate_delegation_signer_to_domain_request) =
     let input = Json_serializers.associate_delegation_signer_to_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.AssociateDelegationSignerToDomain" ~service ~context
       ~input
       ~output_deserializer:
@@ -86,7 +86,7 @@ module AssociateDelegationSignerToDomain = struct
 
   let request_with_metadata context (request : associate_delegation_signer_to_domain_request) =
     let input = Json_serializers.associate_delegation_signer_to_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.AssociateDelegationSignerToDomain" ~service ~context
       ~input
       ~output_deserializer:
@@ -117,7 +117,7 @@ module CancelDomainTransferToAnotherAwsAccount = struct
     let input =
       Json_serializers.cancel_domain_transfer_to_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CancelDomainTransferToAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -129,7 +129,7 @@ module CancelDomainTransferToAnotherAwsAccount = struct
     let input =
       Json_serializers.cancel_domain_transfer_to_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CancelDomainTransferToAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -158,14 +158,14 @@ module CheckDomainAvailability = struct
 
   let request context (request : check_domain_availability_request) =
     let input = Json_serializers.check_domain_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CheckDomainAvailability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_domain_availability_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : check_domain_availability_request) =
     let input = Json_serializers.check_domain_availability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CheckDomainAvailability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_domain_availability_response_of_yojson
       ~error_deserializer
@@ -192,14 +192,14 @@ module CheckDomainTransferability = struct
 
   let request context (request : check_domain_transferability_request) =
     let input = Json_serializers.check_domain_transferability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CheckDomainTransferability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_domain_transferability_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : check_domain_transferability_request) =
     let input = Json_serializers.check_domain_transferability_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.CheckDomainTransferability" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_domain_transferability_response_of_yojson
       ~error_deserializer
@@ -229,13 +229,13 @@ module DeleteDomain = struct
 
   let request context (request : delete_domain_request) =
     let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.DeleteDomain" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.DeleteDomain" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_domain_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_domain_request) =
     let input = Json_serializers.delete_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DeleteDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_domain_response_of_yojson ~error_deserializer
 end
@@ -261,14 +261,14 @@ module DeleteTagsForDomain = struct
 
   let request context (request : delete_tags_for_domain_request) =
     let input = Json_serializers.delete_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.DeleteTagsForDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.DeleteTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_tags_for_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_tags_for_domain_request) =
     let input = Json_serializers.delete_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DeleteTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_tags_for_domain_response_of_yojson
       ~error_deserializer
@@ -292,14 +292,14 @@ module DisableDomainAutoRenew = struct
 
   let request context (request : disable_domain_auto_renew_request) =
     let input = Json_serializers.disable_domain_auto_renew_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisableDomainAutoRenew" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disable_domain_auto_renew_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disable_domain_auto_renew_request) =
     let input = Json_serializers.disable_domain_auto_renew_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisableDomainAutoRenew" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disable_domain_auto_renew_response_of_yojson
       ~error_deserializer
@@ -332,14 +332,14 @@ module DisableDomainTransferLock = struct
 
   let request context (request : disable_domain_transfer_lock_request) =
     let input = Json_serializers.disable_domain_transfer_lock_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisableDomainTransferLock" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disable_domain_transfer_lock_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disable_domain_transfer_lock_request) =
     let input = Json_serializers.disable_domain_transfer_lock_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisableDomainTransferLock" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disable_domain_transfer_lock_response_of_yojson
       ~error_deserializer
@@ -374,7 +374,7 @@ module DisassociateDelegationSignerFromDomain = struct
     let input =
       Json_serializers.disassociate_delegation_signer_from_domain_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisassociateDelegationSignerFromDomain" ~service
       ~context ~input
       ~output_deserializer:
@@ -385,7 +385,7 @@ module DisassociateDelegationSignerFromDomain = struct
     let input =
       Json_serializers.disassociate_delegation_signer_from_domain_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.DisassociateDelegationSignerFromDomain" ~service
       ~context ~input
       ~output_deserializer:
@@ -414,14 +414,14 @@ module EnableDomainAutoRenew = struct
 
   let request context (request : enable_domain_auto_renew_request) =
     let input = Json_serializers.enable_domain_auto_renew_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.EnableDomainAutoRenew"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.EnableDomainAutoRenew" ~service ~context ~input
       ~output_deserializer:Json_deserializers.enable_domain_auto_renew_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : enable_domain_auto_renew_request) =
     let input = Json_serializers.enable_domain_auto_renew_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.EnableDomainAutoRenew" ~service ~context ~input
       ~output_deserializer:Json_deserializers.enable_domain_auto_renew_response_of_yojson
       ~error_deserializer
@@ -454,14 +454,14 @@ module EnableDomainTransferLock = struct
 
   let request context (request : enable_domain_transfer_lock_request) =
     let input = Json_serializers.enable_domain_transfer_lock_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.EnableDomainTransferLock" ~service ~context ~input
       ~output_deserializer:Json_deserializers.enable_domain_transfer_lock_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : enable_domain_transfer_lock_request) =
     let input = Json_serializers.enable_domain_transfer_lock_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.EnableDomainTransferLock" ~service ~context ~input
       ~output_deserializer:Json_deserializers.enable_domain_transfer_lock_response_of_yojson
       ~error_deserializer
@@ -488,14 +488,14 @@ module GetContactReachabilityStatus = struct
 
   let request context (request : get_contact_reachability_status_request) =
     let input = Json_serializers.get_contact_reachability_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.GetContactReachabilityStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_contact_reachability_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_contact_reachability_status_request) =
     let input = Json_serializers.get_contact_reachability_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.GetContactReachabilityStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_contact_reachability_status_response_of_yojson
       ~error_deserializer
@@ -519,14 +519,14 @@ module GetDomainDetail = struct
 
   let request context (request : get_domain_detail_request) =
     let input = Json_serializers.get_domain_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.GetDomainDetail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.GetDomainDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_domain_detail_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_domain_detail_request) =
     let input = Json_serializers.get_domain_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.GetDomainDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_domain_detail_response_of_yojson
       ~error_deserializer
@@ -553,14 +553,14 @@ module GetDomainSuggestions = struct
 
   let request context (request : get_domain_suggestions_request) =
     let input = Json_serializers.get_domain_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.GetDomainSuggestions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.GetDomainSuggestions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_domain_suggestions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_domain_suggestions_request) =
     let input = Json_serializers.get_domain_suggestions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.GetDomainSuggestions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_domain_suggestions_response_of_yojson
       ~error_deserializer
@@ -581,14 +581,14 @@ module GetOperationDetail = struct
 
   let request context (request : get_operation_detail_request) =
     let input = Json_serializers.get_operation_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.GetOperationDetail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.GetOperationDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_operation_detail_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_operation_detail_request) =
     let input = Json_serializers.get_operation_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.GetOperationDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_operation_detail_response_of_yojson
       ~error_deserializer
@@ -609,13 +609,13 @@ module ListDomains = struct
 
   let request context (request : list_domains_request) =
     let input = Json_serializers.list_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.ListDomains" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_domains_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.ListDomains" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_domains_request) =
     let input = Json_serializers.list_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ListDomains" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_domains_response_of_yojson ~error_deserializer
 end
@@ -635,13 +635,13 @@ module ListOperations = struct
 
   let request context (request : list_operations_request) =
     let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.ListOperations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.ListOperations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_operations_request) =
     let input = Json_serializers.list_operations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ListOperations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_operations_response_of_yojson ~error_deserializer
 end
@@ -664,13 +664,13 @@ module ListPrices = struct
 
   let request context (request : list_prices_request) =
     let input = Json_serializers.list_prices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.ListPrices" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_prices_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.ListPrices" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_prices_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_prices_request) =
     let input = Json_serializers.list_prices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ListPrices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_prices_response_of_yojson ~error_deserializer
 end
@@ -696,14 +696,14 @@ module ListTagsForDomain = struct
 
   let request context (request : list_tags_for_domain_request) =
     let input = Json_serializers.list_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.ListTagsForDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.ListTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_domain_request) =
     let input = Json_serializers.list_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ListTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_domain_response_of_yojson
       ~error_deserializer
@@ -733,13 +733,14 @@ module PushDomain = struct
 
   let request context (request : push_domain_request) =
     let input = Json_serializers.push_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.PushDomain" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.PushDomain" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : push_domain_request) =
     let input = Json_serializers.push_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.PushDomain" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -775,13 +776,13 @@ module RegisterDomain = struct
 
   let request context (request : register_domain_request) =
     let input = Json_serializers.register_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.RegisterDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.RegisterDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_domain_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : register_domain_request) =
     let input = Json_serializers.register_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RegisterDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_domain_response_of_yojson ~error_deserializer
 end
@@ -809,7 +810,7 @@ module RejectDomainTransferFromAnotherAwsAccount = struct
     let input =
       Json_serializers.reject_domain_transfer_from_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RejectDomainTransferFromAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -821,7 +822,7 @@ module RejectDomainTransferFromAnotherAwsAccount = struct
     let input =
       Json_serializers.reject_domain_transfer_from_another_aws_account_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RejectDomainTransferFromAnotherAwsAccount" ~service
       ~context ~input
       ~output_deserializer:
@@ -856,13 +857,13 @@ module RenewDomain = struct
 
   let request context (request : renew_domain_request) =
     let input = Json_serializers.renew_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.RenewDomain" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.renew_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.RenewDomain" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.renew_domain_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : renew_domain_request) =
     let input = Json_serializers.renew_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RenewDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.renew_domain_response_of_yojson ~error_deserializer
 end
@@ -891,14 +892,14 @@ module ResendContactReachabilityEmail = struct
 
   let request context (request : resend_contact_reachability_email_request) =
     let input = Json_serializers.resend_contact_reachability_email_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ResendContactReachabilityEmail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resend_contact_reachability_email_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resend_contact_reachability_email_request) =
     let input = Json_serializers.resend_contact_reachability_email_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ResendContactReachabilityEmail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resend_contact_reachability_email_response_of_yojson
       ~error_deserializer
@@ -922,14 +923,14 @@ module ResendOperationAuthorization = struct
 
   let request context (request : resend_operation_authorization_request) =
     let input = Json_serializers.resend_operation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ResendOperationAuthorization" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resend_operation_authorization_request) =
     let input = Json_serializers.resend_operation_authorization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ResendOperationAuthorization" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -956,14 +957,14 @@ module RetrieveDomainAuthCode = struct
 
   let request context (request : retrieve_domain_auth_code_request) =
     let input = Json_serializers.retrieve_domain_auth_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RetrieveDomainAuthCode" ~service ~context ~input
       ~output_deserializer:Json_deserializers.retrieve_domain_auth_code_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : retrieve_domain_auth_code_request) =
     let input = Json_serializers.retrieve_domain_auth_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.RetrieveDomainAuthCode" ~service ~context ~input
       ~output_deserializer:Json_deserializers.retrieve_domain_auth_code_response_of_yojson
       ~error_deserializer
@@ -999,13 +1000,13 @@ module TransferDomain = struct
 
   let request context (request : transfer_domain_request) =
     let input = Json_serializers.transfer_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.TransferDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.TransferDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transfer_domain_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : transfer_domain_request) =
     let input = Json_serializers.transfer_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.TransferDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.transfer_domain_response_of_yojson ~error_deserializer
 end
@@ -1034,7 +1035,7 @@ module TransferDomainToAnotherAwsAccount = struct
 
   let request context (request : transfer_domain_to_another_aws_account_request) =
     let input = Json_serializers.transfer_domain_to_another_aws_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.TransferDomainToAnotherAwsAccount" ~service ~context
       ~input
       ~output_deserializer:
@@ -1043,7 +1044,7 @@ module TransferDomainToAnotherAwsAccount = struct
 
   let request_with_metadata context (request : transfer_domain_to_another_aws_account_request) =
     let input = Json_serializers.transfer_domain_to_another_aws_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.TransferDomainToAnotherAwsAccount" ~service ~context
       ~input
       ~output_deserializer:
@@ -1078,14 +1079,14 @@ module UpdateDomainContact = struct
 
   let request context (request : update_domain_contact_request) =
     let input = Json_serializers.update_domain_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.UpdateDomainContact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.UpdateDomainContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_contact_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_domain_contact_request) =
     let input = Json_serializers.update_domain_contact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateDomainContact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_contact_response_of_yojson
       ~error_deserializer
@@ -1118,14 +1119,14 @@ module UpdateDomainContactPrivacy = struct
 
   let request context (request : update_domain_contact_privacy_request) =
     let input = Json_serializers.update_domain_contact_privacy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateDomainContactPrivacy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_contact_privacy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_domain_contact_privacy_request) =
     let input = Json_serializers.update_domain_contact_privacy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateDomainContactPrivacy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_contact_privacy_response_of_yojson
       ~error_deserializer
@@ -1158,14 +1159,14 @@ module UpdateDomainNameservers = struct
 
   let request context (request : update_domain_nameservers_request) =
     let input = Json_serializers.update_domain_nameservers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateDomainNameservers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_nameservers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_domain_nameservers_request) =
     let input = Json_serializers.update_domain_nameservers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateDomainNameservers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_domain_nameservers_response_of_yojson
       ~error_deserializer
@@ -1192,14 +1193,14 @@ module UpdateTagsForDomain = struct
 
   let request context (request : update_tags_for_domain_request) =
     let input = Json_serializers.update_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.UpdateTagsForDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.UpdateTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_tags_for_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_tags_for_domain_request) =
     let input = Json_serializers.update_tags_for_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.UpdateTagsForDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_tags_for_domain_response_of_yojson
       ~error_deserializer
@@ -1220,13 +1221,13 @@ module ViewBilling = struct
 
   let request context (request : view_billing_request) =
     let input = Json_serializers.view_billing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Route53Domains_v20140515.ViewBilling" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.view_billing_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Route53Domains_v20140515.ViewBilling" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.view_billing_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : view_billing_request) =
     let input = Json_serializers.view_billing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Route53Domains_v20140515.ViewBilling" ~service ~context ~input
       ~output_deserializer:Json_deserializers.view_billing_response_of_yojson ~error_deserializer
 end

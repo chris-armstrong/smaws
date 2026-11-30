@@ -4083,7 +4083,7 @@ end
    Transfer Family web app in a VPC}.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWebAppCustomization : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4125,6 +4125,10 @@ end
 [@@ocaml.doc
   "Assigns new customization properties to a web app. You can modify the icon file, logo file, and \
    title.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

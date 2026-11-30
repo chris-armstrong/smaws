@@ -5091,7 +5091,7 @@ module UpdateSubnetChangeProtection : sig
 end
 [@@ocaml.doc "\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTLSInspectionConfiguration : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5136,6 +5136,10 @@ end
    retrieve the current [TLSInspectionConfiguration] object, update the object as needed, and then \
    provide the updated object to this call. \n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

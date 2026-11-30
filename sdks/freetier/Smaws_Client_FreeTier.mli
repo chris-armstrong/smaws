@@ -243,7 +243,7 @@ end
   " Returns a list of activities that are available. This operation supports pagination and \
    filtering by status. \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpgradeAccountPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -280,6 +280,10 @@ module UpgradeAccountPlan : sig
     result
 end
 [@@ocaml.doc " The account plan type for the Amazon Web Services account. \n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

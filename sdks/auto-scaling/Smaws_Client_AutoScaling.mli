@@ -3925,7 +3925,7 @@ end
    scaling} in the {i Amazon EC2 Auto Scaling User Guide}.\n\
   \   "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateAutoScalingGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -4002,6 +4002,10 @@ end
    {{:https://docs.aws.amazon.com/autoscaling/ec2/APIReference/API_PutScalingPolicy.html}PutScalingPolicy} \
    API.\n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers
