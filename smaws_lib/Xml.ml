@@ -149,7 +149,12 @@ module Parse = struct
       in
       loop ()
 
-    let data i = Accept.data i ~expected:(XmlElementData ("", None))
+    let data i =
+      (* Xmlm emits no `Data signal for empty/self-closing elements (<x/>), so
+         accept an immediate `El_end as an empty string value. *)
+      match Xmlm.peek i with
+      | `El_end -> ""
+      | _ -> Accept.data i ~expected:(XmlElementData ("", None))
   end
 
   module Structure = struct
@@ -182,151 +187,6 @@ module Parse = struct
         | `Dtd _ | `Data _ ->
             raise (XmlUnexpectedConstruct (XmlOneOfElement expectedTags, next, Xmlm.pos i))
       done
-
-    let item2 : type a b. input -> a inputItem -> b inputItem -> a option * b option =
-     fun i t1 t2 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      scanSequence i [ t1.tag; t2.tag ] (fun tag next ->
-          if String.equal t1.tag tag then r1 := item1 i t1
-          else if String.equal t2.tag tag then r2 := item1 i t2
-          else raise (XmlUnexpectedConstruct (XmlOneOfElement [ t1.tag; t2.tag ], next, Xmlm.pos i)));
-      (!r1, !r2)
-
-    let item3 : type a b c.
-        input -> a inputItem -> b inputItem -> c inputItem -> a option * b option * c option =
-     fun i t1 t2 t3 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      let r3 = ref None in
-      scanSequence i [ t1.tag; t2.tag; t3.tag ] (fun tag next ->
-          match tag with
-          | _ when String.equal t1.tag tag -> r1 := item1 i t1
-          | _ when String.equal t2.tag tag -> r2 := item1 i t2
-          | _ when String.equal t3.tag tag -> r3 := item1 i t3
-          | _ ->
-              raise
-                (XmlUnexpectedConstruct
-                   (XmlOneOfElement [ t1.tag; t2.tag; t3.tag ], next, Xmlm.pos i)));
-      (!r1, !r2, !r3)
-
-    let item4 : type a b c d.
-        input ->
-        a inputItem ->
-        b inputItem ->
-        c inputItem ->
-        d inputItem ->
-        a option * b option * c option * d option =
-     fun i t1 t2 t3 t4 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      let r3 = ref None in
-      let r4 = ref None in
-      scanSequence i [ t1.tag; t2.tag; t3.tag; t4.tag ] (fun tag next ->
-          match tag with
-          | _ when String.equal t1.tag tag -> r1 := item1 i t1
-          | _ when String.equal t2.tag tag -> r2 := item1 i t2
-          | _ when String.equal t3.tag tag -> r3 := item1 i t3
-          | _ when String.equal t4.tag tag -> r4 := item1 i t4
-          | _ ->
-              raise
-                (XmlUnexpectedConstruct
-                   (XmlOneOfElement [ t1.tag; t2.tag; t3.tag; t4.tag ], next, Xmlm.pos i)));
-      (!r1, !r2, !r3, !r4)
-
-    let item5 : type a b c d e.
-        input ->
-        a inputItem ->
-        b inputItem ->
-        c inputItem ->
-        d inputItem ->
-        e inputItem ->
-        a option * b option * c option * d option * e option =
-     fun i t1 t2 t3 t4 t5 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      let r3 = ref None in
-      let r4 = ref None in
-      let r5 = ref None in
-      scanSequence i [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag ] (fun tag next ->
-          match tag with
-          | _ when String.equal t1.tag tag -> r1 := item1 i t1
-          | _ when String.equal t2.tag tag -> r2 := item1 i t2
-          | _ when String.equal t3.tag tag -> r3 := item1 i t3
-          | _ when String.equal t4.tag tag -> r4 := item1 i t4
-          | _ when String.equal t5.tag tag -> r5 := item1 i t5
-          | _ ->
-              raise
-                (XmlUnexpectedConstruct
-                   (XmlOneOfElement [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag ], next, Xmlm.pos i)));
-      (!r1, !r2, !r3, !r4, !r5)
-
-    let item6 : type a b c d e f.
-        input ->
-        a inputItem ->
-        b inputItem ->
-        c inputItem ->
-        d inputItem ->
-        e inputItem ->
-        f inputItem ->
-        a option * b option * c option * d option * e option * f option =
-     fun i t1 t2 t3 t4 t5 t6 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      let r3 = ref None in
-      let r4 = ref None in
-      let r5 = ref None in
-      let r6 = ref None in
-      scanSequence i [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag; t6.tag ] (fun tag next ->
-          match tag with
-          | _ when String.equal t1.tag tag -> r1 := item1 i t1
-          | _ when String.equal t2.tag tag -> r2 := item1 i t2
-          | _ when String.equal t3.tag tag -> r3 := item1 i t3
-          | _ when String.equal t4.tag tag -> r4 := item1 i t4
-          | _ when String.equal t5.tag tag -> r5 := item1 i t5
-          | _ when String.equal t6.tag tag -> r6 := item1 i t6
-          | _ ->
-              raise
-                (XmlUnexpectedConstruct
-                   ( XmlOneOfElement [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag; t6.tag ],
-                     next,
-                     Xmlm.pos i )));
-      (!r1, !r2, !r3, !r4, !r5, !r6)
-
-    let item7 : type a b c d e f g.
-        input ->
-        a inputItem ->
-        b inputItem ->
-        c inputItem ->
-        d inputItem ->
-        e inputItem ->
-        f inputItem ->
-        g inputItem ->
-        a option * b option * c option * d option * e option * f option * g option =
-     fun i t1 t2 t3 t4 t5 t6 t7 ->
-      let r1 = ref None in
-      let r2 = ref None in
-      let r3 = ref None in
-      let r4 = ref None in
-      let r5 = ref None in
-      let r6 = ref None in
-      let r7 = ref None in
-      scanSequence i [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag; t6.tag; t7.tag ] (fun tag next ->
-          match tag with
-          | _ when String.equal t1.tag tag -> r1 := item1 i t1
-          | _ when String.equal t2.tag tag -> r2 := item1 i t2
-          | _ when String.equal t3.tag tag -> r3 := item1 i t3
-          | _ when String.equal t4.tag tag -> r4 := item1 i t4
-          | _ when String.equal t5.tag tag -> r5 := item1 i t5
-          | _ when String.equal t6.tag tag -> r6 := item1 i t6
-          | _ when String.equal t7.tag tag -> r7 := item1 i t7
-          | _ ->
-              raise
-                (XmlUnexpectedConstruct
-                   ( XmlOneOfElement [ t1.tag; t2.tag; t3.tag; t4.tag; t5.tag; t6.tag; t7.tag ],
-                     next,
-                     Xmlm.pos i )));
-      (!r1, !r2, !r3, !r4, !r5, !r6, !r7)
   end
 
   let required tag value i =
@@ -338,6 +198,8 @@ module Parse = struct
      keeps exceptions internal - mirrors [Json.DeserializeHelpers.deserialize_res]. *)
   let run f =
     try Ok (f ()) with
+    | Xmlm.Error (pos, e) ->
+        Error (XmlParseError (Fmt.str "%s at %s" (Xmlm.error_message e) (pos_to_string pos)))
     | XmlParse e -> Error (XmlParseError (Xmlm.error_message e))
     | XmlUnexpectedConstruct (_, signal, pos) ->
         Error
@@ -350,5 +212,6 @@ module Parse = struct
         Error (XmlParseError (Fmt.str "missing element %S at %s" tag (pos_to_string pos)))
     | Structure.InputUnordered msg -> Error (XmlParseError msg)
     | Failure msg | Invalid_argument msg -> Error (XmlParseError msg)
-    | exn -> Error (XmlParseError (Printexc.to_string exn))
+    | Scanf.Scan_failure msg -> Error (XmlParseError msg)
+    | End_of_file -> Error (XmlParseError "unexpected end of XML input")
 end

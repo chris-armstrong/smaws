@@ -13,7 +13,7 @@ let max_int = -1L
 let min_int = 0L
 let of_int64 x = x
 let to_int64 x = x
-let of_int32 x = Int64.of_int32 x
+let of_int32 x = Int64.logand (Int64.of_int32 x) 0xFFFFFFFFL
 let of_int n = if n < 0 then raise (Invalid_argument "UInt64.of_int: negative") else Int64.of_int n
 let int_max = Int64.of_int Stdlib.max_int
 
@@ -90,6 +90,9 @@ let to_string x =
     let s = Buffer.contents buf in
     String.init n (fun i -> s.[n - 1 - i]))
 
+let max_div_10 = div max_int 10L
+let max_rem_10 = rem max_int 10L
+
 let of_string s =
   let n = String.length s in
   if n = 0 then raise (Invalid_argument "UInt64.of_string: empty")
@@ -100,6 +103,8 @@ let of_string s =
         match c with
         | '0' .. '9' ->
             let d = Int64.of_int (Char.code c - Char.code '0') in
+            if gt !acc max_div_10 || (equal !acc max_div_10 && gt d max_rem_10) then
+              raise (Invalid_argument "UInt64.of_string: overflow");
             acc := Int64.add (Int64.mul !acc 10L) d
         | _ -> raise (Invalid_argument "UInt64.of_string: non-digit"))
       s;
