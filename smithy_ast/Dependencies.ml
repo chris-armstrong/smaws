@@ -86,6 +86,48 @@ let smithyImplicitShapes =
       targets = [];
       recursWith = None;
     };
+    {
+      name = "smithy.api#PrimitiveByte";
+      descriptor = ByteShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveShort";
+      descriptor = ShortShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveInteger";
+      descriptor = IntegerShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveFloat";
+      descriptor = FloatShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#PrimitiveDouble";
+      descriptor = DoubleShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#BigInteger";
+      descriptor = BigIntegerShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
+    {
+      name = "smithy.api#BigDecimal";
+      descriptor = BigDecimalShape { traits = None };
+      targets = [];
+      recursWith = None;
+    };
   ]
 
 (** is a shape recursive with itself as a target (shapes with mutually dependent targets are
