@@ -33,30 +33,56 @@ let wrap_operation_call_for_idempotency request_test operation_call_expr =
 
 let unit_expr = B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None
 
-(* Protocol test ids that are known to fail against the current runtime.
-   They are emitted as skipped (the test body calls Alcotest.skip ()) so CI
-   stays green; remove a case once the underlying runtime gap is fixed.
-   Currently no tests are skipped. *)
-let is_skipped_test _id = false
+(* Protocol tests that are known to fail against the current runtime, with the
+   reason. They are emitted as skipped (the test body calls Alcotest.skip ()) so
+   CI stays green; remove an entry once the underlying gap is fixed. Keyed by
+   kind as well as id because request and response tests can share an id. *)
+let skipped_tests =
+  let defaults =
+    "@default values are not modelled: members with a default are generated as options, unset \
+     members are not serialised and absent ones are not populated on deserialisation"
+  in
+  let error_correction =
+    "client error correction of @required members missing from a response is not implemented (the \
+     deserialiser fails instead of filling zero/default values)"
+  in
+  [
+    ((`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"), defaults);
+    ((`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"), defaults);
+    ((`Response, "AwsJson10ClientPopulatesDefaultsValuesWhenMissingInResponse"), defaults);
+    ((`Response, "AwsJson10ClientPopulatesNestedDefaultsWhenMissingInResponseBody"), defaults);
+    ( (`Response, "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues"),
+      error_correction );
+    ( ( `Response,
+        "AwsJson10ClientErrorCorrectsWithDefaultValuesWhenServerFailsToSerializeRequiredValues" ),
+      error_correction );
+    ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
+      "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
+       to a second service of the namespace while smaws generates one service per namespace" );
+  ]
 
-(* fun () -> Alcotest.skip (): marks a test case as skipped. Alcotest 1.9.1
-   has no Skip speed variant, so skipping is done by calling skip from inside
-   the test body. *)
-let skip_test_fun =
-  B.pexp_fun Nolabel None
-    (B.ppat_construct (Location.mknoloc Ppxlib.(Lident "()")) None)
-    (B.pexp_apply
-       (B.pexp_ident (Location.mknoloc (make_lident ~names:[ "Alcotest"; "skip" ])))
-       [ (Nolabel, unit_expr) ])
+let skip_reason kind id =
+  List.Assoc.find skipped_tests
+    ~equal:(fun (k1, i1) (k2, i2) -> Poly.equal k1 k2 && String.equal i1 i2)
+    (kind, id)
+
+(* fun () -> print_endline reason; Alcotest.skip (): marks a test case as
+   skipped. Alcotest 1.9.1 has no Skip speed variant, so skipping is done by
+   calling skip from inside the test body. *)
+let skip_test_fun reason =
+  [%expr
+    fun () ->
+      print_endline [%e const_str ("skipped: " ^ reason)];
+      Alcotest.skip ()]
 
 (* A test-case tuple: (id, Quick, body). The body is skip_test_fun for
-   known-failing ids, otherwise the generated test function. *)
-let test_case_tuple id func_expr =
+   known-failing tests, otherwise the generated test function. *)
+let test_case_tuple kind id func_expr =
   B.pexp_tuple
     [
       const_str id;
       B.pexp_variant "Quick" None;
-      (if is_skipped_test id then skip_test_fun else func_expr);
+      skip_reason kind id |> Option.value_map ~default:func_expr ~f:skip_test_fun;
     ]
 
 let type_expr qualified_name =
@@ -299,6 +325,38 @@ let make_input_expr ~shape_resolver input_shape_name params =
   | UnitShape -> unit_expr
   | _ -> failwith "input shapes must be structure shape or unit"
 
+(* JSON params holding only the required members, each set to a zero value of
+   its type. Response tests carry no input params, but the operation still has
+   to be called with a well-typed input. *)
+let rec minimal_params ?(seen = []) ~shape_resolver target =
+  let open Shape in
+  let seen = target :: seen in
+  let enum_member_value (m : member) =
+    m.traits |> Option.value ~default:[]
+    |> List.find_map ~f:(function Trait.EnumValueTrait v -> Some v | _ -> None)
+    |> Option.value ~default:(`String m.name)
+  in
+  match Codegen.Shape_resolver.find_shape_by_name ~name:target shape_resolver with
+  | Some (StructureShape { members; _ }) ->
+      `Assoc
+        (members
+        |> List.filter ~f:(fun (m : member) -> Trait.hasTrait m.traits Trait.isRequiredTrait)
+        |> List.map ~f:(fun (m : member) -> (m.name, minimal_params ~seen ~shape_resolver m.target))
+        )
+  | Some (UnionShape { members; _ }) ->
+      List.find members ~f:(fun (m : member) -> not (List.mem seen m.target ~equal:String.equal))
+      |> Option.value_map ~default:(`Assoc []) ~f:(fun (m : member) ->
+          `Assoc [ (m.name, minimal_params ~seen ~shape_resolver m.target) ])
+  | Some (EnumShape { members = m :: _; _ }) -> (enum_member_value m :> Yojson.Safe.t)
+  | Some (StringShape _ | BlobShape _) -> `String ""
+  | Some (BooleanShape _) -> `Bool false
+  | Some (FloatShape _ | DoubleShape _) -> `Float 0.
+  | Some (BigDecimalShape _) -> `String "0"
+  | Some (ListShape _ | SetShape _) -> `List []
+  | Some (MapShape _) -> `Assoc []
+  | Some (UnitShape | DocumentShape) -> `Null
+  | _ -> `Int 0
+
 let make_input_pattern ~namespace_resolver ~pattern_name input_shape =
   input_shape
   |> Option.map ~f:(fun input_shape ->
@@ -389,11 +447,16 @@ let make_request_method_expected_expr method_ = B.pexp_variant method_ None
 let make_request_uri_expected_expr uri =
   B.pexp_apply (exp_ident "Uri.of_string") [ (Nolabel, const_str uri) ]
 
+(* Request and response tests may share an id; the suffixes keep their
+   generated functions from shadowing each other. *)
 let make_test_case_function_name (request_test : Trait.httpRequestTest) =
-  request_test.id |> Codegen.SafeNames.snakeCase
+  (request_test.id |> Codegen.SafeNames.snakeCase) ^ "_request"
 
 let make_response_test_case_function_name (response_test : Trait.httpResponseTest) =
-  response_test.id |> Codegen.SafeNames.snakeCase
+  (response_test.id |> Codegen.SafeNames.snakeCase) ^ "_response"
+
+let make_error_response_test_case_function_name (response_test : Trait.httpResponseTest) =
+  (response_test.id |> Codegen.SafeNames.snakeCase) ^ "_error_response"
 
 let make_config_expr (http_request_test : Trait.httpRequestTest) =
   match http_request_test.host with
@@ -482,7 +545,10 @@ let make_response_test_str ~namespace_resolver ~shape_resolver ~input_shape ~out
       let expected_output_expr =
         make_input_expr ~shape_resolver output_shape response_test.params
       in
-      let input_expr = make_input_expr ~shape_resolver input_shape None in
+      let input_expr =
+        make_input_expr ~shape_resolver input_shape
+          (Option.map input_shape ~f:(minimal_params ~shape_resolver))
+      in
       let response_body_expr = make_response_body_expr response_test.body in
       let response_headers_expr = make_headers_expr response_test.headers in
       let operation_call_expr =
@@ -555,14 +621,17 @@ let make_error_response_test_str ~namespace_resolver ~shape_resolver ~input_shap
       Fmt.pr "Generating error response test for %s\n" response_test.id;
       let test_name_str = const_str response_test.id in
       let test_name_pat =
-        B.ppat_var (Location.mknoloc (make_response_test_case_function_name response_test))
+        B.ppat_var (Location.mknoloc (make_error_response_test_case_function_name response_test))
       in
       let variant = Codegen.SafeNames.safeConstructorName error_shape_name in
       let type_name = Codegen.SafeNames.safeTypeName error_shape_name in
       let expected_struct_expr =
         make_input_expr ~shape_resolver (Some error_shape_name) response_test.params
       in
-      let input_expr = make_input_expr ~shape_resolver input_shape None in
+      let input_expr =
+        make_input_expr ~shape_resolver input_shape
+          (Option.map input_shape ~f:(minimal_params ~shape_resolver))
+      in
       let response_body_expr = make_response_body_expr response_test.body in
       let response_headers_expr = make_headers_expr response_test.headers in
       let operation_call_expr =
@@ -666,6 +735,8 @@ let make_query_test_str ~namespace_resolver ~shape_resolver ~input_shape ~output
 let bannedTests =
   [
     (* these tests require SDK-level gzip compression which is not implemented *)
+    "SDKAppliedContentEncoding_awsJson1_0";
+    "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_0";
     "SDKAppliedContentEncoding_awsJson1_1";
     "SDKAppendsGzipAndIgnoresHttpProvidedEncoding_awsJson1_1";
     "SDKAppliedContentEncoding_awsQuery";
@@ -739,35 +810,7 @@ let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_conte
              |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
                  not (List.exists bannedTests ~f:(String.equal t.id)))
              |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
-                 (* Which response tests a client SDK should run, by appliesTo:
-                       - None (default): applies to BOTH client and server -> run
-                         (core deserialization).
-                       - `Client: client-specific behaviour -> run on a client SDK.
-                       - `Server: server-only (server must produce these bytes) ->
-                         irrelevant to a client -> drop.
-                       So the correct filter is `Client | None kept, `Server dropped
-                       -- symmetric with the request-test filter above. The
-                       original code had it inverted (kept Server|None, dropped
-                       Client), silently skipping the client-applies response
-                       tests.
-
-                       awsQuery: apply the correct filter. Its `Client tests are
-                       core client-side deserialization (empty collections, datetime
-                       offsets / fractional seconds) that must pass -- they now
-                       run and pass.
-
-                       awsJson: keep the old (inverted) filter for now. Its
-                       `Client tests are optional client-robustness behaviours
-                       that this SDK has not implemented -- per the smithy "Default
-                       value serialization" guidance, client deserializers SHOULD
-                       (not MUST) error-correct: populate default zero values
-                       when the server omits a @required member, tolerate
-                       unexpected / __type-tagged output, and allow nulls.
-                       Running them would fail for unimplemented-feature reasons,
-                       not bugs; they stay skipped until that robustness is built. *)
-                 if query_protocol then (
-                   match t.appliesTo with Some `Client | None -> true | Some `Server -> false)
-                 else (match t.appliesTo with Some `Server | None -> true | Some `Client -> false))
+                 match t.appliesTo with Some `Client | None -> true | Some `Server -> false)
              |> List.filter ~f:(fun (t : Trait.httpResponseTest) ->
                  if query_protocol then String.equal t.protocol query_protocol_id
                  else not (String.equal t.protocol query_protocol_id))
@@ -806,18 +849,18 @@ let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_conte
              B.elist
                ((http_protocols
                 |> List.map ~f:(fun (protocol : Trait.httpRequestTest) ->
-                    test_case_tuple protocol.id
+                    test_case_tuple `Request protocol.id
                       (Codegen.Ppx_util.exp_ident (make_test_case_function_name protocol))))
                @ (http_response_protocols
                  |> List.map ~f:(fun (protocol : Trait.httpResponseTest) ->
-                     test_case_tuple protocol.id
+                     test_case_tuple `Response protocol.id
                        (Codegen.Ppx_util.exp_ident (make_response_test_case_function_name protocol)))
                  )
                @ (error_response_tests
                  |> List.map ~f:(fun (_, (protocol : Trait.httpResponseTest)) ->
-                     test_case_tuple protocol.id
-                       (Codegen.Ppx_util.exp_ident (make_response_test_case_function_name protocol)))
-                 ))
+                     test_case_tuple `Response protocol.id
+                       (Codegen.Ppx_util.exp_ident
+                          (make_error_response_test_case_function_name protocol)))))
            in
            test_case_functions
            @ [%str

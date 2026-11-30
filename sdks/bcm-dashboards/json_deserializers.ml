@@ -242,12 +242,7 @@ let reservation_utilization_query_of_yojson tree path =
     : reservation_utilization_query)
 
 let query_parameters_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "reservationUtilization" ->
        ReservationUtilization (reservation_utilization_query_of_yojson value_ path)
@@ -283,12 +278,7 @@ let table_display_config_struct_of_yojson tree path =
   (() : unit)
 
 let display_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "table" -> Table (table_display_config_struct_of_yojson value_ path)
    | "graph" -> Graph (graph_display_config_map_of_yojson value_ path)

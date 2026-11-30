@@ -514,12 +514,7 @@ let reboot_db_cluster_input_of_yojson tree path =
     : reboot_db_cluster_input)
 
 let percent_or_absolute_long_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "absolute" -> Absolute (Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson value_ path)
    | "percent" -> Percent (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
@@ -1080,12 +1075,7 @@ let influx_d_bv3_enterprise_parameters_of_yojson tree path =
     : influx_d_bv3_enterprise_parameters)
 
 let parameters_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "InfluxDBv3Enterprise" ->
        InfluxDBv3Enterprise (influx_d_bv3_enterprise_parameters_of_yojson value_ path)

@@ -315,12 +315,7 @@ let update_policy_output_of_yojson tree path =
     : update_policy_output)
 
 let update_policy_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "static" -> Static (update_static_policy_definition_of_yojson value_ path)
    | _ as unknown ->
@@ -387,12 +382,7 @@ let update_open_id_connect_identity_token_configuration_of_yojson tree path =
     : update_open_id_connect_identity_token_configuration)
 
 let update_open_id_connect_token_selection_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identityTokenOnly" ->
        IdentityTokenOnly (update_open_id_connect_identity_token_configuration_of_yojson value_ path)
@@ -460,12 +450,7 @@ let update_cognito_user_pool_configuration_of_yojson tree path =
     : update_cognito_user_pool_configuration)
 
 let update_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openIdConnectConfiguration" ->
        OpenIdConnectConfiguration (update_open_id_connect_configuration_of_yojson value_ path)
@@ -555,12 +540,7 @@ let datetime_attribute_of_yojson = string_of_yojson
 let duration_of_yojson = string_of_yojson
 
 let rec attribute_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "duration" -> Duration (duration_of_yojson value_ path)
    | "datetime" -> Datetime (datetime_attribute_of_yojson value_ path)
@@ -584,12 +564,7 @@ and set_attribute_of_yojson tree path = list_of_yojson attribute_value_of_yojson
 let schema_json_of_yojson = string_of_yojson
 
 let schema_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "cedarJson" -> CedarJson (schema_json_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "SchemaDefinition" unknown)
@@ -682,12 +657,7 @@ let policy_store_alias_filter_of_yojson tree path =
     : policy_store_alias_filter)
 
 let policy_definition_item_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "templateLinked" ->
        TemplateLinked (template_linked_policy_definition_item_of_yojson value_ path)
@@ -717,12 +687,7 @@ let policy_item_of_yojson tree path =
 let policy_list_of_yojson tree path = list_of_yojson policy_item_of_yojson tree path
 
 let entity_reference_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identifier" -> Identifier (entity_identifier_of_yojson value_ path)
    | "unspecified" ->
@@ -742,12 +707,7 @@ let policy_filter_of_yojson tree path =
     : policy_filter)
 
 let policy_definition_detail_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "templateLinked" ->
        TemplateLinked (template_linked_policy_definition_detail_of_yojson value_ path)
@@ -757,12 +717,7 @@ let policy_definition_detail_of_yojson (tree : t) path =
     : policy_definition_detail)
 
 let policy_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "templateLinked" -> TemplateLinked (template_linked_policy_definition_of_yojson value_ path)
    | "static" -> Static (static_policy_definition_of_yojson value_ path)
@@ -798,12 +753,7 @@ let open_id_connect_identity_token_configuration_item_of_yojson tree path =
     : open_id_connect_identity_token_configuration_item)
 
 let open_id_connect_token_selection_item_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identityTokenOnly" ->
        IdentityTokenOnly (open_id_connect_identity_token_configuration_item_of_yojson value_ path)
@@ -832,12 +782,7 @@ let open_id_connect_identity_token_configuration_detail_of_yojson tree path =
     : open_id_connect_identity_token_configuration_detail)
 
 let open_id_connect_token_selection_detail_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identityTokenOnly" ->
        IdentityTokenOnly (open_id_connect_identity_token_configuration_detail_of_yojson value_ path)
@@ -866,12 +811,7 @@ let open_id_connect_identity_token_configuration_of_yojson tree path =
     : open_id_connect_identity_token_configuration)
 
 let open_id_connect_token_selection_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identityTokenOnly" ->
        IdentityTokenOnly (open_id_connect_identity_token_configuration_of_yojson value_ path)
@@ -1060,12 +1000,7 @@ let cognito_user_pool_configuration_item_of_yojson tree path =
     : cognito_user_pool_configuration_item)
 
 let configuration_item_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openIdConnectConfiguration" ->
        OpenIdConnectConfiguration (open_id_connect_configuration_item_of_yojson value_ path)
@@ -1200,12 +1135,7 @@ let context_map_of_yojson tree path =
 let cedar_json_of_yojson = string_of_yojson
 
 let context_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "cedarJson" -> CedarJson (cedar_json_of_yojson value_ path)
    | "contextMap" -> ContextMap (context_map_of_yojson value_ path)
@@ -1223,12 +1153,7 @@ let rec cedar_tag_record_attribute_of_yojson tree path =
 and cedar_tag_set_attribute_of_yojson tree path = list_of_yojson cedar_tag_value_of_yojson tree path
 
 and cedar_tag_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "duration" -> Duration (duration_of_yojson value_ path)
    | "datetime" -> Datetime (datetime_attribute_of_yojson value_ path)
@@ -1261,12 +1186,7 @@ let entity_item_of_yojson tree path =
 let entity_list_of_yojson tree path = list_of_yojson entity_item_of_yojson tree path
 
 let entities_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "cedarJson" -> CedarJson (cedar_json_of_yojson value_ path)
    | "entityList" -> EntityList (entity_list_of_yojson value_ path)
@@ -1372,12 +1292,7 @@ let get_policy_template_input_of_yojson tree path =
     : get_policy_template_input)
 
 let encryption_state_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "default" -> Default (Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson value_ path)
    | "kmsEncryptionState" -> KmsEncryptionState (kms_encryption_state_of_yojson value_ path)
@@ -1491,12 +1406,7 @@ let cognito_user_pool_configuration_detail_of_yojson tree path =
     : cognito_user_pool_configuration_detail)
 
 let configuration_detail_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openIdConnectConfiguration" ->
        OpenIdConnectConfiguration (open_id_connect_configuration_detail_of_yojson value_ path)
@@ -1530,12 +1440,7 @@ let get_identity_source_input_of_yojson tree path =
     : get_identity_source_input)
 
 let encryption_settings_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "default" -> Default (Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson value_ path)
    | "kmsEncryptionSettings" ->
@@ -1739,12 +1644,7 @@ let cognito_user_pool_configuration_of_yojson tree path =
     : cognito_user_pool_configuration)
 
 let configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openIdConnectConfiguration" ->
        OpenIdConnectConfiguration (open_id_connect_configuration_of_yojson value_ path)

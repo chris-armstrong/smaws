@@ -5,9 +5,66 @@ open Json
 let content_type_parameters_test_suite : unit Alcotest.test =
   ("aws.protocoltests.json#ContentTypeParameters", [])
 
-let datetime_offsets_test_suite : unit Alcotest.test = ("aws.protocoltests.json#DatetimeOffsets", [])
+let aws_json11_date_time_with_negative_offset_response () =
+  Eio.Switch.run ~name:"AwsJson11DateTimeWithNegativeOffset" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response
+    ?body:(Some "      {\n          \"datetime\": \"2019-12-16T22:48:18-01:00\"\n      }\n")
+    ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = DatetimeOffsets.request ctx () in
+  match response with
+  | Ok result ->
+      let expected =
+        ({ datetime = Some (Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 1576540098.)) }
+          : Types.datetime_offsets_output)
+      in
+      check
+        (Alcotest_http.testable_nan_aware Types.pp_datetime_offsets_output
+           Types.equal_datetime_offsets_output)
+        "expected output" expected result
+  | Error error -> failwith (DatetimeOffsets.error_to_string error)
 
-let sends_requests_to_slash () =
+let aws_json11_date_time_with_positive_offset_response () =
+  Eio.Switch.run ~name:"AwsJson11DateTimeWithPositiveOffset" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response
+    ?body:(Some "      {\n          \"datetime\": \"2019-12-17T00:48:18+01:00\"\n      }\n")
+    ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = DatetimeOffsets.request ctx () in
+  match response with
+  | Ok result ->
+      let expected =
+        ({ datetime = Some (Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 1576540098.)) }
+          : Types.datetime_offsets_output)
+      in
+      check
+        (Alcotest_http.testable_nan_aware Types.pp_datetime_offsets_output
+           Types.equal_datetime_offsets_output)
+        "expected output" expected result
+  | Error error -> failwith (DatetimeOffsets.error_to_string error)
+
+let datetime_offsets_test_suite : unit Alcotest.test =
+  ( "aws.protocoltests.json#DatetimeOffsets",
+    [
+      ( "AwsJson11DateTimeWithNegativeOffset",
+        `Quick,
+        aws_json11_date_time_with_negative_offset_response );
+      ( "AwsJson11DateTimeWithPositiveOffset",
+        `Quick,
+        aws_json11_date_time_with_positive_offset_response );
+    ] )
+
+let sends_requests_to_slash_request () =
   Eio.Switch.run ~name:"sends_requests_to_slash" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -37,7 +94,7 @@ let sends_requests_to_slash () =
       ()
   | Error error -> failwith (EmptyOperation.error_to_string error)
 
-let includes_x_amz_target_and_content_type () =
+let includes_x_amz_target_and_content_type_request () =
   Eio.Switch.run ~name:"includes_x_amz_target_and_content_type" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -67,7 +124,7 @@ let includes_x_amz_target_and_content_type () =
       ()
   | Error error -> failwith (EmptyOperation.error_to_string error)
 
-let json_1_1_client_sends_empty_payload_for_no_input_shape () =
+let json_1_1_client_sends_empty_payload_for_no_input_shape_request () =
   Eio.Switch.run ~name:"json_1_1_client_sends_empty_payload_for_no_input_shape" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -109,7 +166,39 @@ let json_1_1_client_sends_empty_payload_for_no_input_shape () =
       ()
   | Error error -> failwith (EmptyOperation.error_to_string error)
 
-let json_1_1_service_responds_with_no_payload () =
+let handles_empty_output_shape_response () =
+  Eio.Switch.run ~name:"handles_empty_output_shape" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response ?body:(Some "{}") ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = EmptyOperation.request ctx () in
+  match response with
+  | Ok result ->
+      let expected = () in
+      check Alcotest.unit "expected output" expected result
+  | Error error -> failwith (EmptyOperation.error_to_string error)
+
+let handles_unexpected_json_output_response () =
+  Eio.Switch.run ~name:"handles_unexpected_json_output" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response ?body:(Some "{\n    \"foo\": true\n}") ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = EmptyOperation.request ctx () in
+  match response with
+  | Ok result ->
+      let expected = () in
+      check Alcotest.unit "expected output" expected result
+  | Error error -> failwith (EmptyOperation.error_to_string error)
+
+let json_1_1_service_responds_with_no_payload_response () =
   Eio.Switch.run ~name:"json_1_1_service_responds_with_no_payload" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -128,17 +217,21 @@ let json_1_1_service_responds_with_no_payload () =
 let empty_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#EmptyOperation",
     [
-      ("sends_requests_to_slash", `Quick, sends_requests_to_slash);
-      ("includes_x_amz_target_and_content_type", `Quick, includes_x_amz_target_and_content_type);
+      ("sends_requests_to_slash", `Quick, sends_requests_to_slash_request);
+      ( "includes_x_amz_target_and_content_type",
+        `Quick,
+        includes_x_amz_target_and_content_type_request );
       ( "json_1_1_client_sends_empty_payload_for_no_input_shape",
         `Quick,
-        json_1_1_client_sends_empty_payload_for_no_input_shape );
+        json_1_1_client_sends_empty_payload_for_no_input_shape_request );
+      ("handles_empty_output_shape", `Quick, handles_empty_output_shape_response);
+      ("handles_unexpected_json_output", `Quick, handles_unexpected_json_output_response);
       ( "json_1_1_service_responds_with_no_payload",
         `Quick,
-        json_1_1_service_responds_with_no_payload );
+        json_1_1_service_responds_with_no_payload_response );
     ] )
 
-let aws_json11_endpoint_trait () =
+let aws_json11_endpoint_trait_request () =
   Eio.Switch.run ~name:"AwsJson11EndpointTrait" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -187,9 +280,9 @@ let aws_json11_endpoint_trait () =
 
 let endpoint_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#EndpointOperation",
-    [ ("AwsJson11EndpointTrait", `Quick, aws_json11_endpoint_trait) ] )
+    [ ("AwsJson11EndpointTrait", `Quick, aws_json11_endpoint_trait_request) ] )
 
-let aws_json11_endpoint_trait_with_host_label () =
+let aws_json11_endpoint_trait_with_host_label_request () =
   Eio.Switch.run ~name:"AwsJson11EndpointTraitWithHostLabel" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -238,13 +331,50 @@ let aws_json11_endpoint_trait_with_host_label () =
 
 let endpoint_with_host_label_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#EndpointWithHostLabelOperation",
-    [ ("AwsJson11EndpointTraitWithHostLabel", `Quick, aws_json11_endpoint_trait_with_host_label) ]
-  )
+    [
+      ( "AwsJson11EndpointTraitWithHostLabel",
+        `Quick,
+        aws_json11_endpoint_trait_with_host_label_request );
+    ] )
+
+let aws_json11_date_time_with_fractional_seconds_response () =
+  Eio.Switch.run ~name:"AwsJson11DateTimeWithFractionalSeconds" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response
+    ?body:(Some "      {\n          \"datetime\": \"2000-01-02T20:34:56.123Z\"\n      }\n")
+    ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = FractionalSeconds.request ctx () in
+  match response with
+  | Ok result ->
+      let expected =
+        ({
+           datetime =
+             Some
+               (Smaws_Lib.CoreTypes.Timestamp.truncate ~frac_s:6
+                  (Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 946845296.123)));
+         }
+          : Types.fractional_seconds_output)
+      in
+      check
+        (Alcotest_http.testable_nan_aware Types.pp_fractional_seconds_output
+           Types.equal_fractional_seconds_output)
+        "expected output" expected result
+  | Error error -> failwith (FractionalSeconds.error_to_string error)
 
 let fractional_seconds_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.json#FractionalSeconds", [])
+  ( "aws.protocoltests.json#FractionalSeconds",
+    [
+      ( "AwsJson11DateTimeWithFractionalSeconds",
+        `Quick,
+        aws_json11_date_time_with_fractional_seconds_response );
+    ] )
 
-let aws_json11_complex_error () =
+let aws_json11_complex_error_error_response () =
   Eio.Switch.run ~name:"AwsJson11ComplexError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -275,7 +405,7 @@ let aws_json11_complex_error () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_empty_complex_error () =
+let aws_json11_empty_complex_error_error_response () =
   Eio.Switch.run ~name:"AwsJson11EmptyComplexError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -294,7 +424,7 @@ let aws_json11_empty_complex_error () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_x_amzn_error_type () =
+let aws_json11_foo_error_using_x_amzn_error_type_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingXAmznErrorType" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -311,7 +441,7 @@ let aws_json11_foo_error_using_x_amzn_error_type () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_x_amzn_error_type_with_uri () =
+let aws_json11_foo_error_using_x_amzn_error_type_with_uri_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingXAmznErrorTypeWithUri" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -333,7 +463,7 @@ let aws_json11_foo_error_using_x_amzn_error_type_with_uri () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_x_amzn_error_type_with_uri_and_namespace () =
+let aws_json11_foo_error_using_x_amzn_error_type_with_uri_and_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingXAmznErrorTypeWithUriAndNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -357,7 +487,7 @@ let aws_json11_foo_error_using_x_amzn_error_type_with_uri_and_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_code () =
+let aws_json11_foo_error_using_code_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingCode" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -376,7 +506,7 @@ let aws_json11_foo_error_using_code () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_code_and_namespace () =
+let aws_json11_foo_error_using_code_and_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingCodeAndNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -396,7 +526,7 @@ let aws_json11_foo_error_using_code_and_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_using_code_uri_and_namespace () =
+let aws_json11_foo_error_using_code_uri_and_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorUsingCodeUriAndNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -422,7 +552,7 @@ let aws_json11_foo_error_using_code_uri_and_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_with_dunder_type () =
+let aws_json11_foo_error_with_dunder_type_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorWithDunderType" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -441,7 +571,7 @@ let aws_json11_foo_error_with_dunder_type () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_with_dunder_type_and_namespace () =
+let aws_json11_foo_error_with_dunder_type_and_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorWithDunderTypeAndNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -461,7 +591,7 @@ let aws_json11_foo_error_with_dunder_type_and_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_with_dunder_type_and_different_namespace () =
+let aws_json11_foo_error_with_dunder_type_and_different_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorWithDunderTypeAndDifferentNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -481,7 +611,7 @@ let aws_json11_foo_error_with_dunder_type_and_different_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_with_dunder_type_uri_and_namespace () =
+let aws_json11_foo_error_with_dunder_type_uri_and_namespace_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorWithDunderTypeUriAndNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -507,7 +637,7 @@ let aws_json11_foo_error_with_dunder_type_uri_and_namespace () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_foo_error_with_nested_type_property () =
+let aws_json11_foo_error_with_nested_type_property_error_response () =
   Eio.Switch.run ~name:"AwsJson11FooErrorWithNestedTypeProperty" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -538,7 +668,7 @@ let aws_json11_foo_error_with_nested_type_property () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let aws_json11_invalid_greeting_error () =
+let aws_json11_invalid_greeting_error_error_response () =
   Eio.Switch.run ~name:"AwsJson11InvalidGreetingError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -561,39 +691,43 @@ let aws_json11_invalid_greeting_error () =
 let greeting_with_errors_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#GreetingWithErrors",
     [
-      ("AwsJson11ComplexError", `Quick, aws_json11_complex_error);
-      ("AwsJson11EmptyComplexError", `Quick, aws_json11_empty_complex_error);
-      ("AwsJson11FooErrorUsingXAmznErrorType", `Quick, aws_json11_foo_error_using_x_amzn_error_type);
+      ("AwsJson11ComplexError", `Quick, aws_json11_complex_error_error_response);
+      ("AwsJson11EmptyComplexError", `Quick, aws_json11_empty_complex_error_error_response);
+      ( "AwsJson11FooErrorUsingXAmznErrorType",
+        `Quick,
+        aws_json11_foo_error_using_x_amzn_error_type_error_response );
       ( "AwsJson11FooErrorUsingXAmznErrorTypeWithUri",
         `Quick,
-        aws_json11_foo_error_using_x_amzn_error_type_with_uri );
+        aws_json11_foo_error_using_x_amzn_error_type_with_uri_error_response );
       ( "AwsJson11FooErrorUsingXAmznErrorTypeWithUriAndNamespace",
         `Quick,
-        aws_json11_foo_error_using_x_amzn_error_type_with_uri_and_namespace );
-      ("AwsJson11FooErrorUsingCode", `Quick, aws_json11_foo_error_using_code);
+        aws_json11_foo_error_using_x_amzn_error_type_with_uri_and_namespace_error_response );
+      ("AwsJson11FooErrorUsingCode", `Quick, aws_json11_foo_error_using_code_error_response);
       ( "AwsJson11FooErrorUsingCodeAndNamespace",
         `Quick,
-        aws_json11_foo_error_using_code_and_namespace );
+        aws_json11_foo_error_using_code_and_namespace_error_response );
       ( "AwsJson11FooErrorUsingCodeUriAndNamespace",
         `Quick,
-        aws_json11_foo_error_using_code_uri_and_namespace );
-      ("AwsJson11FooErrorWithDunderType", `Quick, aws_json11_foo_error_with_dunder_type);
+        aws_json11_foo_error_using_code_uri_and_namespace_error_response );
+      ( "AwsJson11FooErrorWithDunderType",
+        `Quick,
+        aws_json11_foo_error_with_dunder_type_error_response );
       ( "AwsJson11FooErrorWithDunderTypeAndNamespace",
         `Quick,
-        aws_json11_foo_error_with_dunder_type_and_namespace );
+        aws_json11_foo_error_with_dunder_type_and_namespace_error_response );
       ( "AwsJson11FooErrorWithDunderTypeAndDifferentNamespace",
         `Quick,
-        aws_json11_foo_error_with_dunder_type_and_different_namespace );
+        aws_json11_foo_error_with_dunder_type_and_different_namespace_error_response );
       ( "AwsJson11FooErrorWithDunderTypeUriAndNamespace",
         `Quick,
-        aws_json11_foo_error_with_dunder_type_uri_and_namespace );
+        aws_json11_foo_error_with_dunder_type_uri_and_namespace_error_response );
       ( "AwsJson11FooErrorWithNestedTypeProperty",
         `Quick,
-        aws_json11_foo_error_with_nested_type_property );
-      ("AwsJson11InvalidGreetingError", `Quick, aws_json11_invalid_greeting_error);
+        aws_json11_foo_error_with_nested_type_property_error_response );
+      ("AwsJson11InvalidGreetingError", `Quick, aws_json11_invalid_greeting_error_error_response);
     ] )
 
-let aws_json11_host_with_path () =
+let aws_json11_host_with_path_request () =
   Eio.Switch.run ~name:"AwsJson11HostWithPath" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -643,9 +777,9 @@ let aws_json11_host_with_path () =
 
 let host_with_path_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#HostWithPathOperation",
-    [ ("AwsJson11HostWithPath", `Quick, aws_json11_host_with_path) ] )
+    [ ("AwsJson11HostWithPath", `Quick, aws_json11_host_with_path_request) ] )
 
-let aws_json11_enums () =
+let aws_json11_enums_request () =
   Eio.Switch.run ~name:"AwsJson11Enums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -734,7 +868,7 @@ let aws_json11_enums () =
       ()
   | Error error -> failwith (JsonEnums.error_to_string error)
 
-let aws_json11_enums () =
+let aws_json11_enums_response () =
   Eio.Switch.run ~name:"AwsJson11Enums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -795,10 +929,12 @@ let aws_json11_enums () =
 
 let json_enums_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#JsonEnums",
-    [ ("AwsJson11Enums", `Quick, aws_json11_enums); ("AwsJson11Enums", `Quick, aws_json11_enums) ]
-  )
+    [
+      ("AwsJson11Enums", `Quick, aws_json11_enums_request);
+      ("AwsJson11Enums", `Quick, aws_json11_enums_response);
+    ] )
 
-let aws_json11_int_enums () =
+let aws_json11_int_enums_request () =
   Eio.Switch.run ~name:"AwsJson11IntEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -887,7 +1023,7 @@ let aws_json11_int_enums () =
       ()
   | Error error -> failwith (JsonIntEnums.error_to_string error)
 
-let aws_json11_int_enums () =
+let aws_json11_int_enums_response () =
   Eio.Switch.run ~name:"AwsJson11IntEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -952,11 +1088,11 @@ let aws_json11_int_enums () =
 let json_int_enums_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#JsonIntEnums",
     [
-      ("AwsJson11IntEnums", `Quick, aws_json11_int_enums);
-      ("AwsJson11IntEnums", `Quick, aws_json11_int_enums);
+      ("AwsJson11IntEnums", `Quick, aws_json11_int_enums_request);
+      ("AwsJson11IntEnums", `Quick, aws_json11_int_enums_response);
     ] )
 
-let aws_json11_serialize_string_union_value () =
+let aws_json11_serialize_string_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeStringUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1001,7 +1137,7 @@ let aws_json11_serialize_string_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_boolean_union_value () =
+let aws_json11_serialize_boolean_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeBooleanUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1046,7 +1182,7 @@ let aws_json11_serialize_boolean_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_number_union_value () =
+let aws_json11_serialize_number_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeNumberUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1091,7 +1227,7 @@ let aws_json11_serialize_number_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_blob_union_value () =
+let aws_json11_serialize_blob_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeBlobUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1138,7 +1274,7 @@ let aws_json11_serialize_blob_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_timestamp_union_value () =
+let aws_json11_serialize_timestamp_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeTimestampUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1189,7 +1325,7 @@ let aws_json11_serialize_timestamp_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_enum_union_value () =
+let aws_json11_serialize_enum_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeEnumUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1234,7 +1370,7 @@ let aws_json11_serialize_enum_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_list_union_value () =
+let aws_json11_serialize_list_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeListUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1280,7 +1416,7 @@ let aws_json11_serialize_list_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_map_union_value () =
+let aws_json11_serialize_map_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeMapUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1344,7 +1480,7 @@ let aws_json11_serialize_map_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_serialize_structure_union_value () =
+let aws_json11_serialize_structure_union_value_request () =
   Eio.Switch.run ~name:"AwsJson11SerializeStructureUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1406,7 +1542,7 @@ let aws_json11_serialize_structure_union_value () =
       ()
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_string_union_value () =
+let aws_json11_deserialize_string_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeStringUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1425,7 +1561,7 @@ let aws_json11_deserialize_string_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_boolean_union_value () =
+let aws_json11_deserialize_boolean_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeBooleanUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1444,7 +1580,7 @@ let aws_json11_deserialize_boolean_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_number_union_value () =
+let aws_json11_deserialize_number_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeNumberUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1463,7 +1599,7 @@ let aws_json11_deserialize_number_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_blob_union_value () =
+let aws_json11_deserialize_blob_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeBlobUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1485,7 +1621,7 @@ let aws_json11_deserialize_blob_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_timestamp_union_value () =
+let aws_json11_deserialize_timestamp_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeTimestampUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1512,7 +1648,7 @@ let aws_json11_deserialize_timestamp_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_enum_union_value () =
+let aws_json11_deserialize_enum_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeEnumUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1531,7 +1667,7 @@ let aws_json11_deserialize_enum_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_list_union_value () =
+let aws_json11_deserialize_list_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeListUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1553,7 +1689,7 @@ let aws_json11_deserialize_list_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_map_union_value () =
+let aws_json11_deserialize_map_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeMapUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1585,7 +1721,7 @@ let aws_json11_deserialize_map_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
-let aws_json11_deserialize_structure_union_value () =
+let aws_json11_deserialize_structure_union_value_response () =
   Eio.Switch.run ~name:"AwsJson11DeserializeStructureUnionValue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1615,34 +1751,84 @@ let aws_json11_deserialize_structure_union_value () =
         "expected output" expected result
   | Error error -> failwith (JsonUnions.error_to_string error)
 
+let aws_json11_deserialize_ignore_type_response () =
+  Eio.Switch.run ~name:"AwsJson11DeserializeIgnoreType" @@ fun sw ->
+  let module Mock = (val Http_mock.create_http_mock ()) in
+  let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
+  let config = Config.dummy in
+  let ctx = Smaws_Lib.Context.make ~config ~http_type () in
+  Mock.mock_response
+    ?body:
+      (Some
+         "{\n\
+         \    \"contents\": {\n\
+         \        \"__type\": \"aws.protocoltests.json10#MyUnion\",\n\
+         \        \"structureValue\": {\n\
+         \            \"hi\": \"hello\"\n\
+         \        }\n\
+         \    }\n\
+          }")
+    ~status:200
+    ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
+    ();
+  let response = JsonUnions.request ctx { contents = None } in
+  match response with
+  | Ok result ->
+      let expected =
+        ({ contents = Some (StructureValue { hi = Some "hello" }) } : Types.union_input_output)
+      in
+      check
+        (Alcotest_http.testable_nan_aware Types.pp_union_input_output Types.equal_union_input_output)
+        "expected output" expected result
+  | Error error -> failwith (JsonUnions.error_to_string error)
+
 let json_unions_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#JsonUnions",
     [
-      ("AwsJson11SerializeStringUnionValue", `Quick, aws_json11_serialize_string_union_value);
-      ("AwsJson11SerializeBooleanUnionValue", `Quick, aws_json11_serialize_boolean_union_value);
-      ("AwsJson11SerializeNumberUnionValue", `Quick, aws_json11_serialize_number_union_value);
-      ("AwsJson11SerializeBlobUnionValue", `Quick, aws_json11_serialize_blob_union_value);
-      ("AwsJson11SerializeTimestampUnionValue", `Quick, aws_json11_serialize_timestamp_union_value);
-      ("AwsJson11SerializeEnumUnionValue", `Quick, aws_json11_serialize_enum_union_value);
-      ("AwsJson11SerializeListUnionValue", `Quick, aws_json11_serialize_list_union_value);
-      ("AwsJson11SerializeMapUnionValue", `Quick, aws_json11_serialize_map_union_value);
-      ("AwsJson11SerializeStructureUnionValue", `Quick, aws_json11_serialize_structure_union_value);
-      ("AwsJson11DeserializeStringUnionValue", `Quick, aws_json11_deserialize_string_union_value);
-      ("AwsJson11DeserializeBooleanUnionValue", `Quick, aws_json11_deserialize_boolean_union_value);
-      ("AwsJson11DeserializeNumberUnionValue", `Quick, aws_json11_deserialize_number_union_value);
-      ("AwsJson11DeserializeBlobUnionValue", `Quick, aws_json11_deserialize_blob_union_value);
+      ("AwsJson11SerializeStringUnionValue", `Quick, aws_json11_serialize_string_union_value_request);
+      ( "AwsJson11SerializeBooleanUnionValue",
+        `Quick,
+        aws_json11_serialize_boolean_union_value_request );
+      ("AwsJson11SerializeNumberUnionValue", `Quick, aws_json11_serialize_number_union_value_request);
+      ("AwsJson11SerializeBlobUnionValue", `Quick, aws_json11_serialize_blob_union_value_request);
+      ( "AwsJson11SerializeTimestampUnionValue",
+        `Quick,
+        aws_json11_serialize_timestamp_union_value_request );
+      ("AwsJson11SerializeEnumUnionValue", `Quick, aws_json11_serialize_enum_union_value_request);
+      ("AwsJson11SerializeListUnionValue", `Quick, aws_json11_serialize_list_union_value_request);
+      ("AwsJson11SerializeMapUnionValue", `Quick, aws_json11_serialize_map_union_value_request);
+      ( "AwsJson11SerializeStructureUnionValue",
+        `Quick,
+        aws_json11_serialize_structure_union_value_request );
+      ( "AwsJson11DeserializeStringUnionValue",
+        `Quick,
+        aws_json11_deserialize_string_union_value_response );
+      ( "AwsJson11DeserializeBooleanUnionValue",
+        `Quick,
+        aws_json11_deserialize_boolean_union_value_response );
+      ( "AwsJson11DeserializeNumberUnionValue",
+        `Quick,
+        aws_json11_deserialize_number_union_value_response );
+      ( "AwsJson11DeserializeBlobUnionValue",
+        `Quick,
+        aws_json11_deserialize_blob_union_value_response );
       ( "AwsJson11DeserializeTimestampUnionValue",
         `Quick,
-        aws_json11_deserialize_timestamp_union_value );
-      ("AwsJson11DeserializeEnumUnionValue", `Quick, aws_json11_deserialize_enum_union_value);
-      ("AwsJson11DeserializeListUnionValue", `Quick, aws_json11_deserialize_list_union_value);
-      ("AwsJson11DeserializeMapUnionValue", `Quick, aws_json11_deserialize_map_union_value);
+        aws_json11_deserialize_timestamp_union_value_response );
+      ( "AwsJson11DeserializeEnumUnionValue",
+        `Quick,
+        aws_json11_deserialize_enum_union_value_response );
+      ( "AwsJson11DeserializeListUnionValue",
+        `Quick,
+        aws_json11_deserialize_list_union_value_response );
+      ("AwsJson11DeserializeMapUnionValue", `Quick, aws_json11_deserialize_map_union_value_response);
       ( "AwsJson11DeserializeStructureUnionValue",
         `Quick,
-        aws_json11_deserialize_structure_union_value );
+        aws_json11_deserialize_structure_union_value_response );
+      ("AwsJson11DeserializeIgnoreType", `Quick, aws_json11_deserialize_ignore_type_response);
     ] )
 
-let serializes_string_shapes () =
+let serializes_string_shapes_request () =
   Eio.Switch.run ~name:"serializes_string_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1713,7 +1899,7 @@ let serializes_string_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_string_shapes_with_jsonvalue_trait () =
+let serializes_string_shapes_with_jsonvalue_trait_request () =
   Eio.Switch.run ~name:"serializes_string_shapes_with_jsonvalue_trait" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1792,7 +1978,7 @@ let serializes_string_shapes_with_jsonvalue_trait () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_integer_shapes () =
+let serializes_integer_shapes_request () =
   Eio.Switch.run ~name:"serializes_integer_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1863,7 +2049,7 @@ let serializes_integer_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_long_shapes () =
+let serializes_long_shapes_request () =
   Eio.Switch.run ~name:"serializes_long_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1934,7 +2120,7 @@ let serializes_long_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_float_shapes () =
+let serializes_float_shapes_request () =
   Eio.Switch.run ~name:"serializes_float_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2005,7 +2191,7 @@ let serializes_float_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_double_shapes () =
+let serializes_double_shapes_request () =
   Eio.Switch.run ~name:"serializes_double_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2076,7 +2262,7 @@ let serializes_double_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_blob_shapes () =
+let serializes_blob_shapes_request () =
   Eio.Switch.run ~name:"serializes_blob_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2147,7 +2333,7 @@ let serializes_blob_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_boolean_shapes_true () =
+let serializes_boolean_shapes_true_request () =
   Eio.Switch.run ~name:"serializes_boolean_shapes_true" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2218,7 +2404,7 @@ let serializes_boolean_shapes_true () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_boolean_shapes_false () =
+let serializes_boolean_shapes_false_request () =
   Eio.Switch.run ~name:"serializes_boolean_shapes_false" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2289,7 +2475,7 @@ let serializes_boolean_shapes_false () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_timestamp_shapes () =
+let serializes_timestamp_shapes_request () =
   Eio.Switch.run ~name:"serializes_timestamp_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2360,7 +2546,7 @@ let serializes_timestamp_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_timestamp_shapes_with_iso8601_timestampformat () =
+let serializes_timestamp_shapes_with_iso8601_timestampformat_request () =
   Eio.Switch.run ~name:"serializes_timestamp_shapes_with_iso8601_timestampformat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2431,7 +2617,7 @@ let serializes_timestamp_shapes_with_iso8601_timestampformat () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_timestamp_shapes_with_httpdate_timestampformat () =
+let serializes_timestamp_shapes_with_httpdate_timestampformat_request () =
   Eio.Switch.run ~name:"serializes_timestamp_shapes_with_httpdate_timestampformat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2504,7 +2690,7 @@ let serializes_timestamp_shapes_with_httpdate_timestampformat () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_timestamp_shapes_with_unixtimestamp_timestampformat () =
+let serializes_timestamp_shapes_with_unixtimestamp_timestampformat_request () =
   Eio.Switch.run ~name:"serializes_timestamp_shapes_with_unixtimestamp_timestampformat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2575,7 +2761,7 @@ let serializes_timestamp_shapes_with_unixtimestamp_timestampformat () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_list_shapes () =
+let serializes_list_shapes_request () =
   Eio.Switch.run ~name:"serializes_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2646,7 +2832,7 @@ let serializes_list_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_empty_list_shapes () =
+let serializes_empty_list_shapes_request () =
   Eio.Switch.run ~name:"serializes_empty_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2717,7 +2903,7 @@ let serializes_empty_list_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_list_of_map_shapes () =
+let serializes_list_of_map_shapes_request () =
   Eio.Switch.run ~name:"serializes_list_of_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2793,7 +2979,7 @@ let serializes_list_of_map_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_list_of_structure_shapes () =
+let serializes_list_of_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_list_of_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2869,7 +3055,7 @@ let serializes_list_of_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_list_of_recursive_structure_shapes () =
+let serializes_list_of_recursive_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_list_of_recursive_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3038,7 +3224,7 @@ let serializes_list_of_recursive_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_map_shapes () =
+let serializes_map_shapes_request () =
   Eio.Switch.run ~name:"serializes_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3109,7 +3295,7 @@ let serializes_map_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_empty_map_shapes () =
+let serializes_empty_map_shapes_request () =
   Eio.Switch.run ~name:"serializes_empty_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3180,7 +3366,7 @@ let serializes_empty_map_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_map_of_list_shapes () =
+let serializes_map_of_list_shapes_request () =
   Eio.Switch.run ~name:"serializes_map_of_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3255,7 +3441,7 @@ let serializes_map_of_list_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_map_of_structure_shapes () =
+let serializes_map_of_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_map_of_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3332,7 +3518,7 @@ let serializes_map_of_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_map_of_recursive_structure_shapes () =
+let serializes_map_of_recursive_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_map_of_recursive_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3505,7 +3691,7 @@ let serializes_map_of_recursive_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_structure_shapes () =
+let serializes_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3576,7 +3762,7 @@ let serializes_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_structure_members_with_locationname_traits () =
+let serializes_structure_members_with_locationname_traits_request () =
   Eio.Switch.run ~name:"serializes_structure_members_with_locationname_traits" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3647,7 +3833,7 @@ let serializes_structure_members_with_locationname_traits () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_empty_structure_shapes () =
+let serializes_empty_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_empty_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3718,7 +3904,7 @@ let serializes_empty_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_structure_which_have_no_members () =
+let serializes_structure_which_have_no_members_request () =
   Eio.Switch.run ~name:"serializes_structure_which_have_no_members" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3789,7 +3975,7 @@ let serializes_structure_which_have_no_members () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let serializes_recursive_structure_shapes () =
+let serializes_recursive_structure_shapes_request () =
   Eio.Switch.run ~name:"serializes_recursive_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3983,7 +4169,7 @@ let serializes_recursive_structure_shapes () =
       ()
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_operations_with_empty_json_bodies () =
+let parses_operations_with_empty_json_bodies_response () =
   Eio.Switch.run ~name:"parses_operations_with_empty_json_bodies" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4061,7 +4247,7 @@ let parses_operations_with_empty_json_bodies () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_string_shapes () =
+let parses_string_shapes_response () =
   Eio.Switch.run ~name:"parses_string_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4139,7 +4325,7 @@ let parses_string_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_integer_shapes () =
+let parses_integer_shapes_response () =
   Eio.Switch.run ~name:"parses_integer_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4217,7 +4403,7 @@ let parses_integer_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_long_shapes () =
+let parses_long_shapes_response () =
   Eio.Switch.run ~name:"parses_long_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4295,7 +4481,7 @@ let parses_long_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_float_shapes () =
+let parses_float_shapes_response () =
   Eio.Switch.run ~name:"parses_float_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4373,7 +4559,7 @@ let parses_float_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_double_shapes () =
+let parses_double_shapes_response () =
   Eio.Switch.run ~name:"parses_double_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4451,7 +4637,7 @@ let parses_double_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_boolean_shapes_true () =
+let parses_boolean_shapes_true_response () =
   Eio.Switch.run ~name:"parses_boolean_shapes_true" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4529,7 +4715,7 @@ let parses_boolean_shapes_true () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_boolean_false () =
+let parses_boolean_false_response () =
   Eio.Switch.run ~name:"parses_boolean_false" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4607,7 +4793,7 @@ let parses_boolean_false () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_blob_shapes () =
+let parses_blob_shapes_response () =
   Eio.Switch.run ~name:"parses_blob_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4685,7 +4871,7 @@ let parses_blob_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_timestamp_shapes () =
+let parses_timestamp_shapes_response () =
   Eio.Switch.run ~name:"parses_timestamp_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4763,7 +4949,7 @@ let parses_timestamp_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_iso8601_timestamps () =
+let parses_iso8601_timestamps_response () =
   Eio.Switch.run ~name:"parses_iso8601_timestamps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4842,7 +5028,7 @@ let parses_iso8601_timestamps () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_httpdate_timestamps () =
+let parses_httpdate_timestamps_response () =
   Eio.Switch.run ~name:"parses_httpdate_timestamps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -4922,7 +5108,7 @@ let parses_httpdate_timestamps () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_list_shapes () =
+let parses_list_shapes_response () =
   Eio.Switch.run ~name:"parses_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5000,7 +5186,7 @@ let parses_list_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_list_of_map_shapes () =
+let parses_list_of_map_shapes_response () =
   Eio.Switch.run ~name:"parses_list_of_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5080,7 +5266,7 @@ let parses_list_of_map_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_list_of_list_shapes () =
+let parses_list_of_list_shapes_response () =
   Eio.Switch.run ~name:"parses_list_of_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5160,7 +5346,7 @@ let parses_list_of_list_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_list_of_structure_shapes () =
+let parses_list_of_structure_shapes_response () =
   Eio.Switch.run ~name:"parses_list_of_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5240,7 +5426,7 @@ let parses_list_of_structure_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_list_of_recursive_structure_shapes () =
+let parses_list_of_recursive_structure_shapes_response () =
   Eio.Switch.run ~name:"parses_list_of_recursive_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5415,7 +5601,7 @@ let parses_list_of_recursive_structure_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_map_shapes () =
+let parses_map_shapes_response () =
   Eio.Switch.run ~name:"parses_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5494,7 +5680,7 @@ let parses_map_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_map_of_list_shapes () =
+let parses_map_of_list_shapes_response () =
   Eio.Switch.run ~name:"parses_map_of_list_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5577,7 +5763,7 @@ let parses_map_of_list_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_map_of_map_shapes () =
+let parses_map_of_map_shapes_response () =
   Eio.Switch.run ~name:"parses_map_of_map_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5664,7 +5850,7 @@ let parses_map_of_map_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_map_of_structure_shapes () =
+let parses_map_of_structure_shapes_response () =
   Eio.Switch.run ~name:"parses_map_of_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5745,7 +5931,7 @@ let parses_map_of_structure_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_map_of_recursive_structure_shapes () =
+let parses_map_of_recursive_structure_shapes_response () =
   Eio.Switch.run ~name:"parses_map_of_recursive_structure_shapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -5923,7 +6109,7 @@ let parses_map_of_recursive_structure_shapes () =
         "expected output" expected result
   | Error error -> failwith (KitchenSinkOperation.error_to_string error)
 
-let parses_the_request_id_from_the_response () =
+let parses_the_request_id_from_the_response_response () =
   Eio.Switch.run ~name:"parses_the_request_id_from_the_response" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6008,78 +6194,86 @@ let parses_the_request_id_from_the_response () =
 let kitchen_sink_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#KitchenSinkOperation",
     [
-      ("serializes_string_shapes", `Quick, serializes_string_shapes);
+      ("serializes_string_shapes", `Quick, serializes_string_shapes_request);
       ( "serializes_string_shapes_with_jsonvalue_trait",
         `Quick,
-        serializes_string_shapes_with_jsonvalue_trait );
-      ("serializes_integer_shapes", `Quick, serializes_integer_shapes);
-      ("serializes_long_shapes", `Quick, serializes_long_shapes);
-      ("serializes_float_shapes", `Quick, serializes_float_shapes);
-      ("serializes_double_shapes", `Quick, serializes_double_shapes);
-      ("serializes_blob_shapes", `Quick, serializes_blob_shapes);
-      ("serializes_boolean_shapes_true", `Quick, serializes_boolean_shapes_true);
-      ("serializes_boolean_shapes_false", `Quick, serializes_boolean_shapes_false);
-      ("serializes_timestamp_shapes", `Quick, serializes_timestamp_shapes);
+        serializes_string_shapes_with_jsonvalue_trait_request );
+      ("serializes_integer_shapes", `Quick, serializes_integer_shapes_request);
+      ("serializes_long_shapes", `Quick, serializes_long_shapes_request);
+      ("serializes_float_shapes", `Quick, serializes_float_shapes_request);
+      ("serializes_double_shapes", `Quick, serializes_double_shapes_request);
+      ("serializes_blob_shapes", `Quick, serializes_blob_shapes_request);
+      ("serializes_boolean_shapes_true", `Quick, serializes_boolean_shapes_true_request);
+      ("serializes_boolean_shapes_false", `Quick, serializes_boolean_shapes_false_request);
+      ("serializes_timestamp_shapes", `Quick, serializes_timestamp_shapes_request);
       ( "serializes_timestamp_shapes_with_iso8601_timestampformat",
         `Quick,
-        serializes_timestamp_shapes_with_iso8601_timestampformat );
+        serializes_timestamp_shapes_with_iso8601_timestampformat_request );
       ( "serializes_timestamp_shapes_with_httpdate_timestampformat",
         `Quick,
-        serializes_timestamp_shapes_with_httpdate_timestampformat );
+        serializes_timestamp_shapes_with_httpdate_timestampformat_request );
       ( "serializes_timestamp_shapes_with_unixtimestamp_timestampformat",
         `Quick,
-        serializes_timestamp_shapes_with_unixtimestamp_timestampformat );
-      ("serializes_list_shapes", `Quick, serializes_list_shapes);
-      ("serializes_empty_list_shapes", `Quick, serializes_empty_list_shapes);
-      ("serializes_list_of_map_shapes", `Quick, serializes_list_of_map_shapes);
-      ("serializes_list_of_structure_shapes", `Quick, serializes_list_of_structure_shapes);
+        serializes_timestamp_shapes_with_unixtimestamp_timestampformat_request );
+      ("serializes_list_shapes", `Quick, serializes_list_shapes_request);
+      ("serializes_empty_list_shapes", `Quick, serializes_empty_list_shapes_request);
+      ("serializes_list_of_map_shapes", `Quick, serializes_list_of_map_shapes_request);
+      ("serializes_list_of_structure_shapes", `Quick, serializes_list_of_structure_shapes_request);
       ( "serializes_list_of_recursive_structure_shapes",
         `Quick,
-        serializes_list_of_recursive_structure_shapes );
-      ("serializes_map_shapes", `Quick, serializes_map_shapes);
-      ("serializes_empty_map_shapes", `Quick, serializes_empty_map_shapes);
-      ("serializes_map_of_list_shapes", `Quick, serializes_map_of_list_shapes);
-      ("serializes_map_of_structure_shapes", `Quick, serializes_map_of_structure_shapes);
+        serializes_list_of_recursive_structure_shapes_request );
+      ("serializes_map_shapes", `Quick, serializes_map_shapes_request);
+      ("serializes_empty_map_shapes", `Quick, serializes_empty_map_shapes_request);
+      ("serializes_map_of_list_shapes", `Quick, serializes_map_of_list_shapes_request);
+      ("serializes_map_of_structure_shapes", `Quick, serializes_map_of_structure_shapes_request);
       ( "serializes_map_of_recursive_structure_shapes",
         `Quick,
-        serializes_map_of_recursive_structure_shapes );
-      ("serializes_structure_shapes", `Quick, serializes_structure_shapes);
+        serializes_map_of_recursive_structure_shapes_request );
+      ("serializes_structure_shapes", `Quick, serializes_structure_shapes_request);
       ( "serializes_structure_members_with_locationname_traits",
         `Quick,
-        serializes_structure_members_with_locationname_traits );
-      ("serializes_empty_structure_shapes", `Quick, serializes_empty_structure_shapes);
+        serializes_structure_members_with_locationname_traits_request );
+      ("serializes_empty_structure_shapes", `Quick, serializes_empty_structure_shapes_request);
       ( "serializes_structure_which_have_no_members",
         `Quick,
-        serializes_structure_which_have_no_members );
-      ("serializes_recursive_structure_shapes", `Quick, serializes_recursive_structure_shapes);
-      ("parses_operations_with_empty_json_bodies", `Quick, parses_operations_with_empty_json_bodies);
-      ("parses_string_shapes", `Quick, parses_string_shapes);
-      ("parses_integer_shapes", `Quick, parses_integer_shapes);
-      ("parses_long_shapes", `Quick, parses_long_shapes);
-      ("parses_float_shapes", `Quick, parses_float_shapes);
-      ("parses_double_shapes", `Quick, parses_double_shapes);
-      ("parses_boolean_shapes_true", `Quick, parses_boolean_shapes_true);
-      ("parses_boolean_false", `Quick, parses_boolean_false);
-      ("parses_blob_shapes", `Quick, parses_blob_shapes);
-      ("parses_timestamp_shapes", `Quick, parses_timestamp_shapes);
-      ("parses_iso8601_timestamps", `Quick, parses_iso8601_timestamps);
-      ("parses_httpdate_timestamps", `Quick, parses_httpdate_timestamps);
-      ("parses_list_shapes", `Quick, parses_list_shapes);
-      ("parses_list_of_map_shapes", `Quick, parses_list_of_map_shapes);
-      ("parses_list_of_list_shapes", `Quick, parses_list_of_list_shapes);
-      ("parses_list_of_structure_shapes", `Quick, parses_list_of_structure_shapes);
+        serializes_structure_which_have_no_members_request );
+      ( "serializes_recursive_structure_shapes",
+        `Quick,
+        serializes_recursive_structure_shapes_request );
+      ( "parses_operations_with_empty_json_bodies",
+        `Quick,
+        parses_operations_with_empty_json_bodies_response );
+      ("parses_string_shapes", `Quick, parses_string_shapes_response);
+      ("parses_integer_shapes", `Quick, parses_integer_shapes_response);
+      ("parses_long_shapes", `Quick, parses_long_shapes_response);
+      ("parses_float_shapes", `Quick, parses_float_shapes_response);
+      ("parses_double_shapes", `Quick, parses_double_shapes_response);
+      ("parses_boolean_shapes_true", `Quick, parses_boolean_shapes_true_response);
+      ("parses_boolean_false", `Quick, parses_boolean_false_response);
+      ("parses_blob_shapes", `Quick, parses_blob_shapes_response);
+      ("parses_timestamp_shapes", `Quick, parses_timestamp_shapes_response);
+      ("parses_iso8601_timestamps", `Quick, parses_iso8601_timestamps_response);
+      ("parses_httpdate_timestamps", `Quick, parses_httpdate_timestamps_response);
+      ("parses_list_shapes", `Quick, parses_list_shapes_response);
+      ("parses_list_of_map_shapes", `Quick, parses_list_of_map_shapes_response);
+      ("parses_list_of_list_shapes", `Quick, parses_list_of_list_shapes_response);
+      ("parses_list_of_structure_shapes", `Quick, parses_list_of_structure_shapes_response);
       ( "parses_list_of_recursive_structure_shapes",
         `Quick,
-        parses_list_of_recursive_structure_shapes );
-      ("parses_map_shapes", `Quick, parses_map_shapes);
-      ("parses_map_of_list_shapes", `Quick, parses_map_of_list_shapes);
-      ("parses_map_of_map_shapes", `Quick, parses_map_of_map_shapes);
-      ("parses_map_of_structure_shapes", `Quick, parses_map_of_structure_shapes);
-      ("parses_map_of_recursive_structure_shapes", `Quick, parses_map_of_recursive_structure_shapes);
-      ("parses_the_request_id_from_the_response", `Quick, parses_the_request_id_from_the_response);
+        parses_list_of_recursive_structure_shapes_response );
+      ("parses_map_shapes", `Quick, parses_map_shapes_response);
+      ("parses_map_of_list_shapes", `Quick, parses_map_of_list_shapes_response);
+      ("parses_map_of_map_shapes", `Quick, parses_map_of_map_shapes_response);
+      ("parses_map_of_structure_shapes", `Quick, parses_map_of_structure_shapes_response);
+      ( "parses_map_of_recursive_structure_shapes",
+        `Quick,
+        parses_map_of_recursive_structure_shapes_response );
+      ( "parses_the_request_id_from_the_response",
+        `Quick,
+        parses_the_request_id_from_the_response_response );
     ] )
 
-let aws_json11_structures_dont_serialize_null_values () =
+let aws_json11_structures_dont_serialize_null_values_request () =
   Eio.Switch.run ~name:"AwsJson11StructuresDontSerializeNullValues" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6121,13 +6315,13 @@ let aws_json11_structures_dont_serialize_null_values () =
       ()
   | Error error -> failwith (NullOperation.error_to_string error)
 
-let aws_json11_servers_dont_serialize_null_structure_values () =
-  Eio.Switch.run ~name:"AwsJson11ServersDontSerializeNullStructureValues" @@ fun sw ->
+let aws_json11_structures_dont_deserialize_null_values_response () =
+  Eio.Switch.run ~name:"AwsJson11StructuresDontDeserializeNullValues" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
   let config = Config.dummy in
   let ctx = Smaws_Lib.Context.make ~config ~http_type () in
-  Mock.mock_response ?body:(Some "{}") ~status:200
+  Mock.mock_response ?body:(Some "{\n    \"string\": null\n}") ~status:200
     ~headers:[ ("Content-Type", "application/x-amz-json-1.1") ]
     ();
   let response = NullOperation.request ctx { string_ = None } in
@@ -6145,13 +6339,13 @@ let null_operation_test_suite : unit Alcotest.test =
     [
       ( "AwsJson11StructuresDontSerializeNullValues",
         `Quick,
-        aws_json11_structures_dont_serialize_null_values );
-      ( "AwsJson11ServersDontSerializeNullStructureValues",
+        aws_json11_structures_dont_serialize_null_values_request );
+      ( "AwsJson11StructuresDontDeserializeNullValues",
         `Quick,
-        aws_json11_servers_dont_serialize_null_structure_values );
+        aws_json11_structures_dont_deserialize_null_values_response );
     ] )
 
-let can_call_operation_with_no_input_or_output () =
+let can_call_operation_with_no_input_or_output_request () =
   Eio.Switch.run ~name:"can_call_operation_with_no_input_or_output" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6193,7 +6387,7 @@ let can_call_operation_with_no_input_or_output () =
       ()
   | Error error -> failwith (OperationWithOptionalInputOutput.error_to_string error)
 
-let can_call_operation_with_optional_input () =
+let can_call_operation_with_optional_input_request () =
   Eio.Switch.run ~name:"can_call_operation_with_optional_input" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6240,11 +6434,13 @@ let operation_with_optional_input_output_test_suite : unit Alcotest.test =
     [
       ( "can_call_operation_with_no_input_or_output",
         `Quick,
-        can_call_operation_with_no_input_or_output );
-      ("can_call_operation_with_optional_input", `Quick, can_call_operation_with_optional_input);
+        can_call_operation_with_no_input_or_output_request );
+      ( "can_call_operation_with_optional_input",
+        `Quick,
+        can_call_operation_with_optional_input_request );
     ] )
 
-let put_and_get_inline_documents_input () =
+let put_and_get_inline_documents_input_request () =
   Eio.Switch.run ~name:"PutAndGetInlineDocumentsInput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6288,7 +6484,7 @@ let put_and_get_inline_documents_input () =
       ()
   | Error error -> failwith (PutAndGetInlineDocuments.error_to_string error)
 
-let put_and_get_inline_documents_input () =
+let put_and_get_inline_documents_input_response () =
   Eio.Switch.run ~name:"PutAndGetInlineDocumentsInput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6315,14 +6511,14 @@ let put_and_get_inline_documents_input () =
 let put_and_get_inline_documents_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#PutAndGetInlineDocuments",
     [
-      ("PutAndGetInlineDocumentsInput", `Quick, put_and_get_inline_documents_input);
-      ("PutAndGetInlineDocumentsInput", `Quick, put_and_get_inline_documents_input);
+      ("PutAndGetInlineDocumentsInput", `Quick, put_and_get_inline_documents_input_request);
+      ("PutAndGetInlineDocumentsInput", `Quick, put_and_get_inline_documents_input_response);
     ] )
 
 let put_with_content_encoding_test_suite : unit Alcotest.test =
   ("aws.protocoltests.json#PutWithContentEncoding", [])
 
-let aws_json11_supports_na_n_float_inputs () =
+let aws_json11_supports_na_n_float_inputs_request () =
   Eio.Switch.run ~name:"AwsJson11SupportsNaNFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6369,7 +6565,7 @@ let aws_json11_supports_na_n_float_inputs () =
       ()
   | Error error -> failwith (SimpleScalarProperties.error_to_string error)
 
-let aws_json11_supports_infinity_float_inputs () =
+let aws_json11_supports_infinity_float_inputs_request () =
   Eio.Switch.run ~name:"AwsJson11SupportsInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6417,7 +6613,7 @@ let aws_json11_supports_infinity_float_inputs () =
       ()
   | Error error -> failwith (SimpleScalarProperties.error_to_string error)
 
-let aws_json11_supports_negative_infinity_float_inputs () =
+let aws_json11_supports_negative_infinity_float_inputs_request () =
   Eio.Switch.run ~name:"AwsJson11SupportsNegativeInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6465,7 +6661,7 @@ let aws_json11_supports_negative_infinity_float_inputs () =
       ()
   | Error error -> failwith (SimpleScalarProperties.error_to_string error)
 
-let aws_json11_supports_na_n_float_inputs () =
+let aws_json11_supports_na_n_float_inputs_response () =
   Eio.Switch.run ~name:"AwsJson11SupportsNaNFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6488,7 +6684,7 @@ let aws_json11_supports_na_n_float_inputs () =
         "expected output" expected result
   | Error error -> failwith (SimpleScalarProperties.error_to_string error)
 
-let aws_json11_supports_infinity_float_inputs () =
+let aws_json11_supports_infinity_float_inputs_response () =
   Eio.Switch.run ~name:"AwsJson11SupportsInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6512,7 +6708,7 @@ let aws_json11_supports_infinity_float_inputs () =
         "expected output" expected result
   | Error error -> failwith (SimpleScalarProperties.error_to_string error)
 
-let aws_json11_supports_negative_infinity_float_inputs () =
+let aws_json11_supports_negative_infinity_float_inputs_response () =
   Eio.Switch.run ~name:"AwsJson11SupportsNegativeInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6539,19 +6735,23 @@ let aws_json11_supports_negative_infinity_float_inputs () =
 let simple_scalar_properties_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.json#SimpleScalarProperties",
     [
-      ("AwsJson11SupportsNaNFloatInputs", `Quick, aws_json11_supports_na_n_float_inputs);
-      ("AwsJson11SupportsInfinityFloatInputs", `Quick, aws_json11_supports_infinity_float_inputs);
+      ("AwsJson11SupportsNaNFloatInputs", `Quick, aws_json11_supports_na_n_float_inputs_request);
+      ( "AwsJson11SupportsInfinityFloatInputs",
+        `Quick,
+        aws_json11_supports_infinity_float_inputs_request );
       ( "AwsJson11SupportsNegativeInfinityFloatInputs",
         `Quick,
-        aws_json11_supports_negative_infinity_float_inputs );
-      ("AwsJson11SupportsNaNFloatInputs", `Quick, aws_json11_supports_na_n_float_inputs);
-      ("AwsJson11SupportsInfinityFloatInputs", `Quick, aws_json11_supports_infinity_float_inputs);
+        aws_json11_supports_negative_infinity_float_inputs_request );
+      ("AwsJson11SupportsNaNFloatInputs", `Quick, aws_json11_supports_na_n_float_inputs_response);
+      ( "AwsJson11SupportsInfinityFloatInputs",
+        `Quick,
+        aws_json11_supports_infinity_float_inputs_response );
       ( "AwsJson11SupportsNegativeInfinityFloatInputs",
         `Quick,
-        aws_json11_supports_negative_infinity_float_inputs );
+        aws_json11_supports_negative_infinity_float_inputs_response );
     ] )
 
-let aws_json11_sparse_maps_serialize_null_values () =
+let aws_json11_sparse_maps_serialize_null_values_request () =
   Eio.Switch.run ~name:"AwsJson11SparseMapsSerializeNullValues" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6601,7 +6801,7 @@ let aws_json11_sparse_maps_serialize_null_values () =
       ()
   | Error error -> failwith (SparseNullsOperation.error_to_string error)
 
-let aws_json11_sparse_lists_serialize_null () =
+let aws_json11_sparse_lists_serialize_null_request () =
   Eio.Switch.run ~name:"AwsJson11SparseListsSerializeNull" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6646,7 +6846,7 @@ let aws_json11_sparse_lists_serialize_null () =
       ()
   | Error error -> failwith (SparseNullsOperation.error_to_string error)
 
-let aws_json11_sparse_maps_deserialize_null_values () =
+let aws_json11_sparse_maps_deserialize_null_values_response () =
   Eio.Switch.run ~name:"AwsJson11SparseMapsDeserializeNullValues" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6674,7 +6874,7 @@ let aws_json11_sparse_maps_deserialize_null_values () =
         "expected output" expected result
   | Error error -> failwith (SparseNullsOperation.error_to_string error)
 
-let aws_json11_sparse_lists_deserialize_null () =
+let aws_json11_sparse_lists_deserialize_null_response () =
   Eio.Switch.run ~name:"AwsJson11SparseListsDeserializeNull" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -6707,12 +6907,14 @@ let sparse_nulls_operation_test_suite : unit Alcotest.test =
     [
       ( "AwsJson11SparseMapsSerializeNullValues",
         `Quick,
-        aws_json11_sparse_maps_serialize_null_values );
-      ("AwsJson11SparseListsSerializeNull", `Quick, aws_json11_sparse_lists_serialize_null);
+        aws_json11_sparse_maps_serialize_null_values_request );
+      ("AwsJson11SparseListsSerializeNull", `Quick, aws_json11_sparse_lists_serialize_null_request);
       ( "AwsJson11SparseMapsDeserializeNullValues",
         `Quick,
-        aws_json11_sparse_maps_deserialize_null_values );
-      ("AwsJson11SparseListsDeserializeNull", `Quick, aws_json11_sparse_lists_deserialize_null);
+        aws_json11_sparse_maps_deserialize_null_values_response );
+      ( "AwsJson11SparseListsDeserializeNull",
+        `Quick,
+        aws_json11_sparse_lists_deserialize_null_response );
     ] )
 
 let () =

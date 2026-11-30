@@ -706,12 +706,7 @@ let key_derivation_hash_algorithm_of_yojson (tree : t) path =
     : key_derivation_hash_algorithm)
 
 let diffie_hellman_derivation_data_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "SharedInformation" -> SharedInformation (shared_information_of_yojson value_ path)
    | _ as unknown ->
@@ -768,12 +763,7 @@ let import_as2805_key_cryptogram_of_yojson tree path =
     : import_as2805_key_cryptogram)
 
 let import_key_material_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "As2805KeyCryptogram" ->
        As2805KeyCryptogram (import_as2805_key_cryptogram_of_yojson value_ path)
@@ -1139,12 +1129,7 @@ let export_as2805_key_cryptogram_of_yojson tree path =
     : export_as2805_key_cryptogram)
 
 let export_key_material_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "As2805KeyCryptogram" ->
        As2805KeyCryptogram (export_as2805_key_cryptogram_of_yojson value_ path)

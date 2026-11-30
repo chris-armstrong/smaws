@@ -706,12 +706,7 @@ let renewal_term_configuration_of_yojson tree path =
     : renewal_term_configuration)
 
 let requested_term_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "variablePaymentTermConfiguration" ->
        VariablePaymentTermConfiguration (variable_payment_term_configuration_of_yojson value_ path)
@@ -1381,12 +1376,7 @@ let fixed_upfront_pricing_term_of_yojson tree path =
     : fixed_upfront_pricing_term)
 
 let accepted_term_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "variablePaymentTerm" -> VariablePaymentTerm (variable_payment_term_of_yojson value_ path)
    | "fixedUpfrontPricingTerm" ->

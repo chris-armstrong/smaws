@@ -56,12 +56,7 @@ let other_name_of_yojson tree path =
     : other_name)
 
 let general_name_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UniformResourceIdentifier" -> UniformResourceIdentifier (string__of_yojson value_ path)
    | "Rfc822Name" -> Rfc822Name (string__of_yojson value_ path)
@@ -178,12 +173,7 @@ let common_name_filter_of_yojson tree path =
     : common_name_filter)
 
 let subject_filter_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "CommonName" -> CommonName (common_name_filter_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "SubjectFilter" unknown)
@@ -199,12 +189,7 @@ let dns_name_filter_of_yojson tree path =
     : dns_name_filter)
 
 let subject_alternative_name_filter_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "DnsName" -> DnsName (dns_name_filter_of_yojson value_ path)
    | _ as unknown ->
@@ -220,12 +205,7 @@ let timestamp_range_of_yojson tree path =
     : timestamp_range)
 
 let x509_attribute_filter_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "NotBefore" -> NotBefore (timestamp_range_of_yojson value_ path)
    | "NotAfter" -> NotAfter (timestamp_range_of_yojson value_ path)
@@ -367,12 +347,7 @@ let public_certificate_authority_of_yojson tree path =
     : public_certificate_authority)
 
 let certificate_authority_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "PublicCertificateAuthority" ->
        PublicCertificateAuthority (public_certificate_authority_of_yojson value_ path)
@@ -483,12 +458,7 @@ let dns_prevalidation_options_of_yojson tree path =
     : dns_prevalidation_options)
 
 let prevalidation_options_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "DnsPrevalidation" -> DnsPrevalidation (dns_prevalidation_options_of_yojson value_ path)
    | _ as unknown ->
@@ -723,12 +693,7 @@ let acm_certificate_metadata_of_yojson tree path =
     : acm_certificate_metadata)
 
 let certificate_metadata_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "AcmCertificateMetadata" ->
        AcmCertificateMetadata (acm_certificate_metadata_of_yojson value_ path)
@@ -765,12 +730,7 @@ let search_certificates_response_of_yojson tree path =
     : search_certificates_response)
 
 let acm_certificate_metadata_filter_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "AcmeAccountId" -> AcmeAccountId (acme_account_id_of_yojson value_ path)
    | "AcmeEndpointArn" -> AcmeEndpointArn (arn_of_yojson value_ path)
@@ -789,12 +749,7 @@ let acm_certificate_metadata_filter_of_yojson (tree : t) path =
     : acm_certificate_metadata_filter)
 
 let certificate_filter_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "AcmCertificateMetadataFilter" ->
        AcmCertificateMetadataFilter (acm_certificate_metadata_filter_of_yojson value_ path)
@@ -804,12 +759,7 @@ let certificate_filter_of_yojson (tree : t) path =
     : certificate_filter)
 
 let rec certificate_filter_statement_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Filter" -> Filter (certificate_filter_of_yojson value_ path)
    | "Not" -> Not (certificate_filter_statement_of_yojson value_ path)
@@ -1129,12 +1079,7 @@ let dns_prevalidation_details_of_yojson tree path =
     : dns_prevalidation_details)
 
 let prevalidation_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "DnsPrevalidation" -> DnsPrevalidation (dns_prevalidation_details_of_yojson value_ path)
    | _ as unknown ->

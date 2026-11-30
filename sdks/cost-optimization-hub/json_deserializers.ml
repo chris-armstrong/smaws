@@ -1502,12 +1502,7 @@ let document_db_cluster_of_yojson tree path =
     : document_db_cluster)
 
 let resource_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "sageMakerEndpoint" -> SageMakerEndpoint (sage_maker_endpoint_of_yojson value_ path)
    | "workSpaces" -> WorkSpaces (work_spaces_of_yojson value_ path)
