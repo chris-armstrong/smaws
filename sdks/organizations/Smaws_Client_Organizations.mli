@@ -4607,7 +4607,7 @@ end
    delegated administrator.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateResponsibilityTransfer : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4657,6 +4657,10 @@ end
    account designates the other with specified responsibilities for their organization.\n\n\
   \ You can update the name assigned to a transfer.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

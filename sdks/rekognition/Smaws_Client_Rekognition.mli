@@ -6332,7 +6332,7 @@ end
    action.\n\
   \         "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStreamProcessor : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6377,6 +6377,10 @@ end
 [@@ocaml.doc
   " Allows you to update a stream processor. You can change some settings and regions of interest \
    and delete certain parameters. \n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

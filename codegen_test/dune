@@ -1,6 +1,6 @@
 (tests
  (package smaws-gen)
- (names parselib_tests trait_test)
+ (names parselib_tests trait_test endpoint_rules_test)
  (preprocess
   (pps ppx_deriving.show ppx_deriving.eq))
- (libraries alcotest smaws_parse codegen))
+ (libraries alcotest yojson str base ppxlib smaws_parse smithy_ast codegen))

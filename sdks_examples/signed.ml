@@ -20,7 +20,14 @@ let _ =
           let context = Context.make_with_eio_http ~sw ~config env in
           let service =
             Service.
-              { namespace = "sqs"; endpointPrefix = "sqs"; version = ""; protocol = AwsJson_1_0 }
+              {
+                namespace = "sqs";
+                endpointPrefix = "sqs";
+                version = "";
+                protocol = AwsJson_1_0;
+                endpoint_resolver = None;
+                query_compatible = false;
+              }
           in
           let uri = Service.makeUri ~config ~service in
           let headers =
@@ -31,7 +38,9 @@ let _ =
             ]
           in
           Fmt.pr "before signing@.";
-          let headers = Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body in
+          let headers =
+            Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body ()
+          in
           let body = `String body in
 
           let ( let* ) res map = Result.map map res in

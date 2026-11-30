@@ -83,14 +83,15 @@ module AddTags = struct
 
   let request context (request : add_tags_request) =
     let input = Json_serializers.add_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.AddTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.add_tags_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.AddTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.add_tags_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : add_tags_request) =
     let input = Json_serializers.add_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.AddTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.add_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.AddTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.add_tags_response_of_yojson ~error_deserializer
 end
 
 module CancelQuery = struct
@@ -148,14 +149,14 @@ module CancelQuery = struct
 
   let request context (request : cancel_query_request) =
     let input = Json_serializers.cancel_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.CancelQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.cancel_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CancelQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.cancel_query_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : cancel_query_request) =
     let input = Json_serializers.cancel_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.CancelQuery"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CancelQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_query_response_of_yojson ~error_deserializer
 end
 
@@ -224,13 +225,13 @@ module CreateChannel = struct
 
   let request context (request : create_channel_request) =
     let input = Json_serializers.create_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.CreateChannel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_channel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CreateChannel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_channel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_channel_request) =
     let input = Json_serializers.create_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.CreateChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_channel_response_of_yojson ~error_deserializer
 end
@@ -282,13 +283,14 @@ module CreateDashboard = struct
 
   let request context (request : create_dashboard_request) =
     let input = Json_serializers.create_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.CreateDashboard" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_dashboard_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CreateDashboard" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_dashboard_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_dashboard_request) =
     let input = Json_serializers.create_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.CreateDashboard" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dashboard_response_of_yojson
       ~error_deserializer
@@ -388,14 +390,14 @@ module CreateEventDataStore = struct
 
   let request context (request : create_event_data_store_request) =
     let input = Json_serializers.create_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.CreateEventDataStore"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CreateEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_data_store_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_event_data_store_request) =
     let input = Json_serializers.create_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.CreateEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_data_store_response_of_yojson
       ~error_deserializer
@@ -557,14 +559,14 @@ module CreateTrail = struct
 
   let request context (request : create_trail_request) =
     let input = Json_serializers.create_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.CreateTrail" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_trail_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CreateTrail" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_trail_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_trail_request) =
     let input = Json_serializers.create_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.CreateTrail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.CreateTrail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_trail_response_of_yojson ~error_deserializer
 end
 
@@ -597,13 +599,13 @@ module DeleteChannel = struct
 
   let request context (request : delete_channel_request) =
     let input = Json_serializers.delete_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DeleteChannel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_channel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteChannel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_channel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_channel_request) =
     let input = Json_serializers.delete_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeleteChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_channel_response_of_yojson ~error_deserializer
 end
@@ -632,13 +634,14 @@ module DeleteDashboard = struct
 
   let request context (request : delete_dashboard_request) =
     let input = Json_serializers.delete_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DeleteDashboard" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_dashboard_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteDashboard" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_dashboard_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_dashboard_request) =
     let input = Json_serializers.delete_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeleteDashboard" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_dashboard_response_of_yojson
       ~error_deserializer
@@ -722,14 +725,14 @@ module DeleteEventDataStore = struct
 
   let request context (request : delete_event_data_store_request) =
     let input = Json_serializers.delete_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DeleteEventDataStore"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_data_store_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_event_data_store_request) =
     let input = Json_serializers.delete_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeleteEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_data_store_response_of_yojson
       ~error_deserializer
@@ -777,14 +780,14 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DeleteResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
@@ -848,14 +851,14 @@ module DeleteTrail = struct
 
   let request context (request : delete_trail_request) =
     let input = Json_serializers.delete_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DeleteTrail" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_trail_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteTrail" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_trail_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_trail_request) =
     let input = Json_serializers.delete_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.DeleteTrail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DeleteTrail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_trail_response_of_yojson ~error_deserializer
 end
 
@@ -922,7 +925,7 @@ module DeregisterOrganizationDelegatedAdmin = struct
     let input =
       Json_serializers.deregister_organization_delegated_admin_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeregisterOrganizationDelegatedAdmin" ~service ~context
       ~input
       ~output_deserializer:
@@ -933,7 +936,7 @@ module DeregisterOrganizationDelegatedAdmin = struct
     let input =
       Json_serializers.deregister_organization_delegated_admin_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DeregisterOrganizationDelegatedAdmin" ~service ~context
       ~input
       ~output_deserializer:
@@ -990,13 +993,13 @@ module DescribeQuery = struct
 
   let request context (request : describe_query_request) =
     let input = Json_serializers.describe_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DescribeQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DescribeQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_query_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_query_request) =
     let input = Json_serializers.describe_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DescribeQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_query_response_of_yojson ~error_deserializer
 end
@@ -1035,13 +1038,13 @@ module DescribeTrails = struct
 
   let request context (request : describe_trails_request) =
     let input = Json_serializers.describe_trails_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DescribeTrails" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_trails_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DescribeTrails" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_trails_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_trails_request) =
     let input = Json_serializers.describe_trails_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DescribeTrails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_trails_response_of_yojson ~error_deserializer
 end
@@ -1124,13 +1127,14 @@ module DisableFederation = struct
 
   let request context (request : disable_federation_request) =
     let input = Json_serializers.disable_federation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.DisableFederation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.disable_federation_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.DisableFederation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.disable_federation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disable_federation_request) =
     let input = Json_serializers.disable_federation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.DisableFederation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disable_federation_response_of_yojson
       ~error_deserializer
@@ -1219,13 +1223,14 @@ module EnableFederation = struct
 
   let request context (request : enable_federation_request) =
     let input = Json_serializers.enable_federation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.EnableFederation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.enable_federation_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.EnableFederation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.enable_federation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : enable_federation_request) =
     let input = Json_serializers.enable_federation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.EnableFederation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.enable_federation_response_of_yojson
       ~error_deserializer
@@ -1280,13 +1285,13 @@ module GenerateQuery = struct
 
   let request context (request : generate_query_request) =
     let input = Json_serializers.generate_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GenerateQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.generate_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GenerateQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.generate_query_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : generate_query_request) =
     let input = Json_serializers.generate_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GenerateQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.generate_query_response_of_yojson ~error_deserializer
 end
@@ -1320,14 +1325,14 @@ module GetChannel = struct
 
   let request context (request : get_channel_request) =
     let input = Json_serializers.get_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetChannel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_channel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetChannel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_channel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_channel_request) =
     let input = Json_serializers.get_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.GetChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_channel_response_of_yojson ~error_deserializer
 end
 
@@ -1352,14 +1357,14 @@ module GetDashboard = struct
 
   let request context (request : get_dashboard_request) =
     let input = Json_serializers.get_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetDashboard" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_dashboard_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetDashboard" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dashboard_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_dashboard_request) =
     let input = Json_serializers.get_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.GetDashboard"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetDashboard" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_dashboard_response_of_yojson ~error_deserializer
 end
 
@@ -1429,14 +1434,14 @@ module GetEventConfiguration = struct
 
   let request context (request : get_event_configuration_request) =
     let input = Json_serializers.get_event_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetEventConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetEventConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_event_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_event_configuration_request) =
     let input = Json_serializers.get_event_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetEventConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_event_configuration_response_of_yojson
       ~error_deserializer
@@ -1482,14 +1487,14 @@ module GetEventDataStore = struct
 
   let request context (request : get_event_data_store_request) =
     let input = Json_serializers.get_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetEventDataStore" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_event_data_store_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_event_data_store_request) =
     let input = Json_serializers.get_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_event_data_store_response_of_yojson
       ~error_deserializer
@@ -1532,13 +1537,14 @@ module GetEventSelectors = struct
 
   let request context (request : get_event_selectors_request) =
     let input = Json_serializers.get_event_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetEventSelectors" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_event_selectors_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetEventSelectors" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_event_selectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_event_selectors_request) =
     let input = Json_serializers.get_event_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetEventSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_event_selectors_response_of_yojson
       ~error_deserializer
@@ -1573,15 +1579,15 @@ module GetImport = struct
 
   let request context (request : get_import_request) =
     let input = Json_serializers.get_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetImport" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_import_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetImport" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_import_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_import_request) =
     let input = Json_serializers.get_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.GetImport"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_import_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetImport" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_import_response_of_yojson ~error_deserializer
 end
 
 module GetInsightSelectors = struct
@@ -1637,14 +1643,14 @@ module GetInsightSelectors = struct
 
   let request context (request : get_insight_selectors_request) =
     let input = Json_serializers.get_insight_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetInsightSelectors"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetInsightSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_insight_selectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_insight_selectors_request) =
     let input = Json_serializers.get_insight_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetInsightSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_insight_selectors_response_of_yojson
       ~error_deserializer
@@ -1712,13 +1718,14 @@ module GetQueryResults = struct
 
   let request context (request : get_query_results_request) =
     let input = Json_serializers.get_query_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetQueryResults" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_query_results_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetQueryResults" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_query_results_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_query_results_request) =
     let input = Json_serializers.get_query_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetQueryResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_query_results_response_of_yojson
       ~error_deserializer
@@ -1763,13 +1770,14 @@ module GetResourcePolicy = struct
 
   let request context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
@@ -1807,15 +1815,15 @@ module GetTrail = struct
 
   let request context (request : get_trail_request) =
     let input = Json_serializers.get_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetTrail" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_trail_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetTrail" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_trail_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_trail_request) =
     let input = Json_serializers.get_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.GetTrail"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_trail_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetTrail" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_trail_response_of_yojson ~error_deserializer
 end
 
 module GetTrailStatus = struct
@@ -1850,13 +1858,14 @@ module GetTrailStatus = struct
 
   let request context (request : get_trail_status_request) =
     let input = Json_serializers.get_trail_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.GetTrailStatus" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_trail_status_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.GetTrailStatus" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_trail_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_trail_status_request) =
     let input = Json_serializers.get_trail_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.GetTrailStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_trail_status_response_of_yojson
       ~error_deserializer
@@ -1887,14 +1896,14 @@ module ListChannels = struct
 
   let request context (request : list_channels_request) =
     let input = Json_serializers.list_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListChannels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_channels_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListChannels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_channels_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_channels_request) =
     let input = Json_serializers.list_channels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.ListChannels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListChannels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_channels_response_of_yojson ~error_deserializer
 end
 
@@ -1915,13 +1924,13 @@ module ListDashboards = struct
 
   let request context (request : list_dashboards_request) =
     let input = Json_serializers.list_dashboards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListDashboards" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_dashboards_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListDashboards" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_dashboards_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_dashboards_request) =
     let input = Json_serializers.list_dashboards_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListDashboards" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_dashboards_response_of_yojson ~error_deserializer
 end
@@ -1960,14 +1969,14 @@ module ListEventDataStores = struct
 
   let request context (request : list_event_data_stores_request) =
     let input = Json_serializers.list_event_data_stores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListEventDataStores"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListEventDataStores" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_event_data_stores_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_event_data_stores_request) =
     let input = Json_serializers.list_event_data_stores_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListEventDataStores" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_event_data_stores_response_of_yojson
       ~error_deserializer
@@ -2002,14 +2011,14 @@ module ListImportFailures = struct
 
   let request context (request : list_import_failures_request) =
     let input = Json_serializers.list_import_failures_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListImportFailures"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListImportFailures" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_import_failures_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_import_failures_request) =
     let input = Json_serializers.list_import_failures_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListImportFailures" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_import_failures_response_of_yojson
       ~error_deserializer
@@ -2049,14 +2058,14 @@ module ListImports = struct
 
   let request context (request : list_imports_request) =
     let input = Json_serializers.list_imports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListImports" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_imports_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListImports" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_imports_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_imports_request) =
     let input = Json_serializers.list_imports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.ListImports"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListImports" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_imports_response_of_yojson ~error_deserializer
 end
 
@@ -2085,13 +2094,14 @@ module ListInsightsData = struct
 
   let request context (request : list_insights_data_request) =
     let input = Json_serializers.list_insights_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListInsightsData" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_insights_data_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListInsightsData" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_insights_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_insights_data_request) =
     let input = Json_serializers.list_insights_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListInsightsData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_insights_data_response_of_yojson
       ~error_deserializer
@@ -2126,14 +2136,14 @@ module ListInsightsMetricData = struct
 
   let request context (request : list_insights_metric_data_request) =
     let input = Json_serializers.list_insights_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListInsightsMetricData"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListInsightsMetricData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_insights_metric_data_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_insights_metric_data_request) =
     let input = Json_serializers.list_insights_metric_data_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListInsightsMetricData" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_insights_metric_data_response_of_yojson
       ~error_deserializer
@@ -2167,13 +2177,14 @@ module ListPublicKeys = struct
 
   let request context (request : list_public_keys_request) =
     let input = Json_serializers.list_public_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListPublicKeys" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_public_keys_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListPublicKeys" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_public_keys_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_public_keys_request) =
     let input = Json_serializers.list_public_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.ListPublicKeys" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_public_keys_response_of_yojson
       ~error_deserializer
@@ -2240,14 +2251,14 @@ module ListQueries = struct
 
   let request context (request : list_queries_request) =
     let input = Json_serializers.list_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListQueries" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_queries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListQueries" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_queries_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_queries_request) =
     let input = Json_serializers.list_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.ListQueries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListQueries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_queries_response_of_yojson ~error_deserializer
 end
 
@@ -2316,15 +2327,15 @@ module ListTags = struct
 
   let request context (request : list_tags_request) =
     let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_tags_request) =
     let input = Json_serializers.list_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.ListTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tags_response_of_yojson ~error_deserializer
 end
 
 module ListTrails = struct
@@ -2348,14 +2359,14 @@ module ListTrails = struct
 
   let request context (request : list_trails_request) =
     let input = Json_serializers.list_trails_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.ListTrails" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_trails_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListTrails" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_trails_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_trails_request) =
     let input = Json_serializers.list_trails_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.ListTrails"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.ListTrails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_trails_response_of_yojson ~error_deserializer
 end
 
@@ -2401,14 +2412,14 @@ module LookupEvents = struct
 
   let request context (request : lookup_events_request) =
     let input = Json_serializers.lookup_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.LookupEvents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.lookup_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.LookupEvents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.lookup_events_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : lookup_events_request) =
     let input = Json_serializers.lookup_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.LookupEvents"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.LookupEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.lookup_events_response_of_yojson ~error_deserializer
 end
 
@@ -2509,14 +2520,14 @@ module PutEventConfiguration = struct
 
   let request context (request : put_event_configuration_request) =
     let input = Json_serializers.put_event_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.PutEventConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.PutEventConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_event_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_event_configuration_request) =
     let input = Json_serializers.put_event_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.PutEventConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_event_configuration_response_of_yojson
       ~error_deserializer
@@ -2584,13 +2595,14 @@ module PutEventSelectors = struct
 
   let request context (request : put_event_selectors_request) =
     let input = Json_serializers.put_event_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.PutEventSelectors" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_event_selectors_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.PutEventSelectors" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_event_selectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_event_selectors_request) =
     let input = Json_serializers.put_event_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.PutEventSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_event_selectors_response_of_yojson
       ~error_deserializer
@@ -2675,14 +2687,14 @@ module PutInsightSelectors = struct
 
   let request context (request : put_insight_selectors_request) =
     let input = Json_serializers.put_insight_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.PutInsightSelectors"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.PutInsightSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_insight_selectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_insight_selectors_request) =
     let input = Json_serializers.put_insight_selectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.PutInsightSelectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_insight_selectors_response_of_yojson
       ~error_deserializer
@@ -2730,13 +2742,14 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.PutResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.PutResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
@@ -2818,7 +2831,7 @@ module RegisterOrganizationDelegatedAdmin = struct
 
   let request context (request : register_organization_delegated_admin_request) =
     let input = Json_serializers.register_organization_delegated_admin_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.RegisterOrganizationDelegatedAdmin" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.register_organization_delegated_admin_response_of_yojson
@@ -2826,7 +2839,7 @@ module RegisterOrganizationDelegatedAdmin = struct
 
   let request_with_metadata context (request : register_organization_delegated_admin_request) =
     let input = Json_serializers.register_organization_delegated_admin_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.RegisterOrganizationDelegatedAdmin" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.register_organization_delegated_admin_response_of_yojson
@@ -2911,14 +2924,14 @@ module RemoveTags = struct
 
   let request context (request : remove_tags_request) =
     let input = Json_serializers.remove_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.RemoveTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.remove_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.RemoveTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.remove_tags_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : remove_tags_request) =
     let input = Json_serializers.remove_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.RemoveTags"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.RemoveTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_tags_response_of_yojson ~error_deserializer
 end
 
@@ -2997,14 +3010,14 @@ module RestoreEventDataStore = struct
 
   let request context (request : restore_event_data_store_request) =
     let input = Json_serializers.restore_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.RestoreEventDataStore"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.RestoreEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_event_data_store_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_event_data_store_request) =
     let input = Json_serializers.restore_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.RestoreEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_event_data_store_response_of_yojson
       ~error_deserializer
@@ -3035,14 +3048,14 @@ module SearchSampleQueries = struct
 
   let request context (request : search_sample_queries_request) =
     let input = Json_serializers.search_sample_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.SearchSampleQueries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.SearchSampleQueries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_sample_queries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_sample_queries_request) =
     let input = Json_serializers.search_sample_queries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.SearchSampleQueries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_sample_queries_response_of_yojson
       ~error_deserializer
@@ -3083,14 +3096,14 @@ module StartDashboardRefresh = struct
 
   let request context (request : start_dashboard_refresh_request) =
     let input = Json_serializers.start_dashboard_refresh_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StartDashboardRefresh"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartDashboardRefresh" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_dashboard_refresh_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_dashboard_refresh_request) =
     let input = Json_serializers.start_dashboard_refresh_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.StartDashboardRefresh" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_dashboard_refresh_response_of_yojson
       ~error_deserializer
@@ -3160,14 +3173,14 @@ module StartEventDataStoreIngestion = struct
 
   let request context (request : start_event_data_store_ingestion_request) =
     let input = Json_serializers.start_event_data_store_ingestion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.StartEventDataStoreIngestion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_event_data_store_ingestion_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_event_data_store_ingestion_request) =
     let input = Json_serializers.start_event_data_store_ingestion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.StartEventDataStoreIngestion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_event_data_store_ingestion_response_of_yojson
       ~error_deserializer
@@ -3241,14 +3254,14 @@ module StartImport = struct
 
   let request context (request : start_import_request) =
     let input = Json_serializers.start_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StartImport" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_import_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartImport" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_import_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_import_request) =
     let input = Json_serializers.start_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.StartImport"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartImport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_import_response_of_yojson ~error_deserializer
 end
 
@@ -3310,14 +3323,14 @@ module StartLogging = struct
 
   let request context (request : start_logging_request) =
     let input = Json_serializers.start_logging_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StartLogging" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_logging_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartLogging" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_logging_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_logging_request) =
     let input = Json_serializers.start_logging_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.StartLogging"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartLogging" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_logging_response_of_yojson ~error_deserializer
 end
 
@@ -3396,14 +3409,14 @@ module StartQuery = struct
 
   let request context (request : start_query_request) =
     let input = Json_serializers.start_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StartQuery" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_query_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartQuery" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_query_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_query_request) =
     let input = Json_serializers.start_query_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.StartQuery"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StartQuery" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_query_response_of_yojson ~error_deserializer
 end
 
@@ -3471,14 +3484,14 @@ module StopEventDataStoreIngestion = struct
 
   let request context (request : stop_event_data_store_ingestion_request) =
     let input = Json_serializers.stop_event_data_store_ingestion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.StopEventDataStoreIngestion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_event_data_store_ingestion_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_event_data_store_ingestion_request) =
     let input = Json_serializers.stop_event_data_store_ingestion_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.StopEventDataStoreIngestion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_event_data_store_ingestion_response_of_yojson
       ~error_deserializer
@@ -3513,14 +3526,14 @@ module StopImport = struct
 
   let request context (request : stop_import_request) =
     let input = Json_serializers.stop_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StopImport" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_import_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StopImport" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_import_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_import_request) =
     let input = Json_serializers.stop_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.StopImport"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StopImport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_import_response_of_yojson ~error_deserializer
 end
 
@@ -3582,14 +3595,14 @@ module StopLogging = struct
 
   let request context (request : stop_logging_request) =
     let input = Json_serializers.stop_logging_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.StopLogging" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_logging_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StopLogging" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_logging_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_logging_request) =
     let input = Json_serializers.stop_logging_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.StopLogging"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.StopLogging" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_logging_response_of_yojson ~error_deserializer
 end
 
@@ -3650,13 +3663,13 @@ module UpdateChannel = struct
 
   let request context (request : update_channel_request) =
     let input = Json_serializers.update_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.UpdateChannel" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_channel_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.UpdateChannel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_channel_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_channel_request) =
     let input = Json_serializers.update_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.UpdateChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_channel_response_of_yojson ~error_deserializer
 end
@@ -3708,13 +3721,14 @@ module UpdateDashboard = struct
 
   let request context (request : update_dashboard_request) =
     let input = Json_serializers.update_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.UpdateDashboard" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_dashboard_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.UpdateDashboard" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_dashboard_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_dashboard_request) =
     let input = Json_serializers.update_dashboard_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.UpdateDashboard" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_dashboard_response_of_yojson
       ~error_deserializer
@@ -3830,14 +3844,14 @@ module UpdateEventDataStore = struct
 
   let request context (request : update_event_data_store_request) =
     let input = Json_serializers.update_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.UpdateEventDataStore"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.UpdateEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_event_data_store_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_event_data_store_request) =
     let input = Json_serializers.update_event_data_store_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"CloudTrail_20131101.UpdateEventDataStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_event_data_store_response_of_yojson
       ~error_deserializer
@@ -3997,13 +4011,13 @@ module UpdateTrail = struct
 
   let request context (request : update_trail_request) =
     let input = Json_serializers.update_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"CloudTrail_20131101.UpdateTrail" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_trail_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.UpdateTrail" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_trail_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_trail_request) =
     let input = Json_serializers.update_trail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"CloudTrail_20131101.UpdateTrail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"CloudTrail_20131101.UpdateTrail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_trail_response_of_yojson ~error_deserializer
 end

@@ -4755,7 +4755,7 @@ end
    and the frequency (in hours) of snapshots.\n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVTLDeviceType : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4787,6 +4787,10 @@ end
    select a medium changer type for the tape gateway. This operation enables you to select a \
    different type of medium changer after a tape gateway is activated. This operation is only \
    supported in the tape gateway type.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

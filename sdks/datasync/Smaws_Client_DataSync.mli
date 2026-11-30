@@ -2662,7 +2662,7 @@ end
   "Updates the configuration of a {i task}, which defines where and how DataSync transfers your \
    data.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTaskExecution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2699,6 +2699,10 @@ end
   \  , which throttles bandwidth for a running or queued task execution.\n\
   \  \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

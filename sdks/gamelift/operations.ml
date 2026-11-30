@@ -29,14 +29,15 @@ module AcceptMatch = struct
 
   let request context (request : accept_match_input) =
     let input = Json_serializers.accept_match_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.AcceptMatch" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.accept_match_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.AcceptMatch"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.accept_match_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : accept_match_input) =
     let input = Json_serializers.accept_match_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.AcceptMatch" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.accept_match_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.AcceptMatch" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.accept_match_output_of_yojson ~error_deserializer
 end
 
 module ClaimGameServer = struct
@@ -72,14 +73,14 @@ module ClaimGameServer = struct
 
   let request context (request : claim_game_server_input) =
     let input = Json_serializers.claim_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ClaimGameServer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.claim_game_server_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ClaimGameServer"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.claim_game_server_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : claim_game_server_input) =
     let input = Json_serializers.claim_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ClaimGameServer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ClaimGameServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.claim_game_server_output_of_yojson ~error_deserializer
 end
 
@@ -116,14 +117,15 @@ module CreateAlias = struct
 
   let request context (request : create_alias_input) =
     let input = Json_serializers.create_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateAlias"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.create_alias_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : create_alias_input) =
     let input = Json_serializers.create_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateAlias" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_alias_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_alias_output_of_yojson ~error_deserializer
 end
 
 module CreateBuild = struct
@@ -156,14 +158,15 @@ module CreateBuild = struct
 
   let request context (request : create_build_input) =
     let input = Json_serializers.create_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateBuild" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_build_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateBuild"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.create_build_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : create_build_input) =
     let input = Json_serializers.create_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateBuild" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_build_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateBuild" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_build_output_of_yojson ~error_deserializer
 end
 
 module CreateContainerFleet = struct
@@ -203,15 +206,15 @@ module CreateContainerFleet = struct
 
   let request context (request : create_container_fleet_input) =
     let input = Json_serializers.create_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateContainerFleet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_container_fleet_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_container_fleet_input) =
     let input = Json_serializers.create_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateContainerFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_container_fleet_output_of_yojson
       ~error_deserializer
 end
@@ -253,14 +256,14 @@ module CreateContainerGroupDefinition = struct
 
   let request context (request : create_container_group_definition_input) =
     let input = Json_serializers.create_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateContainerGroupDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_container_group_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_container_group_definition_input) =
     let input = Json_serializers.create_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.CreateContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_container_group_definition_output_of_yojson
       ~error_deserializer
@@ -309,14 +312,15 @@ module CreateFleet = struct
 
   let request context (request : create_fleet_input) =
     let input = Json_serializers.create_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateFleet" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateFleet"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : create_fleet_input) =
     let input = Json_serializers.create_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateFleet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateFleet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_fleet_output_of_yojson ~error_deserializer
 end
 
 module CreateFleetLocations = struct
@@ -363,15 +367,15 @@ module CreateFleetLocations = struct
 
   let request context (request : create_fleet_locations_input) =
     let input = Json_serializers.create_fleet_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateFleetLocations" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateFleetLocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_fleet_locations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_fleet_locations_input) =
     let input = Json_serializers.create_fleet_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateFleetLocations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateFleetLocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_fleet_locations_output_of_yojson
       ~error_deserializer
 end
@@ -406,15 +410,15 @@ module CreateGameServerGroup = struct
 
   let request context (request : create_game_server_group_input) =
     let input = Json_serializers.create_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_game_server_group_input) =
     let input = Json_serializers.create_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -474,14 +478,15 @@ module CreateGameSession = struct
 
   let request context (request : create_game_session_input) =
     let input = Json_serializers.create_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateGameSession" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_game_session_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateGameSession"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_game_session_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_game_session_input) =
     let input = Json_serializers.create_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateGameSession"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateGameSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_game_session_output_of_yojson
       ~error_deserializer
 end
@@ -519,15 +524,15 @@ module CreateGameSessionQueue = struct
 
   let request context (request : create_game_session_queue_input) =
     let input = Json_serializers.create_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateGameSessionQueue" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_game_session_queue_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_game_session_queue_input) =
     let input = Json_serializers.create_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateGameSessionQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_game_session_queue_output_of_yojson
       ~error_deserializer
 end
@@ -565,15 +570,15 @@ module CreateLocation = struct
 
   let request context (request : create_location_input) =
     let input = Json_serializers.create_location_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateLocation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_location_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateLocation"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_location_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_location_input) =
     let input = Json_serializers.create_location_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateLocation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_location_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateLocation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_location_output_of_yojson ~error_deserializer
 end
 
 module CreateMatchmakingConfiguration = struct
@@ -610,14 +615,14 @@ module CreateMatchmakingConfiguration = struct
 
   let request context (request : create_matchmaking_configuration_input) =
     let input = Json_serializers.create_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateMatchmakingConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_matchmaking_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_matchmaking_configuration_input) =
     let input = Json_serializers.create_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.CreateMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_matchmaking_configuration_output_of_yojson
       ~error_deserializer
@@ -654,14 +659,14 @@ module CreateMatchmakingRuleSet = struct
 
   let request context (request : create_matchmaking_rule_set_input) =
     let input = Json_serializers.create_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateMatchmakingRuleSet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_matchmaking_rule_set_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_matchmaking_rule_set_input) =
     let input = Json_serializers.create_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.CreateMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_matchmaking_rule_set_output_of_yojson
       ~error_deserializer
@@ -708,14 +713,15 @@ module CreatePlayerSession = struct
 
   let request context (request : create_player_session_input) =
     let input = Json_serializers.create_player_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreatePlayerSession" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_player_session_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreatePlayerSession" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_player_session_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_player_session_input) =
     let input = Json_serializers.create_player_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreatePlayerSession"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreatePlayerSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_player_session_output_of_yojson
       ~error_deserializer
 end
@@ -761,15 +767,15 @@ module CreatePlayerSessions = struct
 
   let request context (request : create_player_sessions_input) =
     let input = Json_serializers.create_player_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreatePlayerSessions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreatePlayerSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_player_sessions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_player_sessions_input) =
     let input = Json_serializers.create_player_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreatePlayerSessions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreatePlayerSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_player_sessions_output_of_yojson
       ~error_deserializer
 end
@@ -804,14 +810,15 @@ module CreateScript = struct
 
   let request context (request : create_script_input) =
     let input = Json_serializers.create_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateScript" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.CreateScript"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_script_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_script_input) =
     let input = Json_serializers.create_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.CreateScript" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_script_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateScript" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_script_output_of_yojson ~error_deserializer
 end
 
 module CreateVpcPeeringAuthorization = struct
@@ -841,14 +848,14 @@ module CreateVpcPeeringAuthorization = struct
 
   let request context (request : create_vpc_peering_authorization_input) =
     let input = Json_serializers.create_vpc_peering_authorization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateVpcPeeringAuthorization"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateVpcPeeringAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_vpc_peering_authorization_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_vpc_peering_authorization_input) =
     let input = Json_serializers.create_vpc_peering_authorization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.CreateVpcPeeringAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_vpc_peering_authorization_output_of_yojson
       ~error_deserializer
@@ -881,14 +888,14 @@ module CreateVpcPeeringConnection = struct
 
   let request context (request : create_vpc_peering_connection_input) =
     let input = Json_serializers.create_vpc_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.CreateVpcPeeringConnection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.CreateVpcPeeringConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_vpc_peering_connection_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_vpc_peering_connection_input) =
     let input = Json_serializers.create_vpc_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.CreateVpcPeeringConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_vpc_peering_connection_output_of_yojson
       ~error_deserializer
@@ -924,14 +931,16 @@ module DeleteAlias = struct
 
   let request context (request : delete_alias_input) =
     let input = Json_serializers.delete_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteAlias" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeleteAlias"
+      ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_alias_input) =
     let input = Json_serializers.delete_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteAlias" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteAlias" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
 
@@ -965,14 +974,16 @@ module DeleteBuild = struct
 
   let request context (request : delete_build_input) =
     let input = Json_serializers.delete_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteBuild" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeleteBuild"
+      ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_build_input) =
     let input = Json_serializers.delete_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteBuild" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteBuild" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
 
@@ -1010,15 +1021,15 @@ module DeleteContainerFleet = struct
 
   let request context (request : delete_container_fleet_input) =
     let input = Json_serializers.delete_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteContainerFleet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_fleet_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_container_fleet_input) =
     let input = Json_serializers.delete_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteContainerFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_fleet_output_of_yojson
       ~error_deserializer
 end
@@ -1057,14 +1068,14 @@ module DeleteContainerGroupDefinition = struct
 
   let request context (request : delete_container_group_definition_input) =
     let input = Json_serializers.delete_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteContainerGroupDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_group_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_container_group_definition_input) =
     let input = Json_serializers.delete_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DeleteContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_group_definition_output_of_yojson
       ~error_deserializer
@@ -1104,14 +1115,16 @@ module DeleteFleet = struct
 
   let request context (request : delete_fleet_input) =
     let input = Json_serializers.delete_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteFleet" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeleteFleet"
+      ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_fleet_input) =
     let input = Json_serializers.delete_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteFleet" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteFleet" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
 
@@ -1146,15 +1159,15 @@ module DeleteFleetLocations = struct
 
   let request context (request : delete_fleet_locations_input) =
     let input = Json_serializers.delete_fleet_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteFleetLocations" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteFleetLocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_fleet_locations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_fleet_locations_input) =
     let input = Json_serializers.delete_fleet_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteFleetLocations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteFleetLocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_fleet_locations_output_of_yojson
       ~error_deserializer
 end
@@ -1186,15 +1199,15 @@ module DeleteGameServerGroup = struct
 
   let request context (request : delete_game_server_group_input) =
     let input = Json_serializers.delete_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_game_server_group_input) =
     let input = Json_serializers.delete_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -1229,15 +1242,15 @@ module DeleteGameSessionQueue = struct
 
   let request context (request : delete_game_session_queue_input) =
     let input = Json_serializers.delete_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteGameSessionQueue" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_game_session_queue_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_game_session_queue_input) =
     let input = Json_serializers.delete_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteGameSessionQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_game_session_queue_output_of_yojson
       ~error_deserializer
 end
@@ -1269,15 +1282,15 @@ module DeleteLocation = struct
 
   let request context (request : delete_location_input) =
     let input = Json_serializers.delete_location_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteLocation" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_location_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeleteLocation"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_location_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_location_input) =
     let input = Json_serializers.delete_location_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteLocation" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_location_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteLocation" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_location_output_of_yojson ~error_deserializer
 end
 
 module DeleteMatchmakingConfiguration = struct
@@ -1311,14 +1324,14 @@ module DeleteMatchmakingConfiguration = struct
 
   let request context (request : delete_matchmaking_configuration_input) =
     let input = Json_serializers.delete_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteMatchmakingConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_matchmaking_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_matchmaking_configuration_input) =
     let input = Json_serializers.delete_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DeleteMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_matchmaking_configuration_output_of_yojson
       ~error_deserializer
@@ -1355,14 +1368,14 @@ module DeleteMatchmakingRuleSet = struct
 
   let request context (request : delete_matchmaking_rule_set_input) =
     let input = Json_serializers.delete_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteMatchmakingRuleSet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_matchmaking_rule_set_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_matchmaking_rule_set_input) =
     let input = Json_serializers.delete_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DeleteMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_matchmaking_rule_set_output_of_yojson
       ~error_deserializer
@@ -1399,14 +1412,15 @@ module DeleteScalingPolicy = struct
 
   let request context (request : delete_scaling_policy_input) =
     let input = Json_serializers.delete_scaling_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteScalingPolicy" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteScalingPolicy" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_scaling_policy_input) =
     let input = Json_serializers.delete_scaling_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteScalingPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteScalingPolicy" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -1441,14 +1455,16 @@ module DeleteScript = struct
 
   let request context (request : delete_script_input) =
     let input = Json_serializers.delete_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteScript" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeleteScript"
+      ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_script_input) =
     let input = Json_serializers.delete_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeleteScript" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteScript" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
 
@@ -1479,14 +1495,14 @@ module DeleteVpcPeeringAuthorization = struct
 
   let request context (request : delete_vpc_peering_authorization_input) =
     let input = Json_serializers.delete_vpc_peering_authorization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteVpcPeeringAuthorization"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteVpcPeeringAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_vpc_peering_authorization_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_vpc_peering_authorization_input) =
     let input = Json_serializers.delete_vpc_peering_authorization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DeleteVpcPeeringAuthorization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_vpc_peering_authorization_output_of_yojson
       ~error_deserializer
@@ -1519,14 +1535,14 @@ module DeleteVpcPeeringConnection = struct
 
   let request context (request : delete_vpc_peering_connection_input) =
     let input = Json_serializers.delete_vpc_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeleteVpcPeeringConnection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeleteVpcPeeringConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_vpc_peering_connection_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_vpc_peering_connection_input) =
     let input = Json_serializers.delete_vpc_peering_connection_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DeleteVpcPeeringConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_vpc_peering_connection_output_of_yojson
       ~error_deserializer
@@ -1559,14 +1575,15 @@ module DeregisterCompute = struct
 
   let request context (request : deregister_compute_input) =
     let input = Json_serializers.deregister_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeregisterCompute" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.deregister_compute_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DeregisterCompute"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.deregister_compute_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_compute_input) =
     let input = Json_serializers.deregister_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeregisterCompute"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeregisterCompute" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_compute_output_of_yojson
       ~error_deserializer
 end
@@ -1598,14 +1615,15 @@ module DeregisterGameServer = struct
 
   let request context (request : deregister_game_server_input) =
     let input = Json_serializers.deregister_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DeregisterGameServer" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DeregisterGameServer" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_game_server_input) =
     let input = Json_serializers.deregister_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DeregisterGameServer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DeregisterGameServer" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -1637,15 +1655,15 @@ module DescribeAlias = struct
 
   let request context (request : describe_alias_input) =
     let input = Json_serializers.describe_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeAlias" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_alias_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DescribeAlias"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_alias_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_alias_input) =
     let input = Json_serializers.describe_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeAlias" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_alias_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_alias_output_of_yojson ~error_deserializer
 end
 
 module DescribeBuild = struct
@@ -1675,15 +1693,15 @@ module DescribeBuild = struct
 
   let request context (request : describe_build_input) =
     let input = Json_serializers.describe_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeBuild" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_build_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DescribeBuild"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_build_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_build_input) =
     let input = Json_serializers.describe_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeBuild" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_build_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeBuild" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_build_output_of_yojson ~error_deserializer
 end
 
 module DescribeCompute = struct
@@ -1717,14 +1735,14 @@ module DescribeCompute = struct
 
   let request context (request : describe_compute_input) =
     let input = Json_serializers.describe_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeCompute" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_compute_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DescribeCompute"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_compute_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_compute_input) =
     let input = Json_serializers.describe_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeCompute"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeCompute" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_compute_output_of_yojson ~error_deserializer
 end
 
@@ -1759,15 +1777,15 @@ module DescribeContainerFleet = struct
 
   let request context (request : describe_container_fleet_input) =
     let input = Json_serializers.describe_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeContainerFleet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_container_fleet_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_container_fleet_input) =
     let input = Json_serializers.describe_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeContainerFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_container_fleet_output_of_yojson
       ~error_deserializer
 end
@@ -1803,14 +1821,14 @@ module DescribeContainerGroupDefinition = struct
 
   let request context (request : describe_container_group_definition_input) =
     let input = Json_serializers.describe_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeContainerGroupDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_container_group_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_container_group_definition_input) =
     let input = Json_serializers.describe_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_container_group_definition_output_of_yojson
       ~error_deserializer
@@ -1850,15 +1868,15 @@ module DescribeContainerGroupPortMappings = struct
 
   let request context (request : describe_container_group_port_mappings_input) =
     let input = Json_serializers.describe_container_group_port_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeContainerGroupPortMappings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeContainerGroupPortMappings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_container_group_port_mappings_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_container_group_port_mappings_input) =
     let input = Json_serializers.describe_container_group_port_mappings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeContainerGroupPortMappings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_container_group_port_mappings_output_of_yojson
@@ -1893,14 +1911,14 @@ module DescribeEC2InstanceLimits = struct
 
   let request context (request : describe_ec2_instance_limits_input) =
     let input = Json_serializers.describe_ec2_instance_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeEC2InstanceLimits" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeEC2InstanceLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_ec2_instance_limits_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_ec2_instance_limits_input) =
     let input = Json_serializers.describe_ec2_instance_limits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeEC2InstanceLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_ec2_instance_limits_output_of_yojson
       ~error_deserializer
@@ -1933,15 +1951,15 @@ module DescribeFleetAttributes = struct
 
   let request context (request : describe_fleet_attributes_input) =
     let input = Json_serializers.describe_fleet_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetAttributes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_attributes_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_attributes_input) =
     let input = Json_serializers.describe_fleet_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeFleetAttributes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_attributes_output_of_yojson
       ~error_deserializer
 end
@@ -1977,15 +1995,15 @@ module DescribeFleetCapacity = struct
 
   let request context (request : describe_fleet_capacity_input) =
     let input = Json_serializers.describe_fleet_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetCapacity" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetCapacity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_capacity_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_capacity_input) =
     let input = Json_serializers.describe_fleet_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeFleetCapacity"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetCapacity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_capacity_output_of_yojson
       ~error_deserializer
 end
@@ -2021,15 +2039,15 @@ module DescribeFleetDeployment = struct
 
   let request context (request : describe_fleet_deployment_input) =
     let input = Json_serializers.describe_fleet_deployment_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetDeployment" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetDeployment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_deployment_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_deployment_input) =
     let input = Json_serializers.describe_fleet_deployment_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeFleetDeployment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetDeployment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_deployment_output_of_yojson
       ~error_deserializer
 end
@@ -2065,14 +2083,15 @@ module DescribeFleetEvents = struct
 
   let request context (request : describe_fleet_events_input) =
     let input = Json_serializers.describe_fleet_events_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetEvents" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_fleet_events_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetEvents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_fleet_events_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_events_input) =
     let input = Json_serializers.describe_fleet_events_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeFleetEvents"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_events_output_of_yojson
       ~error_deserializer
 end
@@ -2108,14 +2127,14 @@ module DescribeFleetLocationAttributes = struct
 
   let request context (request : describe_fleet_location_attributes_input) =
     let input = Json_serializers.describe_fleet_location_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetLocationAttributes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetLocationAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_attributes_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_location_attributes_input) =
     let input = Json_serializers.describe_fleet_location_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeFleetLocationAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_attributes_output_of_yojson
       ~error_deserializer
@@ -2152,14 +2171,14 @@ module DescribeFleetLocationCapacity = struct
 
   let request context (request : describe_fleet_location_capacity_input) =
     let input = Json_serializers.describe_fleet_location_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetLocationCapacity"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetLocationCapacity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_capacity_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_location_capacity_input) =
     let input = Json_serializers.describe_fleet_location_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeFleetLocationCapacity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_capacity_output_of_yojson
       ~error_deserializer
@@ -2196,14 +2215,14 @@ module DescribeFleetLocationUtilization = struct
 
   let request context (request : describe_fleet_location_utilization_input) =
     let input = Json_serializers.describe_fleet_location_utilization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetLocationUtilization"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetLocationUtilization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_utilization_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_location_utilization_input) =
     let input = Json_serializers.describe_fleet_location_utilization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeFleetLocationUtilization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_location_utilization_output_of_yojson
       ~error_deserializer
@@ -2240,14 +2259,14 @@ module DescribeFleetPortSettings = struct
 
   let request context (request : describe_fleet_port_settings_input) =
     let input = Json_serializers.describe_fleet_port_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetPortSettings" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetPortSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_port_settings_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_port_settings_input) =
     let input = Json_serializers.describe_fleet_port_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeFleetPortSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_port_settings_output_of_yojson
       ~error_deserializer
@@ -2280,14 +2299,14 @@ module DescribeFleetUtilization = struct
 
   let request context (request : describe_fleet_utilization_input) =
     let input = Json_serializers.describe_fleet_utilization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeFleetUtilization" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeFleetUtilization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_utilization_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_utilization_input) =
     let input = Json_serializers.describe_fleet_utilization_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeFleetUtilization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_utilization_output_of_yojson
       ~error_deserializer
@@ -2320,14 +2339,15 @@ module DescribeGameServer = struct
 
   let request context (request : describe_game_server_input) =
     let input = Json_serializers.describe_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameServer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_game_server_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameServer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_game_server_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_server_input) =
     let input = Json_serializers.describe_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeGameServer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_server_output_of_yojson
       ~error_deserializer
 end
@@ -2359,15 +2379,15 @@ module DescribeGameServerGroup = struct
 
   let request context (request : describe_game_server_group_input) =
     let input = Json_serializers.describe_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_server_group_input) =
     let input = Json_serializers.describe_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -2399,14 +2419,14 @@ module DescribeGameServerInstances = struct
 
   let request context (request : describe_game_server_instances_input) =
     let input = Json_serializers.describe_game_server_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameServerInstances" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameServerInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_server_instances_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_server_instances_input) =
     let input = Json_serializers.describe_game_server_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeGameServerInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_server_instances_output_of_yojson
       ~error_deserializer
@@ -2448,14 +2468,14 @@ module DescribeGameSessionDetails = struct
 
   let request context (request : describe_game_session_details_input) =
     let input = Json_serializers.describe_game_session_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameSessionDetails" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameSessionDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_details_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_session_details_input) =
     let input = Json_serializers.describe_game_session_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeGameSessionDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_details_output_of_yojson
       ~error_deserializer
@@ -2488,14 +2508,14 @@ module DescribeGameSessionPlacement = struct
 
   let request context (request : describe_game_session_placement_input) =
     let input = Json_serializers.describe_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameSessionPlacement" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_placement_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_session_placement_input) =
     let input = Json_serializers.describe_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_placement_output_of_yojson
       ~error_deserializer
@@ -2528,14 +2548,14 @@ module DescribeGameSessionQueues = struct
 
   let request context (request : describe_game_session_queues_input) =
     let input = Json_serializers.describe_game_session_queues_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameSessionQueues" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameSessionQueues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_queues_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_session_queues_input) =
     let input = Json_serializers.describe_game_session_queues_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeGameSessionQueues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_session_queues_output_of_yojson
       ~error_deserializer
@@ -2577,15 +2597,15 @@ module DescribeGameSessions = struct
 
   let request context (request : describe_game_sessions_input) =
     let input = Json_serializers.describe_game_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeGameSessions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_sessions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_game_sessions_input) =
     let input = Json_serializers.describe_game_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeGameSessions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeGameSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_game_sessions_output_of_yojson
       ~error_deserializer
 end
@@ -2621,14 +2641,15 @@ module DescribeInstances = struct
 
   let request context (request : describe_instances_input) =
     let input = Json_serializers.describe_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeInstances" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_instances_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DescribeInstances"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_instances_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_instances_input) =
     let input = Json_serializers.describe_instances_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeInstances"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_instances_output_of_yojson
       ~error_deserializer
 end
@@ -2658,14 +2679,15 @@ module DescribeMatchmaking = struct
 
   let request context (request : describe_matchmaking_input) =
     let input = Json_serializers.describe_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeMatchmaking" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_matchmaking_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeMatchmaking" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_matchmaking_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_matchmaking_input) =
     let input = Json_serializers.describe_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeMatchmaking"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeMatchmaking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_matchmaking_output_of_yojson
       ~error_deserializer
 end
@@ -2695,14 +2717,14 @@ module DescribeMatchmakingConfigurations = struct
 
   let request context (request : describe_matchmaking_configurations_input) =
     let input = Json_serializers.describe_matchmaking_configurations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeMatchmakingConfigurations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeMatchmakingConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_matchmaking_configurations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_matchmaking_configurations_input) =
     let input = Json_serializers.describe_matchmaking_configurations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeMatchmakingConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_matchmaking_configurations_output_of_yojson
       ~error_deserializer
@@ -2736,14 +2758,14 @@ module DescribeMatchmakingRuleSets = struct
 
   let request context (request : describe_matchmaking_rule_sets_input) =
     let input = Json_serializers.describe_matchmaking_rule_sets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeMatchmakingRuleSets" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeMatchmakingRuleSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_matchmaking_rule_sets_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_matchmaking_rule_sets_input) =
     let input = Json_serializers.describe_matchmaking_rule_sets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeMatchmakingRuleSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_matchmaking_rule_sets_output_of_yojson
       ~error_deserializer
@@ -2776,15 +2798,15 @@ module DescribePlayerSessions = struct
 
   let request context (request : describe_player_sessions_input) =
     let input = Json_serializers.describe_player_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribePlayerSessions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribePlayerSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_player_sessions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_player_sessions_input) =
     let input = Json_serializers.describe_player_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribePlayerSessions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribePlayerSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_player_sessions_output_of_yojson
       ~error_deserializer
 end
@@ -2816,14 +2838,14 @@ module DescribeRuntimeConfiguration = struct
 
   let request context (request : describe_runtime_configuration_input) =
     let input = Json_serializers.describe_runtime_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeRuntimeConfiguration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeRuntimeConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_runtime_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_runtime_configuration_input) =
     let input = Json_serializers.describe_runtime_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeRuntimeConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_runtime_configuration_output_of_yojson
       ~error_deserializer
@@ -2860,15 +2882,15 @@ module DescribeScalingPolicies = struct
 
   let request context (request : describe_scaling_policies_input) =
     let input = Json_serializers.describe_scaling_policies_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeScalingPolicies" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeScalingPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_policies_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_scaling_policies_input) =
     let input = Json_serializers.describe_scaling_policies_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeScalingPolicies"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeScalingPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_scaling_policies_output_of_yojson
       ~error_deserializer
 end
@@ -2900,15 +2922,15 @@ module DescribeScript = struct
 
   let request context (request : describe_script_input) =
     let input = Json_serializers.describe_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeScript" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_script_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.DescribeScript"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_script_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_script_input) =
     let input = Json_serializers.describe_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.DescribeScript" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_script_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeScript" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_script_output_of_yojson ~error_deserializer
 end
 
 module DescribeVpcPeeringAuthorizations = struct
@@ -2935,14 +2957,14 @@ module DescribeVpcPeeringAuthorizations = struct
 
   let request context (request : describe_vpc_peering_authorizations_input) =
     let input = Json_serializers.describe_vpc_peering_authorizations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeVpcPeeringAuthorizations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeVpcPeeringAuthorizations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_vpc_peering_authorizations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_vpc_peering_authorizations_input) =
     let input = Json_serializers.describe_vpc_peering_authorizations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeVpcPeeringAuthorizations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_vpc_peering_authorizations_output_of_yojson
       ~error_deserializer
@@ -2975,14 +2997,14 @@ module DescribeVpcPeeringConnections = struct
 
   let request context (request : describe_vpc_peering_connections_input) =
     let input = Json_serializers.describe_vpc_peering_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.DescribeVpcPeeringConnections"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.DescribeVpcPeeringConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_vpc_peering_connections_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_vpc_peering_connections_input) =
     let input = Json_serializers.describe_vpc_peering_connections_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.DescribeVpcPeeringConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_vpc_peering_connections_output_of_yojson
       ~error_deserializer
@@ -3019,14 +3041,15 @@ module GetComputeAccess = struct
 
   let request context (request : get_compute_access_input) =
     let input = Json_serializers.get_compute_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.GetComputeAccess" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_compute_access_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.GetComputeAccess"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_compute_access_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_compute_access_input) =
     let input = Json_serializers.get_compute_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.GetComputeAccess"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.GetComputeAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compute_access_output_of_yojson
       ~error_deserializer
 end
@@ -3062,14 +3085,15 @@ module GetComputeAuthToken = struct
 
   let request context (request : get_compute_auth_token_input) =
     let input = Json_serializers.get_compute_auth_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.GetComputeAuthToken" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_compute_auth_token_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.GetComputeAuthToken" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_compute_auth_token_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_compute_auth_token_input) =
     let input = Json_serializers.get_compute_auth_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.GetComputeAuthToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.GetComputeAuthToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compute_auth_token_output_of_yojson
       ~error_deserializer
 end
@@ -3101,15 +3125,15 @@ module GetGameSessionLogUrl = struct
 
   let request context (request : get_game_session_log_url_input) =
     let input = Json_serializers.get_game_session_log_url_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.GetGameSessionLogUrl" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.GetGameSessionLogUrl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_game_session_log_url_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_game_session_log_url_input) =
     let input = Json_serializers.get_game_session_log_url_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.GetGameSessionLogUrl"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.GetGameSessionLogUrl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_game_session_log_url_output_of_yojson
       ~error_deserializer
 end
@@ -3141,14 +3165,15 @@ module GetInstanceAccess = struct
 
   let request context (request : get_instance_access_input) =
     let input = Json_serializers.get_instance_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.GetInstanceAccess" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_instance_access_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.GetInstanceAccess"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_instance_access_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_instance_access_input) =
     let input = Json_serializers.get_instance_access_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.GetInstanceAccess"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.GetInstanceAccess" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_instance_access_output_of_yojson
       ~error_deserializer
 end
@@ -3192,14 +3217,14 @@ module GetPlayerConnectionDetails = struct
 
   let request context (request : get_player_connection_details_input) =
     let input = Json_serializers.get_player_connection_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.GetPlayerConnectionDetails" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.GetPlayerConnectionDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_player_connection_details_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_player_connection_details_input) =
     let input = Json_serializers.get_player_connection_details_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.GetPlayerConnectionDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_player_connection_details_output_of_yojson
       ~error_deserializer
@@ -3229,14 +3254,15 @@ module ListAliases = struct
 
   let request context (request : list_aliases_input) =
     let input = Json_serializers.list_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListAliases" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListAliases"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_aliases_input) =
     let input = Json_serializers.list_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListAliases" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListAliases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_aliases_output_of_yojson ~error_deserializer
 end
 
 module ListBuilds = struct
@@ -3263,14 +3289,15 @@ module ListBuilds = struct
 
   let request context (request : list_builds_input) =
     let input = Json_serializers.list_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListBuilds" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_builds_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListBuilds"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_builds_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_builds_input) =
     let input = Json_serializers.list_builds_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListBuilds" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_builds_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListBuilds" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_builds_output_of_yojson ~error_deserializer
 end
 
 module ListCompute = struct
@@ -3301,14 +3328,15 @@ module ListCompute = struct
 
   let request context (request : list_compute_input) =
     let input = Json_serializers.list_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListCompute" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_compute_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListCompute"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_compute_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_compute_input) =
     let input = Json_serializers.list_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListCompute" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_compute_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListCompute" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_compute_output_of_yojson ~error_deserializer
 end
 
 module ListContainerFleets = struct
@@ -3339,14 +3367,15 @@ module ListContainerFleets = struct
 
   let request context (request : list_container_fleets_input) =
     let input = Json_serializers.list_container_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListContainerFleets" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_container_fleets_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListContainerFleets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_container_fleets_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_container_fleets_input) =
     let input = Json_serializers.list_container_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListContainerFleets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListContainerFleets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_container_fleets_output_of_yojson
       ~error_deserializer
 end
@@ -3382,15 +3411,15 @@ module ListContainerGroupDefinitionVersions = struct
 
   let request context (request : list_container_group_definition_versions_input) =
     let input = Json_serializers.list_container_group_definition_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListContainerGroupDefinitionVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListContainerGroupDefinitionVersions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_container_group_definition_versions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_container_group_definition_versions_input) =
     let input = Json_serializers.list_container_group_definition_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.ListContainerGroupDefinitionVersions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_container_group_definition_versions_output_of_yojson
@@ -3425,14 +3454,14 @@ module ListContainerGroupDefinitions = struct
 
   let request context (request : list_container_group_definitions_input) =
     let input = Json_serializers.list_container_group_definitions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListContainerGroupDefinitions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListContainerGroupDefinitions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_container_group_definitions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_container_group_definitions_input) =
     let input = Json_serializers.list_container_group_definitions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.ListContainerGroupDefinitions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_container_group_definitions_output_of_yojson
       ~error_deserializer
@@ -3469,15 +3498,15 @@ module ListFleetDeployments = struct
 
   let request context (request : list_fleet_deployments_input) =
     let input = Json_serializers.list_fleet_deployments_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListFleetDeployments" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListFleetDeployments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_fleet_deployments_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_fleet_deployments_input) =
     let input = Json_serializers.list_fleet_deployments_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListFleetDeployments"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListFleetDeployments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_fleet_deployments_output_of_yojson
       ~error_deserializer
 end
@@ -3509,14 +3538,15 @@ module ListFleets = struct
 
   let request context (request : list_fleets_input) =
     let input = Json_serializers.list_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListFleets" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListFleets"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_fleets_input) =
     let input = Json_serializers.list_fleets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListFleets" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListFleets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_fleets_output_of_yojson ~error_deserializer
 end
 
 module ListGameServerGroups = struct
@@ -3543,15 +3573,15 @@ module ListGameServerGroups = struct
 
   let request context (request : list_game_server_groups_input) =
     let input = Json_serializers.list_game_server_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListGameServerGroups" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListGameServerGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_game_server_groups_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_game_server_groups_input) =
     let input = Json_serializers.list_game_server_groups_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListGameServerGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListGameServerGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_game_server_groups_output_of_yojson
       ~error_deserializer
 end
@@ -3580,14 +3610,14 @@ module ListGameServers = struct
 
   let request context (request : list_game_servers_input) =
     let input = Json_serializers.list_game_servers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListGameServers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_game_servers_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListGameServers"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_game_servers_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_game_servers_input) =
     let input = Json_serializers.list_game_servers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListGameServers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListGameServers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_game_servers_output_of_yojson ~error_deserializer
 end
 
@@ -3615,15 +3645,15 @@ module ListLocations = struct
 
   let request context (request : list_locations_input) =
     let input = Json_serializers.list_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListLocations" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_locations_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListLocations"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_locations_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_locations_input) =
     let input = Json_serializers.list_locations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListLocations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_locations_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListLocations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_locations_output_of_yojson ~error_deserializer
 end
 
 module ListScripts = struct
@@ -3650,14 +3680,15 @@ module ListScripts = struct
 
   let request context (request : list_scripts_input) =
     let input = Json_serializers.list_scripts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListScripts" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_scripts_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ListScripts"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_scripts_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_scripts_input) =
     let input = Json_serializers.list_scripts_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListScripts" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_scripts_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListScripts" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_scripts_output_of_yojson ~error_deserializer
 end
 
 module ListTagsForResource = struct
@@ -3691,14 +3722,15 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ListTagsForResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ListTagsForResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 end
@@ -3734,14 +3766,15 @@ module PutScalingPolicy = struct
 
   let request context (request : put_scaling_policy_input) =
     let input = Json_serializers.put_scaling_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.PutScalingPolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_scaling_policy_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.PutScalingPolicy"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_scaling_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_scaling_policy_input) =
     let input = Json_serializers.put_scaling_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.PutScalingPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.PutScalingPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_scaling_policy_output_of_yojson
       ~error_deserializer
 end
@@ -3779,14 +3812,14 @@ module RegisterCompute = struct
 
   let request context (request : register_compute_input) =
     let input = Json_serializers.register_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.RegisterCompute" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.register_compute_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.RegisterCompute"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.register_compute_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : register_compute_input) =
     let input = Json_serializers.register_compute_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.RegisterCompute"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.RegisterCompute" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_compute_output_of_yojson ~error_deserializer
 end
 
@@ -3820,14 +3853,15 @@ module RegisterGameServer = struct
 
   let request context (request : register_game_server_input) =
     let input = Json_serializers.register_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.RegisterGameServer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.register_game_server_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.RegisterGameServer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.register_game_server_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_game_server_input) =
     let input = Json_serializers.register_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.RegisterGameServer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.RegisterGameServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_game_server_output_of_yojson
       ~error_deserializer
 end
@@ -3859,14 +3893,14 @@ module RequestUploadCredentials = struct
 
   let request context (request : request_upload_credentials_input) =
     let input = Json_serializers.request_upload_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.RequestUploadCredentials" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.RequestUploadCredentials" ~service ~context ~input
       ~output_deserializer:Json_deserializers.request_upload_credentials_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : request_upload_credentials_input) =
     let input = Json_serializers.request_upload_credentials_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.RequestUploadCredentials" ~service ~context ~input
       ~output_deserializer:Json_deserializers.request_upload_credentials_output_of_yojson
       ~error_deserializer
@@ -3904,14 +3938,15 @@ module ResolveAlias = struct
 
   let request context (request : resolve_alias_input) =
     let input = Json_serializers.resolve_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ResolveAlias" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.ResolveAlias"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.resolve_alias_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : resolve_alias_input) =
     let input = Json_serializers.resolve_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ResolveAlias" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.resolve_alias_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ResolveAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.resolve_alias_output_of_yojson ~error_deserializer
 end
 
 module ResumeGameServerGroup = struct
@@ -3941,15 +3976,15 @@ module ResumeGameServerGroup = struct
 
   let request context (request : resume_game_server_group_input) =
     let input = Json_serializers.resume_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ResumeGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ResumeGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resume_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resume_game_server_group_input) =
     let input = Json_serializers.resume_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.ResumeGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.ResumeGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resume_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -3990,14 +4025,15 @@ module SearchGameSessions = struct
 
   let request context (request : search_game_sessions_input) =
     let input = Json_serializers.search_game_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.SearchGameSessions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.search_game_sessions_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.SearchGameSessions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.search_game_sessions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_game_sessions_input) =
     let input = Json_serializers.search_game_sessions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.SearchGameSessions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.SearchGameSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_game_sessions_output_of_yojson
       ~error_deserializer
 end
@@ -4033,14 +4069,15 @@ module StartFleetActions = struct
 
   let request context (request : start_fleet_actions_input) =
     let input = Json_serializers.start_fleet_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StartFleetActions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_fleet_actions_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.StartFleetActions"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_fleet_actions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_fleet_actions_input) =
     let input = Json_serializers.start_fleet_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.StartFleetActions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.StartFleetActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_fleet_actions_output_of_yojson
       ~error_deserializer
 end
@@ -4076,14 +4113,14 @@ module StartGameSessionPlacement = struct
 
   let request context (request : start_game_session_placement_input) =
     let input = Json_serializers.start_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StartGameSessionPlacement" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.StartGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_game_session_placement_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_game_session_placement_input) =
     let input = Json_serializers.start_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.StartGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_game_session_placement_output_of_yojson
       ~error_deserializer
@@ -4117,14 +4154,15 @@ module StartMatchBackfill = struct
 
   let request context (request : start_match_backfill_input) =
     let input = Json_serializers.start_match_backfill_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StartMatchBackfill" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_match_backfill_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.StartMatchBackfill" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_match_backfill_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_match_backfill_input) =
     let input = Json_serializers.start_match_backfill_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.StartMatchBackfill"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.StartMatchBackfill" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_match_backfill_output_of_yojson
       ~error_deserializer
 end
@@ -4157,14 +4195,14 @@ module StartMatchmaking = struct
 
   let request context (request : start_matchmaking_input) =
     let input = Json_serializers.start_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StartMatchmaking" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_matchmaking_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.StartMatchmaking"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_matchmaking_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_matchmaking_input) =
     let input = Json_serializers.start_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.StartMatchmaking"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.StartMatchmaking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_matchmaking_output_of_yojson ~error_deserializer
 end
 
@@ -4199,14 +4237,15 @@ module StopFleetActions = struct
 
   let request context (request : stop_fleet_actions_input) =
     let input = Json_serializers.stop_fleet_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StopFleetActions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.stop_fleet_actions_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.StopFleetActions"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_fleet_actions_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_fleet_actions_input) =
     let input = Json_serializers.stop_fleet_actions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.StopFleetActions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.StopFleetActions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_fleet_actions_output_of_yojson
       ~error_deserializer
 end
@@ -4238,14 +4277,14 @@ module StopGameSessionPlacement = struct
 
   let request context (request : stop_game_session_placement_input) =
     let input = Json_serializers.stop_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StopGameSessionPlacement" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.StopGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_game_session_placement_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_game_session_placement_input) =
     let input = Json_serializers.stop_game_session_placement_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.StopGameSessionPlacement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_game_session_placement_output_of_yojson
       ~error_deserializer
@@ -4279,14 +4318,14 @@ module StopMatchmaking = struct
 
   let request context (request : stop_matchmaking_input) =
     let input = Json_serializers.stop_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.StopMatchmaking" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.stop_matchmaking_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.StopMatchmaking"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_matchmaking_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_matchmaking_input) =
     let input = Json_serializers.stop_matchmaking_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.StopMatchmaking"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.StopMatchmaking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_matchmaking_output_of_yojson ~error_deserializer
 end
 
@@ -4317,15 +4356,15 @@ module SuspendGameServerGroup = struct
 
   let request context (request : suspend_game_server_group_input) =
     let input = Json_serializers.suspend_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.SuspendGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.SuspendGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.suspend_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : suspend_game_server_group_input) =
     let input = Json_serializers.suspend_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.SuspendGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.SuspendGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.suspend_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -4361,14 +4400,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.TagResource" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.TagResource"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
 module TerminateGameSession = struct
@@ -4406,15 +4446,15 @@ module TerminateGameSession = struct
 
   let request context (request : terminate_game_session_input) =
     let input = Json_serializers.terminate_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.TerminateGameSession" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.TerminateGameSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_game_session_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : terminate_game_session_input) =
     let input = Json_serializers.terminate_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.TerminateGameSession"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.TerminateGameSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_game_session_output_of_yojson
       ~error_deserializer
 end
@@ -4450,15 +4490,15 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UntagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UntagResource"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
 module UpdateAlias = struct
@@ -4488,14 +4528,15 @@ module UpdateAlias = struct
 
   let request context (request : update_alias_input) =
     let input = Json_serializers.update_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateAlias" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_alias_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UpdateAlias"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.update_alias_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : update_alias_input) =
     let input = Json_serializers.update_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateAlias" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_alias_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_alias_output_of_yojson ~error_deserializer
 end
 
 module UpdateBuild = struct
@@ -4525,14 +4566,15 @@ module UpdateBuild = struct
 
   let request context (request : update_build_input) =
     let input = Json_serializers.update_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateBuild" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_build_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UpdateBuild"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.update_build_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : update_build_input) =
     let input = Json_serializers.update_build_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateBuild" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_build_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateBuild" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_build_output_of_yojson ~error_deserializer
 end
 
 module UpdateContainerFleet = struct
@@ -4572,15 +4614,15 @@ module UpdateContainerFleet = struct
 
   let request context (request : update_container_fleet_input) =
     let input = Json_serializers.update_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateContainerFleet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_container_fleet_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_container_fleet_input) =
     let input = Json_serializers.update_container_fleet_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateContainerFleet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateContainerFleet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_container_fleet_output_of_yojson
       ~error_deserializer
 end
@@ -4619,14 +4661,14 @@ module UpdateContainerGroupDefinition = struct
 
   let request context (request : update_container_group_definition_input) =
     let input = Json_serializers.update_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateContainerGroupDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_container_group_definition_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_container_group_definition_input) =
     let input = Json_serializers.update_container_group_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.UpdateContainerGroupDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_container_group_definition_output_of_yojson
       ~error_deserializer
@@ -4669,15 +4711,15 @@ module UpdateFleetAttributes = struct
 
   let request context (request : update_fleet_attributes_input) =
     let input = Json_serializers.update_fleet_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateFleetAttributes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_attributes_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_fleet_attributes_input) =
     let input = Json_serializers.update_fleet_attributes_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateFleetAttributes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_attributes_output_of_yojson
       ~error_deserializer
 end
@@ -4723,14 +4765,15 @@ module UpdateFleetCapacity = struct
 
   let request context (request : update_fleet_capacity_input) =
     let input = Json_serializers.update_fleet_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateFleetCapacity" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_fleet_capacity_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetCapacity" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_fleet_capacity_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_fleet_capacity_input) =
     let input = Json_serializers.update_fleet_capacity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateFleetCapacity"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetCapacity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_capacity_output_of_yojson
       ~error_deserializer
 end
@@ -4772,15 +4815,15 @@ module UpdateFleetPortSettings = struct
 
   let request context (request : update_fleet_port_settings_input) =
     let input = Json_serializers.update_fleet_port_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateFleetPortSettings" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetPortSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_port_settings_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_fleet_port_settings_input) =
     let input = Json_serializers.update_fleet_port_settings_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateFleetPortSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateFleetPortSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_fleet_port_settings_output_of_yojson
       ~error_deserializer
 end
@@ -4812,14 +4855,15 @@ module UpdateGameServer = struct
 
   let request context (request : update_game_server_input) =
     let input = Json_serializers.update_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateGameServer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_game_server_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UpdateGameServer"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_game_server_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_game_server_input) =
     let input = Json_serializers.update_game_server_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateGameServer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_server_output_of_yojson
       ~error_deserializer
 end
@@ -4851,15 +4895,15 @@ module UpdateGameServerGroup = struct
 
   let request context (request : update_game_server_group_input) =
     let input = Json_serializers.update_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateGameServerGroup" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_server_group_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_game_server_group_input) =
     let input = Json_serializers.update_game_server_group_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateGameServerGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameServerGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_server_group_output_of_yojson
       ~error_deserializer
 end
@@ -4902,14 +4946,15 @@ module UpdateGameSession = struct
 
   let request context (request : update_game_session_input) =
     let input = Json_serializers.update_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateGameSession" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_game_session_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UpdateGameSession"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_game_session_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_game_session_input) =
     let input = Json_serializers.update_game_session_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateGameSession"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_session_output_of_yojson
       ~error_deserializer
 end
@@ -4941,15 +4986,15 @@ module UpdateGameSessionQueue = struct
 
   let request context (request : update_game_session_queue_input) =
     let input = Json_serializers.update_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateGameSessionQueue" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_session_queue_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_game_session_queue_input) =
     let input = Json_serializers.update_game_session_queue_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateGameSessionQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateGameSessionQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_game_session_queue_output_of_yojson
       ~error_deserializer
 end
@@ -4982,14 +5027,14 @@ module UpdateMatchmakingConfiguration = struct
 
   let request context (request : update_matchmaking_configuration_input) =
     let input = Json_serializers.update_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateMatchmakingConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_matchmaking_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_matchmaking_configuration_input) =
     let input = Json_serializers.update_matchmaking_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.UpdateMatchmakingConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_matchmaking_configuration_output_of_yojson
       ~error_deserializer
@@ -5029,14 +5074,14 @@ module UpdateRuntimeConfiguration = struct
 
   let request context (request : update_runtime_configuration_input) =
     let input = Json_serializers.update_runtime_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateRuntimeConfiguration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateRuntimeConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_runtime_configuration_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_runtime_configuration_input) =
     let input = Json_serializers.update_runtime_configuration_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.UpdateRuntimeConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_runtime_configuration_output_of_yojson
       ~error_deserializer
@@ -5069,14 +5114,15 @@ module UpdateScript = struct
 
   let request context (request : update_script_input) =
     let input = Json_serializers.update_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.UpdateScript" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"GameLift.UpdateScript"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_script_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_script_input) =
     let input = Json_serializers.update_script_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"GameLift.UpdateScript" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_script_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"GameLift.UpdateScript" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_script_output_of_yojson ~error_deserializer
 end
 
 module ValidateMatchmakingRuleSet = struct
@@ -5104,14 +5150,14 @@ module ValidateMatchmakingRuleSet = struct
 
   let request context (request : validate_matchmaking_rule_set_input) =
     let input = Json_serializers.validate_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"GameLift.ValidateMatchmakingRuleSet" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"GameLift.ValidateMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.validate_matchmaking_rule_set_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : validate_matchmaking_rule_set_input) =
     let input = Json_serializers.validate_matchmaking_rule_set_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"GameLift.ValidateMatchmakingRuleSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.validate_matchmaking_rule_set_output_of_yojson
       ~error_deserializer

@@ -1065,7 +1065,7 @@ end
    Content-Type: application/x-amz-json-1.1 Content-Length: 0 Date: Mon, 12 Nov 2012 17:50:53 GMT \
    \\{\\}  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidatePipelineDefinition : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1135,6 +1135,10 @@ end
    278 Date: Mon, 12 Nov 2012 17:50:53 GMT \\{\"errored\": true, \"validationErrors\": \\[ \
    \\{\"errors\": \\[\"INVALID_FIELD_VALUE: 'startDateTime' value must be a literal datetime \
    value.\"\\], \"id\": \"Schedule\"\\} \\] \\}   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

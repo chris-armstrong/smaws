@@ -19,13 +19,13 @@ module GenerateDataSet = struct
 
   let request context (request : generate_data_set_request) =
     let input = Json_serializers.generate_data_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"MarketplaceCommerceAnalytics20150701.GenerateDataSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.generate_data_set_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : generate_data_set_request) =
     let input = Json_serializers.generate_data_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MarketplaceCommerceAnalytics20150701.GenerateDataSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.generate_data_set_result_of_yojson ~error_deserializer
 end
@@ -48,14 +48,14 @@ module StartSupportDataExport = struct
 
   let request context (request : start_support_data_export_request) =
     let input = Json_serializers.start_support_data_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"MarketplaceCommerceAnalytics20150701.StartSupportDataExport" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_support_data_export_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_support_data_export_request) =
     let input = Json_serializers.start_support_data_export_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MarketplaceCommerceAnalytics20150701.StartSupportDataExport" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_support_data_export_result_of_yojson
       ~error_deserializer

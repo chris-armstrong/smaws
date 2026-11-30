@@ -2745,7 +2745,7 @@ end
    second that your stream can support in writes.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateStreamWarmThroughput : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2820,6 +2820,10 @@ end
    {{:https://console.aws.amazon.com/support/v1#/case/create?issueType=service-limit-increase&limitType=service-code-kinesis}limits \
    form}.\n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

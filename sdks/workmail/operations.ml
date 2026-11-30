@@ -37,14 +37,14 @@ module AssociateDelegateToResource = struct
 
   let request context (request : associate_delegate_to_resource_request) =
     let input = Json_serializers.associate_delegate_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.AssociateDelegateToResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.AssociateDelegateToResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_delegate_to_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_delegate_to_resource_request) =
     let input = Json_serializers.associate_delegate_to_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.AssociateDelegateToResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_delegate_to_resource_response_of_yojson
       ~error_deserializer
@@ -96,14 +96,14 @@ module AssociateMemberToGroup = struct
 
   let request context (request : associate_member_to_group_request) =
     let input = Json_serializers.associate_member_to_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.AssociateMemberToGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.AssociateMemberToGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_member_to_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_member_to_group_request) =
     let input = Json_serializers.associate_member_to_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.AssociateMemberToGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_member_to_group_response_of_yojson
       ~error_deserializer
@@ -138,14 +138,14 @@ module AssumeImpersonationRole = struct
 
   let request context (request : assume_impersonation_role_request) =
     let input = Json_serializers.assume_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.AssumeImpersonationRole"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.AssumeImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.assume_impersonation_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : assume_impersonation_role_request) =
     let input = Json_serializers.assume_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.AssumeImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.assume_impersonation_role_response_of_yojson
       ~error_deserializer
@@ -180,14 +180,14 @@ module CancelMailboxExportJob = struct
 
   let request context (request : cancel_mailbox_export_job_request) =
     let input = Json_serializers.cancel_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CancelMailboxExportJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CancelMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_mailbox_export_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_mailbox_export_job_request) =
     let input = Json_serializers.cancel_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CancelMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_mailbox_export_job_response_of_yojson
       ~error_deserializer
@@ -240,14 +240,14 @@ module CreateAlias = struct
 
   let request context (request : create_alias_request) =
     let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateAlias" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_alias_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_alias_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_alias_request) =
     let input = Json_serializers.create_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.CreateAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_alias_response_of_yojson ~error_deserializer
 end
 
@@ -283,14 +283,14 @@ module CreateAvailabilityConfiguration = struct
 
   let request context (request : create_availability_configuration_request) =
     let input = Json_serializers.create_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_availability_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_availability_configuration_request) =
     let input = Json_serializers.create_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_availability_configuration_response_of_yojson
       ~error_deserializer
@@ -342,14 +342,14 @@ module CreateGroup = struct
 
   let request context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.CreateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 end
 
@@ -370,14 +370,14 @@ module CreateIdentityCenterApplication = struct
 
   let request context (request : create_identity_center_application_request) =
     let input = Json_serializers.create_identity_center_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateIdentityCenterApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_identity_center_application_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_identity_center_application_request) =
     let input = Json_serializers.create_identity_center_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateIdentityCenterApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_identity_center_application_response_of_yojson
       ~error_deserializer
@@ -418,14 +418,14 @@ module CreateImpersonationRole = struct
 
   let request context (request : create_impersonation_role_request) =
     let input = Json_serializers.create_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateImpersonationRole"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_impersonation_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_impersonation_role_request) =
     let input = Json_serializers.create_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_impersonation_role_response_of_yojson
       ~error_deserializer
@@ -459,14 +459,14 @@ module CreateMobileDeviceAccessRule = struct
 
   let request context (request : create_mobile_device_access_rule_request) =
     let input = Json_serializers.create_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateMobileDeviceAccessRule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_mobile_device_access_rule_request) =
     let input = Json_serializers.create_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
@@ -504,13 +504,14 @@ module CreateOrganization = struct
 
   let request context (request : create_organization_request) =
     let input = Json_serializers.create_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateOrganization" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_organization_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateOrganization" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_organization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_organization_request) =
     let input = Json_serializers.create_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.CreateOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_organization_response_of_yojson
       ~error_deserializer
@@ -562,14 +563,14 @@ module CreateResource = struct
 
   let request context (request : create_resource_request) =
     let input = Json_serializers.create_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_resource_request) =
     let input = Json_serializers.create_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.CreateResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_resource_response_of_yojson ~error_deserializer
 end
 
@@ -623,14 +624,14 @@ module CreateUser = struct
 
   let request context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.CreateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"WorkMailService.CreateUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.CreateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.CreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 end
 
@@ -655,14 +656,14 @@ module DeleteAccessControlRule = struct
 
   let request context (request : delete_access_control_rule_request) =
     let input = Json_serializers.delete_access_control_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteAccessControlRule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteAccessControlRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_access_control_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_access_control_rule_request) =
     let input = Json_serializers.delete_access_control_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteAccessControlRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_access_control_rule_response_of_yojson
       ~error_deserializer
@@ -700,14 +701,14 @@ module DeleteAlias = struct
 
   let request context (request : delete_alias_request) =
     let input = Json_serializers.delete_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteAlias" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_alias_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteAlias" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_alias_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_alias_request) =
     let input = Json_serializers.delete_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DeleteAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_alias_response_of_yojson ~error_deserializer
 end
 
@@ -732,14 +733,14 @@ module DeleteAvailabilityConfiguration = struct
 
   let request context (request : delete_availability_configuration_request) =
     let input = Json_serializers.delete_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_availability_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_availability_configuration_request) =
     let input = Json_serializers.delete_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_availability_configuration_response_of_yojson
       ~error_deserializer
@@ -770,7 +771,7 @@ module DeleteEmailMonitoringConfiguration = struct
 
   let request context (request : delete_email_monitoring_configuration_request) =
     let input = Json_serializers.delete_email_monitoring_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_email_monitoring_configuration_response_of_yojson
@@ -778,7 +779,7 @@ module DeleteEmailMonitoringConfiguration = struct
 
   let request_with_metadata context (request : delete_email_monitoring_configuration_request) =
     let input = Json_serializers.delete_email_monitoring_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_email_monitoring_configuration_response_of_yojson
@@ -827,14 +828,14 @@ module DeleteGroup = struct
 
   let request context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DeleteGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_group_response_of_yojson ~error_deserializer
 end
 
@@ -859,14 +860,14 @@ module DeleteIdentityCenterApplication = struct
 
   let request context (request : delete_identity_center_application_request) =
     let input = Json_serializers.delete_identity_center_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteIdentityCenterApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_identity_center_application_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_identity_center_application_request) =
     let input = Json_serializers.delete_identity_center_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteIdentityCenterApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_identity_center_application_response_of_yojson
       ~error_deserializer
@@ -897,7 +898,7 @@ module DeleteIdentityProviderConfiguration = struct
 
   let request context (request : delete_identity_provider_configuration_request) =
     let input = Json_serializers.delete_identity_provider_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_identity_provider_configuration_response_of_yojson
@@ -905,7 +906,7 @@ module DeleteIdentityProviderConfiguration = struct
 
   let request_with_metadata context (request : delete_identity_provider_configuration_request) =
     let input = Json_serializers.delete_identity_provider_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_identity_provider_configuration_response_of_yojson
@@ -937,14 +938,14 @@ module DeleteImpersonationRole = struct
 
   let request context (request : delete_impersonation_role_request) =
     let input = Json_serializers.delete_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteImpersonationRole"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_impersonation_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_impersonation_role_request) =
     let input = Json_serializers.delete_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_impersonation_role_response_of_yojson
       ~error_deserializer
@@ -982,14 +983,14 @@ module DeleteMailboxPermissions = struct
 
   let request context (request : delete_mailbox_permissions_request) =
     let input = Json_serializers.delete_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteMailboxPermissions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_mailbox_permissions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_mailbox_permissions_request) =
     let input = Json_serializers.delete_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_mailbox_permissions_response_of_yojson
       ~error_deserializer
@@ -1024,7 +1025,7 @@ module DeleteMobileDeviceAccessOverride = struct
 
   let request context (request : delete_mobile_device_access_override_request) =
     let input = Json_serializers.delete_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_mobile_device_access_override_response_of_yojson
@@ -1032,7 +1033,7 @@ module DeleteMobileDeviceAccessOverride = struct
 
   let request_with_metadata context (request : delete_mobile_device_access_override_request) =
     let input = Json_serializers.delete_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_mobile_device_access_override_response_of_yojson
@@ -1064,14 +1065,14 @@ module DeleteMobileDeviceAccessRule = struct
 
   let request context (request : delete_mobile_device_access_rule_request) =
     let input = Json_serializers.delete_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteMobileDeviceAccessRule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_mobile_device_access_rule_request) =
     let input = Json_serializers.delete_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
@@ -1102,13 +1103,14 @@ module DeleteOrganization = struct
 
   let request context (request : delete_organization_request) =
     let input = Json_serializers.delete_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteOrganization" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_organization_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteOrganization" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_organization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_organization_request) =
     let input = Json_serializers.delete_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_organization_response_of_yojson
       ~error_deserializer
@@ -1139,14 +1141,14 @@ module DeletePersonalAccessToken = struct
 
   let request context (request : delete_personal_access_token_request) =
     let input = Json_serializers.delete_personal_access_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeletePersonalAccessToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeletePersonalAccessToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_personal_access_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_personal_access_token_request) =
     let input = Json_serializers.delete_personal_access_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeletePersonalAccessToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_personal_access_token_response_of_yojson
       ~error_deserializer
@@ -1184,14 +1186,14 @@ module DeleteResource = struct
 
   let request context (request : delete_resource_request) =
     let input = Json_serializers.delete_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_request) =
     let input = Json_serializers.delete_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DeleteResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_response_of_yojson ~error_deserializer
 end
 
@@ -1220,14 +1222,14 @@ module DeleteRetentionPolicy = struct
 
   let request context (request : delete_retention_policy_request) =
     let input = Json_serializers.delete_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteRetentionPolicy" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_retention_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_retention_policy_request) =
     let input = Json_serializers.delete_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeleteRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_retention_policy_response_of_yojson
       ~error_deserializer
@@ -1275,14 +1277,14 @@ module DeleteUser = struct
 
   let request context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeleteUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"WorkMailService.DeleteUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DeleteUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeleteUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 end
 
@@ -1318,14 +1320,14 @@ module DeregisterFromWorkMail = struct
 
   let request context (request : deregister_from_work_mail_request) =
     let input = Json_serializers.deregister_from_work_mail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeregisterFromWorkMail"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeregisterFromWorkMail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_from_work_mail_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_from_work_mail_request) =
     let input = Json_serializers.deregister_from_work_mail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeregisterFromWorkMail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_from_work_mail_response_of_yojson
       ~error_deserializer
@@ -1365,14 +1367,14 @@ module DeregisterMailDomain = struct
 
   let request context (request : deregister_mail_domain_request) =
     let input = Json_serializers.deregister_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DeregisterMailDomain" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DeregisterMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_mail_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_mail_domain_request) =
     let input = Json_serializers.deregister_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DeregisterMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_mail_domain_response_of_yojson
       ~error_deserializer
@@ -1409,7 +1411,7 @@ module DescribeEmailMonitoringConfiguration = struct
     let input =
       Json_serializers.describe_email_monitoring_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_email_monitoring_configuration_response_of_yojson
@@ -1419,7 +1421,7 @@ module DescribeEmailMonitoringConfiguration = struct
     let input =
       Json_serializers.describe_email_monitoring_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_email_monitoring_configuration_response_of_yojson
@@ -1455,14 +1457,14 @@ module DescribeEntity = struct
 
   let request context (request : describe_entity_request) =
     let input = Json_serializers.describe_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeEntity" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeEntity" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_entity_request) =
     let input = Json_serializers.describe_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DescribeEntity"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeEntity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson ~error_deserializer
 end
 
@@ -1495,14 +1497,14 @@ module DescribeGroup = struct
 
   let request context (request : describe_group_request) =
     let input = Json_serializers.describe_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_group_request) =
     let input = Json_serializers.describe_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DescribeGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_group_response_of_yojson ~error_deserializer
 end
 
@@ -1537,7 +1539,7 @@ module DescribeIdentityProviderConfiguration = struct
     let input =
       Json_serializers.describe_identity_provider_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_identity_provider_configuration_response_of_yojson
@@ -1547,7 +1549,7 @@ module DescribeIdentityProviderConfiguration = struct
     let input =
       Json_serializers.describe_identity_provider_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_identity_provider_configuration_response_of_yojson
@@ -1575,14 +1577,14 @@ module DescribeInboundDmarcSettings = struct
 
   let request context (request : describe_inbound_dmarc_settings_request) =
     let input = Json_serializers.describe_inbound_dmarc_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeInboundDmarcSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeInboundDmarcSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_inbound_dmarc_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_inbound_dmarc_settings_request) =
     let input = Json_serializers.describe_inbound_dmarc_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeInboundDmarcSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_inbound_dmarc_settings_response_of_yojson
       ~error_deserializer
@@ -1617,14 +1619,14 @@ module DescribeMailboxExportJob = struct
 
   let request context (request : describe_mailbox_export_job_request) =
     let input = Json_serializers.describe_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeMailboxExportJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_mailbox_export_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_mailbox_export_job_request) =
     let input = Json_serializers.describe_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_mailbox_export_job_response_of_yojson
       ~error_deserializer
@@ -1651,14 +1653,14 @@ module DescribeOrganization = struct
 
   let request context (request : describe_organization_request) =
     let input = Json_serializers.describe_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeOrganization" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_organization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_organization_request) =
     let input = Json_serializers.describe_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DescribeOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_organization_response_of_yojson
       ~error_deserializer
@@ -1697,14 +1699,15 @@ module DescribeResource = struct
 
   let request context (request : describe_resource_request) =
     let input = Json_serializers.describe_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_resource_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_request) =
     let input = Json_serializers.describe_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DescribeResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_resource_response_of_yojson
       ~error_deserializer
 end
@@ -1748,14 +1751,14 @@ module DescribeUser = struct
 
   let request context (request : describe_user_request) =
     let input = Json_serializers.describe_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DescribeUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_user_request) =
     let input = Json_serializers.describe_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.DescribeUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DescribeUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_response_of_yojson ~error_deserializer
 end
 
@@ -1795,14 +1798,14 @@ module DisassociateDelegateFromResource = struct
 
   let request context (request : disassociate_delegate_from_resource_request) =
     let input = Json_serializers.disassociate_delegate_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.DisassociateDelegateFromResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_delegate_from_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_delegate_from_resource_request) =
     let input = Json_serializers.disassociate_delegate_from_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DisassociateDelegateFromResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_delegate_from_resource_response_of_yojson
       ~error_deserializer
@@ -1854,14 +1857,14 @@ module DisassociateMemberFromGroup = struct
 
   let request context (request : disassociate_member_from_group_request) =
     let input = Json_serializers.disassociate_member_from_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.DisassociateMemberFromGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.DisassociateMemberFromGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_member_from_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_member_from_group_request) =
     let input = Json_serializers.disassociate_member_from_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.DisassociateMemberFromGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_member_from_group_response_of_yojson
       ~error_deserializer
@@ -1900,14 +1903,14 @@ module GetAccessControlEffect = struct
 
   let request context (request : get_access_control_effect_request) =
     let input = Json_serializers.get_access_control_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetAccessControlEffect"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetAccessControlEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_access_control_effect_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_access_control_effect_request) =
     let input = Json_serializers.get_access_control_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetAccessControlEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_access_control_effect_response_of_yojson
       ~error_deserializer
@@ -1942,14 +1945,14 @@ module GetDefaultRetentionPolicy = struct
 
   let request context (request : get_default_retention_policy_request) =
     let input = Json_serializers.get_default_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetDefaultRetentionPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetDefaultRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_default_retention_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_default_retention_policy_request) =
     let input = Json_serializers.get_default_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetDefaultRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_default_retention_policy_response_of_yojson
       ~error_deserializer
@@ -1984,14 +1987,14 @@ module GetImpersonationRole = struct
 
   let request context (request : get_impersonation_role_request) =
     let input = Json_serializers.get_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetImpersonationRole" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_impersonation_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_impersonation_role_request) =
     let input = Json_serializers.get_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_impersonation_role_response_of_yojson
       ~error_deserializer
@@ -2033,14 +2036,14 @@ module GetImpersonationRoleEffect = struct
 
   let request context (request : get_impersonation_role_effect_request) =
     let input = Json_serializers.get_impersonation_role_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetImpersonationRoleEffect"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetImpersonationRoleEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_impersonation_role_effect_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_impersonation_role_effect_request) =
     let input = Json_serializers.get_impersonation_role_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetImpersonationRoleEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_impersonation_role_effect_response_of_yojson
       ~error_deserializer
@@ -2075,13 +2078,14 @@ module GetMailboxDetails = struct
 
   let request context (request : get_mailbox_details_request) =
     let input = Json_serializers.get_mailbox_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetMailboxDetails" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_mailbox_details_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetMailboxDetails" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_mailbox_details_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_mailbox_details_request) =
     let input = Json_serializers.get_mailbox_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetMailboxDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mailbox_details_response_of_yojson
       ~error_deserializer
@@ -2116,14 +2120,14 @@ module GetMailDomain = struct
 
   let request context (request : get_mail_domain_request) =
     let input = Json_serializers.get_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetMailDomain" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_mail_domain_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetMailDomain" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_mail_domain_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_mail_domain_request) =
     let input = Json_serializers.get_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.GetMailDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mail_domain_response_of_yojson ~error_deserializer
 end
 
@@ -2152,14 +2156,14 @@ module GetMobileDeviceAccessEffect = struct
 
   let request context (request : get_mobile_device_access_effect_request) =
     let input = Json_serializers.get_mobile_device_access_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetMobileDeviceAccessEffect"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetMobileDeviceAccessEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mobile_device_access_effect_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_mobile_device_access_effect_request) =
     let input = Json_serializers.get_mobile_device_access_effect_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetMobileDeviceAccessEffect" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mobile_device_access_effect_response_of_yojson
       ~error_deserializer
@@ -2198,14 +2202,14 @@ module GetMobileDeviceAccessOverride = struct
 
   let request context (request : get_mobile_device_access_override_request) =
     let input = Json_serializers.get_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetMobileDeviceAccessOverride"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mobile_device_access_override_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_mobile_device_access_override_request) =
     let input = Json_serializers.get_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mobile_device_access_override_response_of_yojson
       ~error_deserializer
@@ -2240,14 +2244,14 @@ module GetPersonalAccessTokenMetadata = struct
 
   let request context (request : get_personal_access_token_metadata_request) =
     let input = Json_serializers.get_personal_access_token_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.GetPersonalAccessTokenMetadata"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.GetPersonalAccessTokenMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_personal_access_token_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_personal_access_token_metadata_request) =
     let input = Json_serializers.get_personal_access_token_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.GetPersonalAccessTokenMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_personal_access_token_metadata_response_of_yojson
       ~error_deserializer
@@ -2274,14 +2278,14 @@ module ListAccessControlRules = struct
 
   let request context (request : list_access_control_rules_request) =
     let input = Json_serializers.list_access_control_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListAccessControlRules"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListAccessControlRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_access_control_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_access_control_rules_request) =
     let input = Json_serializers.list_access_control_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListAccessControlRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_access_control_rules_response_of_yojson
       ~error_deserializer
@@ -2319,14 +2323,14 @@ module ListAliases = struct
 
   let request context (request : list_aliases_request) =
     let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListAliases" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListAliases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_aliases_request) =
     let input = Json_serializers.list_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListAliases"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_aliases_response_of_yojson ~error_deserializer
 end
 
@@ -2355,14 +2359,14 @@ module ListAvailabilityConfigurations = struct
 
   let request context (request : list_availability_configurations_request) =
     let input = Json_serializers.list_availability_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListAvailabilityConfigurations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListAvailabilityConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_availability_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_availability_configurations_request) =
     let input = Json_serializers.list_availability_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListAvailabilityConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_availability_configurations_response_of_yojson
       ~error_deserializer
@@ -2400,14 +2404,15 @@ module ListGroupMembers = struct
 
   let request context (request : list_group_members_request) =
     let input = Json_serializers.list_group_members_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListGroupMembers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_group_members_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListGroupMembers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_group_members_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_group_members_request) =
     let input = Json_serializers.list_group_members_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListGroupMembers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListGroupMembers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_group_members_response_of_yojson
       ~error_deserializer
 end
@@ -2441,14 +2446,14 @@ module ListGroups = struct
 
   let request context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListGroups" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_groups_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"WorkMailService.ListGroups"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 end
 
@@ -2484,14 +2489,14 @@ module ListGroupsForEntity = struct
 
   let request context (request : list_groups_for_entity_request) =
     let input = Json_serializers.list_groups_for_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListGroupsForEntity" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListGroupsForEntity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_for_entity_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_groups_for_entity_request) =
     let input = Json_serializers.list_groups_for_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListGroupsForEntity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_for_entity_response_of_yojson
       ~error_deserializer
@@ -2522,14 +2527,14 @@ module ListImpersonationRoles = struct
 
   let request context (request : list_impersonation_roles_request) =
     let input = Json_serializers.list_impersonation_roles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListImpersonationRoles"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListImpersonationRoles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_impersonation_roles_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_impersonation_roles_request) =
     let input = Json_serializers.list_impersonation_roles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListImpersonationRoles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_impersonation_roles_response_of_yojson
       ~error_deserializer
@@ -2560,14 +2565,14 @@ module ListMailboxExportJobs = struct
 
   let request context (request : list_mailbox_export_jobs_request) =
     let input = Json_serializers.list_mailbox_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListMailboxExportJobs" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListMailboxExportJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mailbox_export_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_mailbox_export_jobs_request) =
     let input = Json_serializers.list_mailbox_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListMailboxExportJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mailbox_export_jobs_response_of_yojson
       ~error_deserializer
@@ -2602,14 +2607,14 @@ module ListMailboxPermissions = struct
 
   let request context (request : list_mailbox_permissions_request) =
     let input = Json_serializers.list_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListMailboxPermissions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mailbox_permissions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_mailbox_permissions_request) =
     let input = Json_serializers.list_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mailbox_permissions_response_of_yojson
       ~error_deserializer
@@ -2640,14 +2645,15 @@ module ListMailDomains = struct
 
   let request context (request : list_mail_domains_request) =
     let input = Json_serializers.list_mail_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListMailDomains" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_mail_domains_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListMailDomains" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_mail_domains_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_mail_domains_request) =
     let input = Json_serializers.list_mail_domains_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListMailDomains"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListMailDomains" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mail_domains_response_of_yojson
       ~error_deserializer
 end
@@ -2681,14 +2687,14 @@ module ListMobileDeviceAccessOverrides = struct
 
   let request context (request : list_mobile_device_access_overrides_request) =
     let input = Json_serializers.list_mobile_device_access_overrides_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListMobileDeviceAccessOverrides" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mobile_device_access_overrides_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_mobile_device_access_overrides_request) =
     let input = Json_serializers.list_mobile_device_access_overrides_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListMobileDeviceAccessOverrides" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mobile_device_access_overrides_response_of_yojson
       ~error_deserializer
@@ -2719,14 +2725,14 @@ module ListMobileDeviceAccessRules = struct
 
   let request context (request : list_mobile_device_access_rules_request) =
     let input = Json_serializers.list_mobile_device_access_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListMobileDeviceAccessRules"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListMobileDeviceAccessRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mobile_device_access_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_mobile_device_access_rules_request) =
     let input = Json_serializers.list_mobile_device_access_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListMobileDeviceAccessRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_mobile_device_access_rules_response_of_yojson
       ~error_deserializer
@@ -2749,13 +2755,14 @@ module ListOrganizations = struct
 
   let request context (request : list_organizations_request) =
     let input = Json_serializers.list_organizations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListOrganizations" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_organizations_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListOrganizations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_organizations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_organizations_request) =
     let input = Json_serializers.list_organizations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListOrganizations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_organizations_response_of_yojson
       ~error_deserializer
@@ -2793,14 +2800,14 @@ module ListPersonalAccessTokens = struct
 
   let request context (request : list_personal_access_tokens_request) =
     let input = Json_serializers.list_personal_access_tokens_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListPersonalAccessTokens"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListPersonalAccessTokens" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_personal_access_tokens_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_personal_access_tokens_request) =
     let input = Json_serializers.list_personal_access_tokens_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListPersonalAccessTokens" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_personal_access_tokens_response_of_yojson
       ~error_deserializer
@@ -2842,14 +2849,14 @@ module ListResourceDelegates = struct
 
   let request context (request : list_resource_delegates_request) =
     let input = Json_serializers.list_resource_delegates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListResourceDelegates" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListResourceDelegates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_delegates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resource_delegates_request) =
     let input = Json_serializers.list_resource_delegates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListResourceDelegates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_delegates_response_of_yojson
       ~error_deserializer
@@ -2884,14 +2891,14 @@ module ListResources = struct
 
   let request context (request : list_resources_request) =
     let input = Json_serializers.list_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListResources" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_resources_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListResources" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_resources_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_resources_request) =
     let input = Json_serializers.list_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListResources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resources_response_of_yojson ~error_deserializer
 end
 
@@ -2912,14 +2919,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListTagsForResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2950,15 +2957,15 @@ module ListUsers = struct
 
   let request context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ListUsers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"WorkMailService.ListUsers"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ListUsers"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ListUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 end
 
 module PutAccessControlRule = struct
@@ -2997,14 +3004,14 @@ module PutAccessControlRule = struct
 
   let request context (request : put_access_control_rule_request) =
     let input = Json_serializers.put_access_control_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.PutAccessControlRule" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.PutAccessControlRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_access_control_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_access_control_rule_request) =
     let input = Json_serializers.put_access_control_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutAccessControlRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_access_control_rule_response_of_yojson
       ~error_deserializer
@@ -3039,14 +3046,14 @@ module PutEmailMonitoringConfiguration = struct
 
   let request context (request : put_email_monitoring_configuration_request) =
     let input = Json_serializers.put_email_monitoring_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_email_monitoring_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_email_monitoring_configuration_request) =
     let input = Json_serializers.put_email_monitoring_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutEmailMonitoringConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_email_monitoring_configuration_response_of_yojson
       ~error_deserializer
@@ -3081,14 +3088,14 @@ module PutIdentityProviderConfiguration = struct
 
   let request context (request : put_identity_provider_configuration_request) =
     let input = Json_serializers.put_identity_provider_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_identity_provider_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_identity_provider_configuration_request) =
     let input = Json_serializers.put_identity_provider_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutIdentityProviderConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_identity_provider_configuration_response_of_yojson
       ~error_deserializer
@@ -3115,14 +3122,14 @@ module PutInboundDmarcSettings = struct
 
   let request context (request : put_inbound_dmarc_settings_request) =
     let input = Json_serializers.put_inbound_dmarc_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.PutInboundDmarcSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.PutInboundDmarcSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_inbound_dmarc_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_inbound_dmarc_settings_request) =
     let input = Json_serializers.put_inbound_dmarc_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutInboundDmarcSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_inbound_dmarc_settings_response_of_yojson
       ~error_deserializer
@@ -3160,14 +3167,14 @@ module PutMailboxPermissions = struct
 
   let request context (request : put_mailbox_permissions_request) =
     let input = Json_serializers.put_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.PutMailboxPermissions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.PutMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_mailbox_permissions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_mailbox_permissions_request) =
     let input = Json_serializers.put_mailbox_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutMailboxPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_mailbox_permissions_response_of_yojson
       ~error_deserializer
@@ -3205,14 +3212,14 @@ module PutMobileDeviceAccessOverride = struct
 
   let request context (request : put_mobile_device_access_override_request) =
     let input = Json_serializers.put_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.PutMobileDeviceAccessOverride"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.PutMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_mobile_device_access_override_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_mobile_device_access_override_request) =
     let input = Json_serializers.put_mobile_device_access_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutMobileDeviceAccessOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_mobile_device_access_override_response_of_yojson
       ~error_deserializer
@@ -3246,14 +3253,14 @@ module PutRetentionPolicy = struct
 
   let request context (request : put_retention_policy_request) =
     let input = Json_serializers.put_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.PutRetentionPolicy" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.PutRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_retention_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_retention_policy_request) =
     let input = Json_serializers.put_retention_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.PutRetentionPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_retention_policy_response_of_yojson
       ~error_deserializer
@@ -3291,14 +3298,14 @@ module RegisterMailDomain = struct
 
   let request context (request : register_mail_domain_request) =
     let input = Json_serializers.register_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.RegisterMailDomain" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.RegisterMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_mail_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_mail_domain_request) =
     let input = Json_serializers.register_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.RegisterMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_mail_domain_response_of_yojson
       ~error_deserializer
@@ -3367,14 +3374,14 @@ module RegisterToWorkMail = struct
 
   let request context (request : register_to_work_mail_request) =
     let input = Json_serializers.register_to_work_mail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.RegisterToWorkMail" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.RegisterToWorkMail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_to_work_mail_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_to_work_mail_request) =
     let input = Json_serializers.register_to_work_mail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.RegisterToWorkMail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_to_work_mail_response_of_yojson
       ~error_deserializer
@@ -3430,14 +3437,14 @@ module ResetPassword = struct
 
   let request context (request : reset_password_request) =
     let input = Json_serializers.reset_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.ResetPassword" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.reset_password_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ResetPassword" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.reset_password_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : reset_password_request) =
     let input = Json_serializers.reset_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.ResetPassword"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.ResetPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reset_password_response_of_yojson ~error_deserializer
 end
 
@@ -3473,14 +3480,14 @@ module StartMailboxExportJob = struct
 
   let request context (request : start_mailbox_export_job_request) =
     let input = Json_serializers.start_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.StartMailboxExportJob" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.StartMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_mailbox_export_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_mailbox_export_job_request) =
     let input = Json_serializers.start_mailbox_export_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.StartMailboxExportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_mailbox_export_job_response_of_yojson
       ~error_deserializer
@@ -3514,14 +3521,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.TagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -3554,14 +3561,14 @@ module TestAvailabilityConfiguration = struct
 
   let request context (request : test_availability_configuration_request) =
     let input = Json_serializers.test_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.TestAvailabilityConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.TestAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.test_availability_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : test_availability_configuration_request) =
     let input = Json_serializers.test_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.TestAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.test_availability_configuration_response_of_yojson
       ~error_deserializer
@@ -3584,14 +3591,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -3624,14 +3631,14 @@ module UpdateAvailabilityConfiguration = struct
 
   let request context (request : update_availability_configuration_request) =
     let input = Json_serializers.update_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_availability_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_availability_configuration_request) =
     let input = Json_serializers.update_availability_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateAvailabilityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_availability_configuration_response_of_yojson
       ~error_deserializer
@@ -3670,14 +3677,14 @@ module UpdateDefaultMailDomain = struct
 
   let request context (request : update_default_mail_domain_request) =
     let input = Json_serializers.update_default_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateDefaultMailDomain"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateDefaultMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_default_mail_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_default_mail_domain_request) =
     let input = Json_serializers.update_default_mail_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateDefaultMailDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_default_mail_domain_response_of_yojson
       ~error_deserializer
@@ -3719,14 +3726,14 @@ module UpdateGroup = struct
 
   let request context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateGroup" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.UpdateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 end
 
@@ -3769,14 +3776,14 @@ module UpdateImpersonationRole = struct
 
   let request context (request : update_impersonation_role_request) =
     let input = Json_serializers.update_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateImpersonationRole"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_impersonation_role_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_impersonation_role_request) =
     let input = Json_serializers.update_impersonation_role_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateImpersonationRole" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_impersonation_role_response_of_yojson
       ~error_deserializer
@@ -3814,14 +3821,14 @@ module UpdateMailboxQuota = struct
 
   let request context (request : update_mailbox_quota_request) =
     let input = Json_serializers.update_mailbox_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateMailboxQuota" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateMailboxQuota" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_mailbox_quota_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_mailbox_quota_request) =
     let input = Json_serializers.update_mailbox_quota_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateMailboxQuota" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_mailbox_quota_response_of_yojson
       ~error_deserializer
@@ -3856,14 +3863,14 @@ module UpdateMobileDeviceAccessRule = struct
 
   let request context (request : update_mobile_device_access_rule_request) =
     let input = Json_serializers.update_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateMobileDeviceAccessRule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_mobile_device_access_rule_request) =
     let input = Json_serializers.update_mobile_device_access_rule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdateMobileDeviceAccessRule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_mobile_device_access_rule_response_of_yojson
       ~error_deserializer
@@ -3927,14 +3934,14 @@ module UpdatePrimaryEmailAddress = struct
 
   let request context (request : update_primary_email_address_request) =
     let input = Json_serializers.update_primary_email_address_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdatePrimaryEmailAddress"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdatePrimaryEmailAddress" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_primary_email_address_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_primary_email_address_request) =
     let input = Json_serializers.update_primary_email_address_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkMailService.UpdatePrimaryEmailAddress" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_primary_email_address_response_of_yojson
       ~error_deserializer
@@ -4000,14 +4007,14 @@ module UpdateResource = struct
 
   let request context (request : update_resource_request) =
     let input = Json_serializers.update_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_resource_request) =
     let input = Json_serializers.update_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.UpdateResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_resource_response_of_yojson ~error_deserializer
 end
 
@@ -4057,13 +4064,13 @@ module UpdateUser = struct
 
   let request context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkMailService.UpdateUser" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"WorkMailService.UpdateUser"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_user_request) =
     let input = Json_serializers.update_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkMailService.UpdateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkMailService.UpdateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_response_of_yojson ~error_deserializer
 end
