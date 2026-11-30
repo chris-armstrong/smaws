@@ -43,9 +43,9 @@ module SendSSHPublicKey : sig
 end
 [@@ocaml.doc
   "Pushes an SSH public key to the specified EC2 instance for use by the specified user. The key \
-   remains for 60 seconds. For more information, see \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html}Connect \
-   to your Linux instance using EC2 Instance Connect} in the {i Amazon EC2 User Guide}.\n"]
+   remains for 60 seconds. For more information, see {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Connect-using-EC2-Instance-Connect.html \
+   }Connect to your Linux instance using EC2 Instance Connect} in the {i Amazon EC2 User Guide}."]
 
 module SendSerialConsoleSSHPublicKey : sig
   val error_to_string :
@@ -108,6 +108,6 @@ end
 [@@ocaml.doc
   "Pushes an SSH public key to the specified EC2 instance. The key remains for 60 seconds, which \
    gives you 60 seconds to establish a serial console connection to the instance using SSH. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html}EC2 Serial \
-   Console} in the {i Amazon EC2 User Guide}.\n"]
+   more information, see {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-serial-console.html }EC2 Serial \
+   Console} in the {i Amazon EC2 User Guide}."]

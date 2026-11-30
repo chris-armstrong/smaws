@@ -1,4 +1,8 @@
-(** Workspaces Instances client library built on EIO. *)
+[@@@ocaml.text
+"Amazon WorkSpaces Instances provides an API framework for managing virtual workspace environments \
+ across multiple AWS regions, enabling programmatic creation and configuration of desktop \
+ infrastructure.\n\n\
+ Workspaces Instances client library built on EIO."]
 
 open Types
 
@@ -423,7 +427,7 @@ module AssociateVolume : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Attaches a volume to a WorkSpace Instance.\n"]
+[@@ocaml.doc "Attaches a volume to a WorkSpace Instance."]
 
 module CreateVolume : sig
   val error_to_string :
@@ -463,7 +467,7 @@ module CreateVolume : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new volume for WorkSpace Instances.\n"]
+[@@ocaml.doc "Creates a new volume for WorkSpace Instances."]
 
 module CreateWorkspaceInstance : sig
   val error_to_string :
@@ -505,7 +509,7 @@ module CreateWorkspaceInstance : sig
 end
 [@@ocaml.doc
   "Launches a new WorkSpace Instance with specified configuration parameters, enabling \
-   programmatic workspace deployment.\n"]
+   programmatic workspace deployment."]
 
 module DeleteVolume : sig
   val error_to_string :
@@ -545,7 +549,7 @@ module DeleteVolume : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a specified volume.\n"]
+[@@ocaml.doc "Deletes a specified volume."]
 
 module DeleteWorkspaceInstance : sig
   val error_to_string :
@@ -587,9 +591,7 @@ module DeleteWorkspaceInstance : sig
 end
 [@@ocaml.doc
   "Deletes the specified WorkSpace\n\n\
-  \  Usage of this API will result in deletion of the resource in question.\n\
-  \  \n\
-  \   "]
+  \  Usage of this API will result in deletion of the resource in question."]
 
 module DisassociateVolume : sig
   val error_to_string :
@@ -629,7 +631,7 @@ module DisassociateVolume : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Detaches a volume from a WorkSpace Instance.\n"]
+[@@ocaml.doc "Detaches a volume from a WorkSpace Instance."]
 
 module GetWorkspaceInstance : sig
   val error_to_string :
@@ -666,7 +668,7 @@ module GetWorkspaceInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves detailed information about a specific WorkSpace Instance.\n"]
+[@@ocaml.doc "Retrieves detailed information about a specific WorkSpace Instance."]
 
 module ListInstanceTypes : sig
   val error_to_string :
@@ -702,7 +704,7 @@ module ListInstanceTypes : sig
 end
 [@@ocaml.doc
   "Retrieves a list of instance types supported by Amazon WorkSpaces Instances, enabling precise \
-   workspace infrastructure configuration.\n"]
+   workspace infrastructure configuration."]
 
 module ListRegions : sig
   val error_to_string :
@@ -738,7 +740,7 @@ module ListRegions : sig
 end
 [@@ocaml.doc
   "Retrieves a list of AWS regions supported by Amazon WorkSpaces Instances, enabling region \
-   discovery for workspace deployments.\n"]
+   discovery for workspace deployments."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -775,7 +777,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves tags for a WorkSpace Instance.\n"]
+[@@ocaml.doc "Retrieves tags for a WorkSpace Instance."]
 
 module ListWorkspaceInstances : sig
   val error_to_string :
@@ -809,7 +811,7 @@ module ListWorkspaceInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a collection of WorkSpaces Instances based on specified filters.\n"]
+[@@ocaml.doc "Retrieves a collection of WorkSpaces Instances based on specified filters."]
 
 module TagResource : sig
   val error_to_string :
@@ -846,9 +848,9 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds tags to a WorkSpace Instance.\n"]
+[@@ocaml.doc "Adds tags to a WorkSpace Instance."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -884,7 +886,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from a WorkSpace Instance.\n"]
+[@@ocaml.doc "Removes tags from a WorkSpace Instance."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1,4 +1,6 @@
-(** Machine Learning client library built on EIO. *)
+[@@@ocaml.text
+"Definition of the public APIs exposed by Amazon Machine Learning\n\n\
+ Machine Learning client library built on EIO."]
 
 open Types
 
@@ -562,7 +564,7 @@ end
 [@@ocaml.doc
   "Adds one or more tags to an object, up to a limit of 10. Each tag consists of a key and an \
    optional value. If you add a tag using a key that is already associated with the ML object, \
-   [AddTags] updates the tag's value.\n"]
+   {!module-AddTags} updates the tag's value."]
 
 module CreateBatchPrediction : sig
   val error_to_string :
@@ -595,17 +597,17 @@ module CreateBatchPrediction : sig
 end
 [@@ocaml.doc
   "Generates predictions for a group of observations. The observations to process exist in one or \
-   more data files referenced by a [DataSource]. This operation creates a new [BatchPrediction], \
-   and uses an [MLModel] and the data files referenced by the [DataSource] as information sources. \
-   \n\n\
-  \  [CreateBatchPrediction] is an asynchronous operation. In response to [CreateBatchPrediction], \
-   Amazon Machine Learning (Amazon ML) immediately returns and sets the [BatchPrediction] status \
-   to [PENDING]. After the [BatchPrediction] completes, Amazon ML sets the status to [COMPLETED]. \n\
-  \ \n\
-  \  You can poll for status updates by using the [GetBatchPrediction] operation and checking the \
-   [Status] parameter of the result. After the [COMPLETED] status appears, the results are \
-   available in the location specified by the [OutputUri] parameter.\n\
-  \  "]
+   more data files referenced by a {!Types.type-data_source}. This operation creates a new \
+   {!Types.type-batch_prediction}, and uses an {!Types.type-ml_model} and the data files \
+   referenced by the {!Types.type-data_source} as information sources. \n\n\
+  \  {!module-CreateBatchPrediction} is an asynchronous operation. In response to \
+   {!module-CreateBatchPrediction}, Amazon Machine Learning (Amazon ML) immediately returns and \
+   sets the {!Types.type-batch_prediction} status to [PENDING]. After the \
+   {!Types.type-batch_prediction} completes, Amazon ML sets the status to [COMPLETED]. \n\n\
+  \ You can poll for status updates by using the {!module-GetBatchPrediction} operation and \
+   checking the [Status] parameter of the result. After the [COMPLETED] status appears, the \
+   results are available in the location specified by the \
+   {!Types.type-create_batch_prediction_input.output_uri} parameter."]
 
 module CreateDataSourceFromRDS : sig
   val error_to_string :
@@ -637,19 +639,19 @@ module CreateDataSourceFromRDS : sig
     result
 end
 [@@ocaml.doc
-  "Creates a [DataSource] object from an {{:http://aws.amazon.com/rds/} Amazon Relational Database \
-   Service} (Amazon RDS). A [DataSource] references data that can be used to perform \
-   [CreateMLModel], [CreateEvaluation], or [CreateBatchPrediction] operations.\n\n\
-  \  [CreateDataSourceFromRDS] is an asynchronous operation. In response to \
-   [CreateDataSourceFromRDS], Amazon Machine Learning (Amazon ML) immediately returns and sets the \
-   [DataSource] status to [PENDING]. After the [DataSource] is created and ready for use, Amazon \
-   ML sets the [Status] parameter to [COMPLETED]. [DataSource] in the [COMPLETED] or [PENDING] \
-   state can be used only to perform [>CreateMLModel]>, [CreateEvaluation], or \
-   [CreateBatchPrediction] operations. \n\
-  \ \n\
-  \   If Amazon ML cannot accept the input source, it sets the [Status] parameter to [FAILED] and \
-   includes an error message in the [Message] attribute of the [GetDataSource] operation response. \n\
-  \  "]
+  "Creates a {!Types.type-data_source} object from an {{: http://aws.amazon.com/rds/ } Amazon \
+   Relational Database Service} (Amazon RDS). A {!Types.type-data_source} references data that can \
+   be used to perform {!module-CreateMLModel}, {!module-CreateEvaluation}, or \
+   {!module-CreateBatchPrediction} operations.\n\n\
+  \  {!module-CreateDataSourceFromRDS} is an asynchronous operation. In response to \
+   {!module-CreateDataSourceFromRDS}, Amazon Machine Learning (Amazon ML) immediately returns and \
+   sets the {!Types.type-data_source} status to [PENDING]. After the {!Types.type-data_source} is \
+   created and ready for use, Amazon ML sets the [Status] parameter to [COMPLETED]. \
+   {!Types.type-data_source} in the [COMPLETED] or [PENDING] state can be used only to perform \
+   [>CreateMLModel]>, {!module-CreateEvaluation}, or {!module-CreateBatchPrediction} operations. \n\n\
+  \  If Amazon ML cannot accept the input source, it sets the [Status] parameter to [FAILED] and \
+   includes an error message in the {!Types.type-message} attribute of the {!module-GetDataSource} \
+   operation response."]
 
 module CreateDataSourceFromRedshift : sig
   val error_to_string :
@@ -681,36 +683,36 @@ module CreateDataSourceFromRedshift : sig
     result
 end
 [@@ocaml.doc
-  "Creates a [DataSource] from a database hosted on an Amazon Redshift cluster. A [DataSource] \
-   references data that can be used to perform either [CreateMLModel], [CreateEvaluation], or \
-   [CreateBatchPrediction] operations.\n\n\
-  \  [CreateDataSourceFromRedshift] is an asynchronous operation. In response to \
-   [CreateDataSourceFromRedshift], Amazon Machine Learning (Amazon ML) immediately returns and \
-   sets the [DataSource] status to [PENDING]. After the [DataSource] is created and ready for use, \
-   Amazon ML sets the [Status] parameter to [COMPLETED]. [DataSource] in [COMPLETED] or [PENDING] \
-   states can be used to perform only [CreateMLModel], [CreateEvaluation], or \
-   [CreateBatchPrediction] operations. \n\
-  \ \n\
-  \   If Amazon ML can't accept the input source, it sets the [Status] parameter to [FAILED] and \
-   includes an error message in the [Message] attribute of the [GetDataSource] operation response. \n\
-  \  \n\
-  \   The observations should be contained in the database hosted on an Amazon Redshift cluster \
-   and should be specified by a [SelectSqlQuery] query. Amazon ML executes an [Unload] command in \
-   Amazon Redshift to transfer the result set of the [SelectSqlQuery] query to [S3StagingLocation].\n\
-  \   \n\
-  \    After the [DataSource] has been created, it's ready for use in evaluations and batch \
-   predictions. If you plan to use the [DataSource] to train an [MLModel], the [DataSource] also \
-   requires a recipe. A recipe describes how each input variable will be used in training an \
-   [MLModel]. Will the variable be included or excluded from training? Will the variable be \
-   manipulated; for example, will it be combined with another variable or will it be split apart \
-   into word combinations? The recipe provides answers to these questions.\n\
-  \    \n\
-  \     You can't change an existing datasource, but you can copy and modify the settings from an \
-   existing Amazon Redshift datasource to create a new datasource. To do so, call [GetDataSource] \
-   for an existing datasource and copy the values to a [CreateDataSource] call. Change the \
-   settings that you want to change and make sure that all required fields have the appropriate \
-   values.\n\
-  \     "]
+  "Creates a {!Types.type-data_source} from a database hosted on an Amazon Redshift cluster. A \
+   {!Types.type-data_source} references data that can be used to perform either \
+   {!module-CreateMLModel}, {!module-CreateEvaluation}, or {!module-CreateBatchPrediction} \
+   operations.\n\n\
+  \  {!module-CreateDataSourceFromRedshift} is an asynchronous operation. In response to \
+   {!module-CreateDataSourceFromRedshift}, Amazon Machine Learning (Amazon ML) immediately returns \
+   and sets the {!Types.type-data_source} status to [PENDING]. After the {!Types.type-data_source} \
+   is created and ready for use, Amazon ML sets the [Status] parameter to [COMPLETED]. \
+   {!Types.type-data_source} in [COMPLETED] or [PENDING] states can be used to perform only \
+   {!module-CreateMLModel}, {!module-CreateEvaluation}, or {!module-CreateBatchPrediction} \
+   operations. \n\n\
+  \  If Amazon ML can't accept the input source, it sets the [Status] parameter to [FAILED] and \
+   includes an error message in the {!Types.type-message} attribute of the {!module-GetDataSource} \
+   operation response. \n\n\
+  \ The observations should be contained in the database hosted on an Amazon Redshift cluster and \
+   should be specified by a [SelectSqlQuery] query. Amazon ML executes an [Unload] command in \
+   Amazon Redshift to transfer the result set of the [SelectSqlQuery] query to \
+   [S3StagingLocation].\n\n\
+  \ After the {!Types.type-data_source} has been created, it's ready for use in evaluations and \
+   batch predictions. If you plan to use the {!Types.type-data_source} to train an \
+   {!Types.type-ml_model}, the {!Types.type-data_source} also requires a recipe. A recipe \
+   describes how each input variable will be used in training an {!Types.type-ml_model}. Will the \
+   variable be included or excluded from training? Will the variable be manipulated; for example, \
+   will it be combined with another variable or will it be split apart into word combinations? The \
+   recipe provides answers to these questions.\n\n\
+  \ You can't change an existing datasource, but you can copy and modify the settings from an \
+   existing Amazon Redshift datasource to create a new datasource. To do so, call \
+   {!module-GetDataSource} for an existing datasource and copy the values to a [CreateDataSource] \
+   call. Change the settings that you want to change and make sure that all required fields have \
+   the appropriate values."]
 
 module CreateDataSourceFromS3 : sig
   val error_to_string :
@@ -742,31 +744,32 @@ module CreateDataSourceFromS3 : sig
     result
 end
 [@@ocaml.doc
-  "Creates a [DataSource] object. A [DataSource] references data that can be used to perform \
-   [CreateMLModel], [CreateEvaluation], or [CreateBatchPrediction] operations.\n\n\
-  \  [CreateDataSourceFromS3] is an asynchronous operation. In response to \
-   [CreateDataSourceFromS3], Amazon Machine Learning (Amazon ML) immediately returns and sets the \
-   [DataSource] status to [PENDING]. After the [DataSource] has been created and is ready for use, \
-   Amazon ML sets the [Status] parameter to [COMPLETED]. [DataSource] in the [COMPLETED] or \
-   [PENDING] state can be used to perform only [CreateMLModel], [CreateEvaluation] or \
-   [CreateBatchPrediction] operations. \n\
-  \ \n\
-  \   If Amazon ML can't accept the input source, it sets the [Status] parameter to [FAILED] and \
-   includes an error message in the [Message] attribute of the [GetDataSource] operation response. \n\
-  \  \n\
-  \   The observation data used in a [DataSource] should be ready to use; that is, it should have \
-   a consistent structure, and missing data values should be kept to a minimum. The observation \
-   data must reside in one or more .csv files in an Amazon Simple Storage Service (Amazon S3) \
-   location, along with a schema that describes the data items by name and type. The same schema \
-   must be used for all of the data files referenced by the [DataSource]. \n\
-  \   \n\
-  \    After the [DataSource] has been created, it's ready to use in evaluations and batch \
-   predictions. If you plan to use the [DataSource] to train an [MLModel], the [DataSource] also \
-   needs a recipe. A recipe describes how each input variable will be used in training an \
-   [MLModel]. Will the variable be included or excluded from training? Will the variable be \
-   manipulated; for example, will it be combined with another variable or will it be split apart \
-   into word combinations? The recipe provides answers to these questions.\n\
-  \    "]
+  "Creates a {!Types.type-data_source} object. A {!Types.type-data_source} references data that \
+   can be used to perform {!module-CreateMLModel}, {!module-CreateEvaluation}, or \
+   {!module-CreateBatchPrediction} operations.\n\n\
+  \  {!module-CreateDataSourceFromS3} is an asynchronous operation. In response to \
+   {!module-CreateDataSourceFromS3}, Amazon Machine Learning (Amazon ML) immediately returns and \
+   sets the {!Types.type-data_source} status to [PENDING]. After the {!Types.type-data_source} has \
+   been created and is ready for use, Amazon ML sets the [Status] parameter to [COMPLETED]. \
+   {!Types.type-data_source} in the [COMPLETED] or [PENDING] state can be used to perform only \
+   {!module-CreateMLModel}, {!module-CreateEvaluation} or {!module-CreateBatchPrediction} \
+   operations. \n\n\
+  \  If Amazon ML can't accept the input source, it sets the [Status] parameter to [FAILED] and \
+   includes an error message in the {!Types.type-message} attribute of the {!module-GetDataSource} \
+   operation response. \n\n\
+  \ The observation data used in a {!Types.type-data_source} should be ready to use; that is, it \
+   should have a consistent structure, and missing data values should be kept to a minimum. The \
+   observation data must reside in one or more .csv files in an Amazon Simple Storage Service \
+   (Amazon S3) location, along with a schema that describes the data items by name and type. The \
+   same schema must be used for all of the data files referenced by the {!Types.type-data_source}. \
+   \n\n\
+  \ After the {!Types.type-data_source} has been created, it's ready to use in evaluations and \
+   batch predictions. If you plan to use the {!Types.type-data_source} to train an \
+   {!Types.type-ml_model}, the {!Types.type-data_source} also needs a recipe. A recipe describes \
+   how each input variable will be used in training an {!Types.type-ml_model}. Will the variable \
+   be included or excluded from training? Will the variable be manipulated; for example, will it \
+   be combined with another variable or will it be split apart into word combinations? The recipe \
+   provides answers to these questions."]
 
 module CreateEvaluation : sig
   val error_to_string :
@@ -798,20 +801,21 @@ module CreateEvaluation : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new [Evaluation] of an [MLModel]. An [MLModel] is evaluated on a set of observations \
-   associated to a [DataSource]. Like a [DataSource] for an [MLModel], the [DataSource] for an \
-   [Evaluation] contains values for the [Target Variable]. The [Evaluation] compares the predicted \
-   result for each observation to the actual outcome and provides a summary so that you know how \
-   effective the [MLModel] functions on the test data. Evaluation generates a relevant performance \
-   metric, such as BinaryAUC, RegressionRMSE or MulticlassAvgFScore based on the corresponding \
-   [MLModelType]: [BINARY], [REGRESSION] or [MULTICLASS]. \n\n\
-  \  [CreateEvaluation] is an asynchronous operation. In response to [CreateEvaluation], Amazon \
-   Machine Learning (Amazon ML) immediately returns and sets the evaluation status to [PENDING]. \
-   After the [Evaluation] is created and ready for use, Amazon ML sets the status to [COMPLETED]. \n\
-  \ \n\
-  \  You can use the [GetEvaluation] operation to check progress of the evaluation during the \
-   creation operation.\n\
-  \  "]
+  "Creates a new {!Types.type-evaluation} of an {!Types.type-ml_model}. An {!Types.type-ml_model} \
+   is evaluated on a set of observations associated to a {!Types.type-data_source}. Like a \
+   {!Types.type-data_source} for an {!Types.type-ml_model}, the {!Types.type-data_source} for an \
+   {!Types.type-evaluation} contains values for the [Target Variable]. The \
+   {!Types.type-evaluation} compares the predicted result for each observation to the actual \
+   outcome and provides a summary so that you know how effective the {!Types.type-ml_model} \
+   functions on the test data. Evaluation generates a relevant performance metric, such as \
+   BinaryAUC, RegressionRMSE or MulticlassAvgFScore based on the corresponding \
+   {!Types.type-ml_model_type}: [BINARY], [REGRESSION] or [MULTICLASS]. \n\n\
+  \  {!module-CreateEvaluation} is an asynchronous operation. In response to \
+   {!module-CreateEvaluation}, Amazon Machine Learning (Amazon ML) immediately returns and sets \
+   the evaluation status to [PENDING]. After the {!Types.type-evaluation} is created and ready for \
+   use, Amazon ML sets the status to [COMPLETED]. \n\n\
+  \ You can use the {!module-GetEvaluation} operation to check progress of the evaluation during \
+   the creation operation."]
 
 module CreateMLModel : sig
   val error_to_string :
@@ -843,21 +847,21 @@ module CreateMLModel : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new [MLModel] using the [DataSource] and the recipe as information sources. \n\n\
-  \ An [MLModel] is nearly immutable. Users can update only the [MLModelName] and the \
-   [ScoreThreshold] in an [MLModel] without creating a new [MLModel]. \n\
-  \ \n\
-  \   [CreateMLModel] is an asynchronous operation. In response to [CreateMLModel], Amazon Machine \
-   Learning (Amazon ML) immediately returns and sets the [MLModel] status to [PENDING]. After the \
-   [MLModel] has been created and ready is for use, Amazon ML sets the status to [COMPLETED]. \n\
-  \  \n\
-  \   You can use the [GetMLModel] operation to check the progress of the [MLModel] during the \
-   creation operation.\n\
-  \   \n\
-  \     [CreateMLModel] requires a [DataSource] with computed statistics, which can be created by \
-   setting [ComputeStatistics] to [true] in [CreateDataSourceFromRDS], [CreateDataSourceFromS3], \
-   or [CreateDataSourceFromRedshift] operations. \n\
-  \    "]
+  "Creates a new {!Types.type-ml_model} using the {!Types.type-data_source} and the recipe as \
+   information sources. \n\n\
+  \ An {!Types.type-ml_model} is nearly immutable. Users can update only the \
+   {!Types.type-create_ml_model_input.ml_model_name} and the {!Types.type-score_threshold} in an \
+   {!Types.type-ml_model} without creating a new {!Types.type-ml_model}. \n\n\
+  \  {!module-CreateMLModel} is an asynchronous operation. In response to {!module-CreateMLModel}, \
+   Amazon Machine Learning (Amazon ML) immediately returns and sets the {!Types.type-ml_model} \
+   status to [PENDING]. After the {!Types.type-ml_model} has been created and ready is for use, \
+   Amazon ML sets the status to [COMPLETED]. \n\n\
+  \ You can use the {!module-GetMLModel} operation to check the progress of the \
+   {!Types.type-ml_model} during the creation operation.\n\n\
+  \  {!module-CreateMLModel} requires a {!Types.type-data_source} with computed statistics, which \
+   can be created by setting {!Types.type-compute_statistics} to [true] in \
+   {!module-CreateDataSourceFromRDS}, {!module-CreateDataSourceFromS3}, or \
+   {!module-CreateDataSourceFromRedshift} operations."]
 
 module CreateRealtimeEndpoint : sig
   val error_to_string :
@@ -889,8 +893,9 @@ module CreateRealtimeEndpoint : sig
     result
 end
 [@@ocaml.doc
-  "Creates a real-time endpoint for the [MLModel]. The endpoint contains the URI of the [MLModel]; \
-   that is, the location to send real-time prediction requests for the specified [MLModel].\n"]
+  "Creates a real-time endpoint for the {!Types.type-ml_model}. The endpoint contains the URI of \
+   the {!Types.type-ml_model}; that is, the location to send real-time prediction requests for the \
+   specified {!Types.type-ml_model}."]
 
 module DeleteBatchPrediction : sig
   val error_to_string :
@@ -922,12 +927,11 @@ module DeleteBatchPrediction : sig
     result
 end
 [@@ocaml.doc
-  "Assigns the DELETED status to a [BatchPrediction], rendering it unusable.\n\n\
-  \ After using the [DeleteBatchPrediction] operation, you can use the [GetBatchPrediction] \
-   operation to verify that the status of the [BatchPrediction] changed to DELETED.\n\
-  \ \n\
-  \   {b Caution:} The result of the [DeleteBatchPrediction] operation is irreversible.\n\
-  \  "]
+  "Assigns the DELETED status to a {!Types.type-batch_prediction}, rendering it unusable.\n\n\
+  \ After using the {!module-DeleteBatchPrediction} operation, you can use the \
+   {!module-GetBatchPrediction} operation to verify that the status of the \
+   {!Types.type-batch_prediction} changed to DELETED.\n\n\
+  \  {b Caution:} The result of the {!module-DeleteBatchPrediction} operation is irreversible."]
 
 module DeleteDataSource : sig
   val error_to_string :
@@ -959,12 +963,10 @@ module DeleteDataSource : sig
     result
 end
 [@@ocaml.doc
-  "Assigns the DELETED status to a [DataSource], rendering it unusable.\n\n\
-  \ After using the [DeleteDataSource] operation, you can use the [GetDataSource] operation to \
-   verify that the status of the [DataSource] changed to DELETED.\n\
-  \ \n\
-  \   {b Caution:} The results of the [DeleteDataSource] operation are irreversible.\n\
-  \  "]
+  "Assigns the DELETED status to a {!Types.type-data_source}, rendering it unusable.\n\n\
+  \ After using the {!module-DeleteDataSource} operation, you can use the {!module-GetDataSource} \
+   operation to verify that the status of the {!Types.type-data_source} changed to DELETED.\n\n\
+  \  {b Caution:} The results of the {!module-DeleteDataSource} operation are irreversible."]
 
 module DeleteEvaluation : sig
   val error_to_string :
@@ -996,12 +998,11 @@ module DeleteEvaluation : sig
     result
 end
 [@@ocaml.doc
-  "Assigns the [DELETED] status to an [Evaluation], rendering it unusable.\n\n\
-  \ After invoking the [DeleteEvaluation] operation, you can use the [GetEvaluation] operation to \
-   verify that the status of the [Evaluation] changed to [DELETED].\n\
-  \ \n\
-  \   {b Caution:} The results of the [DeleteEvaluation] operation are irreversible.\n\
-  \  "]
+  "Assigns the [DELETED] status to an {!Types.type-evaluation}, rendering it unusable.\n\n\
+  \ After invoking the {!module-DeleteEvaluation} operation, you can use the \
+   {!module-GetEvaluation} operation to verify that the status of the {!Types.type-evaluation} \
+   changed to [DELETED].\n\n\
+  \  {b Caution:} The results of the {!module-DeleteEvaluation} operation are irreversible."]
 
 module DeleteMLModel : sig
   val error_to_string :
@@ -1033,12 +1034,10 @@ module DeleteMLModel : sig
     result
 end
 [@@ocaml.doc
-  "Assigns the [DELETED] status to an [MLModel], rendering it unusable.\n\n\
-  \ After using the [DeleteMLModel] operation, you can use the [GetMLModel] operation to verify \
-   that the status of the [MLModel] changed to DELETED.\n\
-  \ \n\
-  \   {b Caution:} The result of the [DeleteMLModel] operation is irreversible.\n\
-  \  "]
+  "Assigns the [DELETED] status to an {!Types.type-ml_model}, rendering it unusable.\n\n\
+  \ After using the {!module-DeleteMLModel} operation, you can use the {!module-GetMLModel} \
+   operation to verify that the status of the {!Types.type-ml_model} changed to DELETED.\n\n\
+  \  {b Caution:} The result of the {!module-DeleteMLModel} operation is irreversible."]
 
 module DeleteRealtimeEndpoint : sig
   val error_to_string :
@@ -1069,7 +1068,7 @@ module DeleteRealtimeEndpoint : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a real time endpoint of an [MLModel].\n"]
+[@@ocaml.doc "Deletes a real time endpoint of an {!Types.type-ml_model}."]
 
 module DeleteTags : sig
   val error_to_string :
@@ -1106,8 +1105,7 @@ end
 [@@ocaml.doc
   "Deletes the specified tags associated with an ML object. After this operation is complete, you \
    can't recover deleted tags.\n\n\
-  \ If you specify a tag that doesn't exist, Amazon ML ignores it.\n\
-  \ "]
+  \ If you specify a tag that doesn't exist, Amazon ML ignores it."]
 
 module DescribeBatchPredictions : sig
   val error_to_string :
@@ -1136,7 +1134,8 @@ module DescribeBatchPredictions : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of [BatchPrediction] operations that match the search criteria in the request.\n"]
+  "Returns a list of {!Types.type-batch_prediction} operations that match the search criteria in \
+   the request."]
 
 module DescribeDataSources : sig
   val error_to_string :
@@ -1164,7 +1163,8 @@ module DescribeDataSources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of [DataSource] that match the search criteria in the request.\n"]
+[@@ocaml.doc
+  "Returns a list of {!Types.type-data_source} that match the search criteria in the request."]
 
 module DescribeEvaluations : sig
   val error_to_string :
@@ -1193,7 +1193,7 @@ module DescribeEvaluations : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of [DescribeEvaluations] that match the search criteria in the request.\n"]
+  "Returns a list of {!module-DescribeEvaluations} that match the search criteria in the request."]
 
 module DescribeMLModels : sig
   val error_to_string :
@@ -1221,7 +1221,8 @@ module DescribeMLModels : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of [MLModel] that match the search criteria in the request.\n"]
+[@@ocaml.doc
+  "Returns a list of {!Types.type-ml_model} that match the search criteria in the request."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -1252,7 +1253,7 @@ module DescribeTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes one or more of the tags for your Amazon ML object.\n"]
+[@@ocaml.doc "Describes one or more of the tags for your Amazon ML object."]
 
 module GetBatchPrediction : sig
   val error_to_string :
@@ -1284,8 +1285,8 @@ module GetBatchPrediction : sig
     result
 end
 [@@ocaml.doc
-  "Returns a [BatchPrediction] that includes detailed metadata, status, and data file information \
-   for a [Batch Prediction] request.\n"]
+  "Returns a {!Types.type-batch_prediction} that includes detailed metadata, status, and data file \
+   information for a [Batch Prediction] request."]
 
 module GetDataSource : sig
   val error_to_string :
@@ -1317,11 +1318,10 @@ module GetDataSource : sig
     result
 end
 [@@ocaml.doc
-  "Returns a [DataSource] that includes metadata and data file information, as well as the current \
-   status of the [DataSource].\n\n\
-  \  [GetDataSource] provides results in normal or verbose format. The verbose format adds the \
-   schema description and the list of files pointed to by the DataSource to the normal format.\n\
-  \ "]
+  "Returns a {!Types.type-data_source} that includes metadata and data file information, as well \
+   as the current status of the {!Types.type-data_source}.\n\n\
+  \  {!module-GetDataSource} provides results in normal or verbose format. The verbose format adds \
+   the schema description and the list of files pointed to by the DataSource to the normal format."]
 
 module GetEvaluation : sig
   val error_to_string :
@@ -1353,7 +1353,8 @@ module GetEvaluation : sig
     result
 end
 [@@ocaml.doc
-  "Returns an [Evaluation] that includes metadata as well as the current status of the [Evaluation].\n"]
+  "Returns an {!Types.type-evaluation} that includes metadata as well as the current status of the \
+   {!Types.type-evaluation}."]
 
 module GetMLModel : sig
   val error_to_string :
@@ -1385,10 +1386,9 @@ module GetMLModel : sig
     result
 end
 [@@ocaml.doc
-  "Returns an [MLModel] that includes detailed metadata, data source information, and the current \
-   status of the [MLModel].\n\n\
-  \  [GetMLModel] provides results in normal or verbose format. \n\
-  \ "]
+  "Returns an {!Types.type-ml_model} that includes detailed metadata, data source information, and \
+   the current status of the {!Types.type-ml_model}.\n\n\
+  \  {!module-GetMLModel} provides results in normal or verbose format."]
 
 module Predict : sig
   val error_to_string :
@@ -1428,8 +1428,7 @@ end
 [@@ocaml.doc
   "Generates a prediction for the observation using the specified [ML Model].\n\n\
   \  {b Note:} Not all response parameters will be populated. Whether a response parameter is \
-   populated depends on the type of model requested.\n\
-  \ "]
+   populated depends on the type of model requested."]
 
 module UpdateBatchPrediction : sig
   val error_to_string :
@@ -1461,9 +1460,10 @@ module UpdateBatchPrediction : sig
     result
 end
 [@@ocaml.doc
-  "Updates the [BatchPredictionName] of a [BatchPrediction].\n\n\
-  \ You can use the [GetBatchPrediction] operation to view the contents of the updated data element.\n\
-  \ "]
+  "Updates the {!Types.type-update_batch_prediction_input.batch_prediction_name} of a \
+   {!Types.type-batch_prediction}.\n\n\
+  \ You can use the {!module-GetBatchPrediction} operation to view the contents of the updated \
+   data element."]
 
 module UpdateDataSource : sig
   val error_to_string :
@@ -1495,9 +1495,10 @@ module UpdateDataSource : sig
     result
 end
 [@@ocaml.doc
-  "Updates the [DataSourceName] of a [DataSource].\n\n\
-  \ You can use the [GetDataSource] operation to view the contents of the updated data element.\n\
-  \ "]
+  "Updates the {!Types.type-update_data_source_input.data_source_name} of a \
+   {!Types.type-data_source}.\n\n\
+  \ You can use the {!module-GetDataSource} operation to view the contents of the updated data \
+   element."]
 
 module UpdateEvaluation : sig
   val error_to_string :
@@ -1529,11 +1530,12 @@ module UpdateEvaluation : sig
     result
 end
 [@@ocaml.doc
-  "Updates the [EvaluationName] of an [Evaluation].\n\n\
-  \ You can use the [GetEvaluation] operation to view the contents of the updated data element.\n\
-  \ "]
+  "Updates the {!Types.type-update_evaluation_input.evaluation_name} of an \
+   {!Types.type-evaluation}.\n\n\
+  \ You can use the {!module-GetEvaluation} operation to view the contents of the updated data \
+   element."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateMLModel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1564,9 +1566,10 @@ module UpdateMLModel : sig
     result
 end
 [@@ocaml.doc
-  "Updates the [MLModelName] and the [ScoreThreshold] of an [MLModel].\n\n\
-  \ You can use the [GetMLModel] operation to view the contents of the updated data element.\n\
-  \ "]
+  "Updates the {!Types.type-update_ml_model_input.ml_model_name} and the \
+   {!Types.type-update_ml_model_input.score_threshold} of an {!Types.type-ml_model}.\n\n\
+  \ You can use the {!module-GetMLModel} operation to view the contents of the updated data \
+   element."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

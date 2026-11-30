@@ -37,7 +37,7 @@ module BatchGetInvoiceProfile : sig
 end
 [@@ocaml.doc
   "This gets the invoice profile associated with a set of accounts. The accounts must be linked \
-   accounts under the requester management account organization.\n"]
+   accounts under the requester management account organization."]
 
 module CreateInvoiceUnit : sig
   val error_to_string :
@@ -71,7 +71,7 @@ module CreateInvoiceUnit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This creates a new invoice unit with the provided definition.\n"]
+[@@ocaml.doc "This creates a new invoice unit with the provided definition."]
 
 module CreateProcurementPortalPreference : sig
   val error_to_string :
@@ -112,13 +112,12 @@ module CreateProcurementPortalPreference : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
   \ Creates a procurement portal preference configuration for e-invoice delivery and purchase \
    order retrieval. This preference defines how invoices are delivered to a procurement portal and \
-   how purchase orders are retrieved.\n\
-  \ "]
+   how purchase orders are retrieved."]
 
 module DeleteInvoiceUnit : sig
   val error_to_string :
@@ -155,7 +154,7 @@ module DeleteInvoiceUnit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This deletes an invoice unit with the provided invoice unit ARN. \n"]
+[@@ocaml.doc "This deletes an invoice unit with the provided invoice unit ARN."]
 
 module DeleteProcurementPortalPreference : sig
   val error_to_string :
@@ -196,12 +195,11 @@ module DeleteProcurementPortalPreference : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
   \ Deletes an existing procurement portal preference. This action cannot be undone. Active \
-   e-invoice delivery and PO retrieval configurations will be terminated.\n\
-  \ "]
+   e-invoice delivery and PO retrieval configurations will be terminated."]
 
 module GetInvoicePDF : sig
   val error_to_string :
@@ -244,7 +242,7 @@ end
    Amazon Web Services generated invoice identifiers and government provided identifiers do not \
    match, use the Amazon Web Services generated invoice identifier when making API requests. To \
    grant IAM permission to use this operation, the caller needs the [invoicing:GetInvoicePDF] \
-   policy action.\n"]
+   policy action."]
 
 module GetInvoiceUnit : sig
   val error_to_string :
@@ -281,7 +279,7 @@ module GetInvoiceUnit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This retrieves the invoice unit definition.\n"]
+[@@ocaml.doc "This retrieves the invoice unit definition."]
 
 module GetProcurementPortalPreference : sig
   val error_to_string :
@@ -325,11 +323,10 @@ module GetProcurementPortalPreference : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
-  \ Retrieves the details of a specific procurement portal preference configuration.\n\
-  \ "]
+  \ Retrieves the details of a specific procurement portal preference configuration."]
 
 module ListInvoiceSummaries : sig
   val error_to_string :
@@ -366,7 +363,7 @@ module ListInvoiceSummaries : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves your invoice details programmatically, without line item details.\n"]
+[@@ocaml.doc "Retrieves your invoice details programmatically, without line item details."]
 
 module ListInvoiceUnits : sig
   val error_to_string :
@@ -402,7 +399,7 @@ module ListInvoiceUnits : sig
 end
 [@@ocaml.doc
   "This fetches a list of all invoice unit definitions for a given account, as of the provided \
-   [AsOf] date.\n"]
+   {!Types.type-list_invoice_units_request.as_of} date."]
 
 module ListProcurementPortalPreferences : sig
   val error_to_string :
@@ -443,12 +440,11 @@ module ListProcurementPortalPreferences : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
   \ Retrieves a list of procurement portal preferences associated with the Amazon Web Services \
-   account.\n\
-  \ "]
+   account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -485,7 +481,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags for a resource. \n"]
+[@@ocaml.doc "Lists the tags for a resource."]
 
 module PutProcurementPortalPreference : sig
   val error_to_string :
@@ -529,12 +525,11 @@ module PutProcurementPortalPreference : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
   \ Updates an existing procurement portal preference configuration. This operation can modify \
-   settings for e-invoice delivery and purchase order retrieval.\n\
-  \ "]
+   settings for e-invoice delivery and purchase order retrieval."]
 
 module TagResource : sig
   val error_to_string :
@@ -574,7 +569,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a tag to a resource. \n"]
+[@@ocaml.doc "Adds a tag to a resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -611,7 +606,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Removes a tag from a resource. \n"]
+[@@ocaml.doc "Removes a tag from a resource."]
 
 module UpdateInvoiceUnit : sig
   val error_to_string :
@@ -650,7 +645,7 @@ module UpdateInvoiceUnit : sig
 end
 [@@ocaml.doc
   "You can update the invoice unit configuration at any time, and Amazon Web Services will use the \
-   latest configuration at the end of the month.\n"]
+   latest configuration at the end of the month."]
 
 module UpdateProcurementPortalPreferenceStatus : sig
   val error_to_string :
@@ -694,9 +689,8 @@ module UpdateProcurementPortalPreferenceStatus : sig
     result
 end
 [@@ocaml.doc
-  " {i  {b This feature API is subject to changing at any time. For more information, see the \
-   {{:https://aws.amazon.com/service-terms/}Amazon Web Services Service Terms} (Betas and \
+  "{i  {b This feature API is subject to changing at any time. For more information, see the {{: \
+   https://aws.amazon.com/service-terms/ }Amazon Web Services Service Terms} (Betas and \
    Previews).} } \n\n\
   \ Updates the status of a procurement portal preference, including the activation state of \
-   e-invoice delivery and purchase order retrieval features.\n\
-  \ "]
+   e-invoice delivery and purchase order retrieval features."]

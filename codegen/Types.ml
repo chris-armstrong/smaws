@@ -96,7 +96,7 @@ let make_basic_type_manifest ctx descriptor
       B.ptyp_constr (Location.mknoloc (Longident.Lident "list")) [ resolved_type ]
   | TimestampShape { traits; _ } -> [%type: Smaws_Lib.CoreTypes.Timestamp.t]
   | UnitShape -> [%type: unit]
-  | ResourceShape -> [%type: Smaws_Lib.CoreTypes.Resource.t]
+  | ResourceShape _ -> [%type: Smaws_Lib.CoreTypes.Resource.t]
   | StructureShape { members = []; _ } -> [%type: unit]
   | _ ->
       failwith
@@ -144,8 +144,8 @@ let type_constructor ?res ?doc_string ~name ~args () =
         |> Option.value ~default:[];
     }
 
-let empty_type_constructor ~name ~traits =
-  let doc_string = Docs.convert_docs traits in
+let empty_type_constructor ?docs ~name ~traits () =
+  let doc_string = Docs.convert_docs ?env:docs traits in
   type_constructor
     ~name:(Location.mknoloc (SafeNames.safeConstructorName name))
     ~args:(Pcstr_tuple []) ~doc_string ()
@@ -155,7 +155,7 @@ let make_basic_type_declaration ctx ~name ~descriptor ~namespace_resolver =
   type_declaration ~name ~is_exception_type:false ~kind:Ptype_abstract ~manifest:(Some basic_type)
     ~doc_string:"" ()
 
-let make_complex_type_declaration ctx ~name ~(descriptor : Ast.Shape.shapeDescriptor)
+let make_complex_type_declaration ?docs ctx ~name ~(descriptor : Ast.Shape.shapeDescriptor)
     ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
   let open Ast.Shape in
   let is_exception_type =
@@ -169,24 +169,25 @@ let make_complex_type_declaration ctx ~name ~(descriptor : Ast.Shape.shapeDescri
   | StructureShape { members; traits } ->
       let structure_members =
         members
-        |> List.map ~f:(fun ({ name; target; traits } : member) ->
-            let doc_string = Docs.convert_docs traits in
+        |> List.map ~f:(fun ({ name = member_name; target; traits } : member) ->
+            let doc_string = Docs.convert_docs ?env:docs ~members_of:[ name ] traits in
             label_declaration
-              ~name:(Location.mknoloc (SafeNames.safeMemberName name))
+              ~name:(Location.mknoloc (SafeNames.safeMemberName member_name))
               ~type_:(resolve_for_target ctx ~name:target ~traits ~namespace_resolver ())
               ~doc_string)
       in
-      let doc_string = Docs.convert_docs traits in
+      let doc_string = Docs.convert_docs ?env:docs ~members_of:[ name ] traits in
 
       type_declaration ~name ~is_exception_type ~kind:(Ptype_record structure_members) ~doc_string
         ()
   | EnumShape { traits; members } ->
       let enum_members =
         members
-        |> List.map ~f:(fun ({ name; traits; _ } : member) -> empty_type_constructor ~name ~traits)
+        |> List.map ~f:(fun ({ name; traits; _ } : member) ->
+            empty_type_constructor ?docs ~name ~traits ())
       in
 
-      let doc_string = Docs.convert_docs traits in
+      let doc_string = Docs.convert_docs ?env:docs traits in
 
       type_declaration ~name ~is_exception_type ~kind:(Ptype_variant enum_members) ~doc_string ()
   | MapShape { traits; mapKey; mapValue } ->
@@ -199,21 +200,21 @@ let make_complex_type_declaration ctx ~name ~(descriptor : Ast.Shape.shapeDescri
       let tuple = B.ptyp_tuple [ key_type; value_type ] in
       let list_type = B.ptyp_constr (Location.mknoloc (Longident.Lident "list")) [ tuple ] in
 
-      let doc_string = Docs.convert_docs traits in
+      let doc_string = Docs.convert_docs ?env:docs traits in
       type_declaration ~name ~is_exception_type ~kind:Ptype_abstract ~manifest:(Some list_type)
         ~doc_string ()
   | UnionShape { traits; members } ->
       let union_members =
         members
         |> List.map ~f:(fun ({ name; target; traits } : member) ->
-            let doc_string = Docs.convert_docs traits in
+            let doc_string = Docs.convert_docs ?env:docs traits in
             type_constructor
               ~name:(Location.mknoloc (SafeNames.safeConstructorName name))
               ~args:(Pcstr_tuple [ resolve ctx ~name:target ~namespace_resolver () ])
               ~doc_string ())
       in
 
-      let doc_string = Docs.convert_docs traits in
+      let doc_string = Docs.convert_docs ?env:docs traits in
       type_declaration ~name ~kind:(Ptype_variant union_members) ~is_exception_type ~doc_string ()
   | _ -> failwith (Fmt.str "non-complex target not supported: %s" name)
 
@@ -226,7 +227,7 @@ let create_alias_context ~namespace ~namespace_resolver ~should_alias shapes : t
       ~f:(fun Ast.Shape.{ name; descriptor; _ } ->
         match descriptor with
         | UnitShape | ByteShape _ | ListShape _ | BlobShape _ | BooleanShape _ | IntegerShape _
-        | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape | TimestampShape _
+        | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape _ | TimestampShape _
         | ShortShape _ | LongShape _ | FloatShape _ | DoubleShape _ | SetShape _ | DocumentShape
         | StructureShape { members = []; _ } ->
             let matching =
@@ -247,25 +248,26 @@ let determine_exception_type descriptor =
   | Ast.Shape.StructureShape s when Ast.Trait.(hasTrait s.traits isErrorTrait) -> true
   | _ -> false
 
-let generate_type_target ctx name descriptor
+let generate_type_target ?docs ctx name descriptor
     ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
   let open Ast.Shape in
   match descriptor with
   (* basic types are aliased and don't require separate declaration *)
   | UnitShape | ByteShape _ | ShortShape _ | ListShape _ | BlobShape _ | BooleanShape _
-  | IntegerShape _ | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape
+  | IntegerShape _ | StringShape _ | BigIntegerShape _ | BigDecimalShape _ | ResourceShape _
   | TimestampShape _ | LongShape _ | FloatShape _ | DoubleShape _ | SetShape _ | DocumentShape
   | StructureShape { members = []; _ } ->
       Some (make_basic_type_declaration ctx ~name ~descriptor ~namespace_resolver)
   (* service shapes and operation shapes are not of interest to type generation (yet) *)
   | ServiceShape _ | OperationShape _ -> None
-  | _ -> Some (make_complex_type_declaration ctx ~name ~descriptor ~namespace_resolver ())
+  | _ -> Some (make_complex_type_declaration ?docs ctx ~name ~descriptor ~namespace_resolver ())
 
 let str_deriving_attributes () =
   [ B.attribute ~name:(Location.mknoloc "deriving") ~payload:(PStr [%str show, eq]) ]
 
 let stri_structure_shapes ?(with_derivings = false)
     ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ctx structure_shapes fmt =
+  let docs = Docs.make_env ~scope:In_types structure_shapes in
   structure_shapes
   |> List.filter_map ~f:(function
     | Ast.Dependencies.{ recursWith = Some recursItems; name; descriptor; _ } ->
@@ -275,7 +277,7 @@ let stri_structure_shapes ?(with_derivings = false)
         let filtered_items =
           List.filter_map
             ~f:(fun item ->
-              generate_type_target ctx item.name item.descriptor ~namespace_resolver ())
+              generate_type_target ~docs ctx item.name item.descriptor ~namespace_resolver ())
             items
         in
         let attributed_items =
@@ -293,7 +295,9 @@ let stri_structure_shapes ?(with_derivings = false)
               { pstr_loc = Location.none; pstr_desc = Pstr_type (Recursive, attributed_items) }
         else failwith (Fmt.str "no complex structured items in bundle: %s" name)
     | Ast.Dependencies.{ name; descriptor; _ } as x ->
-        let type_declaration = generate_type_target ctx name descriptor ~namespace_resolver () in
+        let type_declaration =
+          generate_type_target ~docs ctx name descriptor ~namespace_resolver ()
+        in
 
         type_declaration
         |> Option.map ~f:(fun type_declaration ->
@@ -316,6 +320,7 @@ let stri_structure_shapes ?(with_derivings = false)
 
 let sigi_structure_shapes ?(with_derivings = false)
     ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ctx structure_shapes fmt =
+  let docs = Docs.make_env ~scope:In_types structure_shapes in
   structure_shapes
   |> List.filter_map ~f:(function
     | Ast.Dependencies.{ recursWith = Some recursItems; name; descriptor; _ } ->
@@ -325,7 +330,7 @@ let sigi_structure_shapes ?(with_derivings = false)
         let filtered_items =
           List.filter_map
             ~f:(fun item ->
-              generate_type_target ctx item.name item.descriptor ~namespace_resolver ())
+              generate_type_target ~docs ctx item.name item.descriptor ~namespace_resolver ())
             items
         in
         let attributed_items =
@@ -341,7 +346,9 @@ let sigi_structure_shapes ?(with_derivings = false)
         if List.length attributed_items > 0 then Some (B.psig_type Recursive attributed_items)
         else failwith (Fmt.str "no complex structured items in bundle: %s" name)
     | Ast.Dependencies.{ name; descriptor; _ } as x ->
-        let type_declaration = generate_type_target ctx name descriptor ~namespace_resolver () in
+        let type_declaration =
+          generate_type_target ~docs ctx name descriptor ~namespace_resolver ()
+        in
 
         type_declaration
         |> Option.map ~f:(fun type_declaration ->

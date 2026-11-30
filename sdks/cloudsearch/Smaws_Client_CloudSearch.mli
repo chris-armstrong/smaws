@@ -1,4 +1,14 @@
-(** CloudSearch client library built on EIO. *)
+[@@@ocaml.text
+"You use the Amazon CloudSearch configuration service to create, configure, and manage search \
+ domains. Configuration service requests are submitted using the AWS Query protocol. AWS Query \
+ requests are HTTP or HTTPS requests submitted via HTTP GET or POST with a query parameter named \
+ Action.\n\n\
+\ The endpoint for configuration service requests is region-specific: cloudsearch.{i \
+ region}.amazonaws.com. For example, cloudsearch.us-east-1.amazonaws.com. For a current list of \
+ supported regions and endpoints, see {{: \
+ http://docs.aws.amazon.com/general/latest/gr/rande.html#cloudsearch_region }Regions and \
+ Endpoints}.\n\n\
+ CloudSearch client library built on EIO."]
 
 open Types
 
@@ -445,9 +455,9 @@ module BuildSuggesters : sig
     result
 end
 [@@ocaml.doc
-  "Indexes the search suggestions. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html#configuring-suggesters}Configuring \
-   Suggesters} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Indexes the search suggestions. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html#configuring-suggesters \
+   }Configuring Suggesters} in the {i Amazon CloudSearch Developer Guide}."]
 
 module CreateDomain : sig
   val error_to_string :
@@ -485,9 +495,9 @@ module CreateDomain : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new search domain. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/creating-domains.html}Creating \
-   a Search Domain} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Creates a new search domain. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/creating-domains.html }Creating a \
+   Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineAnalysisScheme : sig
   val error_to_string :
@@ -529,9 +539,9 @@ module DefineAnalysisScheme : sig
 end
 [@@ocaml.doc
   "Configures an analysis scheme that can be applied to a [text] or [text-array] field to define \
-   language-specific text processing options. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html}Configuring \
-   Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   language-specific text processing options. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html \
+   }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineExpression : sig
   val error_to_string :
@@ -572,14 +582,11 @@ module DefineExpression : sig
     result
 end
 [@@ocaml.doc
-  "Configures an \n\
-   {[\n\
-   [Expression]\n\
-   ]}\n\
-  \ for the search domain. Used to create new expressions and modify existing ones. If the \
-   expression exists, the new configuration replaces the old one. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html}Configuring \
-   Expressions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Configures an {!Types.type-define_expression_request.expression} for the search domain. Used to \
+   create new expressions and modify existing ones. If the expression exists, the new \
+   configuration replaces the old one. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html \
+   }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineIndexField : sig
   val error_to_string :
@@ -620,20 +627,14 @@ module DefineIndexField : sig
     result
 end
 [@@ocaml.doc
-  "Configures an \n\
-   {[\n\
-   [IndexField]\n\
-   ]}\n\
-  \ for the search domain. Used to create new fields and modify existing ones. You must specify \
-   the name of the domain you are configuring and an index field configuration. The index field \
-   configuration specifies a unique name, the index field type, and the options you want to \
-   configure for the field. The options you can specify depend on the \n\
-   {[\n\
-   [IndexFieldType]\n\
-   ]}\n\
-   . If the field exists, the new configuration replaces the old one. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html}Configuring \
-   Index Fields} in the {i Amazon CloudSearch Developer Guide}. \n"]
+  "Configures an {!Types.type-define_index_field_request.index_field} for the search domain. Used \
+   to create new fields and modify existing ones. You must specify the name of the domain you are \
+   configuring and an index field configuration. The index field configuration specifies a unique \
+   name, the index field type, and the options you want to configure for the field. The options \
+   you can specify depend on the {!Types.type-index_field_type}. If the field exists, the new \
+   configuration replaces the old one. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html \
+   }Configuring Index Fields} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DefineSuggester : sig
   val error_to_string :
@@ -677,9 +678,9 @@ end
   "Configures a suggester for a domain. A suggester enables you to display possible matches before \
    users finish typing their queries. When you configure a suggester, you must specify the name of \
    the text field you want to search for possible matches and a unique name for the suggester. For \
-   more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html}Getting \
-   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html }Getting \
+   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteAnalysisScheme : sig
   val error_to_string :
@@ -717,9 +718,9 @@ module DeleteAnalysisScheme : sig
     result
 end
 [@@ocaml.doc
-  "Deletes an analysis scheme. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html}Configuring \
-   Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}. \n"]
+  "Deletes an analysis scheme. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html \
+   }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteDomain : sig
   val error_to_string :
@@ -749,9 +750,9 @@ module DeleteDomain : sig
 end
 [@@ocaml.doc
   "Permanently deletes a search domain and all of its data. Once a domain has been deleted, it \
-   cannot be recovered. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/deleting-domains.html}Deleting \
-   a Search Domain} in the {i Amazon CloudSearch Developer Guide}. \n"]
+   cannot be recovered. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/deleting-domains.html }Deleting a \
+   Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteExpression : sig
   val error_to_string :
@@ -789,13 +790,10 @@ module DeleteExpression : sig
     result
 end
 [@@ocaml.doc
-  "Removes an \n\
-   {[\n\
-   [Expression]\n\
-   ]}\n\
-  \ from the search domain. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html}Configuring \
-   Expressions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Removes an {!Types.type-delete_expression_response.expression} from the search domain. For more \
+   information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html \
+   }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteIndexField : sig
   val error_to_string :
@@ -833,13 +831,10 @@ module DeleteIndexField : sig
     result
 end
 [@@ocaml.doc
-  "Removes an \n\
-   {[\n\
-   [IndexField]\n\
-   ]}\n\
-  \ from the search domain. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html}Configuring \
-   Index Fields} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Removes an {!Types.type-delete_index_field_response.index_field} from the search domain. For \
+   more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-index-fields.html \
+   }Configuring Index Fields} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DeleteSuggester : sig
   val error_to_string :
@@ -877,9 +872,9 @@ module DeleteSuggester : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a suggester. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html}Getting \
-   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+  "Deletes a suggester. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html }Getting \
+   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeAnalysisSchemes : sig
   val error_to_string :
@@ -914,10 +909,11 @@ end
   "Gets the analysis schemes configured for a domain. An analysis scheme defines language-specific \
    text processing options for a [text] field. Can be limited to specific analysis schemes by \
    name. By default, shows all analysis schemes and includes any pending changes to the \
-   configuration. Set the [Deployed] option to [true] to show the active configuration and exclude \
-   pending changes. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html}Configuring \
-   Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   configuration. Set the {!Types.type-describe_analysis_schemes_request.deployed} option to \
+   [true] to show the active configuration and exclude pending changes. For more information, see \
+   {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-analysis-schemes.html \
+   }Configuring Analysis Schemes} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeAvailabilityOptions : sig
   val error_to_string :
@@ -959,10 +955,11 @@ module DescribeAvailabilityOptions : sig
 end
 [@@ocaml.doc
   "Gets the availability options configured for a domain. By default, shows the configuration with \
-   any pending changes. Set the [Deployed] option to [true] to show the active configuration and \
-   exclude pending changes. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html}Configuring \
-   Availability Options} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   any pending changes. Set the {!Types.type-describe_availability_options_request.deployed} \
+   option to [true] to show the active configuration and exclude pending changes. For more \
+   information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html \
+   }Configuring Availability Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeDomainEndpointOptions : sig
   val error_to_string :
@@ -1001,9 +998,9 @@ module DescribeDomainEndpointOptions : sig
 end
 [@@ocaml.doc
   "Returns the domain's endpoint options, specifically whether all requests to the domain must \
-   arrive over HTTPS. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html}Configuring \
-   Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   arrive over HTTPS. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html \
+   }Configuring Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeDomains : sig
   val error_to_string :
@@ -1035,9 +1032,9 @@ end
   "Gets information about the search domains owned by this account. Can be limited to specific \
    domains. Shows all domains by default. To get the number of searchable documents in a domain, \
    use the console or submit a [matchall] request to your domain's search endpoint: \
-   [q=matchall&q.parser=structured&size=0]. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html}Getting \
-   Information about a Search Domain} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   [q=matchall&q.parser=structured&size=0]. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html }Getting \
+   Information about a Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeExpressions : sig
   val error_to_string :
@@ -1071,10 +1068,10 @@ end
 [@@ocaml.doc
   "Gets the expressions configured for the search domain. Can be limited to specific expressions \
    by name. By default, shows all expressions and includes any pending changes to the \
-   configuration. Set the [Deployed] option to [true] to show the active configuration and exclude \
-   pending changes. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html}Configuring \
-   Expressions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   configuration. Set the {!Types.type-describe_expressions_request.deployed} option to [true] to \
+   show the active configuration and exclude pending changes. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-expressions.html \
+   }Configuring Expressions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeIndexFields : sig
   val error_to_string :
@@ -1108,10 +1105,10 @@ end
 [@@ocaml.doc
   "Gets information about the index fields configured for the search domain. Can be limited to \
    specific fields by name. By default, shows all fields and includes any pending changes to the \
-   configuration. Set the [Deployed] option to [true] to show the active configuration and exclude \
-   pending changes. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html}Getting \
-   Domain Information} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   configuration. Set the {!Types.type-describe_index_fields_request.deployed} option to [true] to \
+   show the active configuration and exclude pending changes. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-domain-info.html }Getting \
+   Domain Information} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeScalingParameters : sig
   val error_to_string :
@@ -1144,9 +1141,9 @@ module DescribeScalingParameters : sig
 end
 [@@ocaml.doc
   "Gets the scaling parameters configured for a domain. A domain's scaling parameters specify the \
-   desired search instance type and replication count. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html}Configuring \
-   Scaling Options} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   desired search instance type and replication count. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html \
+   }Configuring Scaling Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeServiceAccessPolicies : sig
   val error_to_string :
@@ -1180,10 +1177,10 @@ end
 [@@ocaml.doc
   "Gets information about the access policies that control access to the domain's document and \
    search endpoints. By default, shows the configuration with any pending changes. Set the \
-   [Deployed] option to [true] to show the active configuration and exclude pending changes. For \
-   more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html}Configuring \
-   Access for a Search Domain} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   {!Types.type-describe_service_access_policies_request.deployed} option to [true] to show the \
+   active configuration and exclude pending changes. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html \
+   }Configuring Access for a Search Domain} in the {i Amazon CloudSearch Developer Guide}."]
 
 module DescribeSuggesters : sig
   val error_to_string :
@@ -1218,10 +1215,10 @@ end
   "Gets the suggesters configured for a domain. A suggester enables you to display possible \
    matches before users finish typing their queries. Can be limited to specific suggesters by \
    name. By default, shows all suggesters and includes any pending changes to the configuration. \
-   Set the [Deployed] option to [true] to show the active configuration and exclude pending \
-   changes. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html}Getting \
-   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   Set the {!Types.type-describe_suggesters_request.deployed} option to [true] to show the active \
+   configuration and exclude pending changes. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/getting-suggestions.html }Getting \
+   Search Suggestions} in the {i Amazon CloudSearch Developer Guide}."]
 
 module IndexDocuments : sig
   val error_to_string :
@@ -1257,7 +1254,8 @@ module IndexDocuments : sig
 end
 [@@ocaml.doc
   "Tells the search domain to start indexing its documents using the latest indexing options. This \
-   operation must be invoked to activate options whose [OptionStatus] is [RequiresIndexDocuments].\n"]
+   operation must be invoked to activate options whose {!Types.type-option_status} is \
+   [RequiresIndexDocuments]."]
 
 module ListDomainNames : sig
   val error_to_string :
@@ -1278,7 +1276,7 @@ module ListDomainNames : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all search domains owned by an account.\n"]
+[@@ocaml.doc "Lists all search domains owned by an account."]
 
 module UpdateAvailabilityOptions : sig
   val error_to_string :
@@ -1325,9 +1323,9 @@ end
   "Configures the availability options for a domain. Enabling the Multi-AZ option expands an \
    Amazon CloudSearch domain to an additional Availability Zone in the same Region to increase \
    fault tolerance in the event of a service disruption. Changes to the Multi-AZ option can take \
-   about half an hour to become active. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html}Configuring \
-   Availability Options} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   about half an hour to become active. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-availability-options.html \
+   }Configuring Availability Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module UpdateDomainEndpointOptions : sig
   val error_to_string :
@@ -1372,9 +1370,9 @@ module UpdateDomainEndpointOptions : sig
 end
 [@@ocaml.doc
   "Updates the domain's endpoint options, specifically whether all requests to the domain must \
-   arrive over HTTPS. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html}Configuring \
-   Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}.\n"]
+   arrive over HTTPS. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-domain-endpoint-options.html \
+   }Configuring Domain Endpoint Options} in the {i Amazon CloudSearch Developer Guide}."]
 
 module UpdateScalingParameters : sig
   val error_to_string :
@@ -1419,11 +1417,11 @@ end
    search instance type and replication count. Amazon CloudSearch will still automatically scale \
    your domain based on the volume of data and traffic, but not below the desired instance type \
    and replication count. If the Multi-AZ option is enabled, these values control the resources \
-   used per Availability Zone. For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html}Configuring \
-   Scaling Options} in the {i Amazon CloudSearch Developer Guide}. \n"]
+   used per Availability Zone. For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-scaling-options.html \
+   }Configuring Scaling Options} in the {i Amazon CloudSearch Developer Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateServiceAccessPolicies : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1464,9 +1462,9 @@ module UpdateServiceAccessPolicies : sig
 end
 [@@ocaml.doc
   "Configures the access rules that control access to the domain's document and search endpoints. \
-   For more information, see \
-   {{:http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html} \
-   Configuring Access for an Amazon CloudSearch Domain}.\n"]
+   For more information, see {{: \
+   http://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html } \
+   Configuring Access for an Amazon CloudSearch Domain}."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

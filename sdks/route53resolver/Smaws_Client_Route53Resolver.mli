@@ -1,4 +1,32 @@
-(** Route53Resolver client library built on EIO. *)
+[@@@ocaml.text
+"When you create a VPC using Amazon VPC, you automatically get DNS resolution within the VPC from \
+ Route 53 Resolver. By default, Resolver answers DNS queries for VPC domain names such as domain \
+ names for EC2 instances or Elastic Load Balancing load balancers. Resolver performs recursive \
+ lookups against public name servers for all other domain names.\n\n\
+\ You can also configure DNS resolution between your VPC and your network over a Direct Connect or \
+ VPN connection:\n\n\
+\  {b Forward DNS queries from resolvers on your network to Route 53 Resolver} \n\n\
+\ DNS resolvers on your network can forward DNS queries to Resolver in a specified VPC. This \
+ allows your DNS resolvers to easily resolve domain names for Amazon Web Services resources such \
+ as EC2 instances or records in a Route 53 private hosted zone. For more information, see {{: \
+ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html#resolver-overview-forward-network-to-vpc \
+ }How DNS Resolvers on Your Network Forward DNS Queries to Route 53 Resolver} in the {i Amazon \
+ Route 53 Developer Guide}.\n\n\
+\  {b Conditionally forward queries from a VPC to resolvers on your network} \n\n\
+\ You can configure Resolver to forward queries that it receives from EC2 instances in your VPCs \
+ to DNS resolvers on your network. To forward selected queries, you create Resolver rules that \
+ specify the domain names for the DNS queries that you want to forward (such as example.com), and \
+ the IP addresses of the DNS resolvers on your network that you want to forward the queries to. If \
+ a query matches multiple rules (example.com, acme.example.com), Resolver chooses the rule with \
+ the most specific match (acme.example.com) and forwards the query to the IP addresses that you \
+ specified in that rule. For more information, see {{: \
+ https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver.html#resolver-overview-forward-vpc-to-network \
+ }How Route 53 Resolver Forwards DNS Queries from Your VPCs to Your Network} in the {i Amazon \
+ Route 53 Developer Guide}.\n\n\
+\ Like Amazon VPC, Resolver is Regional. In each Region where you have VPCs, you can choose \
+ whether to forward queries from your VPCs to your network (outbound queries), from your network \
+ to your VPCs (inbound queries), or both.\n\n\
+ Route53Resolver client library built on EIO."]
 
 open Types
 
@@ -1153,11 +1181,11 @@ module AssociateFirewallRuleGroup : sig
     result
 end
 [@@ocaml.doc
-  "Associates a [FirewallRuleGroup] with a VPC, to provide DNS filtering for the VPC.\n\n\
+  "Associates a {!Types.type-firewall_rule_group} with a VPC, to provide DNS filtering for the \
+   VPC.\n\n\
   \ If the rule group contains any rule configured with the [PartnerThreatProtection] rule type, \
    the calling account must hold an active AWS Marketplace subscription to the named partner. If \
-   the subscription is missing, the association request is rejected.\n\
-  \ "]
+   the subscription is missing, the association request is rejected."]
 
 module AssociateResolverEndpointIpAddress : sig
   val error_to_string :
@@ -1202,10 +1230,11 @@ module AssociateResolverEndpointIpAddress : sig
 end
 [@@ocaml.doc
   "Adds IP addresses to an inbound or an outbound Resolver endpoint. If you want to add more than \
-   one IP address, submit one [AssociateResolverEndpointIpAddress] request for each IP address.\n\n\
-  \ To remove an IP address from an endpoint, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverEndpointIpAddress.html}DisassociateResolverEndpointIpAddress}. \n\
-  \ "]
+   one IP address, submit one {!module-AssociateResolverEndpointIpAddress} request for each IP \
+   address.\n\n\
+  \ To remove an IP address from an endpoint, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverEndpointIpAddress.html \
+   }DisassociateResolverEndpointIpAddress}."]
 
 module AssociateResolverQueryLogConfig : sig
   val error_to_string :
@@ -1255,13 +1284,12 @@ end
   "Associates an Amazon VPC with a specified query logging configuration. Route 53 Resolver logs \
    DNS queries that originate in all of the Amazon VPCs that are associated with a specified query \
    logging configuration. To associate more than one VPC with a configuration, submit one \
-   [AssociateResolverQueryLogConfig] request for each VPC.\n\n\
+   {!module-AssociateResolverQueryLogConfig} request for each VPC.\n\n\
   \  The VPCs that you associate with a query logging configuration must be in the same Region as \
-   the configuration.\n\
-  \  \n\
-  \    To remove a VPC from a query logging configuration, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html}DisassociateResolverQueryLogConfig}. \n\
-  \    "]
+   the configuration.\n\n\
+  \  To remove a VPC from a query logging configuration, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html \
+   }DisassociateResolverQueryLogConfig}."]
 
 module AssociateResolverRule : sig
   val error_to_string :
@@ -1311,8 +1339,9 @@ end
   "Associates a Resolver rule with a VPC. When you associate a rule with a VPC, Resolver forwards \
    all DNS queries for the domain name that is specified in the rule and that originate in the \
    VPC. The queries are forwarded to the IP addresses for the DNS resolvers that are specified in \
-   the rule. For more information about rules, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_CreateResolverRule.html}CreateResolverRule}. \n"]
+   the rule. For more information about rules, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_CreateResolverRule.html \
+   }CreateResolverRule}."]
 
 module BatchCreateFirewallRule : sig
   val error_to_string :
@@ -1349,7 +1378,7 @@ module BatchCreateFirewallRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates multiple DNS Firewall rules in the specified rule group.\n"]
+[@@ocaml.doc "Creates multiple DNS Firewall rules in the specified rule group."]
 
 module BatchDeleteFirewallRule : sig
   val error_to_string :
@@ -1386,7 +1415,7 @@ module BatchDeleteFirewallRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes multiple DNS Firewall rules from the specified rule group.\n"]
+[@@ocaml.doc "Deletes multiple DNS Firewall rules from the specified rule group."]
 
 module BatchUpdateFirewallRule : sig
   val error_to_string :
@@ -1423,7 +1452,7 @@ module BatchUpdateFirewallRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates multiple DNS Firewall rules in the specified rule group.\n"]
+[@@ocaml.doc "Updates multiple DNS Firewall rules in the specified rule group."]
 
 module CreateFirewallDomainList : sig
   val error_to_string :
@@ -1462,8 +1491,8 @@ module CreateFirewallDomainList : sig
 end
 [@@ocaml.doc
   "Creates an empty firewall domain list for use in DNS Firewall rules. You can populate the \
-   domains for the new list with a file, using [ImportFirewallDomains], or with domain strings, \
-   using [UpdateFirewallDomains]. \n"]
+   domains for the new list with a file, using {!module-ImportFirewallDomains}, or with domain \
+   strings, using {!module-UpdateFirewallDomains}."]
 
 module CreateFirewallRule : sig
   val error_to_string :
@@ -1507,28 +1536,22 @@ end
   "Creates a single DNS Firewall rule in the specified rule group. The rule can use any one of the \
    following match sources, and the chosen source must be supplied through the matching request \
    field \226\128\148 they are mutually exclusive:\n\n\
-  \ {ul\n\
-  \       {-   [FirewallDomainListId] \226\128\148 match a customer-managed or AWS-managed domain \
-   list.\n\
-  \           \n\
-  \            }\n\
-  \       {-   [DnsThreatProtection] \226\128\148 match a built-in DNS Firewall Advanced threat \
-   detector ([DGA], [DNS_TUNNELING], or [DICTIONARY_DGA]).\n\
-  \           \n\
-  \            }\n\
-  \       {-   [FirewallRuleType] \226\128\148 match one of the rule-type variants returned by \
-   [ListFirewallRuleTypes]: [FirewallAdvancedContentCategory], [FirewallAdvancedThreatCategory], \
-   [DnsThreatProtection], or [PartnerThreatProtection]. The [PartnerThreatProtection] variant \
-   requires an active AWS Marketplace subscription to the named partner product.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   For rules that require asynchronous provisioning (today, the [PartnerThreatProtection] rule \
+  \ \n\
+   {ul {- {!Types.type-create_firewall_rule_request.firewall_domain_list_id} \226\128\148 match a \
+   customer-managed or AWS-managed domain list.} {- \
+   {!Types.type-create_firewall_rule_request.dns_threat_protection} \226\128\148 match a built-in \
+   DNS Firewall Advanced threat detector ([DGA], [DNS_TUNNELING], or [DICTIONARY_DGA]).} {- \
+   {!Types.type-create_firewall_rule_request.firewall_rule_type} \226\128\148 match one of the \
+   rule-type variants returned by {!module-ListFirewallRuleTypes}: \
+   [FirewallAdvancedContentCategory], [FirewallAdvancedThreatCategory], \
+   {!Types.type-create_firewall_rule_request.dns_threat_protection}, or [PartnerThreatProtection]. \
+   The [PartnerThreatProtection] variant requires an active AWS Marketplace subscription to the \
+   named partner product.}}\n\
+  \ For rules that require asynchronous provisioning (today, the [PartnerThreatProtection] rule \
    type), the rule's [Status] begins at [CREATING] and transitions to [COMPLETE] once the rule is \
    provisioned and the marketplace entitlement is verified. If provisioning fails, [Status] \
-   becomes [CREATION_FAILED] and [StatusMessage] contains a human-readable reason; the rule is \
-   then immutable and must be removed with [DeleteFirewallRule].\n\
-  \   "]
+   becomes [CREATION_FAILED] and {!Types.type-status_message} contains a human-readable reason; \
+   the rule is then immutable and must be removed with {!module-DeleteFirewallRule}."]
 
 module CreateFirewallRuleGroup : sig
   val error_to_string :
@@ -1567,7 +1590,7 @@ module CreateFirewallRuleGroup : sig
 end
 [@@ocaml.doc
   "Creates an empty DNS Firewall rule group for filtering DNS network traffic in a VPC. You can \
-   add rules to the new rule group by calling [CreateFirewallRule]. \n"]
+   add rules to the new rule group by calling {!module-CreateFirewallRule}."]
 
 module CreateOutpostResolver : sig
   val error_to_string :
@@ -1607,7 +1630,7 @@ module CreateOutpostResolver : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a Route\194\16053 Resolver on an Outpost.\n"]
+[@@ocaml.doc "Creates a Route\194\16053 Resolver on an Outpost."]
 
 module CreateResolverEndpoint : sig
   val error_to_string :
@@ -1655,17 +1678,10 @@ module CreateResolverEndpoint : sig
 end
 [@@ocaml.doc
   "Creates a Resolver endpoint. There are two types of Resolver endpoints, inbound and outbound:\n\n\
-  \ {ul\n\
-  \       {-  An {i inbound Resolver endpoint} forwards DNS queries to the DNS service for a VPC \
-   from your network.\n\
-  \           \n\
-  \            }\n\
-  \       {-  An {i outbound Resolver endpoint} forwards DNS queries from the DNS service for a \
-   VPC to your network.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- An {i inbound Resolver endpoint} forwards DNS queries to the DNS service for a VPC from \
+   your network.} {- An {i outbound Resolver endpoint} forwards DNS queries from the DNS service \
+   for a VPC to your network.}}"]
 
 module CreateResolverQueryLogConfig : sig
   val error_to_string :
@@ -1715,15 +1731,14 @@ end
   "Creates a Resolver query logging configuration, which defines where you want Resolver to save \
    DNS query logs that originate in your VPCs. Resolver can log queries only for VPCs that are in \
    the same Region as the query logging configuration.\n\n\
-  \ To specify which VPCs you want to log queries for, you use [AssociateResolverQueryLogConfig]. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverQueryLogConfig.html}AssociateResolverQueryLogConfig}. \n\
-  \ \n\
-  \  You can optionally use Resource Access Manager (RAM) to share a query logging configuration \
+  \ To specify which VPCs you want to log queries for, you use \
+   {!module-AssociateResolverQueryLogConfig}. For more information, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverQueryLogConfig.html \
+   }AssociateResolverQueryLogConfig}. \n\n\
+  \ You can optionally use Resource Access Manager (RAM) to share a query logging configuration \
    with other Amazon Web Services accounts. The other accounts can then associate VPCs with the \
    configuration. The query logs that Resolver creates for a configuration include all DNS queries \
-   that originate in all VPCs that are associated with the configuration.\n\
-  \  "]
+   that originate in all VPCs that are associated with the configuration."]
 
 module CreateResolverRule : sig
   val error_to_string :
@@ -1775,7 +1790,7 @@ end
 [@@ocaml.doc
   "For DNS queries that originate in your VPCs, specifies which Resolver endpoint the queries pass \
    through, one domain name that you want to forward to your network, and the IP addresses of the \
-   DNS resolvers in your network.\n"]
+   DNS resolvers in your network."]
 
 module DeleteFirewallDomainList : sig
   val error_to_string :
@@ -1812,7 +1827,7 @@ module DeleteFirewallDomainList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified domain list. \n"]
+[@@ocaml.doc "Deletes the specified domain list."]
 
 module DeleteFirewallRule : sig
   val error_to_string :
@@ -1850,13 +1865,14 @@ module DeleteFirewallRule : sig
     result
 end
 [@@ocaml.doc
-  "Deletes the specified firewall rule. Identify the rule using either [FirewallDomainListId] (for \
-   domain-list and DNS Firewall Advanced rules) or [FirewallThreatProtectionId] (for \
-   partner-managed and DNS Firewall Advanced rules) \226\128\148 together with \
-   [FirewallRuleGroupId].\n\n\
-  \  [DeleteFirewallRule] is the only operation that succeeds against a rule whose [Status] is \
-   [CREATION_FAILED].\n\
-  \ "]
+  "Deletes the specified firewall rule. Identify the rule using either \
+   {!Types.type-delete_firewall_rule_request.firewall_domain_list_id} (for domain-list and DNS \
+   Firewall Advanced rules) or \
+   {!Types.type-delete_firewall_rule_request.firewall_threat_protection_id} (for partner-managed \
+   and DNS Firewall Advanced rules) \226\128\148 together with \
+   {!Types.type-delete_firewall_rule_request.firewall_rule_group_id}.\n\n\
+  \  {!module-DeleteFirewallRule} is the only operation that succeeds against a rule whose \
+   [Status] is [CREATION_FAILED]."]
 
 module DeleteFirewallRuleGroup : sig
   val error_to_string :
@@ -1896,7 +1912,7 @@ module DeleteFirewallRuleGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified firewall rule group. \n"]
+[@@ocaml.doc "Deletes the specified firewall rule group."]
 
 module DeleteOutpostResolver : sig
   val error_to_string :
@@ -1936,7 +1952,7 @@ module DeleteOutpostResolver : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a Resolver on the Outpost.\n"]
+[@@ocaml.doc "Deletes a Resolver on the Outpost."]
 
 module DeleteResolverEndpoint : sig
   val error_to_string :
@@ -1976,16 +1992,10 @@ end
 [@@ocaml.doc
   "Deletes a Resolver endpoint. The effect of deleting a Resolver endpoint depends on whether it's \
    an inbound or an outbound Resolver endpoint:\n\n\
-  \ {ul\n\
-  \       {-   {b Inbound}: DNS queries from your network are no longer routed to the DNS service \
-   for the specified VPC.\n\
-  \           \n\
-  \            }\n\
-  \       {-   {b Outbound}: DNS queries from a VPC are no longer routed to your network.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- {b Inbound}: DNS queries from your network are no longer routed to the DNS service for \
+   the specified VPC.} {- {b Outbound}: DNS queries from a VPC are no longer routed to your \
+   network.}}"]
 
 module DeleteResolverQueryLogConfig : sig
   val error_to_string :
@@ -2031,15 +2041,14 @@ end
    applies if the query logging configuration is shared with other Amazon Web Services accounts, \
    and the other accounts have associated VPCs with the shared configuration.\n\n\
   \ Before you can delete a query logging configuration, you must first disassociate all VPCs from \
-   the configuration. See \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html}DisassociateResolverQueryLogConfig}.\n\
-  \ \n\
-  \  If you used Resource Access Manager (RAM) to share a query logging configuration with other \
+   the configuration. See {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverQueryLogConfig.html \
+   }DisassociateResolverQueryLogConfig}.\n\n\
+  \ If you used Resource Access Manager (RAM) to share a query logging configuration with other \
    accounts, you must stop sharing the configuration before you can delete a configuration. The \
    accounts that you shared the configuration with can first disassociate VPCs that they \
    associated with the configuration, but that's not necessary. If you stop sharing the \
-   configuration, those VPCs are automatically disassociated from the configuration.\n\
-  \  "]
+   configuration, those VPCs are automatically disassociated from the configuration."]
 
 module DeleteResolverRule : sig
   val error_to_string :
@@ -2081,8 +2090,9 @@ module DeleteResolverRule : sig
 end
 [@@ocaml.doc
   "Deletes a Resolver rule. Before you can delete a Resolver rule, you must disassociate it from \
-   all the VPCs that you associated the Resolver rule with. For more information, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverRule.html}DisassociateResolverRule}.\n"]
+   all the VPCs that you associated the Resolver rule with. For more information, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_DisassociateResolverRule.html \
+   }DisassociateResolverRule}."]
 
 module DisassociateFirewallRuleGroup : sig
   val error_to_string :
@@ -2123,7 +2133,8 @@ module DisassociateFirewallRuleGroup : sig
     result
 end
 [@@ocaml.doc
-  "Disassociates a [FirewallRuleGroup] from a VPC, to remove DNS filtering from the VPC. \n"]
+  "Disassociates a {!Types.type-firewall_rule_group} from a VPC, to remove DNS filtering from the \
+   VPC."]
 
 module DisassociateResolverEndpointIpAddress : sig
   val error_to_string :
@@ -2165,11 +2176,11 @@ module DisassociateResolverEndpointIpAddress : sig
 end
 [@@ocaml.doc
   "Removes IP addresses from an inbound or an outbound Resolver endpoint. If you want to remove \
-   more than one IP address, submit one [DisassociateResolverEndpointIpAddress] request for each \
-   IP address.\n\n\
-  \ To add an IP address to an endpoint, see \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverEndpointIpAddress.html}AssociateResolverEndpointIpAddress}. \n\
-  \ "]
+   more than one IP address, submit one {!module-DisassociateResolverEndpointIpAddress} request \
+   for each IP address.\n\n\
+  \ To add an IP address to an endpoint, see {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverEndpointIpAddress.html \
+   }AssociateResolverEndpointIpAddress}."]
 
 module DisassociateResolverQueryLogConfig : sig
   val error_to_string :
@@ -2214,18 +2225,10 @@ end
   \  Before you can delete a query logging configuration, you must first disassociate all VPCs \
    from the configuration. If you used Resource Access Manager (RAM) to share a query logging \
    configuration with other accounts, VPCs can be disassociated from the configuration in the \
-   following ways:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  The accounts that you shared the configuration with can disassociate VPCs from the \
-   configuration.\n\
-  \             \n\
-  \              }\n\
-  \         {-  You can stop sharing the configuration.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   "]
+   following ways:\n\n\
+  \ \n\
+   {ul {- The accounts that you shared the configuration with can disassociate VPCs from the \
+   configuration.} {- You can stop sharing the configuration.}}"]
 
 module DisassociateResolverRule : sig
   val error_to_string :
@@ -2265,9 +2268,7 @@ end
 [@@ocaml.doc
   "Removes the association between a specified Resolver rule and a specified VPC.\n\n\
   \  If you disassociate a Resolver rule from a VPC, Resolver stops forwarding DNS queries for the \
-   domain name that you specified in the Resolver rule. \n\
-  \  \n\
-  \   "]
+   domain name that you specified in the Resolver rule."]
 
 module GetFirewallConfig : sig
   val error_to_string :
@@ -2306,7 +2307,7 @@ module GetFirewallConfig : sig
 end
 [@@ocaml.doc
   "Retrieves the configuration of the firewall behavior provided by DNS Firewall for a single VPC \
-   from Amazon Virtual Private Cloud (Amazon VPC). \n"]
+   from Amazon Virtual Private Cloud (Amazon VPC)."]
 
 module GetFirewallDomainList : sig
   val error_to_string :
@@ -2340,7 +2341,7 @@ module GetFirewallDomainList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified firewall domain list.\n"]
+[@@ocaml.doc "Retrieves the specified firewall domain list."]
 
 module GetFirewallRuleGroup : sig
   val error_to_string :
@@ -2374,7 +2375,7 @@ module GetFirewallRuleGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the specified firewall rule group. \n"]
+[@@ocaml.doc "Retrieves the specified firewall rule group."]
 
 module GetFirewallRuleGroupAssociation : sig
   val error_to_string :
@@ -2411,7 +2412,7 @@ end
 [@@ocaml.doc
   "Retrieves a firewall rule group association, which enables DNS filtering for a VPC with one \
    rule group. A VPC can have more than one firewall rule group association, and a rule group can \
-   be associated with more than one VPC.\n"]
+   be associated with more than one VPC."]
 
 module GetFirewallRuleGroupPolicy : sig
   val error_to_string :
@@ -2451,7 +2452,7 @@ end
 [@@ocaml.doc
   "Returns the Identity and Access Management (Amazon Web Services IAM) policy for sharing the \
    specified rule group. You can use the policy to share the rule group using Resource Access \
-   Manager (RAM). \n"]
+   Manager (RAM)."]
 
 module GetOutpostResolver : sig
   val error_to_string :
@@ -2490,7 +2491,7 @@ module GetOutpostResolver : sig
 end
 [@@ocaml.doc
   "Gets information about a specified Resolver on the Outpost, such as its instance count and \
-   type, name, and the current status of the Resolver.\n"]
+   type, name, and the current status of the Resolver."]
 
 module GetResolverConfig : sig
   val error_to_string :
@@ -2532,7 +2533,7 @@ module GetResolverConfig : sig
 end
 [@@ocaml.doc
   "Retrieves the behavior configuration of Route\194\16053 Resolver behavior for a single VPC from \
-   Amazon Virtual Private Cloud.\n"]
+   Amazon Virtual Private Cloud."]
 
 module GetResolverDnssecConfig : sig
   val error_to_string :
@@ -2572,7 +2573,7 @@ module GetResolverDnssecConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets DNSSEC validation information for a specified resource.\n"]
+[@@ocaml.doc "Gets DNSSEC validation information for a specified resource."]
 
 module GetResolverEndpoint : sig
   val error_to_string :
@@ -2608,7 +2609,7 @@ module GetResolverEndpoint : sig
 end
 [@@ocaml.doc
   "Gets information about a specified Resolver endpoint, such as whether it's an inbound or an \
-   outbound Resolver endpoint, and the current status of the endpoint.\n"]
+   outbound Resolver endpoint, and the current status of the endpoint."]
 
 module GetResolverQueryLogConfig : sig
   val error_to_string :
@@ -2650,7 +2651,7 @@ module GetResolverQueryLogConfig : sig
 end
 [@@ocaml.doc
   "Gets information about a specified Resolver query logging configuration, such as the number of \
-   VPCs that the configuration is logging queries for and the location that logs are sent to. \n"]
+   VPCs that the configuration is logging queries for and the location that logs are sent to."]
 
 module GetResolverQueryLogConfigAssociation : sig
   val error_to_string :
@@ -2693,7 +2694,7 @@ end
 [@@ocaml.doc
   "Gets information about a specified association between a Resolver query logging configuration \
    and an Amazon VPC. When you associate a VPC with a query logging configuration, Resolver logs \
-   DNS queries that originate in that VPC.\n"]
+   DNS queries that originate in that VPC."]
 
 module GetResolverQueryLogConfigPolicy : sig
   val error_to_string :
@@ -2733,7 +2734,7 @@ end
 [@@ocaml.doc
   "Gets information about a query logging policy. A query logging policy specifies the Resolver \
    query logging operations and resources that you want to allow another Amazon Web Services \
-   account to be able to use.\n"]
+   account to be able to use."]
 
 module GetResolverRule : sig
   val error_to_string :
@@ -2770,7 +2771,7 @@ end
 [@@ocaml.doc
   "Gets information about a specified Resolver rule, such as the domain name that the rule \
    forwards DNS queries for and the ID of the outbound Resolver endpoint that the rule is \
-   associated with.\n"]
+   associated with."]
 
 module GetResolverRuleAssociation : sig
   val error_to_string :
@@ -2806,8 +2807,9 @@ module GetResolverRuleAssociation : sig
 end
 [@@ocaml.doc
   "Gets information about an association between a specified Resolver rule and a VPC. You \
-   associate a Resolver rule and a VPC using \
-   {{:https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverRule.html}AssociateResolverRule}. \n"]
+   associate a Resolver rule and a VPC using {{: \
+   https://docs.aws.amazon.com/Route53/latest/APIReference/API_route53resolver_AssociateResolverRule.html \
+   }AssociateResolverRule}."]
 
 module GetResolverRulePolicy : sig
   val error_to_string :
@@ -2844,7 +2846,7 @@ end
 [@@ocaml.doc
   "Gets information about the Resolver rule policy for a specified rule. A Resolver rule policy \
    includes the rule that you want to share with another account, the account that you want to \
-   share the rule with, and the Resolver operations that you want to allow the account to use. \n"]
+   share the rule with, and the Resolver operations that you want to allow the account to use."]
 
 module ImportFirewallDomains : sig
   val error_to_string :
@@ -2889,21 +2891,11 @@ module ImportFirewallDomains : sig
 end
 [@@ocaml.doc
   "Imports domain names from a file into a domain list, for use in a DNS firewall rule group. \n\n\
-  \ Each domain specification in your domain list must satisfy the following requirements: \n\
+  \ Each domain specification in your domain list must satisfy the following requirements: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  It can optionally start with [*] (asterisk).\n\
-  \            \n\
-  \             }\n\
-  \        {-  With the exception of the optional starting asterisk, it must only contain the \
-   following characters: [A-Z], [a-z], [0-9], [-] (hyphen).\n\
-  \            \n\
-  \             }\n\
-  \        {-  It must be from 1-255 characters in length. \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- It can optionally start with [*] (asterisk).} {- With the exception of the optional \
+   starting asterisk, it must only contain the following characters: [A-Z], [a-z], [0-9], [-] \
+   (hyphen).} {- It must be from 1-255 characters in length.}}"]
 
 module ListFirewallConfigs : sig
   val error_to_string :
@@ -2941,8 +2933,7 @@ end
   "Retrieves the firewall configurations that you have defined. DNS Firewall uses the \
    configurations to manage firewall behavior for your VPCs. \n\n\
   \ A single call might return only a partial list of the configurations. For information, see \
-   [MaxResults]. \n\
-  \ "]
+   {!Types.type-list_firewall_configs_request.max_results}."]
 
 module ListFirewallDomainLists : sig
   val error_to_string :
@@ -2978,10 +2969,10 @@ module ListFirewallDomainLists : sig
 end
 [@@ocaml.doc
   "Retrieves the firewall domain lists that you have defined. For each firewall domain list, you \
-   can retrieve the domains that are defined for a list by calling [ListFirewallDomains]. \n\n\
+   can retrieve the domains that are defined for a list by calling {!module-ListFirewallDomains}. \
+   \n\n\
   \ A single call to this list operation might return only a partial list of the domain lists. For \
-   information, see [MaxResults]. \n\
-  \ "]
+   information, see {!Types.type-list_firewall_domain_lists_request.max_results}."]
 
 module ListFirewallDomains : sig
   val error_to_string :
@@ -3021,8 +3012,7 @@ end
 [@@ocaml.doc
   "Retrieves the domains that you have defined for the specified firewall domain list. \n\n\
   \ A single call might return only a partial list of the domains. For information, see \
-   [MaxResults]. \n\
-  \ "]
+   {!Types.type-list_firewall_domains_request.max_results}."]
 
 module ListFirewallRuleGroupAssociations : sig
   val error_to_string :
@@ -3060,8 +3050,7 @@ end
   "Retrieves the firewall rule group associations that you have defined. Each association enables \
    DNS filtering for a VPC with one rule group. \n\n\
   \ A single call might return only a partial list of the associations. For information, see \
-   [MaxResults]. \n\
-  \ "]
+   {!Types.type-list_firewall_rule_group_associations_request.max_results}."]
 
 module ListFirewallRuleGroups : sig
   val error_to_string :
@@ -3098,8 +3087,7 @@ end
 [@@ocaml.doc
   "Retrieves the minimal high-level information for the rule groups that you have defined. \n\n\
   \ A single call might return only a partial list of the rule groups. For information, see \
-   [MaxResults]. \n\
-  \ "]
+   {!Types.type-list_firewall_rule_groups_request.max_results}."]
 
 module ListFirewallRules : sig
   val error_to_string :
@@ -3139,11 +3127,11 @@ end
 [@@ocaml.doc
   "Retrieves the firewall rules that you have defined for the specified firewall rule group. DNS \
    Firewall uses the rules in a rule group to filter DNS network traffic for a VPC.\n\n\
-  \ A single call might return only a partial list of the rules. For information, see [MaxResults].\n\
-  \ \n\
-  \  For rules that require asynchronous provisioning, the response includes [Status] (see \
-   [FirewallRuleStatus]) and, on failure, [StatusMessage] with the reason.\n\
-  \  "]
+  \ A single call might return only a partial list of the rules. For information, see \
+   {!Types.type-list_firewall_rules_request.max_results}.\n\n\
+  \ For rules that require asynchronous provisioning, the response includes [Status] (see \
+   {!Types.type-firewall_rule_status}) and, on failure, {!Types.type-status_message} with the \
+   reason."]
 
 module ListFirewallRuleTypes : sig
   val error_to_string :
@@ -3178,18 +3166,19 @@ module ListFirewallRuleTypes : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the rule-type variants that can be used in the [FirewallRuleType] field of \
-   [CreateFirewallRule] and [UpdateFirewallRule]. Each returned [FirewallRuleTypeDefinition] \
-   identifies one variant + value combination \226\128\148 for example, \
-   [FirewallAdvancedContentCategory] + [VIOLENCE_AND_HATE_SPEECH], or [PartnerThreatProtection] + \
-   a partner-managed feed.\n\n\
-  \ The supported [RuleType] filter values are [FirewallAdvancedContentCategory], \
-   [FirewallAdvancedThreatCategory], [DnsThreatProtection], and [PartnerThreatProtection]. When a \
-   returned definition's variant requires an external subscription (currently only \
-   [PartnerThreatProtection]), the response also includes a [SubscriptionInfo] identifying the AWS \
-   Marketplace product that backs it; absence of [SubscriptionInfo] means the variant is fully \
-   managed by AWS and requires no separate subscription.\n\
-  \ "]
+  "Retrieves the rule-type variants that can be used in the {!Types.type-firewall_rule_type} field \
+   of {!module-CreateFirewallRule} and {!module-UpdateFirewallRule}. Each returned \
+   {!Types.type-firewall_rule_type_definition} identifies one variant + value combination \
+   \226\128\148 for example, [FirewallAdvancedContentCategory] + [VIOLENCE_AND_HATE_SPEECH], or \
+   [PartnerThreatProtection] + a partner-managed feed.\n\n\
+  \ The supported {!Types.type-list_firewall_rule_types_request.rule_type} filter values are \
+   [FirewallAdvancedContentCategory], [FirewallAdvancedThreatCategory], \
+   {!Types.type-dns_threat_protection}, and [PartnerThreatProtection]. When a returned \
+   definition's variant requires an external subscription (currently only \
+   [PartnerThreatProtection]), the response also includes a {!Types.type-subscription_info} \
+   identifying the AWS Marketplace product that backs it; absence of \
+   {!Types.type-subscription_info} means the variant is fully managed by AWS and requires no \
+   separate subscription."]
 
 module ListOutpostResolvers : sig
   val error_to_string :
@@ -3228,7 +3217,7 @@ module ListOutpostResolvers : sig
 end
 [@@ocaml.doc
   "Lists all the Resolvers on Outposts that were created using the current Amazon Web Services \
-   account.\n"]
+   account."]
 
 module ListResolverConfigs : sig
   val error_to_string :
@@ -3273,7 +3262,7 @@ module ListResolverConfigs : sig
 end
 [@@ocaml.doc
   "Retrieves the Resolver configurations that you have defined. Route\194\16053 Resolver uses the \
-   configurations to manage DNS resolution behavior for your VPCs.\n"]
+   configurations to manage DNS resolution behavior for your VPCs."]
 
 module ListResolverDnssecConfigs : sig
   val error_to_string :
@@ -3315,7 +3304,7 @@ module ListResolverDnssecConfigs : sig
 end
 [@@ocaml.doc
   "Lists the configurations for DNSSEC validation that are associated with the current Amazon Web \
-   Services account.\n"]
+   Services account."]
 
 module ListResolverEndpointIpAddresses : sig
   val error_to_string :
@@ -3352,7 +3341,7 @@ module ListResolverEndpointIpAddresses : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the IP addresses for a specified Resolver endpoint.\n"]
+[@@ocaml.doc "Gets the IP addresses for a specified Resolver endpoint."]
 
 module ListResolverEndpoints : sig
   val error_to_string :
@@ -3390,7 +3379,8 @@ module ListResolverEndpoints : sig
     result
 end
 [@@ocaml.doc
-  "Lists all the Resolver endpoints that were created using the current Amazon Web Services account.\n"]
+  "Lists all the Resolver endpoints that were created using the current Amazon Web Services \
+   account."]
 
 module ListResolverQueryLogConfigAssociations : sig
   val error_to_string :
@@ -3431,7 +3421,7 @@ module ListResolverQueryLogConfigAssociations : sig
     result
 end
 [@@ocaml.doc
-  "Lists information about associations between Amazon VPCs and query logging configurations.\n"]
+  "Lists information about associations between Amazon VPCs and query logging configurations."]
 
 module ListResolverQueryLogConfigs : sig
   val error_to_string :
@@ -3474,7 +3464,7 @@ end
 [@@ocaml.doc
   "Lists information about the specified query logging configurations. Each configuration defines \
    where you want Resolver to save DNS query logs and specifies the VPCs that you want to log \
-   queries for.\n"]
+   queries for."]
 
 module ListResolverRuleAssociations : sig
   val error_to_string :
@@ -3513,7 +3503,7 @@ module ListResolverRuleAssociations : sig
 end
 [@@ocaml.doc
   "Lists the associations that were created between Resolver rules and VPCs using the current \
-   Amazon Web Services account.\n"]
+   Amazon Web Services account."]
 
 module ListResolverRules : sig
   val error_to_string :
@@ -3551,7 +3541,7 @@ module ListResolverRules : sig
     result
 end
 [@@ocaml.doc
-  "Lists the Resolver rules that were created using the current Amazon Web Services account.\n"]
+  "Lists the Resolver rules that were created using the current Amazon Web Services account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -3591,7 +3581,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags that you associated with the specified resource.\n"]
+[@@ocaml.doc "Lists the tags that you associated with the specified resource."]
 
 module PutFirewallRuleGroupPolicy : sig
   val error_to_string :
@@ -3630,7 +3620,7 @@ module PutFirewallRuleGroupPolicy : sig
 end
 [@@ocaml.doc
   "Attaches an Identity and Access Management (Amazon Web Services IAM) policy for sharing the \
-   rule group. You can use the policy to share the rule group using Resource Access Manager (RAM). \n"]
+   rule group. You can use the policy to share the rule group using Resource Access Manager (RAM)."]
 
 module PutResolverQueryLogConfigPolicy : sig
   val error_to_string :
@@ -3673,7 +3663,7 @@ end
 [@@ocaml.doc
   "Specifies an Amazon Web Services account that you want to share a query logging configuration \
    with, the query logging configuration that you want to share, and the operations that you want \
-   the account to be able to perform on the configuration.\n"]
+   the account to be able to perform on the configuration."]
 
 module PutResolverRulePolicy : sig
   val error_to_string :
@@ -3713,7 +3703,7 @@ end
 [@@ocaml.doc
   "Specifies an Amazon Web Services rule that you want to share with another account, the account \
    that you want to share the rule with, and the operations that you want the account to be able \
-   to perform on the rule.\n"]
+   to perform on the rule."]
 
 module TagResource : sig
   val error_to_string :
@@ -3756,7 +3746,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds one or more tags to a specified resource.\n"]
+[@@ocaml.doc "Adds one or more tags to a specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -3793,7 +3783,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes one or more tags from a specified resource.\n"]
+[@@ocaml.doc "Removes one or more tags from a specified resource."]
 
 module UpdateFirewallConfig : sig
   val error_to_string :
@@ -3832,7 +3822,7 @@ module UpdateFirewallConfig : sig
 end
 [@@ocaml.doc
   "Updates the configuration of the firewall behavior provided by DNS Firewall for a single VPC \
-   from Amazon Virtual Private Cloud (Amazon VPC). \n"]
+   from Amazon Virtual Private Cloud (Amazon VPC)."]
 
 module UpdateFirewallDomains : sig
   val error_to_string :
@@ -3875,7 +3865,7 @@ module UpdateFirewallDomains : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the firewall domain list from an array of domain specifications. \n"]
+[@@ocaml.doc "Updates the firewall domain list from an array of domain specifications."]
 
 module UpdateFirewallRule : sig
   val error_to_string :
@@ -3916,10 +3906,12 @@ module UpdateFirewallRule : sig
     result
 end
 [@@ocaml.doc
-  "Updates the specified firewall rule. The rule's [FirewallRuleType], [FirewallDomainListId], and \
-   top-level [DnsThreatProtection] match source cannot be changed after creation. Rules whose \
-   [Status] is [CREATING] or [CREATION_FAILED] cannot be updated; remove a failed rule with \
-   [DeleteFirewallRule].\n"]
+  "Updates the specified firewall rule. The rule's \
+   {!Types.type-update_firewall_rule_request.firewall_rule_type}, \
+   {!Types.type-update_firewall_rule_request.firewall_domain_list_id}, and top-level \
+   {!Types.type-update_firewall_rule_request.dns_threat_protection} match source cannot be changed \
+   after creation. Rules whose [Status] is [CREATING] or [CREATION_FAILED] cannot be updated; \
+   remove a failed rule with {!module-DeleteFirewallRule}."]
 
 module UpdateFirewallRuleGroupAssociation : sig
   val error_to_string :
@@ -3960,8 +3952,8 @@ module UpdateFirewallRuleGroupAssociation : sig
     result
 end
 [@@ocaml.doc
-  "Changes the association of a [FirewallRuleGroup] with a VPC. The association enables DNS \
-   filtering for the VPC. \n"]
+  "Changes the association of a {!Types.type-firewall_rule_group} with a VPC. The association \
+   enables DNS filtering for the VPC."]
 
 module UpdateOutpostResolver : sig
   val error_to_string :
@@ -4005,8 +3997,8 @@ module UpdateOutpostResolver : sig
     result
 end
 [@@ocaml.doc
-  "You can use [UpdateOutpostResolver] to update the instance count, type, or name of a Resolver \
-   on an Outpost.\n"]
+  "You can use {!module-UpdateOutpostResolver} to update the instance count, type, or name of a \
+   Resolver on an Outpost."]
 
 module UpdateResolverConfig : sig
   val error_to_string :
@@ -4057,7 +4049,7 @@ module UpdateResolverConfig : sig
 end
 [@@ocaml.doc
   "Updates the behavior configuration of Route\194\16053 Resolver behavior for a single VPC from \
-   Amazon Virtual Private Cloud.\n"]
+   Amazon Virtual Private Cloud."]
 
 module UpdateResolverDnssecConfig : sig
   val error_to_string :
@@ -4099,7 +4091,7 @@ module UpdateResolverDnssecConfig : sig
 end
 [@@ocaml.doc
   "Updates an existing DNSSEC validation configuration. If there is no existing DNSSEC validation \
-   configuration, one is created.\n"]
+   configuration, one is created."]
 
 module UpdateResolverEndpoint : sig
   val error_to_string :
@@ -4141,9 +4133,9 @@ module UpdateResolverEndpoint : sig
 end
 [@@ocaml.doc
   "Updates the name, or endpoint type for an inbound or an outbound Resolver endpoint. You can \
-   only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type. \n"]
+   only update between IPV4 and DUALSTACK, IPV6 endpoint type can't be updated to other type."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateResolverRule : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4189,8 +4181,9 @@ module UpdateResolverRule : sig
     result
 end
 [@@ocaml.doc
-  "Updates settings for a specified Resolver rule. [ResolverRuleId] is required, and all other \
-   parameters are optional. If you don't specify a parameter, it retains its current value.\n"]
+  "Updates settings for a specified Resolver rule. \
+   {!Types.type-update_resolver_rule_request.resolver_rule_id} is required, and all other \
+   parameters are optional. If you don't specify a parameter, it retains its current value."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

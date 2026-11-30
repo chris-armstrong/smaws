@@ -1,4 +1,10 @@
-(** Redshift Data client library built on EIO. *)
+[@@@ocaml.text
+"You can use the Amazon Redshift Data API to run queries on Amazon Redshift tables. You can run \
+ SQL statements, which are committed if the statement succeeds. \n\n\
+\ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+ https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+ API} in the {i Amazon Redshift Management Guide}.\n\n\
+ Redshift Data client library built on EIO."]
 
 open Types
 
@@ -301,44 +307,28 @@ end
   "Runs one or more SQL statements, which can be data manipulation language (DML) or data \
    definition language (DDL). Depending on the authorization method, use one of the following \
    combinations of request parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module CancelStatement : sig
   val error_to_string :
@@ -377,10 +367,9 @@ module CancelStatement : sig
 end
 [@@ocaml.doc
   "Cancels a running query. To be canceled, a query must be running. \n\n\
-  \ For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \ "]
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module DescribeStatement : sig
   val error_to_string :
@@ -415,10 +404,9 @@ end
   "Describes the details about a specific instance when a query was run by the Amazon Redshift \
    Data API. The information includes when the query started, when it finished, the query status, \
    the number of rows returned, and the SQL statement. \n\n\
-  \ For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \ "]
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module DescribeTable : sig
   val error_to_string :
@@ -459,44 +447,28 @@ end
   "Describes the detailed information about a table from metadata in the cluster. The information \
    includes its columns. A token is returned to page through the column list. Depending on the \
    authorization method, use one of the following combinations of request parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module ExecuteStatement : sig
   val error_to_string :
@@ -540,44 +512,28 @@ end
   "Runs an SQL statement, which can be data manipulation language (DML) or data definition \
    language (DDL). This statement must be a single SQL statement. Depending on the authorization \
    method, use one of the following combinations of request parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module GetStatementResult : sig
   val error_to_string :
@@ -610,13 +566,12 @@ module GetStatementResult : sig
 end
 [@@ocaml.doc
   "Fetches the temporarily cached result of an SQL statement in JSON format. The \
-   [ExecuteStatement] or [BatchExecuteStatement] operation that ran the SQL statement must have \
-   specified [ResultFormat] as [JSON] , or let the format default to JSON. A token is returned to \
-   page through the statement results.\n\n\
-  \ For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \ "]
+   {!module-ExecuteStatement} or {!module-BatchExecuteStatement} operation that ran the SQL \
+   statement must have specified [ResultFormat] as [JSON] , or let the format default to JSON. A \
+   token is returned to page through the statement results.\n\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module GetStatementResultV2 : sig
   val error_to_string :
@@ -648,13 +603,13 @@ module GetStatementResultV2 : sig
     result
 end
 [@@ocaml.doc
-  "Fetches the temporarily cached result of an SQL statement in CSV format. The [ExecuteStatement] \
-   or [BatchExecuteStatement] operation that ran the SQL statement must have specified \
-   [ResultFormat] as [CSV]. A token is returned to page through the statement results.\n\n\
-  \ For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \ "]
+  "Fetches the temporarily cached result of an SQL statement in CSV format. The \
+   {!module-ExecuteStatement} or {!module-BatchExecuteStatement} operation that ran the SQL \
+   statement must have specified {!Types.type-get_statement_result_v2_response.result_format} as \
+   [CSV]. A token is returned to page through the statement results.\n\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module ListDatabases : sig
   val error_to_string :
@@ -695,44 +650,28 @@ end
   "List the databases in a cluster. A token is returned to page through the database list. \
    Depending on the authorization method, use one of the following combinations of request \
    parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module ListSchemas : sig
   val error_to_string :
@@ -772,44 +711,28 @@ end
 [@@ocaml.doc
   "Lists the schemas in a database. A token is returned to page through the schema list. Depending \
    on the authorization method, use one of the following combinations of request parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module ListStatements : sig
   val error_to_string :
@@ -845,16 +768,14 @@ end
    page through the statement list. \n\n\
   \ When you use identity-enhanced role sessions to list statements, you must provide either the \
    [cluster-identifier] or [workgroup-name] parameter. This ensures that the IdC user can only \
-   access the Amazon Redshift IdC applications they are assigned. For more information, see \
-   {{:https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html} \
-   Trusted identity propagation overview}.\n\
-  \ \n\
-  \  For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \  "]
+   access the Amazon Redshift IdC applications they are assigned. For more information, see {{: \
+   https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html \
+   } Trusted identity propagation overview}.\n\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module ListTables : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -891,48 +812,32 @@ module ListTables : sig
     result
 end
 [@@ocaml.doc
-  "List the tables in a database. If neither [SchemaPattern] nor [TablePattern] are specified, \
-   then all tables in the database are returned. A token is returned to page through the table \
-   list. Depending on the authorization method, use one of the following combinations of request \
-   parameters: \n\n\
-  \ {ul\n\
-  \       {-  Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
+  "List the tables in a database. If neither {!Types.type-list_tables_request.schema_pattern} nor \
+   {!Types.type-list_tables_request.table_pattern} are specified, then all tables in the database \
+   are returned. A token is returned to page through the table list. Depending on the \
+   authorization method, use one of the following combinations of request parameters: \n\n\
+  \ \n\
+   {ul {- Secrets Manager - when connecting to a cluster, provide the [secret-arn] of a secret \
    stored in Secrets Manager which has [username] and [password]. The specified secret contains \
    credentials to connect to the [database] you specify. When you are connecting to a cluster, you \
    also supply the database name, If you provide a cluster identifier ([dbClusterIdentifier]), it \
    must match the cluster identifier stored in the secret. When you are connecting to a serverless \
-   workgroup, you also supply the database name.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Temporary credentials - when connecting to your data warehouse, choose one of the \
-   following options:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-  When connecting to a serverless workgroup, specify the workgroup name and \
-   database name. The database user name is derived from the IAM identity. For example, \
+   workgroup, you also supply the database name.} {- Temporary credentials - when connecting to \
+   your data warehouse, choose one of the following options:\n\n\
+  \ \n\
+   {ul {- When connecting to a serverless workgroup, specify the workgroup name and database name. \
+   The database user name is derived from the IAM identity. For example, \
    [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, permission to call \
-   the [redshift-serverless:GetCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as an IAM identity, specify the cluster \
-   identifier and the database name. The database user name is derived from the IAM identity. For \
-   example, [arn:iam::123456789012:user:foo] has the database user name [IAM:foo]. Also, \
-   permission to call the [redshift:GetClusterCredentialsWithIAM] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  {-  When connecting to a cluster as a database user, specify the cluster \
-   identifier, the database name, and the database user name. Also, permission to call the \
-   [redshift:GetClusterCredentials] operation is required.\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \        }\n\
-  \         }\n\
-  \       }\n\
-  \   For more information about the Amazon Redshift Data API and CLI usage examples, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html}Using the Amazon Redshift \
-   Data API} in the {i Amazon Redshift Management Guide}. \n\
-  \   "]
+   the [redshift-serverless:GetCredentials] operation is required.} {- When connecting to a \
+   cluster as an IAM identity, specify the cluster identifier and the database name. The database \
+   user name is derived from the IAM identity. For example, [arn:iam::123456789012:user:foo] has \
+   the database user name [IAM:foo]. Also, permission to call the \
+   [redshift:GetClusterCredentialsWithIAM] operation is required.} {- When connecting to a cluster \
+   as a database user, specify the cluster identifier, the database name, and the database user \
+   name. Also, permission to call the [redshift:GetClusterCredentials] operation is required.}}}}\n\
+  \ For more information about the Amazon Redshift Data API and CLI usage examples, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html }Using the Amazon Redshift Data \
+   API} in the {i Amazon Redshift Management Guide}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

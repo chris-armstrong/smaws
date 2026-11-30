@@ -1,4 +1,16 @@
-(** Timestream Write client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Timestream is a fast, scalable, fully managed time-series database service that makes it \
+ easy to store and analyze trillions of time-series data points per day. With Timestream, you can \
+ easily store and analyze IoT sensor data to derive insights from your IoT applications. You can \
+ analyze industrial telemetry to streamline equipment management and maintenance. You can also \
+ store and analyze log data and metrics to improve the performance and availability of your \
+ applications. \n\n\
+\ Timestream is built from the ground up to effectively ingest, process, and store time-series \
+ data. It organizes data to optimize query processing. It automatically scales based on the volume \
+ of data ingested and on the query volume to ensure you receive optimal performance while \
+ inserting and querying data. As your data grows over time, Timestream\226\128\153s adaptive query \
+ processing engine spans across storage tiers to provide fast analysis while reducing costs.\n\n\
+ Timestream Write client library built on EIO."]
 
 open Types
 
@@ -397,13 +409,13 @@ end
    an S3 location and writes to a Timestream table. A mapping from source to target is defined in \
    a batch load task. Errors and events are written to a report at an S3 location. For the report, \
    if the KMS key is not specified, the report will be encrypted with an S3 managed key when \
-   [SSE_S3] is the option. Otherwise an error is thrown. For more information, see \
-   {{:https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk}Amazon \
-   Web Services managed keys}. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. For details, see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-batch-load.html}code \
-   sample}.\n"]
+   [SSE_S3] is the option. Otherwise an error is thrown. For more information, see {{: \
+   https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk }Amazon Web \
+   Services managed keys}. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. For details, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-batch-load.html \
+   }code sample}."]
 
 module CreateDatabase : sig
   val error_to_string :
@@ -449,12 +461,12 @@ end
 [@@ocaml.doc
   "Creates a new Timestream database. If the KMS key is not specified, the database will be \
    encrypted with a Timestream managed KMS key located in your account. For more information, see \
-   {{:https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk}Amazon \
-   Web Services managed keys}. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. For details, see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-db.html}code \
-   sample}. \n"]
+   {{: https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#aws-managed-cmk }Amazon \
+   Web Services managed keys}. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. For details, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-db.html }code \
+   sample}."]
 
 module CreateTable : sig
   val error_to_string :
@@ -505,11 +517,10 @@ end
    table names must be at least unique within each Region if they are in the same database. You \
    might have identical table names in the same Region if the tables are in separate databases. \
    While creating the table, you must specify the table name, database name, and the retention \
-   properties. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-table.html}code \
-   sample} for details. \n"]
+   properties. {{: https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html \
+   }Service quotas apply}. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.create-table.html \
+   }code sample} for details."]
 
 module DeleteDatabase : sig
   val error_to_string :
@@ -553,15 +564,12 @@ end
   "Deletes a given Timestream database. {i This is an irreversible operation. After a database is \
    deleted, the time-series data from its tables cannot be recovered.} \n\n\
   \  All tables in the database must be deleted first, or a ValidationException error will be \
-   thrown. \n\
-  \  \n\
-  \   Due to the nature of distributed retries, the operation can return either success or a \
-   ResourceNotFoundException. Clients should consider them equivalent.\n\
-  \   \n\
-  \     See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-db.html}code \
-   sample} for details.\n\
-  \     "]
+   thrown. \n\n\
+  \ Due to the nature of distributed retries, the operation can return either success or a \
+   ResourceNotFoundException. Clients should consider them equivalent.\n\n\
+  \  See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-db.html }code \
+   sample} for details."]
 
 module DeleteTable : sig
   val error_to_string :
@@ -605,12 +613,10 @@ end
   "Deletes a given Timestream table. This is an irreversible operation. After a Timestream \
    database table is deleted, the time-series data stored in the table cannot be recovered. \n\n\
   \  Due to the nature of distributed retries, the operation can return either success or a \
-   ResourceNotFoundException. Clients should consider them equivalent.\n\
-  \  \n\
-  \    See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-table.html}code \
-   sample} for details.\n\
-  \    "]
+   ResourceNotFoundException. Clients should consider them equivalent.\n\n\
+  \  See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.delete-table.html \
+   }code sample} for details."]
 
 module DescribeBatchLoadTask : sig
   val error_to_string :
@@ -649,11 +655,11 @@ module DescribeBatchLoadTask : sig
 end
 [@@ocaml.doc
   "Returns information about the batch load task, including configurations, mappings, progress, \
-   and other details. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-batch-load.html}code \
-   sample} for details.\n"]
+   and other details. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-batch-load.html \
+   }code sample} for details."]
 
 module DescribeDatabase : sig
   val error_to_string :
@@ -695,11 +701,11 @@ module DescribeDatabase : sig
 end
 [@@ocaml.doc
   "Returns information about the database, including the database name, time that the database was \
-   created, and the total number of tables found within the database. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-db.html}code \
-   sample} for details.\n"]
+   created, and the total number of tables found within the database. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-db.html \
+   }code sample} for details."]
 
 module DescribeEndpoints : sig
   val error_to_string :
@@ -735,25 +741,16 @@ end
    is available through both the Write and Query APIs.\n\n\
   \ Because the Timestream SDKs are designed to transparently work with the service\226\128\153s \
    architecture, including the management and mapping of the service endpoints, {i we don't \
-   recommend that you use this API operation unless}:\n\
+   recommend that you use this API operation unless}:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  You are using \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/VPCEndpoints}VPC endpoints \
-   (Amazon Web Services PrivateLink) with Timestream} \n\
-  \            \n\
-  \             }\n\
-  \        {-  Your application uses a programming language that does not yet have SDK support\n\
-  \            \n\
-  \             }\n\
-  \        {-  You require better control over the client-side implementation\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For detailed information on how and when to use and implement DescribeEndpoints, see \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/Using.API.html#Using-API.endpoint-discovery}The \
-   Endpoint Discovery Pattern}.\n\
-  \   "]
+   {ul {- You are using {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/VPCEndpoints }VPC endpoints \
+   (Amazon Web Services PrivateLink) with Timestream}} {- Your application uses a programming \
+   language that does not yet have SDK support} {- You require better control over the client-side \
+   implementation}}\n\
+  \ For detailed information on how and when to use and implement DescribeEndpoints, see {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/Using.API.html#Using-API.endpoint-discovery \
+   }The Endpoint Discovery Pattern}."]
 
 module DescribeTable : sig
   val error_to_string :
@@ -795,11 +792,11 @@ module DescribeTable : sig
 end
 [@@ocaml.doc
   "Returns information about the table, including the table name, database name, retention \
-   duration of the memory store and the magnetic store. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-table.html}code \
-   sample} for details. \n"]
+   duration of the memory store and the magnetic store. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.describe-table.html \
+   }code sample} for details."]
 
 module ListBatchLoadTasks : sig
   val error_to_string :
@@ -838,9 +835,9 @@ module ListBatchLoadTasks : sig
 end
 [@@ocaml.doc
   "Provides a list of batch load tasks, along with the name, status, when the task is resumable \
-   until, and other details. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-batch-load-tasks.html}code \
-   sample} for details.\n"]
+   until, and other details. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-batch-load-tasks.html \
+   }code sample} for details."]
 
 module ListDatabases : sig
   val error_to_string :
@@ -878,11 +875,11 @@ module ListDatabases : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of your Timestream databases. \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service quotas \
-   apply}. See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-db.html}code \
-   sample} for details. \n"]
+  "Returns a list of your Timestream databases. {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service quotas \
+   apply}. See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-db.html }code \
+   sample} for details."]
 
 module ListTables : sig
   val error_to_string :
@@ -924,9 +921,9 @@ module ListTables : sig
 end
 [@@ocaml.doc
   "Provides a list of tables, along with the name, status, and retention properties of each table. \
-   See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-table.html}code \
-   sample} for details. \n"]
+   See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.list-table.html }code \
+   sample} for details."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -960,7 +957,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Lists all tags on a Timestream resource. \n"]
+[@@ocaml.doc "Lists all tags on a Timestream resource."]
 
 module ResumeBatchLoadTask : sig
   val error_to_string :
@@ -1000,7 +997,7 @@ module ResumeBatchLoadTask : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " \n"]
+[@@ocaml.doc ""]
 
 module TagResource : sig
   val error_to_string :
@@ -1038,9 +1035,9 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  " Associates a set of tags with a Timestream resource. You can then activate these user-defined \
+  "Associates a set of tags with a Timestream resource. You can then activate these user-defined \
    tags so that they appear on the Billing and Cost Management console for cost allocation \
-   tracking. \n"]
+   tracking."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1077,7 +1074,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Removes the association of tags from a Timestream resource. \n"]
+[@@ocaml.doc "Removes the association of tags from a Timestream resource."]
 
 module UpdateDatabase : sig
   val error_to_string :
@@ -1121,13 +1118,13 @@ module UpdateDatabase : sig
     result
 end
 [@@ocaml.doc
-  " Modifies the KMS key for an existing database. While updating the database, you must specify \
-   the database name and the identifier of the new KMS key to be used ([KmsKeyId]). If there are \
-   any concurrent [UpdateDatabase] requests, first writer wins. \n\n\
-  \ See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-db.html}code \
-   sample} for details.\n\
-  \ "]
+  "Modifies the KMS key for an existing database. While updating the database, you must specify \
+   the database name and the identifier of the new KMS key to be used \
+   ({!Types.type-update_database_request.kms_key_id}). If there are any concurrent \
+   {!module-UpdateDatabase} requests, first writer wins. \n\n\
+  \ See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-db.html }code \
+   sample} for details."]
 
 module UpdateTable : sig
   val error_to_string :
@@ -1174,12 +1171,11 @@ end
    the memory store will be capable of holding 24 hours of data, but will be populated with 24 \
    hours of data 22 hours after this change was made. Timestream does not retrieve data from the \
    magnetic store to populate the memory store. \n\n\
-  \ See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-table.html}code \
-   sample} for details.\n\
-  \ "]
+  \ See {{: \
+   https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.update-table.html \
+   }code sample} for details."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module WriteRecords : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1231,38 +1227,31 @@ end
    immediately after writing a batch of data into Timestream, the query results might not reflect \
    the results of a recently completed write operation. The results may also include some stale \
    data. If you repeat the query request after a short time, the results should return the latest \
-   data. {{:https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html}Service \
-   quotas apply}. \n\
-  \ \n\
-  \  See \
-   {{:https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.write.html}code \
-   sample} for details.\n\
-  \  \n\
-  \    {b Upserts} \n\
-  \   \n\
-  \    You can use the [Version] parameter in a [WriteRecords] request to update data points. \
+   data. {{: https://docs.aws.amazon.com/timestream/latest/developerguide/ts-limits.html }Service \
+   quotas apply}. \n\n\
+  \ See {{: https://docs.aws.amazon.com/timestream/latest/developerguide/code-samples.write.html \
+   }code sample} for details.\n\n\
+  \  {b Upserts} \n\n\
+  \ You can use the [Version] parameter in a {!module-WriteRecords} request to update data points. \
    Timestream tracks a version number with each record. [Version] defaults to [1] when it's not \
    specified for the record in the request. Timestream updates an existing record\226\128\153s \
    measure value along with its [Version] when it receives a write request with a higher [Version] \
    number for that record. When it receives an update request where the measure value is the same \
    as that of the existing record, Timestream still updates [Version], if it is greater than the \
    existing value of [Version]. You can update a data point as many times as desired, as long as \
-   the value of [Version] continuously increases. \n\
-  \    \n\
-  \      For example, suppose you write a new record without indicating [Version] in the request. \
+   the value of [Version] continuously increases. \n\n\
+  \  For example, suppose you write a new record without indicating [Version] in the request. \
    Timestream stores this record, and set [Version] to [1]. Now, suppose you try to update this \
-   record with a [WriteRecords] request of the same record with a different measure value but, \
-   like before, do not provide [Version]. In this case, Timestream will reject this update with a \
-   [RejectedRecordsException] since the updated record\226\128\153s version is not greater than \
-   the existing value of Version. \n\
-  \     \n\
-  \      However, if you were to resend the update request with [Version] set to [2], Timestream \
-   would then succeed in updating the record\226\128\153s value, and the [Version] would be set to \
-   [2]. Next, suppose you sent a [WriteRecords] request with this same record and an identical \
+   record with a {!module-WriteRecords} request of the same record with a different measure value \
+   but, like before, do not provide [Version]. In this case, Timestream will reject this update \
+   with a {!Types.type-rejected_records_exception} since the updated record\226\128\153s version \
+   is not greater than the existing value of Version. \n\n\
+  \ However, if you were to resend the update request with [Version] set to [2], Timestream would \
+   then succeed in updating the record\226\128\153s value, and the [Version] would be set to [2]. \
+   Next, suppose you sent a {!module-WriteRecords} request with this same record and an identical \
    measure value, but with [Version] set to [3]. In this case, Timestream would only update \
    [Version] to [3]. Any further updates would need to send a version number greater than [3], or \
-   the update requests would receive a [RejectedRecordsException]. \n\
-  \      "]
+   the update requests would receive a {!Types.type-rejected_records_exception}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

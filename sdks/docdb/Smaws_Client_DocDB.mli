@@ -1,4 +1,9 @@
-(** DocDB client library built on EIO. *)
+[@@@ocaml.text
+"Amazon DocumentDB is a fast, reliable, and fully managed database service. Amazon DocumentDB \
+ makes it easy to set up, operate, and scale MongoDB-compatible databases in the cloud. With \
+ Amazon DocumentDB, you can run the same application code and use the same drivers and tools that \
+ you use with MongoDB.\n\n\
+ DocDB client library built on EIO."]
 
 open Types
 
@@ -911,7 +916,7 @@ module AddSourceIdentifierToSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a source identifier to an existing event notification subscription.\n"]
+[@@ocaml.doc "Adds a source identifier to an existing event notification subscription."]
 
 module AddTagsToResource : sig
   val error_to_string :
@@ -945,7 +950,8 @@ end
 [@@ocaml.doc
   "Adds metadata tags to an Amazon DocumentDB resource. You can use these tags with cost \
    allocation reporting to track costs that are associated with Amazon DocumentDB resources or in \
-   a [Condition] statement in an Identity and Access Management (IAM) policy for Amazon DocumentDB.\n"]
+   a [Condition] statement in an Identity and Access Management (IAM) policy for Amazon \
+   DocumentDB."]
 
 module ApplyPendingMaintenanceAction : sig
   val error_to_string :
@@ -978,7 +984,7 @@ module ApplyPendingMaintenanceAction : sig
 end
 [@@ocaml.doc
   "Applies a pending maintenance action to a resource (for example, to an Amazon DocumentDB \
-   instance).\n"]
+   instance)."]
 
 module CopyDBClusterParameterGroup : sig
   val error_to_string :
@@ -1009,7 +1015,7 @@ module CopyDBClusterParameterGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Copies the specified cluster parameter group.\n"]
+[@@ocaml.doc "Copies the specified cluster parameter group."]
 
 module CopyDBClusterSnapshot : sig
   val error_to_string :
@@ -1052,14 +1058,13 @@ end
 [@@ocaml.doc
   "Copies a snapshot of a cluster.\n\n\
   \ To copy a cluster snapshot from a shared manual cluster snapshot, \
-   [SourceDBClusterSnapshotIdentifier] must be the Amazon Resource Name (ARN) of the shared \
-   cluster snapshot. You can only copy a shared DB cluster snapshot, whether encrypted or not, in \
-   the same Amazon Web Services Region.\n\
-  \ \n\
-  \  To cancel the copy operation after it is in progress, delete the target cluster snapshot \
-   identified by [TargetDBClusterSnapshotIdentifier] while that cluster snapshot is in the {i \
-   copying} status.\n\
-  \  "]
+   {!Types.type-copy_db_cluster_snapshot_message.source_db_cluster_snapshot_identifier} must be \
+   the Amazon Resource Name (ARN) of the shared cluster snapshot. You can only copy a shared DB \
+   cluster snapshot, whether encrypted or not, in the same Amazon Web Services Region.\n\n\
+  \ To cancel the copy operation after it is in progress, delete the target cluster snapshot \
+   identified by \
+   {!Types.type-copy_db_cluster_snapshot_message.target_db_cluster_snapshot_identifier} while that \
+   cluster snapshot is in the {i copying} status."]
 
 module CreateDBCluster : sig
   val error_to_string :
@@ -1135,7 +1140,7 @@ module CreateDBCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new Amazon DocumentDB cluster.\n"]
+[@@ocaml.doc "Creates a new Amazon DocumentDB cluster."]
 
 module CreateDBClusterParameterGroup : sig
   val error_to_string :
@@ -1165,22 +1170,20 @@ module CreateDBClusterParameterGroup : sig
 end
 [@@ocaml.doc
   "Creates a new cluster parameter group.\n\n\
-  \ Parameters in a cluster parameter group apply to all of the instances in a cluster.\n\
-  \ \n\
-  \  A cluster parameter group is initially created with the default parameters for the database \
+  \ Parameters in a cluster parameter group apply to all of the instances in a cluster.\n\n\
+  \ A cluster parameter group is initially created with the default parameters for the database \
    engine used by instances in the cluster. In Amazon DocumentDB, you cannot make modifications \
    directly to the [default.docdb3.6] cluster parameter group. If your Amazon DocumentDB cluster \
    is using the default cluster parameter group and you want to modify a value in it, you must \
-   first \
-   {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-create.html} \
-   create a new parameter group} or \
-   {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-copy.html} \
-   copy an existing parameter group}, modify it, and then apply the modified parameter group to \
+   first {{: \
+   https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-create.html \
+   } create a new parameter group} or {{: \
+   https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-copy.html \
+   } copy an existing parameter group}, modify it, and then apply the modified parameter group to \
    your cluster. For the new cluster parameter group and associated settings to take effect, you \
-   must then reboot the instances in the cluster without failover. For more information, see \
-   {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-modify.html} \
-   Modifying Amazon DocumentDB Cluster Parameter Groups}. \n\
-  \  "]
+   must then reboot the instances in the cluster without failover. For more information, see {{: \
+   https://docs.aws.amazon.com/documentdb/latest/developerguide/cluster_parameter_group-modify.html \
+   } Modifying Amazon DocumentDB Cluster Parameter Groups}."]
 
 module CreateDBClusterSnapshot : sig
   val error_to_string :
@@ -1217,7 +1220,7 @@ module CreateDBClusterSnapshot : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a snapshot of a cluster. \n"]
+[@@ocaml.doc "Creates a snapshot of a cluster."]
 
 module CreateDBInstance : sig
   val error_to_string :
@@ -1284,7 +1287,7 @@ module CreateDBInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new instance.\n"]
+[@@ocaml.doc "Creates a new instance."]
 
 module CreateDBSubnetGroup : sig
   val error_to_string :
@@ -1323,7 +1326,7 @@ module CreateDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Creates a new subnet group. subnet groups must contain at least one subnet in at least two \
-   Availability Zones in the Amazon Web Services Region.\n"]
+   Availability Zones in the Amazon Web Services Region."]
 
 module CreateEventSubscription : sig
   val error_to_string :
@@ -1371,19 +1374,24 @@ end
    Amazon Resource Name (ARN) created by using the Amazon DocumentDB console, the Amazon SNS \
    console, or the Amazon SNS API. To obtain an ARN with Amazon SNS, you must create a topic in \
    Amazon SNS and subscribe to the topic. The ARN is displayed in the Amazon SNS console.\n\n\
-  \ You can specify the type of source ([SourceType]) that you want to be notified of. You can \
-   also provide a list of Amazon DocumentDB sources ([SourceIds]) that trigger the events, and you \
-   can provide a list of event categories ([EventCategories]) for events that you want to be \
-   notified of. For example, you can specify [SourceType = db-instance], [SourceIds = \
-   mydbinstance1, mydbinstance2] and [EventCategories = Availability, Backup].\n\
-  \ \n\
-  \  If you specify both the [SourceType] and [SourceIds] (such as [SourceType = db-instance] and \
-   [SourceIdentifier = myDBInstance1]), you are notified of all the [db-instance] events for the \
-   specified source. If you specify a [SourceType] but do not specify a [SourceIdentifier], you \
-   receive notice of the events for that source type for all your Amazon DocumentDB sources. If \
-   you do not specify either the [SourceType] or the [SourceIdentifier], you are notified of \
-   events generated from all Amazon DocumentDB sources belonging to your customer account.\n\
-  \  "]
+  \ You can specify the type of source \
+   ({!Types.type-create_event_subscription_message.source_type}) that you want to be notified of. \
+   You can also provide a list of Amazon DocumentDB sources \
+   ({!Types.type-create_event_subscription_message.source_ids}) that trigger the events, and you \
+   can provide a list of event categories \
+   ({!Types.type-create_event_subscription_message.event_categories}) for events that you want to \
+   be notified of. For example, you can specify [SourceType = db-instance], [SourceIds = \
+   mydbinstance1, mydbinstance2] and [EventCategories = Availability, Backup].\n\n\
+  \ If you specify both the {!Types.type-create_event_subscription_message.source_type} and \
+   {!Types.type-create_event_subscription_message.source_ids} (such as [SourceType = db-instance] \
+   and [SourceIdentifier = myDBInstance1]), you are notified of all the [db-instance] events for \
+   the specified source. If you specify a \
+   {!Types.type-create_event_subscription_message.source_type} but do not specify a \
+   [SourceIdentifier], you receive notice of the events for that source type for all your Amazon \
+   DocumentDB sources. If you do not specify either the \
+   {!Types.type-create_event_subscription_message.source_type} or the [SourceIdentifier], you are \
+   notified of events generated from all Amazon DocumentDB sources belonging to your customer \
+   account."]
 
 module CreateGlobalCluster : sig
   val error_to_string :
@@ -1423,15 +1431,11 @@ end
    10 read-only secondary clusters. Global clusters uses storage-based fast replication across \
    regions with latencies less than one second, using dedicated infrastructure with no impact to \
    your workload\226\128\153s performance.\n\n\
-  \ \n\
-  \ \n\
-  \  You can create a global cluster that is initially empty, and then add a primary and a \
+  \ \n\n\
+  \ You can create a global cluster that is initially empty, and then add a primary and a \
    secondary to it. Or you can specify an existing cluster during the create operation, and this \
-   cluster becomes the primary of the global cluster. \n\
-  \  \n\
-  \    This action only applies to Amazon DocumentDB clusters.\n\
-  \    \n\
-  \     "]
+   cluster becomes the primary of the global cluster. \n\n\
+  \  This action only applies to Amazon DocumentDB clusters."]
 
 module DeleteDBCluster : sig
   val error_to_string :
@@ -1471,9 +1475,7 @@ end
 [@@ocaml.doc
   "Deletes a previously provisioned cluster. When you delete a cluster, all automated backups for \
    that cluster are deleted and can't be recovered. Manual DB cluster snapshots of the specified \
-   cluster are not deleted.\n\n\
-  \ \n\
-  \ "]
+   cluster are not deleted."]
 
 module DeleteDBClusterParameterGroup : sig
   val error_to_string :
@@ -1503,7 +1505,7 @@ module DeleteDBClusterParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes a specified cluster parameter group. The cluster parameter group to be deleted can't be \
-   associated with any clusters.\n"]
+   associated with any clusters."]
 
 module DeleteDBClusterSnapshot : sig
   val error_to_string :
@@ -1533,9 +1535,7 @@ module DeleteDBClusterSnapshot : sig
 end
 [@@ocaml.doc
   "Deletes a cluster snapshot. If the snapshot is being copied, the copy operation is terminated.\n\n\
-  \  The cluster snapshot must be in the [available] state to be deleted.\n\
-  \  \n\
-  \   "]
+  \  The cluster snapshot must be in the [available] state to be deleted."]
 
 module DeleteDBInstance : sig
   val error_to_string :
@@ -1572,7 +1572,7 @@ module DeleteDBInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a previously provisioned instance.\n"]
+[@@ocaml.doc "Deletes a previously provisioned instance."]
 
 module DeleteDBSubnetGroup : sig
   val error_to_string :
@@ -1605,9 +1605,7 @@ module DeleteDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Deletes a subnet group.\n\n\
-  \  The specified database subnet group must not be associated with any DB instances.\n\
-  \  \n\
-  \   "]
+  \  The specified database subnet group must not be associated with any DB instances."]
 
 module DeleteEventSubscription : sig
   val error_to_string :
@@ -1635,7 +1633,7 @@ module DeleteEventSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Amazon DocumentDB event notification subscription.\n"]
+[@@ocaml.doc "Deletes an Amazon DocumentDB event notification subscription."]
 
 module DeleteGlobalCluster : sig
   val error_to_string :
@@ -1666,9 +1664,7 @@ end
 [@@ocaml.doc
   "Deletes a global cluster. The primary and secondary clusters must already be detached or \
    deleted before attempting to delete a global cluster.\n\n\
-  \  This action only applies to Amazon DocumentDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This action only applies to Amazon DocumentDB clusters."]
 
 module DescribeCertificates : sig
   val error_to_string :
@@ -1694,7 +1690,7 @@ module DescribeCertificates : sig
 end
 [@@ocaml.doc
   "Returns a list of certificate authority (CA) certificates provided by Amazon DocumentDB for \
-   this Amazon Web Services account.\n"]
+   this Amazon Web Services account."]
 
 module DescribeDBClusterParameterGroups : sig
   val error_to_string :
@@ -1720,9 +1716,10 @@ module DescribeDBClusterParameterGroups : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of [DBClusterParameterGroup] descriptions. If a [DBClusterParameterGroupName] \
+  "Returns a list of {!Types.type-db_cluster_parameter_group} descriptions. If a \
+   {!Types.type-describe_db_cluster_parameter_groups_message.db_cluster_parameter_group_name} \
    parameter is specified, the list contains only the description of the specified cluster \
-   parameter group. \n"]
+   parameter group."]
 
 module DescribeDBClusterParameters : sig
   val error_to_string :
@@ -1747,7 +1744,7 @@ module DescribeDBClusterParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular cluster parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular cluster parameter group."]
 
 module DescribeDBClusterSnapshotAttributes : sig
   val error_to_string :
@@ -1775,12 +1772,11 @@ end
 [@@ocaml.doc
   "Returns a list of cluster snapshot attribute names and values for a manual DB cluster snapshot.\n\n\
   \ When you share snapshots with other Amazon Web Services accounts, \
-   [DescribeDBClusterSnapshotAttributes] returns the [restore] attribute and a list of IDs for the \
-   Amazon Web Services accounts that are authorized to copy or restore the manual cluster \
+   {!module-DescribeDBClusterSnapshotAttributes} returns the [restore] attribute and a list of IDs \
+   for the Amazon Web Services accounts that are authorized to copy or restore the manual cluster \
    snapshot. If [all] is included in the list of values for the [restore] attribute, then the \
    manual cluster snapshot is public and can be copied or restored by all Amazon Web Services \
-   accounts.\n\
-  \ "]
+   accounts."]
 
 module DescribeDBClusterSnapshots : sig
   val error_to_string :
@@ -1805,8 +1801,7 @@ module DescribeDBClusterSnapshots : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Returns information about cluster snapshots. This API operation supports pagination.\n"]
+[@@ocaml.doc "Returns information about cluster snapshots. This API operation supports pagination."]
 
 module DescribeDBClusters : sig
   val error_to_string :
@@ -1834,7 +1829,7 @@ end
    pagination. For certain management features such as cluster and instance lifecycle management, \
    Amazon DocumentDB leverages operational technology that is shared with Amazon RDS and Amazon \
    Neptune. Use the [filterName=engine,Values=docdb] filter parameter to return only Amazon \
-   DocumentDB clusters.\n"]
+   DocumentDB clusters."]
 
 module DescribeDBEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1851,7 +1846,7 @@ module DescribeDBEngineVersions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the available engines.\n"]
+[@@ocaml.doc "Returns a list of the available engines."]
 
 module DescribeDBInstances : sig
   val error_to_string :
@@ -1876,7 +1871,7 @@ module DescribeDBInstances : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about provisioned Amazon DocumentDB instances. This API supports pagination.\n"]
+  "Returns information about provisioned Amazon DocumentDB instances. This API supports pagination."]
 
 module DescribeDBSubnetGroups : sig
   val error_to_string :
@@ -1902,8 +1897,9 @@ module DescribeDBSubnetGroups : sig
     result
 end
 [@@ocaml.doc
-  "Returns a list of [DBSubnetGroup] descriptions. If a [DBSubnetGroupName] is specified, the list \
-   will contain only the descriptions of the specified [DBSubnetGroup].\n"]
+  "Returns a list of {!Types.type-db_subnet_group} descriptions. If a \
+   {!Types.type-describe_db_subnet_groups_message.db_subnet_group_name} is specified, the list \
+   will contain only the descriptions of the specified {!Types.type-db_subnet_group}."]
 
 module DescribeEngineDefaultClusterParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1923,7 +1919,7 @@ module DescribeEngineDefaultClusterParameters : sig
     result
 end
 [@@ocaml.doc
-  "Returns the default engine and system parameter information for the cluster database engine.\n"]
+  "Returns the default engine and system parameter information for the cluster database engine."]
 
 module DescribeEventCategories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1942,7 +1938,7 @@ module DescribeEventCategories : sig
 end
 [@@ocaml.doc
   "Displays a list of categories for all event source types, or, if specified, for a specified \
-   source type. \n"]
+   source type."]
 
 module DescribeEventSubscriptions : sig
   val error_to_string :
@@ -1969,10 +1965,11 @@ module DescribeEventSubscriptions : sig
 end
 [@@ocaml.doc
   "Lists all the subscription descriptions for a customer account. The description for a \
-   subscription includes [SubscriptionName], [SNSTopicARN], [CustomerID], [SourceType], \
-   [SourceID], [CreationTime], and [Status].\n\n\
-  \ If you specify a [SubscriptionName], lists the description for that subscription.\n\
-  \ "]
+   subscription includes {!Types.type-describe_event_subscriptions_message.subscription_name}, \
+   [SNSTopicARN], [CustomerID], {!Types.type-source_type}, [SourceID], [CreationTime], and \
+   [Status].\n\n\
+  \ If you specify a {!Types.type-describe_event_subscriptions_message.subscription_name}, lists \
+   the description for that subscription."]
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1993,7 +1990,7 @@ end
   "Returns events related to instances, security groups, snapshots, and DB parameter groups for \
    the past 14 days. You can obtain events specific to a particular DB instance, security group, \
    snapshot, or parameter group by providing the name as a parameter. By default, the events of \
-   the past hour are returned.\n"]
+   the past hour are returned."]
 
 module DescribeGlobalClusters : sig
   val error_to_string :
@@ -2020,9 +2017,7 @@ module DescribeGlobalClusters : sig
 end
 [@@ocaml.doc
   "Returns information about Amazon DocumentDB global clusters. This API supports pagination.\n\n\
-  \  This action only applies to Amazon DocumentDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This action only applies to Amazon DocumentDB clusters."]
 
 module DescribeOrderableDBInstanceOptions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -2039,7 +2034,7 @@ module DescribeOrderableDBInstanceOptions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of orderable instance options for the specified engine.\n"]
+[@@ocaml.doc "Returns a list of orderable instance options for the specified engine."]
 
 module DescribePendingMaintenanceActions : sig
   val error_to_string :
@@ -2064,7 +2059,7 @@ module DescribePendingMaintenanceActions : sig
 end
 [@@ocaml.doc
   "Returns a list of resources (for example, instances) that have at least one pending maintenance \
-   action.\n"]
+   action."]
 
 module FailoverDBCluster : sig
   val error_to_string :
@@ -2098,12 +2093,10 @@ end
 [@@ocaml.doc
   "Forces a failover for a cluster.\n\n\
   \ A failover for a cluster promotes one of the Amazon DocumentDB replicas (read-only instances) \
-   in the cluster to be the primary instance (the cluster writer).\n\
-  \ \n\
-  \  If the primary instance fails, Amazon DocumentDB automatically fails over to an Amazon \
+   in the cluster to be the primary instance (the cluster writer).\n\n\
+  \ If the primary instance fails, Amazon DocumentDB automatically fails over to an Amazon \
    DocumentDB replica, if one exists. You can force a failover when you want to simulate a failure \
-   of a primary instance for testing.\n\
-  \  "]
+   of a primary instance for testing."]
 
 module FailoverGlobalCluster : sig
   val error_to_string :
@@ -2144,8 +2137,7 @@ end
    primary region. Failing over can result in a loss of write transaction data that wasn't \
    replicated to the chosen secondary before the failover event occurred. However, the recovery \
    process that promotes a DB instance on the chosen seconday DB cluster to be the primary writer \
-   DB instance guarantees that the data is in a transactionally consistent state.\n\
-  \ "]
+   DB instance guarantees that the data is in a transactionally consistent state."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2176,7 +2168,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags on an Amazon DocumentDB resource.\n"]
+[@@ocaml.doc "Lists all tags on an Amazon DocumentDB resource."]
 
 module ModifyDBCluster : sig
   val error_to_string :
@@ -2236,7 +2228,7 @@ module ModifyDBCluster : sig
 end
 [@@ocaml.doc
   "Modifies a setting for an Amazon DocumentDB cluster. You can change one or more database \
-   configuration parameters by specifying these parameters and the new values in the request. \n"]
+   configuration parameters by specifying these parameters and the new values in the request."]
 
 module ModifyDBClusterParameterGroup : sig
   val error_to_string :
@@ -2265,20 +2257,17 @@ module ModifyDBClusterParameterGroup : sig
     result
 end
 [@@ocaml.doc
-  " Modifies the parameters of a cluster parameter group. To modify more than one parameter, \
-   submit a list of the following: [ParameterName], [ParameterValue], and [ApplyMethod]. A maximum \
-   of 20 parameters can be modified in a single request. \n\n\
+  "Modifies the parameters of a cluster parameter group. To modify more than one parameter, submit \
+   a list of the following: [ParameterName], [ParameterValue], and {!Types.type-apply_method}. A \
+   maximum of 20 parameters can be modified in a single request. \n\n\
   \  Changes to dynamic parameters are applied immediately. Changes to static parameters require a \
-   reboot or maintenance window before the change can take effect.\n\
-  \  \n\
-  \     After you create a cluster parameter group, you should wait at least 5 minutes before \
+   reboot or maintenance window before the change can take effect.\n\n\
+  \   After you create a cluster parameter group, you should wait at least 5 minutes before \
    creating your first cluster that uses that cluster parameter group as the default parameter \
    group. This allows Amazon DocumentDB to fully complete the create action before the parameter \
    group is used as the default for a new cluster. This step is especially important for \
    parameters that are critical when creating the default database for a cluster, such as the \
-   character set for the default database defined by the [character_set_database] parameter.\n\
-  \     \n\
-  \      "]
+   character set for the default database defined by the [character_set_database] parameter."]
 
 module ModifyDBClusterSnapshotAttribute : sig
   val error_to_string :
@@ -2313,15 +2302,16 @@ end
   "Adds an attribute and values to, or removes an attribute and values from, a manual cluster \
    snapshot.\n\n\
   \ To share a manual cluster snapshot with other Amazon Web Services accounts, specify [restore] \
-   as the [AttributeName], and use the [ValuesToAdd] parameter to add a list of IDs of the Amazon \
-   Web Services accounts that are authorized to restore the manual cluster snapshot. Use the value \
-   [all] to make the manual cluster snapshot public, which means that it can be copied or restored \
-   by all Amazon Web Services accounts. Do not add the [all] value for any manual cluster \
-   snapshots that contain private information that you don't want available to all Amazon Web \
-   Services accounts. If a manual cluster snapshot is encrypted, it can be shared, but only by \
-   specifying a list of authorized Amazon Web Services account IDs for the [ValuesToAdd] \
-   parameter. You can't use [all] as a value for that parameter in this case.\n\
-  \ "]
+   as the {!Types.type-modify_db_cluster_snapshot_attribute_message.attribute_name}, and use the \
+   {!Types.type-modify_db_cluster_snapshot_attribute_message.values_to_add} parameter to add a \
+   list of IDs of the Amazon Web Services accounts that are authorized to restore the manual \
+   cluster snapshot. Use the value [all] to make the manual cluster snapshot public, which means \
+   that it can be copied or restored by all Amazon Web Services accounts. Do not add the [all] \
+   value for any manual cluster snapshots that contain private information that you don't want \
+   available to all Amazon Web Services accounts. If a manual cluster snapshot is encrypted, it \
+   can be shared, but only by specifying a list of authorized Amazon Web Services account IDs for \
+   the {!Types.type-modify_db_cluster_snapshot_attribute_message.values_to_add} parameter. You \
+   can't use [all] as a value for that parameter in this case."]
 
 module ModifyDBInstance : sig
   val error_to_string :
@@ -2384,7 +2374,7 @@ module ModifyDBInstance : sig
 end
 [@@ocaml.doc
   "Modifies settings for an instance. You can change one or more database configuration parameters \
-   by specifying these parameters and the new values in the request.\n"]
+   by specifying these parameters and the new values in the request."]
 
 module ModifyDBSubnetGroup : sig
   val error_to_string :
@@ -2423,7 +2413,7 @@ module ModifyDBSubnetGroup : sig
 end
 [@@ocaml.doc
   "Modifies an existing subnet group. subnet groups must contain at least one subnet in at least \
-   two Availability Zones in the Amazon Web Services Region.\n"]
+   two Availability Zones in the Amazon Web Services Region."]
 
 module ModifyEventSubscription : sig
   val error_to_string :
@@ -2463,7 +2453,7 @@ module ModifyEventSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies an existing Amazon DocumentDB event notification subscription.\n"]
+[@@ocaml.doc "Modifies an existing Amazon DocumentDB event notification subscription."]
 
 module ModifyGlobalCluster : sig
   val error_to_string :
@@ -2495,9 +2485,7 @@ end
   "Modify a setting for an Amazon DocumentDB global cluster. You can change one or more \
    configuration parameters (for example: deletion protection), or the global cluster identifier \
    by specifying these parameters and the new values in the request.\n\n\
-  \  This action only applies to Amazon DocumentDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This action only applies to Amazon DocumentDB clusters."]
 
 module RebootDBInstance : sig
   val error_to_string :
@@ -2530,8 +2518,7 @@ end
    make certain changes, or if you change the cluster parameter group that is associated with the \
    instance, you must reboot the instance for the changes to take effect. \n\n\
   \ Rebooting an instance restarts the database engine service. Rebooting an instance results in a \
-   momentary outage, during which the instance status is set to {i rebooting}. \n\
-  \ "]
+   momentary outage, during which the instance status is set to {i rebooting}."]
 
 module RemoveFromGlobalCluster : sig
   val error_to_string :
@@ -2566,9 +2553,7 @@ end
   "Detaches an Amazon DocumentDB secondary cluster from a global cluster. The cluster becomes a \
    standalone cluster with read-write capability instead of being read-only and receiving data \
    from a primary in a different region. \n\n\
-  \  This action only applies to Amazon DocumentDB clusters.\n\
-  \  \n\
-  \   "]
+  \  This action only applies to Amazon DocumentDB clusters."]
 
 module RemoveSourceIdentifierFromSubscription : sig
   val error_to_string :
@@ -2597,7 +2582,7 @@ module RemoveSourceIdentifierFromSubscription : sig
     result
 end
 [@@ocaml.doc
-  "Removes a source identifier from an existing Amazon DocumentDB event notification subscription.\n"]
+  "Removes a source identifier from an existing Amazon DocumentDB event notification subscription."]
 
 module RemoveTagsFromResource : sig
   val error_to_string :
@@ -2628,7 +2613,7 @@ module RemoveTagsFromResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes metadata tags from an Amazon DocumentDB resource.\n"]
+[@@ocaml.doc "Removes metadata tags from an Amazon DocumentDB resource."]
 
 module ResetDBClusterParameterGroup : sig
   val error_to_string :
@@ -2657,13 +2642,13 @@ module ResetDBClusterParameterGroup : sig
     result
 end
 [@@ocaml.doc
-  " Modifies the parameters of a cluster parameter group to the default value. To reset specific \
-   parameters, submit a list of the following: [ParameterName] and [ApplyMethod]. To reset the \
-   entire cluster parameter group, specify the [DBClusterParameterGroupName] and \
-   [ResetAllParameters] parameters. \n\n\
+  "Modifies the parameters of a cluster parameter group to the default value. To reset specific \
+   parameters, submit a list of the following: [ParameterName] and {!Types.type-apply_method}. To \
+   reset the entire cluster parameter group, specify the \
+   {!Types.type-reset_db_cluster_parameter_group_message.db_cluster_parameter_group_name} and \
+   {!Types.type-reset_db_cluster_parameter_group_message.reset_all_parameters} parameters. \n\n\
   \  When you reset the entire group, dynamic parameters are updated immediately and static \
-   parameters are set to [pending-reboot] to take effect on the next DB instance reboot.\n\
-  \ "]
+   parameters are set to [pending-reboot] to take effect on the next DB instance reboot."]
 
 module RestoreDBClusterFromSnapshot : sig
   val error_to_string :
@@ -2733,12 +2718,10 @@ end
 [@@ocaml.doc
   "Creates a new cluster from a snapshot or cluster snapshot.\n\n\
   \ If a snapshot is specified, the target cluster is created from the source DB snapshot with a \
-   default configuration and default security group.\n\
-  \ \n\
-  \  If a cluster snapshot is specified, the target cluster is created from the source cluster \
+   default configuration and default security group.\n\n\
+  \ If a cluster snapshot is specified, the target cluster is created from the source cluster \
    restore point with the same configuration as the original source DB cluster, except that the \
-   new cluster is created with the default security group.\n\
-  \  "]
+   new cluster is created with the default security group."]
 
 module RestoreDBClusterToPointInTime : sig
   val error_to_string :
@@ -2812,7 +2795,7 @@ end
   "Restores a cluster to an arbitrary point in time. Users can restore to any point in time before \
    [LatestRestorableTime] for up to [BackupRetentionPeriod] days. The target cluster is created \
    from the source cluster with the same configuration as the original cluster, except that the \
-   new cluster is created with the default security group. \n"]
+   new cluster is created with the default security group."]
 
 module StartDBCluster : sig
   val error_to_string :
@@ -2844,10 +2827,10 @@ module StartDBCluster : sig
     result
 end
 [@@ocaml.doc
-  "Restarts the stopped cluster that is specified by [DBClusterIdentifier]. For more information, \
-   see \
-   {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-stop-start.html}Stopping \
-   and Starting an Amazon DocumentDB Cluster}.\n"]
+  "Restarts the stopped cluster that is specified by \
+   {!Types.type-start_db_cluster_message.db_cluster_identifier}. For more information, see {{: \
+   https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-stop-start.html \
+   }Stopping and Starting an Amazon DocumentDB Cluster}."]
 
 module StopDBCluster : sig
   val error_to_string :
@@ -2879,12 +2862,13 @@ module StopDBCluster : sig
     result
 end
 [@@ocaml.doc
-  "Stops the running cluster that is specified by [DBClusterIdentifier]. The cluster must be in \
-   the {i available} state. For more information, see \
-   {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-stop-start.html}Stopping \
-   and Starting an Amazon DocumentDB Cluster}.\n"]
+  "Stops the running cluster that is specified by \
+   {!Types.type-stop_db_cluster_message.db_cluster_identifier}. The cluster must be in the {i \
+   available} state. For more information, see {{: \
+   https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-stop-start.html \
+   }Stopping and Starting an Amazon DocumentDB Cluster}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SwitchoverGlobalCluster : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2919,7 +2903,7 @@ module SwitchoverGlobalCluster : sig
 end
 [@@ocaml.doc
   "Switches over the specified secondary Amazon DocumentDB cluster to be the new primary Amazon \
-   DocumentDB cluster in the global database cluster.\n"]
+   DocumentDB cluster in the global database cluster."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

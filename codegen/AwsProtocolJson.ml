@@ -38,7 +38,7 @@ let resolve_timestamp_format ?(member_traits : Trait.t list option = None)
 (*     | LongShape _ | DocumentShape | ListShape _ | FloatShape _ | DoubleShape _ | EnumShape _ *)
 (*     | UnitShape -> *)
 (*         true *)
-(*     | ResourceShape | OperationShape _ | ServiceShape _ -> false) *)
+(*     | ResourceShape _ | OperationShape _ | ServiceShape _ -> false) *)
 
 module Serialiser = struct
   let serialiser_func_str name = (name |> SafeNames.safeFunctionName) ^ "_to_yojson"
@@ -285,7 +285,7 @@ module Serialiser = struct
         in
         Some (exp_fun_untyped "tree" transformer)
     | OperationShape x -> None
-    | ResourceShape -> None
+    | ResourceShape _ -> None
 
   let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
@@ -643,7 +643,7 @@ module Deserialiser = struct
                      (Nolabel, exp_ident "path");
                    ])))
     | OperationShape x -> None
-    | ResourceShape -> None
+    | ResourceShape _ -> None
 
   let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
@@ -887,7 +887,7 @@ module Operations = struct
     generate_error_constructor_list alias_ctx errors ~namespace_resolver () |> fun constructors ->
     B.ptyp_variant constructors Closed None
 
-  let generate_operation_module_sig ~name ~operation_name ~operation_shape ~dependencies
+  let generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
       ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Ast.Shape in
     let module_name = SafeNames.safeConstructorName operation_name in
@@ -908,7 +908,11 @@ module Operations = struct
       generate_error_type alias_context operation_shape.errors ~namespace_resolver ()
     in
 
-    let doc_string = Docs.convert_docs operation_shape.traits in
+    let doc_string =
+      Docs.convert_docs ?env:docs
+        ~members_of:(List.filter_opt [ operation_shape.input; operation_shape.output ])
+        operation_shape.traits
+    in
     B.psig_module
       (B.module_declaration
          ~name:(Location.mknoloc (Some module_name))
@@ -941,10 +945,10 @@ module Operations = struct
         generate_operation_module ~name ~operation_name ~operation_shape ~dependencies
           ~alias_context ~namespace_resolver ())
 
-  let generate_mli ~name ~operation_shapes ~alias_context
+  let generate_mli ?docs ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     operation_shapes
     |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module_sig ~name ~operation_name ~operation_shape ~dependencies
+        generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
           ~alias_context ~namespace_resolver ())
 end

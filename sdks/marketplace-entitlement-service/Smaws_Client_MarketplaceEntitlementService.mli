@@ -1,4 +1,13 @@
-(** Marketplace Entitlement Service client library built on EIO. *)
+[@@@ocaml.text
+"This reference provides descriptions of the AWS Marketplace Entitlement Service API.\n\n\
+\ AWS Marketplace Entitlement Service is used to determine the entitlement of a customer to a \
+ given product. An entitlement represents capacity in a product owned by the customer. For \
+ example, a customer might own some number of users or seats in an SaaS application or some amount \
+ of data capacity in a multi-tenant database.\n\n\
+\  {b Getting Entitlement Records} \n\n\
+\ \n\
+ {ul {- {i GetEntitlements}- Gets the entitlements for a Marketplace product.}}\n\n\
+ Marketplace Entitlement Service client library built on EIO."]
 
 open Types
 
@@ -36,7 +45,7 @@ val make_get_entitlements_request :
   get_entitlements_request
 (** {1:operations Operations} *)
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module GetEntitlements : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -68,7 +77,7 @@ module GetEntitlements : sig
 end
 [@@ocaml.doc
   "GetEntitlements retrieves entitlement values for a given product. The results can be filtered \
-   based on customer identifier, AWS account ID, license ARN, or product dimensions.\n"]
+   based on customer identifier, AWS account ID, license ARN, or product dimensions."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

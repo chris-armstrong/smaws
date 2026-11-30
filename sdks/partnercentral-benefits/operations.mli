@@ -40,7 +40,7 @@ module AmendBenefitApplication : sig
 end
 [@@ocaml.doc
   "Modifies an existing benefit application by applying amendments to specific fields while \
-   maintaining revision control.\n"]
+   maintaining revision control."]
 
 module AssociateBenefitApplicationResource : sig
   val error_to_string :
@@ -81,7 +81,7 @@ module AssociateBenefitApplicationResource : sig
     result
 end
 [@@ocaml.doc
-  "Links an AWS resource to an existing benefit application for tracking and management purposes.\n"]
+  "Links an AWS resource to an existing benefit application for tracking and management purposes."]
 
 module CancelBenefitApplication : sig
   val error_to_string :
@@ -122,7 +122,7 @@ module CancelBenefitApplication : sig
     result
 end
 [@@ocaml.doc
-  "Cancels a benefit application that is currently in progress, preventing further processing.\n"]
+  "Cancels a benefit application that is currently in progress, preventing further processing."]
 
 module CreateBenefitApplication : sig
   val error_to_string :
@@ -163,7 +163,7 @@ module CreateBenefitApplication : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new benefit application for a partner to request access to AWS benefits and programs.\n"]
+  "Creates a new benefit application for a partner to request access to AWS benefits and programs."]
 
 module DisassociateBenefitApplicationResource : sig
   val error_to_string :
@@ -203,7 +203,7 @@ module DisassociateBenefitApplicationResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the association between an AWS resource and a benefit application.\n"]
+[@@ocaml.doc "Removes the association between an AWS resource and a benefit application."]
 
 module GetBenefit : sig
   val error_to_string :
@@ -241,7 +241,7 @@ module GetBenefit : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves detailed information about a specific benefit available in the partner catalog.\n"]
+  "Retrieves detailed information about a specific benefit available in the partner catalog."]
 
 module GetBenefitAllocation : sig
   val error_to_string :
@@ -280,7 +280,7 @@ module GetBenefitAllocation : sig
 end
 [@@ocaml.doc
   "Retrieves detailed information about a specific benefit allocation that has been granted to a \
-   partner.\n"]
+   partner."]
 
 module GetBenefitApplication : sig
   val error_to_string :
@@ -320,7 +320,7 @@ module GetBenefitApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves detailed information about a specific benefit application.\n"]
+[@@ocaml.doc "Retrieves detailed information about a specific benefit application."]
 
 module ListBenefitAllocations : sig
   val error_to_string :
@@ -358,7 +358,7 @@ module ListBenefitAllocations : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves a paginated list of benefit allocations based on specified filter criteria.\n"]
+  "Retrieves a paginated list of benefit allocations based on specified filter criteria."]
 
 module ListBenefitApplications : sig
   val error_to_string :
@@ -396,7 +396,7 @@ module ListBenefitApplications : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves a paginated list of benefit applications based on specified filter criteria.\n"]
+  "Retrieves a paginated list of benefit applications based on specified filter criteria."]
 
 module ListBenefits : sig
   val error_to_string :
@@ -433,8 +433,7 @@ module ListBenefits : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Retrieves a paginated list of available benefits based on specified filter criteria.\n"]
+[@@ocaml.doc "Retrieves a paginated list of available benefits based on specified filter criteria."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -471,7 +470,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves all tags associated with a specific resource.\n"]
+[@@ocaml.doc "Retrieves all tags associated with a specific resource."]
 
 module RecallBenefitApplication : sig
   val error_to_string :
@@ -512,7 +511,7 @@ module RecallBenefitApplication : sig
     result
 end
 [@@ocaml.doc
-  "Recalls a submitted benefit application, returning it to draft status for further modifications.\n"]
+  "Recalls a submitted benefit application, returning it to draft status for further modifications."]
 
 module SubmitBenefitApplication : sig
   val error_to_string :
@@ -552,7 +551,7 @@ module SubmitBenefitApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Submits a benefit application for review and processing by AWS.\n"]
+[@@ocaml.doc "Submits a benefit application for review and processing by AWS."]
 
 module TagResource : sig
   val error_to_string :
@@ -595,7 +594,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds or updates tags for a specified resource.\n"]
+[@@ocaml.doc "Adds or updates tags for a specified resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -638,7 +637,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes specified tags from a resource.\n"]
+[@@ocaml.doc "Removes specified tags from a resource."]
 
 module UpdateBenefitApplication : sig
   val error_to_string :
@@ -679,4 +678,4 @@ module UpdateBenefitApplication : sig
     result
 end
 [@@ocaml.doc
-  "Updates an existing benefit application with new information while maintaining revision control.\n"]
+  "Updates an existing benefit application with new information while maintaining revision control."]

@@ -1,4 +1,8 @@
-(** Comprehend client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Comprehend is an Amazon Web Services service for gaining insight into the content of \
+ documents. Use these actions to determine the topics contained in your documents, the topics they \
+ discuss, the predominant sentiment expressed in them, the predominant language used, and more.\n\n\
+ Comprehend client library built on EIO."]
 
 open Types
 
@@ -1732,9 +1736,9 @@ module BatchDetectDominantLanguage : sig
 end
 [@@ocaml.doc
   "Determines the dominant language of the input text for a batch of documents. For a list of \
-   languages that Amazon Comprehend can detect, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html}Amazon Comprehend \
-   Supported Languages}. \n"]
+   languages that Amazon Comprehend can detect, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html }Amazon Comprehend \
+   Supported Languages}."]
 
 module BatchDetectEntities : sig
   val error_to_string :
@@ -1773,9 +1777,9 @@ module BatchDetectEntities : sig
 end
 [@@ocaml.doc
   "Inspects the text of a batch of documents for named entities and returns information about \
-   them. For more information about named entities, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html}Entities} in the \
-   Comprehend Developer Guide. \n"]
+   them. For more information about named entities, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html }Entities} in the Comprehend \
+   Developer Guide."]
 
 module BatchDetectKeyPhrases : sig
   val error_to_string :
@@ -1812,7 +1816,7 @@ module BatchDetectKeyPhrases : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Detects the key noun phrases found in a batch of documents.\n"]
+[@@ocaml.doc "Detects the key noun phrases found in a batch of documents."]
 
 module BatchDetectSentiment : sig
   val error_to_string :
@@ -1851,7 +1855,7 @@ module BatchDetectSentiment : sig
 end
 [@@ocaml.doc
   "Inspects a batch of documents and returns an inference of the prevailing sentiment, [POSITIVE], \
-   [NEUTRAL], [MIXED], or [NEGATIVE], in each one.\n"]
+   [NEUTRAL], [MIXED], or [NEGATIVE], in each one."]
 
 module BatchDetectSyntax : sig
   val error_to_string :
@@ -1890,9 +1894,9 @@ module BatchDetectSyntax : sig
 end
 [@@ocaml.doc
   "Inspects the text of a batch of documents for the syntax and part of speech of the words in the \
-   document and returns information about them. For more information, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html}Syntax} in the Comprehend \
-   Developer Guide. \n"]
+   document and returns information about them. For more information, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html }Syntax} in the Comprehend \
+   Developer Guide."]
 
 module BatchDetectTargetedSentiment : sig
   val error_to_string :
@@ -1932,10 +1936,9 @@ end
 [@@ocaml.doc
   "Inspects a batch of documents and returns a sentiment analysis for each entity identified in \
    the documents.\n\n\
-  \ For more information about targeted sentiment, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html}Targeted \
-   sentiment} in the {i Amazon Comprehend Developer Guide}.\n\
-  \ "]
+  \ For more information about targeted sentiment, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html }Targeted \
+   sentiment} in the {i Amazon Comprehend Developer Guide}."]
 
 module ClassifyDocument : sig
   val error_to_string :
@@ -1970,33 +1973,26 @@ module ClassifyDocument : sig
     result
 end
 [@@ocaml.doc
-  "Creates a classification request to analyze a single document in real-time. [ClassifyDocument] \
-   supports the following model types:\n\n\
-  \ {ul\n\
-  \       {-  Custom classifier - a custom model that you have created and trained. For input, you \
-   can provide plain text, a single-page document (PDF, Word, or image), or Amazon Textract API \
-   output. For more information, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html}Custom \
-   classification} in the {i Amazon Comprehend Developer Guide}.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Prompt safety classifier - Amazon Comprehend provides a pre-trained model for \
-   classifying input prompts for generative AI applications. For input, you provide English plain \
-   text input. For prompt safety classification, the response includes only the [Classes] field. \
-   For more information about prompt safety classifiers, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html#prompt-classification}Prompt \
-   safety classification} in the {i Amazon Comprehend Developer Guide}.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   If the system detects errors while processing a page in the input document, the API response \
-   includes an [Errors] field that describes the errors.\n\
-  \   \n\
-  \    If the system detects a document-level error in your input document, the API returns an \
-   [InvalidRequestException] error response. For details about this exception, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/idp-inputs-sync-err.html} Errors in \
-   semi-structured documents} in the Comprehend Developer Guide. \n\
-  \    "]
+  "Creates a classification request to analyze a single document in real-time. \
+   {!module-ClassifyDocument} supports the following model types:\n\n\
+  \ \n\
+   {ul {- Custom classifier - a custom model that you have created and trained. For input, you can \
+   provide plain text, a single-page document (PDF, Word, or image), or Amazon Textract API \
+   output. For more information, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-document-classification.html }Custom \
+   classification} in the {i Amazon Comprehend Developer Guide}.} {- Prompt safety classifier - \
+   Amazon Comprehend provides a pre-trained model for classifying input prompts for generative AI \
+   applications. For input, you provide English plain text input. For prompt safety \
+   classification, the response includes only the {!Types.type-classify_document_response.classes} \
+   field. For more information about prompt safety classifiers, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/trust-safety.html#prompt-classification \
+   }Prompt safety classification} in the {i Amazon Comprehend Developer Guide}.}}\n\
+  \ If the system detects errors while processing a page in the input document, the API response \
+   includes an {!Types.type-classify_document_response.errors} field that describes the errors.\n\n\
+  \ If the system detects a document-level error in your input document, the API returns an \
+   {!Types.type-invalid_request_exception} error response. For details about this exception, see \
+   {{: https://docs.aws.amazon.com/comprehend/latest/dg/idp-inputs-sync-err.html } Errors in \
+   semi-structured documents} in the Comprehend Developer Guide."]
 
 module ContainsPiiEntities : sig
   val error_to_string :
@@ -2033,7 +2029,7 @@ end
 [@@ocaml.doc
   "Analyzes input text for the presence of personally identifiable information (PII) and returns \
    the labels of identified PII entity types such as name, address, bank account number, or phone \
-   number.\n"]
+   number."]
 
 module CreateDataset : sig
   val error_to_string :
@@ -2078,9 +2074,9 @@ module CreateDataset : sig
 end
 [@@ocaml.doc
   "Creates a dataset to upload training or test data for a model associated with a flywheel. For \
-   more information about datasets, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel overview} in \
-   the {i Amazon Comprehend Developer Guide}.\n"]
+   more information about datasets, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel overview} in \
+   the {i Amazon Comprehend Developer Guide}."]
 
 module CreateDocumentClassifier : sig
   val error_to_string :
@@ -2129,9 +2125,9 @@ end
 [@@ocaml.doc
   "Creates a new document classifier that you can use to categorize documents. To create a \
    classifier, you provide a set of training documents that are labeled with the categories that \
-   you want to use. For more information, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/training-classifier-model.html}Training \
-   classifier models} in the Comprehend Developer Guide. \n"]
+   you want to use. For more information, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/training-classifier-model.html }Training \
+   classifier models} in the Comprehend Developer Guide."]
 
 module CreateEndpoint : sig
   val error_to_string :
@@ -2179,8 +2175,8 @@ module CreateEndpoint : sig
 end
 [@@ocaml.doc
   "Creates a model-specific endpoint for synchronous inference for a previously trained custom \
-   model For information about endpoints, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html}Managing endpoints}.\n"]
+   model For information about endpoints, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing endpoints}."]
 
 module CreateEntityRecognizer : sig
   val error_to_string :
@@ -2227,8 +2223,9 @@ module CreateEntityRecognizer : sig
     result
 end
 [@@ocaml.doc
-  "Creates an entity recognizer using submitted files. After your [CreateEntityRecognizer] request \
-   is submitted, you can check job status using the [DescribeEntityRecognizer] API. \n"]
+  "Creates an entity recognizer using submitted files. After your {!module-CreateEntityRecognizer} \
+   request is submitted, you can check job status using the {!module-DescribeEntityRecognizer} \
+   API."]
 
 module CreateFlywheel : sig
   val error_to_string :
@@ -2285,18 +2282,14 @@ end
    for custom classification or custom entity recognition. You can create a flywheel to start with \
    an existing trained model, or Comprehend can create and train a new model.\n\n\
   \ When you create the flywheel, Comprehend creates a data lake in your account. The data lake \
-   holds the training data and test data for all versions of the model.\n\
-  \ \n\
-  \  To use a flywheel with an existing trained model, you specify the active model version. \
-   Comprehend copies the model's training data and test data into the flywheel's data lake.\n\
-  \  \n\
-  \   To use the flywheel with a new model, you need to provide a dataset for training data (and \
-   optional test data) when you create the flywheel.\n\
-  \   \n\
-  \    For more information about flywheels, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel overview} in \
-   the {i Amazon Comprehend Developer Guide}.\n\
-  \    "]
+   holds the training data and test data for all versions of the model.\n\n\
+  \ To use a flywheel with an existing trained model, you specify the active model version. \
+   Comprehend copies the model's training data and test data into the flywheel's data lake.\n\n\
+  \ To use the flywheel with a new model, you need to provide a dataset for training data (and \
+   optional test data) when you create the flywheel.\n\n\
+  \ For more information about flywheels, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel overview} in \
+   the {i Amazon Comprehend Developer Guide}."]
 
 module DeleteDocumentClassifier : sig
   val error_to_string :
@@ -2339,12 +2332,11 @@ end
 [@@ocaml.doc
   "Deletes a previously created document classifier\n\n\
   \ Only those classifiers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If \
-   an active inference job is using the model, a [ResourceInUseException] will be returned.\n\
-  \ \n\
-  \  This is an asynchronous action that puts the classifier into a DELETING state, and it is then \
+   an active inference job is using the model, a {!Types.type-resource_in_use_exception} will be \
+   returned.\n\n\
+  \ This is an asynchronous action that puts the classifier into a DELETING state, and it is then \
    removed by a background job. Once removed, the classifier disappears from your account and is \
-   no longer available for use. \n\
-  \  "]
+   no longer available for use."]
 
 module DeleteEndpoint : sig
   val error_to_string :
@@ -2383,8 +2375,8 @@ module DeleteEndpoint : sig
 end
 [@@ocaml.doc
   "Deletes a model-specific endpoint for a previously-trained custom model. All endpoints must be \
-   deleted in order for the model to be deleted. For information about endpoints, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html}Managing endpoints}.\n"]
+   deleted in order for the model to be deleted. For information about endpoints, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing endpoints}."]
 
 module DeleteEntityRecognizer : sig
   val error_to_string :
@@ -2427,12 +2419,11 @@ end
 [@@ocaml.doc
   "Deletes an entity recognizer.\n\n\
   \ Only those recognizers that are in terminated states (IN_ERROR, TRAINED) will be deleted. If \
-   an active inference job is using the model, a [ResourceInUseException] will be returned.\n\
-  \ \n\
-  \  This is an asynchronous action that puts the recognizer into a DELETING state, and it is then \
+   an active inference job is using the model, a {!Types.type-resource_in_use_exception} will be \
+   returned.\n\n\
+  \ This is an asynchronous action that puts the recognizer into a DELETING state, and it is then \
    removed by a background job. Once removed, the recognizer disappears from your account and is \
-   no longer available for use. \n\
-  \  "]
+   no longer available for use."]
 
 module DeleteFlywheel : sig
   val error_to_string :
@@ -2475,10 +2466,9 @@ end
 [@@ocaml.doc
   "Deletes a flywheel. When you delete the flywheel, Amazon Comprehend does not delete the data \
    lake or the model associated with the flywheel.\n\n\
-  \ For more information about flywheels, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel overview} in \
-   the {i Amazon Comprehend Developer Guide}.\n\
-  \ "]
+  \ For more information about flywheels, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel overview} in \
+   the {i Amazon Comprehend Developer Guide}."]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -2509,7 +2499,7 @@ module DeleteResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a resource-based policy that is attached to a custom model.\n"]
+[@@ocaml.doc "Deletes a resource-based policy that is attached to a custom model."]
 
 module DescribeDataset : sig
   val error_to_string :
@@ -2545,8 +2535,8 @@ module DescribeDataset : sig
 end
 [@@ocaml.doc
   "Returns information about the dataset that you specify. For more information about datasets, \
-   see {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel \
-   overview} in the {i Amazon Comprehend Developer Guide}.\n"]
+   see {{: https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel \
+   overview} in the {i Amazon Comprehend Developer Guide}."]
 
 module DescribeDocumentClassificationJob : sig
   val error_to_string :
@@ -2582,7 +2572,7 @@ module DescribeDocumentClassificationJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a document classification job. Use this operation to get \
-   the status of a classification job.\n"]
+   the status of a classification job."]
 
 module DescribeDocumentClassifier : sig
   val error_to_string :
@@ -2616,7 +2606,7 @@ module DescribeDocumentClassifier : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the properties associated with a document classifier.\n"]
+[@@ocaml.doc "Gets the properties associated with a document classifier."]
 
 module DescribeDominantLanguageDetectionJob : sig
   val error_to_string :
@@ -2652,7 +2642,7 @@ module DescribeDominantLanguageDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a dominant language detection job. Use this operation to \
-   get the status of a detection job.\n"]
+   get the status of a detection job."]
 
 module DescribeEndpoint : sig
   val error_to_string :
@@ -2688,8 +2678,8 @@ module DescribeEndpoint : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a specific endpoint. Use this operation to get the status \
-   of an endpoint. For information about endpoints, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html}Managing endpoints}.\n"]
+   of an endpoint. For information about endpoints, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing endpoints}."]
 
 module DescribeEntitiesDetectionJob : sig
   val error_to_string :
@@ -2725,7 +2715,7 @@ module DescribeEntitiesDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with an entities detection job. Use this operation to get the \
-   status of a detection job.\n"]
+   status of a detection job."]
 
 module DescribeEntityRecognizer : sig
   val error_to_string :
@@ -2761,7 +2751,7 @@ module DescribeEntityRecognizer : sig
 end
 [@@ocaml.doc
   "Provides details about an entity recognizer including status, S3 buckets containing training \
-   data, recognizer metadata, metrics, and so on.\n"]
+   data, recognizer metadata, metrics, and so on."]
 
 module DescribeEventsDetectionJob : sig
   val error_to_string :
@@ -2795,7 +2785,7 @@ module DescribeEventsDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the status and details of an events detection job.\n"]
+[@@ocaml.doc "Gets the status and details of an events detection job."]
 
 module DescribeFlywheel : sig
   val error_to_string :
@@ -2831,8 +2821,8 @@ module DescribeFlywheel : sig
 end
 [@@ocaml.doc
   "Provides configuration information about the flywheel. For more information about flywheels, \
-   see {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel \
-   overview} in the {i Amazon Comprehend Developer Guide}.\n"]
+   see {{: https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel \
+   overview} in the {i Amazon Comprehend Developer Guide}."]
 
 module DescribeFlywheelIteration : sig
   val error_to_string :
@@ -2868,8 +2858,8 @@ module DescribeFlywheelIteration : sig
 end
 [@@ocaml.doc
   "Retrieve the configuration properties of a flywheel iteration. For more information about \
-   flywheels, see {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} \
-   Flywheel overview} in the {i Amazon Comprehend Developer Guide}.\n"]
+   flywheels, see {{: https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } \
+   Flywheel overview} in the {i Amazon Comprehend Developer Guide}."]
 
 module DescribeKeyPhrasesDetectionJob : sig
   val error_to_string :
@@ -2905,7 +2895,7 @@ module DescribeKeyPhrasesDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a key phrases detection job. Use this operation to get the \
-   status of a detection job.\n"]
+   status of a detection job."]
 
 module DescribePiiEntitiesDetectionJob : sig
   val error_to_string :
@@ -2941,7 +2931,7 @@ module DescribePiiEntitiesDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a PII entities detection job. For example, you can use this \
-   operation to get the job status.\n"]
+   operation to get the job status."]
 
 module DescribeResourcePolicy : sig
   val error_to_string :
@@ -2974,7 +2964,7 @@ module DescribeResourcePolicy : sig
 end
 [@@ocaml.doc
   "Gets the details of a resource-based policy that is attached to a custom model, including the \
-   JSON body of the policy.\n"]
+   JSON body of the policy."]
 
 module DescribeSentimentDetectionJob : sig
   val error_to_string :
@@ -3010,7 +3000,7 @@ module DescribeSentimentDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a sentiment detection job. Use this operation to get the \
-   status of a detection job.\n"]
+   status of a detection job."]
 
 module DescribeTargetedSentimentDetectionJob : sig
   val error_to_string :
@@ -3046,7 +3036,7 @@ module DescribeTargetedSentimentDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a targeted sentiment detection job. Use this operation to \
-   get the status of the job.\n"]
+   get the status of the job."]
 
 module DescribeTopicsDetectionJob : sig
   val error_to_string :
@@ -3082,7 +3072,7 @@ module DescribeTopicsDetectionJob : sig
 end
 [@@ocaml.doc
   "Gets the properties associated with a topic detection job. Use this operation to get the status \
-   of a detection job.\n"]
+   of a detection job."]
 
 module DetectDominantLanguage : sig
   val error_to_string :
@@ -3115,9 +3105,9 @@ module DetectDominantLanguage : sig
 end
 [@@ocaml.doc
   "Determines the dominant language of the input text. For a list of languages that Amazon \
-   Comprehend can detect, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html}Amazon Comprehend \
-   Supported Languages}. \n"]
+   Comprehend can detect, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-languages.html }Amazon Comprehend \
+   Supported Languages}."]
 
 module DetectEntities : sig
   val error_to_string :
@@ -3158,21 +3148,17 @@ end
   "Detects named entities in input text when you use the pre-trained model. Detects custom \
    entities if you have a custom entity recognition model. \n\n\
   \  When detecting named entities using the pre-trained model, use plain text as the input. For \
-   more information about named entities, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html}Entities} in the \
-   Comprehend Developer Guide.\n\
-  \ \n\
-  \  When you use a custom entity recognition model, you can input plain text or you can upload a \
-   single-page input document (text, PDF, Word, or image). \n\
-  \  \n\
-  \   If the system detects errors while processing a page in the input document, the API response \
-   includes an entry in [Errors] for each error. \n\
-  \   \n\
-  \    If the system detects a document-level error in your input document, the API returns an \
-   [InvalidRequestException] error response. For details about this exception, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/idp-inputs-sync-err.html} Errors in \
-   semi-structured documents} in the Comprehend Developer Guide. \n\
-  \    "]
+   more information about named entities, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-entities.html }Entities} in the Comprehend \
+   Developer Guide.\n\n\
+  \ When you use a custom entity recognition model, you can input plain text or you can upload a \
+   single-page input document (text, PDF, Word, or image). \n\n\
+  \ If the system detects errors while processing a page in the input document, the API response \
+   includes an entry in {!Types.type-detect_entities_response.errors} for each error. \n\n\
+  \ If the system detects a document-level error in your input document, the API returns an \
+   {!Types.type-invalid_request_exception} error response. For details about this exception, see \
+   {{: https://docs.aws.amazon.com/comprehend/latest/dg/idp-inputs-sync-err.html } Errors in \
+   semi-structured documents} in the Comprehend Developer Guide."]
 
 module DetectKeyPhrases : sig
   val error_to_string :
@@ -3206,7 +3192,7 @@ module DetectKeyPhrases : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Detects the key noun phrases found in the text. \n"]
+[@@ocaml.doc "Detects the key noun phrases found in the text."]
 
 module DetectPiiEntities : sig
   val error_to_string :
@@ -3242,7 +3228,7 @@ module DetectPiiEntities : sig
 end
 [@@ocaml.doc
   "Inspects the input text for entities that contain personally identifiable information (PII) and \
-   returns information about them.\n"]
+   returns information about them."]
 
 module DetectSentiment : sig
   val error_to_string :
@@ -3278,7 +3264,7 @@ module DetectSentiment : sig
 end
 [@@ocaml.doc
   "Inspects text and returns an inference of the prevailing sentiment ([POSITIVE], [NEUTRAL], \
-   [MIXED], or [NEGATIVE]). \n"]
+   [MIXED], or [NEGATIVE])."]
 
 module DetectSyntax : sig
   val error_to_string :
@@ -3314,8 +3300,8 @@ module DetectSyntax : sig
 end
 [@@ocaml.doc
   "Inspects text for syntax and the part of speech of words in the document. For more information, \
-   see {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html}Syntax} in the \
-   Comprehend Developer Guide. \n"]
+   see {{: https://docs.aws.amazon.com/comprehend/latest/dg/how-syntax.html }Syntax} in the \
+   Comprehend Developer Guide."]
 
 module DetectTargetedSentiment : sig
   val error_to_string :
@@ -3352,10 +3338,9 @@ end
 [@@ocaml.doc
   "Inspects the input text and returns a sentiment analysis for each entity identified in the \
    text.\n\n\
-  \ For more information about targeted sentiment, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html}Targeted \
-   sentiment} in the {i Amazon Comprehend Developer Guide}.\n\
-  \ "]
+  \ For more information about targeted sentiment, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/how-targeted-sentiment.html }Targeted \
+   sentiment} in the {i Amazon Comprehend Developer Guide}."]
 
 module DetectToxicContent : sig
   val error_to_string :
@@ -3392,9 +3377,9 @@ end
 [@@ocaml.doc
   "Performs toxicity analysis on the list of text strings that you provide as input. The API \
    response contains a results list that matches the size of the input list. For more information \
-   about toxicity detection, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/toxicity-detection.html}Toxicity detection} \
-   in the {i Amazon Comprehend Developer Guide}. \n"]
+   about toxicity detection, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/toxicity-detection.html }Toxicity detection} \
+   in the {i Amazon Comprehend Developer Guide}."]
 
 module ImportModel : sig
   val error_to_string :
@@ -3447,11 +3432,9 @@ end
   "Creates a new custom model that replicates a source custom model that you import. The source \
    model can be in your Amazon Web Services account or another one.\n\n\
   \ If the source model is in another Amazon Web Services account, then it must have a \
-   resource-based policy that authorizes you to import it.\n\
-  \ \n\
-  \  The source model must be in the same Amazon Web Services Region that you're using when you \
-   import. You can't import a model that's in a different Region.\n\
-  \  "]
+   resource-based policy that authorizes you to import it.\n\n\
+  \ The source model must be in the same Amazon Web Services Region that you're using when you \
+   import. You can't import a model that's in a different Region."]
 
 module ListDatasets : sig
   val error_to_string :
@@ -3490,8 +3473,8 @@ module ListDatasets : sig
 end
 [@@ocaml.doc
   "List the datasets that you have configured in this Region. For more information about datasets, \
-   see {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel \
-   overview} in the {i Amazon Comprehend Developer Guide}.\n"]
+   see {{: https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel \
+   overview} in the {i Amazon Comprehend Developer Guide}."]
 
 module ListDocumentClassificationJobs : sig
   val error_to_string :
@@ -3525,7 +3508,7 @@ module ListDocumentClassificationJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the documentation classification jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the documentation classification jobs that you have submitted."]
 
 module ListDocumentClassifierSummaries : sig
   val error_to_string :
@@ -3556,7 +3539,7 @@ module ListDocumentClassifierSummaries : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of summaries of the document classifiers that you have created\n"]
+[@@ocaml.doc "Gets a list of summaries of the document classifiers that you have created"]
 
 module ListDocumentClassifiers : sig
   val error_to_string :
@@ -3590,7 +3573,7 @@ module ListDocumentClassifiers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the document classifiers that you have created.\n"]
+[@@ocaml.doc "Gets a list of the document classifiers that you have created."]
 
 module ListDominantLanguageDetectionJobs : sig
   val error_to_string :
@@ -3624,7 +3607,7 @@ module ListDominantLanguageDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the dominant language detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the dominant language detection jobs that you have submitted."]
 
 module ListEndpoints : sig
   val error_to_string :
@@ -3657,7 +3640,8 @@ module ListEndpoints : sig
 end
 [@@ocaml.doc
   "Gets a list of all existing endpoints that you've created. For information about endpoints, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html}Managing endpoints}.\n"]
+   {{: https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing \
+   endpoints}."]
 
 module ListEntitiesDetectionJobs : sig
   val error_to_string :
@@ -3691,7 +3675,7 @@ module ListEntitiesDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the entity detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the entity detection jobs that you have submitted."]
 
 module ListEntityRecognizerSummaries : sig
   val error_to_string :
@@ -3722,7 +3706,7 @@ module ListEntityRecognizerSummaries : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of summaries for the entity recognizers that you have created.\n"]
+[@@ocaml.doc "Gets a list of summaries for the entity recognizers that you have created."]
 
 module ListEntityRecognizers : sig
   val error_to_string :
@@ -3762,8 +3746,7 @@ end
    status and submission time. This call returns up to 500 entity recognizers in the list, with a \
    default number of 100 recognizers in the list.\n\n\
   \ The results of this list are not in any particular order. Please get the list and sort locally \
-   if needed.\n\
-  \ "]
+   if needed."]
 
 module ListEventsDetectionJobs : sig
   val error_to_string :
@@ -3797,7 +3780,7 @@ module ListEventsDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the events detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the events detection jobs that you have submitted."]
 
 module ListFlywheelIterationHistory : sig
   val error_to_string :
@@ -3836,8 +3819,8 @@ module ListFlywheelIterationHistory : sig
 end
 [@@ocaml.doc
   "Information about the history of a flywheel iteration. For more information about flywheels, \
-   see {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel \
-   overview} in the {i Amazon Comprehend Developer Guide}.\n"]
+   see {{: https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel \
+   overview} in the {i Amazon Comprehend Developer Guide}."]
 
 module ListFlywheels : sig
   val error_to_string :
@@ -3871,7 +3854,7 @@ module ListFlywheels : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the flywheels that you have created.\n"]
+[@@ocaml.doc "Gets a list of the flywheels that you have created."]
 
 module ListKeyPhrasesDetectionJobs : sig
   val error_to_string :
@@ -3905,7 +3888,7 @@ module ListKeyPhrasesDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get a list of key phrase detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Get a list of key phrase detection jobs that you have submitted."]
 
 module ListPiiEntitiesDetectionJobs : sig
   val error_to_string :
@@ -3939,7 +3922,7 @@ module ListPiiEntitiesDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the PII entity detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the PII entity detection jobs that you have submitted."]
 
 module ListSentimentDetectionJobs : sig
   val error_to_string :
@@ -3973,7 +3956,7 @@ module ListSentimentDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of sentiment detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of sentiment detection jobs that you have submitted."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -4004,7 +3987,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags associated with a given Amazon Comprehend resource. \n"]
+[@@ocaml.doc "Lists all tags associated with a given Amazon Comprehend resource."]
 
 module ListTargetedSentimentDetectionJobs : sig
   val error_to_string :
@@ -4038,7 +4021,7 @@ module ListTargetedSentimentDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of targeted sentiment detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of targeted sentiment detection jobs that you have submitted."]
 
 module ListTopicsDetectionJobs : sig
   val error_to_string :
@@ -4072,7 +4055,7 @@ module ListTopicsDetectionJobs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of the topic detection jobs that you have submitted.\n"]
+[@@ocaml.doc "Gets a list of the topic detection jobs that you have submitted."]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -4106,7 +4089,7 @@ end
 [@@ocaml.doc
   "Attaches a resource-based policy to a custom model. You can use this policy to authorize an \
    entity in another Amazon Web Services account to import the custom model, which replicates it \
-   in Amazon Comprehend in their account.\n"]
+   in Amazon Comprehend in their account."]
 
 module StartDocumentClassificationJob : sig
   val error_to_string :
@@ -4154,7 +4137,7 @@ module StartDocumentClassificationJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous document classification job using a custom classification model. Use the \
-   [DescribeDocumentClassificationJob] operation to track the progress of the job.\n"]
+   {!module-DescribeDocumentClassificationJob} operation to track the progress of the job."]
 
 module StartDominantLanguageDetectionJob : sig
   val error_to_string :
@@ -4196,7 +4179,7 @@ module StartDominantLanguageDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous dominant language detection job for a collection of documents. Use the \
-   operation to track the status of a job.\n"]
+   operation to track the status of a job."]
 
 module StartEntitiesDetectionJob : sig
   val error_to_string :
@@ -4246,9 +4229,9 @@ end
   "Starts an asynchronous entity detection job for a collection of documents. Use the operation to \
    track the status of a job.\n\n\
   \ This API can be used for either standard entity detection or custom entity recognition. In \
-   order to be used for custom entity recognition, the optional [EntityRecognizerArn] must be used \
-   in order to provide access to the recognizer being used to detect the custom entity.\n\
-  \ "]
+   order to be used for custom entity recognition, the optional \
+   {!Types.type-start_entities_detection_job_request.entity_recognizer_arn} must be used in order \
+   to provide access to the recognizer being used to detect the custom entity."]
 
 module StartEventsDetectionJob : sig
   val error_to_string :
@@ -4288,7 +4271,7 @@ module StartEventsDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts an asynchronous event detection job for a collection of documents.\n"]
+[@@ocaml.doc "Starts an asynchronous event detection job for a collection of documents."]
 
 module StartFlywheelIteration : sig
   val error_to_string :
@@ -4327,9 +4310,9 @@ module StartFlywheelIteration : sig
 end
 [@@ocaml.doc
   "Start the flywheel iteration.This operation uses any new datasets to train a new model version. \
-   For more information about flywheels, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html} Flywheel overview} in \
-   the {i Amazon Comprehend Developer Guide}.\n"]
+   For more information about flywheels, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/flywheels-about.html } Flywheel overview} in \
+   the {i Amazon Comprehend Developer Guide}."]
 
 module StartKeyPhrasesDetectionJob : sig
   val error_to_string :
@@ -4371,7 +4354,7 @@ module StartKeyPhrasesDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous key phrase detection job for a collection of documents. Use the \
-   operation to track the status of a job.\n"]
+   operation to track the status of a job."]
 
 module StartPiiEntitiesDetectionJob : sig
   val error_to_string :
@@ -4411,7 +4394,7 @@ module StartPiiEntitiesDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts an asynchronous PII entity detection job for a collection of documents.\n"]
+[@@ocaml.doc "Starts an asynchronous PII entity detection job for a collection of documents."]
 
 module StartSentimentDetectionJob : sig
   val error_to_string :
@@ -4453,7 +4436,7 @@ module StartSentimentDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous sentiment detection job for a collection of documents. Use the operation \
-   to track the status of a job.\n"]
+   to track the status of a job."]
 
 module StartTargetedSentimentDetectionJob : sig
   val error_to_string :
@@ -4495,7 +4478,7 @@ module StartTargetedSentimentDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous targeted sentiment detection job for a collection of documents. Use the \
-   [DescribeTargetedSentimentDetectionJob] operation to track the status of a job.\n"]
+   {!module-DescribeTargetedSentimentDetectionJob} operation to track the status of a job."]
 
 module StartTopicsDetectionJob : sig
   val error_to_string :
@@ -4537,7 +4520,7 @@ module StartTopicsDetectionJob : sig
 end
 [@@ocaml.doc
   "Starts an asynchronous topic detection job. Use the [DescribeTopicDetectionJob] operation to \
-   track the status of a job.\n"]
+   track the status of a job."]
 
 module StopDominantLanguageDetectionJob : sig
   val error_to_string :
@@ -4572,14 +4555,11 @@ end
   "Stops a dominant language detection job in progress.\n\n\
   \ If the job state is [IN_PROGRESS] the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\
-  \ \n\
-  \  If the job is in the [COMPLETED] or [FAILED] state when you call the \
-   [StopDominantLanguageDetectionJob] operation, the operation returns a 400 Internal Request \
-   Exception. \n\
-  \  \n\
-  \   When a job is stopped, any documents already processed are written to the output location.\n\
-  \   "]
+   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\n\
+  \ If the job is in the [COMPLETED] or [FAILED] state when you call the \
+   {!module-StopDominantLanguageDetectionJob} operation, the operation returns a 400 Internal \
+   Request Exception. \n\n\
+  \ When a job is stopped, any documents already processed are written to the output location."]
 
 module StopEntitiesDetectionJob : sig
   val error_to_string :
@@ -4614,14 +4594,11 @@ end
   "Stops an entities detection job in progress.\n\n\
   \ If the job state is [IN_PROGRESS] the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\
-  \ \n\
-  \  If the job is in the [COMPLETED] or [FAILED] state when you call the \
-   [StopDominantLanguageDetectionJob] operation, the operation returns a 400 Internal Request \
-   Exception. \n\
-  \  \n\
-  \   When a job is stopped, any documents already processed are written to the output location.\n\
-  \   "]
+   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\n\
+  \ If the job is in the [COMPLETED] or [FAILED] state when you call the \
+   {!module-StopDominantLanguageDetectionJob} operation, the operation returns a 400 Internal \
+   Request Exception. \n\n\
+  \ When a job is stopped, any documents already processed are written to the output location."]
 
 module StopEventsDetectionJob : sig
   val error_to_string :
@@ -4652,7 +4629,7 @@ module StopEventsDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops an events detection job in progress.\n"]
+[@@ocaml.doc "Stops an events detection job in progress."]
 
 module StopKeyPhrasesDetectionJob : sig
   val error_to_string :
@@ -4687,14 +4664,11 @@ end
   "Stops a key phrases detection job in progress.\n\n\
   \ If the job state is [IN_PROGRESS] the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\
-  \ \n\
-  \  If the job is in the [COMPLETED] or [FAILED] state when you call the \
-   [StopDominantLanguageDetectionJob] operation, the operation returns a 400 Internal Request \
-   Exception. \n\
-  \  \n\
-  \   When a job is stopped, any documents already processed are written to the output location.\n\
-  \   "]
+   [COMPLETED] state; otherwise the job is stopped and put into the [STOPPED] state.\n\n\
+  \ If the job is in the [COMPLETED] or [FAILED] state when you call the \
+   {!module-StopDominantLanguageDetectionJob} operation, the operation returns a 400 Internal \
+   Request Exception. \n\n\
+  \ When a job is stopped, any documents already processed are written to the output location."]
 
 module StopPiiEntitiesDetectionJob : sig
   val error_to_string :
@@ -4725,7 +4699,7 @@ module StopPiiEntitiesDetectionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops a PII entities detection job in progress.\n"]
+[@@ocaml.doc "Stops a PII entities detection job in progress."]
 
 module StopSentimentDetectionJob : sig
   val error_to_string :
@@ -4760,14 +4734,11 @@ end
   "Stops a sentiment detection job in progress.\n\n\
   \ If the job state is [IN_PROGRESS], the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state; otherwise the job is be stopped and put into the [STOPPED] state.\n\
-  \ \n\
-  \  If the job is in the [COMPLETED] or [FAILED] state when you call the \
-   [StopDominantLanguageDetectionJob] operation, the operation returns a 400 Internal Request \
-   Exception. \n\
-  \  \n\
-  \   When a job is stopped, any documents already processed are written to the output location.\n\
-  \   "]
+   [COMPLETED] state; otherwise the job is be stopped and put into the [STOPPED] state.\n\n\
+  \ If the job is in the [COMPLETED] or [FAILED] state when you call the \
+   {!module-StopDominantLanguageDetectionJob} operation, the operation returns a 400 Internal \
+   Request Exception. \n\n\
+  \ When a job is stopped, any documents already processed are written to the output location."]
 
 module StopTargetedSentimentDetectionJob : sig
   val error_to_string :
@@ -4802,14 +4773,11 @@ end
   "Stops a targeted sentiment detection job in progress.\n\n\
   \ If the job state is [IN_PROGRESS], the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the job completes before it can be stopped, it is put into the \
-   [COMPLETED] state; otherwise the job is be stopped and put into the [STOPPED] state.\n\
-  \ \n\
-  \  If the job is in the [COMPLETED] or [FAILED] state when you call the \
-   [StopDominantLanguageDetectionJob] operation, the operation returns a 400 Internal Request \
-   Exception. \n\
-  \  \n\
-  \   When a job is stopped, any documents already processed are written to the output location.\n\
-  \   "]
+   [COMPLETED] state; otherwise the job is be stopped and put into the [STOPPED] state.\n\n\
+  \ If the job is in the [COMPLETED] or [FAILED] state when you call the \
+   {!module-StopDominantLanguageDetectionJob} operation, the operation returns a 400 Internal \
+   Request Exception. \n\n\
+  \ When a job is stopped, any documents already processed are written to the output location."]
 
 module StopTrainingDocumentClassifier : sig
   val error_to_string :
@@ -4848,8 +4816,7 @@ end
   \ If the training job state is [TRAINING], the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the training job completes before it can be stopped, it is put into \
    the [TRAINED]; otherwise the training job is stopped and put into the [STOPPED] state and the \
-   service sends back an HTTP 200 response with an empty HTTP body. \n\
-  \ "]
+   service sends back an HTTP 200 response with an empty HTTP body."]
 
 module StopTrainingEntityRecognizer : sig
   val error_to_string :
@@ -4888,8 +4855,7 @@ end
   \ If the training job state is [TRAINING], the job is marked for termination and put into the \
    [STOP_REQUESTED] state. If the training job completes before it can be stopped, it is put into \
    the [TRAINED]; otherwise the training job is stopped and putted into the [STOPPED] state and \
-   the service sends back an HTTP 200 response with an empty HTTP body.\n\
-  \ "]
+   the service sends back an HTTP 200 response with an empty HTTP body."]
 
 module TagResource : sig
   val error_to_string :
@@ -4929,7 +4895,7 @@ end
 [@@ocaml.doc
   "Associates a specific tag with an Amazon Comprehend resource. A tag is a key-value pair that \
    adds as a metadata to a resource used by Amazon Comprehend. For example, a tag with \"Sales\" \
-   as the key might be added to a resource to indicate its use by the sales department. \n"]
+   as the key might be added to a resource to indicate its use by the sales department."]
 
 module UntagResource : sig
   val error_to_string :
@@ -4966,7 +4932,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a specific tag associated with an Amazon Comprehend resource. \n"]
+[@@ocaml.doc "Removes a specific tag associated with an Amazon Comprehend resource."]
 
 module UpdateEndpoint : sig
   val error_to_string :
@@ -5010,10 +4976,10 @@ module UpdateEndpoint : sig
     result
 end
 [@@ocaml.doc
-  "Updates information about the specified endpoint. For information about endpoints, see \
-   {{:https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html}Managing endpoints}.\n"]
+  "Updates information about the specified endpoint. For information about endpoints, see {{: \
+   https://docs.aws.amazon.com/comprehend/latest/dg/manage-endpoints.html }Managing endpoints}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateFlywheel : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5049,7 +5015,7 @@ module UpdateFlywheel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the configuration information for an existing flywheel.\n"]
+[@@ocaml.doc "Update the configuration information for an existing flywheel."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

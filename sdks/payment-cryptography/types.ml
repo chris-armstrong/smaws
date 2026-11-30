@@ -34,21 +34,20 @@ type nonrec wrapped_key = {
          For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
          of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
          the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes.\n\
-        \ "]
+         taking the leftmost 3 bytes."]
   key_check_value : key_check_value option;
       [@ocaml.doc
         "The key check value (KCV) is used to check if all parties holding a given key have the \
-         same key or to detect that a key has changed.\n"]
+         same key or to detect that a key has changed."]
   key_material : key_material;
       [@ocaml.doc
         "Parameter information for generating a wrapped key using TR-31 or TR-34 skey exchange \
-         method.\n"]
+         method."]
   wrapped_key_material_format : wrapped_key_material_format;
-      [@ocaml.doc "The key block format of a wrapped key.\n"]
-  wrapping_key_arn : key_arn; [@ocaml.doc "The [KeyARN] of the wrapped key.\n"]
+      [@ocaml.doc "The key block format of a wrapped key."]
+  wrapping_key_arn : key_arn; [@ocaml.doc "The [KeyARN] of the wrapped key."]
 }
-[@@ocaml.doc "Parameter information for generating a WrappedKeyBlock for key exchange.\n"]
+[@@ocaml.doc "Parameter information for generating a WrappedKeyBlock for key exchange."]
 
 type nonrec validation_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
@@ -56,30 +55,26 @@ type nonrec validation_exception = {
 [@@ocaml.doc
   "The request was denied due to an invalid request error.\n\n\
   \ One or more parameters in your request are invalid. Check the parameter values, formats, and \
-   constraints specified in the API documentation.\n\
-  \ "]
+   constraints specified in the API documentation."]
 
 type nonrec alias_name = string [@@ocaml.doc ""]
 
 type nonrec alias = {
-  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key associated with the alias.\n"]
+  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key associated with the alias."]
   alias_name : alias_name;
       [@ocaml.doc
         "A friendly name that you can use to refer to a key. The value must begin with [alias/].\n\n\
         \  Do not include confidential or sensitive information in this field. This field may be \
-         displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \   "]
+         displayed in plaintext in CloudTrail logs and other output."]
 }
-[@@ocaml.doc "Contains information about an alias.\n"]
+[@@ocaml.doc "Contains information about an alias."]
 
-type nonrec update_alias_output = { alias : alias [@ocaml.doc "The alias name.\n"] }
-[@@ocaml.doc ""]
+type nonrec update_alias_output = { alias : alias [@ocaml.doc "The alias name."] } [@@ocaml.doc ""]
 
 type nonrec update_alias_input = {
   key_arn : key_arn option;
-      [@ocaml.doc "The [KeyARN] for the key that you are updating or removing from the alias.\n"]
-  alias_name : alias_name; [@ocaml.doc "The alias whose associated key is changing.\n"]
+      [@ocaml.doc "The [KeyARN] for the key that you are updating or removing from the alias."]
+  alias_name : alias_name; [@ocaml.doc "The alias whose associated key is changing."]
 }
 [@@ocaml.doc ""]
 
@@ -90,8 +85,7 @@ type nonrec throttling_exception = {
   "The request was denied due to request throttling.\n\n\
   \ You have exceeded the rate limits for Amazon Web Services Payment Cryptography API calls. \
    Implement exponential backoff and retry logic in your application to handle throttling \
-   gracefully.\n\
-  \ "]
+   gracefully."]
 
 type nonrec service_unavailable_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
@@ -99,22 +93,19 @@ type nonrec service_unavailable_exception = {
 [@@ocaml.doc
   "The service cannot complete the request.\n\n\
   \ The Amazon Web Services Payment Cryptography service is temporarily unavailable. This is \
-   typically a temporary condition - retry your request after a brief delay.\n\
-  \ "]
+   typically a temporary condition - retry your request after a brief delay."]
 
 type nonrec resource_not_found_exception = {
   resource_id : Smaws_Lib.Smithy_api.Types.string_ option;
       [@ocaml.doc
         "The identifier of the resource that was not found.\n\n\
         \ This field contains the specific resource identifier (such as a key ARN or alias name) \
-         that could not be located.\n\
-        \ "]
+         that could not be located."]
 }
 [@@ocaml.doc
   "The request was denied due to resource not found.\n\n\
   \ The specified key, alias, or other resource does not exist in your account or region. Verify \
-   that the resource identifier is correct and that the resource exists in the expected region.\n\
-  \ "]
+   that the resource identifier is correct and that the resource exists in the expected region."]
 
 type nonrec internal_server_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
@@ -122,8 +113,7 @@ type nonrec internal_server_exception = {
 [@@ocaml.doc
   "The request processing has failed because of an unknown error, exception, or failure.\n\n\
   \ This indicates a server-side error within the Amazon Web Services Payment Cryptography \
-   service. If this error persists, contact support for assistance.\n\
-  \ "]
+   service. If this error persists, contact support for assistance."]
 
 type nonrec conflict_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
@@ -132,8 +122,7 @@ type nonrec conflict_exception = {
   "This request can cause an inconsistent state for the resource.\n\n\
   \ The requested operation conflicts with the current state of the resource. For example, \
    attempting to delete a key that is currently being used, or trying to create a resource that \
-   already exists.\n\
-  \ "]
+   already exists."]
 
 type nonrec access_denied_exception = {
   message : Smaws_Lib.Smithy_api.Types.string_ option; [@ocaml.doc ""]
@@ -142,8 +131,7 @@ type nonrec access_denied_exception = {
   "You do not have sufficient access to perform this action.\n\n\
   \ This exception is thrown when the caller lacks the necessary IAM permissions to perform the \
    requested operation. Verify that your IAM policy includes the required permissions for the \
-   specific Amazon Web Services Payment Cryptography action you're attempting.\n\
-  \ "]
+   specific Amazon Web Services Payment Cryptography action you're attempting."]
 
 type nonrec untag_resource_output = unit [@@ocaml.doc ""]
 
@@ -159,11 +147,10 @@ type nonrec untag_resource_input = {
         "One or more tag keys. Don't include the tag values.\n\n\
         \ If the Amazon Web Services Payment Cryptography key doesn't have the specified tag key, \
          Amazon Web Services Payment Cryptography doesn't throw an exception or return a response. \
-         To confirm that the operation succeeded, use the \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html}ListTagsForResource} \
-         operation.\n\
-        \ "]
-  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags are being removed.\n"]
+         To confirm that the operation succeeded, use the {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_ListTagsForResource.html \
+         }ListTagsForResource} operation."]
+  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags are being removed."]
 }
 [@@ocaml.doc ""]
 
@@ -223,68 +210,67 @@ type nonrec key_modes_of_use = {
   no_restrictions : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key has no \
-         special restrictions other than the restrictions implied by [KeyUsage].\n"]
+         special restrictions other than the restrictions implied by {!type-key_usage}."]
   derive_key : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to derive new keys.\n"]
+         to derive new keys."]
   verify : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to verify signatures.\n"]
+         to verify signatures."]
   sign : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         for signing.\n"]
+         for signing."]
   generate : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to generate and verify other card and PIN verification keys.\n"]
+         to generate and verify other card and PIN verification keys."]
   unwrap : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to unwrap other keys.\n"]
+         to unwrap other keys."]
   wrap : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to wrap other keys.\n"]
+         to wrap other keys."]
   decrypt : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to decrypt data.\n"]
+         to decrypt data."]
   encrypt : Smaws_Lib.Smithy_api.Types.primitive_boolean option;
       [@ocaml.doc
         "Speci\239\172\129es whether an Amazon Web Services Payment Cryptography key can be used \
-         to encrypt data.\n"]
+         to encrypt data."]
 }
 [@@ocaml.doc
   "The list of cryptographic operations that you can perform using the key. The modes of use are \
-   de\239\172\129ned in section A.5.3 of the TR-31 spec.\n"]
+   de\239\172\129ned in section A.5.3 of the TR-31 spec."]
 
 type nonrec key_attributes = {
   key_modes_of_use : key_modes_of_use;
-      [@ocaml.doc "The list of cryptographic operations that you can perform using the key.\n"]
+      [@ocaml.doc "The list of cryptographic operations that you can perform using the key."]
   key_algorithm : key_algorithm;
       [@ocaml.doc
         "The key algorithm to be use during creation of an Amazon Web Services Payment \
          Cryptography key.\n\n\
         \ For symmetric keys, Amazon Web Services Payment Cryptography supports [AES] and [TDES] \
          algorithms. For asymmetric keys, Amazon Web Services Payment Cryptography supports [RSA] \
-         and [ECC_NIST] algorithms.\n\
-        \ "]
+         and [ECC_NIST] algorithms."]
   key_class : key_class;
       [@ocaml.doc
         "The type of Amazon Web Services Payment Cryptography key to create, which determines the \
          classi\239\172\129cation of the cryptographic method and whether Amazon Web Services \
-         Payment Cryptography key contains a symmetric key or an asymmetric key pair.\n"]
+         Payment Cryptography key contains a symmetric key or an asymmetric key pair."]
   key_usage : key_usage;
       [@ocaml.doc
         "The cryptographic usage of an Amazon Web Services Payment Cryptography key as \
-         de\239\172\129ned in section A.5.2 of the TR-31 spec.\n"]
+         de\239\172\129ned in section A.5.2 of the TR-31 spec."]
 }
 [@@ocaml.doc
   "The role of the key, the algorithm it supports, and the cryptographic operations allowed with \
-   the key. This data is immutable after the key is created.\n"]
+   the key. This data is immutable after the key is created."]
 
 type nonrec certificate_type = string [@@ocaml.doc ""]
 
@@ -294,15 +280,15 @@ type nonrec trusted_certificate_public_key = {
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [KeyARN] of the root public key certificate or certificate chain that signs the \
-         trusted public key certificate import.\n"]
+         trusted public key certificate import."]
   public_key_certificate : certificate_type;
-      [@ocaml.doc "Parameter information for trusted public key certificate import.\n"]
+      [@ocaml.doc "Parameter information for trusted public key certificate import."]
   key_attributes : key_attributes;
       [@ocaml.doc
         "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after a trusted public key is imported.\n"]
+         with the key. This data is immutable after a trusted public key is imported."]
 }
-[@@ocaml.doc "Parameter information for trusted public key certificate import.\n"]
+[@@ocaml.doc "Parameter information for trusted public key certificate import."]
 
 type nonrec tr34_wrapped_key_block = string [@@ocaml.doc ""]
 
@@ -315,10 +301,10 @@ type nonrec timestamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 type nonrec tag_value = string [@@ocaml.doc ""]
 
 type nonrec tag = {
-  value : tag_value; [@ocaml.doc "The value of the tag.\n"]
-  key : tag_key; [@ocaml.doc "The key of the tag.\n"]
+  value : tag_value; [@ocaml.doc "The value of the tag."]
+  key : tag_key; [@ocaml.doc "The key of the tag."]
 }
-[@@ocaml.doc "A structure that contains information about a tag.\n"]
+[@@ocaml.doc "A structure that contains information about a tag."]
 
 type nonrec tags = tag list [@@ocaml.doc ""]
 
@@ -333,17 +319,13 @@ type nonrec tag_resource_input = {
          different tag value, Amazon Web Services Payment Cryptography replaces the current tag \
          value with the new one.\n\n\
         \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \    To use this parameter, you must have \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html}TagResource} \
-         permission in an IAM policy.\n\
-        \    \n\
-        \      Don't include personal, confidential or sensitive information in this field. This \
-         field may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \      \n\
-        \       "]
-  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags are being updated.\n"]
+         may be displayed in plaintext in CloudTrail logs and other output.\n\n\
+        \  To use this parameter, you must have {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+         }TagResource} permission in an IAM policy.\n\n\
+        \  Don't include personal, confidential or sensitive information in this field. This field \
+         may be displayed in plaintext in CloudTrail logs and other output."]
+  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags are being updated."]
 }
 [@@ocaml.doc ""]
 
@@ -354,8 +336,7 @@ type nonrec service_quota_exceeded_exception = {
   "This request would cause a service quota to be exceeded.\n\n\
   \ You have reached the maximum number of keys, aliases, or other resources allowed in your \
    account. Review your current usage and consider deleting unused resources or requesting a quota \
-   increase.\n\
-  \ "]
+   increase."]
 
 type nonrec symmetric_key_algorithm =
   | HMAC_SHA224 [@ocaml.doc ""]
@@ -420,24 +401,21 @@ type nonrec replication_status_type = {
          the key.\n\n\
         \ This field contains details about any issues or progress updates related to key \
          replication operations. It may include information about replication failures, \
-         synchronization status, or other operational details.\n\
-        \ "]
+         synchronization status, or other operational details."]
   status : key_replication_state;
       [@ocaml.doc
         "The current status of key replication in this Amazon Web Services Region.\n\n\
         \ This field indicates whether the key replication is in progress, completed successfully, \
          or has encountered an error. Possible values include states such as [SYNCRHONIZED], \
          [IN_PROGRESS], [DELETE_IN_PROGRESS], or [FAILED]. This provides visibility into the \
-         replication process for monitoring and troubleshooting purposes.\n\
-        \ "]
+         replication process for monitoring and troubleshooting purposes."]
 }
 [@@ocaml.doc
-  "Represents the replication status information for a key in a replication region for \
-   {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-   key replication}.\n\n\
+  "Represents the replication status information for a key in a replication region for {{: \
+   https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+   }Multi-Region key replication}.\n\n\
   \ This structure contains details about the current state of key replication, including any \
-   status messages and operational information about the replication process.\n\
-  \ "]
+   status messages and operational information about the replication process."]
 
 type nonrec replication_status = (region * replication_status_type) list [@@ocaml.doc ""]
 
@@ -454,35 +432,32 @@ type nonrec mpa_status_message = string [@@ocaml.doc ""]
 
 type nonrec mpa_status = {
   status_message : mpa_status_message option;
-      [@ocaml.doc "The message providing additional information about the MPA session status.\n"]
-  initiation_date : timestamp;
-      [@ocaml.doc "The date and time when the MPA session was initiated.\n"]
-  status : session_status; [@ocaml.doc "The current status of the MPA session.\n"]
-  mpa_session_arn : mpa_session_arn; [@ocaml.doc "The ARN of the MPA session.\n"]
+      [@ocaml.doc "The message providing additional information about the MPA session status."]
+  initiation_date : timestamp; [@ocaml.doc "The date and time when the MPA session was initiated."]
+  status : session_status; [@ocaml.doc "The current status of the MPA session."]
+  mpa_session_arn : mpa_session_arn; [@ocaml.doc "The ARN of the MPA session."]
 }
-[@@ocaml.doc "The status of an MPA session.\n"]
+[@@ocaml.doc "The status of an MPA session."]
 
 type nonrec key = {
   mpa_status : mpa_status option;
-      [@ocaml.doc "The Multi-Party Approval (MPA) status for the key, if applicable.\n"]
+      [@ocaml.doc "The Multi-Party Approval (MPA) status for the key, if applicable."]
   using_default_replication_regions : Smaws_Lib.Smithy_api.Types.boolean_ option;
       [@ocaml.doc
         "Indicates whether this key is using the account's default replication regions \
-         configuration for \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-         key replication}.\n\n\
+         configuration for {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+         }Multi-Region key replication}.\n\n\
         \ When set to [true], the key automatically replicates to the regions specified in the \
          account's default replication settings. When set to [false], the key has a custom \
-         replication configuration that overrides the account defaults.\n\
-        \ "]
+         replication configuration that overrides the account defaults."]
   replication_status : replication_status option;
       [@ocaml.doc
         "Information about the replication status of the key across different Amazon Web Services \
          Regions.\n\n\
         \ This field provides details about the current state of key replication, including any \
          status messages or operational information. It helps track the progress and health of key \
-         replication operations.\n\
-        \ "]
+         replication operations."]
   primary_region : region option; [@ocaml.doc ""]
   multi_region_key_type : multi_region_key_type option;
       [@ocaml.doc
@@ -491,44 +466,43 @@ type nonrec key = {
         \ Multi-Region replication keys allow the same key material to be used across multiple \
          Amazon Web Services Regions. This field specifies whether the key is a Primary Region key \
          (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region \
-         key (RRK) (which is a copy of a PRK in another Region). For more information, see \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-         key replication}.\n\
-        \ "]
+         key (RRK) (which is a copy of a PRK in another Region). For more information, see {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+         }Multi-Region key replication}."]
   derive_key_usage : derive_key_usage option;
       [@ocaml.doc
         "The cryptographic usage of an ECDH derived key as de\239\172\129ned in section A.5.2 of \
-         the TR-31 spec.\n"]
+         the TR-31 spec."]
   delete_timestamp : timestamp option;
       [@ocaml.doc
         "The date and time after which Amazon Web Services Payment Cryptography will delete the \
-         key. This value is present only when when the [KeyState] is [DELETE_COMPLETE] and the \
-         Amazon Web Services Payment Cryptography key is deleted.\n"]
+         key. This value is present only when when the {!type-key.key_state} is [DELETE_COMPLETE] \
+         and the Amazon Web Services Payment Cryptography key is deleted."]
   delete_pending_timestamp : timestamp option;
       [@ocaml.doc
         "The date and time after which Amazon Web Services Payment Cryptography will delete the \
-         key. This value is present only when [KeyState] is [DELETE_PENDING] and the key is \
-         scheduled for deletion.\n"]
+         key. This value is present only when {!type-key.key_state} is [DELETE_PENDING] and the \
+         key is scheduled for deletion."]
   usage_stop_timestamp : timestamp option;
       [@ocaml.doc
         "The date and time after which Amazon Web Services Payment Cryptography will stop using \
-         the key material for cryptographic operations.\n"]
+         the key material for cryptographic operations."]
   usage_start_timestamp : timestamp option;
       [@ocaml.doc
         "The date and time after which Amazon Web Services Payment Cryptography will start using \
-         the key material for cryptographic operations.\n"]
-  create_timestamp : timestamp; [@ocaml.doc "The date and time when the key was created.\n"]
+         the key material for cryptographic operations."]
+  create_timestamp : timestamp; [@ocaml.doc "The date and time when the key was created."]
   key_origin : key_origin;
       [@ocaml.doc
         "The source of the key material. For keys created within Amazon Web Services Payment \
          Cryptography, the value is [AWS_PAYMENT_CRYPTOGRAPHY]. For keys imported into Amazon Web \
-         Services Payment Cryptography, the value is [EXTERNAL].\n"]
-  key_state : key_state; [@ocaml.doc "The state of key that is being created or deleted.\n"]
+         Services Payment Cryptography, the value is [EXTERNAL]."]
+  key_state : key_state; [@ocaml.doc "The state of key that is being created or deleted."]
   exportable : Smaws_Lib.Smithy_api.Types.boolean_;
       [@ocaml.doc
-        "Specifies whether the key is exportable. This data is immutable after the key is created.\n"]
+        "Specifies whether the key is exportable. This data is immutable after the key is created."]
   enabled : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is enabled. \n"]
+      [@ocaml.doc "Specifies whether the key is enabled."]
   key_check_value_algorithm : key_check_value_algorithm;
       [@ocaml.doc
         "The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key \
@@ -538,37 +512,36 @@ type nonrec key = {
          For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
          of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
          the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes.\n\
-        \ "]
+         taking the leftmost 3 bytes."]
   key_check_value : key_check_value;
       [@ocaml.doc
         "The key check value (KCV) is used to check if all parties holding a given key have the \
-         same key or to detect that a key has changed.\n"]
+         same key or to detect that a key has changed."]
   key_attributes : key_attributes;
       [@ocaml.doc
         "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the key is created.\n"]
-  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key.\n"]
+         with the key. This data is immutable after the key is created."]
+  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key."]
 }
-[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key.\n"]
+[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key."]
 
-type nonrec stop_key_usage_output = { key : key [@ocaml.doc "The [KeyARN] of the key.\n"] }
+type nonrec stop_key_usage_output = { key : key [@ocaml.doc "The [KeyARN] of the key."] }
 [@@ocaml.doc ""]
 
 type nonrec stop_key_usage_input = {
-  key_identifier : key_arn_or_key_alias_type; [@ocaml.doc "The [KeyArn] of the key.\n"]
+  key_identifier : key_arn_or_key_alias_type; [@ocaml.doc "The {!type-key_arn} of the key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec start_key_usage_output = {
   key : key;
       [@ocaml.doc
-        "The [KeyARN] of the Amazon Web Services Payment Cryptography key activated for use.\n"]
+        "The [KeyARN] of the Amazon Web Services Payment Cryptography key activated for use."]
 }
 [@@ocaml.doc ""]
 
 type nonrec start_key_usage_input = {
-  key_identifier : key_arn_or_key_alias_type; [@ocaml.doc "The [KeyArn] of the key.\n"]
+  key_identifier : key_arn_or_key_alias_type; [@ocaml.doc "The {!type-key_arn} of the key."]
 }
 [@@ocaml.doc ""]
 
@@ -583,26 +556,26 @@ type nonrec shared_information = string [@@ocaml.doc ""]
 
 type nonrec root_certificate_public_key = {
   public_key_certificate : certificate_type;
-      [@ocaml.doc "Parameter information for root public key certificate import.\n"]
+      [@ocaml.doc "Parameter information for root public key certificate import."]
   key_attributes : key_attributes;
       [@ocaml.doc
         "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the root public key is imported.\n"]
+         with the key. This data is immutable after the root public key is imported."]
 }
-[@@ocaml.doc "Parameter information for root public key certificate import.\n"]
+[@@ocaml.doc "Parameter information for root public key certificate import."]
 
 type nonrec restore_key_output = {
   key : key;
       [@ocaml.doc
-        "The key material of the restored key. The [KeyState] will change to [CREATE_COMPLETE] and \
-         value for [DeletePendingTimestamp] gets removed. \n"]
+        "The key material of the restored key. The {!type-key_state} will change to \
+         [CREATE_COMPLETE] and value for [DeletePendingTimestamp] gets removed."]
 }
 [@@ocaml.doc ""]
 
 type nonrec restore_key_input = {
   key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
-        "The [KeyARN] of the key to be restored within Amazon Web Services Payment Cryptography.\n"]
+        "The [KeyARN] of the key to be restored within Amazon Web Services Payment Cryptography."]
 }
 [@@ocaml.doc ""]
 
@@ -612,10 +585,9 @@ type nonrec remove_key_replication_regions_output = {
   key : key;
       [@ocaml.doc
         "The updated key metadata after removing the replication regions.\n\n\
-        \ This reflects the current state of the key and its updated replication configuration.\n\
-        \ "]
+        \ This reflects the current state of the key and its updated replication configuration."]
 }
-[@@ocaml.doc "Output from removing replication regions from a key.\n"]
+[@@ocaml.doc "Output from removing replication regions from a key."]
 
 type nonrec regions = region list [@@ocaml.doc ""]
 
@@ -625,28 +597,26 @@ type nonrec remove_key_replication_regions_input = {
         "The list of Amazon Web Services Regions to remove from the key's replication \
          configuration.\n\n\
         \ The key will no longer be available for cryptographic operations in these regions after \
-         removal. Ensure no active operations depend on the key in these regions before removal.\n\
-        \ "]
+         removal. Ensure no active operations depend on the key in these regions before removal."]
   key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The key identifier (ARN or alias) of the key from which to remove replication regions.\n\n\
-        \ This key must exist and have replication enabled in the specified regions.\n\
-        \ "]
+        \ This key must exist and have replication enabled in the specified regions."]
 }
-[@@ocaml.doc "Input parameters for removing replication regions from a specific key.\n"]
+[@@ocaml.doc "Input parameters for removing replication regions from a specific key."]
 
 type nonrec put_resource_policy_output = {
-  policy : resource_policy; [@ocaml.doc "The resource-based policy that was attached to the key.\n"]
+  policy : resource_policy; [@ocaml.doc "The resource-based policy that was attached to the key."]
   resource_arn : resource_arn;
-      [@ocaml.doc "The [KeyARN] of the key that the resource-based policy was attached to.\n"]
+      [@ocaml.doc "The [KeyARN] of the key that the resource-based policy was attached to."]
 }
 [@@ocaml.doc ""]
 
 type nonrec put_resource_policy_input = {
   policy : resource_policy;
-      [@ocaml.doc "The resource-based policy to attach to the key, in JSON format.\n"]
+      [@ocaml.doc "The resource-based policy to attach to the key, in JSON format."]
   resource_arn : resource_arn;
-      [@ocaml.doc "The [KeyARN] of the key to attach the resource-based policy to.\n"]
+      [@ocaml.doc "The [KeyARN] of the key to attach the resource-based policy to."]
 }
 [@@ocaml.doc ""]
 
@@ -655,8 +625,7 @@ type nonrec public_policy_exception = {
 }
 [@@ocaml.doc
   "The resource-based policy would grant public access to the key.\n\n\
-  \ Modify the policy to restrict access to specific principals and resubmit the request.\n\
-  \ "]
+  \ Modify the policy to restrict access to specific principals and resubmit the request."]
 
 type nonrec next_token = string [@@ocaml.doc ""]
 
@@ -664,11 +633,11 @@ type nonrec list_tags_for_resource_output = {
   next_token : next_token option;
       [@ocaml.doc
         "The token for the next set of results, or an empty or null value if there are no more \
-         results.\n"]
+         results."]
   tags : tags;
       [@ocaml.doc
-        "The list of tags associated with a [ResourceArn]. Each tag will list the key-value pair \
-         contained within that tag.\n"]
+        "The list of tags associated with a {!type-resource_arn}. Each tag will list the key-value \
+         pair contained within that tag."]
 }
 [@@ocaml.doc ""]
 
@@ -681,32 +650,31 @@ type nonrec list_tags_for_resource_input = {
          present, Amazon Web Services Payment Cryptography does not return more than the specified \
          number of items, but it might return fewer.\n\n\
         \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
-         If you do not include a value, it defaults to 50.\n\
-        \ "]
+         If you do not include a value, it defaults to 50."]
   next_token : next_token option;
       [@ocaml.doc
         "Use this parameter in a subsequent request after you receive a response with truncated \
-         results. Set it to the value of [NextToken] from the truncated response you just received.\n"]
-  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags you are getting.\n"]
+         results. Set it to the value of {!type-list_tags_for_resource_input.next_token} from the \
+         truncated response you just received."]
+  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key whose tags you are getting."]
 }
 [@@ocaml.doc ""]
 
 type nonrec import_key_output = {
   key : key;
       [@ocaml.doc
-        "The [KeyARN] of the key material imported within Amazon Web Services Payment Cryptography.\n"]
+        "The [KeyARN] of the key material imported within Amazon Web Services Payment Cryptography."]
 }
 [@@ocaml.doc ""]
 
 type nonrec import_tr31_key_block = {
-  wrapped_key_block : tr31_wrapped_key_block;
-      [@ocaml.doc "The TR-31 wrapped key block to import.\n"]
+  wrapped_key_block : tr31_wrapped_key_block; [@ocaml.doc "The TR-31 wrapped key block to import."]
   wrapping_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
-        "The [KeyARN] of the key that will decrypt or unwrap a TR-31 key block during import.\n"]
+        "The [KeyARN] of the key that will decrypt or unwrap a TR-31 key block during import."]
 }
 [@@ocaml.doc
-  "Parameter information for key material import using symmetric TR-31 key exchange method.\n"]
+  "Parameter information for key material import using symmetric TR-31 key exchange method."]
 
 type nonrec import_token_id = string [@@ocaml.doc ""]
 
@@ -717,50 +685,49 @@ type nonrec import_tr34_key_block = {
       [@ocaml.doc
         "A random number value that is unique to the TR-34 key block generated using 2 pass. The \
          operation will fail, if a random nonce value is not provided for a TR-34 key block \
-         generated using 2 pass.\n"]
+         generated using 2 pass."]
   key_block_format : tr34_key_block_format;
       [@ocaml.doc
-        "The key block format to use during key import. The only value allowed is [X9_TR34_2012].\n"]
-  wrapped_key_block : tr34_wrapped_key_block;
-      [@ocaml.doc "The TR-34 wrapped key block to import.\n"]
+        "The key block format to use during key import. The only value allowed is [X9_TR34_2012]."]
+  wrapped_key_block : tr34_wrapped_key_block; [@ocaml.doc "The TR-34 wrapped key block to import."]
   wrapping_key_certificate : certificate_type option;
-      [@ocaml.doc "The certificate used to wrap the TR-34 key block.\n"]
+      [@ocaml.doc "The certificate used to wrap the TR-34 key block."]
   wrapping_key_identifier : key_arn_or_key_alias_type option;
-      [@ocaml.doc "Key Identifier used for unwrapping the import key\n"]
+      [@ocaml.doc "Key Identifier used for unwrapping the import key"]
   import_token : import_token_id option;
       [@ocaml.doc
         "The import token that initiates key import using the asymmetric TR-34 key exchange method \
          into Amazon Web Services Payment Cryptography. It expires after 30 days. You can use the \
-         same import token to import multiple keys to the same service account.\n"]
+         same import token to import multiple keys to the same service account."]
   signing_key_certificate : certificate_type;
       [@ocaml.doc
         "The public key component in PEM certificate format of the private key that signs the KDH \
-         TR-34 WrappedKeyBlock.\n"]
+         TR-34 WrappedKeyBlock."]
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [KeyARN] of the certificate chain that signs the signing key certificate during TR-34 \
-         key import.\n"]
+         key import."]
 }
 [@@ocaml.doc
-  "Parameter information for key material import using the asymmetric TR-34 key exchange method.\n"]
+  "Parameter information for key material import using the asymmetric TR-34 key exchange method."]
 
 type nonrec import_key_cryptogram = {
   wrapping_spec : wrapping_key_spec option;
-      [@ocaml.doc "The wrapping spec for the wrapped key cryptogram.\n"]
+      [@ocaml.doc "The wrapping spec for the wrapped key cryptogram."]
   import_token : import_token_id;
       [@ocaml.doc
         "The import token that initiates key import using the asymmetric RSA wrap and unwrap key \
          exchange method into AWS Payment Cryptography. It expires after 30 days. You can use the \
-         same import token to import multiple keys to the same service account.\n"]
+         same import token to import multiple keys to the same service account."]
   wrapped_key_cryptogram : wrapped_key_cryptogram;
-      [@ocaml.doc "The RSA wrapped key cryptogram under import.\n"]
+      [@ocaml.doc "The RSA wrapped key cryptogram under import."]
   exportable : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is exportable from the service.\n"]
+      [@ocaml.doc "Specifies whether the key is exportable from the service."]
   key_attributes : key_attributes; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "Parameter information for key material import using asymmetric RSA wrap and unwrap key exchange \
-   method.\n"]
+   method."]
 
 type nonrec key_derivation_function = ANSI_X963 [@ocaml.doc ""] | NIST_SP800 [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -779,36 +746,36 @@ type nonrec diffie_hellman_derivation_data =
         \ It may include details like identities of the two parties deriving the key, context of \
          the operation, session IDs, and optionally a nonce. It must not contain zero bytes. It is \
          not recommended to reuse shared information for multiple ECDH key derivations, as it \
-         could result in derived key material being the same across different derivations.\n\
-        \ "]
-[@@ocaml.doc "The shared information used when deriving a key using ECDH.\n"]
+         could result in derived key material being the same across different derivations."]
+[@@ocaml.doc "The shared information used when deriving a key using ECDH."]
 
 type nonrec import_diffie_hellman_tr31_key_block = {
-  wrapped_key_block : tr31_wrapped_key_block; [@ocaml.doc "The ECDH wrapped key block to import.\n"]
+  wrapped_key_block : tr31_wrapped_key_block; [@ocaml.doc "The ECDH wrapped key block to import."]
   derivation_data : diffie_hellman_derivation_data;
-      [@ocaml.doc "The shared information used when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The shared information used when deriving a key using ECDH."]
   key_derivation_hash_algorithm : key_derivation_hash_algorithm;
-      [@ocaml.doc "The hash type to use when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The hash type to use when deriving a key using ECDH."]
   key_derivation_function : key_derivation_function;
-      [@ocaml.doc "The key derivation function to use when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The key derivation function to use when deriving a key using ECDH."]
   derive_key_algorithm : symmetric_key_algorithm;
-      [@ocaml.doc "The key algorithm of the shared derived ECDH key.\n"]
+      [@ocaml.doc "The key algorithm of the shared derived ECDH key."]
   public_key_certificate : certificate_type;
       [@ocaml.doc
         "The public key certificate of the client's receiving ECC key pair, in PEM format (base64 \
-         encoded), to use for ECDH key derivation.\n"]
+         encoded), to use for ECDH key derivation."]
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
-        "The [keyARN] of the CA that signed the [PublicKeyCertificate] for the client's receiving \
-         ECC key pair.\n"]
+        "The [keyARN] of the CA that signed the \
+         {!type-import_diffie_hellman_tr31_key_block.public_key_certificate} for the client's \
+         receiving ECC key pair."]
   private_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [keyARN] of the asymmetric ECC key created within Amazon Web Services Payment \
-         Cryptography.\n"]
+         Cryptography."]
 }
 [@@ocaml.doc
   "Key derivation parameter information for key material import using asymmetric ECDH key exchange \
-   method.\n"]
+   method."]
 
 type nonrec as2805_key_variant =
   | DATA_ENCRYPTION_KEY_VARIANT_22 [@ocaml.doc ""]
@@ -819,44 +786,44 @@ type nonrec as2805_key_variant =
 
 type nonrec import_as2805_key_cryptogram = {
   wrapped_key_cryptogram : wrapped_key_cryptogram;
-      [@ocaml.doc "The wrapped key cryptogram under import.\n"]
+      [@ocaml.doc "The wrapped key cryptogram under import."]
   wrapping_key_identifier : key_arn_or_key_alias_type; [@ocaml.doc ""]
   exportable : Smaws_Lib.Smithy_api.Types.boolean_;
       [@ocaml.doc
-        "Specified whether the key is exportable. This data is immutable after the key is imported.\n"]
-  key_algorithm : key_algorithm; [@ocaml.doc "The key algorithm of the key under import.\n"]
+        "Specified whether the key is exportable. This data is immutable after the key is imported."]
+  key_algorithm : key_algorithm; [@ocaml.doc "The key algorithm of the key under import."]
   key_modes_of_use : key_modes_of_use; [@ocaml.doc ""]
   as2805_key_variant : as2805_key_variant;
-      [@ocaml.doc "The cryptographic usage of the key under import.\n"]
+      [@ocaml.doc "The cryptographic usage of the key under import."]
 }
-[@@ocaml.doc "Parameter information for key material import using AS2805 key cryptogram format.\n"]
+[@@ocaml.doc "Parameter information for key material import using AS2805 key cryptogram format."]
 
 type nonrec import_key_material =
   | As2805KeyCryptogram of import_as2805_key_cryptogram
       [@ocaml.doc
-        "Parameter information for key material import using AS2805 key cryptogram format.\n"]
+        "Parameter information for key material import using AS2805 key cryptogram format."]
   | DiffieHellmanTr31KeyBlock of import_diffie_hellman_tr31_key_block
       [@ocaml.doc
         "Key derivation parameter information for key material import using asymmetric ECDH key \
-         exchange method.\n"]
+         exchange method."]
   | KeyCryptogram of import_key_cryptogram
       [@ocaml.doc
         "Parameter information for key material import using asymmetric RSA wrap and unwrap key \
-         exchange method.\n"]
+         exchange method."]
   | Tr34KeyBlock of import_tr34_key_block
       [@ocaml.doc
         "Parameter information for key material import using the asymmetric TR-34 key exchange \
-         method.\n"]
+         method."]
   | Tr31KeyBlock of import_tr31_key_block
       [@ocaml.doc
-        "Parameter information for key material import using symmetric TR-31 key exchange method.\n"]
+        "Parameter information for key material import using symmetric TR-31 key exchange method."]
   | TrustedCertificatePublicKey of trusted_certificate_public_key
-      [@ocaml.doc "Parameter information for trusted public key certificate import.\n"]
+      [@ocaml.doc "Parameter information for trusted public key certificate import."]
   | RootCertificatePublicKey of root_certificate_public_key
-      [@ocaml.doc "Parameter information for root public key certificate import.\n"]
+      [@ocaml.doc "Parameter information for root public key certificate import."]
 [@@ocaml.doc
   "Parameter information for key material import into Amazon Web Services Payment Cryptography \
-   using TR-31 or TR-34 or RSA wrap and unwrap key exchange method.\n"]
+   using TR-31 or TR-34 or RSA wrap and unwrap key exchange method."]
 
 type nonrec mpa_requester_comment = string [@@ocaml.doc ""]
 
@@ -865,32 +832,26 @@ type nonrec import_key_input = {
       [@ocaml.doc
         "The comment from the requester explaining the reason for the import.\n\n\
         \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \   "]
+         may be displayed in plaintext in CloudTrail logs and other output."]
   replication_regions : regions option; [@ocaml.doc ""]
   tags : tags option;
       [@ocaml.doc
         "Assigns one or more tags to the Amazon Web Services Payment Cryptography key. Use this \
          parameter to tag a key when it is imported. To tag an existing Amazon Web Services \
-         Payment Cryptography key, use the \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html}TagResource} \
-         operation.\n\n\
+         Payment Cryptography key, use the {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+         }TagResource} operation.\n\n\
         \ Each tag consists of a tag key and a tag value. Both the tag key and the tag value are \
          required, but the tag value can be an empty (null) string. You can't have more than one \
          tag on an Amazon Web Services Payment Cryptography key with the same tag key. If you \
          specify an existing tag key with a different tag value, Amazon Web Services Payment \
-         Cryptography replaces the current tag value with the specified one.\n\
-        \ \n\
-        \   Don't include personal, confidential or sensitive information in this field. This \
-         field may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \   \n\
-        \      Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or \
-         deny permission to the key.\n\
-        \      \n\
-        \       "]
+         Cryptography replaces the current tag value with the specified one.\n\n\
+        \  Don't include personal, confidential or sensitive information in this field. This field \
+         may be displayed in plaintext in CloudTrail logs and other output.\n\n\
+        \   Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
+         permission to the key."]
   enabled : Smaws_Lib.Smithy_api.Types.boolean_ option;
-      [@ocaml.doc "Specifies whether import key is enabled.\n"]
+      [@ocaml.doc "Specifies whether import key is enabled."]
   key_check_value_algorithm : key_check_value_algorithm option;
       [@ocaml.doc
         "The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key \
@@ -900,25 +861,24 @@ type nonrec import_key_input = {
          For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
          of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
          the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes.\n\
-        \ "]
+         taking the leftmost 3 bytes."]
   key_material : import_key_material;
       [@ocaml.doc
         "The key or public key certificate type to use during key material import, for example \
-         TR-34 or RootCertificatePublicKey.\n"]
+         TR-34 or RootCertificatePublicKey."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_resource_policy_output = {
   policy : resource_policy;
-      [@ocaml.doc "The resource-based policy attached to the key, in JSON format.\n"]
-  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key.\n"]
+      [@ocaml.doc "The resource-based policy attached to the key, in JSON format."]
+  resource_arn : resource_arn; [@ocaml.doc "The [KeyARN] of the key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_resource_policy_input = {
   resource_arn : resource_arn;
-      [@ocaml.doc "The [KeyARN] of the key whose resource-based policy you want to retrieve.\n"]
+      [@ocaml.doc "The [KeyARN] of the key whose resource-based policy you want to retrieve."]
 }
 [@@ocaml.doc ""]
 
@@ -926,43 +886,42 @@ type nonrec get_public_key_certificate_output = {
   key_certificate_chain : certificate_type;
       [@ocaml.doc
         "The root certificate authority (CA) that signed the public key certificate in PEM format \
-         (base64 encoded) of the asymmetric key pair.\n"]
+         (base64 encoded) of the asymmetric key pair."]
   key_certificate : certificate_type;
       [@ocaml.doc
         "The public key component of the asymmetric key pair in a certificate PEM format (base64 \
          encoded). It is signed by the root certificate authority (CA). The certificate is valid \
          for 90 days from the time it is issued. The service returns a cached certificate if one \
          exists with at least 30 days of remaining validity. Otherwise, a new 90-day certificate \
-         is issued.\n"]
+         is issued."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_public_key_certificate_input = {
-  key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "The [KeyARN] of the asymmetric key pair.\n"]
+  key_identifier : key_arn_or_key_alias_type; [@ocaml.doc "The [KeyARN] of the asymmetric key pair."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_parameters_for_import_output = {
   parameters_valid_until_timestamp : timestamp;
-      [@ocaml.doc "The validity period of the import token.\n"]
+      [@ocaml.doc "The validity period of the import token."]
   import_token : import_token_id;
       [@ocaml.doc
         "The import token to initiate key import into Amazon Web Services Payment Cryptography. \
          The import token expires after 30 days. You can use the same import token to import \
-         multiple keys to the same service account.\n"]
+         multiple keys to the same service account."]
   wrapping_key_algorithm : key_algorithm;
       [@ocaml.doc
         "The algorithm of the wrapping key for use within TR-34 WrappedKeyBlock or RSA \
-         WrappedKeyCryptogram.\n"]
+         WrappedKeyCryptogram."]
   wrapping_key_certificate_chain : certificate_type;
       [@ocaml.doc
         "The Amazon Web Services Payment Cryptography root certificate authority (CA) that signed \
-         the wrapping key certificate in PEM format (base64 encoded).\n"]
+         the wrapping key certificate in PEM format (base64 encoded)."]
   wrapping_key_certificate : certificate_type;
       [@ocaml.doc
         "The wrapping key certificate in PEM format (base64 encoded) of the wrapping key for use \
-         within the TR-34 key block. The certificate expires in 30 days.\n"]
+         within the TR-34 key block. The certificate expires in 30 days."]
 }
 [@@ocaml.doc ""]
 
@@ -982,22 +941,20 @@ type nonrec get_parameters_for_import_input = {
          algorithm with at least 7 days of remaining validity, the existing token and wrapping key \
          certificate are returned. Otherwise, a new import token and wrapping key certificate are \
          generated. The default value is [false], which generates a new import token and wrapping \
-         key certificate on every call.\n"]
+         key certificate on every call."]
   wrapping_key_algorithm : key_algorithm;
       [@ocaml.doc
         "The wrapping key algorithm to generate a wrapping key certificate. This certificate wraps \
          the key under import.\n\n\
         \ At this time, [RSA_2048] is the allowed algorithm for TR-34 WrappedKeyBlock import. \
          Additionally, [RSA_2048], [RSA_3072], [RSA_4096] are the allowed algorithms for RSA \
-         WrappedKeyCryptogram import.\n\
-        \ "]
+         WrappedKeyCryptogram import."]
   key_material_type : key_material_type;
       [@ocaml.doc
         "The method to use for key material import. Import token is only required for TR-34 \
          WrappedKeyBlock ([TR34_KEY_BLOCK]) and RSA WrappedKeyCryptogram ([KEY_CRYPTOGRAM]).\n\n\
         \ Import token is not required for TR-31, root public key cerificate or trusted public key \
-         certificate.\n\
-        \ "]
+         certificate."]
 }
 [@@ocaml.doc ""]
 
@@ -1005,24 +962,24 @@ type nonrec export_token_id = string [@@ocaml.doc ""]
 
 type nonrec get_parameters_for_export_output = {
   parameters_valid_until_timestamp : timestamp;
-      [@ocaml.doc "The validity period of the export token.\n"]
+      [@ocaml.doc "The validity period of the export token."]
   export_token : export_token_id;
       [@ocaml.doc
         "The export token to initiate key export from Amazon Web Services Payment Cryptography. \
          The export token expires after 30 days. You can use the same export token to export \
-         multiple keys from the same service account.\n"]
+         multiple keys from the same service account."]
   signing_key_algorithm : key_algorithm;
       [@ocaml.doc
         "The algorithm of the signing key certificate for use in TR-34 key block generation. \
-         [RSA_2048] is the only signing key algorithm allowed.\n"]
+         [RSA_2048] is the only signing key algorithm allowed."]
   signing_key_certificate_chain : certificate_type;
       [@ocaml.doc
         "The root certificate authority (CA) that signed the signing key certificate in PEM format \
-         (base64 encoded).\n"]
+         (base64 encoded)."]
   signing_key_certificate : certificate_type;
       [@ocaml.doc
         "The signing key certificate in PEM format (base64 encoded) of the public key for \
-         signature within the TR-34 key block. The certificate expires after 30 days.\n"]
+         signature within the TR-34 key block. The certificate expires after 30 days."]
 }
 [@@ocaml.doc ""]
 
@@ -1034,17 +991,17 @@ type nonrec get_parameters_for_export_input = {
          algorithm with at least 7 days of remaining validity, the existing token and signing key \
          certificate are returned. Otherwise, a new export token and signing key certificate are \
          generated. The default value is [false], which generates a new export token and signing \
-         key certificate on every call.\n"]
+         key certificate on every call."]
   signing_key_algorithm : key_algorithm;
       [@ocaml.doc
         "The signing key algorithm to generate a signing key certificate. This certificate signs \
          the wrapped key under export within the TR-34 key block. [RSA_2048] is the only signing \
-         key algorithm allowed.\n"]
+         key algorithm allowed."]
   key_material_type : key_material_type;
       [@ocaml.doc
         "The key block format type (for example, TR-34 or TR-31) to use during key material \
          export. Export token is only required for a TR-34 key export, [TR34_KEY_BLOCK]. Export \
-         token is not required for TR-31 key export.\n"]
+         token is not required for TR-31 key export."]
 }
 [@@ocaml.doc ""]
 
@@ -1060,16 +1017,16 @@ type nonrec association_state =
 
 type nonrec mpa_team_association = {
   mpa_status : mpa_status option;
-      [@ocaml.doc "The MPA session status for the association, if applicable.\n"]
-  association_state : association_state; [@ocaml.doc "The state of the MPA team association.\n"]
-  mpa_team_arn : mpa_team_arn; [@ocaml.doc "The ARN of the MPA team.\n"]
-  action : mpa_operation; [@ocaml.doc "The protected operation associated with the MPA team.\n"]
+      [@ocaml.doc "The MPA session status for the association, if applicable."]
+  association_state : association_state; [@ocaml.doc "The state of the MPA team association."]
+  mpa_team_arn : mpa_team_arn; [@ocaml.doc "The ARN of the MPA team."]
+  action : mpa_operation; [@ocaml.doc "The protected operation associated with the MPA team."]
 }
-[@@ocaml.doc "The details of an MPA team association with a protected operation.\n"]
+[@@ocaml.doc "The details of an MPA team association with a protected operation."]
 
 type nonrec get_mpa_team_association_output = {
   mpa_team_association : mpa_team_association;
-      [@ocaml.doc "The details of the MPA team association.\n"]
+      [@ocaml.doc "The details of the MPA team association."]
 }
 [@@ocaml.doc ""]
 
@@ -1077,7 +1034,7 @@ type nonrec get_mpa_team_association_input = {
   action : mpa_operation;
       [@ocaml.doc
         "The protected operation whose MPA team association you want to retrieve. Currently, the \
-         only supported value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE].\n"]
+         only supported value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE]."]
 }
 [@@ocaml.doc ""]
 
@@ -1086,10 +1043,9 @@ type nonrec get_default_key_replication_regions_output = {
       [@ocaml.doc
         "The list of regions where default key replication is currently enabled for the account.\n\n\
         \ New keys created in this account will automatically be replicated to these regions \
-         unless explicitly configured otherwise during key creation.\n\
-        \ "]
+         unless explicitly configured otherwise during key creation."]
 }
-[@@ocaml.doc "Output containing the account's current default key replication configuration.\n"]
+[@@ocaml.doc "Output containing the account's current default key replication configuration."]
 
 type nonrec get_default_key_replication_regions_input = unit [@@ocaml.doc ""]
 
@@ -1099,35 +1055,35 @@ type nonrec get_certificate_signing_request_output = {
   certificate_signing_request : certificate_signing_request_type;
       [@ocaml.doc
         "The certificate signing request generated using the key pair associated with the key \
-         identifier.\n"]
+         identifier."]
 }
 [@@ocaml.doc ""]
 
 type nonrec certificate_subject_type = {
   email_address : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The email address you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The email address you provide to create the certificate signing request."]
   state_or_province : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The state or province you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The state or province you provide to create the certificate signing request."]
   country : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The country you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The country you provide to create the certificate signing request."]
   city : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The city you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The city you provide to create the certificate signing request."]
   organization : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The organization you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The organization you provide to create the certificate signing request."]
   organization_unit : Smaws_Lib.Smithy_api.Types.string_ option;
-      [@ocaml.doc "The organization unit you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The organization unit you provide to create the certificate signing request."]
   common_name : Smaws_Lib.Smithy_api.Types.string_;
-      [@ocaml.doc "The name you provide to create the certificate signing request.\n"]
+      [@ocaml.doc "The name you provide to create the certificate signing request."]
 }
-[@@ocaml.doc "The metadata used to create the certificate signing request.\n"]
+[@@ocaml.doc "The metadata used to create the certificate signing request."]
 
 type nonrec get_certificate_signing_request_input = {
   certificate_subject : certificate_subject_type;
-      [@ocaml.doc "The metadata used to create the CSR.\n"]
+      [@ocaml.doc "The metadata used to create the CSR."]
   signing_algorithm : signing_algorithm_type;
-      [@ocaml.doc "The cryptographic algorithm used to sign your CSR.\n"]
+      [@ocaml.doc "The cryptographic algorithm used to sign your CSR."]
   key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "Asymmetric key used for generating the certificate signing request\n"]
+      [@ocaml.doc "Asymmetric key used for generating the certificate signing request"]
 }
 [@@ocaml.doc ""]
 
@@ -1135,7 +1091,7 @@ type nonrec export_key_output = {
   wrapped_key : wrapped_key option;
       [@ocaml.doc
         "The key material under export as a TR-34 WrappedKeyBlock or a TR-31 WrappedKeyBlock. or a \
-         RSA WrappedKeyCryptogram.\n"]
+         RSA WrappedKeyCryptogram."]
 }
 [@@ocaml.doc ""]
 
@@ -1156,18 +1112,17 @@ type nonrec optional_blocks = (optional_block_id * optional_block_value) list [@
 type nonrec key_block_headers = {
   optional_blocks : optional_blocks option;
       [@ocaml.doc
-        "Parameter used to indicate the type of optional data in key block headers. Refer to \
-         {{:https://webstore.ansi.org/standards/ascx9/ansix91432022}ANSI X9.143-2022} for \
+        "Parameter used to indicate the type of optional data in key block headers. Refer to {{: \
+         https://webstore.ansi.org/standards/ascx9/ansix91432022 }ANSI X9.143-2022} for \
          information on allowed data type for optional blocks.\n\n\
         \ Optional block character limit is 112 characters. For each optional block, 2 characters \
          are reserved for optional block ID and 2 characters reserved for optional block length. \
          More than one optional blocks can be included as long as the combined length does not \
-         increase 112 characters.\n\
-        \ "]
+         increase 112 characters."]
   key_version : key_version option;
       [@ocaml.doc
         "Parameter used to indicate the version of the key carried in the key block or indicate \
-         the value carried in the key block is a component of a key.\n"]
+         the value carried in the key block is a component of a key."]
   key_exportability : key_exportability option;
       [@ocaml.doc
         "Specifies subsequent exportability of the key within the key block after it is received \
@@ -1177,138 +1132,138 @@ type nonrec key_block_headers = {
          KEK using TR-31 or TR-34 key block export only. When set to [NON_EXPORTABLE], the key \
          cannot be subsequently exported by the receiver. When set to [SENSITIVE], the key can be \
          exported by the receiver under a KEK using TR-31, TR-34, RSA wrap and unwrap cryptogram \
-         or using a symmetric cryptogram key export method. For further information refer to \
-         {{:https://webstore.ansi.org/standards/ascx9/ansix91432022}ANSI X9.143-2022}.\n\
-        \ "]
+         or using a symmetric cryptogram key export method. For further information refer to {{: \
+         https://webstore.ansi.org/standards/ascx9/ansix91432022 }ANSI X9.143-2022}."]
   key_modes_of_use : key_modes_of_use option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "Optional metadata for export associated with the key material. This data is signed but \
-   transmitted in clear text.\n"]
+   transmitted in clear text."]
 
 type nonrec export_tr31_key_block = {
   key_block_headers : key_block_headers option;
       [@ocaml.doc
         "Optional metadata for export associated with the key material. This data is signed but \
-         transmitted in clear text.\n"]
+         transmitted in clear text."]
   wrapping_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [KeyARN] of the the wrapping key. This key encrypts or wraps the key under export for \
-         TR-31 key block generation.\n"]
+         TR-31 key block generation."]
 }
 [@@ocaml.doc
-  "Parameter information for key material export using symmetric TR-31 key exchange method.\n"]
+  "Parameter information for key material export using symmetric TR-31 key exchange method."]
 
 type nonrec export_tr34_key_block = {
   key_block_headers : key_block_headers option;
       [@ocaml.doc
         "Optional metadata for export associated with the key material. This data is signed but \
-         transmitted in clear text.\n"]
+         transmitted in clear text."]
   random_nonce : even_hex_length_between16_and32 option;
       [@ocaml.doc
         "A random number value that is unique to the TR-34 key block generated using 2 pass. The \
          operation will fail, if a random nonce value is not provided for a TR-34 key block \
-         generated using 2 pass.\n"]
+         generated using 2 pass."]
   key_block_format : tr34_key_block_format;
       [@ocaml.doc
         "The format of key block that Amazon Web Services Payment Cryptography will use during key \
-         export.\n"]
+         export."]
   signing_key_certificate : certificate_type option;
-      [@ocaml.doc "The certificate used to sign the TR-34 key block.\n"]
+      [@ocaml.doc "The certificate used to sign the TR-34 key block."]
   signing_key_identifier : key_arn_or_key_alias_type option;
-      [@ocaml.doc "Key Identifier used for signing the export key\n"]
+      [@ocaml.doc "Key Identifier used for signing the export key"]
   export_token : export_token_id option;
       [@ocaml.doc
         "The export token to initiate key export from Amazon Web Services Payment Cryptography. It \
          also contains the signing key certificate that will sign the wrapped key during TR-34 key \
-         block generation. Call \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html}GetParametersForExport} \
-         to receive an export token. It expires after 30 days. You can use the same export token \
-         to export multiple keys from the same service account.\n"]
+         block generation. Call {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_GetParametersForExport.html \
+         }GetParametersForExport} to receive an export token. It expires after 30 days. You can \
+         use the same export token to export multiple keys from the same service account."]
   wrapping_key_certificate : certificate_type;
       [@ocaml.doc
         "The [KeyARN] of the wrapping key certificate. Amazon Web Services Payment Cryptography \
-         uses this certificate to wrap the key under export.\n"]
+         uses this certificate to wrap the key under export."]
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [KeyARN] of the certificate chain that signs the wrapping key certificate during \
-         TR-34 key export.\n"]
+         TR-34 key export."]
 }
 [@@ocaml.doc
-  "Parameter information for key material export using the asymmetric TR-34 key exchange method.\n"]
+  "Parameter information for key material export using the asymmetric TR-34 key exchange method."]
 
 type nonrec export_key_cryptogram = {
   wrapping_spec : wrapping_key_spec option;
-      [@ocaml.doc "The wrapping spec for the key under export.\n"]
+      [@ocaml.doc "The wrapping spec for the key under export."]
   wrapping_key_certificate : certificate_type;
       [@ocaml.doc
         "The wrapping key certificate in PEM format (base64 encoded). Amazon Web Services Payment \
-         Cryptography uses this certificate to wrap the key under export.\n"]
+         Cryptography uses this certificate to wrap the key under export."]
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [KeyARN] of the certificate chain that signs the wrapping key certificate during RSA \
-         wrap and unwrap key export.\n"]
+         wrap and unwrap key export."]
 }
 [@@ocaml.doc
   "Parameter information for key material export using asymmetric RSA wrap and unwrap key exchange \
-   method.\n"]
+   method."]
 
 type nonrec export_diffie_hellman_tr31_key_block = {
   key_block_headers : key_block_headers option; [@ocaml.doc ""]
   derivation_data : diffie_hellman_derivation_data;
-      [@ocaml.doc "The shared information used when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The shared information used when deriving a key using ECDH."]
   key_derivation_hash_algorithm : key_derivation_hash_algorithm;
-      [@ocaml.doc "The hash type to use when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The hash type to use when deriving a key using ECDH."]
   key_derivation_function : key_derivation_function;
-      [@ocaml.doc "The key derivation function to use when deriving a key using ECDH.\n"]
+      [@ocaml.doc "The key derivation function to use when deriving a key using ECDH."]
   derive_key_algorithm : symmetric_key_algorithm;
-      [@ocaml.doc "The key algorithm of the shared derived ECDH key.\n"]
+      [@ocaml.doc "The key algorithm of the shared derived ECDH key."]
   public_key_certificate : certificate_type;
       [@ocaml.doc
         "The public key certificate of the client's receiving ECC key pair, in PEM format (base64 \
-         encoded), to use for ECDH key derivation.\n"]
+         encoded), to use for ECDH key derivation."]
   certificate_authority_public_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
-        "The [keyARN] of the CA that signed the [PublicKeyCertificate] for the client's receiving \
-         ECC key pair.\n"]
+        "The [keyARN] of the CA that signed the \
+         {!type-export_diffie_hellman_tr31_key_block.public_key_certificate} for the client's \
+         receiving ECC key pair."]
   private_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The [keyARN] of the asymmetric ECC key created within Amazon Web Services Payment \
-         Cryptography.\n"]
+         Cryptography."]
 }
 [@@ocaml.doc
   "Key derivation parameter information for key material export using asymmetric ECDH key exchange \
-   method.\n"]
+   method."]
 
 type nonrec export_as2805_key_cryptogram = {
   as2805_key_variant : as2805_key_variant;
-      [@ocaml.doc "The cryptographic usage of the key under export.\n"]
+      [@ocaml.doc "The cryptographic usage of the key under export."]
   wrapping_key_identifier : key_arn_or_key_alias_type; [@ocaml.doc ""]
 }
-[@@ocaml.doc "Parameter information for key material export using AS2805 key cryptogram format.\n"]
+[@@ocaml.doc "Parameter information for key material export using AS2805 key cryptogram format."]
 
 type nonrec export_key_material =
   | As2805KeyCryptogram of export_as2805_key_cryptogram
       [@ocaml.doc
-        "Parameter information for key material export using AS2805 key cryptogram format.\n"]
+        "Parameter information for key material export using AS2805 key cryptogram format."]
   | DiffieHellmanTr31KeyBlock of export_diffie_hellman_tr31_key_block
       [@ocaml.doc
         "Key derivation parameter information for key material export using asymmetric ECDH key \
-         exchange method.\n"]
+         exchange method."]
   | KeyCryptogram of export_key_cryptogram
       [@ocaml.doc
         "Parameter information for key material export using asymmetric RSA wrap and unwrap key \
-         exchange method\n"]
+         exchange method"]
   | Tr34KeyBlock of export_tr34_key_block
       [@ocaml.doc
         "Parameter information for key material export using the asymmetric TR-34 key exchange \
-         method.\n"]
+         method."]
   | Tr31KeyBlock of export_tr31_key_block
       [@ocaml.doc
-        "Parameter information for key material export using symmetric TR-31 key exchange method.\n"]
+        "Parameter information for key material export using symmetric TR-31 key exchange method."]
 [@@ocaml.doc
   "Parameter information for key material export from Amazon Web Services Payment Cryptography \
-   using TR-31 or TR-34 or RSA wrap and unwrap key exchange method.\n"]
+   using TR-31 or TR-34 or RSA wrap and unwrap key exchange method."]
 
 type nonrec hex_length20_or24 = string [@@ocaml.doc ""]
 
@@ -1317,10 +1272,9 @@ type nonrec export_dukpt_initial_key = {
       [@ocaml.doc
         "The KSN for IPEK generation using DUKPT. \n\n\
         \ KSN must be padded before sending to Amazon Web Services Payment Cryptography. KSN hex \
-         length should be 20 for a TDES_2KEY key or 24 for an AES key.\n\
-        \ "]
+         length should be 20 for a TDES_2KEY key or 24 for an AES key."]
 }
-[@@ocaml.doc "Parameter information for IPEK generation during export.\n"]
+[@@ocaml.doc "Parameter information for IPEK generation during export."]
 
 type nonrec export_attributes = {
   key_check_value_algorithm : key_check_value_algorithm option;
@@ -1333,22 +1287,21 @@ type nonrec export_attributes = {
          For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
          of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
          the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes.\n\
-        \ "]
+         taking the leftmost 3 bytes."]
   export_dukpt_initial_key : export_dukpt_initial_key option;
-      [@ocaml.doc "Parameter information for IPEK export.\n"]
+      [@ocaml.doc "Parameter information for IPEK export."]
 }
-[@@ocaml.doc "The attributes for IPEK generation during export.\n"]
+[@@ocaml.doc "The attributes for IPEK generation during export."]
 
 type nonrec export_key_input = {
   export_attributes : export_attributes option;
-      [@ocaml.doc "The attributes for IPEK generation during export.\n"]
+      [@ocaml.doc "The attributes for IPEK generation during export."]
   export_key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
-        "The [KeyARN] of the key under export from Amazon Web Services Payment Cryptography.\n"]
+        "The [KeyARN] of the key under export from Amazon Web Services Payment Cryptography."]
   key_material : export_key_material;
       [@ocaml.doc
-        "The key block format type, for example, TR-34 or TR-31, to use during key material export.\n"]
+        "The key block format type, for example, TR-34 or TR-31, to use during key material export."]
 }
 [@@ocaml.doc ""]
 
@@ -1358,27 +1311,25 @@ type nonrec enable_default_key_replication_regions_output = {
         "The complete list of regions where default key replication is now enabled for the \
          account.\n\n\
         \ This includes both previously enabled regions and the newly added regions from this \
-         operation.\n\
-        \ "]
+         operation."]
 }
-[@@ocaml.doc "Output from enabling default key replication regions for the account.\n"]
+[@@ocaml.doc "Output from enabling default key replication regions for the account."]
 
 type nonrec enable_default_key_replication_regions_input = {
   replication_regions : regions;
       [@ocaml.doc
         "The list of Amazon Web Services Regions to enable as default replication regions for the \
-         Amazon Web Services account for \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-         key replication}.\n\n\
+         Amazon Web Services account for {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+         }Multi-Region key replication}.\n\n\
         \ New keys created in this account will automatically be replicated to these regions \
-         unless explicitly overridden during key creation.\n\
-        \ "]
+         unless explicitly overridden during key creation."]
 }
-[@@ocaml.doc "Input parameters for enabling default key replication regions for the account.\n"]
+[@@ocaml.doc "Input parameters for enabling default key replication regions for the account."]
 
 type nonrec disassociate_mpa_team_output = {
   mpa_team_association : mpa_team_association;
-      [@ocaml.doc "The details of the MPA team association.\n"]
+      [@ocaml.doc "The details of the MPA team association."]
 }
 [@@ocaml.doc ""]
 
@@ -1387,13 +1338,11 @@ type nonrec disassociate_mpa_team_input = {
       [@ocaml.doc
         "The comment from the requester explaining the reason for the disassociation.\n\n\
         \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \   "]
+         may be displayed in plaintext in CloudTrail logs and other output."]
   action : mpa_operation;
       [@ocaml.doc
         "The protected operation to disassociate from the MPA team. Currently, the only supported \
-         value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE].\n"]
+         value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE]."]
 }
 [@@ocaml.doc ""]
 
@@ -1403,10 +1352,9 @@ type nonrec disable_default_key_replication_regions_output = {
         "The remaining list of regions where default key replication is still enabled for the \
          account.\n\n\
         \ This reflects the account's default replication configuration after removing the \
-         specified regions.\n\
-        \ "]
+         specified regions."]
 }
-[@@ocaml.doc "Output from disabling default key replication regions for the account.\n"]
+[@@ocaml.doc "Output from disabling default key replication regions for the account."]
 
 type nonrec disable_default_key_replication_regions_input = {
   replication_regions : regions;
@@ -1414,22 +1362,21 @@ type nonrec disable_default_key_replication_regions_input = {
         "The list of Amazon Web Services Regions to remove from the account's default replication \
          regions.\n\n\
         \ New keys created after this operation will not automatically be replicated to these \
-         regions, though existing keys with replication to these regions will be unaffected.\n\
-        \ "]
+         regions, though existing keys with replication to these regions will be unaffected."]
 }
-[@@ocaml.doc "Input parameters for disabling default key replication regions for the account.\n"]
+[@@ocaml.doc "Input parameters for disabling default key replication regions for the account."]
 
 type nonrec delete_resource_policy_output = unit [@@ocaml.doc ""]
 
 type nonrec delete_resource_policy_input = {
   resource_arn : resource_arn;
-      [@ocaml.doc "The [KeyARN] of the key whose resource-based policy you want to delete.\n"]
+      [@ocaml.doc "The [KeyARN] of the key whose resource-based policy you want to delete."]
 }
 [@@ocaml.doc ""]
 
 type nonrec associate_mpa_team_output = {
   mpa_team_association : mpa_team_association;
-      [@ocaml.doc "The details of the MPA team association.\n"]
+      [@ocaml.doc "The details of the MPA team association."]
 }
 [@@ocaml.doc ""]
 
@@ -1438,15 +1385,13 @@ type nonrec associate_mpa_team_input = {
       [@ocaml.doc
         "The comment from the requester explaining the reason for the association.\n\n\
         \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \   "]
+         may be displayed in plaintext in CloudTrail logs and other output."]
   mpa_team_arn : mpa_team_arn;
-      [@ocaml.doc "The ARN of the MPA team to associate with the protected operation.\n"]
+      [@ocaml.doc "The ARN of the MPA team to associate with the protected operation."]
   action : mpa_operation;
       [@ocaml.doc
         "The protected operation to associate with the MPA team. Currently, the only supported \
-         value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE].\n"]
+         value is [IMPORT_ROOT_PUBLIC_KEY_CERTIFICATE]."]
 }
 [@@ocaml.doc ""]
 
@@ -1459,29 +1404,28 @@ type nonrec key_summary = {
         \ Multi-Region replication keys allow the same key material to be used across multiple \
          Amazon Web Services Regions. This field specifies whether the key is a Primary Region key \
          (PRK) (which can be replicated to other Amazon Web Services Regions) or a Replica Region \
-         key (RRK) (which is a copy of a PRK in another Region). For more information, see \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html}Multi-Region \
-         key replication}.\n\
-        \ "]
+         key (RRK) (which is a copy of a PRK in another Region). For more information, see {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-multi-region-replication.html \
+         }Multi-Region key replication}."]
   enabled : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is enabled. \n"]
+      [@ocaml.doc "Specifies whether the key is enabled."]
   exportable : Smaws_Lib.Smithy_api.Types.boolean_;
       [@ocaml.doc
-        "Specifies whether the key is exportable. This data is immutable after the key is created.\n"]
+        "Specifies whether the key is exportable. This data is immutable after the key is created."]
   key_check_value : key_check_value;
       [@ocaml.doc
         "The key check value (KCV) is used to check if all parties holding a given key have the \
-         same key or to detect that a key has changed.\n"]
+         same key or to detect that a key has changed."]
   key_attributes : key_attributes;
       [@ocaml.doc
         "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the key is created.\n"]
+         with the key. This data is immutable after the key is created."]
   key_state : key_state;
       [@ocaml.doc
-        "The state of an Amazon Web Services Payment Cryptography that is being created or deleted.\n"]
-  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key.\n"]
+        "The state of an Amazon Web Services Payment Cryptography that is being created or deleted."]
+  key_arn : key_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the key."]
 }
-[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key.\n"]
+[@@ocaml.doc "Metadata about an Amazon Web Services Payment Cryptography key."]
 
 type nonrec key_summary_list = key_summary list [@@ocaml.doc ""]
 
@@ -1489,11 +1433,11 @@ type nonrec list_keys_output = {
   next_token : next_token option;
       [@ocaml.doc
         "The token for the next set of results, or an empty or null value if there are no more \
-         results.\n"]
+         results."]
   keys : key_summary_list;
       [@ocaml.doc
         "The list of keys created within the caller's Amazon Web Services account and Amazon Web \
-         Services Region.\n"]
+         Services Region."]
 }
 [@@ocaml.doc ""]
 
@@ -1504,13 +1448,13 @@ type nonrec list_keys_input = {
          present, Amazon Web Services Payment Cryptography does not return more than the specified \
          number of items, but it might return fewer.\n\n\
         \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
-         If you do not include a value, it defaults to 50.\n\
-        \ "]
+         If you do not include a value, it defaults to 50."]
   next_token : next_token option;
       [@ocaml.doc
         "Use this parameter in a subsequent request after you receive a response with truncated \
-         results. Set it to the value of [NextToken] from the truncated response you just received.\n"]
-  key_state : key_state option; [@ocaml.doc "The key state of the keys you want to list.\n"]
+         results. Set it to the value of {!type-list_keys_input.next_token} from the truncated \
+         response you just received."]
+  key_state : key_state option; [@ocaml.doc "The key state of the keys you want to list."]
 }
 [@@ocaml.doc ""]
 
@@ -1520,9 +1464,9 @@ type nonrec list_aliases_output = {
   next_token : next_token option;
       [@ocaml.doc
         "The token for the next set of results, or an empty or null value if there are no more \
-         results.\n"]
+         results."]
   aliases : aliases;
-      [@ocaml.doc "The list of aliases. Each alias describes the [KeyArn] contained within.\n"]
+      [@ocaml.doc "The list of aliases. Each alias describes the {!type-key_arn} contained within."]
 }
 [@@ocaml.doc ""]
 
@@ -1533,13 +1477,13 @@ type nonrec list_aliases_input = {
          present, Amazon Web Services Payment Cryptography does not return more than the specified \
          number of items, but it might return fewer.\n\n\
         \ This value is optional. If you include a value, it must be between 1 and 100, inclusive. \
-         If you do not include a value, it defaults to 50.\n\
-        \ "]
+         If you do not include a value, it defaults to 50."]
   next_token : next_token option;
       [@ocaml.doc
         "Use this parameter in a subsequent request after you receive a response with truncated \
-         results. Set it to the value of [NextToken] from the truncated response you just received.\n"]
-  key_arn : key_arn option; [@ocaml.doc "The [keyARN] for which you want to list all aliases.\n"]
+         results. Set it to the value of {!type-list_aliases_input.next_token} from the truncated \
+         response you just received."]
+  key_arn : key_arn option; [@ocaml.doc "The [keyARN] for which you want to list all aliases."]
 }
 [@@ocaml.doc ""]
 
@@ -1549,37 +1493,37 @@ type nonrec get_key_output = {
   key : key;
       [@ocaml.doc
         "Contains the key metadata, including both immutable and mutable attributes for the key, \
-         but does not include actual cryptographic key material.\n"]
+         but does not include actual cryptographic key material."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_key_input = {
   key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "The [KeyARN] of the Amazon Web Services Payment Cryptography key.\n"]
+      [@ocaml.doc "The [KeyARN] of the Amazon Web Services Payment Cryptography key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_alias_output = {
-  alias : alias; [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key.\n"]
+  alias : alias; [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_alias_input = {
   alias_name : alias_name;
-      [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key.\n"]
+      [@ocaml.doc "The alias of the Amazon Web Services Payment Cryptography key."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_key_output = {
-  key : key; [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion.\n"]
+  key : key; [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_key_input = {
   delete_key_in_days : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc "The waiting period for key deletion. The default value is seven days.\n"]
+      [@ocaml.doc "The waiting period for key deletion. The default value is seven days."]
   key_identifier : key_arn_or_key_alias_type;
-      [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion.\n"]
+      [@ocaml.doc "The [KeyARN] of the key that is scheduled for deletion."]
 }
 [@@ocaml.doc ""]
 
@@ -1589,12 +1533,12 @@ type nonrec delete_alias_input = {
   alias_name : alias_name;
       [@ocaml.doc
         "A friendly name that you can use to refer Amazon Web Services Payment Cryptography key. \
-         This value must begin with [alias/] followed by a name, such as [alias/ExampleAlias].\n"]
+         This value must begin with [alias/] followed by a name, such as [alias/ExampleAlias]."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_key_output = {
-  key : key; [@ocaml.doc "The key material that contains all the key attributes.\n"]
+  key : key; [@ocaml.doc "The key material that contains all the key attributes."]
 }
 [@@ocaml.doc ""]
 
@@ -1604,33 +1548,28 @@ type nonrec create_key_input = {
       [@ocaml.doc
         "The intended cryptographic usage of keys derived from the ECC key pair to be created.\n\n\
         \ After creating an ECC key pair, you cannot change the intended cryptographic usage of \
-         keys derived from it using ECDH.\n\
-        \ "]
+         keys derived from it using ECDH."]
   tags : tags option;
       [@ocaml.doc
         "Assigns one or more tags to the Amazon Web Services Payment Cryptography key. Use this \
          parameter to tag a key when it is created. To tag an existing Amazon Web Services Payment \
-         Cryptography key, use the \
-         {{:https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html}TagResource} \
-         operation.\n\n\
+         Cryptography key, use the {{: \
+         https://docs.aws.amazon.com/payment-cryptography/latest/APIReference/API_TagResource.html \
+         }TagResource} operation.\n\n\
         \ Each tag consists of a tag key and a tag value. Both the tag key and the tag value are \
          required, but the tag value can be an empty (null) string. You can't have more than one \
-         tag on an Amazon Web Services Payment Cryptography key with the same tag key. \n\
-        \ \n\
-        \   Don't include personal, confidential or sensitive information in this field. This \
-         field may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \   \n\
-        \      Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or \
-         deny permission to the key.\n\
-        \      \n\
-        \       "]
+         tag on an Amazon Web Services Payment Cryptography key with the same tag key. \n\n\
+        \  Don't include personal, confidential or sensitive information in this field. This field \
+         may be displayed in plaintext in CloudTrail logs and other output.\n\n\
+        \   Tagging or untagging an Amazon Web Services Payment Cryptography key can allow or deny \
+         permission to the key."]
   enabled : Smaws_Lib.Smithy_api.Types.boolean_ option;
       [@ocaml.doc
         "Specifies whether to enable the key. If the key is enabled, it is activated for use \
          within the service. If the key is not enabled, then it is created but not activated. The \
-         default value is enabled.\n"]
+         default value is enabled."]
   exportable : Smaws_Lib.Smithy_api.Types.boolean_;
-      [@ocaml.doc "Specifies whether the key is exportable from the service.\n"]
+      [@ocaml.doc "Specifies whether the key is exportable from the service."]
   key_check_value_algorithm : key_check_value_algorithm option;
       [@ocaml.doc
         "The algorithm that Amazon Web Services Payment Cryptography uses to calculate the key \
@@ -1640,29 +1579,26 @@ type nonrec create_key_input = {
          For AES keys, the KCV is computed using a CMAC algorithm where the input data is 16 bytes \
          of zero and retaining the 3 highest order bytes of the encrypted result. For HMAC keys, \
          the KCV is computed using the hash selected at key creation on a zero-length message, \
-         taking the leftmost 3 bytes.\n\
-        \ "]
+         taking the leftmost 3 bytes."]
   key_attributes : key_attributes;
       [@ocaml.doc
         "The role of the key, the algorithm it supports, and the cryptographic operations allowed \
-         with the key. This data is immutable after the key is created.\n"]
+         with the key. This data is immutable after the key is created."]
 }
 [@@ocaml.doc ""]
 
-type nonrec create_alias_output = { alias : alias [@ocaml.doc "The alias for the key.\n"] }
+type nonrec create_alias_output = { alias : alias [@ocaml.doc "The alias for the key."] }
 [@@ocaml.doc ""]
 
 type nonrec create_alias_input = {
-  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key to associate with the alias.\n"]
+  key_arn : key_arn option; [@ocaml.doc "The [KeyARN] of the key to associate with the alias."]
   alias_name : alias_name;
       [@ocaml.doc
         "A friendly name that you can use to refer to a key. An alias must begin with [alias/] \
          followed by a name, for example [alias/ExampleAlias]. It can contain only alphanumeric \
          characters, forward slashes (/), underscores (_), and dashes (-).\n\n\
         \  Don't include personal, confidential or sensitive information in this field. This field \
-         may be displayed in plaintext in CloudTrail logs and other output.\n\
-        \  \n\
-        \   "]
+         may be displayed in plaintext in CloudTrail logs and other output."]
 }
 [@@ocaml.doc ""]
 
@@ -1672,10 +1608,9 @@ type nonrec add_key_replication_regions_output = {
   key : key;
       [@ocaml.doc
         "The updated key metadata after adding the replication regions.\n\n\
-        \ This includes the current state of the key and its replication configuration.\n\
-        \ "]
+        \ This includes the current state of the key and its replication configuration."]
 }
-[@@ocaml.doc "Output from adding replication regions to a key.\n"]
+[@@ocaml.doc "Output from adding replication regions to a key."]
 
 type nonrec add_key_replication_regions_input = {
   replication_regions : regions;
@@ -1683,12 +1618,10 @@ type nonrec add_key_replication_regions_input = {
         "The list of Amazon Web Services Regions to add to the key's replication configuration.\n\n\
         \ Each region must be a valid Amazon Web Services Region where Amazon Web Services Payment \
          Cryptography is available. The key will be replicated to these regions, allowing \
-         cryptographic operations to be performed closer to your applications.\n\
-        \ "]
+         cryptographic operations to be performed closer to your applications."]
   key_identifier : key_arn_or_key_alias_type;
       [@ocaml.doc
         "The key identifier (ARN or alias) of the key for which to add replication regions.\n\n\
-        \ This key must exist and be in a valid state for replication operations.\n\
-        \ "]
+        \ This key must exist and be in a valid state for replication operations."]
 }
-[@@ocaml.doc "Input parameters for adding replication regions to a specific key.\n"]
+[@@ocaml.doc "Input parameters for adding replication regions to a specific key."]

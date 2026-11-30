@@ -37,7 +37,7 @@ module CreateDashboard : sig
 end
 [@@ocaml.doc
   "Creates a new dashboard that can contain multiple widgets displaying cost and usage data. You \
-   can add custom widgets or use predefined widgets, arranging them in your preferred layout.\n"]
+   can add custom widgets or use predefined widgets, arranging them in your preferred layout."]
 
 module CreateScheduledReport : sig
   val error_to_string :
@@ -80,7 +80,7 @@ end
 [@@ocaml.doc
   "Creates a new scheduled report for a dashboard. A scheduled report automatically generates and \
    delivers dashboard snapshots on a recurring schedule. Reports are delivered within 15 minutes \
-   of the scheduled delivery time.\n"]
+   of the scheduled delivery time."]
 
 module DeleteDashboard : sig
   val error_to_string :
@@ -114,7 +114,7 @@ module DeleteDashboard : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a specified dashboard. This action cannot be undone.\n"]
+[@@ocaml.doc "Deletes a specified dashboard. This action cannot be undone."]
 
 module DeleteScheduledReport : sig
   val error_to_string :
@@ -151,7 +151,7 @@ module DeleteScheduledReport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a specified scheduled report. This is an irreversible operation.\n"]
+[@@ocaml.doc "Deletes a specified scheduled report. This is an irreversible operation."]
 
 module ExecuteScheduledReport : sig
   val error_to_string :
@@ -194,11 +194,10 @@ end
 [@@ocaml.doc
   "Triggers an immediate execution of a scheduled report, outside of its regular schedule. The \
    scheduled report must be in [ENABLED] state. Calling this operation on a [DISABLED] scheduled \
-   report returns a [ValidationException].\n\n\
-  \  If a [clientToken] is provided, the service uses it for idempotency. Requests with the same \
-   client token will not trigger a new execution within the same minute.\n\
-  \  \n\
-  \   "]
+   report returns a {!Types.type-validation_exception}.\n\n\
+  \  If a {!Types.type-execute_scheduled_report_request.client_token} is provided, the service \
+   uses it for idempotency. Requests with the same client token will not trigger a new execution \
+   within the same minute."]
 
 module GetDashboard : sig
   val error_to_string :
@@ -237,7 +236,7 @@ module GetDashboard : sig
 end
 [@@ocaml.doc
   "Retrieves the configuration and metadata of a specified dashboard, including its widgets and \
-   layout settings.\n"]
+   layout settings."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -276,7 +275,7 @@ module GetResourcePolicy : sig
 end
 [@@ocaml.doc
   "Retrieves the resource-based policy attached to a dashboard, showing sharing configurations and \
-   permissions.\n"]
+   permissions."]
 
 module GetScheduledReport : sig
   val error_to_string :
@@ -313,7 +312,7 @@ module GetScheduledReport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the configuration and metadata of a specified scheduled report.\n"]
+[@@ocaml.doc "Retrieves the configuration and metadata of a specified scheduled report."]
 
 module ListDashboards : sig
   val error_to_string :
@@ -347,7 +346,7 @@ module ListDashboards : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all dashboards in your account.\n"]
+[@@ocaml.doc "Returns a list of all dashboards in your account."]
 
 module ListScheduledReports : sig
   val error_to_string :
@@ -381,7 +380,7 @@ module ListScheduledReports : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of scheduled reports in your account.\n"]
+[@@ocaml.doc "Returns a list of scheduled reports in your account."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -415,7 +414,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all tags associated with a specified dashboard resource.\n"]
+[@@ocaml.doc "Returns a list of all tags associated with a specified dashboard resource."]
 
 module TagResource : sig
   val error_to_string :
@@ -449,7 +448,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds or updates tags for a specified dashboard resource.\n"]
+[@@ocaml.doc "Adds or updates tags for a specified dashboard resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -483,7 +482,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes specified tags from a dashboard resource.\n"]
+[@@ocaml.doc "Removes specified tags from a dashboard resource."]
 
 module UpdateDashboard : sig
   val error_to_string :
@@ -522,7 +521,7 @@ module UpdateDashboard : sig
 end
 [@@ocaml.doc
   "Updates an existing dashboard's properties, including its name, description, and widget \
-   configurations.\n"]
+   configurations."]
 
 module UpdateScheduledReport : sig
   val error_to_string :
@@ -565,4 +564,4 @@ end
 [@@ocaml.doc
   "Updates an existing scheduled report's properties, including its name, description, schedule \
    configuration, and widget settings. Only the parameters included in the request are updated; \
-   all other properties remain unchanged.\n"]
+   all other properties remain unchanged."]

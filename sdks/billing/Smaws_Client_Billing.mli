@@ -1,4 +1,9 @@
-(** Billing client library built on EIO. *)
+[@@@ocaml.text
+"You can use the Billing API to programatically list the billing views available to you for a \
+ given time period. A billing view represents a set of billing data. \n\n\
+\ The Billing API provides the following endpoint:\n\n\
+\  [https://billing.us-east-1.api.aws]\n\n\
+ Billing client library built on EIO."]
 
 open Types
 
@@ -235,8 +240,8 @@ module AssociateSourceViews : sig
     result
 end
 [@@ocaml.doc
-  " Associates one or more source billing views with an existing billing view. This allows \
-   creating aggregate billing views that combine data from multiple sources. \n"]
+  "Associates one or more source billing views with an existing billing view. This allows creating \
+   aggregate billing views that combine data from multiple sources."]
 
 module CreateBillingView : sig
   val error_to_string :
@@ -282,7 +287,7 @@ module CreateBillingView : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Creates a billing view with the specified billing view attributes. \n"]
+[@@ocaml.doc "Creates a billing view with the specified billing view attributes."]
 
 module DeleteBillingView : sig
   val error_to_string :
@@ -319,7 +324,7 @@ module DeleteBillingView : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified billing view.\n"]
+[@@ocaml.doc "Deletes the specified billing view."]
 
 module DisassociateSourceViews : sig
   val error_to_string :
@@ -363,8 +368,8 @@ module DisassociateSourceViews : sig
     result
 end
 [@@ocaml.doc
-  " Removes the association between one or more source billing views and an existing billing view. \
-   This allows modifying the composition of aggregate billing views. \n"]
+  "Removes the association between one or more source billing views and an existing billing view. \
+   This allows modifying the composition of aggregate billing views."]
 
 module GetBillingView : sig
   val error_to_string :
@@ -401,7 +406,7 @@ module GetBillingView : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the metadata associated to the specified billing view ARN. \n"]
+[@@ocaml.doc "Returns the metadata associated to the specified billing view ARN."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -439,7 +444,7 @@ module GetResourcePolicy : sig
     result
 end
 [@@ocaml.doc
-  "Returns the resource-based policy document attached to the resource in [JSON] format. \n"]
+  "Returns the resource-based policy document attached to the resource in [JSON] format."]
 
 module ListBillingViews : sig
   val error_to_string :
@@ -478,8 +483,7 @@ end
   \ Every Amazon Web Services account has a unique [PRIMARY] billing view that represents the \
    billing data available by default. Accounts that use Billing Conductor also have \
    [BILLING_GROUP] billing views representing pro forma costs associated with each created billing \
-   group.\n\
-  \ "]
+   group."]
 
 module ListSourceViewsForBillingView : sig
   val error_to_string :
@@ -518,7 +522,7 @@ module ListSourceViewsForBillingView : sig
 end
 [@@ocaml.doc
   "Lists the source views (managed Amazon Web Services billing views) associated with the billing \
-   view. \n"]
+   view."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -555,7 +559,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists tags associated with the billing view resource. \n"]
+[@@ocaml.doc "Lists tags associated with the billing view resource."]
 
 module TagResource : sig
   val error_to_string :
@@ -592,7 +596,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " An API operation for adding one or more tags (key-value pairs) to a resource. \n"]
+[@@ocaml.doc "An API operation for adding one or more tags (key-value pairs) to a resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -630,10 +634,10 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  " Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify \
-   the value. \n"]
+  "Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify \
+   the value."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateBillingView : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -678,7 +682,7 @@ module UpdateBillingView : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "An API to update the attributes of the billing view. \n"]
+[@@ocaml.doc "An API to update the attributes of the billing view."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

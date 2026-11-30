@@ -46,10 +46,9 @@ module DeleteRecommendationPreferences : sig
 end
 [@@ocaml.doc
   "Deletes a recommendation preference, such as enhanced infrastructure metrics.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html}Activating \
-   enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html \
+   }Activating enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}."]
 
 module DescribeRecommendationExportJobs : sig
   val error_to_string :
@@ -97,10 +96,10 @@ module DescribeRecommendationExportJobs : sig
 end
 [@@ocaml.doc
   "Describes recommendation export jobs created in the last seven days.\n\n\
-  \ Use the [ExportAutoScalingGroupRecommendations] or [ExportEC2InstanceRecommendations] actions \
-   to request an export of your recommendations. Then use the [DescribeRecommendationExportJobs] \
-   action to view your export jobs.\n\
-  \ "]
+  \ Use the {!module-ExportAutoScalingGroupRecommendations} or \
+   {!module-ExportEC2InstanceRecommendations} actions to request an export of your \
+   recommendations. Then use the {!module-DescribeRecommendationExportJobs} action to view your \
+   export jobs."]
 
 module ExportAutoScalingGroupRecommendations : sig
   val error_to_string :
@@ -150,12 +149,10 @@ end
   "Exports optimization recommendations for Auto Scaling groups.\n\n\
   \ Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a \
    JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service \
-   (Amazon S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one Auto Scaling group export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   (Amazon S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one Auto Scaling group export job in progress per Amazon Web Services Region."]
 
 module ExportEBSVolumeRecommendations : sig
   val error_to_string :
@@ -205,12 +202,10 @@ end
   "Exports optimization recommendations for Amazon EBS volumes.\n\n\
   \ Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a \
    JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service \
-   (Amazon S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one Amazon EBS volume export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   (Amazon S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one Amazon EBS volume export job in progress per Amazon Web Services Region."]
 
 module ExportEC2InstanceRecommendations : sig
   val error_to_string :
@@ -260,13 +255,11 @@ end
   "Exports optimization recommendations for Amazon EC2 instances.\n\n\
   \ Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a \
    JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service \
-   (Amazon S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one Amazon EC2 instance export job in progress per Amazon Web Services \
-   Region.\n\
-  \  "]
+   (Amazon S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one Amazon EC2 instance export job in progress per Amazon Web Services \
+   Region."]
 
 module ExportECSServiceRecommendations : sig
   val error_to_string :
@@ -313,14 +306,12 @@ module ExportECSServiceRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Exports optimization recommendations for Amazon ECS services on Fargate. \n\n\
+  "Exports optimization recommendations for Amazon ECS services on Fargate. \n\n\
   \ Recommendations are exported in a CSV file, and its metadata in a JSON file, to an existing \
    Amazon Simple Storage Service (Amazon S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can only have one Amazon ECS service export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   {{: https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can only have one Amazon ECS service export job in progress per Amazon Web Services Region."]
 
 module ExportIdleRecommendations : sig
   val error_to_string :
@@ -367,15 +358,13 @@ module ExportIdleRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Export optimization recommendations for your idle resources. \n\n\
+  "Export optimization recommendations for your idle resources. \n\n\
   \ Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a \
    JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon \
-   S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one idle resource export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one idle resource export job in progress per Amazon Web Services Region."]
 
 module ExportLambdaFunctionRecommendations : sig
   val error_to_string :
@@ -425,12 +414,10 @@ end
   "Exports optimization recommendations for Lambda functions.\n\n\
   \ Recommendations are exported in a comma-separated values (.csv) file, and its metadata in a \
    JavaScript Object Notation (JSON) (.json) file, to an existing Amazon Simple Storage Service \
-   (Amazon S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one Lambda function export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   (Amazon S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one Lambda function export job in progress per Amazon Web Services Region."]
 
 module ExportLicenseRecommendations : sig
   val error_to_string :
@@ -477,15 +464,13 @@ module ExportLicenseRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Export optimization recommendations for your licenses. \n\n\
+  "Export optimization recommendations for your licenses. \n\n\
   \ Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a \
    JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon \
-   S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one license export job in progress per Amazon Web Services Region.\n\
-  \  "]
+   S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one license export job in progress per Amazon Web Services Region."]
 
 module ExportRDSDatabaseRecommendations : sig
   val error_to_string :
@@ -532,17 +517,15 @@ module ExportRDSDatabaseRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Export optimization recommendations for your Amazon Aurora and Amazon Relational Database \
+  "Export optimization recommendations for your Amazon Aurora and Amazon Relational Database \
    Service (Amazon RDS) databases. \n\n\
   \ Recommendations are exported in a comma-separated values (CSV) file, and its metadata in a \
    JavaScript Object Notation (JSON) file, to an existing Amazon Simple Storage Service (Amazon \
-   S3) bucket that you specify. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html}Exporting \
-   Recommendations} in the {i Compute Optimizer User Guide}.\n\
-  \ \n\
-  \  You can have only one Amazon Aurora or RDS export job in progress per Amazon Web Services \
-   Region.\n\
-  \  "]
+   S3) bucket that you specify. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html \
+   }Exporting Recommendations} in the {i Compute Optimizer User Guide}.\n\n\
+  \ You can have only one Amazon Aurora or RDS export job in progress per Amazon Web Services \
+   Region."]
 
 module GetAutoScalingGroupRecommendations : sig
   val error_to_string :
@@ -591,10 +574,9 @@ end
 [@@ocaml.doc
   "Returns Auto Scaling group recommendations.\n\n\
   \ Compute Optimizer generates recommendations for Amazon EC2 Auto Scaling groups that meet a \
-   specific set of requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   specific set of requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetEBSVolumeRecommendations : sig
   val error_to_string :
@@ -643,10 +625,9 @@ end
 [@@ocaml.doc
   "Returns Amazon Elastic Block Store (Amazon EBS) volume recommendations.\n\n\
   \ Compute Optimizer generates recommendations for Amazon EBS volumes that meet a specific set of \
-   requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetEC2InstanceRecommendations : sig
   val error_to_string :
@@ -695,10 +676,9 @@ end
 [@@ocaml.doc
   "Returns Amazon EC2 instance recommendations.\n\n\
   \ Compute Optimizer generates recommendations for Amazon Elastic Compute Cloud (Amazon EC2) \
-   instances that meet a specific set of requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   instances that meet a specific set of requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetEC2RecommendationProjectedMetrics : sig
   val error_to_string :
@@ -748,11 +728,9 @@ end
   "Returns the projected utilization metrics of Amazon EC2 instance recommendations.\n\n\
   \  The [Cpu] and [Memory] metrics are the only projected utilization metrics returned when you \
    run this action. Additionally, the [Memory] metric is returned only for resources that have the \
-   unified CloudWatch agent installed on them. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/metrics.html#cw-agent}Enabling \
-   Memory Utilization with the CloudWatch Agent}.\n\
-  \  \n\
-  \   "]
+   unified CloudWatch agent installed on them. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/metrics.html#cw-agent }Enabling Memory \
+   Utilization with the CloudWatch Agent}."]
 
 module GetECSServiceRecommendationProjectedMetrics : sig
   val error_to_string :
@@ -798,7 +776,7 @@ module GetECSServiceRecommendationProjectedMetrics : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns the projected metrics of Amazon ECS service recommendations. \n"]
+[@@ocaml.doc "Returns the projected metrics of Amazon ECS service recommendations."]
 
 module GetECSServiceRecommendations : sig
   val error_to_string :
@@ -845,12 +823,11 @@ module GetECSServiceRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Returns Amazon ECS service recommendations. \n\n\
+  "Returns Amazon ECS service recommendations. \n\n\
   \  Compute Optimizer generates recommendations for Amazon ECS services on Fargate that meet a \
-   specific set of requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}. \n\
-  \ "]
+   specific set of requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetEffectiveRecommendationPreferences : sig
   val error_to_string :
@@ -901,8 +878,7 @@ end
    enhanced infrastructure metrics. Considers all applicable preferences that you might have set \
    at the resource, account, and organization level.\n\n\
   \ When you create a recommendation preference, you can set its status to [Active] or [Inactive]. \
-   Use this action to view the recommendation preferences that are in effect, or [Active].\n\
-  \ "]
+   Use this action to view the recommendation preferences that are in effect, or [Active]."]
 
 module GetEnrollmentStatus : sig
   val error_to_string :
@@ -946,9 +922,8 @@ end
   "Returns the enrollment (opt in) status of an account to the Compute Optimizer service.\n\n\
   \ If the account is the management account of an organization, this action also confirms the \
    enrollment status of member accounts of the organization. Use the \
-   [GetEnrollmentStatusesForOrganization] action to get detailed information about the enrollment \
-   status of member accounts of an organization.\n\
-  \ "]
+   {!module-GetEnrollmentStatusesForOrganization} action to get detailed information about the \
+   enrollment status of member accounts of an organization."]
 
 module GetEnrollmentStatusesForOrganization : sig
   val error_to_string :
@@ -991,8 +966,8 @@ end
 [@@ocaml.doc
   "Returns the Compute Optimizer enrollment (opt-in) status of organization member accounts, if \
    your account is an organization management account.\n\n\
-  \ To get the enrollment status of standalone accounts, use the [GetEnrollmentStatus] action.\n\
-  \ "]
+  \ To get the enrollment status of standalone accounts, use the {!module-GetEnrollmentStatus} \
+   action."]
 
 module GetIdleRecommendations : sig
   val error_to_string :
@@ -1040,9 +1015,9 @@ module GetIdleRecommendations : sig
 end
 [@@ocaml.doc
   "Returns idle resource recommendations. Compute Optimizer generates recommendations for idle \
-   resources that meet a specific set of requirements. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Resource \
-   requirements} in the {i Compute Optimizer User Guide} \n"]
+   resources that meet a specific set of requirements. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Resource \
+   requirements} in the {i Compute Optimizer User Guide}"]
 
 module GetLambdaFunctionRecommendations : sig
   val error_to_string :
@@ -1091,10 +1066,9 @@ end
 [@@ocaml.doc
   "Returns Lambda function recommendations.\n\n\
   \ Compute Optimizer generates recommendations for functions that meet a specific set of \
-   requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetLicenseRecommendations : sig
   val error_to_string :
@@ -1143,10 +1117,9 @@ end
 [@@ocaml.doc
   "Returns license recommendations for Amazon EC2 instances that run on a specific license.\n\n\
   \ Compute Optimizer generates recommendations for licenses that meet a specific set of \
-   requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetRDSDatabaseRecommendationProjectedMetrics : sig
   val error_to_string :
@@ -1192,7 +1165,7 @@ module GetRDSDatabaseRecommendationProjectedMetrics : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns the projected metrics of Aurora and RDS database recommendations. \n"]
+[@@ocaml.doc "Returns the projected metrics of Aurora and RDS database recommendations."]
 
 module GetRDSDatabaseRecommendations : sig
   val error_to_string :
@@ -1239,12 +1212,11 @@ module GetRDSDatabaseRecommendations : sig
     result
 end
 [@@ocaml.doc
-  " Returns Amazon Aurora and RDS database recommendations. \n\n\
+  "Returns Amazon Aurora and RDS database recommendations. \n\n\
   \ Compute Optimizer generates recommendations for Amazon Aurora and RDS databases that meet a \
-   specific set of requirements. For more information, see the \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html}Supported \
-   resources and requirements} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+   specific set of requirements. For more information, see the {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/requirements.html }Supported resources \
+   and requirements} in the {i Compute Optimizer User Guide}."]
 
 module GetRecommendationPreferences : sig
   val error_to_string :
@@ -1292,14 +1264,12 @@ module GetRecommendationPreferences : sig
 end
 [@@ocaml.doc
   "Returns existing recommendation preferences, such as enhanced infrastructure metrics.\n\n\
-  \ Use the [scope] parameter to specify which preferences to return. You can specify to return \
-   preferences for an organization, a specific account ID, or a specific EC2 instance or Auto \
-   Scaling group Amazon Resource Name (ARN).\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html}Activating \
-   enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}.\n\
-  \  "]
+  \ Use the {!Types.type-get_recommendation_preferences_request.scope} parameter to specify which \
+   preferences to return. You can specify to return preferences for an organization, a specific \
+   account ID, or a specific EC2 instance or Auto Scaling group Amazon Resource Name (ARN).\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html \
+   }Activating enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}."]
 
 module GetRecommendationSummaries : sig
   val error_to_string :
@@ -1344,36 +1314,16 @@ module GetRecommendationSummaries : sig
 end
 [@@ocaml.doc
   "Returns the optimization findings for an account.\n\n\
-  \ It returns the number of:\n\
+  \ It returns the number of:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Amazon EC2 instances in an account that are [Underprovisioned], [Overprovisioned], \
-   or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  EC2Auto Scaling groups in an account that are [NotOptimized], or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Amazon EBS volumes in an account that are [NotOptimized], or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Lambda functions in an account that are [NotOptimized], or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Amazon ECS services in an account that are [Underprovisioned], [Overprovisioned], \
-   or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Commercial software licenses in an account that are [InsufficientMetrics], \
-   [NotOptimized] or [Optimized].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Amazon Aurora and Amazon RDS databases in an account that are [Underprovisioned], \
-   [Overprovisioned], [Optimized], or [NotOptimized].\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Amazon EC2 instances in an account that are [Underprovisioned], [Overprovisioned], or \
+   [Optimized].} {- EC2Auto Scaling groups in an account that are [NotOptimized], or [Optimized].} \
+   {- Amazon EBS volumes in an account that are [NotOptimized], or [Optimized].} {- Lambda \
+   functions in an account that are [NotOptimized], or [Optimized].} {- Amazon ECS services in an \
+   account that are [Underprovisioned], [Overprovisioned], or [Optimized].} {- Commercial software \
+   licenses in an account that are [InsufficientMetrics], [NotOptimized] or [Optimized].} {- \
+   Amazon Aurora and Amazon RDS databases in an account that are [Underprovisioned], \
+   [Overprovisioned], [Optimized], or [NotOptimized].}}"]
 
 module PutRecommendationPreferences : sig
   val error_to_string :
@@ -1422,10 +1372,9 @@ end
 [@@ocaml.doc
   "Creates a new recommendation preference or updates an existing recommendation preference, such \
    as enhanced infrastructure metrics.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html}Activating \
-   enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/enhanced-infrastructure-metrics.html \
+   }Activating enhanced infrastructure metrics} in the {i Compute Optimizer User Guide}."]
 
 module UpdateEnrollmentStatus : sig
   val error_to_string :
@@ -1469,16 +1418,13 @@ end
   "Updates the enrollment (opt in and opt out) status of an account to the Compute Optimizer \
    service.\n\n\
   \ If the account is a management account of an organization, this action can also be used to \
-   enroll member accounts of the organization.\n\
-  \ \n\
-  \  You must have the appropriate permissions to opt in to Compute Optimizer, to view its \
-   recommendations, and to opt out. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/security-iam.html}Controlling access \
+   enroll member accounts of the organization.\n\n\
+  \ You must have the appropriate permissions to opt in to Compute Optimizer, to view its \
+   recommendations, and to opt out. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/security-iam.html }Controlling access \
    with Amazon Web Services Identity and Access Management} in the {i Compute Optimizer User \
-   Guide}.\n\
-  \  \n\
-  \   When you opt in, Compute Optimizer automatically creates a service-linked role in your \
-   account to access its data. For more information, see \
-   {{:https://docs.aws.amazon.com/compute-optimizer/latest/ug/using-service-linked-roles.html}Using \
-   Service-Linked Roles for Compute Optimizer} in the {i Compute Optimizer User Guide}.\n\
-  \   "]
+   Guide}.\n\n\
+  \ When you opt in, Compute Optimizer automatically creates a service-linked role in your account \
+   to access its data. For more information, see {{: \
+   https://docs.aws.amazon.com/compute-optimizer/latest/ug/using-service-linked-roles.html }Using \
+   Service-Linked Roles for Compute Optimizer} in the {i Compute Optimizer User Guide}."]

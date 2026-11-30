@@ -1,4 +1,19 @@
-(** Auto Scaling Plans client library built on EIO. *)
+[@@@ocaml.text
+"Use AWS Auto Scaling to create scaling plans for your applications to automatically scale your \
+ scalable AWS resources. \n\n\
+\  {b API Summary} \n\n\
+\ You can use the AWS Auto Scaling service API to accomplish the following tasks:\n\n\
+\ \n\
+ {ul {- Create and manage scaling plans} {- Define target tracking scaling policies to dynamically \
+ scale your resources based on utilization} {- Scale Amazon EC2 Auto Scaling groups using \
+ predictive scaling and dynamic scaling to scale your Amazon EC2 capacity faster} {- Set minimum \
+ and maximum capacity limits} {- Retrieve information on existing scaling plans} {- Access current \
+ forecast data and historical forecast data for up to 56 days previous}}\n\
+\ To learn more about AWS Auto Scaling, including information about granting IAM users required \
+ permissions for AWS Auto Scaling actions, see the {{: \
+ https://docs.aws.amazon.com/autoscaling/plans/userguide/what-is-aws-auto-scaling.html }AWS Auto \
+ Scaling User Guide}.\n\n\
+ Auto Scaling Plans client library built on EIO."]
 
 open Types
 
@@ -209,7 +224,7 @@ module CreateScalingPlan : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a scaling plan. \n"]
+[@@ocaml.doc "Creates a scaling plan."]
 
 module DeleteScalingPlan : sig
   val error_to_string :
@@ -245,12 +260,10 @@ module DeleteScalingPlan : sig
 end
 [@@ocaml.doc
   "Deletes the specified scaling plan.\n\n\
-  \ Deleting a scaling plan deletes the underlying [ScalingInstruction] for all of the scalable \
-   resources that are covered by the plan.\n\
-  \ \n\
-  \  If the plan has launched resources or has scaling activities in progress, you must delete \
-   those resources separately.\n\
-  \  "]
+  \ Deleting a scaling plan deletes the underlying {!Types.type-scaling_instruction} for all of \
+   the scalable resources that are covered by the plan.\n\n\
+  \ If the plan has launched resources or has scaling activities in progress, you must delete \
+   those resources separately."]
 
 module DescribeScalingPlanResources : sig
   val error_to_string :
@@ -284,7 +297,7 @@ module DescribeScalingPlanResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the scalable resources in the specified scaling plan.\n"]
+[@@ocaml.doc "Describes the scalable resources in the specified scaling plan."]
 
 module DescribeScalingPlans : sig
   val error_to_string :
@@ -318,7 +331,7 @@ module DescribeScalingPlans : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes one or more of your scaling plans.\n"]
+[@@ocaml.doc "Describes one or more of your scaling plans."]
 
 module GetScalingPlanResourceForecastData : sig
   val error_to_string :
@@ -350,10 +363,9 @@ end
   "Retrieves the forecast data for a scalable resource.\n\n\
   \ Capacity forecasts are represented as predicted values, or data points, that are calculated \
    using historical data points from a specified CloudWatch load metric. Data points are available \
-   for up to 56 days. \n\
-  \ "]
+   for up to 56 days."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateScalingPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -388,8 +400,7 @@ module UpdateScalingPlan : sig
 end
 [@@ocaml.doc
   "Updates the specified scaling plan.\n\n\
-  \ You cannot update a scaling plan if it is in the process of being created, updated, or deleted.\n\
-  \ "]
+  \ You cannot update a scaling plan if it is in the process of being created, updated, or deleted."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

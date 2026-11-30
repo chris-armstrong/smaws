@@ -1,4 +1,6 @@
-(** Marketplace Commerce Analytics client library built on EIO. *)
+[@@@ocaml.text
+"Provides AWS Marketplace business intelligence data on-demand.\n\n\
+ Marketplace Commerce Analytics client library built on EIO."]
 
 open Types
 
@@ -65,7 +67,7 @@ end
    Allow permissions for the following actions: s3:PutObject, s3:GetBucketLocation, \
    sns:GetTopicAttributes, sns:Publish, iam:GetRolePolicy."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module StartSupportDataExport : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error

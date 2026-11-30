@@ -22,7 +22,7 @@ module CreateAnomalyMonitor : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new cost anomaly detection monitor with the requested type and monitor specification. \n"]
+  "Creates a new cost anomaly detection monitor with the requested type and monitor specification."]
 
 module CreateAnomalySubscription : sig
   val error_to_string :
@@ -53,7 +53,7 @@ end
 [@@ocaml.doc
   "Adds an alert subscription to a cost anomaly detection monitor. You can use each subscription \
    to define subscribers with email or SNS notifications. Email subscribers can set an absolute or \
-   percentage threshold and a time frequency for receiving notifications. \n"]
+   percentage threshold and a time frequency for receiving notifications."]
 
 module CreateCostCategoryDefinition : sig
   val error_to_string :
@@ -81,7 +81,7 @@ module CreateCostCategoryDefinition : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new cost category with the requested name and rules.\n"]
+[@@ocaml.doc "Creates a new cost category with the requested name and rules."]
 
 module DeleteAnomalyMonitor : sig
   val error_to_string :
@@ -109,7 +109,7 @@ module DeleteAnomalyMonitor : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a cost anomaly monitor. \n"]
+[@@ocaml.doc "Deletes a cost anomaly monitor."]
 
 module DeleteAnomalySubscription : sig
   val error_to_string :
@@ -137,7 +137,7 @@ module DeleteAnomalySubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a cost anomaly subscription. \n"]
+[@@ocaml.doc "Deletes a cost anomaly subscription."]
 
 module DeleteCostCategoryDefinition : sig
   val error_to_string :
@@ -167,7 +167,7 @@ module DeleteCostCategoryDefinition : sig
 end
 [@@ocaml.doc
   "Deletes a cost category. Expenses from this month going forward will no longer be categorized \
-   with this cost category.\n"]
+   with this cost category."]
 
 module DescribeCostCategoryDefinition : sig
   val error_to_string :
@@ -198,10 +198,12 @@ end
 [@@ocaml.doc
   "Returns the name, Amazon Resource Name (ARN), rules, definition, and effective dates of a cost \
    category that's defined in the account.\n\n\
-  \ You have the option to use [EffectiveOn] to return a cost category that's active on a specific \
-   date. If there's no [EffectiveOn] specified, you see a Cost Category that's effective on the \
-   current date. If cost category is still effective, [EffectiveEnd] is omitted in the response. \n\
-  \ "]
+  \ You have the option to use \
+   {!Types.type-describe_cost_category_definition_request.effective_on} to return a cost category \
+   that's active on a specific date. If there's no \
+   {!Types.type-describe_cost_category_definition_request.effective_on} specified, you see a Cost \
+   Category that's effective on the current date. If cost category is still effective, \
+   [EffectiveEnd] is omitted in the response."]
 
 module GetAnomalies : sig
   val error_to_string :
@@ -231,7 +233,8 @@ module GetAnomalies : sig
 end
 [@@ocaml.doc
   "Retrieves all of the cost anomalies detected on your account during the time period that's \
-   specified by the [DateInterval] object. Anomalies are available for up to 90 days.\n"]
+   specified by the {!Types.type-get_anomalies_request.date_interval} object. Anomalies are \
+   available for up to 90 days."]
 
 module GetAnomalyMonitors : sig
   val error_to_string :
@@ -264,7 +267,7 @@ module GetAnomalyMonitors : sig
 end
 [@@ocaml.doc
   "Retrieves the cost anomaly monitor definitions for your account. You can filter using a list of \
-   cost anomaly monitor Amazon Resource Names (ARNs). \n"]
+   cost anomaly monitor Amazon Resource Names (ARNs)."]
 
 module GetAnomalySubscriptions : sig
   val error_to_string :
@@ -297,7 +300,7 @@ module GetAnomalySubscriptions : sig
 end
 [@@ocaml.doc
   "Retrieves the cost anomaly subscription objects for your account. You can filter using a list \
-   of cost anomaly monitor Amazon Resource Names (ARNs). \n"]
+   of cost anomaly monitor Amazon Resource Names (ARNs)."]
 
 module GetApproximateUsageRecords : sig
   val error_to_string :
@@ -327,7 +330,7 @@ module GetApproximateUsageRecords : sig
 end
 [@@ocaml.doc
   "Retrieves estimated usage records for hourly granularity or resource-level data at daily \
-   granularity.\n"]
+   granularity."]
 
 module GetCommitmentPurchaseAnalysis : sig
   val error_to_string :
@@ -358,7 +361,9 @@ module GetCommitmentPurchaseAnalysis : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a commitment purchase analysis result based on the [AnalysisId].\n"]
+[@@ocaml.doc
+  "Retrieves a commitment purchase analysis result based on the \
+   {!Types.type-get_commitment_purchase_analysis_request.analysis_id}."]
 
 module GetCostAndUsage : sig
   val error_to_string :
@@ -406,13 +411,13 @@ end
    metric that you want the request to return. For example, you can specify [BlendedCosts] or \
    [UsageQuantity]. You can also filter and group your data by various dimensions, such as \
    [SERVICE] or [AZ], in a specific time range. For a complete list of valid dimensions, see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html}GetDimensionValues} \
-   operation. Management account in an organization in Organizations have access to all member \
-   accounts.\n\n\
-  \ For information about filter limitations, see \
-   {{:https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-limits.html}Quotas and \
-   restrictions} in the {i Billing and Cost Management User Guide}.\n\
-  \ "]
+   {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html \
+   }GetDimensionValues} operation. Management account in an organization in Organizations have \
+   access to all member accounts.\n\n\
+  \ For information about filter limitations, see {{: \
+   https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-limits.html }Quotas and \
+   restrictions} in the {i Billing and Cost Management User Guide}."]
 
 module GetCostAndUsageComparisons : sig
   val error_to_string :
@@ -452,7 +457,7 @@ end
 [@@ocaml.doc
   "Retrieves cost and usage comparisons for your account between two periods within the last 13 \
    months. If you have enabled multi-year data at monthly granularity, you can go back up to 38 \
-   months.\n"]
+   months."]
 
 module GetCostAndUsageWithResources : sig
   val error_to_string :
@@ -499,19 +504,16 @@ end
   "Retrieves cost and usage metrics with resources for your account. You can specify which cost \
    and usage-related metric, such as [BlendedCosts] or [UsageQuantity], that you want the request \
    to return. You can also filter and group your data by various dimensions, such as [SERVICE] or \
-   [AZ], in a specific time range. For a complete list of valid dimensions, see the \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html}GetDimensionValues} \
-   operation. Management account in an organization in Organizations have access to all member \
-   accounts.\n\n\
+   [AZ], in a specific time range. For a complete list of valid dimensions, see the {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html \
+   }GetDimensionValues} operation. Management account in an organization in Organizations have \
+   access to all member accounts.\n\n\
   \ Hourly granularity is only available for EC2-Instances (Elastic Compute Cloud) resource-level \
-   data. All other resource-level data is available at daily granularity.\n\
-  \ \n\
-  \   This is an opt-in only feature. You can enable this feature from the Cost Explorer Settings \
-   page. For information about how to access the Settings page, see \
-   {{:https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-access.html}Controlling \
-   Access for Cost Explorer} in the {i Billing and Cost Management User Guide}.\n\
-  \   \n\
-  \    "]
+   data. All other resource-level data is available at daily granularity.\n\n\
+  \  This is an opt-in only feature. You can enable this feature from the Cost Explorer Settings \
+   page. For information about how to access the Settings page, see {{: \
+   https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-access.html }Controlling Access \
+   for Cost Explorer} in the {i Billing and Cost Management User Guide}."]
 
 module GetCostCategories : sig
   val error_to_string :
@@ -557,9 +559,7 @@ end
 [@@ocaml.doc
   "Retrieves an array of cost category names and values incurred cost.\n\n\
   \  If some cost category names and values are not associated with any cost, they will not be \
-   returned by this API.\n\
-  \  \n\
-  \   "]
+   returned by this API."]
 
 module GetCostComparisonDrivers : sig
   val error_to_string :
@@ -599,7 +599,7 @@ end
 [@@ocaml.doc
   "Retrieves key factors driving cost changes between two time periods within the last 13 months, \
    such as usage changes, discount changes, and commitment-based savings. If you have enabled \
-   multi-year data at monthly granularity, you can go back up to 38 months.\n"]
+   multi-year data at monthly granularity, you can go back up to 38 months."]
 
 module GetCostForecast : sig
   val error_to_string :
@@ -635,7 +635,7 @@ module GetCostForecast : sig
 end
 [@@ocaml.doc
   "Retrieves a forecast for how much Amazon Web Services predicts that you will spend over the \
-   forecast time period that you select, based on your past costs. \n"]
+   forecast time period that you select, based on your past costs."]
 
 module GetDimensionValues : sig
   val error_to_string :
@@ -680,7 +680,7 @@ module GetDimensionValues : sig
 end
 [@@ocaml.doc
   "Retrieves all available filter values for a specified filter over a period of time. You can \
-   search the dimension values for an arbitrary string. \n"]
+   search the dimension values for an arbitrary string."]
 
 module GetReservationCoverage : sig
   val error_to_string :
@@ -718,46 +718,10 @@ end
    coverage of the associated member accounts. This supports dimensions, cost categories, and \
    nested expressions. For any time period, you can filter data about reservation usage by the \
    following dimensions:\n\n\
-  \ {ul\n\
-  \       {-  AZ\n\
-  \           \n\
-  \            }\n\
-  \       {-  CACHE_ENGINE\n\
-  \           \n\
-  \            }\n\
-  \       {-  DATABASE_ENGINE\n\
-  \           \n\
-  \            }\n\
-  \       {-  DEPLOYMENT_OPTION\n\
-  \           \n\
-  \            }\n\
-  \       {-  INSTANCE_TYPE\n\
-  \           \n\
-  \            }\n\
-  \       {-  LINKED_ACCOUNT\n\
-  \           \n\
-  \            }\n\
-  \       {-  OPERATING_SYSTEM\n\
-  \           \n\
-  \            }\n\
-  \       {-  PLATFORM\n\
-  \           \n\
-  \            }\n\
-  \       {-  REGION\n\
-  \           \n\
-  \            }\n\
-  \       {-  SERVICE\n\
-  \           \n\
-  \            }\n\
-  \       {-  TAG\n\
-  \           \n\
-  \            }\n\
-  \       {-  TENANCY\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   To determine valid values for a dimension, use the [GetDimensionValues] operation. \n\
-  \   "]
+  \ \n\
+   {ul {- AZ} {- CACHE_ENGINE} {- DATABASE_ENGINE} {- DEPLOYMENT_OPTION} {- INSTANCE_TYPE} {- \
+   LINKED_ACCOUNT} {- OPERATING_SYSTEM} {- PLATFORM} {- REGION} {- SERVICE} {- TAG} {- TENANCY}}\n\
+  \ To determine valid values for a dimension, use the {!module-GetDimensionValues} operation."]
 
 module GetReservationPurchaseRecommendation : sig
   val error_to_string :
@@ -796,17 +760,15 @@ end
    a specific time period and collecting your usage into categories that are eligible for a \
    reservation. After Amazon Web Services has these categories, it simulates every combination of \
    reservations in each category of usage to identify the best number of each type of Reserved \
-   Instance (RI) to purchase to maximize your estimated savings. \n\
-  \ \n\
-  \  For example, Amazon Web Services automatically aggregates your Amazon EC2 Linux, shared \
+   Instance (RI) to purchase to maximize your estimated savings. \n\n\
+  \ For example, Amazon Web Services automatically aggregates your Amazon EC2 Linux, shared \
    tenancy, and c4 family usage in the US West (Oregon) Region and recommends that you buy \
    size-flexible regional reservations to apply to the c4 family usage. Amazon Web Services \
    recommends the smallest size instance in an instance family. This makes it easier to purchase a \
    size-flexible Reserved Instance (RI). Amazon Web Services also shows the equal number of \
    normalized units. This way, you can purchase any instance size that you want. For this example, \
    your RI recommendation is for [c4.large] because that is the smallest size instance in the c4 \
-   instance family.\n\
-  \  "]
+   instance family."]
 
 module GetReservationUtilization : sig
   val error_to_string :
@@ -840,8 +802,8 @@ end
 [@@ocaml.doc
   "Retrieves the reservation utilization for your account. Management account in an organization \
    have access to member accounts. You can filter data by dimensions in a time period. You can use \
-   [GetDimensionValues] to determine the possible dimension values. Currently, you can group only \
-   by [SUBSCRIPTION_ID]. \n"]
+   {!module-GetDimensionValues} to determine the possible dimension values. Currently, you can \
+   group only by [SUBSCRIPTION_ID]."]
 
 module GetRightsizingRecommendation : sig
   val error_to_string :
@@ -873,10 +835,9 @@ end
   "Creates recommendations that help you save cost by identifying idle and underutilized Amazon \
    EC2 instances.\n\n\
   \ Recommendations are generated to either downsize or terminate instances, along with providing \
-   savings detail and metrics. For more information about calculation and function, see \
-   {{:https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-rightsizing.html}Optimizing \
-   Your Cost with Rightsizing Recommendations} in the {i Billing and Cost Management User Guide}.\n\
-  \ "]
+   savings detail and metrics. For more information about calculation and function, see {{: \
+   https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-rightsizing.html }Optimizing \
+   Your Cost with Rightsizing Recommendations} in the {i Billing and Cost Management User Guide}."]
 
 module GetSavingsPlanPurchaseRecommendationDetails : sig
   val error_to_string :
@@ -906,7 +867,7 @@ module GetSavingsPlanPurchaseRecommendationDetails : sig
 end
 [@@ocaml.doc
   "Retrieves the details for a Savings Plan recommendation. These details include the hourly \
-   data-points that construct the cost, coverage, and utilization charts.\n"]
+   data-points that construct the cost, coverage, and utilization charts."]
 
 module GetSavingsPlansCoverage : sig
   val error_to_string :
@@ -943,22 +904,9 @@ end
    coverage of the associated member accounts. This supports dimensions, cost categories, and \
    nested expressions. For any time period, you can filter data for Savings Plans usage with the \
    following dimensions:\n\n\
-  \ {ul\n\
-  \       {-   [LINKED_ACCOUNT] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [REGION] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [SERVICE] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [INSTANCE_FAMILY] \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   To determine valid values for a dimension, use the [GetDimensionValues] operation.\n\
-  \   "]
+  \ \n\
+   {ul {- [LINKED_ACCOUNT]} {- [REGION]} {- [SERVICE]} {- [INSTANCE_FAMILY]}}\n\
+  \ To determine valid values for a dimension, use the {!module-GetDimensionValues} operation."]
 
 module GetSavingsPlansPurchaseRecommendation : sig
   val error_to_string :
@@ -988,8 +936,8 @@ module GetSavingsPlansPurchaseRecommendation : sig
 end
 [@@ocaml.doc
   "Retrieves the Savings Plans recommendations for your account. First use \
-   [StartSavingsPlansPurchaseRecommendationGeneration] to generate a new set of recommendations, \
-   and then use [GetSavingsPlansPurchaseRecommendation] to retrieve them.\n"]
+   {!module-StartSavingsPlansPurchaseRecommendationGeneration} to generate a new set of \
+   recommendations, and then use {!module-GetSavingsPlansPurchaseRecommendation} to retrieve them."]
 
 module GetSavingsPlansUtilization : sig
   val error_to_string :
@@ -1020,10 +968,9 @@ end
 [@@ocaml.doc
   "Retrieves the Savings Plans utilization for your account across date ranges with daily or \
    monthly granularity. Management account in an organization have access to member accounts. You \
-   can use [GetDimensionValues] in [SAVINGS_PLANS] to determine the possible dimension values.\n\n\
-  \  You can't group by any dimension values for [GetSavingsPlansUtilization].\n\
-  \  \n\
-  \   "]
+   can use {!module-GetDimensionValues} in [SAVINGS_PLANS] to determine the possible dimension \
+   values.\n\n\
+  \  You can't group by any dimension values for {!module-GetSavingsPlansUtilization}."]
 
 module GetSavingsPlansUtilizationDetails : sig
   val error_to_string :
@@ -1059,11 +1006,9 @@ end
    period. This doesn't support granular or grouped data (daily/monthly) in response. You can't \
    retrieve data by dates in a single response similar to [GetSavingsPlanUtilization], but you \
    have the option to make multiple calls to [GetSavingsPlanUtilizationDetails] by providing \
-   individual dates. You can use [GetDimensionValues] in [SAVINGS_PLANS] to determine the possible \
-   dimension values.\n\n\
-  \   [GetSavingsPlanUtilizationDetails] internally groups data by [SavingsPlansArn].\n\
-  \  \n\
-  \   "]
+   individual dates. You can use {!module-GetDimensionValues} in [SAVINGS_PLANS] to determine the \
+   possible dimension values.\n\n\
+  \   [GetSavingsPlanUtilizationDetails] internally groups data by [SavingsPlansArn]."]
 
 module GetTags : sig
   val error_to_string :
@@ -1108,7 +1053,7 @@ module GetTags : sig
 end
 [@@ocaml.doc
   "Queries for available tag keys and tag values for a specified period. You can search the tag \
-   values for an arbitrary string. \n"]
+   values for an arbitrary string."]
 
 module GetUsageForecast : sig
   val error_to_string :
@@ -1147,7 +1092,7 @@ module GetUsageForecast : sig
 end
 [@@ocaml.doc
   "Retrieves a forecast for how much Amazon Web Services predicts that you will use over the \
-   forecast time period that you select, based on your past usage. \n"]
+   forecast time period that you select, based on your past usage."]
 
 module ListCommitmentPurchaseAnalyses : sig
   val error_to_string :
@@ -1178,7 +1123,7 @@ module ListCommitmentPurchaseAnalyses : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the commitment purchase analyses for your account.\n"]
+[@@ocaml.doc "Lists the commitment purchase analyses for your account."]
 
 module ListCostAllocationTagBackfillHistory : sig
   val error_to_string :
@@ -1206,7 +1151,7 @@ module ListCostAllocationTagBackfillHistory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Retrieves a list of your historical cost allocation tag backfill requests. \n"]
+[@@ocaml.doc "Retrieves a list of your historical cost allocation tag backfill requests."]
 
 module ListCostAllocationTags : sig
   val error_to_string :
@@ -1236,7 +1181,7 @@ module ListCostAllocationTags : sig
 end
 [@@ocaml.doc
   "Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By \
-   default, all cost allocation tags are returned. \n"]
+   default, all cost allocation tags are returned."]
 
 module ListCostCategoryDefinitions : sig
   val error_to_string :
@@ -1261,12 +1206,15 @@ module ListCostCategoryDefinitions : sig
 end
 [@@ocaml.doc
   "Returns the name, Amazon Resource Name (ARN), [NumberOfRules] and effective dates of all cost \
-   categories defined in the account. You have the option to use [EffectiveOn] and \
-   [SupportedResourceTypes] to return a list of cost categories that were active on a specific \
-   date. If there is no [EffectiveOn] specified, you\226\128\153ll see cost categories that are \
-   effective on the current date. If cost category is still effective, [EffectiveEnd] is omitted \
-   in the response. [ListCostCategoryDefinitions] supports pagination. The request can have a \
-   [MaxResults] range up to 100.\n"]
+   categories defined in the account. You have the option to use \
+   {!Types.type-list_cost_category_definitions_request.effective_on} and \
+   {!Types.type-list_cost_category_definitions_request.supported_resource_types} to return a list \
+   of cost categories that were active on a specific date. If there is no \
+   {!Types.type-list_cost_category_definitions_request.effective_on} specified, you\226\128\153ll \
+   see cost categories that are effective on the current date. If cost category is still \
+   effective, [EffectiveEnd] is omitted in the response. {!module-ListCostCategoryDefinitions} \
+   supports pagination. The request can have a \
+   {!Types.type-list_cost_category_definitions_request.max_results} range up to 100."]
 
 module ListCostCategoryResourceAssociations : sig
   val error_to_string :
@@ -1296,9 +1244,10 @@ module ListCostCategoryResourceAssociations : sig
 end
 [@@ocaml.doc
   "Returns resource associations of all cost categories defined in the account. You have the \
-   option to use [CostCategoryArn] to get the association for a specific cost category. \
-   [ListCostCategoryResourceAssociations] supports pagination. The request can have a [MaxResults] \
-   range up to 100. \n"]
+   option to use {!Types.type-list_cost_category_resource_associations_request.cost_category_arn} \
+   to get the association for a specific cost category. \
+   {!module-ListCostCategoryResourceAssociations} supports pagination. The request can have a \
+   {!Types.type-list_cost_category_resource_associations_request.max_results} range up to 100."]
 
 module ListSavingsPlansPurchaseRecommendationGeneration : sig
   val error_to_string :
@@ -1330,7 +1279,7 @@ module ListSavingsPlansPurchaseRecommendationGeneration : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves a list of your historical recommendation generations within the past 30 days.\n"]
+  "Retrieves a list of your historical recommendation generations within the past 30 days."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1360,7 +1309,7 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Returns a list of resource tags associated with the resource specified by the Amazon Resource \
-   Name (ARN). \n"]
+   Name (ARN)."]
 
 module ProvideAnomalyFeedback : sig
   val error_to_string :
@@ -1383,7 +1332,7 @@ module ProvideAnomalyFeedback : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the feedback property of a given cost anomaly. \n"]
+[@@ocaml.doc "Modifies the feedback property of a given cost anomaly."]
 
 module StartCommitmentPurchaseAnalysis : sig
   val error_to_string :
@@ -1420,7 +1369,7 @@ end
 [@@ocaml.doc
   "Specifies the parameters of a planned commitment purchase and starts the generation of the \
    analysis. This enables you to estimate the cost, coverage, and utilization impact of your \
-   planned commitment purchases.\n"]
+   planned commitment purchases."]
 
 module StartCostAllocationTagBackfill : sig
   val error_to_string :
@@ -1449,11 +1398,10 @@ module StartCostAllocationTagBackfill : sig
     result
 end
 [@@ocaml.doc
-  " Request a cost allocation tag backfill. This will backfill the activation status (either \
+  "Request a cost allocation tag backfill. This will backfill the activation status (either \
    [active] or [inactive]) for all tag keys from [para:BackfillFrom] up to the time this request \
    is made.\n\n\
-  \ You can request a backfill once every 24 hours. \n\
-  \ "]
+  \ You can request a backfill once every 24 hours."]
 
 module StartSavingsPlansPurchaseRecommendationGeneration : sig
   val error_to_string :
@@ -1492,10 +1440,8 @@ end
    of Savings Plans recommendations that takes your latest usage data and current Savings Plans \
    inventory into account. You can refresh Savings Plans recommendations up to three times daily \
    for a consolidated billing family.\n\n\
-  \   [StartSavingsPlansPurchaseRecommendationGeneration] has no request syntax because no input \
-   parameters are needed to support this operation.\n\
-  \  \n\
-  \   "]
+  \   {!module-StartSavingsPlansPurchaseRecommendationGeneration} has no request syntax because no \
+   input parameters are needed to support this operation."]
 
 module TagResource : sig
   val error_to_string :
@@ -1528,14 +1474,12 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "An API operation for adding one or more tags (key-value pairs) to a resource.\n\n\
-  \ You can use the [TagResource] operation with a resource that already has tags. If you specify \
-   a new tag key for the resource, this tag is appended to the list of tags associated with the \
-   resource. If you specify a tag key that is already associated with the resource, the new tag \
-   value you specify replaces the previous value for that tag.\n\
-  \ \n\
-  \  Although the maximum number of array members is 200, user-tag maximum is 50. The remaining \
-   are reserved for Amazon Web Services use.\n\
-  \  "]
+  \ You can use the {!module-TagResource} operation with a resource that already has tags. If you \
+   specify a new tag key for the resource, this tag is appended to the list of tags associated \
+   with the resource. If you specify a tag key that is already associated with the resource, the \
+   new tag value you specify replaces the previous value for that tag.\n\n\
+  \ Although the maximum number of array members is 200, user-tag maximum is 50. The remaining are \
+   reserved for Amazon Web Services use."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1565,7 +1509,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify \
-   the value. \n"]
+   the value."]
 
 module UpdateAnomalyMonitor : sig
   val error_to_string :
@@ -1595,7 +1539,7 @@ module UpdateAnomalyMonitor : sig
 end
 [@@ocaml.doc
   "Updates an existing cost anomaly monitor. The changes made are applied going forward, and \
-   doesn't change anomalies detected in the past. \n"]
+   doesn't change anomalies detected in the past."]
 
 module UpdateAnomalySubscription : sig
   val error_to_string :
@@ -1629,11 +1573,9 @@ end
 [@@ocaml.doc
   "Updates an existing cost anomaly subscription. Specify the fields that you want to update. \
    Omitted fields are unchanged.\n\n\
-  \  The JSON below describes the generic construct for each type. See \
-   {{:https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_UpdateAnomalySubscription.html#API_UpdateAnomalySubscription_RequestParameters}Request \
-   Parameters} for possible values as they apply to [AnomalySubscription].\n\
-  \  \n\
-  \   "]
+  \  The JSON below describes the generic construct for each type. See {{: \
+   https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_UpdateAnomalySubscription.html#API_UpdateAnomalySubscription_RequestParameters \
+   }Request Parameters} for possible values as they apply to {!Types.type-anomaly_subscription}."]
 
 module UpdateCostAllocationTagsStatus : sig
   val error_to_string :
@@ -1659,7 +1601,7 @@ end
 [@@ocaml.doc
   "Updates status for cost allocation tags in bulk, with maximum batch size of 20. If the tag \
    status that's updated is the same as the existing tag status, the request doesn't fail. \
-   Instead, it doesn't have any effect on the tag status (for example, activating the active tag). \n"]
+   Instead, it doesn't have any effect on the tag status (for example, activating the active tag)."]
 
 module UpdateCostCategoryDefinition : sig
   val error_to_string :
@@ -1693,4 +1635,4 @@ end
 [@@ocaml.doc
   "Updates an existing cost category. Changes made to the cost category rules will be used to \
    categorize the current month\226\128\153s expenses and future expenses. This won\226\128\153t \
-   change categorization for the previous months.\n"]
+   change categorization for the previous months."]

@@ -38,7 +38,7 @@ module AssociateDelegateToResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a member (user or group) to the resource's set of delegates.\n"]
+[@@ocaml.doc "Adds a member (user or group) to the resource's set of delegates."]
 
 module AssociateMemberToGroup : sig
   val error_to_string :
@@ -87,7 +87,7 @@ module AssociateMemberToGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a member (user or group) to the group's set.\n"]
+[@@ocaml.doc "Adds a member (user or group) to the group's set."]
 
 module AssumeImpersonationRole : sig
   val error_to_string :
@@ -123,7 +123,7 @@ module AssumeImpersonationRole : sig
 end
 [@@ocaml.doc
   "Assumes an impersonation role for the given WorkMail organization. This method returns an \
-   authentication token you can use to make impersonated calls.\n"]
+   authentication token you can use to make impersonated calls."]
 
 module CancelMailboxExportJob : sig
   val error_to_string :
@@ -159,9 +159,7 @@ module CancelMailboxExportJob : sig
 end
 [@@ocaml.doc
   "Cancels a mailbox export job.\n\n\
-  \  If the mailbox export job is near completion, it might not be possible to cancel it.\n\
-  \  \n\
-  \   "]
+  \  If the mailbox export job is near completion, it might not be possible to cancel it."]
 
 module CreateAlias : sig
   val error_to_string :
@@ -210,7 +208,7 @@ module CreateAlias : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds an alias to the set of a given member (user or group) of WorkMail.\n"]
+[@@ocaml.doc "Adds an alias to the set of a given member (user or group) of WorkMail."]
 
 module CreateAvailabilityConfiguration : sig
   val error_to_string :
@@ -248,7 +246,8 @@ module CreateAvailabilityConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Creates an [AvailabilityConfiguration] for the given WorkMail organization and domain.\n"]
+  "Creates an {!Types.type-availability_configuration} for the given WorkMail organization and \
+   domain."]
 
 module CreateGroup : sig
   val error_to_string :
@@ -298,7 +297,8 @@ module CreateGroup : sig
     result
 end
 [@@ocaml.doc
-  "Creates a group that can be used in WorkMail by calling the [RegisterToWorkMail] operation.\n"]
+  "Creates a group that can be used in WorkMail by calling the {!module-RegisterToWorkMail} \
+   operation."]
 
 module CreateIdentityCenterApplication : sig
   val error_to_string :
@@ -323,9 +323,9 @@ module CreateIdentityCenterApplication : sig
     result
 end
 [@@ocaml.doc
-  " Creates the WorkMail application in IAM Identity Center that can be used later in the WorkMail \
+  "Creates the WorkMail application in IAM Identity Center that can be used later in the WorkMail \
    - IdC integration. For more information, see PutIdentityProviderConfiguration. This action does \
-   not affect the authentication settings for any WorkMail organizations. \n"]
+   not affect the authentication settings for any WorkMail organizations."]
 
 module CreateImpersonationRole : sig
   val error_to_string :
@@ -369,8 +369,7 @@ end
   "Creates an impersonation role for the given WorkMail organization.\n\n\
   \  {i Idempotency} ensures that an API request completes no more than one time. With an \
    idempotent request, if the original request completes successfully, any subsequent retries also \
-   complete successfully without performing any further actions.\n\
-  \ "]
+   complete successfully without performing any further actions."]
 
 module CreateMobileDeviceAccessRule : sig
   val error_to_string :
@@ -404,7 +403,7 @@ module CreateMobileDeviceAccessRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new mobile device access rule for the specified WorkMail organization.\n"]
+[@@ocaml.doc "Creates a new mobile device access rule for the specified WorkMail organization."]
 
 module CreateOrganization : sig
   val error_to_string :
@@ -446,20 +445,18 @@ end
    Directory Service directory with your organization. If an AWS Directory Service directory ID is \
    specified, the organization alias must match the directory alias. If you choose not to \
    associate an existing directory with your organization, then we create a new WorkMail directory \
-   for you. For more information, see \
-   {{:https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html}Adding an \
+   for you. For more information, see {{: \
+   https://docs.aws.amazon.com/workmail/latest/adminguide/add_new_organization.html }Adding an \
    organization} in the {i WorkMail Administrator Guide}.\n\n\
   \ You can associate multiple email domains with an organization, then choose your default email \
    domain from the WorkMail console. You can also associate a domain that is managed in an Amazon \
-   Route 53 public hosted zone. For more information, see \
-   {{:https://docs.aws.amazon.com/workmail/latest/adminguide/add_domain.html}Adding a domain} and \
-   {{:https://docs.aws.amazon.com/workmail/latest/adminguide/default_domain.html}Choosing the \
-   default domain} in the {i WorkMail Administrator Guide}.\n\
-  \ \n\
-  \  Optionally, you can use a customer managed key from AWS Key Management Service (AWS KMS) to \
+   Route 53 public hosted zone. For more information, see {{: \
+   https://docs.aws.amazon.com/workmail/latest/adminguide/add_domain.html }Adding a domain} and \
+   {{: https://docs.aws.amazon.com/workmail/latest/adminguide/default_domain.html }Choosing the \
+   default domain} in the {i WorkMail Administrator Guide}.\n\n\
+  \ Optionally, you can use a customer managed key from AWS Key Management Service (AWS KMS) to \
    encrypt email for your organization. If you don't associate an AWS KMS key, WorkMail creates a \
-   default, AWS managed key for you.\n\
-  \  "]
+   default, AWS managed key for you."]
 
 module CreateResource : sig
   val error_to_string :
@@ -508,7 +505,7 @@ module CreateResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new WorkMail resource.\n"]
+[@@ocaml.doc "Creates a new WorkMail resource."]
 
 module CreateUser : sig
   val error_to_string :
@@ -561,7 +558,8 @@ module CreateUser : sig
     result
 end
 [@@ocaml.doc
-  "Creates a user who can be used in WorkMail by calling the [RegisterToWorkMail] operation.\n"]
+  "Creates a user who can be used in WorkMail by calling the {!module-RegisterToWorkMail} \
+   operation."]
 
 module DeleteAccessControlRule : sig
   val error_to_string :
@@ -592,9 +590,7 @@ end
 [@@ocaml.doc
   "Deletes an access control rule for the specified WorkMail organization.\n\n\
   \  Deleting already deleted and non-existing rules does not produce an error. In those cases, \
-   the service sends back an HTTP 200 response with an empty HTTP body.\n\
-  \  \n\
-  \   "]
+   the service sends back an HTTP 200 response with an empty HTTP body."]
 
 module DeleteAlias : sig
   val error_to_string :
@@ -631,7 +627,7 @@ module DeleteAlias : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove one or more specified aliases from a set of aliases for a given user.\n"]
+[@@ocaml.doc "Remove one or more specified aliases from a set of aliases for a given user."]
 
 module DeleteAvailabilityConfiguration : sig
   val error_to_string :
@@ -660,7 +656,8 @@ module DeleteAvailabilityConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Deletes the [AvailabilityConfiguration] for the given WorkMail organization and domain.\n"]
+  "Deletes the {!Types.type-availability_configuration} for the given WorkMail organization and \
+   domain."]
 
 module DeleteEmailMonitoringConfiguration : sig
   val error_to_string :
@@ -691,7 +688,7 @@ module DeleteEmailMonitoringConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the email monitoring configuration for a specified organization.\n"]
+[@@ocaml.doc "Deletes the email monitoring configuration for a specified organization."]
 
 module DeleteGroup : sig
   val error_to_string :
@@ -737,7 +734,7 @@ module DeleteGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a group from WorkMail.\n"]
+[@@ocaml.doc "Deletes a group from WorkMail."]
 
 module DeleteIdentityCenterApplication : sig
   val error_to_string :
@@ -766,8 +763,8 @@ module DeleteIdentityCenterApplication : sig
     result
 end
 [@@ocaml.doc
-  " Deletes the IAM Identity Center application from WorkMail. This action does not affect the \
-   authentication settings for any WorkMail organizations. \n"]
+  "Deletes the IAM Identity Center application from WorkMail. This action does not affect the \
+   authentication settings for any WorkMail organizations."]
 
 module DeleteIdentityProviderConfiguration : sig
   val error_to_string :
@@ -799,9 +796,9 @@ module DeleteIdentityProviderConfiguration : sig
     result
 end
 [@@ocaml.doc
-  " Disables the integration between IdC and WorkMail. Authentication will continue with the \
+  "Disables the integration between IdC and WorkMail. Authentication will continue with the \
    directory as it was before the IdC integration. You might have to reset your directory \
-   passwords and reconfigure your desktop and mobile email clients. \n"]
+   passwords and reconfigure your desktop and mobile email clients."]
 
 module DeleteImpersonationRole : sig
   val error_to_string :
@@ -832,7 +829,7 @@ module DeleteImpersonationRole : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an impersonation role for the given WorkMail organization.\n"]
+[@@ocaml.doc "Deletes an impersonation role for the given WorkMail organization."]
 
 module DeleteMailboxPermissions : sig
   val error_to_string :
@@ -869,7 +866,7 @@ module DeleteMailboxPermissions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes permissions granted to a member (user or group).\n"]
+[@@ocaml.doc "Deletes permissions granted to a member (user or group)."]
 
 module DeleteMobileDeviceAccessOverride : sig
   val error_to_string :
@@ -907,9 +904,7 @@ end
   "Deletes the mobile device access override for the given WorkMail organization, user, and \
    device.\n\n\
   \  Deleting already deleted and non-existing overrides does not produce an error. In those \
-   cases, the service sends back an HTTP 200 response with an empty HTTP body.\n\
-  \  \n\
-  \   "]
+   cases, the service sends back an HTTP 200 response with an empty HTTP body."]
 
 module DeleteMobileDeviceAccessRule : sig
   val error_to_string :
@@ -943,9 +938,7 @@ end
 [@@ocaml.doc
   "Deletes a mobile device access rule for the specified WorkMail organization.\n\n\
   \  Deleting already deleted and non-existing rules does not produce an error. In those cases, \
-   the service sends back an HTTP 200 response with an empty HTTP body.\n\
-  \  \n\
-  \   "]
+   the service sends back an HTTP 200 response with an empty HTTP body."]
 
 module DeleteOrganization : sig
   val error_to_string :
@@ -979,9 +972,9 @@ end
 [@@ocaml.doc
   "Deletes an WorkMail organization and all underlying AWS resources managed by WorkMail as part \
    of the organization. You can choose whether to delete the associated directory. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/workmail/latest/adminguide/remove_organization.html}Removing an \
-   organization} in the {i WorkMail Administrator Guide}.\n"]
+   information, see {{: \
+   https://docs.aws.amazon.com/workmail/latest/adminguide/remove_organization.html }Removing an \
+   organization} in the {i WorkMail Administrator Guide}."]
 
 module DeletePersonalAccessToken : sig
   val error_to_string :
@@ -1012,7 +1005,7 @@ module DeletePersonalAccessToken : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes the Personal Access Token from the provided WorkMail Organization. \n"]
+[@@ocaml.doc "Deletes the Personal Access Token from the provided WorkMail Organization."]
 
 module DeleteResource : sig
   val error_to_string :
@@ -1049,7 +1042,7 @@ module DeleteResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified resource.\n"]
+[@@ocaml.doc "Deletes the specified resource."]
 
 module DeleteRetentionPolicy : sig
   val error_to_string :
@@ -1080,7 +1073,7 @@ module DeleteRetentionPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified retention policy from the specified organization.\n"]
+[@@ocaml.doc "Deletes the specified retention policy from the specified organization."]
 
 module DeleteUser : sig
   val error_to_string :
@@ -1128,10 +1121,9 @@ module DeleteUser : sig
 end
 [@@ocaml.doc
   "Deletes a user from WorkMail and all subsequent systems. Before you can delete a user, the user \
-   state must be [DISABLED]. Use the [DescribeUser] action to confirm the user state.\n\n\
+   state must be [DISABLED]. Use the {!module-DescribeUser} action to confirm the user state.\n\n\
   \ Deleting a user is permanent and cannot be undone. WorkMail archives user mailboxes for 30 \
-   days before they are permanently removed.\n\
-  \ "]
+   days before they are permanently removed."]
 
 module DeregisterFromWorkMail : sig
   val error_to_string :
@@ -1171,7 +1163,7 @@ end
 [@@ocaml.doc
   "Mark a user, group, or resource as no longer used in WorkMail. This action disassociates the \
    mailbox and schedules it for clean-up. WorkMail keeps mailboxes for 30 days before they are \
-   permanently removed. The functionality in the console is {i Disable}.\n"]
+   permanently removed. The functionality in the console is {i Disable}."]
 
 module DeregisterMailDomain : sig
   val error_to_string :
@@ -1211,7 +1203,7 @@ end
 [@@ocaml.doc
   "Removes a domain from WorkMail, stops email routing to WorkMail, and removes the authorization \
    allowing WorkMail use. SES keeps the domain because other applications may use it. You must \
-   first remove any email address used by WorkMail entities before you remove the domain.\n"]
+   first remove any email address used by WorkMail entities before you remove the domain."]
 
 module DescribeEmailMonitoringConfiguration : sig
   val error_to_string :
@@ -1245,7 +1237,7 @@ module DescribeEmailMonitoringConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the current email monitoring configuration for a specified organization.\n"]
+[@@ocaml.doc "Describes the current email monitoring configuration for a specified organization."]
 
 module DescribeEntity : sig
   val error_to_string :
@@ -1279,7 +1271,7 @@ module DescribeEntity : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns basic details about an entity in WorkMail. \n"]
+[@@ocaml.doc "Returns basic details about an entity in WorkMail."]
 
 module DescribeGroup : sig
   val error_to_string :
@@ -1313,7 +1305,7 @@ module DescribeGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the data available for the group.\n"]
+[@@ocaml.doc "Returns the data available for the group."]
 
 module DescribeIdentityProviderConfiguration : sig
   val error_to_string :
@@ -1347,8 +1339,7 @@ module DescribeIdentityProviderConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  " Returns detailed information on the current IdC setup for the WorkMail organization. \n"]
+[@@ocaml.doc "Returns detailed information on the current IdC setup for the WorkMail organization."]
 
 module DescribeInboundDmarcSettings : sig
   val error_to_string :
@@ -1376,7 +1367,7 @@ module DescribeInboundDmarcSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the settings in a DMARC policy for a specified organization.\n"]
+[@@ocaml.doc "Lists the settings in a DMARC policy for a specified organization."]
 
 module DescribeMailboxExportJob : sig
   val error_to_string :
@@ -1410,7 +1401,7 @@ module DescribeMailboxExportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the current status of a mailbox export job.\n"]
+[@@ocaml.doc "Describes the current status of a mailbox export job."]
 
 module DescribeOrganization : sig
   val error_to_string :
@@ -1438,7 +1429,7 @@ module DescribeOrganization : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides more information regarding a given organization based on its identifier.\n"]
+[@@ocaml.doc "Provides more information regarding a given organization based on its identifier."]
 
 module DescribeResource : sig
   val error_to_string :
@@ -1475,7 +1466,7 @@ module DescribeResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the data available for the resource.\n"]
+[@@ocaml.doc "Returns the data available for the resource."]
 
 module DescribeUser : sig
   val error_to_string :
@@ -1518,7 +1509,7 @@ module DescribeUser : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Provides information regarding the user.\n"]
+[@@ocaml.doc "Provides information regarding the user."]
 
 module DisassociateDelegateFromResource : sig
   val error_to_string :
@@ -1558,7 +1549,7 @@ module DisassociateDelegateFromResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a member from the resource's set of delegates.\n"]
+[@@ocaml.doc "Removes a member from the resource's set of delegates."]
 
 module DisassociateMemberFromGroup : sig
   val error_to_string :
@@ -1607,7 +1598,7 @@ module DisassociateMemberFromGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a member from a group.\n"]
+[@@ocaml.doc "Removes a member from a group."]
 
 module GetAccessControlEffect : sig
   val error_to_string :
@@ -1647,7 +1638,7 @@ end
 [@@ocaml.doc
   "Gets the effects of an organization's access control rules as they apply to a specified IPv4 \
    address, access protocol action, and user ID or impersonation role ID. You must provide either \
-   the user ID or impersonation role ID. Impersonation role ID can only be used with Action EWS.\n"]
+   the user ID or impersonation role ID. Impersonation role ID can only be used with Action EWS."]
 
 module GetDefaultRetentionPolicy : sig
   val error_to_string :
@@ -1681,7 +1672,7 @@ module GetDefaultRetentionPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the default retention policy details for the specified organization.\n"]
+[@@ocaml.doc "Gets the default retention policy details for the specified organization."]
 
 module GetImpersonationRole : sig
   val error_to_string :
@@ -1715,7 +1706,7 @@ module GetImpersonationRole : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the impersonation role details for the given WorkMail organization.\n"]
+[@@ocaml.doc "Gets the impersonation role details for the given WorkMail organization."]
 
 module GetImpersonationRoleEffect : sig
   val error_to_string :
@@ -1755,7 +1746,7 @@ module GetImpersonationRoleEffect : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Tests whether the given impersonation role can impersonate a target user.\n"]
+[@@ocaml.doc "Tests whether the given impersonation role can impersonate a target user."]
 
 module GetMailboxDetails : sig
   val error_to_string :
@@ -1789,7 +1780,7 @@ module GetMailboxDetails : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Requests a user's mailbox details for a specified organization and user.\n"]
+[@@ocaml.doc "Requests a user's mailbox details for a specified organization and user."]
 
 module GetMailDomain : sig
   val error_to_string :
@@ -1825,7 +1816,7 @@ module GetMailDomain : sig
 end
 [@@ocaml.doc
   "Gets details for a mail domain, including domain records required to configure your domain with \
-   recommended security.\n"]
+   recommended security."]
 
 module GetMobileDeviceAccessEffect : sig
   val error_to_string :
@@ -1859,7 +1850,7 @@ end
 [@@ocaml.doc
   "Simulates the effect of the mobile device access rules for the given attributes of a sample \
    access event. Use this method to test the effects of the current set of mobile device access \
-   rules for the WorkMail organization for a particular user's attributes.\n"]
+   rules for the WorkMail organization for a particular user's attributes."]
 
 module GetMobileDeviceAccessOverride : sig
   val error_to_string :
@@ -1897,7 +1888,7 @@ module GetMobileDeviceAccessOverride : sig
     result
 end
 [@@ocaml.doc
-  "Gets the mobile device access override for the given WorkMail organization, user, and device.\n"]
+  "Gets the mobile device access override for the given WorkMail organization, user, and device."]
 
 module GetPersonalAccessTokenMetadata : sig
   val error_to_string :
@@ -1932,7 +1923,7 @@ module GetPersonalAccessTokenMetadata : sig
     result
 end
 [@@ocaml.doc
-  " Requests details of a specific Personal Access Token within the WorkMail organization. \n"]
+  "Requests details of a specific Personal Access Token within the WorkMail organization."]
 
 module ListAccessControlRules : sig
   val error_to_string :
@@ -1960,7 +1951,7 @@ module ListAccessControlRules : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the access control rules for the specified organization.\n"]
+[@@ocaml.doc "Lists the access control rules for the specified organization."]
 
 module ListAliases : sig
   val error_to_string :
@@ -1997,7 +1988,7 @@ module ListAliases : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a paginated call to list the aliases associated with a given entity.\n"]
+[@@ocaml.doc "Creates a paginated call to list the aliases associated with a given entity."]
 
 module ListAvailabilityConfigurations : sig
   val error_to_string :
@@ -2028,7 +2019,8 @@ module ListAvailabilityConfigurations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List all the [AvailabilityConfiguration]'s for the given WorkMail organization.\n"]
+[@@ocaml.doc
+  "List all the {!Types.type-availability_configuration}'s for the given WorkMail organization."]
 
 module ListGroupMembers : sig
   val error_to_string :
@@ -2066,7 +2058,7 @@ module ListGroupMembers : sig
     result
 end
 [@@ocaml.doc
-  "Returns an overview of the members of a group. Users and groups can be members of a group.\n"]
+  "Returns an overview of the members of a group. Users and groups can be members of a group."]
 
 module ListGroups : sig
   val error_to_string :
@@ -2100,7 +2092,7 @@ module ListGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns summaries of the organization's groups.\n"]
+[@@ocaml.doc "Returns summaries of the organization's groups."]
 
 module ListGroupsForEntity : sig
   val error_to_string :
@@ -2137,7 +2129,7 @@ module ListGroupsForEntity : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns all the groups to which an entity belongs.\n"]
+[@@ocaml.doc "Returns all the groups to which an entity belongs."]
 
 module ListImpersonationRoles : sig
   val error_to_string :
@@ -2168,7 +2160,7 @@ module ListImpersonationRoles : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all the impersonation roles for the given WorkMail organization.\n"]
+[@@ocaml.doc "Lists all the impersonation roles for the given WorkMail organization."]
 
 module ListMailboxExportJobs : sig
   val error_to_string :
@@ -2200,7 +2192,7 @@ module ListMailboxExportJobs : sig
     result
 end
 [@@ocaml.doc
-  "Lists the mailbox export jobs started for the specified organization within the last seven days.\n"]
+  "Lists the mailbox export jobs started for the specified organization within the last seven days."]
 
 module ListMailboxPermissions : sig
   val error_to_string :
@@ -2234,7 +2226,7 @@ module ListMailboxPermissions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the mailbox permissions associated with a user, group, or resource mailbox.\n"]
+[@@ocaml.doc "Lists the mailbox permissions associated with a user, group, or resource mailbox."]
 
 module ListMailDomains : sig
   val error_to_string :
@@ -2265,7 +2257,7 @@ module ListMailDomains : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the mail domains in a given WorkMail organization.\n"]
+[@@ocaml.doc "Lists the mail domains in a given WorkMail organization."]
 
 module ListMobileDeviceAccessOverrides : sig
   val error_to_string :
@@ -2301,7 +2293,7 @@ module ListMobileDeviceAccessOverrides : sig
 end
 [@@ocaml.doc
   "Lists all the mobile device access overrides for any given combination of WorkMail \
-   organization, user, or device.\n"]
+   organization, user, or device."]
 
 module ListMobileDeviceAccessRules : sig
   val error_to_string :
@@ -2332,7 +2324,7 @@ module ListMobileDeviceAccessRules : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the mobile device access rules for the specified WorkMail organization.\n"]
+[@@ocaml.doc "Lists the mobile device access rules for the specified WorkMail organization."]
 
 module ListOrganizations : sig
   val error_to_string :
@@ -2356,7 +2348,7 @@ module ListOrganizations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns summaries of the customer's organizations.\n"]
+[@@ocaml.doc "Returns summaries of the customer's organizations."]
 
 module ListPersonalAccessTokens : sig
   val error_to_string :
@@ -2393,7 +2385,7 @@ module ListPersonalAccessTokens : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a summary of your Personal Access Tokens. \n"]
+[@@ocaml.doc "Returns a summary of your Personal Access Tokens."]
 
 module ListResourceDelegates : sig
   val error_to_string :
@@ -2435,7 +2427,7 @@ module ListResourceDelegates : sig
 end
 [@@ocaml.doc
   "Lists the delegates associated with a resource. Users and groups can be resource delegates and \
-   answer requests on behalf of the resource.\n"]
+   answer requests on behalf of the resource."]
 
 module ListResources : sig
   val error_to_string :
@@ -2469,7 +2461,7 @@ module ListResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns summaries of the organization's resources.\n"]
+[@@ocaml.doc "Returns summaries of the organization's resources."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2494,7 +2486,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags applied to an WorkMail organization resource.\n"]
+[@@ocaml.doc "Lists the tags applied to an WorkMail organization resource."]
 
 module ListUsers : sig
   val error_to_string :
@@ -2525,7 +2517,7 @@ module ListUsers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns summaries of the organization's users.\n"]
+[@@ocaml.doc "Returns summaries of the organization's users."]
 
 module PutAccessControlRule : sig
   val error_to_string :
@@ -2569,7 +2561,7 @@ end
   "Adds a new access control rule for the specified organization. The rule allows or denies access \
    to the organization for the specified IPv4 addresses, access protocol actions, user IDs and \
    impersonation IDs. Adding a new rule with the same name as an existing rule replaces the older \
-   rule.\n"]
+   rule."]
 
 module PutEmailMonitoringConfiguration : sig
   val error_to_string :
@@ -2603,8 +2595,7 @@ module PutEmailMonitoringConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Creates or updates the email monitoring configuration for a specified organization.\n"]
+[@@ocaml.doc "Creates or updates the email monitoring configuration for a specified organization."]
 
 module PutIdentityProviderConfiguration : sig
   val error_to_string :
@@ -2639,10 +2630,10 @@ module PutIdentityProviderConfiguration : sig
     result
 end
 [@@ocaml.doc
-  " Enables integration between IAM Identity Center (IdC) and WorkMail to proxy authentication \
+  "Enables integration between IAM Identity Center (IdC) and WorkMail to proxy authentication \
    requests for mailbox users. You can connect your IdC directory or your external directory to \
    WorkMail through IdC and manage access to WorkMail mailboxes in a single place. For enhanced \
-   protection, you could enable Multifactor Authentication (MFA) and Personal Access Tokens. \n"]
+   protection, you could enable Multifactor Authentication (MFA) and Personal Access Tokens."]
 
 module PutInboundDmarcSettings : sig
   val error_to_string :
@@ -2670,7 +2661,7 @@ module PutInboundDmarcSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Enables or disables a DMARC policy for a given organization.\n"]
+[@@ocaml.doc "Enables or disables a DMARC policy for a given organization."]
 
 module PutMailboxPermissions : sig
   val error_to_string :
@@ -2708,7 +2699,7 @@ module PutMailboxPermissions : sig
     result
 end
 [@@ocaml.doc
-  "Sets permissions for a user, group, or resource. This replaces any pre-existing permissions.\n"]
+  "Sets permissions for a user, group, or resource. This replaces any pre-existing permissions."]
 
 module PutMobileDeviceAccessOverride : sig
   val error_to_string :
@@ -2747,7 +2738,7 @@ module PutMobileDeviceAccessOverride : sig
 end
 [@@ocaml.doc
   "Creates or updates a mobile device access override for the given WorkMail organization, user, \
-   and device.\n"]
+   and device."]
 
 module PutRetentionPolicy : sig
   val error_to_string :
@@ -2781,7 +2772,7 @@ module PutRetentionPolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Puts a retention policy to the specified organization.\n"]
+[@@ocaml.doc "Puts a retention policy to the specified organization."]
 
 module RegisterMailDomain : sig
   val error_to_string :
@@ -2821,7 +2812,7 @@ end
 [@@ocaml.doc
   "Registers a new domain in WorkMail and SES, and configures it for use by WorkMail. Emails \
    received by SES for this domain are routed to the specified WorkMail organization, and WorkMail \
-   has permanent permission to use the specified domain for sending your users' emails.\n"]
+   has permanent permission to use the specified domain for sending your users' emails."]
 
 module RegisterToWorkMail : sig
   val error_to_string :
@@ -2886,12 +2877,10 @@ end
   "Registers an existing and disabled user, group, or resource for WorkMail use by associating a \
    mailbox and calendaring capabilities. It performs no change if the user, group, or resource is \
    enabled and fails if the user, group, or resource is deleted. This operation results in the \
-   accumulation of costs. For more information, see \
-   {{:https://aws.amazon.com/workmail/pricing}Pricing}. The equivalent console functionality for \
-   this operation is {i Enable}.\n\n\
-  \ Users can either be created by calling the [CreateUser] API operation or they can be \
-   synchronized from your directory. For more information, see [DeregisterFromWorkMail].\n\
-  \ "]
+   accumulation of costs. For more information, see {{: https://aws.amazon.com/workmail/pricing \
+   }Pricing}. The equivalent console functionality for this operation is {i Enable}.\n\n\
+  \ Users can either be created by calling the {!module-CreateUser} API operation or they can be \
+   synchronized from your directory. For more information, see {!module-DeregisterFromWorkMail}."]
 
 module ResetPassword : sig
   val error_to_string :
@@ -2943,7 +2932,7 @@ module ResetPassword : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Allows the administrator to reset the password for a user.\n"]
+[@@ocaml.doc "Allows the administrator to reset the password for a user."]
 
 module StartMailboxExportJob : sig
   val error_to_string :
@@ -2983,9 +2972,8 @@ end
 [@@ocaml.doc
   "Starts a mailbox export job to export MIME-format email messages and calendar items from the \
    specified mailbox to the specified Amazon Simple Storage Service (Amazon S3) bucket. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html}Exporting mailbox \
-   content} in the {i WorkMail Administrator Guide}.\n"]
+   information, see {{: https://docs.aws.amazon.com/workmail/latest/adminguide/mail-export.html \
+   }Exporting mailbox content} in the {i WorkMail Administrator Guide}."]
 
 module TagResource : sig
   val error_to_string :
@@ -3019,7 +3007,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Applies the specified tags to the specified WorkMailorganization resource.\n"]
+[@@ocaml.doc "Applies the specified tags to the specified WorkMailorganization resource."]
 
 module TestAvailabilityConfiguration : sig
   val error_to_string :
@@ -3059,11 +3047,13 @@ end
    that the Lambda function can be invoked and that the resource access policy was configured to \
    deny anonymous access. An anonymous invocation is one done without providing either a \
    [SourceArn] or [SourceAccount] header.\n\n\
-  \  The request must contain either one provider definition ([EwsProvider] or [LambdaProvider]) \
-   or the [DomainName] parameter. If the [DomainName] parameter is provided, the configuration \
-   stored under the [DomainName] will be tested.\n\
-  \  \n\
-  \   "]
+  \  The request must contain either one provider definition \
+   ({!Types.type-test_availability_configuration_request.ews_provider} or \
+   {!Types.type-test_availability_configuration_request.lambda_provider}) or the \
+   {!Types.type-test_availability_configuration_request.domain_name} parameter. If the \
+   {!Types.type-test_availability_configuration_request.domain_name} parameter is provided, the \
+   configuration stored under the \
+   {!Types.type-test_availability_configuration_request.domain_name} will be tested."]
 
 module UntagResource : sig
   val error_to_string :
@@ -3088,7 +3078,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Untags the specified tags from the specified WorkMail organization resource.\n"]
+[@@ocaml.doc "Untags the specified tags from the specified WorkMail organization resource."]
 
 module UpdateAvailabilityConfiguration : sig
   val error_to_string :
@@ -3123,7 +3113,8 @@ module UpdateAvailabilityConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Updates an existing [AvailabilityConfiguration] for the given WorkMail organization and domain.\n"]
+  "Updates an existing {!Types.type-availability_configuration} for the given WorkMail \
+   organization and domain."]
 
 module UpdateDefaultMailDomain : sig
   val error_to_string :
@@ -3163,7 +3154,7 @@ end
 [@@ocaml.doc
   "Updates the default mail domain for an organization. The default mail domain is used by the \
    WorkMail AWS Console to suggest an email address when enabling a mail user. You can only have \
-   one default domain.\n"]
+   one default domain."]
 
 module UpdateGroup : sig
   val error_to_string :
@@ -3203,7 +3194,7 @@ module UpdateGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates attributes in a group.\n"]
+[@@ocaml.doc "Updates attributes in a group."]
 
 module UpdateImpersonationRole : sig
   val error_to_string :
@@ -3246,7 +3237,7 @@ module UpdateImpersonationRole : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates an impersonation role for the given WorkMail organization.\n"]
+[@@ocaml.doc "Updates an impersonation role for the given WorkMail organization."]
 
 module UpdateMailboxQuota : sig
   val error_to_string :
@@ -3283,7 +3274,7 @@ module UpdateMailboxQuota : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a user's current mailbox quota for a specified organization and user.\n"]
+[@@ocaml.doc "Updates a user's current mailbox quota for a specified organization and user."]
 
 module UpdateMobileDeviceAccessRule : sig
   val error_to_string :
@@ -3317,7 +3308,7 @@ module UpdateMobileDeviceAccessRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a mobile device access rule for the specified WorkMail organization.\n"]
+[@@ocaml.doc "Updates a mobile device access rule for the specified WorkMail organization."]
 
 module UpdatePrimaryEmailAddress : sig
   val error_to_string :
@@ -3378,7 +3369,7 @@ end
 [@@ocaml.doc
   "Updates the primary email for a user, group, or resource. The current email is moved into the \
    list of aliases (or swapped between an existing alias and the current primary email), and the \
-   email provided in the input is promoted as the primary.\n"]
+   email provided in the input is promoted as the primary."]
 
 module UpdateResource : sig
   val error_to_string :
@@ -3438,8 +3429,8 @@ module UpdateResource : sig
 end
 [@@ocaml.doc
   "Updates data for the resource. To have the latest information, it must be preceded by a \
-   [DescribeResource] call. The dataset in the request should be the one expected when performing \
-   another [DescribeResource] call.\n"]
+   {!module-DescribeResource} call. The dataset in the request should be the one expected when \
+   performing another {!module-DescribeResource} call."]
 
 module UpdateUser : sig
   val error_to_string :
@@ -3490,5 +3481,5 @@ module UpdateUser : sig
 end
 [@@ocaml.doc
   "Updates data for the user. To have the latest information, it must be preceded by a \
-   [DescribeUser] call. The dataset in the request should be the one expected when performing \
-   another [DescribeUser] call.\n"]
+   {!module-DescribeUser} call. The dataset in the request should be the one expected when \
+   performing another {!module-DescribeUser} call."]

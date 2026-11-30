@@ -31,4 +31,4 @@ module GetEntitlements : sig
 end
 [@@ocaml.doc
   "GetEntitlements retrieves entitlement values for a given product. The results can be filtered \
-   based on customer identifier, AWS account ID, license ARN, or product dimensions.\n"]
+   based on customer identifier, AWS account ID, license ARN, or product dimensions."]

@@ -1,4 +1,20 @@
-(** AppStream client library built on EIO. *)
+[@@@ocaml.text
+"This is the {i Amazon WorkSpaces Applications API Reference}. This documentation provides \
+ descriptions and syntax for each of the actions and data types in WorkSpaces Applications. \
+ WorkSpaces Applications is a fully managed, secure application streaming service that lets you \
+ stream desktop applications to users without rewriting applications. WorkSpaces Applications \
+ manages the AWS resources that are required to host and run your applications, scales \
+ automatically, and provides access to your users on demand. \n\n\
+\  You can call the WorkSpaces Applications API operations by using an interface VPC endpoint \
+ (interface endpoint). For more information, see {{: \
+ https://docs.aws.amazon.com/appstream2/latest/developerguide/access-api-cli-through-interface-vpc-endpoint.html \
+ }Access WorkSpaces Applications API Operations and CLI Commands Through an Interface VPC \
+ Endpoint} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\n\
+\  To learn more about WorkSpaces Applications, see the following resources:\n\n\
+\ \n\
+ {ul {- {{: http://aws.amazon.com/appstream2 }Amazon WorkSpaces Applications product page}} {- {{: \
+ http://aws.amazon.com/documentation/appstream2 }Amazon WorkSpaces Applications documentation}}}\n\n\
+ AppStream client library built on EIO."]
 
 open Types
 
@@ -1103,7 +1119,7 @@ module AssociateAppBlockBuilderAppBlock : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates the specified app block builder with the specified app block.\n"]
+[@@ocaml.doc "Associates the specified app block builder with the specified app block."]
 
 module AssociateApplicationFleet : sig
   val error_to_string :
@@ -1142,7 +1158,7 @@ module AssociateApplicationFleet : sig
 end
 [@@ocaml.doc
   "Associates the specified application with the specified fleet. This is only supported for \
-   Elastic fleets.\n"]
+   Elastic fleets."]
 
 module AssociateApplicationToEntitlement : sig
   val error_to_string :
@@ -1176,7 +1192,7 @@ module AssociateApplicationToEntitlement : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates an application to entitle.\n"]
+[@@ocaml.doc "Associates an application to entitle."]
 
 module AssociateFleet : sig
   val error_to_string :
@@ -1216,7 +1232,7 @@ module AssociateFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates the specified fleet with the specified stack.\n"]
+[@@ocaml.doc "Associates the specified fleet with the specified stack."]
 
 module AssociateSoftwareToImageBuilder : sig
   val error_to_string :
@@ -1253,8 +1269,7 @@ module AssociateSoftwareToImageBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Associates license included application(s) with an existing image builder instance.\n"]
+[@@ocaml.doc "Associates license included application(s) with an existing image builder instance."]
 
 module BatchAssociateUserStack : sig
   val error_to_string :
@@ -1284,7 +1299,7 @@ module BatchAssociateUserStack : sig
 end
 [@@ocaml.doc
   "Associates the specified users with the specified stacks. Users in a user pool cannot be \
-   assigned to stacks with fleets that are joined to an Active Directory domain.\n"]
+   assigned to stacks with fleets that are joined to an Active Directory domain."]
 
 module BatchDisassociateUserStack : sig
   val error_to_string :
@@ -1312,7 +1327,7 @@ module BatchDisassociateUserStack : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates the specified users from the specified stacks.\n"]
+[@@ocaml.doc "Disassociates the specified users from the specified stacks."]
 
 module CopyImage : sig
   val error_to_string :
@@ -1354,7 +1369,7 @@ module CopyImage : sig
 end
 [@@ocaml.doc
   "Copies the image within the same region or to a new region within the same AWS account. Note \
-   that any tags you added to the image will not be copied.\n"]
+   that any tags you added to the image will not be copied."]
 
 module CreateAppBlock : sig
   val error_to_string :
@@ -1394,10 +1409,8 @@ end
    hard disk in an S3 bucket. It also stores the setup script with details about how to mount the \
    virtual hard disk. The virtual hard disk includes the application binaries and other files \
    necessary to launch your applications. Multiple applications can be assigned to a single app \
-   block.\n\
-  \ \n\
-  \  This is only supported for Elastic fleets.\n\
-  \  "]
+   block.\n\n\
+  \ This is only supported for Elastic fleets."]
 
 module CreateAppBlockBuilder : sig
   val error_to_string :
@@ -1449,7 +1462,7 @@ module CreateAppBlockBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an app block builder.\n"]
+[@@ocaml.doc "Creates an app block builder."]
 
 module CreateAppBlockBuilderStreamingURL : sig
   val error_to_string :
@@ -1477,7 +1490,7 @@ module CreateAppBlockBuilderStreamingURL : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a URL to start a create app block builder streaming session.\n"]
+[@@ocaml.doc "Creates a URL to start a create app block builder streaming session."]
 
 module CreateApplication : sig
   val error_to_string :
@@ -1520,10 +1533,8 @@ end
    launch applications on Elastic fleet streaming instances. An application consists of the launch \
    details, icon, and display name. Applications are associated with an app block that contains \
    the application binaries and other files. The applications assigned to an Elastic fleet are the \
-   applications users can launch. \n\
-  \ \n\
-  \  This is only supported for Elastic fleets.\n\
-  \  "]
+   applications users can launch. \n\n\
+  \ This is only supported for Elastic fleets."]
 
 module CreateDirectoryConfig : sig
   val error_to_string :
@@ -1566,7 +1577,7 @@ end
 [@@ocaml.doc
   "Creates a Directory Config object in WorkSpaces Applications. This object includes the \
    configuration information required to join fleets and image builders to Microsoft Active \
-   Directory domains.\n"]
+   Directory domains."]
 
 module CreateEntitlement : sig
   val error_to_string :
@@ -1605,7 +1616,7 @@ end
    based on user attributes. Entitlements apply to SAML 2.0 federated user identities. WorkSpaces \
    Applications user pool and streaming URL users are entitled to all applications in a stack. \
    Entitlements don't apply to the desktop stream view application, or to applications managed by \
-   a dynamic app provider using the Dynamic Application Framework.\n"]
+   a dynamic app provider using the Dynamic Application Framework."]
 
 module CreateExportImageTask : sig
   val error_to_string :
@@ -1650,7 +1661,7 @@ module CreateExportImageTask : sig
 end
 [@@ocaml.doc
   "Creates a task to export a WorkSpaces Applications image to an EC2 AMI. This allows you to use \
-   your customized WorkSpaces Applications images with other AWS services or for backup purposes.\n"]
+   your customized WorkSpaces Applications images with other AWS services or for backup purposes."]
 
 module CreateFleet : sig
   val error_to_string :
@@ -1707,7 +1718,7 @@ module CreateFleet : sig
 end
 [@@ocaml.doc
   "Creates a fleet. A fleet consists of streaming instances that your users access for their \
-   applications and desktops.\n"]
+   applications and desktops."]
 
 module CreateImageBuilder : sig
   val error_to_string :
@@ -1765,8 +1776,7 @@ end
 [@@ocaml.doc
   "Creates an image builder. An image builder is a virtual machine that is used to create an \
    image.\n\n\
-  \ The initial state of the builder is [PENDING]. When it is ready, the state is [RUNNING].\n\
-  \ "]
+  \ The initial state of the builder is [PENDING]. When it is ready, the state is [RUNNING]."]
 
 module CreateImageBuilderStreamingURL : sig
   val error_to_string :
@@ -1794,7 +1804,7 @@ module CreateImageBuilderStreamingURL : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a URL to start an image builder streaming session.\n"]
+[@@ocaml.doc "Creates a URL to start an image builder streaming session."]
 
 module CreateImportedImage : sig
   val error_to_string :
@@ -1846,7 +1856,7 @@ end
 [@@ocaml.doc
   "Creates a custom WorkSpaces Applications image by importing an EC2 AMI. This allows you to use \
    your own customized AMI to create WorkSpaces Applications images that support additional \
-   instance types beyond the standard stream.* instances.\n"]
+   instance types beyond the standard stream.* instances."]
 
 module CreateStack : sig
   val error_to_string :
@@ -1894,7 +1904,7 @@ module CreateStack : sig
 end
 [@@ocaml.doc
   "Creates a stack to start streaming applications to users. A stack consists of an associated \
-   fleet, user access policies, and storage configurations. \n"]
+   fleet, user access policies, and storage configurations."]
 
 module CreateStreamingURL : sig
   val error_to_string :
@@ -1930,7 +1940,7 @@ module CreateStreamingURL : sig
 end
 [@@ocaml.doc
   "Creates a temporary URL to start an WorkSpaces Applications streaming session for the specified \
-   user. A streaming URL enables application streaming to be tested without user setup. \n"]
+   user. A streaming URL enables application streaming to be tested without user setup."]
 
 module CreateThemeForStack : sig
   val error_to_string :
@@ -1971,7 +1981,8 @@ module CreateThemeForStack : sig
     result
 end
 [@@ocaml.doc
-  "Creates custom branding that customizes the appearance of the streaming application catalog page.\n"]
+  "Creates custom branding that customizes the appearance of the streaming application catalog \
+   page."]
 
 module CreateUpdatedImage : sig
   val error_to_string :
@@ -2018,11 +2029,10 @@ end
   "Creates a new image with the latest Windows operating system updates, driver updates, and \
    WorkSpaces Applications agent software.\n\n\
   \ For more information, see the \"Update an Image by Using Managed WorkSpaces Applications Image \
-   Updates\" section in \
-   {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/administer-images.html}Administer \
+   Updates\" section in {{: \
+   https://docs.aws.amazon.com/appstream2/latest/developerguide/administer-images.html }Administer \
    Your WorkSpaces Applications Images}, in the {i Amazon WorkSpaces Applications Administration \
-   Guide}.\n\
-  \ "]
+   Guide}."]
 
 module CreateUsageReportSubscription : sig
   val error_to_string :
@@ -2053,7 +2063,7 @@ module CreateUsageReportSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a usage report subscription. Usage reports are generated daily.\n"]
+[@@ocaml.doc "Creates a usage report subscription. Usage reports are generated daily."]
 
 module CreateUser : sig
   val error_to_string :
@@ -2090,7 +2100,7 @@ module CreateUser : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new user in the user pool.\n"]
+[@@ocaml.doc "Creates a new user in the user pool."]
 
 module DeleteAppBlock : sig
   val error_to_string :
@@ -2121,7 +2131,7 @@ module DeleteAppBlock : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an app block.\n"]
+[@@ocaml.doc "Deletes an app block."]
 
 module DeleteAppBlockBuilder : sig
   val error_to_string :
@@ -2157,8 +2167,7 @@ module DeleteAppBlockBuilder : sig
 end
 [@@ocaml.doc
   "Deletes an app block builder.\n\n\
-  \ An app block builder can only be deleted when it has no association with an app block.\n\
-  \ "]
+  \ An app block builder can only be deleted when it has no association with an app block."]
 
 module DeleteApplication : sig
   val error_to_string :
@@ -2192,7 +2201,7 @@ module DeleteApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an application.\n"]
+[@@ocaml.doc "Deletes an application."]
 
 module DeleteDirectoryConfig : sig
   val error_to_string :
@@ -2222,7 +2231,7 @@ module DeleteDirectoryConfig : sig
 end
 [@@ocaml.doc
   "Deletes the specified Directory Config object from WorkSpaces Applications. This object \
-   includes the information required to join streaming instances to an Active Directory domain.\n"]
+   includes the information required to join streaming instances to an Active Directory domain."]
 
 module DeleteEntitlement : sig
   val error_to_string :
@@ -2256,7 +2265,7 @@ module DeleteEntitlement : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified entitlement.\n"]
+[@@ocaml.doc "Deletes the specified entitlement."]
 
 module DeleteFleet : sig
   val error_to_string :
@@ -2287,7 +2296,7 @@ module DeleteFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified fleet.\n"]
+[@@ocaml.doc "Deletes the specified fleet."]
 
 module DeleteImage : sig
   val error_to_string :
@@ -2323,7 +2332,7 @@ module DeleteImage : sig
 end
 [@@ocaml.doc
   "Deletes the specified image. You cannot delete an image when it is in use. After you delete an \
-   image, you cannot provision new capacity using the image.\n"]
+   image, you cannot provision new capacity using the image."]
 
 module DeleteImageBuilder : sig
   val error_to_string :
@@ -2354,7 +2363,7 @@ module DeleteImageBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified image builder and releases the capacity.\n"]
+[@@ocaml.doc "Deletes the specified image builder and releases the capacity."]
 
 module DeleteImagePermissions : sig
   val error_to_string :
@@ -2384,7 +2393,7 @@ module DeleteImagePermissions : sig
 end
 [@@ocaml.doc
   "Deletes permissions for the specified private image. After you delete permissions for an image, \
-   AWS accounts to which you previously granted these permissions can no longer use the image.\n"]
+   AWS accounts to which you previously granted these permissions can no longer use the image."]
 
 module DeleteStack : sig
   val error_to_string :
@@ -2421,7 +2430,7 @@ end
 [@@ocaml.doc
   "Deletes the specified stack. After the stack is deleted, the application streaming environment \
    provided by the stack is no longer available to users. Also, any reservations made for \
-   application streaming sessions for the stack are released.\n"]
+   application streaming sessions for the stack are released."]
 
 module DeleteThemeForStack : sig
   val error_to_string :
@@ -2453,7 +2462,8 @@ module DeleteThemeForStack : sig
     result
 end
 [@@ocaml.doc
-  "Deletes custom branding that customizes the appearance of the streaming application catalog page.\n"]
+  "Deletes custom branding that customizes the appearance of the streaming application catalog \
+   page."]
 
 module DeleteUsageReportSubscription : sig
   val error_to_string :
@@ -2481,7 +2491,7 @@ module DeleteUsageReportSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disables usage report generation.\n"]
+[@@ocaml.doc "Disables usage report generation."]
 
 module DeleteUser : sig
   val error_to_string :
@@ -2506,7 +2516,7 @@ module DeleteUser : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a user from the user pool.\n"]
+[@@ocaml.doc "Deletes a user from the user pool."]
 
 module DescribeAppBlockBuilderAppBlockAssociations : sig
   val error_to_string :
@@ -2534,7 +2544,7 @@ module DescribeAppBlockBuilderAppBlockAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more app block builder associations.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more app block builder associations."]
 
 module DescribeAppBlockBuilders : sig
   val error_to_string :
@@ -2562,7 +2572,7 @@ module DescribeAppBlockBuilders : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more app block builders.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more app block builders."]
 
 module DescribeAppBlocks : sig
   val error_to_string :
@@ -2590,7 +2600,7 @@ module DescribeAppBlocks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more app blocks.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more app blocks."]
 
 module DescribeApplicationFleetAssociations : sig
   val error_to_string :
@@ -2620,7 +2630,7 @@ module DescribeApplicationFleetAssociations : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more application fleet associations. Either \
-   ApplicationArn or FleetName must be specified.\n"]
+   ApplicationArn or FleetName must be specified."]
 
 module DescribeApplications : sig
   val error_to_string :
@@ -2648,7 +2658,7 @@ module DescribeApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more applications.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more applications."]
 
 module DescribeAppLicenseUsage : sig
   val error_to_string :
@@ -2679,7 +2689,7 @@ module DescribeAppLicenseUsage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves license included application usage information.\n"]
+[@@ocaml.doc "Retrieves license included application usage information."]
 
 module DescribeDirectoryConfigs : sig
   val error_to_string :
@@ -2710,8 +2720,7 @@ end
    objects in the account are described. These objects include the configuration information \
    required to join fleets and image builders to Microsoft Active Directory domains. \n\n\
   \ Although the response syntax in this topic includes the account password, this password is not \
-   returned in the actual response.\n\
-  \ "]
+   returned in the actual response."]
 
 module DescribeEntitlements : sig
   val error_to_string :
@@ -2742,7 +2751,7 @@ module DescribeEntitlements : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one of more entitlements.\n"]
+[@@ocaml.doc "Retrieves a list that describes one of more entitlements."]
 
 module DescribeFleets : sig
   val error_to_string :
@@ -2769,7 +2778,7 @@ module DescribeFleets : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more specified fleets, if the fleet names are provided. \
-   Otherwise, all fleets in the account are described.\n"]
+   Otherwise, all fleets in the account are described."]
 
 module DescribeImageBuilders : sig
   val error_to_string :
@@ -2796,7 +2805,7 @@ module DescribeImageBuilders : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more specified image builders, if the image builder \
-   names are provided. Otherwise, all image builders in the account are described.\n"]
+   names are provided. Otherwise, all image builders in the account are described."]
 
 module DescribeImagePermissions : sig
   val error_to_string :
@@ -2823,7 +2832,7 @@ module DescribeImagePermissions : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes the permissions for shared AWS account IDs on a private image \
-   that you own. \n"]
+   that you own."]
 
 module DescribeImages : sig
   val error_to_string :
@@ -2853,7 +2862,7 @@ module DescribeImages : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more specified images, if the image names or image ARNs \
-   are provided. Otherwise, all images in the account are described.\n"]
+   are provided. Otherwise, all images in the account are described."]
 
 module DescribeSessions : sig
   val error_to_string :
@@ -2882,7 +2891,7 @@ end
   "Retrieves a list that describes the streaming sessions for a specified stack and fleet. If a \
    UserId is provided for the stack and fleet, only streaming sessions for that user are \
    described. If an authentication type is not provided, the default is to authenticate users \
-   using a streaming URL.\n"]
+   using a streaming URL."]
 
 module DescribeSoftwareAssociations : sig
   val error_to_string :
@@ -2910,7 +2919,7 @@ module DescribeSoftwareAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves license included application associations for a specified resource.\n"]
+[@@ocaml.doc "Retrieves license included application associations for a specified resource."]
 
 module DescribeStacks : sig
   val error_to_string :
@@ -2937,7 +2946,7 @@ module DescribeStacks : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes one or more specified stacks, if the stack names are provided. \
-   Otherwise, all stacks in the account are described.\n"]
+   Otherwise, all stacks in the account are described."]
 
 module DescribeThemeForStack : sig
   val error_to_string :
@@ -2967,7 +2976,7 @@ module DescribeThemeForStack : sig
 end
 [@@ocaml.doc
   "Retrieves a list that describes the theme for a specified stack. A theme is custom branding \
-   that customizes the appearance of the streaming application catalog page.\n"]
+   that customizes the appearance of the streaming application catalog page."]
 
 module DescribeUsageReportSubscriptions : sig
   val error_to_string :
@@ -2995,7 +3004,7 @@ module DescribeUsageReportSubscriptions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more usage report subscriptions.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more usage report subscriptions."]
 
 module DescribeUsers : sig
   val error_to_string :
@@ -3026,7 +3035,7 @@ module DescribeUsers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list that describes one or more specified users in the user pool.\n"]
+[@@ocaml.doc "Retrieves a list that describes one or more specified users in the user pool."]
 
 module DescribeUserStackAssociations : sig
   val error_to_string :
@@ -3057,16 +3066,9 @@ end
 [@@ocaml.doc
   "Retrieves a list that describes the UserStackAssociation objects. You must specify either or \
    both of the following:\n\n\
-  \ {ul\n\
-  \       {-  The stack name\n\
-  \           \n\
-  \            }\n\
-  \       {-  The user name (email address of the user associated with the stack) and the \
-   authentication type for the user\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- The stack name} {- The user name (email address of the user associated with the stack) \
+   and the authentication type for the user}}"]
 
 module DisableUser : sig
   val error_to_string :
@@ -3093,7 +3095,7 @@ module DisableUser : sig
 end
 [@@ocaml.doc
   "Disables the specified user in the user pool. Users can't sign in to WorkSpaces Applications \
-   until they are re-enabled. This action does not delete the user. \n"]
+   until they are re-enabled. This action does not delete the user."]
 
 module DisassociateAppBlockBuilderAppBlock : sig
   val error_to_string :
@@ -3127,7 +3129,7 @@ module DisassociateAppBlockBuilderAppBlock : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates a specified app block builder from a specified app block.\n"]
+[@@ocaml.doc "Disassociates a specified app block builder from a specified app block."]
 
 module DisassociateApplicationFleet : sig
   val error_to_string :
@@ -3158,7 +3160,7 @@ module DisassociateApplicationFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates the specified application from the fleet.\n"]
+[@@ocaml.doc "Disassociates the specified application from the fleet."]
 
 module DisassociateApplicationFromEntitlement : sig
   val error_to_string :
@@ -3189,7 +3191,7 @@ module DisassociateApplicationFromEntitlement : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified application from the specified entitlement.\n"]
+[@@ocaml.doc "Deletes the specified application from the specified entitlement."]
 
 module DisassociateFleet : sig
   val error_to_string :
@@ -3223,7 +3225,7 @@ module DisassociateFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates the specified fleet from the specified stack.\n"]
+[@@ocaml.doc "Disassociates the specified fleet from the specified stack."]
 
 module DisassociateSoftwareFromImageBuilder : sig
   val error_to_string :
@@ -3258,7 +3260,7 @@ module DisassociateSoftwareFromImageBuilder : sig
     result
 end
 [@@ocaml.doc
-  "Removes license included application(s) association(s) from an image builder instance.\n"]
+  "Removes license included application(s) association(s) from an image builder instance."]
 
 module DrainSessionInstance : sig
   val error_to_string :
@@ -3292,7 +3294,7 @@ end
 [@@ocaml.doc
   "Drains the instance hosting the specified streaming session. The instance stops accepting new \
    sessions while existing sessions continue uninterrupted. Once all sessions end, the instance is \
-   reclaimed and replaced. This only applies to multi-session fleets.\n"]
+   reclaimed and replaced. This only applies to multi-session fleets."]
 
 module EnableUser : sig
   val error_to_string :
@@ -3322,7 +3324,7 @@ module EnableUser : sig
 end
 [@@ocaml.doc
   "Enables a user in the user pool. After being enabled, users can sign in to WorkSpaces \
-   Applications and open applications from the stacks to which they are assigned.\n"]
+   Applications and open applications from the stacks to which they are assigned."]
 
 module ExpireSession : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -3339,7 +3341,7 @@ module ExpireSession : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Immediately stops the specified streaming session.\n"]
+[@@ocaml.doc "Immediately stops the specified streaming session."]
 
 module GetExportImageTask : sig
   val error_to_string :
@@ -3369,7 +3371,7 @@ module GetExportImageTask : sig
 end
 [@@ocaml.doc
   "Retrieves information about an export image task, including its current state, progress, and \
-   any error details.\n"]
+   any error details."]
 
 module ListAssociatedFleets : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -3386,7 +3388,7 @@ module ListAssociatedFleets : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the name of the fleet that is associated with the specified stack.\n"]
+[@@ocaml.doc "Retrieves the name of the fleet that is associated with the specified stack."]
 
 module ListAssociatedStacks : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -3403,7 +3405,7 @@ module ListAssociatedStacks : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the name of the stack with which the specified fleet is associated.\n"]
+[@@ocaml.doc "Retrieves the name of the stack with which the specified fleet is associated."]
 
 module ListEntitledApplications : sig
   val error_to_string :
@@ -3434,7 +3436,7 @@ module ListEntitledApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of entitled applications.\n"]
+[@@ocaml.doc "Retrieves a list of entitled applications."]
 
 module ListExportImageTasks : sig
   val error_to_string :
@@ -3461,7 +3463,7 @@ module ListExportImageTasks : sig
 end
 [@@ocaml.doc
   "Lists export image tasks, with optional filtering and pagination. Use this operation to monitor \
-   the status of multiple export operations.\n"]
+   the status of multiple export operations."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -3489,10 +3491,9 @@ end
 [@@ocaml.doc
   "Retrieves a list of all tags for the specified WorkSpaces Applications resource. You can tag \
    WorkSpaces Applications image builders, images, fleets, and stacks.\n\n\
-  \ For more information about tags, see \
-   {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging Your \
-   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-  \ "]
+  \ For more information about tags, see {{: \
+   https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging Your \
+   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
 
 module StartAppBlockBuilder : sig
   val error_to_string :
@@ -3537,11 +3538,9 @@ module StartAppBlockBuilder : sig
 end
 [@@ocaml.doc
   "Starts an app block builder.\n\n\
-  \ An app block builder can only be started when it's associated with an app block.\n\
-  \ \n\
-  \  Starting an app block builder starts a new instance, which is equivalent to an elastic fleet \
-   instance with application builder assistance functionality.\n\
-  \  "]
+  \ An app block builder can only be started when it's associated with an app block.\n\n\
+  \ Starting an app block builder starts a new instance, which is equivalent to an elastic fleet \
+   instance with application builder assistance functionality."]
 
 module StartFleet : sig
   val error_to_string :
@@ -3587,7 +3586,7 @@ module StartFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts the specified fleet.\n"]
+[@@ocaml.doc "Starts the specified fleet."]
 
 module StartImageBuilder : sig
   val error_to_string :
@@ -3624,7 +3623,7 @@ module StartImageBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts the specified image builder.\n"]
+[@@ocaml.doc "Starts the specified image builder."]
 
 module StartSoftwareDeploymentToImageBuilder : sig
   val error_to_string :
@@ -3655,7 +3654,7 @@ module StartSoftwareDeploymentToImageBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Initiates license included applications deployment to an image builder instance.\n"]
+[@@ocaml.doc "Initiates license included applications deployment to an image builder instance."]
 
 module StopAppBlockBuilder : sig
   val error_to_string :
@@ -3688,8 +3687,7 @@ module StopAppBlockBuilder : sig
 end
 [@@ocaml.doc
   "Stops an app block builder.\n\n\
-  \ Stopping an app block builder terminates the instance, and the instance state is not persisted.\n\
-  \ "]
+  \ Stopping an app block builder terminates the instance, and the instance state is not persisted."]
 
 module StopFleet : sig
   val error_to_string :
@@ -3717,7 +3715,7 @@ module StopFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the specified fleet.\n"]
+[@@ocaml.doc "Stops the specified fleet."]
 
 module StopImageBuilder : sig
   val error_to_string :
@@ -3748,7 +3746,7 @@ module StopImageBuilder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the specified image builder.\n"]
+[@@ocaml.doc "Stops the specified image builder."]
 
 module TagResource : sig
   val error_to_string :
@@ -3783,15 +3781,12 @@ end
   "Adds or overwrites one or more tags for the specified WorkSpaces Applications resource. You can \
    tag WorkSpaces Applications image builders, images, fleets, and stacks.\n\n\
   \ Each tag consists of a key and an optional value. If a resource already has a tag with the \
-   same key, this operation updates its value.\n\
-  \ \n\
-  \  To list the current tags for your resources, use [ListTagsForResource]. To disassociate tags \
-   from your resources, use [UntagResource].\n\
-  \  \n\
-  \   For more information about tags, see \
-   {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging Your \
-   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-  \   "]
+   same key, this operation updates its value.\n\n\
+  \ To list the current tags for your resources, use {!module-ListTagsForResource}. To \
+   disassociate tags from your resources, use {!module-UntagResource}.\n\n\
+  \ For more information about tags, see {{: \
+   https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging Your \
+   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -3818,12 +3813,10 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Disassociates one or more specified tags from the specified WorkSpaces Applications resource.\n\n\
-  \ To list the current tags for your resources, use [ListTagsForResource].\n\
-  \ \n\
-  \  For more information about tags, see \
-   {{:https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html}Tagging Your \
-   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}.\n\
-  \  "]
+  \ To list the current tags for your resources, use {!module-ListTagsForResource}.\n\n\
+  \ For more information about tags, see {{: \
+   https://docs.aws.amazon.com/appstream2/latest/developerguide/tagging-basic.html }Tagging Your \
+   Resources} in the {i Amazon WorkSpaces Applications Administration Guide}."]
 
 module UpdateAppBlockBuilder : sig
   val error_to_string :
@@ -3880,8 +3873,7 @@ end
   \ If the app block builder is in the [STARTING] or [STOPPING] state, you can't update it. If the \
    app block builder is in the [RUNNING] state, you can only update the DisplayName and \
    Description. If the app block builder is in the [STOPPED] state, you can update any attribute \
-   except the Name.\n\
-  \ "]
+   except the Name."]
 
 module UpdateApplication : sig
   val error_to_string :
@@ -3912,7 +3904,7 @@ module UpdateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified application.\n"]
+[@@ocaml.doc "Updates the specified application."]
 
 module UpdateDirectoryConfig : sig
   val error_to_string :
@@ -3955,7 +3947,7 @@ end
 [@@ocaml.doc
   "Updates the specified Directory Config object in WorkSpaces Applications. This object includes \
    the configuration information required to join fleets and image builders to Microsoft Active \
-   Directory domains.\n"]
+   Directory domains."]
 
 module UpdateEntitlement : sig
   val error_to_string :
@@ -3989,7 +3981,7 @@ module UpdateEntitlement : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified entitlement.\n"]
+[@@ocaml.doc "Updates the specified entitlement."]
 
 module UpdateFleet : sig
   val error_to_string :
@@ -4046,27 +4038,23 @@ module UpdateFleet : sig
 end
 [@@ocaml.doc
   "Updates the specified fleet.\n\n\
-  \ If the fleet is in the [STOPPED] state, you can update any attribute except the fleet name.\n\
+  \ If the fleet is in the [STOPPED] state, you can update any attribute except the fleet name.\n\n\
+  \ If the fleet is in the [RUNNING] state, you can update the following based on the fleet type:\n\n\
   \ \n\
-  \  If the fleet is in the [RUNNING] state, you can update the following based on the fleet type:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  Always-On and On-Demand fleet types\n\
-  \             \n\
-  \              You can update the [DisplayName], [ComputeCapacity], [ImageARN], [ImageName], \
-   [IdleDisconnectTimeoutInSeconds], and [DisconnectTimeoutInSeconds] attributes.\n\
-  \              \n\
-  \               }\n\
-  \         {-  Elastic fleet type\n\
-  \             \n\
-  \              You can update the [DisplayName], [IdleDisconnectTimeoutInSeconds], \
-   [DisconnectTimeoutInSeconds], [MaxConcurrentSessions], [SessionScriptS3Location] and \
-   [UsbDeviceFilterStrings] attributes.\n\
-  \              \n\
-  \               }\n\
-  \         }\n\
-  \   If the fleet is in the [STARTING] or [STOPPED] state, you can't update it.\n\
-  \   "]
+   {ul {- Always-On and On-Demand fleet types\n\n\
+  \ You can update the {!Types.type-update_fleet_request.display_name}, \
+   {!Types.type-update_fleet_request.compute_capacity}, [ImageARN], \
+   {!Types.type-update_fleet_request.image_name}, \
+   {!Types.type-update_fleet_request.idle_disconnect_timeout_in_seconds}, and \
+   {!Types.type-update_fleet_request.disconnect_timeout_in_seconds} attributes.} {- Elastic fleet \
+   type\n\n\
+  \ You can update the {!Types.type-update_fleet_request.display_name}, \
+   {!Types.type-update_fleet_request.idle_disconnect_timeout_in_seconds}, \
+   {!Types.type-update_fleet_request.disconnect_timeout_in_seconds}, \
+   {!Types.type-update_fleet_request.max_concurrent_sessions}, \
+   {!Types.type-update_fleet_request.session_script_s3_location} and \
+   {!Types.type-update_fleet_request.usb_device_filter_strings} attributes.}}\n\
+  \ If the fleet is in the [STARTING] or [STOPPED] state, you can't update it."]
 
 module UpdateImagePermissions : sig
   val error_to_string :
@@ -4097,7 +4085,7 @@ module UpdateImagePermissions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds or updates permissions for the specified private image. \n"]
+[@@ocaml.doc "Adds or updates permissions for the specified private image."]
 
 module UpdateStack : sig
   val error_to_string :
@@ -4146,9 +4134,9 @@ module UpdateStack : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified fields for the specified stack.\n"]
+[@@ocaml.doc "Updates the specified fields for the specified stack."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateThemeForStack : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4188,7 +4176,8 @@ module UpdateThemeForStack : sig
     result
 end
 [@@ocaml.doc
-  "Updates custom branding that customizes the appearance of the streaming application catalog page.\n"]
+  "Updates custom branding that customizes the appearance of the streaming application catalog \
+   page."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

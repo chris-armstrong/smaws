@@ -50,19 +50,17 @@ end
    [value]. You specify the certificate on input by its Amazon Resource Name (ARN). You specify \
    the tag by using a key-value pair. \n\n\
   \  This action applies only to the [certificate] resource type. For all other ACM resource \
-   types, use [TagResource] instead.\n\
-  \  \n\
-  \    You can apply a tag to just one certificate if you want to identify a specific \
-   characteristic of that certificate, or you can apply the same tag to multiple certificates if \
-   you want to filter for a common relationship among those certificates. Similarly, you can apply \
-   the same tag to multiple resources if you want to specify a relationship among those resources. \
-   For example, you can add the same tag to an ACM certificate and an Elastic Load Balancing load \
-   balancer to indicate that they are both used by the same website. For more information, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/tags.html}Tagging ACM certificates}. \n\
-  \    \n\
-  \     To remove one or more tags, use the [RemoveTagsFromCertificate] action. To view all of the \
-   tags that have been applied to the certificate, use the [ListTagsForCertificate] action. \n\
-  \     "]
+   types, use {!module-TagResource} instead.\n\n\
+  \  You can apply a tag to just one certificate if you want to identify a specific characteristic \
+   of that certificate, or you can apply the same tag to multiple certificates if you want to \
+   filter for a common relationship among those certificates. Similarly, you can apply the same \
+   tag to multiple resources if you want to specify a relationship among those resources. For \
+   example, you can add the same tag to an ACM certificate and an Elastic Load Balancing load \
+   balancer to indicate that they are both used by the same website. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/tags.html }Tagging ACM certificates}. \n\n\
+  \ To remove one or more tags, use the {!module-RemoveTagsFromCertificate} action. To view all of \
+   the tags that have been applied to the certificate, use the {!module-ListTagsForCertificate} \
+   action."]
 
 module CreateAcmeDomainValidation : sig
   val error_to_string :
@@ -108,7 +106,7 @@ end
 [@@ocaml.doc
   "Creates a domain validation for an ACME endpoint. Domain validations authorize the endpoint to \
    issue certificates for specified domain names. You configure prevalidation to prove domain \
-   ownership.\n"]
+   ownership."]
 
 module CreateAcmeEndpoint : sig
   val error_to_string :
@@ -151,7 +149,7 @@ end
 [@@ocaml.doc
   "Creates an ACME endpoint, which is a managed ACME server with a unique endpoint URL. After \
    creation, ACME clients can use the endpoint URL to automate certificate issuance using the ACME \
-   protocol.\n"]
+   protocol."]
 
 module CreateAcmeExternalAccountBinding : sig
   val error_to_string :
@@ -197,7 +195,7 @@ end
 [@@ocaml.doc
   "Creates an external account binding (EAB) for an ACME endpoint. An EAB provides credentials \
    that authorize an ACME client to register an account with the endpoint. Each EAB is associated \
-   with an IAM role that controls what certificate operations the ACME client can perform.\n"]
+   with an IAM role that controls what certificate operations the ACME client can perform."]
 
 module DeleteAcmeDomainValidation : sig
   val error_to_string :
@@ -236,7 +234,7 @@ module DeleteAcmeDomainValidation : sig
 end
 [@@ocaml.doc
   "Deletes a domain validation. After deletion, the ACME endpoint can no longer issue certificates \
-   for the associated domain.\n"]
+   for the associated domain."]
 
 module DeleteAcmeEndpoint : sig
   val error_to_string :
@@ -276,7 +274,7 @@ end
 [@@ocaml.doc
   "Deletes an ACME endpoint. After deletion, the endpoint URL is no longer accessible and ACME \
    clients cannot issue certificates through it. Any existing external account bindings and domain \
-   validations associated with the endpoint are also deleted.\n"]
+   validations associated with the endpoint are also deleted."]
 
 module DeleteAcmeExternalAccountBinding : sig
   val error_to_string :
@@ -312,7 +310,7 @@ module DeleteAcmeExternalAccountBinding : sig
 end
 [@@ocaml.doc
   "Deletes an external account binding. Previously fetched credentials for this binding will no \
-   longer be usable for account registration. A deleted binding cannot be recovered.\n"]
+   longer be usable for account registration. A deleted binding cannot be recovered."]
 
 module DeleteCertificate : sig
   val error_to_string :
@@ -359,25 +357,21 @@ end
   "Deletes a certificate and its associated private key. If this action succeeds, the certificate \
    is not available for use by Amazon Web Services services integrated with ACM. Deleting a \
    certificate is eventually consistent. The may be a short delay before the certificate no longer \
-   appears in the list that can be displayed by calling the [ListCertificates] action or be \
-   retrieved by calling the [GetCertificate] action.\n\n\
+   appears in the list that can be displayed by calling the {!module-ListCertificates} action or \
+   be retrieved by calling the {!module-GetCertificate} action.\n\n\
   \  You cannot delete an ACM certificate that is being used by another Amazon Web Services \
    service. To delete a certificate that is in use, you must first remove the certificate \
-   association using the console or the CLI for the associated service.\n\
-  \  \n\
-  \   Deleting a certificate issued by a private certificate authority (CA) has no effect on the \
+   association using the console or the CLI for the associated service.\n\n\
+  \ Deleting a certificate issued by a private certificate authority (CA) has no effect on the CA. \
+   You will continue to be charged for the CA until it is deleted. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html } Deleting Your Private \
+   CA} in the {i Private Certificate Authority User Guide}.\n\n\
+  \ You cannot delete a certificate with a {!Types.type-certificate_key_pair_origin} of [ACME]. \
+   ACM automatically deletes these certificates 1 year after they expire.\n\n\
+  \  Deleting a certificate issued by a private certificate authority (CA) has no effect on the \
    CA. You will continue to be charged for the CA until it is deleted. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html} Deleting Your \
-   Private CA} in the {i Private Certificate Authority User Guide}.\n\
-  \   \n\
-  \    You cannot delete a certificate with a [CertificateKeyPairOrigin] of [ACME]. ACM \
-   automatically deletes these certificates 1 year after they expire.\n\
-  \    \n\
-  \      Deleting a certificate issued by a private certificate authority (CA) has no effect on \
-   the CA. You will continue to be charged for the CA until it is deleted. For more information, \
-   see {{:https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html}Deleting your \
-   private CA} in the {i Amazon Web Services Private Certificate Authority User Guide}.\n\
-  \      "]
+   {{: https://docs.aws.amazon.com/privateca/latest/userguide/PCADeleteCA.html }Deleting your \
+   private CA} in the {i Amazon Web Services Private Certificate Authority User Guide}."]
 
 module DescribeAcmeAccount : sig
   val error_to_string :
@@ -416,7 +410,7 @@ module DescribeAcmeAccount : sig
 end
 [@@ocaml.doc
   "Returns detailed metadata about the specified ACME account, including its status, public key \
-   thumbprint, and associated external account binding.\n"]
+   thumbprint, and associated external account binding."]
 
 module DescribeAcmeDomainValidation : sig
   val error_to_string :
@@ -455,7 +449,7 @@ module DescribeAcmeDomainValidation : sig
 end
 [@@ocaml.doc
   "Returns detailed metadata about the specified domain validation, including its status, domain \
-   scope, and DNS resource records required for validation.\n"]
+   scope, and DNS resource records required for validation."]
 
 module DescribeAcmeEndpoint : sig
   val error_to_string :
@@ -494,7 +488,7 @@ module DescribeAcmeEndpoint : sig
 end
 [@@ocaml.doc
   "Returns detailed metadata about the specified ACME endpoint, including its status, URL, \
-   authorization behavior, and certificate authority configuration.\n"]
+   authorization behavior, and certificate authority configuration."]
 
 module DescribeAcmeExternalAccountBinding : sig
   val error_to_string :
@@ -533,7 +527,7 @@ module DescribeAcmeExternalAccountBinding : sig
 end
 [@@ocaml.doc
   "Returns detailed metadata about the specified external account binding, including the \
-   associated IAM role, expiration time, and usage history.\n"]
+   associated IAM role, expiration time, and usage history."]
 
 module DescribeCertificate : sig
   val error_to_string :
@@ -566,9 +560,8 @@ module DescribeCertificate : sig
 end
 [@@ocaml.doc
   "Returns detailed metadata about the specified ACM certificate.\n\n\
-  \ If you have just created a certificate using the [RequestCertificate] action, there is a delay \
-   of several seconds before you can retrieve information about it.\n\
-  \ "]
+  \ If you have just created a certificate using the {!module-RequestCertificate} action, there is \
+   a delay of several seconds before you can retrieve information about it."]
 
 module ExportCertificate : sig
   val error_to_string :
@@ -612,14 +605,10 @@ end
    certificate. For security, you must assign a passphrase for the private key when exporting it. \
    \n\n\
   \ For information about exporting and formatting a certificate using the ACM console or CLI, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/export-private.html}Export a private \
-   certificate} and \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/export-public-certificate}Export a public \
-   certificate}.\n\
-  \ \n\
-  \   ACM public certificates created prior to June 17, 2025 cannot be exported.\n\
-  \   \n\
-  \    "]
+   {{: https://docs.aws.amazon.com/acm/latest/userguide/export-private.html }Export a private \
+   certificate} and {{: https://docs.aws.amazon.com/acm/latest/userguide/export-public-certificate \
+   }Export a public certificate}.\n\n\
+  \  ACM public certificates created prior to June 17, 2025 cannot be exported."]
 
 module GetAccountConfiguration : sig
   val error_to_string :
@@ -648,7 +637,7 @@ module GetAccountConfiguration : sig
     result
 end
 [@@ocaml.doc
-  "Returns the account configuration options associated with an Amazon Web Services account.\n"]
+  "Returns the account configuration options associated with an Amazon Web Services account."]
 
 module GetAcmeExternalAccountBindingCredentials : sig
   val error_to_string :
@@ -687,7 +676,7 @@ module GetAcmeExternalAccountBindingCredentials : sig
 end
 [@@ocaml.doc
   "Retrieves the key ID and MAC key credentials for an external account binding. These credentials \
-   are used by ACME clients during account registration to bind to the endpoint.\n"]
+   are used by ACME clients during account registration to bind to the endpoint."]
 
 module GetCertificate : sig
   val error_to_string :
@@ -723,12 +712,12 @@ module GetCertificate : sig
 end
 [@@ocaml.doc
   "Retrieves a certificate and its certificate chain. The certificate may be either a public or \
-   private certificate issued using the ACM [RequestCertificate] action, or a certificate imported \
-   into ACM using the [ImportCertificate] action. The chain consists of the certificate of the \
-   issuing CA and the intermediate certificates of any other subordinate CAs. All of the \
-   certificates are base64 encoded. You can use \
-   {{:https://wiki.openssl.org/index.php/Command_Line_Utilities}OpenSSL} to decode the \
-   certificates and inspect individual fields.\n"]
+   private certificate issued using the ACM {!module-RequestCertificate} action, or a certificate \
+   imported into ACM using the {!module-ImportCertificate} action. The chain consists of the \
+   certificate of the issuing CA and the intermediate certificates of any other subordinate CAs. \
+   All of the certificates are base64 encoded. You can use {{: \
+   https://wiki.openssl.org/index.php/Command_Line_Utilities }OpenSSL} to decode the certificates \
+   and inspect individual fields."]
 
 module ImportCertificate : sig
   val error_to_string :
@@ -779,70 +768,37 @@ module ImportCertificate : sig
 end
 [@@ocaml.doc
   "Imports a certificate into Certificate Manager (ACM) to use with services that are integrated \
-   with ACM. Note that \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html}integrated services} \
-   allow only certificate types and keys they support to be associated with their resources. \
-   Further, their support differs depending on whether the certificate is imported into IAM or \
-   into ACM. For more information, see the documentation for each service. For more information \
-   about importing certificates into ACM, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html}Importing \
+   with ACM. Note that {{: https://docs.aws.amazon.com/acm/latest/userguide/acm-services.html \
+   }integrated services} allow only certificate types and keys they support to be associated with \
+   their resources. Further, their support differs depending on whether the certificate is \
+   imported into IAM or into ACM. For more information, see the documentation for each service. \
+   For more information about importing certificates into ACM, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html }Importing \
    Certificates} in the {i Certificate Manager User Guide}. \n\n\
-  \  ACM does not provide \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html}managed renewal} for \
-   certificates that you import.\n\
-  \  \n\
-  \    Note the following guidelines when importing third party certificates:\n\
-  \    \n\
-  \     {ul\n\
-  \           {-  You must enter the private key that matches the certificate you are importing.\n\
-  \               \n\
-  \                }\n\
-  \           {-  The private key must be unencrypted. You cannot import a private key that is \
-   protected by a password or a passphrase.\n\
-  \               \n\
-  \                }\n\
-  \           {-  The private key must be no larger than 5 KB (5,120 bytes).\n\
-  \               \n\
-  \                }\n\
-  \           {-  The certificate, private key, and certificate chain must be PEM-encoded.\n\
-  \               \n\
-  \                }\n\
-  \           {-  The current time must be between the [Not Before] and [Not After] certificate \
-   fields.\n\
-  \               \n\
-  \                }\n\
-  \           {-  The [Issuer] field must not be empty.\n\
-  \               \n\
-  \                }\n\
-  \           {-  The OCSP authority URL, if present, must not exceed 1000 characters.\n\
-  \               \n\
-  \                }\n\
-  \           {-  To import a new certificate, omit the [CertificateArn] argument. Include this \
-   argument only when you want to replace a previously imported certificate.\n\
-  \               \n\
-  \                }\n\
-  \           {-  When you import a certificate by using the CLI, you must specify the \
+  \  ACM does not provide {{: https://docs.aws.amazon.com/acm/latest/userguide/acm-renewal.html \
+   }managed renewal} for certificates that you import.\n\n\
+  \  Note the following guidelines when importing third party certificates:\n\n\
+  \ \n\
+   {ul {- You must enter the private key that matches the certificate you are importing.} {- The \
+   private key must be unencrypted. You cannot import a private key that is protected by a \
+   password or a passphrase.} {- The private key must be no larger than 5 KB (5,120 bytes).} {- \
+   The certificate, private key, and certificate chain must be PEM-encoded.} {- The current time \
+   must be between the [Not Before] and [Not After] certificate fields.} {- The [Issuer] field \
+   must not be empty.} {- The OCSP authority URL, if present, must not exceed 1000 characters.} {- \
+   To import a new certificate, omit the {!Types.type-import_certificate_request.certificate_arn} \
+   argument. Include this argument only when you want to replace a previously imported \
+   certificate.} {- When you import a certificate by using the CLI, you must specify the \
    certificate, the certificate chain, and the private key by their file names preceded by \
    [fileb://]. For example, you can specify a certificate saved in the [C:\\temp] folder as \
    [fileb://C:\\temp\\certificate_to_import.pem]. If you are making an HTTP or HTTPS Query \
-   request, include these arguments as BLOBs. \n\
-  \               \n\
-  \                }\n\
-  \           {-  When you import a certificate by using an SDK, you must specify the certificate, \
-   the certificate chain, and the private key files in the manner required by the programming \
-   language you're using. \n\
-  \               \n\
-  \                }\n\
-  \           {-  The cryptographic algorithm of an imported certificate must match the algorithm \
-   of the signing CA. For example, if the signing CA key type is RSA, then the certificate key \
-   type must also be RSA.\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   This operation returns the \
-   {{:https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html}Amazon Resource \
-   Name (ARN)} of the imported certificate.\n\
-  \   "]
+   request, include these arguments as BLOBs.} {- When you import a certificate by using an SDK, \
+   you must specify the certificate, the certificate chain, and the private key files in the \
+   manner required by the programming language you're using.} {- The cryptographic algorithm of an \
+   imported certificate must match the algorithm of the signing CA. For example, if the signing CA \
+   key type is RSA, then the certificate key type must also be RSA.}}\n\
+  \ This operation returns the {{: \
+   https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html }Amazon Resource \
+   Name (ARN)} of the imported certificate."]
 
 module ListAcmeAccounts : sig
   val error_to_string :
@@ -881,7 +837,7 @@ module ListAcmeAccounts : sig
 end
 [@@ocaml.doc
   "Retrieves a list of ACME accounts registered with the specified ACME endpoint. ACME accounts \
-   are created when clients use external account binding credentials to register.\n"]
+   are created when clients use external account binding credentials to register."]
 
 module ListAcmeDomainValidations : sig
   val error_to_string :
@@ -918,7 +874,7 @@ module ListAcmeDomainValidations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of domain validations for the specified ACME endpoint.\n"]
+[@@ocaml.doc "Retrieves a list of domain validations for the specified ACME endpoint."]
 
 module ListAcmeEndpoints : sig
   val error_to_string :
@@ -954,7 +910,7 @@ module ListAcmeEndpoints : sig
 end
 [@@ocaml.doc
   "Retrieves a list of ACME endpoints in your account. Use this operation to view all configured \
-   ACME endpoints and their current status.\n"]
+   ACME endpoints and their current status."]
 
 module ListAcmeExternalAccountBindings : sig
   val error_to_string :
@@ -991,7 +947,7 @@ module ListAcmeExternalAccountBindings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of external account bindings for the specified ACME endpoint.\n"]
+[@@ocaml.doc "Retrieves a list of external account bindings for the specified ACME endpoint."]
 
 module ListCertificates : sig
   val error_to_string :
@@ -1023,11 +979,10 @@ end
   "Retrieves a list of certificate ARNs and domain names. You can request that only certificates \
    that match a specific status be listed. You can also filter by specific attributes of the \
    certificate. Default filtering returns only [RSA_2048] certificates. For more information, see \
-   [Filters].\n\n\
-  \  By default, this action does not return certificates with a [CertificateKeyPairOrigin] of \
-   [ACME]. To include ACME certificates, specify [ACME] in the [CertificateKeyPairOrigins] filter.\n\
-  \  \n\
-  \   "]
+   {!Types.type-filters}.\n\n\
+  \  By default, this action does not return certificates with a \
+   {!Types.type-certificate_key_pair_origin} of [ACME]. To include ACME certificates, specify \
+   [ACME] in the {!Types.type-list_certificates_request.certificate_key_pair_origins} filter."]
 
 module ListTagsForCertificate : sig
   val error_to_string :
@@ -1061,11 +1016,10 @@ end
 [@@ocaml.doc
   "Lists the tags that have been applied to the ACM certificate. Use the certificate's Amazon \
    Resource Name (ARN) to specify the certificate. To add a tag to an ACM certificate, use the \
-   [AddTagsToCertificate] action. To delete a tag, use the [RemoveTagsFromCertificate] action. \n\n\
+   {!module-AddTagsToCertificate} action. To delete a tag, use the \
+   {!module-RemoveTagsFromCertificate} action. \n\n\
   \  This action applies only to the [certificate] resource type. For all other ACM resource \
-   types, use [ListTagsForResource] instead.\n\
-  \  \n\
-  \   "]
+   types, use {!module-ListTagsForResource} instead."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1096,11 +1050,9 @@ end
 [@@ocaml.doc
   "Lists the tags associated with an ACM resource.\n\n\
   \  Use this action for all ACM resource types except the [certificate] resource type. For \
-   certificate resources, use [ListTagsForCertificate] instead.\n\
-  \  \n\
-  \    To add one or more tags, use the [TagResource] action. To remove one or more tags, use the \
-   [UntagResource] action.\n\
-  \    "]
+   certificate resources, use {!module-ListTagsForCertificate} instead.\n\n\
+  \  To add one or more tags, use the {!module-TagResource} action. To remove one or more tags, \
+   use the {!module-UntagResource} action."]
 
 module PutAccountConfiguration : sig
   val error_to_string :
@@ -1139,8 +1091,7 @@ end
   \ The supported configuration option is [DaysBeforeExpiry]. This option specifies the number of \
    days prior to certificate expiration when ACM starts generating [EventBridge] events. ACM sends \
    one event per day per certificate until the certificate expires. By default, accounts receive \
-   events starting 45 days before certificate expiration.\n\
-  \ "]
+   events starting 45 days before certificate expiration."]
 
 module RemoveTagsFromCertificate : sig
   val error_to_string :
@@ -1189,12 +1140,10 @@ end
    regardless of value. If you specify a value, the tag is removed only if it is associated with \
    the specified value. \n\n\
   \  This action applies only to the [certificate] resource type. For all other ACM resource \
-   types, use [UntagResource] instead.\n\
-  \  \n\
-  \    To add tags to a certificate, use the [AddTagsToCertificate] action. To view all of the \
-   tags that have been applied to a specific ACM certificate, use the [ListTagsForCertificate] \
-   action. \n\
-  \    "]
+   types, use {!module-UntagResource} instead.\n\n\
+  \  To add tags to a certificate, use the {!module-AddTagsToCertificate} action. To view all of \
+   the tags that have been applied to a specific ACM certificate, use the \
+   {!module-ListTagsForCertificate} action."]
 
 module RenewCertificate : sig
   val error_to_string :
@@ -1229,13 +1178,13 @@ module RenewCertificate : sig
     result
 end
 [@@ocaml.doc
-  "Renews an {{:https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html}eligible ACM \
-   certificate}. In order to renew your Amazon Web Services Private CA certificates with ACM, you \
-   must first \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/assign-permissions.html#PcaPermissions}grant \
-   the ACM service principal permission to do so}. For more information, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html}Testing Managed \
-   Renewal} in the ACM User Guide.\n"]
+  "Renews an {{: https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html }eligible \
+   ACM certificate}. In order to renew your Amazon Web Services Private CA certificates with ACM, \
+   you must first {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/assign-permissions.html#PcaPermissions \
+   }grant the ACM service principal permission to do so}. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html }Testing Managed Renewal} \
+   in the ACM User Guide."]
 
 module RequestCertificate : sig
   val error_to_string :
@@ -1280,23 +1229,21 @@ module RequestCertificate : sig
 end
 [@@ocaml.doc
   "Requests an ACM certificate for use with other Amazon Web Services services. To request an ACM \
-   certificate, you must specify a fully qualified domain name (FQDN) in the [DomainName] \
-   parameter. You can also specify additional FQDNs in the [SubjectAlternativeNames] parameter. \n\n\
+   certificate, you must specify a fully qualified domain name (FQDN) in the \
+   {!Types.type-request_certificate_request.domain_name} parameter. You can also specify \
+   additional FQDNs in the {!Types.type-request_certificate_request.subject_alternative_names} \
+   parameter. \n\n\
   \ If you are requesting a private certificate, domain validation is not required. If you are \
    requesting a public certificate, each domain name that you specify must be validated to verify \
-   that you own or control the domain. You can use \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-dns.html}DNS validation} or \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-email.html}email \
-   validation}. We recommend that you use DNS validation.\n\
-  \ \n\
-  \   ACM behavior differs from the \
-   {{:https://datatracker.ietf.org/doc/html/rfc6125#appendix-B.2}RFC 6125} specification of the \
-   certificate validation process. ACM first checks for a Subject Alternative Name, and, if it \
-   finds one, ignores the common name (CN).\n\
-  \   \n\
-  \     After successful completion of the [RequestCertificate] action, there is a delay of \
-   several seconds before you can retrieve information about the new certificate.\n\
-  \     "]
+   that you own or control the domain. You can use {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-dns.html }DNS validation} or \
+   {{: https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-validate-email.html }email \
+   validation}. We recommend that you use DNS validation.\n\n\
+  \  ACM behavior differs from the {{: https://datatracker.ietf.org/doc/html/rfc6125#appendix-B.2 \
+   }RFC 6125} specification of the certificate validation process. ACM first checks for a Subject \
+   Alternative Name, and, if it finds one, ignores the common name (CN).\n\n\
+  \  After successful completion of the {!module-RequestCertificate} action, there is a delay of \
+   several seconds before you can retrieve information about the new certificate."]
 
 module ResendValidationEmail : sig
   val error_to_string :
@@ -1341,9 +1288,9 @@ end
    Therefore, if you do not receive the original mail, you can request that the mail be resent \
    within 72 hours of requesting the ACM certificate. If more than 72 hours have elapsed since \
    your original request or since your last attempt to resend validation mail, you must request a \
-   new certificate. For more information about setting up your contact email addresses, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/setup-email.html}Configure Email for your \
-   Domain}. \n"]
+   new certificate. For more information about setting up your contact email addresses, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/setup-email.html }Configure Email for your \
+   Domain}."]
 
 module RevokeAcmeAccount : sig
   val error_to_string :
@@ -1385,7 +1332,7 @@ module RevokeAcmeAccount : sig
 end
 [@@ocaml.doc
   "Revokes an ACME account, preventing it from requesting or revoking certificates. This operation \
-   is irreversible.\n"]
+   is irreversible."]
 
 module RevokeAcmeExternalAccountBinding : sig
   val error_to_string :
@@ -1428,7 +1375,7 @@ end
 [@@ocaml.doc
   "Revokes an external account binding, preventing new ACME accounts from being registered using \
    this binding. Existing ACME accounts that were previously registered using the binding are not \
-   affected and must be revoked separately.\n"]
+   affected and must be revoked separately."]
 
 module RevokeCertificate : sig
   val error_to_string :
@@ -1475,9 +1422,7 @@ end
   "Revokes a public ACM certificate. You can only revoke certificates that have been previously \
    exported.\n\n\
   \  Once a certificate is revoked, you cannot reuse the certificate. Revoking a certificate is \
-   permanent.\n\
-  \  \n\
-  \   "]
+   permanent."]
 
 module SearchCertificates : sig
   val error_to_string :
@@ -1511,8 +1456,8 @@ end
 [@@ocaml.doc
   "Retrieves a list of certificates matching search criteria. You can filter certificates by X.509 \
    attributes and ACM specific properties like certificate status, type and renewal eligibility. \
-   This operation provides more flexible filtering than [ListCertificates] by supporting complex \
-   filter statements.\n"]
+   This operation provides more flexible filtering than {!module-ListCertificates} by supporting \
+   complex filter statements."]
 
 module TagResource : sig
   val error_to_string :
@@ -1548,11 +1493,9 @@ end
    organize your Amazon Web Services resources. Each tag consists of a [key] and an optional \
    [value].\n\n\
   \  Use this action for all ACM resource types except the [certificate] resource type. For \
-   certificate resources, use [AddTagsToCertificate] instead.\n\
-  \  \n\
-  \    To remove one or more tags, use the [UntagResource] action. To view all of the tags that \
-   have been applied to a resource, use the [ListTagsForResource] action.\n\
-  \    "]
+   certificate resources, use {!module-AddTagsToCertificate} instead.\n\n\
+  \  To remove one or more tags, use the {!module-UntagResource} action. To view all of the tags \
+   that have been applied to a resource, use the {!module-ListTagsForResource} action."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1583,11 +1526,9 @@ end
 [@@ocaml.doc
   "Removes one or more tags from an ACM resource.\n\n\
   \  Use this action for all ACM resource types except the [certificate] resource type. For \
-   certificate resources, use [RemoveTagsFromCertificate] instead.\n\
-  \  \n\
-  \    To add one or more tags, use the [TagResource] action. To view all of the tags that have \
-   been applied to a resource, use the [ListTagsForResource] action.\n\
-  \    "]
+   certificate resources, use {!module-RemoveTagsFromCertificate} instead.\n\n\
+  \  To add one or more tags, use the {!module-TagResource} action. To view all of the tags that \
+   have been applied to a resource, use the {!module-ListTagsForResource} action."]
 
 module UpdateAcmeDomainValidation : sig
   val error_to_string :
@@ -1627,7 +1568,7 @@ module UpdateAcmeDomainValidation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the prevalidation configuration of an existing domain validation.\n"]
+[@@ocaml.doc "Updates the prevalidation configuration of an existing domain validation."]
 
 module UpdateAcmeEndpoint : sig
   val error_to_string :
@@ -1669,7 +1610,7 @@ module UpdateAcmeEndpoint : sig
 end
 [@@ocaml.doc
   "Updates the configuration of an existing ACME endpoint. You can change the authorization \
-   behavior, contact requirement, or certificate authority settings.\n"]
+   behavior, contact requirement, or certificate authority settings."]
 
 module UpdateCertificateOptions : sig
   val error_to_string :
@@ -1708,8 +1649,8 @@ module UpdateCertificateOptions : sig
 end
 [@@ocaml.doc
   "Updates a certificate. You can use this function to specify whether to export your certificate. \
-   Certificate transparency logging opt-out is no longer available. For more information, see \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency}Certificate \
-   Transparency Logging} and \
-   {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html}Certificate \
-   Manager Exportable Managed Certificates}.\n"]
+   Certificate transparency logging opt-out is no longer available. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency \
+   }Certificate Transparency Logging} and {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html }Certificate \
+   Manager Exportable Managed Certificates}."]
