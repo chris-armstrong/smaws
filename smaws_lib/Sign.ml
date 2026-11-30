@@ -67,6 +67,7 @@ let canonical_headers headers =
 
 let host_header uri =
   let host = Option.get (Uri.host uri) in
+  let host = if String.contains host ':' then "[" ^ host ^ "]" else host in
   match (Uri.scheme uri, Uri.port uri) with
   | Some "https", Some 443 | Some "http", Some 80 | _, None -> host
   | _, Some port -> host ^ ":" ^ string_of_int port
@@ -89,6 +90,15 @@ let sign_request_v4 ?signing_name ?signing_region ?now ~(config : Config.t)
   let now = match now with Some now -> now | None -> Unix.time () in
   let httpRequestMethod = Http.string_of_method method_ |> String.uppercase_ascii in
   let xAmzDate = DateTime.amzDateTime now in
+  let strip_auth_headers headers =
+    List.filter
+      (fun (k, _) ->
+        let k = String.lowercase_ascii k in
+        not
+          (String.equal k "authorization" || String.equal k "x-amz-date"
+          || String.equal k "x-amz-security-token"))
+      headers
+  in
   let extendedHeaders =
     List.concat
       [
@@ -96,7 +106,7 @@ let sign_request_v4 ?signing_name ?signing_region ?now ~(config : Config.t)
         auth.session_token
         |> Option.map (fun token -> [ ("X-Amz-Security-Token", token) ])
         |> Option.value ~default:[];
-        headers;
+        strip_auth_headers headers;
       ]
   in
   let canonicalHeaders = canonical_headers extendedHeaders in
@@ -113,7 +123,7 @@ let sign_request_v4 ?signing_name ?signing_region ?now ~(config : Config.t)
         hash;
       ]
   in
-  Log.debug (fun m -> m "signed_request: canonical request {{{%s}}}" canonicalRequest);
+  Log.debug (fun m -> m "signed_request: signed_headers=%s" signedHeaders);
   let canonicalRequestHash =
     canonicalRequest |> SHA256.digest_string |> SHA256.to_hex |> String.lowercase_ascii
   in
@@ -126,7 +136,7 @@ let sign_request_v4 ?signing_name ?signing_region ?now ~(config : Config.t)
   Log.debug (fun s ->
       s "signed_request: access_key_id='%s' secret_access_key='<suppressed>' session_token='%s'"
         auth.access_key_id
-        (Option.value ~default:"<none>" auth.session_token));
+        (if Option.is_some auth.session_token then "<suppressed>" else "<none>"));
   let kSecret = auth.secret_access_key in
   let kDate = SHA256.hmac_string ~key:("AWS4" ^ kSecret) date in
   let kRegion = SHA256.hmac_string ~key:(SHA256.to_raw_string kDate) region in

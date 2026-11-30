@@ -113,10 +113,32 @@ let canonical_queries =
     canonical_query [ ("sp ace", [ "a+b=c/d" ]) ] "sp%20ace=a%2Bb%3Dc%2Fd";
   ]
 
+let ipv6_and_resign =
+  [
+    Alcotest.test_case "IPv6 host bracketed" `Quick (fun () ->
+        let uri = Uri.of_string "https://[::1]:8443/" in
+        let signed =
+          Sign.sign_request_v4 ~now ~config:(config ()) ~service ~uri ~method_:`GET ~headers:[]
+            ~body:"" ()
+        in
+        Alcotest.(check (option string)) "Host" (Some "[::1]:8443") (List.assoc_opt "Host" signed));
+    Alcotest.test_case "strips prior Authorization before signing" `Quick (fun () ->
+        let uri = Uri.make ~scheme:"https" ~host:"example.amazonaws.com" ~path:"/" () in
+        let signed =
+          Sign.sign_request_v4 ~now ~config:(config ()) ~service ~uri ~method_:`GET
+            ~headers:[ ("Authorization", "old"); ("X-Amz-Date", "old") ]
+            ~body:"" ()
+        in
+        Alcotest.(check string)
+          "matches vanilla vector"
+          "5fa00fa31553b73ebf1942676e86291e8372ff2a2260956d9b8aae1d763fbf31" (signature signed));
+  ]
+
 let () =
   Alcotest.run "SigV4"
     [
       ("test suite vectors", vectors);
       ("canonical uri", canonical_uris);
       ("canonical query", canonical_queries);
+      ("IPv6 host and re-signing", ipv6_and_resign);
     ]
