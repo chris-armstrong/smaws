@@ -13,7 +13,7 @@ let generate_ml ~structure_shapes ~alias_context ?(with_derivings = false) ?(no_
   let types =
     stri_structure_shapes ~with_derivings ~namespace_resolver alias_context structure_shapes fmt
   in
-  Ppxlib.Pprintast.structure fmt (opens @ sm @ types)
+  Codegen.Ppx_util.print_structure fmt (opens @ sm @ types)
 
 let generate_mli ~structure_shapes ~alias_context ?(with_derivings = false) ?(no_open = false)
     ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t) fmt =
@@ -24,4 +24,4 @@ let generate_mli ~structure_shapes ~alias_context ?(with_derivings = false) ?(no
   let types =
     sigi_structure_shapes ~with_derivings ~namespace_resolver alias_context structure_shapes fmt
   in
-  Ppxlib.Pprintast.signature fmt (opens @ sm @ types)
+  Codegen.Ppx_util.print_signature fmt (opens @ sm @ types)

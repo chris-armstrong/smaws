@@ -846,7 +846,7 @@ let generate_ml ~shape_resolver ~operation_shapes ~structure_shapes ~alias_conte
   in
 
   let flattened_structure_items = all_test_structures |> List.concat in
-  Ppxlib.Pprintast.structure fmt
+  Codegen.Ppx_util.print_structure fmt
     (opens @ flattened_structure_items
     @ [
         [%stri

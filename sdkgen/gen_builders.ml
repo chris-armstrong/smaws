@@ -7,7 +7,7 @@ let generate ~operation_shapes ~structure_shapes ~alias_context
   let opens =
     [ (* Codegen.Ppx_util.stri_open [ "Smaws_Lib" ]; *) Codegen.Ppx_util.stri_open [ "Types" ] ]
   in
-  Ppxlib.Pprintast.structure fmt (opens @ structure_shapes)
+  Codegen.Ppx_util.print_structure fmt (opens @ structure_shapes)
 
 let generate_mli ~operation_shapes ~structure_shapes ~alias_context ?(no_open = false)
     ~(namespace_resolver : Codegen.Namespace_resolver.Namespace_resolver.t) fmt =
@@ -20,4 +20,4 @@ let generate_mli ~operation_shapes ~structure_shapes ~alias_context ?(no_open = 
       [ (* Codegen.Ppx_util.sigi_open [ "Smaws_Lib" ]; *) Codegen.Ppx_util.sigi_open [ "Types" ] ]
     else []
   in
-  Ppxlib.Pprintast.signature fmt (opens @ structure_shapes)
+  Codegen.Ppx_util.print_signature fmt (opens @ structure_shapes)

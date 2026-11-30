@@ -2,5 +2,5 @@
  (package smaws-gen)
  (names parselib_tests trait_test)
  (preprocess
-  (pps ppx_deriving.show ppx_deriving.eq))
- (libraries alcotest smaws_parse codegen))
+  (pps ppx_deriving.show ppx_deriving.eq ppxlib.metaquot))
+ (libraries alcotest base ppxlib smaws_parse smithy_ast codegen))
