@@ -10446,7 +10446,7 @@ end
   \   \n\
   \    "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SwitchoverReadReplica : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -10476,6 +10476,10 @@ end
 [@@ocaml.doc
   "Switches over an Oracle standby database in an Oracle Data Guard environment, making it the new \
    primary database. Issue this command in the Region that hosts the current standby database.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

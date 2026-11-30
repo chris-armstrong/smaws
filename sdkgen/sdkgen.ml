@@ -94,15 +94,47 @@ let pp_error ppf = function
 let ( let+ ) r func = Result.map ~f:func r
 let ( and+ ) r1 r2 = Result.all [ r1; r2 ]
 
+(** Drop the shapes of [service]'s namespace that [service] does not reach, so that a namespace
+    holding several services (as in the protocol-test model) can be generated for any one of them.
+*)
+let restrict_to_service ~service (shapes : Ast.Shape.t list) =
+  let descriptors =
+    List.map shapes ~f:(fun { name; descriptor } -> (name, descriptor))
+    |> Map.of_alist_reduce (module String) ~f:(fun first _ -> first)
+  in
+  let rec visit reachable name =
+    if Set.mem reachable name then reachable
+    else
+      Map.find descriptors name
+      |> Option.value_map ~default:reachable ~f:(fun descriptor ->
+          List.fold (Ast.Dependencies.getTargets descriptor) ~init:(Set.add reachable name) ~f:visit)
+  in
+  let namespace = Codegen.Util.symbolNamespace service in
+  match Map.find descriptors service with
+  | Some (ServiceShape _) ->
+      let reachable = visit (Set.empty (module String)) service in
+      Ok
+        (List.filter shapes ~f:(fun { name; _ } ->
+             Set.mem reachable name
+             || not (String.equal (Codegen.Util.symbolNamespace name) namespace)))
+  | _ -> Error (`OutputError ("no service shape named " ^ service))
+
 (** Create a mapping of namespaces to contexts from a Smithy model file.
 
     [~namespace_module_mapping] is a map of namespace names to module names. The module names are
     used to generate the output files when they refer to types or functions across namespaces.
 
+    [?service] restricts its namespace to the shapes reachable from that service shape.
+
     NOTE: If you don't specify a namespace mapping then it will not be included in the result. *)
-let create_from_model_file_with_namespaces ~namespace_module_mapping input_filename =
+let create_from_model_file_with_namespaces ?service ~namespace_module_mapping input_filename =
   match Smaws_parse.Json.Decode.parseJsonFile input_filename Smaws_parse.Smithy.parseModel with
+  | Error error -> Error (`ParseError error)
   | Ok shapes ->
+      let+ shapes =
+        Option.value_map service ~default:(Ok shapes) ~f:(fun service ->
+            restrict_to_service ~service shapes)
+      in
       let ordered = shapes |> List.map ~f:shape_with_target |> Ast.Dependencies.order in
       let all_namespace_contexts = partition_by_namespace ordered namespace_module_mapping in
       (* Filter to only return namespaces that are in the mapping *)
@@ -110,8 +142,7 @@ let create_from_model_file_with_namespaces ~namespace_module_mapping input_filen
         List.filter all_namespace_contexts ~f:(fun (namespace, _context) ->
             Map.mem namespace_module_mapping namespace)
       in
-      Ok filtered_contexts
-  | Error error -> Error (`ParseError error)
+      filtered_contexts
 
 let write_output ~output_dir ~filename generate =
   try

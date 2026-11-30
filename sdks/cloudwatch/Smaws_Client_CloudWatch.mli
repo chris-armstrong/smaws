@@ -2993,7 +2993,7 @@ end
   \    You can associate as many as 50 tags with a CloudWatch resource.\n\
   \    "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3032,6 +3032,10 @@ end
 [@@ocaml.doc
   "Removes one or more tags from the specified resource. Currently, alarms, dashboards, metric \
    streams and Contributor Insights rules support tagging.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

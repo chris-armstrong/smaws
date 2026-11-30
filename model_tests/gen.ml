@@ -4,14 +4,20 @@ let mkdir_if_not_exists dir =
   let open Stdlib in
   if not (Sys.file_exists dir) then Stdlib.Sys.mkdir dir 0o755
 
+(* Usage: gen.exe MODEL OUTPUT_DIR NAMESPACE [SERVICE [MODULE]]
+
+   SERVICE (a shape id) restricts NAMESPACE to the shapes that service reaches, for namespaces
+   holding several services; MODULE overrides the namespace's module name so that the resulting
+   library does not clash with the one generated for the namespace's main service. *)
 let main () =
   let ( let+ ) r f = Result.bind ~f r in
-  let filename = Array.unsafe_get (Sys.get_argv ()) 1 in
-  let output_dir = Array.unsafe_get (Sys.get_argv ()) 2 in
-  let namespace = Array.unsafe_get (Sys.get_argv ()) 3 in
-
-  (* let module_name = Array.unsafe_get (Sys.get_argv ()) 4 in *)
-  (* let output_subdir = Array.unsafe_get (Sys.get_argv ()) 4 in *)
+  let argv = Sys.get_argv () in
+  let filename = argv.(1) in
+  let output_dir = argv.(2) in
+  let namespace = argv.(3) in
+  let arg i = if Array.length argv > i then Some argv.(i) else None in
+  let service = arg 4 in
+  let module_override = arg 5 in
 
   (* generate test types *)
   let namespace_module_mapping =
@@ -29,8 +35,12 @@ let main () =
         ("aws.protocoltests.config", "Config");
       ]
   in
+  let namespace_module_mapping =
+    Option.value_map module_override ~default:namespace_module_mapping ~f:(fun data ->
+        Map.set namespace_module_mapping ~key:namespace ~data)
+  in
   let+ mapped_models =
-    Sdkgen.create_from_model_file_with_namespaces ~namespace_module_mapping filename
+    Sdkgen.create_from_model_file_with_namespaces ?service ~namespace_module_mapping filename
   in
   let module_name = Map.Poly.find_exn namespace_module_mapping namespace in
   let model = List.Assoc.find ~equal:String.equal mapped_models namespace in

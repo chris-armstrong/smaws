@@ -51,14 +51,15 @@ module AnalyzeDocument = struct
 
   let request context (request : analyze_document_request) =
     let input = Json_serializers.analyze_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.AnalyzeDocument" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.analyze_document_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.AnalyzeDocument"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.analyze_document_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : analyze_document_request) =
     let input = Json_serializers.analyze_document_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.AnalyzeDocument"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.AnalyzeDocument" ~service ~context ~input
       ~output_deserializer:Json_deserializers.analyze_document_response_of_yojson
       ~error_deserializer
 end
@@ -109,15 +110,15 @@ module AnalyzeExpense = struct
 
   let request context (request : analyze_expense_request) =
     let input = Json_serializers.analyze_expense_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.AnalyzeExpense" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.analyze_expense_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.AnalyzeExpense"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.analyze_expense_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : analyze_expense_request) =
     let input = Json_serializers.analyze_expense_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.AnalyzeExpense" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.analyze_expense_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.AnalyzeExpense" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.analyze_expense_response_of_yojson ~error_deserializer
 end
 
 module AnalyzeID = struct
@@ -166,14 +167,15 @@ module AnalyzeID = struct
 
   let request context (request : analyze_id_request) =
     let input = Json_serializers.analyze_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.AnalyzeID" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.analyze_id_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.AnalyzeID"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.analyze_id_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : analyze_id_request) =
     let input = Json_serializers.analyze_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.AnalyzeID" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.analyze_id_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.AnalyzeID" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.analyze_id_response_of_yojson ~error_deserializer
 end
 
 module CreateAdapter = struct
@@ -225,15 +227,15 @@ module CreateAdapter = struct
 
   let request context (request : create_adapter_request) =
     let input = Json_serializers.create_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.CreateAdapter" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.CreateAdapter"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_adapter_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_adapter_request) =
     let input = Json_serializers.create_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.CreateAdapter" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.CreateAdapter" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_adapter_response_of_yojson ~error_deserializer
 end
 
 module CreateAdapterVersion = struct
@@ -296,15 +298,15 @@ module CreateAdapterVersion = struct
 
   let request context (request : create_adapter_version_request) =
     let input = Json_serializers.create_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.CreateAdapterVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.CreateAdapterVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_adapter_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_adapter_version_request) =
     let input = Json_serializers.create_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.CreateAdapterVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.CreateAdapterVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_adapter_version_response_of_yojson
       ~error_deserializer
 end
@@ -350,15 +352,15 @@ module DeleteAdapter = struct
 
   let request context (request : delete_adapter_request) =
     let input = Json_serializers.delete_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.DeleteAdapter" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.DeleteAdapter"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_adapter_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_adapter_request) =
     let input = Json_serializers.delete_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.DeleteAdapter" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.DeleteAdapter" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_adapter_response_of_yojson ~error_deserializer
 end
 
 module DeleteAdapterVersion = struct
@@ -402,15 +404,15 @@ module DeleteAdapterVersion = struct
 
   let request context (request : delete_adapter_version_request) =
     let input = Json_serializers.delete_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.DeleteAdapterVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.DeleteAdapterVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_adapter_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_adapter_version_request) =
     let input = Json_serializers.delete_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.DeleteAdapterVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.DeleteAdapterVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_adapter_version_response_of_yojson
       ~error_deserializer
 end
@@ -461,14 +463,15 @@ module DetectDocumentText = struct
 
   let request context (request : detect_document_text_request) =
     let input = Json_serializers.detect_document_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.DetectDocumentText" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.detect_document_text_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.DetectDocumentText" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_document_text_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_document_text_request) =
     let input = Json_serializers.detect_document_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.DetectDocumentText"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.DetectDocumentText" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_document_text_response_of_yojson
       ~error_deserializer
 end
@@ -511,14 +514,15 @@ module GetAdapter = struct
 
   let request context (request : get_adapter_request) =
     let input = Json_serializers.get_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetAdapter" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.GetAdapter"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_adapter_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_adapter_request) =
     let input = Json_serializers.get_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.GetAdapter" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.GetAdapter" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_adapter_response_of_yojson ~error_deserializer
 end
 
 module GetAdapterVersion = struct
@@ -559,14 +563,15 @@ module GetAdapterVersion = struct
 
   let request context (request : get_adapter_version_request) =
     let input = Json_serializers.get_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetAdapterVersion" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_adapter_version_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.GetAdapterVersion"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_adapter_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_adapter_version_request) =
     let input = Json_serializers.get_adapter_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.GetAdapterVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.GetAdapterVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_adapter_version_response_of_yojson
       ~error_deserializer
 end
@@ -612,14 +617,15 @@ module GetDocumentAnalysis = struct
 
   let request context (request : get_document_analysis_request) =
     let input = Json_serializers.get_document_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetDocumentAnalysis" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_document_analysis_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.GetDocumentAnalysis" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_document_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_document_analysis_request) =
     let input = Json_serializers.get_document_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.GetDocumentAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.GetDocumentAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_document_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -665,14 +671,14 @@ module GetDocumentTextDetection = struct
 
   let request context (request : get_document_text_detection_request) =
     let input = Json_serializers.get_document_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetDocumentTextDetection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.GetDocumentTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_document_text_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_document_text_detection_request) =
     let input = Json_serializers.get_document_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Textract.GetDocumentTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_document_text_detection_response_of_yojson
       ~error_deserializer
@@ -719,14 +725,15 @@ module GetExpenseAnalysis = struct
 
   let request context (request : get_expense_analysis_request) =
     let input = Json_serializers.get_expense_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetExpenseAnalysis" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_expense_analysis_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.GetExpenseAnalysis" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_expense_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_expense_analysis_request) =
     let input = Json_serializers.get_expense_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.GetExpenseAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.GetExpenseAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_expense_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -772,14 +779,15 @@ module GetLendingAnalysis = struct
 
   let request context (request : get_lending_analysis_request) =
     let input = Json_serializers.get_lending_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetLendingAnalysis" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_lending_analysis_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.GetLendingAnalysis" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_lending_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_lending_analysis_request) =
     let input = Json_serializers.get_lending_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.GetLendingAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.GetLendingAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lending_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -825,14 +833,14 @@ module GetLendingAnalysisSummary = struct
 
   let request context (request : get_lending_analysis_summary_request) =
     let input = Json_serializers.get_lending_analysis_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.GetLendingAnalysisSummary" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.GetLendingAnalysisSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lending_analysis_summary_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_lending_analysis_summary_request) =
     let input = Json_serializers.get_lending_analysis_summary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Textract.GetLendingAnalysisSummary" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lending_analysis_summary_response_of_yojson
       ~error_deserializer
@@ -872,14 +880,15 @@ module ListAdapters = struct
 
   let request context (request : list_adapters_request) =
     let input = Json_serializers.list_adapters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.ListAdapters" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.ListAdapters"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_adapters_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_adapters_request) =
     let input = Json_serializers.list_adapters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.ListAdapters" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_adapters_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.ListAdapters" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_adapters_response_of_yojson ~error_deserializer
 end
 
 module ListAdapterVersions = struct
@@ -920,14 +929,15 @@ module ListAdapterVersions = struct
 
   let request context (request : list_adapter_versions_request) =
     let input = Json_serializers.list_adapter_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.ListAdapterVersions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_adapter_versions_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.ListAdapterVersions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_adapter_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_adapter_versions_request) =
     let input = Json_serializers.list_adapter_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.ListAdapterVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.ListAdapterVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_adapter_versions_response_of_yojson
       ~error_deserializer
 end
@@ -970,14 +980,15 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.ListTagsForResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.ListTagsForResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 end
@@ -1039,15 +1050,15 @@ module StartDocumentAnalysis = struct
 
   let request context (request : start_document_analysis_request) =
     let input = Json_serializers.start_document_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.StartDocumentAnalysis" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.StartDocumentAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_document_analysis_request) =
     let input = Json_serializers.start_document_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.StartDocumentAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.StartDocumentAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -1109,14 +1120,14 @@ module StartDocumentTextDetection = struct
 
   let request context (request : start_document_text_detection_request) =
     let input = Json_serializers.start_document_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.StartDocumentTextDetection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.StartDocumentTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_text_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_document_text_detection_request) =
     let input = Json_serializers.start_document_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Textract.StartDocumentTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_document_text_detection_response_of_yojson
       ~error_deserializer
@@ -1179,15 +1190,15 @@ module StartExpenseAnalysis = struct
 
   let request context (request : start_expense_analysis_request) =
     let input = Json_serializers.start_expense_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.StartExpenseAnalysis" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.StartExpenseAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_expense_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_expense_analysis_request) =
     let input = Json_serializers.start_expense_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.StartExpenseAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.StartExpenseAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_expense_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -1249,15 +1260,15 @@ module StartLendingAnalysis = struct
 
   let request context (request : start_lending_analysis_request) =
     let input = Json_serializers.start_lending_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.StartLendingAnalysis" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Textract.StartLendingAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_lending_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_lending_analysis_request) =
     let input = Json_serializers.start_lending_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.StartLendingAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.StartLendingAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_lending_analysis_response_of_yojson
       ~error_deserializer
 end
@@ -1304,14 +1315,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.TagResource" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.TagResource"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -1352,15 +1364,15 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.UntagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.UntagResource"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
 module UpdateAdapter = struct
@@ -1404,13 +1416,13 @@ module UpdateAdapter = struct
 
   let request context (request : update_adapter_request) =
     let input = Json_serializers.update_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Textract.UpdateAdapter" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Textract.UpdateAdapter"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_adapter_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_adapter_request) =
     let input = Json_serializers.update_adapter_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Textract.UpdateAdapter" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_adapter_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Textract.UpdateAdapter" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_adapter_response_of_yojson ~error_deserializer
 end

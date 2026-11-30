@@ -2648,7 +2648,7 @@ end
    information with your new values; you cannot append new terms onto an existing custom \
    vocabulary.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVocabularyFilter : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2685,6 +2685,10 @@ end
   "Updates an existing custom vocabulary filter with a new list of words. The new list you provide \
    overwrites all previous entries; you cannot append new terms onto an existing custom vocabulary \
    filter.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

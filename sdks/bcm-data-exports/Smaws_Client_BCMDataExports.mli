@@ -582,7 +582,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Deletes tags associated with an existing data export definition.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateExport : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -618,6 +618,10 @@ end
 [@@ocaml.doc
   "Updates an existing data export by overwriting all export parameters. All export parameters \
    must be provided in the UpdateExport request.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
