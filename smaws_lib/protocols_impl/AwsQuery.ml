@@ -228,13 +228,12 @@ module Response = struct
                   let request_id =
                     Read.sequence xmlSource "ResponseMetadata"
                       (fun i _ ->
-                        match Xmlm.peek i with
-                        | `El_start el when tag_equal "RequestId" (Some xmlNamespace) el ->
-                            Some (Read.element i "RequestId" ())
-                        | _ ->
-                            (* skip any other metadata children *)
-                            Read.skip_to_end i;
-                            None)
+                        let r_id = ref None in
+                        Structure.scanSequence i [ "RequestId" ] (fun tag _ ->
+                            match tag with
+                            | "RequestId" -> r_id := Some (Read.element i "RequestId" ())
+                            | _ -> Read.skip_element i);
+                        !r_id)
                       ()
                   in
                   Read.skip_to_end xmlSource;
@@ -254,47 +253,48 @@ module Response = struct
         Read.dtd xmlSource;
         Read.sequence xmlSource "ErrorResponse"
           (fun _ _ ->
+            let r_error = ref None in
+            let r_request_id = ref None in
+            Structure.scanSequence xmlSource [ "Error"; "RequestId" ] (fun tag _ ->
+                match tag with
+                | "Error" ->
+                    let err =
+                      Read.sequence xmlSource "Error"
+                        (fun i _ ->
+                          let r_type = ref None in
+                          let r_code = ref None in
+                          let r_message = ref None in
+                          Structure.scanSequence i [ "Type"; "Code"; "Message" ] (fun tag _ ->
+                              match tag with
+                              | "Type" -> r_type := Some (Read.element i "Type" ())
+                              | "Code" -> r_code := Some (Read.element i "Code" ())
+                              | "Message" -> r_message := Some (Read.element i "Message" ())
+                              | _ -> Read.skip_element i);
+                          let errorType =
+                            match !r_type with
+                            | Some "Sender" | None -> Error.Sender
+                            | Some "Receiver" -> Error.Receiver
+                            | Some other -> raise (Failure ("unknown Error/Type: " ^ other))
+                          in
+                          let code =
+                            match !r_code with
+                            | Some c -> c
+                            | None -> raise (Failure "missing Error/Code")
+                          in
+                          Error.{ errorType; code; message = !r_message })
+                        ()
+                    in
+                    r_error := Some err
+                | "RequestId" -> r_request_id := Some (Read.element xmlSource "RequestId" ())
+                | _ -> Read.skip_element xmlSource);
             let error =
-              Read.sequence xmlSource "Error"
-                (fun i _ ->
-                  let r_type = ref None in
-                  let r_code = ref None in
-                  let r_message = ref None in
-                  Structure.scanSequence i [ "Type"; "Code"; "Message" ] (fun tag _ ->
-                      match tag with
-                      | "Type" -> r_type := Some (Read.element i "Type" ())
-                      | "Code" -> r_code := Some (Read.element i "Code" ())
-                      | "Message" -> r_message := Some (Read.element i "Message" ())
-                      | _ -> Read.skip_element i);
-                  let errorType =
-                    match !r_type with
-                    | Some "Sender" -> Error.Sender
-                    | Some "Receiver" -> Error.Receiver
-                    | _ -> raise (Failure "missing or unknown Error/Type")
-                  in
-                  let code =
-                    match !r_code with Some c -> c | None -> raise (Failure "missing Error/Code")
-                  in
-                  Error.{ errorType; code; message = !r_message })
-                ()
+              match !r_error with
+              | Some e -> e
+              | None -> raise (Failure "missing ErrorResponse/Error")
             in
-            (* Read trailing siblings (e.g. <RequestId>) before </ErrorResponse>. *)
-            let request_id =
-              match Xmlm.peek xmlSource with
-              | `El_start el when tag_equal "RequestId" None el ->
-                  Some (Read.element xmlSource "RequestId" ())
-              | _ -> None
-            in
-            Read.skip_to_end xmlSource;
-            (error, request_id))
+            (error, !r_request_id))
           ())
 
-  (* Re-parse an awsQuery error response body and run [structParser] positioned
-     inside <Error>, so generated error deserialisers can recover the
-     error-shape members that <Error> carries alongside <Type>/<Code>/<Message>.
-     The struct reader's scanSequence skips the protocol metadata tags it does
-     not recognise. Trailing <RequestId> siblings are skipped before
-     </ErrorResponse>. *)
   let parse_error_struct ~(body : string) ~structParser =
     let open Xml.Parse in
     run (fun () ->
@@ -302,9 +302,16 @@ module Response = struct
         Read.dtd xmlSource;
         Read.sequence xmlSource "ErrorResponse"
           (fun _ _ ->
-            let result = Read.sequence xmlSource "Error" (fun i _ -> structParser i) () in
-            Read.skip_to_end xmlSource;
-            result)
+            let r_result = ref None in
+            Structure.scanSequence xmlSource [ "Error" ] (fun tag _ ->
+                match tag with
+                | "Error" ->
+                    r_result :=
+                      Some (Read.sequence xmlSource "Error" (fun i _ -> structParser i) ())
+                | _ -> Read.skip_element xmlSource);
+            match !r_result with
+            | Some result -> result
+            | None -> raise (Failure "missing ErrorResponse/Error"))
           ())
 end
 

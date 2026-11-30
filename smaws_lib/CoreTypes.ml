@@ -57,19 +57,60 @@ end
 module BigDecimal = struct
   type t = { mantissa : Z.t; scale : int }
 
+  let max_scale = 10_000
+
   let of_string s =
-    match String.index_opt s '.' with
-    | None -> { mantissa = Z.of_string s; scale = 0 }
-    | Some idx ->
-        let int_part = String.sub s 0 idx in
-        let frac_part = String.sub s (idx + 1) (String.length s - idx - 1) in
-        let scale = String.length frac_part in
-        let raw_mantissa = Z.of_string (int_part ^ frac_part) in
-        let mantissa =
-          if String.length int_part > 0 && s.[0] = '-' then Z.neg (Z.abs raw_mantissa)
-          else raw_mantissa
-        in
-        { mantissa; scale }
+    let s = String.trim s in
+    let len = String.length s in
+    if len = 0 then invalid_arg "BigDecimal.of_string: empty string";
+    let neg, start = match s.[0] with '-' -> (true, 1) | '+' -> (false, 1) | _ -> (false, 0) in
+    let body = String.sub s start (len - start) in
+    let mant_str, exp =
+      match
+        match String.index_opt body 'e' with Some _ as i -> i | None -> String.index_opt body 'E'
+      with
+      | None -> (body, 0)
+      | Some idx -> (
+          let mant = String.sub body 0 idx in
+          let exp_str = String.sub body (idx + 1) (String.length body - idx - 1) in
+          let exp_digits =
+            let n = String.length exp_str in
+            if n > 0 && (exp_str.[0] = '+' || exp_str.[0] = '-') then String.sub exp_str 1 (n - 1)
+            else exp_str
+          in
+          let valid_exp =
+            String.length exp_digits > 0
+            && String.for_all (function '0' .. '9' -> true | _ -> false) exp_digits
+          in
+          match if valid_exp then int_of_string_opt exp_str else None with
+          | Some e -> (mant, e)
+          | None -> invalid_arg ("BigDecimal.of_string: invalid exponent in " ^ s))
+    in
+    let int_part, frac_part =
+      match String.index_opt mant_str '.' with
+      | None -> (mant_str, "")
+      | Some idx ->
+          ( String.sub mant_str 0 idx,
+            String.sub mant_str (idx + 1) (String.length mant_str - idx - 1) )
+    in
+    let digits = int_part ^ frac_part in
+    if
+      String.length digits = 0
+      || not (String.for_all (function '0' .. '9' -> true | _ -> false) digits)
+    then invalid_arg ("BigDecimal.of_string: " ^ s);
+    let frac_len = String.length frac_part in
+    if exp > max_scale || exp < -max_scale || frac_len > max_scale then
+      invalid_arg ("BigDecimal.of_string: exponent out of range: " ^ s);
+    let raw_scale = frac_len - exp in
+    if raw_scale > max_scale || raw_scale < -max_scale then
+      invalid_arg ("BigDecimal.of_string: scale out of range: " ^ s);
+    let raw_mantissa = Z.of_string digits in
+    let raw_mantissa, scale =
+      if raw_scale >= 0 then (raw_mantissa, raw_scale)
+      else (Z.mul raw_mantissa (Z.pow (Z.of_int 10) (-raw_scale)), 0)
+    in
+    let mantissa = if neg then Z.neg raw_mantissa else raw_mantissa in
+    { mantissa; scale }
 
   let to_string { mantissa; scale } =
     let s = Z.to_string (Z.abs mantissa) in
