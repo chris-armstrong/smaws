@@ -48,21 +48,32 @@ let endpoint_built_ins (config : Config.t) : Endpoints.params =
     precedence over the built-ins derived from [config]. *)
 let request_endpoint ~(params : Endpoints.params) ~(config : Config.t) ~(service : descriptor) () =
   match service.endpoint_resolver with
-  | None ->
-      Ok
-        { uri = makeUri ~config ~service; headers = []; signing_name = None; signing_region = None }
+  | None -> (
+      let uri = makeUri ~config ~service in
+      match Uri.host uri with
+      | Some host when host <> "" ->
+          Ok { uri; headers = []; signing_name = None; signing_region = None }
+      | _ -> Error ("endpoint URI has no host: " ^ Uri.to_string uri))
   | Some resolver ->
-      resolver (params @ endpoint_built_ins config)
-      |> Result.map (fun (endpoint : Endpoints.t) ->
-          let uri = Uri.of_string endpoint.url in
-          let uri = if Uri.path uri = "" then Uri.with_path uri "/" else uri in
-          let sigv4 = Endpoints.sigv4 endpoint in
-          {
-            uri;
-            headers =
-              List.concat_map
-                (fun (name, values) -> List.map (fun value -> (name, value)) values)
-                endpoint.headers;
-            signing_name = Option.bind sigv4 (fun s -> s.signing_name);
-            signing_region = Option.bind sigv4 (fun s -> s.signing_region);
-          })
+      let ( let* ) = Result.bind in
+      let* endpoint = resolver (params @ endpoint_built_ins config) in
+      let* uri =
+        match Uri.of_string endpoint.url with
+        | exception Failure _ -> Error ("invalid endpoint URI: " ^ endpoint.url)
+        | uri -> (
+            match Uri.host uri with
+            | Some host when host <> "" -> Ok uri
+            | _ -> Error ("endpoint URI has no host: " ^ endpoint.url))
+      in
+      let uri = if Uri.path uri = "" then Uri.with_path uri "/" else uri in
+      let sigv4 = Endpoints.sigv4 endpoint in
+      Ok
+        {
+          uri;
+          headers =
+            List.concat_map
+              (fun (name, values) -> List.map (fun value -> (name, value)) values)
+              endpoint.headers;
+          signing_name = Option.bind sigv4 (fun s -> s.signing_name);
+          signing_region = Option.bind sigv4 (fun s -> s.signing_region);
+        }
