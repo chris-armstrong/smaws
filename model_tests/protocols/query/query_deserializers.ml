@@ -1012,7 +1012,7 @@ let host_label_input_of_xml i =
       match tag with
       | "label" -> r_label := Some (Smaws_Lib.Xml.Parse.Read.element i "label" ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ label = Smaws_Lib.Xml.Parse.required "label" (( ! ) r_label) i } : host_label_input)
+  ({ label = Stdlib.Option.value (( ! ) r_label) ~default:"" } : host_label_input)
 
 let greeting_with_errors_output_of_xml i =
   let r_greeting = ref None in

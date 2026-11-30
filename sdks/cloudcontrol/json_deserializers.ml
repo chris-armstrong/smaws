@@ -94,13 +94,14 @@ let patch_document_of_yojson = string_of_yojson
 let update_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     patch_document = value_for_key patch_document_of_yojson "PatchDocument" _list path;
-     identifier = value_for_key identifier_of_yojson "Identifier" _list path;
+     patch_document =
+       value_for_key_or ~default:"" patch_document_of_yojson "PatchDocument" _list path;
+     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
      type_version_id =
        option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key type_name_of_yojson "TypeName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
    }
     : update_resource_input)
 
@@ -260,7 +261,7 @@ let list_resources_input_of_yojson tree path =
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
      type_version_id =
        option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key type_name_of_yojson "TypeName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
    }
     : list_resources_input)
 
@@ -329,7 +330,9 @@ let get_resource_request_status_output_of_yojson tree path =
 
 let get_resource_request_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ request_token = value_for_key request_token_of_yojson "RequestToken" _list path }
+  ({
+     request_token = value_for_key_or ~default:"" request_token_of_yojson "RequestToken" _list path;
+   }
     : get_resource_request_status_input)
 
 let get_resource_output_of_yojson tree path =
@@ -346,11 +349,11 @@ let get_resource_output_of_yojson tree path =
 let get_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key identifier_of_yojson "Identifier" _list path;
+     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
      type_version_id =
        option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key type_name_of_yojson "TypeName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
    }
     : get_resource_input)
 
@@ -365,12 +368,12 @@ let delete_resource_output_of_yojson tree path =
 let delete_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     identifier = value_for_key identifier_of_yojson "Identifier" _list path;
+     identifier = value_for_key_or ~default:"" identifier_of_yojson "Identifier" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
      type_version_id =
        option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key type_name_of_yojson "TypeName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
    }
     : delete_resource_input)
 
@@ -385,12 +388,12 @@ let create_resource_output_of_yojson tree path =
 let create_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     desired_state = value_for_key properties_of_yojson "DesiredState" _list path;
+     desired_state = value_for_key_or ~default:"" properties_of_yojson "DesiredState" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
      type_version_id =
        option_of_yojson (value_for_key type_version_id_of_yojson "TypeVersionId") _list path;
-     type_name = value_for_key type_name_of_yojson "TypeName" _list path;
+     type_name = value_for_key_or ~default:"" type_name_of_yojson "TypeName" _list path;
    }
     : create_resource_input)
 
@@ -409,5 +412,7 @@ let cancel_resource_request_output_of_yojson tree path =
 
 let cancel_resource_request_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ request_token = value_for_key request_token_of_yojson "RequestToken" _list path }
+  ({
+     request_token = value_for_key_or ~default:"" request_token_of_yojson "RequestToken" _list path;
+   }
     : cancel_resource_request_input)

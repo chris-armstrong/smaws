@@ -42,7 +42,7 @@ Calling a service operation consists of:
 
 {2 Limitations}
 
-- {b Service Documentation}: there is inline documentation for types and service operations available but this is not included in the generated code
+- {b Service Documentation}: the AWS documentation of services, operations and types is included, with cross-references between them
 - {b Authentication}: only environment variables or the [~/.aws/credentials] file (non-SSO). It does not support authentication methods suitable for use on EC2/ECS/Lambda such as EC2/ECS Metadata Secret retrieval. SSO authentication retrieval is not currently supported.
 - {b Middleware}: no middleware support (e.g. to link in tracers, loggers)
 - {b Helpers}: additional SDK helpers, such as DynamoDB DocumentClient, are not available
@@ -150,6 +150,46 @@ These return a result type. We recommend binding the [let+] operator to [Result.
 let (let+) r b = Result.bind r b
 ]}
 
+{2:missing-values Optional fields, defaults and missing values}
+
+Smithy models mark structure members as required or optional, and may give them a default
+value. The generated types follow the {i required} marking only: required members are plain
+fields, every other member is an [option], whether or not it has a default.
+
+{3 Requests}
+
+[None] always means "not sent". A member you leave as [None] is omitted from the request, even
+when the model declares a default for it. The SDK never sends a value you did not choose:
+some update-style operations carry defaults, and sending them would overwrite server state.
+Two awsJson 1.0 protocol conformance tests expect the opposite and are skipped for this reason.
+
+{3 Responses}
+
+- An optional member that is absent from a response (or explicitly [null]) is [None], unless
+  the model gives it a default, in which case it is [Some default]. Defaults are not applied to
+  members the model marks as client-optional or as having had their default added after
+  publication.
+- A {i required} member that is absent is {b error-corrected} instead of failing the whole
+  response, as the Smithy specification allows
+  ({{:https://smithy.io/2.0/spec/aggregate-types.html#client-error-correction}client error
+  correction}). It is filled with its default if the model has one, otherwise with a zero
+  value: [false], [0], [""], empty bytes, the Unix epoch for timestamps, [[]] for lists and
+  maps, [`Null] for documents. A required structure is filled the same way, field by field,
+  when that is possible.
+- Required enum and union members cannot be corrected, because the generated variants have no
+  "unknown" case, so their absence is still a deserialisation error. For the same reason, an
+  enum value the SDK does not know about (for instance one AWS added after the SDK was
+  generated) makes the response fail to deserialise.
+
+{b Consequence:} a corrected response looks valid. A misbehaving service that omits a required
+member produces zero values rather than an error: for example, credentials with an empty secret
+and a 1970 expiry. Nothing in the response records that a value was filled in, so be wary of
+zero values in fields that should never be empty.
+
+This matches the AWS SDK for Rust, which applies the same error correction to every response.
+Unlike smaws, that SDK gives enums and unions an unknown variant, so it can correct those as
+well.
+
 {2 Error Handling}
 
 Errors are defined as polymorphic variant types to make error handling more ergonomic, and to allow different layers (HTTP, protocol, operation) to define what errors they can throw. Each class of error is documented below.
@@ -225,8 +265,6 @@ All HTTP errors are packaged as {{!type:Smaws_Lib.Protocols.http_error}`HttpErro
 {1 SDK Reference}
 
 All service SDKs that are built are listed below.
-
-{i Please note inline documentation from the Smithy definitions is not available at this time.}
 
 {!modules: 
 Smaws_Clients.ACM

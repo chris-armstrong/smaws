@@ -26,8 +26,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -38,7 +38,8 @@ let usage_allocation_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      allocated_usage_quantity =
-       value_for_key allocated_usage_quantity_of_yojson "AllocatedUsageQuantity" _list path;
+       value_for_key_or ~default:0 allocated_usage_quantity_of_yojson "AllocatedUsageQuantity" _list
+         path;
    }
     : usage_allocation)
 
@@ -57,12 +58,15 @@ let usage_record_of_yojson tree path =
      usage_allocations =
        option_of_yojson (value_for_key usage_allocations_of_yojson "UsageAllocations") _list path;
      quantity = option_of_yojson (value_for_key usage_quantity_of_yojson "Quantity") _list path;
-     dimension = value_for_key usage_dimension_of_yojson "Dimension" _list path;
+     dimension = value_for_key_or ~default:"" usage_dimension_of_yojson "Dimension" _list path;
      customer_identifier =
        option_of_yojson
          (value_for_key customer_identifier_of_yojson "CustomerIdentifier")
          _list path;
-     timestamp = value_for_key timestamp_of_yojson "Timestamp" _list path;
+     timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "Timestamp" _list path;
    }
     : usage_record)
 
@@ -116,7 +120,10 @@ let non_empty_string_of_yojson = string_of_yojson
 
 let resolve_customer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ registration_token = value_for_key non_empty_string_of_yojson "RegistrationToken" _list path }
+  ({
+     registration_token =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "RegistrationToken" _list path;
+   }
     : resolve_customer_request)
 
 let invalid_token_exception_of_yojson tree path =
@@ -154,8 +161,9 @@ let register_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      nonce = option_of_yojson (value_for_key nonce_of_yojson "Nonce") _list path;
-     public_key_version = value_for_key version_integer_of_yojson "PublicKeyVersion" _list path;
-     product_code = value_for_key product_code_of_yojson "ProductCode" _list path;
+     public_key_version =
+       value_for_key_or ~default:0 version_integer_of_yojson "PublicKeyVersion" _list path;
+     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
    }
     : register_usage_request)
 
@@ -204,9 +212,13 @@ let meter_usage_request_of_yojson tree path =
      dry_run = option_of_yojson (value_for_key boolean__of_yojson "DryRun") _list path;
      usage_quantity =
        option_of_yojson (value_for_key usage_quantity_of_yojson "UsageQuantity") _list path;
-     usage_dimension = value_for_key usage_dimension_of_yojson "UsageDimension" _list path;
-     timestamp = value_for_key timestamp_of_yojson "Timestamp" _list path;
-     product_code = value_for_key product_code_of_yojson "ProductCode" _list path;
+     usage_dimension =
+       value_for_key_or ~default:"" usage_dimension_of_yojson "UsageDimension" _list path;
+     timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "Timestamp" _list path;
+     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
    }
     : meter_usage_request)
 
@@ -264,6 +276,7 @@ let batch_meter_usage_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      product_code = option_of_yojson (value_for_key product_code_of_yojson "ProductCode") _list path;
-     usage_records = value_for_key usage_record_list_of_yojson "UsageRecords" _list path;
+     usage_records =
+       value_for_key_or ~default:[] usage_record_list_of_yojson "UsageRecords" _list path;
    }
     : batch_meter_usage_request)

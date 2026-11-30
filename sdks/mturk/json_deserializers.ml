@@ -81,7 +81,8 @@ let update_qualification_type_request_of_yojson tree path =
          (value_for_key qualification_type_status_of_yojson "QualificationTypeStatus")
          _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
    }
     : update_qualification_type_request)
 
@@ -145,10 +146,10 @@ let event_type_list_of_yojson tree path = list_of_yojson event_type_of_yojson tr
 let notification_specification_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     event_types = value_for_key event_type_list_of_yojson "EventTypes" _list path;
-     version = value_for_key string__of_yojson "Version" _list path;
+     event_types = value_for_key_or ~default:[] event_type_list_of_yojson "EventTypes" _list path;
+     version = value_for_key_or ~default:"" string__of_yojson "Version" _list path;
      transport = value_for_key notification_transport_of_yojson "Transport" _list path;
-     destination = value_for_key string__of_yojson "Destination" _list path;
+     destination = value_for_key_or ~default:"" string__of_yojson "Destination" _list path;
    }
     : notification_specification)
 
@@ -160,7 +161,7 @@ let update_notification_settings_request_of_yojson tree path =
        option_of_yojson
          (value_for_key notification_specification_of_yojson "Notification")
          _list path;
-     hit_type_id = value_for_key entity_id_of_yojson "HITTypeId" _list path;
+     hit_type_id = value_for_key_or ~default:"" entity_id_of_yojson "HITTypeId" _list path;
    }
     : update_notification_settings_request)
 
@@ -171,8 +172,8 @@ let update_hit_type_of_hit_response_of_yojson tree path =
 let update_hit_type_of_hit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     hit_type_id = value_for_key entity_id_of_yojson "HITTypeId" _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+     hit_type_id = value_for_key_or ~default:"" entity_id_of_yojson "HITTypeId" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : update_hit_type_of_hit_request)
 
@@ -184,7 +185,7 @@ let update_hit_review_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      revert = option_of_yojson (value_for_key boolean__of_yojson "Revert") _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : update_hit_review_status_request)
 
@@ -195,8 +196,11 @@ let update_expiration_for_hit_response_of_yojson tree path =
 let update_expiration_for_hit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     expire_at = value_for_key timestamp_of_yojson "ExpireAt" _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+     expire_at =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "ExpireAt" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : update_expiration_for_hit_request)
 
@@ -226,10 +230,10 @@ let send_bonus_request_of_yojson tree path =
   ({
      unique_request_token =
        option_of_yojson (value_for_key idempotency_token_of_yojson "UniqueRequestToken") _list path;
-     reason = value_for_key string__of_yojson "Reason" _list path;
-     assignment_id = value_for_key entity_id_of_yojson "AssignmentId" _list path;
-     bonus_amount = value_for_key currency_amount_of_yojson "BonusAmount" _list path;
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
+     reason = value_for_key_or ~default:"" string__of_yojson "Reason" _list path;
+     assignment_id = value_for_key_or ~default:"" entity_id_of_yojson "AssignmentId" _list path;
+     bonus_amount = value_for_key_or ~default:"" currency_amount_of_yojson "BonusAmount" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
    }
     : send_bonus_request)
 
@@ -339,7 +343,7 @@ let review_policy_of_yojson tree path =
   ({
      parameters =
        option_of_yojson (value_for_key policy_parameter_list_of_yojson "Parameters") _list path;
-     policy_name = value_for_key string__of_yojson "PolicyName" _list path;
+     policy_name = value_for_key_or ~default:"" string__of_yojson "PolicyName" _list path;
    }
     : review_policy)
 
@@ -353,7 +357,8 @@ let reject_qualification_request_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      reason = option_of_yojson (value_for_key string__of_yojson "Reason") _list path;
-     qualification_request_id = value_for_key string__of_yojson "QualificationRequestId" _list path;
+     qualification_request_id =
+       value_for_key_or ~default:"" string__of_yojson "QualificationRequestId" _list path;
    }
     : reject_qualification_request_request)
 
@@ -364,8 +369,9 @@ let reject_assignment_response_of_yojson tree path =
 let reject_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     requester_feedback = value_for_key string__of_yojson "RequesterFeedback" _list path;
-     assignment_id = value_for_key entity_id_of_yojson "AssignmentId" _list path;
+     requester_feedback =
+       value_for_key_or ~default:"" string__of_yojson "RequesterFeedback" _list path;
+     assignment_id = value_for_key_or ~default:"" entity_id_of_yojson "AssignmentId" _list path;
    }
     : reject_assignment_request)
 
@@ -406,7 +412,7 @@ let locale_of_yojson tree path =
   ({
      subdivision =
        option_of_yojson (value_for_key country_parameters_of_yojson "Subdivision") _list path;
-     country = value_for_key country_parameters_of_yojson "Country" _list path;
+     country = value_for_key_or ~default:"" country_parameters_of_yojson "Country" _list path;
    }
     : locale)
 
@@ -434,7 +440,8 @@ let qualification_requirement_of_yojson tree path =
      integer_values =
        option_of_yojson (value_for_key integer_list_of_yojson "IntegerValues") _list path;
      comparator = value_for_key comparator_of_yojson "Comparator" _list path;
-     qualification_type_id = value_for_key string__of_yojson "QualificationTypeId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" string__of_yojson "QualificationTypeId" _list path;
    }
     : qualification_requirement)
 
@@ -515,9 +522,9 @@ let customer_id_list_of_yojson tree path = list_of_yojson customer_id_of_yojson 
 let notify_workers_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     worker_ids = value_for_key customer_id_list_of_yojson "WorkerIds" _list path;
-     message_text = value_for_key string__of_yojson "MessageText" _list path;
-     subject = value_for_key string__of_yojson "Subject" _list path;
+     worker_ids = value_for_key_or ~default:[] customer_id_list_of_yojson "WorkerIds" _list path;
+     message_text = value_for_key_or ~default:"" string__of_yojson "MessageText" _list path;
+     subject = value_for_key_or ~default:"" string__of_yojson "Subject" _list path;
    }
     : notify_workers_request)
 
@@ -537,7 +544,8 @@ let list_workers_with_qualification_type_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key result_size_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
      status = option_of_yojson (value_for_key qualification_status_of_yojson "Status") _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
    }
     : list_workers_with_qualification_type_request)
 
@@ -586,7 +594,7 @@ let list_review_policy_results_for_hit_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "RetrieveActions") _list path;
      policy_levels =
        option_of_yojson (value_for_key review_policy_level_list_of_yojson "PolicyLevels") _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : list_review_policy_results_for_hit_request)
 
@@ -691,7 +699,8 @@ let list_qualification_types_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
      must_be_owned_by_caller =
        option_of_yojson (value_for_key boolean__of_yojson "MustBeOwnedByCaller") _list path;
-     must_be_requestable = value_for_key boolean__of_yojson "MustBeRequestable" _list path;
+     must_be_requestable =
+       value_for_key_or ~default:false boolean__of_yojson "MustBeRequestable" _list path;
      query = option_of_yojson (value_for_key string__of_yojson "Query") _list path;
    }
     : list_qualification_types_request)
@@ -732,7 +741,8 @@ let list_hi_ts_for_qualification_type_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key result_size_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
    }
     : list_hi_ts_for_qualification_type_request)
 
@@ -843,7 +853,7 @@ let list_assignments_for_hit_request_of_yojson tree path =
          _list path;
      max_results = option_of_yojson (value_for_key result_size_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : list_assignments_for_hit_request)
 
@@ -857,7 +867,10 @@ let get_qualification_type_response_of_yojson tree path =
 
 let get_qualification_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path }
+  ({
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
+   }
     : get_qualification_type_request)
 
 let get_qualification_score_response_of_yojson tree path =
@@ -871,8 +884,9 @@ let get_qualification_score_response_of_yojson tree path =
 let get_qualification_score_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
    }
     : get_qualification_score_request)
 
@@ -882,7 +896,8 @@ let get_hit_response_of_yojson tree path =
 
 let get_hit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ hit_id = value_for_key entity_id_of_yojson "HITId" _list path } : get_hit_request)
+  ({ hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path }
+    : get_hit_request)
 
 let get_file_upload_url_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -895,8 +910,9 @@ let get_file_upload_url_response_of_yojson tree path =
 let get_file_upload_url_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     question_identifier = value_for_key string__of_yojson "QuestionIdentifier" _list path;
-     assignment_id = value_for_key entity_id_of_yojson "AssignmentId" _list path;
+     question_identifier =
+       value_for_key_or ~default:"" string__of_yojson "QuestionIdentifier" _list path;
+     assignment_id = value_for_key_or ~default:"" entity_id_of_yojson "AssignmentId" _list path;
    }
     : get_file_upload_url_request)
 
@@ -910,7 +926,7 @@ let get_assignment_response_of_yojson tree path =
 
 let get_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ assignment_id = value_for_key entity_id_of_yojson "AssignmentId" _list path }
+  ({ assignment_id = value_for_key_or ~default:"" entity_id_of_yojson "AssignmentId" _list path }
     : get_assignment_request)
 
 let get_account_balance_response_of_yojson tree path =
@@ -935,8 +951,9 @@ let disassociate_qualification_from_worker_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      reason = option_of_yojson (value_for_key string__of_yojson "Reason") _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
    }
     : disassociate_qualification_from_worker_request)
 
@@ -948,7 +965,7 @@ let delete_worker_block_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      reason = option_of_yojson (value_for_key string__of_yojson "Reason") _list path;
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
    }
     : delete_worker_block_request)
 
@@ -958,7 +975,10 @@ let delete_qualification_type_response_of_yojson tree path =
 
 let delete_qualification_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path }
+  ({
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
+   }
     : delete_qualification_type_request)
 
 let delete_hit_response_of_yojson tree path =
@@ -967,7 +987,8 @@ let delete_hit_response_of_yojson tree path =
 
 let delete_hit_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ hit_id = value_for_key entity_id_of_yojson "HITId" _list path } : delete_hit_request)
+  ({ hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path }
+    : delete_hit_request)
 
 let create_worker_block_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -976,8 +997,8 @@ let create_worker_block_response_of_yojson tree path =
 let create_worker_block_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     reason = value_for_key string__of_yojson "Reason" _list path;
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
+     reason = value_for_key_or ~default:"" string__of_yojson "Reason" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
    }
     : create_worker_block_request)
 
@@ -1003,9 +1024,9 @@ let create_qualification_type_request_of_yojson tree path =
        option_of_yojson (value_for_key long_of_yojson "RetryDelayInSeconds") _list path;
      qualification_type_status =
        value_for_key qualification_type_status_of_yojson "QualificationTypeStatus" _list path;
-     description = value_for_key string__of_yojson "Description" _list path;
+     description = value_for_key_or ~default:"" string__of_yojson "Description" _list path;
      keywords = option_of_yojson (value_for_key string__of_yojson "Keywords") _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : create_qualification_type_request)
 
@@ -1017,8 +1038,8 @@ let create_hit_with_hit_type_response_of_yojson tree path =
 let hit_layout_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key string__of_yojson "Value" _list path;
-     name = value_for_key string__of_yojson "Name" _list path;
+     value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
    }
     : hit_layout_parameter)
 
@@ -1042,10 +1063,11 @@ let create_hit_with_hit_type_request_of_yojson tree path =
      requester_annotation =
        option_of_yojson (value_for_key string__of_yojson "RequesterAnnotation") _list path;
      question = option_of_yojson (value_for_key string__of_yojson "Question") _list path;
-     lifetime_in_seconds = value_for_key long_of_yojson "LifetimeInSeconds" _list path;
+     lifetime_in_seconds =
+       value_for_key_or ~default:0L long_of_yojson "LifetimeInSeconds" _list path;
      max_assignments =
        option_of_yojson (value_for_key integer_of_yojson "MaxAssignments") _list path;
-     hit_type_id = value_for_key entity_id_of_yojson "HITTypeId" _list path;
+     hit_type_id = value_for_key_or ~default:"" entity_id_of_yojson "HITTypeId" _list path;
    }
     : create_hit_with_hit_type_request)
 
@@ -1061,12 +1083,12 @@ let create_hit_type_request_of_yojson tree path =
        option_of_yojson
          (value_for_key qualification_requirement_list_of_yojson "QualificationRequirements")
          _list path;
-     description = value_for_key string__of_yojson "Description" _list path;
+     description = value_for_key_or ~default:"" string__of_yojson "Description" _list path;
      keywords = option_of_yojson (value_for_key string__of_yojson "Keywords") _list path;
-     title = value_for_key string__of_yojson "Title" _list path;
-     reward = value_for_key currency_amount_of_yojson "Reward" _list path;
+     title = value_for_key_or ~default:"" string__of_yojson "Title" _list path;
+     reward = value_for_key_or ~default:"" currency_amount_of_yojson "Reward" _list path;
      assignment_duration_in_seconds =
-       value_for_key long_of_yojson "AssignmentDurationInSeconds" _list path;
+       value_for_key_or ~default:0L long_of_yojson "AssignmentDurationInSeconds" _list path;
      auto_approval_delay_in_seconds =
        option_of_yojson (value_for_key long_of_yojson "AutoApprovalDelayInSeconds") _list path;
    }
@@ -1098,13 +1120,14 @@ let create_hit_request_of_yojson tree path =
      requester_annotation =
        option_of_yojson (value_for_key string__of_yojson "RequesterAnnotation") _list path;
      question = option_of_yojson (value_for_key string__of_yojson "Question") _list path;
-     description = value_for_key string__of_yojson "Description" _list path;
+     description = value_for_key_or ~default:"" string__of_yojson "Description" _list path;
      keywords = option_of_yojson (value_for_key string__of_yojson "Keywords") _list path;
-     title = value_for_key string__of_yojson "Title" _list path;
-     reward = value_for_key currency_amount_of_yojson "Reward" _list path;
+     title = value_for_key_or ~default:"" string__of_yojson "Title" _list path;
+     reward = value_for_key_or ~default:"" currency_amount_of_yojson "Reward" _list path;
      assignment_duration_in_seconds =
-       value_for_key long_of_yojson "AssignmentDurationInSeconds" _list path;
-     lifetime_in_seconds = value_for_key long_of_yojson "LifetimeInSeconds" _list path;
+       value_for_key_or ~default:0L long_of_yojson "AssignmentDurationInSeconds" _list path;
+     lifetime_in_seconds =
+       value_for_key_or ~default:0L long_of_yojson "LifetimeInSeconds" _list path;
      auto_approval_delay_in_seconds =
        option_of_yojson (value_for_key long_of_yojson "AutoApprovalDelayInSeconds") _list path;
      max_assignments =
@@ -1122,8 +1145,8 @@ let create_additional_assignments_for_hit_request_of_yojson tree path =
      unique_request_token =
        option_of_yojson (value_for_key idempotency_token_of_yojson "UniqueRequestToken") _list path;
      number_of_additional_assignments =
-       value_for_key integer_of_yojson "NumberOfAdditionalAssignments" _list path;
-     hit_id = value_for_key entity_id_of_yojson "HITId" _list path;
+       value_for_key_or ~default:0 integer_of_yojson "NumberOfAdditionalAssignments" _list path;
+     hit_id = value_for_key_or ~default:"" entity_id_of_yojson "HITId" _list path;
    }
     : create_additional_assignments_for_hit_request)
 
@@ -1137,8 +1160,9 @@ let associate_qualification_with_worker_request_of_yojson tree path =
      send_notification =
        option_of_yojson (value_for_key boolean__of_yojson "SendNotification") _list path;
      integer_value = option_of_yojson (value_for_key integer_of_yojson "IntegerValue") _list path;
-     worker_id = value_for_key customer_id_of_yojson "WorkerId" _list path;
-     qualification_type_id = value_for_key entity_id_of_yojson "QualificationTypeId" _list path;
+     worker_id = value_for_key_or ~default:"" customer_id_of_yojson "WorkerId" _list path;
+     qualification_type_id =
+       value_for_key_or ~default:"" entity_id_of_yojson "QualificationTypeId" _list path;
    }
     : associate_qualification_with_worker_request)
 
@@ -1153,7 +1177,7 @@ let approve_assignment_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "OverrideRejection") _list path;
      requester_feedback =
        option_of_yojson (value_for_key string__of_yojson "RequesterFeedback") _list path;
-     assignment_id = value_for_key entity_id_of_yojson "AssignmentId" _list path;
+     assignment_id = value_for_key_or ~default:"" entity_id_of_yojson "AssignmentId" _list path;
    }
     : approve_assignment_request)
 
@@ -1165,6 +1189,7 @@ let accept_qualification_request_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      integer_value = option_of_yojson (value_for_key integer_of_yojson "IntegerValue") _list path;
-     qualification_request_id = value_for_key string__of_yojson "QualificationRequestId" _list path;
+     qualification_request_id =
+       value_for_key_or ~default:"" string__of_yojson "QualificationRequestId" _list path;
    }
     : accept_qualification_request_request)

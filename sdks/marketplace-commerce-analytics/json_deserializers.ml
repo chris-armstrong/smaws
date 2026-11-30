@@ -38,15 +38,19 @@ let start_support_data_export_request_of_yojson tree path =
        option_of_yojson
          (value_for_key customer_defined_values_of_yojson "customerDefinedValues")
          _list path;
-     sns_topic_arn = value_for_key sns_topic_arn_of_yojson "snsTopicArn" _list path;
+     sns_topic_arn = value_for_key_or ~default:"" sns_topic_arn_of_yojson "snsTopicArn" _list path;
      destination_s3_prefix =
        option_of_yojson
          (value_for_key destination_s3_prefix_of_yojson "destinationS3Prefix")
          _list path;
      destination_s3_bucket_name =
-       value_for_key destination_s3_bucket_name_of_yojson "destinationS3BucketName" _list path;
-     role_name_arn = value_for_key role_name_arn_of_yojson "roleNameArn" _list path;
-     from_date = value_for_key from_date_of_yojson "fromDate" _list path;
+       value_for_key_or ~default:"" destination_s3_bucket_name_of_yojson "destinationS3BucketName"
+         _list path;
+     role_name_arn = value_for_key_or ~default:"" role_name_arn_of_yojson "roleNameArn" _list path;
+     from_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         from_date_of_yojson "fromDate" _list path;
      data_set_type = value_for_key support_data_set_type_of_yojson "dataSetType" _list path;
    }
     : start_support_data_export_request)
@@ -116,16 +120,19 @@ let generate_data_set_request_of_yojson tree path =
        option_of_yojson
          (value_for_key customer_defined_values_of_yojson "customerDefinedValues")
          _list path;
-     sns_topic_arn = value_for_key sns_topic_arn_of_yojson "snsTopicArn" _list path;
+     sns_topic_arn = value_for_key_or ~default:"" sns_topic_arn_of_yojson "snsTopicArn" _list path;
      destination_s3_prefix =
        option_of_yojson
          (value_for_key destination_s3_prefix_of_yojson "destinationS3Prefix")
          _list path;
      destination_s3_bucket_name =
-       value_for_key destination_s3_bucket_name_of_yojson "destinationS3BucketName" _list path;
-     role_name_arn = value_for_key role_name_arn_of_yojson "roleNameArn" _list path;
+       value_for_key_or ~default:"" destination_s3_bucket_name_of_yojson "destinationS3BucketName"
+         _list path;
+     role_name_arn = value_for_key_or ~default:"" role_name_arn_of_yojson "roleNameArn" _list path;
      data_set_publication_date =
-       value_for_key data_set_publication_date_of_yojson "dataSetPublicationDate" _list path;
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         data_set_publication_date_of_yojson "dataSetPublicationDate" _list path;
      data_set_type = value_for_key data_set_type_of_yojson "dataSetType" _list path;
    }
     : generate_data_set_request)

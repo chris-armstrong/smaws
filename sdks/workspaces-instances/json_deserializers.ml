@@ -96,11 +96,14 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
      reason =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Reason" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Reason" _list path;
      name =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Name"
+         _list path;
    }
     : validation_exception_field)
 
@@ -116,7 +119,8 @@ let validation_exception_of_yojson tree path =
          _list path;
      reason = value_for_key validation_exception_reason_of_yojson "Reason" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : validation_exception)
 
@@ -132,9 +136,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : untag_resource_request)
 
@@ -155,7 +159,8 @@ let throttling_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ServiceCode")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : throttling_exception)
 
@@ -163,13 +168,14 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : resource_not_found_exception)
 
@@ -182,7 +188,8 @@ let internal_server_exception_of_yojson tree path =
             "RetryAfterSeconds")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : internal_server_exception)
 
@@ -190,7 +197,8 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : access_denied_exception)
 
@@ -245,9 +253,9 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : tag_resource_request)
 
@@ -355,19 +363,20 @@ let service_quota_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      quota_code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "QuotaCode" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "QuotaCode" _list path;
      service_code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ServiceCode" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ServiceCode" _list path;
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -997,7 +1006,7 @@ let list_workspace_instances_response_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      workspace_instances =
-       value_for_key workspace_instances_of_yojson "WorkspaceInstances" _list path;
+       value_for_key_or ~default:[] workspace_instances_of_yojson "WorkspaceInstances" _list path;
    }
     : list_workspace_instances_response)
 
@@ -1020,7 +1029,7 @@ let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -1028,7 +1037,7 @@ let list_regions_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     regions = value_for_key region_list_of_yojson "Regions" _list path;
+     regions = value_for_key_or ~default:[] region_list_of_yojson "Regions" _list path;
    }
     : list_regions_response)
 
@@ -1059,7 +1068,8 @@ let list_instance_types_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     instance_types = value_for_key instance_types_of_yojson "InstanceTypes" _list path;
+     instance_types =
+       value_for_key_or ~default:[] instance_types_of_yojson "InstanceTypes" _list path;
    }
     : list_instance_types_response)
 
@@ -1144,7 +1154,7 @@ let get_workspace_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : get_workspace_instance_request)
 
@@ -1152,13 +1162,14 @@ let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceType" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceType" _list path;
      resource_id =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "ResourceId" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "ResourceId" _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "Message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "Message" _list path;
    }
     : conflict_exception)
 
@@ -1184,9 +1195,9 @@ let disassociate_volume_request_of_yojson tree path =
          (value_for_key disassociate_mode_enum_of_yojson "DisassociateMode")
          _list path;
      device = option_of_yojson (value_for_key device_name_of_yojson "Device") _list path;
-     volume_id = value_for_key volume_id_of_yojson "VolumeId" _list path;
+     volume_id = value_for_key_or ~default:"" volume_id_of_yojson "VolumeId" _list path;
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : disassociate_volume_request)
 
@@ -1198,7 +1209,7 @@ let delete_workspace_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : delete_workspace_instance_request)
 
@@ -1208,7 +1219,8 @@ let delete_volume_response_of_yojson tree path =
 
 let delete_volume_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ volume_id = value_for_key volume_id_of_yojson "VolumeId" _list path } : delete_volume_request)
+  ({ volume_id = value_for_key_or ~default:"" volume_id_of_yojson "VolumeId" _list path }
+    : delete_volume_request)
 
 let create_workspace_instance_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1230,7 +1242,44 @@ let create_workspace_instance_request_of_yojson tree path =
          (value_for_key billing_configuration_of_yojson "BillingConfiguration")
          _list path;
      managed_instance =
-       value_for_key managed_instance_request_of_yojson "ManagedInstance" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              user_data = None;
+              tag_specifications = None;
+              subnet_id = None;
+              security_groups = None;
+              security_group_ids = None;
+              ramdisk_id = None;
+              private_ip_address = None;
+              private_dns_name_options = None;
+              placement = None;
+              network_performance_options = None;
+              network_interfaces = None;
+              monitoring = None;
+              metadata_options = None;
+              maintenance_options = None;
+              license_specifications = None;
+              key_name = None;
+              kernel_id = None;
+              ipv6_address_count = None;
+              ipv6_addresses = None;
+              instance_type = None;
+              instance_market_options = None;
+              image_id = None;
+              iam_instance_profile = None;
+              hibernation_options = None;
+              enclave_options = None;
+              enable_primary_ipv6 = None;
+              ebs_optimized = None;
+              disable_api_stop = None;
+              credit_specification = None;
+              cpu_options = None;
+              capacity_reservation_specification = None;
+              block_device_mappings = None;
+            }
+             : managed_instance_request)
+         managed_instance_request_of_yojson "ManagedInstance" _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
    }
@@ -1260,7 +1309,8 @@ let create_volume_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "Encrypted")
          _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     availability_zone = value_for_key string64_of_yojson "AvailabilityZone" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" string64_of_yojson "AvailabilityZone" _list path;
    }
     : create_volume_request)
 
@@ -1271,9 +1321,9 @@ let associate_volume_response_of_yojson tree path =
 let associate_volume_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     device = value_for_key device_name_of_yojson "Device" _list path;
-     volume_id = value_for_key volume_id_of_yojson "VolumeId" _list path;
+     device = value_for_key_or ~default:"" device_name_of_yojson "Device" _list path;
+     volume_id = value_for_key_or ~default:"" volume_id_of_yojson "VolumeId" _list path;
      workspace_instance_id =
-       value_for_key workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
+       value_for_key_or ~default:"" workspace_instance_id_of_yojson "WorkspaceInstanceId" _list path;
    }
     : associate_volume_request)
