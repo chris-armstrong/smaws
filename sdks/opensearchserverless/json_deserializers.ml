@@ -166,7 +166,7 @@ let update_vpc_endpoint_request_of_yojson tree path =
        option_of_yojson (value_for_key subnet_ids_of_yojson "removeSubnetIds") _list path;
      add_subnet_ids =
        option_of_yojson (value_for_key subnet_ids_of_yojson "addSubnetIds") _list path;
-     id = value_for_key vpc_endpoint_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" vpc_endpoint_id_of_yojson "id" _list path;
    }
     : update_vpc_endpoint_request)
 
@@ -246,8 +246,9 @@ let update_security_policy_request_of_yojson tree path =
      policy = option_of_yojson (value_for_key policy_document_of_yojson "policy") _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     policy_version = value_for_key policy_version_of_yojson "policyVersion" _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     policy_version =
+       value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key security_policy_type_of_yojson "type" _list path;
    }
     : update_security_policy_request)
@@ -260,8 +261,8 @@ let service_quota_exceeded_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "quotaCode")
          _list path;
      service_code =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "serviceCode" _list
-         path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "serviceCode" _list path;
      resource_type =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceType")
@@ -271,7 +272,8 @@ let service_quota_exceeded_exception_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId")
          _list path;
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : service_quota_exceeded_exception)
 
@@ -314,7 +316,7 @@ let saml_config_options_of_yojson tree path =
        option_of_yojson (value_for_key saml_group_attribute_of_yojson "groupAttribute") _list path;
      user_attribute =
        option_of_yojson (value_for_key saml_user_attribute_of_yojson "userAttribute") _list path;
-     metadata = value_for_key saml_metadata_of_yojson "metadata" _list path;
+     metadata = value_for_key_or ~default:"" saml_metadata_of_yojson "metadata" _list path;
    }
     : saml_config_options)
 
@@ -458,8 +460,9 @@ let update_security_config_request_of_yojson tree path =
        option_of_yojson (value_for_key saml_config_options_of_yojson "samlOptions") _list path;
      description =
        option_of_yojson (value_for_key config_description_of_yojson "description") _list path;
-     config_version = value_for_key policy_version_of_yojson "configVersion" _list path;
-     id = value_for_key security_config_id_of_yojson "id" _list path;
+     config_version =
+       value_for_key_or ~default:"" policy_version_of_yojson "configVersion" _list path;
+     id = value_for_key_or ~default:"" security_config_id_of_yojson "id" _list path;
    }
     : update_security_config_request)
 
@@ -512,8 +515,9 @@ let update_lifecycle_policy_request_of_yojson tree path =
      policy = option_of_yojson (value_for_key policy_document_of_yojson "policy") _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     policy_version = value_for_key policy_version_of_yojson "policyVersion" _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     policy_version =
+       value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
    }
     : update_lifecycle_policy_request)
@@ -530,8 +534,8 @@ let update_index_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      index_schema = option_of_yojson (value_for_key index_schema_of_yojson "indexSchema") _list path;
-     index_name = value_for_key index_name_of_yojson "indexName" _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     index_name = value_for_key_or ~default:"" index_name_of_yojson "indexName" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : update_index_request)
 
@@ -625,7 +629,7 @@ let update_collection_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : update_collection_request)
 
@@ -724,7 +728,7 @@ let update_collection_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
-     id = value_for_key collection_group_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" collection_group_id_of_yojson "id" _list path;
    }
     : update_collection_group_request)
 
@@ -820,8 +824,9 @@ let update_access_policy_request_of_yojson tree path =
      policy = option_of_yojson (value_for_key policy_document_of_yojson "policy") _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     policy_version = value_for_key policy_version_of_yojson "policyVersion" _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     policy_version =
+       value_for_key_or ~default:"" policy_version_of_yojson "policyVersion" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key access_policy_type_of_yojson "type" _list path;
    }
     : update_access_policy_request)
@@ -837,8 +842,8 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_keys_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -847,8 +852,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -861,8 +866,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tags_of_yojson "tags" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tags_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -965,7 +970,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let access_policy_stats_of_yojson tree path =
@@ -1045,10 +1050,10 @@ let create_security_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     policy = value_for_key policy_document_of_yojson "policy" _list path;
+     policy = value_for_key_or ~default:"" policy_document_of_yojson "policy" _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key security_policy_type_of_yojson "type" _list path;
    }
     : create_security_policy_request)
@@ -1067,10 +1072,10 @@ let create_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     policy = value_for_key policy_document_of_yojson "policy" _list path;
+     policy = value_for_key_or ~default:"" policy_document_of_yojson "policy" _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
    }
     : create_lifecycle_policy_request)
@@ -1091,7 +1096,7 @@ let batch_get_vpc_endpoint_response_of_yojson tree path =
 
 let batch_get_vpc_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ids = value_for_key vpc_endpoint_ids_of_yojson "ids" _list path }
+  ({ ids = value_for_key_or ~default:[] vpc_endpoint_ids_of_yojson "ids" _list path }
     : batch_get_vpc_endpoint_request)
 
 let lifecycle_policy_details_of_yojson tree path =
@@ -1133,7 +1138,7 @@ let batch_get_lifecycle_policy_response_of_yojson tree path =
 let lifecycle_policy_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
    }
     : lifecycle_policy_identifier)
@@ -1143,7 +1148,10 @@ let lifecycle_policy_identifiers_of_yojson tree path =
 
 let batch_get_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ identifiers = value_for_key lifecycle_policy_identifiers_of_yojson "identifiers" _list path }
+  ({
+     identifiers =
+       value_for_key_or ~default:[] lifecycle_policy_identifiers_of_yojson "identifiers" _list path;
+   }
     : batch_get_lifecycle_policy_request)
 
 let effective_lifecycle_policy_detail_of_yojson tree path =
@@ -1207,7 +1215,7 @@ let batch_get_effective_lifecycle_policy_response_of_yojson tree path =
 let lifecycle_policy_resource_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource = value_for_key resource_name_of_yojson "resource" _list path;
+     resource = value_for_key_or ~default:"" resource_name_of_yojson "resource" _list path;
      type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
    }
     : lifecycle_policy_resource_identifier)
@@ -1219,8 +1227,8 @@ let batch_get_effective_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_identifiers =
-       value_for_key lifecycle_policy_resource_identifiers_of_yojson "resourceIdentifiers" _list
-         path;
+       value_for_key_or ~default:[] lifecycle_policy_resource_identifiers_of_yojson
+         "resourceIdentifiers" _list path;
    }
     : batch_get_effective_lifecycle_policy_request)
 
@@ -1466,7 +1474,8 @@ let ocu_limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "message" _list path;
    }
     : ocu_limit_exceeded_exception)
 
@@ -1809,7 +1818,7 @@ let get_security_policy_response_of_yojson tree path =
 let get_security_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key security_policy_type_of_yojson "type" _list path;
    }
     : get_security_policy_request)
@@ -1826,7 +1835,7 @@ let get_security_config_response_of_yojson tree path =
 
 let get_security_config_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key security_config_id_of_yojson "id" _list path }
+  ({ id = value_for_key_or ~default:"" security_config_id_of_yojson "id" _list path }
     : get_security_config_request)
 
 let get_index_response_of_yojson tree path =
@@ -1839,8 +1848,8 @@ let get_index_response_of_yojson tree path =
 let get_index_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     index_name = value_for_key index_name_of_yojson "indexName" _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     index_name = value_for_key_or ~default:"" index_name_of_yojson "indexName" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : get_index_request)
 
@@ -1857,7 +1866,7 @@ let get_access_policy_response_of_yojson tree path =
 let get_access_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key access_policy_type_of_yojson "type" _list path;
    }
     : get_access_policy_request)
@@ -1899,7 +1908,7 @@ let delete_vpc_endpoint_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     id = value_for_key vpc_endpoint_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" vpc_endpoint_id_of_yojson "id" _list path;
    }
     : delete_vpc_endpoint_request)
 
@@ -1911,7 +1920,7 @@ let delete_security_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key security_policy_type_of_yojson "type" _list path;
    }
     : delete_security_policy_request)
@@ -1924,7 +1933,7 @@ let delete_security_config_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     id = value_for_key security_config_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" security_config_id_of_yojson "id" _list path;
    }
     : delete_security_config_request)
 
@@ -1936,7 +1945,7 @@ let delete_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key lifecycle_policy_type_of_yojson "type" _list path;
    }
     : delete_lifecycle_policy_request)
@@ -1948,8 +1957,8 @@ let delete_index_response_of_yojson tree path =
 let delete_index_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     index_name = value_for_key index_name_of_yojson "indexName" _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     index_name = value_for_key_or ~default:"" index_name_of_yojson "indexName" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : delete_index_request)
 
@@ -1980,7 +1989,7 @@ let delete_collection_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : delete_collection_request)
 
@@ -1992,7 +2001,7 @@ let delete_collection_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     id = value_for_key collection_group_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" collection_group_id_of_yojson "id" _list path;
    }
     : delete_collection_group_request)
 
@@ -2004,7 +2013,7 @@ let delete_access_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key access_policy_type_of_yojson "type" _list path;
    }
     : delete_access_policy_request)
@@ -2034,9 +2043,9 @@ let create_vpc_endpoint_request_of_yojson tree path =
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
      security_group_ids =
        option_of_yojson (value_for_key security_group_ids_of_yojson "securityGroupIds") _list path;
-     subnet_ids = value_for_key subnet_ids_of_yojson "subnetIds" _list path;
-     vpc_id = value_for_key vpc_id_of_yojson "vpcId" _list path;
-     name = value_for_key vpc_endpoint_name_of_yojson "name" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_ids_of_yojson "subnetIds" _list path;
+     vpc_id = value_for_key_or ~default:"" vpc_id_of_yojson "vpcId" _list path;
+     name = value_for_key_or ~default:"" vpc_endpoint_name_of_yojson "name" _list path;
    }
     : create_vpc_endpoint_request)
 
@@ -2064,7 +2073,8 @@ let create_iam_identity_center_config_options_of_yojson tree path =
          (value_for_key iam_identity_center_user_attribute_of_yojson "userAttribute")
          _list path;
      instance_arn =
-       value_for_key iam_identity_center_instance_arn_of_yojson "instanceArn" _list path;
+       value_for_key_or ~default:"" iam_identity_center_instance_arn_of_yojson "instanceArn" _list
+         path;
    }
     : create_iam_identity_center_config_options)
 
@@ -2085,7 +2095,7 @@ let create_security_config_request_of_yojson tree path =
        option_of_yojson (value_for_key saml_config_options_of_yojson "samlOptions") _list path;
      description =
        option_of_yojson (value_for_key config_description_of_yojson "description") _list path;
-     name = value_for_key config_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" config_name_of_yojson "name" _list path;
      type_ = value_for_key security_config_type_of_yojson "type" _list path;
    }
     : create_security_config_request)
@@ -2098,8 +2108,8 @@ let create_index_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      index_schema = option_of_yojson (value_for_key index_schema_of_yojson "indexSchema") _list path;
-     index_name = value_for_key index_name_of_yojson "indexName" _list path;
-     id = value_for_key collection_id_of_yojson "id" _list path;
+     index_name = value_for_key_or ~default:"" index_name_of_yojson "indexName" _list path;
+     id = value_for_key_or ~default:"" collection_id_of_yojson "id" _list path;
    }
     : create_index_request)
 
@@ -2179,7 +2189,7 @@ let create_collection_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
      type_ = option_of_yojson (value_for_key collection_type_of_yojson "type") _list path;
-     name = value_for_key collection_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" collection_name_of_yojson "name" _list path;
    }
     : create_collection_request)
 
@@ -2238,7 +2248,7 @@ let create_collection_group_request_of_yojson tree path =
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "description")
          _list path;
      standby_replicas = value_for_key standby_replicas_of_yojson "standbyReplicas" _list path;
-     name = value_for_key collection_group_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" collection_group_name_of_yojson "name" _list path;
    }
     : create_collection_group_request)
 
@@ -2256,10 +2266,10 @@ let create_access_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     policy = value_for_key policy_document_of_yojson "policy" _list path;
+     policy = value_for_key_or ~default:"" policy_document_of_yojson "policy" _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "description") _list path;
-     name = value_for_key policy_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" policy_name_of_yojson "name" _list path;
      type_ = value_for_key access_policy_type_of_yojson "type" _list path;
    }
     : create_access_policy_request)

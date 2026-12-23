@@ -43,7 +43,8 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
       in
       try
         let deserialisers =
-          Codegen.AwsProtocolJson.Deserialiser.generate ~structure_shapes ~namespace_resolver ()
+          Codegen.AwsProtocolJson.Deserialiser.generate ~structure_shapes ~shape_resolver
+            ~namespace_resolver ()
         in
         Ppxlib.Pprintast.structure oc (opens @ deserialisers)
       with _ as a ->

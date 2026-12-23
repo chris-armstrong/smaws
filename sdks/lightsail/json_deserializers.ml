@@ -332,7 +332,7 @@ let update_relational_database_request_of_yojson tree path =
      master_user_password =
        option_of_yojson (value_for_key sensitive_string_of_yojson "masterUserPassword") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : update_relational_database_request)
 
@@ -364,9 +364,11 @@ let relational_database_parameter_list_of_yojson tree path =
 let update_relational_database_parameters_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     parameters = value_for_key relational_database_parameter_list_of_yojson "parameters" _list path;
+     parameters =
+       value_for_key_or ~default:[] relational_database_parameter_list_of_yojson "parameters" _list
+         path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : update_relational_database_parameters_request)
 
@@ -476,10 +478,12 @@ let string_max256_of_yojson = string_of_yojson
 let update_load_balancer_attribute_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attribute_value = value_for_key string_max256_of_yojson "attributeValue" _list path;
+     attribute_value =
+       value_for_key_or ~default:"" string_max256_of_yojson "attributeValue" _list path;
      attribute_name =
        value_for_key load_balancer_attribute_name_of_yojson "attributeName" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : update_load_balancer_attribute_request)
 
@@ -525,7 +529,7 @@ let update_instance_metadata_options_request_of_yojson tree path =
      http_endpoint =
        option_of_yojson (value_for_key http_endpoint_of_yojson "httpEndpoint") _list path;
      http_tokens = option_of_yojson (value_for_key http_tokens_of_yojson "httpTokens") _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : update_instance_metadata_options_request)
 
@@ -558,8 +562,13 @@ let domain_entry_of_yojson tree path =
 let update_domain_entry_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_entry = value_for_key domain_entry_of_yojson "domainEntry" _list path;
-     domain_name = value_for_key domain_name_of_yojson "domainName" _list path;
+     domain_entry =
+       value_for_key_or
+         ~default:
+           ({ options = None; type_ = None; is_alias = None; target = None; name = None; id = None }
+             : domain_entry)
+         domain_entry_of_yojson "domainEntry" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path;
    }
     : update_domain_entry_request)
 
@@ -736,7 +745,8 @@ let update_distribution_request_of_yojson tree path =
      default_cache_behavior =
        option_of_yojson (value_for_key cache_behavior_of_yojson "defaultCacheBehavior") _list path;
      origin = option_of_yojson (value_for_key input_origin_of_yojson "origin") _list path;
-     distribution_name = value_for_key resource_name_of_yojson "distributionName" _list path;
+     distribution_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "distributionName" _list path;
    }
     : update_distribution_request)
 
@@ -1025,7 +1035,8 @@ let update_container_service_request_of_yojson tree path =
      scale = option_of_yojson (value_for_key container_service_scale_of_yojson "scale") _list path;
      power =
        option_of_yojson (value_for_key container_service_power_name_of_yojson "power") _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : update_container_service_request)
 
@@ -1078,7 +1089,7 @@ let bucket_access_log_config_of_yojson tree path =
      prefix =
        option_of_yojson (value_for_key bucket_access_log_prefix_of_yojson "prefix") _list path;
      destination = option_of_yojson (value_for_key bucket_name_of_yojson "destination") _list path;
-     enabled = value_for_key boolean__of_yojson "enabled" _list path;
+     enabled = value_for_key_or ~default:false boolean__of_yojson "enabled" _list path;
    }
     : bucket_access_log_config)
 
@@ -1105,9 +1116,11 @@ let bucket_cors_rule_of_yojson tree path =
          (value_for_key bucket_cors_allowed_headers_of_yojson "allowedHeaders")
          _list path;
      allowed_origins =
-       value_for_key bucket_cors_allowed_origins_of_yojson "allowedOrigins" _list path;
+       value_for_key_or ~default:[] bucket_cors_allowed_origins_of_yojson "allowedOrigins" _list
+         path;
      allowed_methods =
-       value_for_key bucket_cors_allowed_methods_of_yojson "allowedMethods" _list path;
+       value_for_key_or ~default:[] bucket_cors_allowed_methods_of_yojson "allowedMethods" _list
+         path;
      id = option_of_yojson (value_for_key bucket_cors_rule_id_of_yojson "id") _list path;
    }
     : bucket_cors_rule)
@@ -1178,7 +1191,7 @@ let update_bucket_request_of_yojson tree path =
      versioning =
        option_of_yojson (value_for_key non_empty_string_of_yojson "versioning") _list path;
      access_rules = option_of_yojson (value_for_key access_rules_of_yojson "accessRules") _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : update_bucket_request)
 
@@ -1192,8 +1205,8 @@ let update_bucket_bundle_result_of_yojson tree path =
 let update_bucket_bundle_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     bundle_id = value_for_key non_empty_string_of_yojson "bundleId" _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     bundle_id = value_for_key_or ~default:"" non_empty_string_of_yojson "bundleId" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : update_bucket_bundle_request)
 
@@ -1210,9 +1223,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
      resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "resourceArn") _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : untag_resource_request)
 
@@ -1267,7 +1280,7 @@ let test_alarm_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      state = value_for_key alarm_state_of_yojson "state" _list path;
-     alarm_name = value_for_key resource_name_of_yojson "alarmName" _list path;
+     alarm_name = value_for_key_or ~default:"" resource_name_of_yojson "alarmName" _list path;
    }
     : test_alarm_request)
 
@@ -1281,9 +1294,9 @@ let tag_resource_result_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
      resource_arn = option_of_yojson (value_for_key resource_arn_of_yojson "resourceArn") _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : tag_resource_request)
 
@@ -1305,7 +1318,7 @@ let stop_relational_database_request_of_yojson tree path =
          (value_for_key resource_name_of_yojson "relationalDatabaseSnapshotName")
          _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : stop_relational_database_request)
 
@@ -1320,7 +1333,7 @@ let stop_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      force = option_of_yojson (value_for_key boolean__of_yojson "force") _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : stop_instance_request)
 
@@ -1341,7 +1354,9 @@ let stop_gui_session_result_of_yojson tree path =
 
 let stop_gui_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_name = value_for_key resource_name_of_yojson "resourceName" _list path }
+  ({
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
+   }
     : stop_gui_session_request)
 
 let status_type_of_yojson (tree : t) path =
@@ -1401,7 +1416,7 @@ let start_relational_database_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : start_relational_database_request)
 
@@ -1414,7 +1429,9 @@ let start_instance_result_of_yojson tree path =
 
 let start_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : start_instance_request)
 
 let start_gui_session_result_of_yojson tree path =
@@ -1426,7 +1443,9 @@ let start_gui_session_result_of_yojson tree path =
 
 let start_gui_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_name = value_for_key resource_name_of_yojson "resourceName" _list path }
+  ({
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
+   }
     : start_gui_session_request)
 
 let setup_instance_https_result_of_yojson tree path =
@@ -1443,9 +1462,10 @@ let setup_instance_https_request_of_yojson tree path =
   ({
      certificate_provider =
        value_for_key certificate_provider_of_yojson "certificateProvider" _list path;
-     domain_names = value_for_key setup_domain_name_list_of_yojson "domainNames" _list path;
-     email_address = value_for_key email_address_of_yojson "emailAddress" _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     domain_names =
+       value_for_key_or ~default:[] setup_domain_name_list_of_yojson "domainNames" _list path;
+     email_address = value_for_key_or ~default:"" email_address_of_yojson "emailAddress" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : setup_instance_https_request)
 
@@ -1472,8 +1492,8 @@ let set_resource_access_for_bucket_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      access = value_for_key resource_bucket_access_of_yojson "access" _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : set_resource_access_for_bucket_request)
 
@@ -1500,7 +1520,7 @@ let set_ip_address_type_request_of_yojson tree path =
      accept_bundle_update =
        option_of_yojson (value_for_key boolean__of_yojson "acceptBundleUpdate") _list path;
      ip_address_type = value_for_key ip_address_type_of_yojson "ipAddressType" _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
      resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
    }
     : set_ip_address_type_request)
@@ -1723,7 +1743,9 @@ let release_static_ip_result_of_yojson tree path =
 
 let release_static_ip_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ static_ip_name = value_for_key resource_name_of_yojson "staticIpName" _list path }
+  ({
+     static_ip_name = value_for_key_or ~default:"" resource_name_of_yojson "staticIpName" _list path;
+   }
     : release_static_ip_request)
 
 let relational_database_snapshot_of_yojson tree path =
@@ -2040,9 +2062,10 @@ let container_label_of_yojson = string_of_yojson
 let register_container_image_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     digest = value_for_key string__of_yojson "digest" _list path;
-     label = value_for_key container_label_of_yojson "label" _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     digest = value_for_key_or ~default:"" string__of_yojson "digest" _list path;
+     label = value_for_key_or ~default:"" container_label_of_yojson "label" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : register_container_image_request)
 
@@ -2098,7 +2121,7 @@ let reboot_relational_database_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : reboot_relational_database_request)
 
@@ -2111,7 +2134,9 @@ let reboot_instance_result_of_yojson tree path =
 
 let reboot_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : reboot_instance_request)
 
 let put_instance_public_ports_result_of_yojson tree path =
@@ -2141,8 +2166,8 @@ let port_info_of_yojson tree path =
      ipv6_cidrs = option_of_yojson (value_for_key string_list_of_yojson "ipv6Cidrs") _list path;
      cidrs = option_of_yojson (value_for_key string_list_of_yojson "cidrs") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : port_info)
 
@@ -2151,8 +2176,8 @@ let port_info_list_of_yojson tree path = list_of_yojson port_info_of_yojson tree
 let put_instance_public_ports_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
-     port_infos = value_for_key port_info_list_of_yojson "portInfos" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+     port_infos = value_for_key_or ~default:[] port_info_list_of_yojson "portInfos" _list path;
    }
     : put_instance_public_ports_request)
 
@@ -2236,14 +2261,15 @@ let put_alarm_request_of_yojson tree path =
        option_of_yojson (value_for_key treat_missing_data_of_yojson "treatMissingData") _list path;
      datapoints_to_alarm =
        option_of_yojson (value_for_key integer_of_yojson "datapointsToAlarm") _list path;
-     evaluation_periods = value_for_key integer_of_yojson "evaluationPeriods" _list path;
-     threshold = value_for_key double_of_yojson "threshold" _list path;
+     evaluation_periods =
+       value_for_key_or ~default:0 integer_of_yojson "evaluationPeriods" _list path;
+     threshold = value_for_key_or ~default:0. double_of_yojson "threshold" _list path;
      comparison_operator =
        value_for_key comparison_operator_of_yojson "comparisonOperator" _list path;
      monitored_resource_name =
-       value_for_key resource_name_of_yojson "monitoredResourceName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "monitoredResourceName" _list path;
      metric_name = value_for_key metric_name_of_yojson "metricName" _list path;
-     alarm_name = value_for_key resource_name_of_yojson "alarmName" _list path;
+     alarm_name = value_for_key_or ~default:"" resource_name_of_yojson "alarmName" _list path;
    }
     : put_alarm_request)
 
@@ -2324,8 +2350,20 @@ let open_instance_public_ports_result_of_yojson tree path =
 let open_instance_public_ports_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
-     port_info = value_for_key port_info_of_yojson "portInfo" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+     port_info =
+       value_for_key_or
+         ~default:
+           ({
+              cidr_list_aliases = None;
+              ipv6_cidrs = None;
+              cidrs = None;
+              protocol = None;
+              to_port = Some 0;
+              from_port = Some 0;
+            }
+             : port_info)
+         port_info_of_yojson "portInfo" _list path;
    }
     : open_instance_public_ports_request)
 
@@ -2810,8 +2848,8 @@ let base64_of_yojson = string_of_yojson
 let import_key_pair_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     public_key_base64 = value_for_key base64_of_yojson "publicKeyBase64" _list path;
-     key_pair_name = value_for_key resource_name_of_yojson "keyPairName" _list path;
+     public_key_base64 = value_for_key_or ~default:"" base64_of_yojson "publicKeyBase64" _list path;
+     key_pair_name = value_for_key_or ~default:"" resource_name_of_yojson "keyPairName" _list path;
    }
     : import_key_pair_request)
 
@@ -2835,7 +2873,9 @@ let get_static_ip_result_of_yojson tree path =
 
 let get_static_ip_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ static_ip_name = value_for_key resource_name_of_yojson "staticIpName" _list path }
+  ({
+     static_ip_name = value_for_key_or ~default:"" resource_name_of_yojson "staticIpName" _list path;
+   }
     : get_static_ip_request)
 
 let get_setup_history_result_of_yojson tree path =
@@ -2855,7 +2895,7 @@ let get_setup_history_request_of_yojson tree path =
   ({
      page_token =
        option_of_yojson (value_for_key setup_history_page_token_of_yojson "pageToken") _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : get_setup_history_request)
 
@@ -2889,7 +2929,8 @@ let get_relational_database_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_snapshot_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseSnapshotName" _list
+         path;
    }
     : get_relational_database_snapshot_request)
 
@@ -2925,7 +2966,7 @@ let get_relational_database_parameters_request_of_yojson tree path =
   ({
      page_token = option_of_yojson (value_for_key string__of_yojson "pageToken") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_parameters_request)
 
@@ -2944,14 +2985,21 @@ let get_relational_database_metric_data_result_of_yojson tree path =
 let get_relational_database_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
      unit_ = value_for_key metric_unit_of_yojson "unit" _list path;
-     end_time = value_for_key iso_date_of_yojson "endTime" _list path;
-     start_time = value_for_key iso_date_of_yojson "startTime" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
      metric_name = value_for_key relational_database_metric_name_of_yojson "metricName" _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_metric_data_request)
 
@@ -2972,7 +3020,7 @@ let get_relational_database_master_user_password_request_of_yojson tree path =
          (value_for_key relational_database_password_version_of_yojson "passwordVersion")
          _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_master_user_password_request)
 
@@ -2985,7 +3033,7 @@ let get_relational_database_log_streams_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_log_streams_request)
 
@@ -3009,9 +3057,9 @@ let get_relational_database_log_events_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "startFromHead") _list path;
      end_time = option_of_yojson (value_for_key iso_date_of_yojson "endTime") _list path;
      start_time = option_of_yojson (value_for_key iso_date_of_yojson "startTime") _list path;
-     log_stream_name = value_for_key string__of_yojson "logStreamName" _list path;
+     log_stream_name = value_for_key_or ~default:"" string__of_yojson "logStreamName" _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_log_events_request)
 
@@ -3033,7 +3081,7 @@ let get_relational_database_events_request_of_yojson tree path =
      duration_in_minutes =
        option_of_yojson (value_for_key integer_of_yojson "durationInMinutes") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_events_request)
 
@@ -3087,7 +3135,7 @@ let get_relational_database_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : get_relational_database_request)
 
@@ -3121,7 +3169,7 @@ let get_operations_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      page_token = option_of_yojson (value_for_key string__of_yojson "pageToken") _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : get_operations_for_resource_request)
 
@@ -3145,7 +3193,9 @@ let get_operation_result_of_yojson tree path =
 
 let get_operation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ operation_id = value_for_key non_empty_string_of_yojson "operationId" _list path }
+  ({
+     operation_id = value_for_key_or ~default:"" non_empty_string_of_yojson "operationId" _list path;
+   }
     : get_operation_request)
 
 let get_load_balancer_tls_policies_result_of_yojson tree path =
@@ -3176,7 +3226,10 @@ let get_load_balancer_tls_certificates_result_of_yojson tree path =
 
 let get_load_balancer_tls_certificates_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path }
+  ({
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
+   }
     : get_load_balancer_tls_certificates_request)
 
 let get_load_balancers_result_of_yojson tree path =
@@ -3206,13 +3259,21 @@ let get_load_balancer_metric_data_result_of_yojson tree path =
 let get_load_balancer_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
      unit_ = value_for_key metric_unit_of_yojson "unit" _list path;
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
      metric_name = value_for_key load_balancer_metric_name_of_yojson "metricName" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : get_load_balancer_metric_data_request)
 
@@ -3226,7 +3287,10 @@ let get_load_balancer_result_of_yojson tree path =
 
 let get_load_balancer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path }
+  ({
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
+   }
     : get_load_balancer_request)
 
 let key_pair_of_yojson tree path =
@@ -3270,7 +3334,7 @@ let get_key_pair_result_of_yojson tree path =
 
 let get_key_pair_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ key_pair_name = value_for_key resource_name_of_yojson "keyPairName" _list path }
+  ({ key_pair_name = value_for_key_or ~default:"" resource_name_of_yojson "keyPairName" _list path }
     : get_key_pair_request)
 
 let instance_state_of_yojson tree path =
@@ -3288,7 +3352,9 @@ let get_instance_state_result_of_yojson tree path =
 
 let get_instance_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : get_instance_state_request)
 
 let instance_snapshot_state_of_yojson (tree : t) path =
@@ -3429,7 +3495,7 @@ let get_instance_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      instance_snapshot_name =
-       value_for_key resource_name_of_yojson "instanceSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "instanceSnapshotName" _list path;
    }
     : get_instance_snapshot_request)
 
@@ -3468,8 +3534,8 @@ let instance_port_info_of_yojson tree path =
        option_of_yojson (value_for_key port_access_type_of_yojson "accessType") _list path;
      access_from = option_of_yojson (value_for_key string__of_yojson "accessFrom") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : instance_port_info)
 
@@ -3572,8 +3638,8 @@ let instance_port_state_of_yojson tree path =
      cidrs = option_of_yojson (value_for_key string_list_of_yojson "cidrs") _list path;
      state = option_of_yojson (value_for_key port_state_of_yojson "state") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : instance_port_state)
 
@@ -3590,7 +3656,9 @@ let get_instance_port_states_result_of_yojson tree path =
 
 let get_instance_port_states_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : get_instance_port_states_request)
 
 let instance_metric_name_of_yojson (tree : t) path =
@@ -3622,13 +3690,20 @@ let get_instance_metric_data_result_of_yojson tree path =
 let get_instance_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
      unit_ = value_for_key metric_unit_of_yojson "unit" _list path;
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
      metric_name = value_for_key instance_metric_name_of_yojson "metricName" _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : get_instance_metric_data_request)
 
@@ -3695,7 +3770,7 @@ let get_instance_access_details_request_of_yojson tree path =
   ({
      protocol =
        option_of_yojson (value_for_key instance_access_protocol_of_yojson "protocol") _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : get_instance_access_details_request)
 
@@ -3706,7 +3781,9 @@ let get_instance_result_of_yojson tree path =
 
 let get_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : get_instance_request)
 
 let export_snapshot_record_source_type_of_yojson (tree : t) path =
@@ -3861,7 +3938,7 @@ let get_domain_result_of_yojson tree path =
 
 let get_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key domain_name_of_yojson "domainName" _list path }
+  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path }
     : get_domain_request)
 
 let lightsail_distribution_of_yojson tree path =
@@ -3951,13 +4028,21 @@ let get_distribution_metric_data_result_of_yojson tree path =
 let get_distribution_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
      unit_ = value_for_key metric_unit_of_yojson "unit" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
-     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
-     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startTime" _list path;
      metric_name = value_for_key distribution_metric_name_of_yojson "metricName" _list path;
-     distribution_name = value_for_key resource_name_of_yojson "distributionName" _list path;
+     distribution_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "distributionName" _list path;
    }
     : get_distribution_metric_data_request)
 
@@ -4068,7 +4153,10 @@ let get_disk_snapshot_result_of_yojson tree path =
 
 let get_disk_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ disk_snapshot_name = value_for_key resource_name_of_yojson "diskSnapshotName" _list path }
+  ({
+     disk_snapshot_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "diskSnapshotName" _list path;
+   }
     : get_disk_snapshot_request)
 
 let get_disks_result_of_yojson tree path =
@@ -4090,7 +4178,8 @@ let get_disk_result_of_yojson tree path =
 
 let get_disk_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ disk_name = value_for_key resource_name_of_yojson "diskName" _list path } : get_disk_request)
+  ({ disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path }
+    : get_disk_request)
 
 let get_cost_estimate_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -4105,9 +4194,15 @@ let get_cost_estimate_result_of_yojson tree path =
 let get_cost_estimate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_time = value_for_key iso_date_of_yojson "endTime" _list path;
-     start_time = value_for_key iso_date_of_yojson "startTime" _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "startTime" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : get_cost_estimate_request)
 
@@ -4184,12 +4279,20 @@ let get_container_service_metric_data_result_of_yojson tree path =
 let get_container_service_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
-     end_time = value_for_key iso_date_of_yojson "endTime" _list path;
-     start_time = value_for_key iso_date_of_yojson "startTime" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "startTime" _list path;
      metric_name = value_for_key container_service_metric_name_of_yojson "metricName" _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : get_container_service_metric_data_request)
 
@@ -4208,7 +4311,10 @@ let get_container_service_deployments_result_of_yojson tree path =
 
 let get_container_service_deployments_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_name = value_for_key container_service_name_of_yojson "serviceName" _list path }
+  ({
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
+   }
     : get_container_service_deployments_request)
 
 let container_service_log_event_of_yojson tree path =
@@ -4240,8 +4346,9 @@ let get_container_log_request_of_yojson tree path =
      filter_pattern = option_of_yojson (value_for_key string__of_yojson "filterPattern") _list path;
      end_time = option_of_yojson (value_for_key iso_date_of_yojson "endTime") _list path;
      start_time = option_of_yojson (value_for_key iso_date_of_yojson "startTime") _list path;
-     container_name = value_for_key string__of_yojson "containerName" _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     container_name = value_for_key_or ~default:"" string__of_yojson "containerName" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : get_container_log_request)
 
@@ -4257,7 +4364,10 @@ let get_container_images_result_of_yojson tree path =
 
 let get_container_images_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_name = value_for_key container_service_name_of_yojson "serviceName" _list path }
+  ({
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
+   }
     : get_container_images_request)
 
 let container_service_metadata_entry_of_yojson tree path =
@@ -4430,9 +4540,9 @@ let certificate_of_yojson tree path =
      key_algorithm =
        option_of_yojson (value_for_key key_algorithm_of_yojson "keyAlgorithm") _list path;
      in_use_resource_count =
-       option_of_yojson
-         (value_for_key in_use_resource_count_of_yojson "inUseResourceCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 in_use_resource_count_of_yojson "inUseResourceCount" _list
+            path);
      request_failure_reason =
        option_of_yojson
          (value_for_key request_failure_reason_of_yojson "requestFailureReason")
@@ -4654,12 +4764,19 @@ let get_bucket_metric_data_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = value_for_key metric_unit_of_yojson "unit" _list path;
-     statistics = value_for_key metric_statistic_list_of_yojson "statistics" _list path;
-     period = value_for_key metric_period_of_yojson "period" _list path;
-     end_time = value_for_key iso_date_of_yojson "endTime" _list path;
-     start_time = value_for_key iso_date_of_yojson "startTime" _list path;
+     statistics =
+       value_for_key_or ~default:[] metric_statistic_list_of_yojson "statistics" _list path;
+     period = value_for_key_or ~default:0 metric_period_of_yojson "period" _list path;
+     end_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "endTime" _list path;
+     start_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         iso_date_of_yojson "startTime" _list path;
      metric_name = value_for_key bucket_metric_name_of_yojson "metricName" _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : get_bucket_metric_data_request)
 
@@ -4729,7 +4846,7 @@ let get_bucket_access_keys_result_of_yojson tree path =
 
 let get_bucket_access_keys_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path }
+  ({ bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path }
     : get_bucket_access_keys_request)
 
 let blueprint_type_of_yojson (tree : t) path =
@@ -4832,7 +4949,9 @@ let get_auto_snapshots_result_of_yojson tree path =
 
 let get_auto_snapshots_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_name = value_for_key resource_name_of_yojson "resourceName" _list path }
+  ({
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
+   }
     : get_auto_snapshots_request)
 
 let alarm_of_yojson tree path =
@@ -4921,7 +5040,10 @@ let export_snapshot_result_of_yojson tree path =
 
 let export_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ source_snapshot_name = value_for_key resource_name_of_yojson "sourceSnapshotName" _list path }
+  ({
+     source_snapshot_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "sourceSnapshotName" _list path;
+   }
     : export_snapshot_request)
 
 let enable_add_on_result_of_yojson tree path =
@@ -4967,7 +5089,7 @@ let enable_add_on_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      add_on_request = value_for_key add_on_request_of_yojson "addOnRequest" _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : enable_add_on_request)
 
@@ -4996,7 +5118,7 @@ let disable_add_on_result_of_yojson tree path =
 let disable_add_on_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
      add_on_type = value_for_key add_on_type_of_yojson "addOnType" _list path;
    }
     : disable_add_on_request)
@@ -5010,7 +5132,9 @@ let detach_static_ip_result_of_yojson tree path =
 
 let detach_static_ip_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ static_ip_name = value_for_key resource_name_of_yojson "staticIpName" _list path }
+  ({
+     static_ip_name = value_for_key_or ~default:"" resource_name_of_yojson "staticIpName" _list path;
+   }
     : detach_static_ip_request)
 
 let detach_instances_from_load_balancer_result_of_yojson tree path =
@@ -5023,8 +5147,10 @@ let detach_instances_from_load_balancer_result_of_yojson tree path =
 let detach_instances_from_load_balancer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_names = value_for_key resource_name_list_of_yojson "instanceNames" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     instance_names =
+       value_for_key_or ~default:[] resource_name_list_of_yojson "instanceNames" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : detach_instances_from_load_balancer_request)
 
@@ -5037,7 +5163,7 @@ let detach_disk_result_of_yojson tree path =
 
 let detach_disk_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ disk_name = value_for_key resource_name_of_yojson "diskName" _list path }
+  ({ disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path }
     : detach_disk_request)
 
 let detach_certificate_from_distribution_result_of_yojson tree path =
@@ -5047,7 +5173,10 @@ let detach_certificate_from_distribution_result_of_yojson tree path =
 
 let detach_certificate_from_distribution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ distribution_name = value_for_key resource_name_of_yojson "distributionName" _list path }
+  ({
+     distribution_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "distributionName" _list path;
+   }
     : detach_certificate_from_distribution_request)
 
 let delete_relational_database_snapshot_result_of_yojson tree path =
@@ -5061,7 +5190,8 @@ let delete_relational_database_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relational_database_snapshot_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseSnapshotName" _list
+         path;
    }
     : delete_relational_database_snapshot_request)
 
@@ -5082,7 +5212,7 @@ let delete_relational_database_request_of_yojson tree path =
      skip_final_snapshot =
        option_of_yojson (value_for_key boolean__of_yojson "skipFinalSnapshot") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : delete_relational_database_request)
 
@@ -5097,8 +5227,10 @@ let delete_load_balancer_tls_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      force = option_of_yojson (value_for_key boolean__of_yojson "force") _list path;
-     certificate_name = value_for_key resource_name_of_yojson "certificateName" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     certificate_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "certificateName" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : delete_load_balancer_tls_certificate_request)
 
@@ -5111,7 +5243,10 @@ let delete_load_balancer_result_of_yojson tree path =
 
 let delete_load_balancer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path }
+  ({
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
+   }
     : delete_load_balancer_request)
 
 let delete_known_host_keys_result_of_yojson tree path =
@@ -5123,7 +5258,9 @@ let delete_known_host_keys_result_of_yojson tree path =
 
 let delete_known_host_keys_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_name = value_for_key resource_name_of_yojson "instanceName" _list path }
+  ({
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+   }
     : delete_known_host_keys_request)
 
 let delete_key_pair_result_of_yojson tree path =
@@ -5136,7 +5273,7 @@ let delete_key_pair_request_of_yojson tree path =
   ({
      expected_fingerprint =
        option_of_yojson (value_for_key string__of_yojson "expectedFingerprint") _list path;
-     key_pair_name = value_for_key resource_name_of_yojson "keyPairName" _list path;
+     key_pair_name = value_for_key_or ~default:"" resource_name_of_yojson "keyPairName" _list path;
    }
     : delete_key_pair_request)
 
@@ -5151,7 +5288,7 @@ let delete_instance_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      instance_snapshot_name =
-       value_for_key resource_name_of_yojson "instanceSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "instanceSnapshotName" _list path;
    }
     : delete_instance_snapshot_request)
 
@@ -5167,7 +5304,7 @@ let delete_instance_request_of_yojson tree path =
   ({
      force_delete_add_ons =
        option_of_yojson (value_for_key boolean__of_yojson "forceDeleteAddOns") _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
    }
     : delete_instance_request)
 
@@ -5179,8 +5316,13 @@ let delete_domain_entry_result_of_yojson tree path =
 let delete_domain_entry_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_entry = value_for_key domain_entry_of_yojson "domainEntry" _list path;
-     domain_name = value_for_key domain_name_of_yojson "domainName" _list path;
+     domain_entry =
+       value_for_key_or
+         ~default:
+           ({ options = None; type_ = None; is_alias = None; target = None; name = None; id = None }
+             : domain_entry)
+         domain_entry_of_yojson "domainEntry" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path;
    }
     : delete_domain_entry_request)
 
@@ -5191,7 +5333,7 @@ let delete_domain_result_of_yojson tree path =
 
 let delete_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ domain_name = value_for_key domain_name_of_yojson "domainName" _list path }
+  ({ domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path }
     : delete_domain_request)
 
 let delete_distribution_result_of_yojson tree path =
@@ -5216,7 +5358,10 @@ let delete_disk_snapshot_result_of_yojson tree path =
 
 let delete_disk_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ disk_snapshot_name = value_for_key resource_name_of_yojson "diskSnapshotName" _list path }
+  ({
+     disk_snapshot_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "diskSnapshotName" _list path;
+   }
     : delete_disk_snapshot_request)
 
 let delete_disk_result_of_yojson tree path =
@@ -5231,7 +5376,7 @@ let delete_disk_request_of_yojson tree path =
   ({
      force_delete_add_ons =
        option_of_yojson (value_for_key boolean__of_yojson "forceDeleteAddOns") _list path;
-     disk_name = value_for_key resource_name_of_yojson "diskName" _list path;
+     disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path;
    }
     : delete_disk_request)
 
@@ -5241,7 +5386,10 @@ let delete_container_service_result_of_yojson tree path =
 
 let delete_container_service_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_name = value_for_key container_service_name_of_yojson "serviceName" _list path }
+  ({
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
+   }
     : delete_container_service_request)
 
 let delete_container_image_result_of_yojson tree path =
@@ -5251,8 +5399,9 @@ let delete_container_image_result_of_yojson tree path =
 let delete_container_image_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     image = value_for_key string__of_yojson "image" _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     image = value_for_key_or ~default:"" string__of_yojson "image" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : delete_container_image_request)
 
@@ -5277,7 +5426,10 @@ let delete_certificate_result_of_yojson tree path =
 
 let delete_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ certificate_name = value_for_key certificate_name_of_yojson "certificateName" _list path }
+  ({
+     certificate_name =
+       value_for_key_or ~default:"" certificate_name_of_yojson "certificateName" _list path;
+   }
     : delete_certificate_request)
 
 let delete_bucket_access_key_result_of_yojson tree path =
@@ -5290,8 +5442,9 @@ let delete_bucket_access_key_result_of_yojson tree path =
 let delete_bucket_access_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     access_key_id = value_for_key non_empty_string_of_yojson "accessKeyId" _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     access_key_id =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "accessKeyId" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : delete_bucket_access_key_request)
 
@@ -5306,7 +5459,7 @@ let delete_bucket_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      force_delete = option_of_yojson (value_for_key boolean__of_yojson "forceDelete") _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : delete_bucket_request)
 
@@ -5322,8 +5475,8 @@ let auto_snapshot_date_of_yojson = string_of_yojson
 let delete_auto_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     date = value_for_key auto_snapshot_date_of_yojson "date" _list path;
-     resource_name = value_for_key resource_name_of_yojson "resourceName" _list path;
+     date = value_for_key_or ~default:"" auto_snapshot_date_of_yojson "date" _list path;
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
    }
     : delete_auto_snapshot_request)
 
@@ -5336,7 +5489,7 @@ let delete_alarm_result_of_yojson tree path =
 
 let delete_alarm_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ alarm_name = value_for_key resource_name_of_yojson "alarmName" _list path }
+  ({ alarm_name = value_for_key_or ~default:"" resource_name_of_yojson "alarmName" _list path }
     : delete_alarm_request)
 
 let create_relational_database_snapshot_result_of_yojson tree path =
@@ -5351,9 +5504,10 @@ let create_relational_database_snapshot_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      relational_database_snapshot_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseSnapshotName" _list
+         path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : create_relational_database_snapshot_request)
 
@@ -5386,7 +5540,7 @@ let create_relational_database_from_snapshot_request_of_yojson tree path =
      availability_zone =
        option_of_yojson (value_for_key string__of_yojson "availabilityZone") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : create_relational_database_from_snapshot_request)
 
@@ -5409,16 +5563,17 @@ let create_relational_database_request_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "preferredBackupWindow") _list path;
      master_user_password =
        option_of_yojson (value_for_key sensitive_string_of_yojson "masterUserPassword") _list path;
-     master_username = value_for_key string__of_yojson "masterUsername" _list path;
-     master_database_name = value_for_key string__of_yojson "masterDatabaseName" _list path;
+     master_username = value_for_key_or ~default:"" string__of_yojson "masterUsername" _list path;
+     master_database_name =
+       value_for_key_or ~default:"" string__of_yojson "masterDatabaseName" _list path;
      relational_database_bundle_id =
-       value_for_key string__of_yojson "relationalDatabaseBundleId" _list path;
+       value_for_key_or ~default:"" string__of_yojson "relationalDatabaseBundleId" _list path;
      relational_database_blueprint_id =
-       value_for_key string__of_yojson "relationalDatabaseBlueprintId" _list path;
+       value_for_key_or ~default:"" string__of_yojson "relationalDatabaseBlueprintId" _list path;
      availability_zone =
        option_of_yojson (value_for_key string__of_yojson "availabilityZone") _list path;
      relational_database_name =
-       value_for_key resource_name_of_yojson "relationalDatabaseName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "relationalDatabaseName" _list path;
    }
     : create_relational_database_request)
 
@@ -5440,9 +5595,11 @@ let create_load_balancer_tls_certificate_request_of_yojson tree path =
          (value_for_key domain_name_list_of_yojson "certificateAlternativeNames")
          _list path;
      certificate_domain_name =
-       value_for_key domain_name_of_yojson "certificateDomainName" _list path;
-     certificate_name = value_for_key resource_name_of_yojson "certificateName" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+       value_for_key_or ~default:"" domain_name_of_yojson "certificateDomainName" _list path;
+     certificate_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "certificateName" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : create_load_balancer_tls_certificate_request)
 
@@ -5470,8 +5627,9 @@ let create_load_balancer_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_name_of_yojson "certificateName") _list path;
      health_check_path =
        option_of_yojson (value_for_key string__of_yojson "healthCheckPath") _list path;
-     instance_port = value_for_key port_of_yojson "instancePort" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     instance_port = value_for_key_or ~default:0 port_of_yojson "instancePort" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : create_load_balancer_request)
 
@@ -5491,7 +5649,7 @@ let create_key_pair_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     key_pair_name = value_for_key resource_name_of_yojson "keyPairName" _list path;
+     key_pair_name = value_for_key_or ~default:"" resource_name_of_yojson "keyPairName" _list path;
    }
     : create_key_pair_request)
 
@@ -5506,9 +5664,9 @@ let create_instance_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
      instance_snapshot_name =
-       value_for_key resource_name_of_yojson "instanceSnapshotName" _list path;
+       value_for_key_or ~default:"" resource_name_of_yojson "instanceSnapshotName" _list path;
    }
     : create_instance_snapshot_request)
 
@@ -5553,13 +5711,14 @@ let create_instances_from_snapshot_request_of_yojson tree path =
      key_pair_name =
        option_of_yojson (value_for_key resource_name_of_yojson "keyPairName") _list path;
      user_data = option_of_yojson (value_for_key string__of_yojson "userData") _list path;
-     bundle_id = value_for_key non_empty_string_of_yojson "bundleId" _list path;
+     bundle_id = value_for_key_or ~default:"" non_empty_string_of_yojson "bundleId" _list path;
      instance_snapshot_name =
        option_of_yojson (value_for_key resource_name_of_yojson "instanceSnapshotName") _list path;
-     availability_zone = value_for_key string__of_yojson "availabilityZone" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" string__of_yojson "availabilityZone" _list path;
      attached_disk_mapping =
        option_of_yojson (value_for_key attached_disk_map_of_yojson "attachedDiskMapping") _list path;
-     instance_names = value_for_key string_list_of_yojson "instanceNames" _list path;
+     instance_names = value_for_key_or ~default:[] string_list_of_yojson "instanceNames" _list path;
    }
     : create_instances_from_snapshot_request)
 
@@ -5580,12 +5739,13 @@ let create_instances_request_of_yojson tree path =
      key_pair_name =
        option_of_yojson (value_for_key resource_name_of_yojson "keyPairName") _list path;
      user_data = option_of_yojson (value_for_key string__of_yojson "userData") _list path;
-     bundle_id = value_for_key non_empty_string_of_yojson "bundleId" _list path;
-     blueprint_id = value_for_key non_empty_string_of_yojson "blueprintId" _list path;
+     bundle_id = value_for_key_or ~default:"" non_empty_string_of_yojson "bundleId" _list path;
+     blueprint_id = value_for_key_or ~default:"" non_empty_string_of_yojson "blueprintId" _list path;
      custom_image_name =
        option_of_yojson (value_for_key resource_name_of_yojson "customImageName") _list path;
-     availability_zone = value_for_key string__of_yojson "availabilityZone" _list path;
-     instance_names = value_for_key string_list_of_yojson "instanceNames" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" string__of_yojson "availabilityZone" _list path;
+     instance_names = value_for_key_or ~default:[] string_list_of_yojson "instanceNames" _list path;
    }
     : create_instances_request)
 
@@ -5604,7 +5764,9 @@ let create_gui_session_access_details_result_of_yojson tree path =
 
 let create_gui_session_access_details_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_name = value_for_key resource_name_of_yojson "resourceName" _list path }
+  ({
+     resource_name = value_for_key_or ~default:"" resource_name_of_yojson "resourceName" _list path;
+   }
     : create_gui_session_access_details_request)
 
 let create_domain_entry_result_of_yojson tree path =
@@ -5615,8 +5777,13 @@ let create_domain_entry_result_of_yojson tree path =
 let create_domain_entry_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_entry = value_for_key domain_entry_of_yojson "domainEntry" _list path;
-     domain_name = value_for_key domain_name_of_yojson "domainName" _list path;
+     domain_entry =
+       value_for_key_or
+         ~default:
+           ({ options = None; type_ = None; is_alias = None; target = None; name = None; id = None }
+             : domain_entry)
+         domain_entry_of_yojson "domainEntry" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path;
    }
     : create_domain_entry_request)
 
@@ -5629,7 +5796,7 @@ let create_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     domain_name = value_for_key domain_name_of_yojson "domainName" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path;
    }
     : create_domain_request)
 
@@ -5655,15 +5822,29 @@ let create_distribution_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "ipAddressType") _list path;
-     bundle_id = value_for_key string__of_yojson "bundleId" _list path;
+     bundle_id = value_for_key_or ~default:"" string__of_yojson "bundleId" _list path;
      cache_behaviors =
        option_of_yojson (value_for_key cache_behavior_list_of_yojson "cacheBehaviors") _list path;
      cache_behavior_settings =
        option_of_yojson (value_for_key cache_settings_of_yojson "cacheBehaviorSettings") _list path;
      default_cache_behavior =
-       value_for_key cache_behavior_of_yojson "defaultCacheBehavior" _list path;
-     origin = value_for_key input_origin_of_yojson "origin" _list path;
-     distribution_name = value_for_key resource_name_of_yojson "distributionName" _list path;
+       value_for_key_or
+         ~default:({ behavior = None } : cache_behavior)
+         cache_behavior_of_yojson "defaultCacheBehavior" _list path;
+     origin =
+       value_for_key_or
+         ~default:
+           ({
+              ip_address_type = None;
+              response_timeout = None;
+              protocol_policy = None;
+              region_name = None;
+              name = None;
+            }
+             : input_origin)
+         input_origin_of_yojson "origin" _list path;
+     distribution_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "distributionName" _list path;
    }
     : create_distribution_request)
 
@@ -5680,7 +5861,8 @@ let create_disk_snapshot_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      instance_name =
        option_of_yojson (value_for_key resource_name_of_yojson "instanceName") _list path;
-     disk_snapshot_name = value_for_key resource_name_of_yojson "diskSnapshotName" _list path;
+     disk_snapshot_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "diskSnapshotName" _list path;
      disk_name = option_of_yojson (value_for_key resource_name_of_yojson "diskName") _list path;
    }
     : create_disk_snapshot_request)
@@ -5704,11 +5886,12 @@ let create_disk_from_snapshot_request_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "sourceDiskName") _list path;
      add_ons = option_of_yojson (value_for_key add_on_request_list_of_yojson "addOns") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     size_in_gb = value_for_key integer_of_yojson "sizeInGb" _list path;
-     availability_zone = value_for_key non_empty_string_of_yojson "availabilityZone" _list path;
+     size_in_gb = value_for_key_or ~default:0 integer_of_yojson "sizeInGb" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "availabilityZone" _list path;
      disk_snapshot_name =
        option_of_yojson (value_for_key resource_name_of_yojson "diskSnapshotName") _list path;
-     disk_name = value_for_key resource_name_of_yojson "diskName" _list path;
+     disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path;
    }
     : create_disk_from_snapshot_request)
 
@@ -5724,9 +5907,10 @@ let create_disk_request_of_yojson tree path =
   ({
      add_ons = option_of_yojson (value_for_key add_on_request_list_of_yojson "addOns") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     size_in_gb = value_for_key integer_of_yojson "sizeInGb" _list path;
-     availability_zone = value_for_key non_empty_string_of_yojson "availabilityZone" _list path;
-     disk_name = value_for_key resource_name_of_yojson "diskName" _list path;
+     size_in_gb = value_for_key_or ~default:0 integer_of_yojson "sizeInGb" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "availabilityZone" _list path;
+     disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path;
    }
     : create_disk_request)
 
@@ -5769,8 +5953,8 @@ let endpoint_request_of_yojson tree path =
        option_of_yojson
          (value_for_key container_service_health_check_config_of_yojson "healthCheck")
          _list path;
-     container_port = value_for_key integer_of_yojson "containerPort" _list path;
-     container_name = value_for_key string__of_yojson "containerName" _list path;
+     container_port = value_for_key_or ~default:0 integer_of_yojson "containerPort" _list path;
+     container_name = value_for_key_or ~default:"" string__of_yojson "containerName" _list path;
    }
     : endpoint_request)
 
@@ -5780,7 +5964,8 @@ let create_container_service_deployment_request_of_yojson tree path =
      public_endpoint =
        option_of_yojson (value_for_key endpoint_request_of_yojson "publicEndpoint") _list path;
      containers = option_of_yojson (value_for_key container_map_of_yojson "containers") _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : create_container_service_deployment_request)
 
@@ -5817,9 +6002,10 @@ let create_container_service_request_of_yojson tree path =
          (value_for_key container_service_public_domains_of_yojson "publicDomainNames")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     scale = value_for_key container_service_scale_of_yojson "scale" _list path;
+     scale = value_for_key_or ~default:0 container_service_scale_of_yojson "scale" _list path;
      power = value_for_key container_service_power_name_of_yojson "power" _list path;
-     service_name = value_for_key container_service_name_of_yojson "serviceName" _list path;
+     service_name =
+       value_for_key_or ~default:"" container_service_name_of_yojson "serviceName" _list path;
    }
     : create_container_service_request)
 
@@ -5834,7 +6020,8 @@ let create_contact_method_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     contact_endpoint = value_for_key string_max256_of_yojson "contactEndpoint" _list path;
+     contact_endpoint =
+       value_for_key_or ~default:"" string_max256_of_yojson "contactEndpoint" _list path;
      protocol = value_for_key contact_protocol_of_yojson "protocol" _list path;
    }
     : create_contact_method_request)
@@ -5849,11 +6036,13 @@ let create_cloud_formation_stack_result_of_yojson tree path =
 let instance_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     availability_zone = value_for_key string__of_yojson "availabilityZone" _list path;
+     availability_zone =
+       value_for_key_or ~default:"" string__of_yojson "availabilityZone" _list path;
      user_data = option_of_yojson (value_for_key string__of_yojson "userData") _list path;
      port_info_source = value_for_key port_info_source_type_of_yojson "portInfoSource" _list path;
-     instance_type = value_for_key non_empty_string_of_yojson "instanceType" _list path;
-     source_name = value_for_key resource_name_of_yojson "sourceName" _list path;
+     instance_type =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "instanceType" _list path;
+     source_name = value_for_key_or ~default:"" resource_name_of_yojson "sourceName" _list path;
    }
     : instance_entry)
 
@@ -5861,7 +6050,7 @@ let instance_entry_list_of_yojson tree path = list_of_yojson instance_entry_of_y
 
 let create_cloud_formation_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instances = value_for_key instance_entry_list_of_yojson "instances" _list path }
+  ({ instances = value_for_key_or ~default:[] instance_entry_list_of_yojson "instances" _list path }
     : create_cloud_formation_stack_request)
 
 let create_certificate_result_of_yojson tree path =
@@ -5881,8 +6070,9 @@ let create_certificate_request_of_yojson tree path =
        option_of_yojson
          (value_for_key subject_alternative_name_list_of_yojson "subjectAlternativeNames")
          _list path;
-     domain_name = value_for_key domain_name_of_yojson "domainName" _list path;
-     certificate_name = value_for_key certificate_name_of_yojson "certificateName" _list path;
+     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "domainName" _list path;
+     certificate_name =
+       value_for_key_or ~default:"" certificate_name_of_yojson "certificateName" _list path;
    }
     : create_certificate_request)
 
@@ -5896,7 +6086,7 @@ let create_bucket_access_key_result_of_yojson tree path =
 
 let create_bucket_access_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path }
+  ({ bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path }
     : create_bucket_access_key_request)
 
 let create_bucket_result_of_yojson tree path =
@@ -5913,8 +6103,8 @@ let create_bucket_request_of_yojson tree path =
      enable_object_versioning =
        option_of_yojson (value_for_key boolean__of_yojson "enableObjectVersioning") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     bundle_id = value_for_key non_empty_string_of_yojson "bundleId" _list path;
-     bucket_name = value_for_key bucket_name_of_yojson "bucketName" _list path;
+     bundle_id = value_for_key_or ~default:"" non_empty_string_of_yojson "bundleId" _list path;
+     bucket_name = value_for_key_or ~default:"" bucket_name_of_yojson "bucketName" _list path;
    }
     : create_bucket_request)
 
@@ -5929,7 +6119,8 @@ let copy_snapshot_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      source_region = value_for_key region_name_of_yojson "sourceRegion" _list path;
-     target_snapshot_name = value_for_key resource_name_of_yojson "targetSnapshotName" _list path;
+     target_snapshot_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "targetSnapshotName" _list path;
      use_latest_restorable_auto_snapshot =
        option_of_yojson
          (value_for_key boolean__of_yojson "useLatestRestorableAutoSnapshot")
@@ -5950,8 +6141,20 @@ let close_instance_public_ports_result_of_yojson tree path =
 let close_instance_public_ports_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
-     port_info = value_for_key port_info_of_yojson "portInfo" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+     port_info =
+       value_for_key_or
+         ~default:
+           ({
+              cidr_list_aliases = None;
+              ipv6_cidrs = None;
+              cidrs = None;
+              protocol = None;
+              to_port = Some 0;
+              from_port = Some 0;
+            }
+             : port_info)
+         port_info_of_yojson "portInfo" _list path;
    }
     : close_instance_public_ports_request)
 
@@ -5965,8 +6168,8 @@ let attach_static_ip_result_of_yojson tree path =
 let attach_static_ip_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
-     static_ip_name = value_for_key resource_name_of_yojson "staticIpName" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+     static_ip_name = value_for_key_or ~default:"" resource_name_of_yojson "staticIpName" _list path;
    }
     : attach_static_ip_request)
 
@@ -5980,8 +6183,10 @@ let attach_load_balancer_tls_certificate_result_of_yojson tree path =
 let attach_load_balancer_tls_certificate_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     certificate_name = value_for_key resource_name_of_yojson "certificateName" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     certificate_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "certificateName" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : attach_load_balancer_tls_certificate_request)
 
@@ -5995,8 +6200,10 @@ let attach_instances_to_load_balancer_result_of_yojson tree path =
 let attach_instances_to_load_balancer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_names = value_for_key resource_name_list_of_yojson "instanceNames" _list path;
-     load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
+     instance_names =
+       value_for_key_or ~default:[] resource_name_list_of_yojson "instanceNames" _list path;
+     load_balancer_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "loadBalancerName" _list path;
    }
     : attach_instances_to_load_balancer_request)
 
@@ -6011,9 +6218,9 @@ let attach_disk_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      auto_mounting = option_of_yojson (value_for_key boolean__of_yojson "autoMounting") _list path;
-     disk_path = value_for_key non_empty_string_of_yojson "diskPath" _list path;
-     instance_name = value_for_key resource_name_of_yojson "instanceName" _list path;
-     disk_name = value_for_key resource_name_of_yojson "diskName" _list path;
+     disk_path = value_for_key_or ~default:"" non_empty_string_of_yojson "diskPath" _list path;
+     instance_name = value_for_key_or ~default:"" resource_name_of_yojson "instanceName" _list path;
+     disk_name = value_for_key_or ~default:"" resource_name_of_yojson "diskName" _list path;
    }
     : attach_disk_request)
 
@@ -6025,8 +6232,10 @@ let attach_certificate_to_distribution_result_of_yojson tree path =
 let attach_certificate_to_distribution_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     certificate_name = value_for_key resource_name_of_yojson "certificateName" _list path;
-     distribution_name = value_for_key resource_name_of_yojson "distributionName" _list path;
+     certificate_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "certificateName" _list path;
+     distribution_name =
+       value_for_key_or ~default:"" resource_name_of_yojson "distributionName" _list path;
    }
     : attach_certificate_to_distribution_request)
 
@@ -6039,5 +6248,7 @@ let allocate_static_ip_result_of_yojson tree path =
 
 let allocate_static_ip_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ static_ip_name = value_for_key resource_name_of_yojson "staticIpName" _list path }
+  ({
+     static_ip_name = value_for_key_or ~default:"" resource_name_of_yojson "staticIpName" _list path;
+   }
     : allocate_static_ip_request)

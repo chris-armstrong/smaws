@@ -17,7 +17,7 @@ let webhook_filter_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      match_equals = option_of_yojson (value_for_key match_equals_of_yojson "matchEquals") _list path;
-     json_path = value_for_key json_path_of_yojson "jsonPath" _list path;
+     json_path = value_for_key_or ~default:"" json_path_of_yojson "jsonPath" _list path;
    }
     : webhook_filter_rule)
 
@@ -55,13 +55,16 @@ let webhook_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      authentication_configuration =
-       value_for_key webhook_auth_configuration_of_yojson "authenticationConfiguration" _list path;
+       value_for_key_or
+         ~default:({ secret_token = None; allowed_ip_range = None } : webhook_auth_configuration)
+         webhook_auth_configuration_of_yojson "authenticationConfiguration" _list path;
      authentication =
        value_for_key webhook_authentication_type_of_yojson "authentication" _list path;
-     filters = value_for_key webhook_filters_of_yojson "filters" _list path;
-     target_action = value_for_key action_name_of_yojson "targetAction" _list path;
-     target_pipeline = value_for_key pipeline_name_of_yojson "targetPipeline" _list path;
-     name = value_for_key webhook_name_of_yojson "name" _list path;
+     filters = value_for_key_or ~default:[] webhook_filters_of_yojson "filters" _list path;
+     target_action = value_for_key_or ~default:"" action_name_of_yojson "targetAction" _list path;
+     target_pipeline =
+       value_for_key_or ~default:"" pipeline_name_of_yojson "targetPipeline" _list path;
+     name = value_for_key_or ~default:"" webhook_name_of_yojson "name" _list path;
    }
     : webhook_definition)
 
@@ -75,8 +78,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -93,7 +96,7 @@ let list_webhook_item_of_yojson tree path =
        option_of_yojson (value_for_key webhook_error_code_of_yojson "errorCode") _list path;
      error_message =
        option_of_yojson (value_for_key webhook_error_message_of_yojson "errorMessage") _list path;
-     url = value_for_key webhook_url_of_yojson "url" _list path;
+     url = value_for_key_or ~default:"" webhook_url_of_yojson "url" _list path;
      definition = value_for_key webhook_definition_of_yojson "definition" _list path;
    }
     : list_webhook_item)
@@ -134,7 +137,7 @@ let encryption_key_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key encryption_key_type_of_yojson "type" _list path;
-     id = value_for_key encryption_key_id_of_yojson "id" _list path;
+     id = value_for_key_or ~default:"" encryption_key_id_of_yojson "id" _list path;
    }
     : encryption_key)
 
@@ -143,7 +146,7 @@ let artifact_store_of_yojson tree path =
   ({
      encryption_key =
        option_of_yojson (value_for_key encryption_key_of_yojson "encryptionKey") _list path;
-     location = value_for_key artifact_store_location_of_yojson "location" _list path;
+     location = value_for_key_or ~default:"" artifact_store_location_of_yojson "location" _list path;
      type_ = value_for_key artifact_store_type_of_yojson "type" _list path;
    }
     : artifact_store)
@@ -168,7 +171,7 @@ let blocker_declaration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key blocker_type_of_yojson "type" _list path;
-     name = value_for_key blocker_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" blocker_name_of_yojson "name" _list path;
    }
     : blocker_declaration)
 
@@ -204,8 +207,8 @@ let action_provider_of_yojson = string_of_yojson
 let action_type_id_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key version_of_yojson "version" _list path;
-     provider = value_for_key action_provider_of_yojson "provider" _list path;
+     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
+     provider = value_for_key_or ~default:"" action_provider_of_yojson "provider" _list path;
      owner = value_for_key action_owner_of_yojson "owner" _list path;
      category = value_for_key action_category_of_yojson "category" _list path;
    }
@@ -228,7 +231,7 @@ let output_artifact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      files = option_of_yojson (value_for_key file_path_list_of_yojson "files") _list path;
-     name = value_for_key artifact_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" artifact_name_of_yojson "name" _list path;
    }
     : output_artifact)
 
@@ -236,7 +239,8 @@ let output_artifact_list_of_yojson tree path = list_of_yojson output_artifact_of
 
 let input_artifact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key artifact_name_of_yojson "name" _list path } : input_artifact)
+  ({ name = value_for_key_or ~default:"" artifact_name_of_yojson "name" _list path }
+    : input_artifact)
 
 let input_artifact_list_of_yojson tree path = list_of_yojson input_artifact_of_yojson tree path
 let output_variable_of_yojson = string_of_yojson
@@ -260,8 +264,8 @@ let environment_variable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key environment_variable_type_of_yojson "type") _list path;
-     value = value_for_key environment_variable_value_of_yojson "value" _list path;
-     name = value_for_key environment_variable_name_of_yojson "name" _list path;
+     value = value_for_key_or ~default:"" environment_variable_value_of_yojson "value" _list path;
+     name = value_for_key_or ~default:"" environment_variable_name_of_yojson "name" _list path;
    }
     : environment_variable)
 
@@ -293,7 +297,7 @@ let action_declaration_of_yojson tree path =
          _list path;
      run_order = option_of_yojson (value_for_key action_run_order_of_yojson "runOrder") _list path;
      action_type_id = value_for_key action_type_id_of_yojson "actionTypeId" _list path;
-     name = value_for_key action_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" action_name_of_yojson "name" _list path;
    }
     : action_declaration)
 
@@ -351,7 +355,7 @@ let rule_type_id_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = option_of_yojson (value_for_key version_of_yojson "version") _list path;
-     provider = value_for_key rule_provider_of_yojson "provider" _list path;
+     provider = value_for_key_or ~default:"" rule_provider_of_yojson "provider" _list path;
      owner = option_of_yojson (value_for_key rule_owner_of_yojson "owner") _list path;
      category = value_for_key rule_category_of_yojson "category" _list path;
    }
@@ -378,7 +382,7 @@ let rule_declaration_of_yojson tree path =
      configuration =
        option_of_yojson (value_for_key rule_configuration_map_of_yojson "configuration") _list path;
      rule_type_id = value_for_key rule_type_id_of_yojson "ruleTypeId" _list path;
-     name = value_for_key rule_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" rule_name_of_yojson "name" _list path;
    }
     : rule_declaration)
 
@@ -408,12 +412,12 @@ let failure_conditions_of_yojson tree path =
 
 let success_conditions_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ conditions = value_for_key condition_list_of_yojson "conditions" _list path }
+  ({ conditions = value_for_key_or ~default:[] condition_list_of_yojson "conditions" _list path }
     : success_conditions)
 
 let before_entry_conditions_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ conditions = value_for_key condition_list_of_yojson "conditions" _list path }
+  ({ conditions = value_for_key_or ~default:[] condition_list_of_yojson "conditions" _list path }
     : before_entry_conditions)
 
 let stage_declaration_of_yojson tree path =
@@ -425,12 +429,13 @@ let stage_declaration_of_yojson tree path =
        option_of_yojson (value_for_key success_conditions_of_yojson "onSuccess") _list path;
      on_failure =
        option_of_yojson (value_for_key failure_conditions_of_yojson "onFailure") _list path;
-     actions = value_for_key stage_action_declaration_list_of_yojson "actions" _list path;
+     actions =
+       value_for_key_or ~default:[] stage_action_declaration_list_of_yojson "actions" _list path;
      blockers =
        option_of_yojson
          (value_for_key stage_blocker_declaration_list_of_yojson "blockers")
          _list path;
-     name = value_for_key stage_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" stage_name_of_yojson "name" _list path;
    }
     : stage_declaration)
 
@@ -471,7 +476,7 @@ let pipeline_variable_declaration_of_yojson tree path =
          _list path;
      default_value =
        option_of_yojson (value_for_key pipeline_variable_value_of_yojson "defaultValue") _list path;
-     name = value_for_key pipeline_variable_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" pipeline_variable_name_of_yojson "name" _list path;
    }
     : pipeline_variable_declaration)
 
@@ -588,14 +593,19 @@ let git_configuration_of_yojson tree path =
          (value_for_key git_pull_request_filter_list_of_yojson "pullRequest")
          _list path;
      push = option_of_yojson (value_for_key git_push_filter_list_of_yojson "push") _list path;
-     source_action_name = value_for_key action_name_of_yojson "sourceActionName" _list path;
+     source_action_name =
+       value_for_key_or ~default:"" action_name_of_yojson "sourceActionName" _list path;
    }
     : git_configuration)
 
 let pipeline_trigger_declaration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     git_configuration = value_for_key git_configuration_of_yojson "gitConfiguration" _list path;
+     git_configuration =
+       value_for_key_or
+         ~default:
+           ({ pull_request = None; push = None; source_action_name = "" } : git_configuration)
+         git_configuration_of_yojson "gitConfiguration" _list path;
      provider_type =
        value_for_key pipeline_trigger_provider_type_of_yojson "providerType" _list path;
    }
@@ -620,13 +630,14 @@ let pipeline_declaration_of_yojson tree path =
      execution_mode =
        option_of_yojson (value_for_key execution_mode_of_yojson "executionMode") _list path;
      version = option_of_yojson (value_for_key pipeline_version_of_yojson "version") _list path;
-     stages = value_for_key pipeline_stage_declaration_list_of_yojson "stages" _list path;
+     stages =
+       value_for_key_or ~default:[] pipeline_stage_declaration_list_of_yojson "stages" _list path;
      artifact_stores =
        option_of_yojson (value_for_key artifact_store_map_of_yojson "artifactStores") _list path;
      artifact_store =
        option_of_yojson (value_for_key artifact_store_of_yojson "artifactStore") _list path;
-     role_arn = value_for_key role_arn_of_yojson "roleArn" _list path;
-     name = value_for_key pipeline_name_of_yojson "name" _list path;
+     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "roleArn" _list path;
+     name = value_for_key_or ~default:"" pipeline_name_of_yojson "name" _list path;
    }
     : pipeline_declaration)
 
@@ -640,7 +651,25 @@ let update_pipeline_output_of_yojson tree path =
 
 let update_pipeline_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ pipeline = value_for_key pipeline_declaration_of_yojson "pipeline" _list path }
+  ({
+     pipeline =
+       value_for_key_or
+         ~default:
+           ({
+              triggers = None;
+              variables = None;
+              pipeline_type = None;
+              execution_mode = None;
+              version = None;
+              stages = [];
+              artifact_stores = None;
+              artifact_store = None;
+              role_arn = "";
+              name = "";
+            }
+             : pipeline_declaration)
+         pipeline_declaration_of_yojson "pipeline" _list path;
+   }
     : update_pipeline_input)
 
 let limit_exceeded_exception_of_yojson tree path =
@@ -675,7 +704,7 @@ let lambda_executor_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      lambda_function_arn =
-       value_for_key lambda_function_arn_of_yojson "lambdaFunctionArn" _list path;
+       value_for_key_or ~default:"" lambda_function_arn_of_yojson "lambdaFunctionArn" _list path;
    }
     : lambda_executor_configuration)
 
@@ -733,7 +762,12 @@ let action_type_executor_of_yojson tree path =
          (value_for_key policy_statements_template_of_yojson "policyStatementsTemplate")
          _list path;
      type_ = value_for_key executor_type_of_yojson "type" _list path;
-     configuration = value_for_key executor_configuration_of_yojson "configuration" _list path;
+     configuration =
+       value_for_key_or
+         ~default:
+           ({ job_worker_executor_configuration = None; lambda_executor_configuration = None }
+             : executor_configuration)
+         executor_configuration_of_yojson "configuration" _list path;
    }
     : action_type_executor)
 
@@ -742,9 +776,9 @@ let action_type_owner_of_yojson = string_of_yojson
 let action_type_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key version_of_yojson "version" _list path;
-     provider = value_for_key action_provider_of_yojson "provider" _list path;
-     owner = value_for_key action_type_owner_of_yojson "owner" _list path;
+     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
+     provider = value_for_key_or ~default:"" action_provider_of_yojson "provider" _list path;
+     owner = value_for_key_or ~default:"" action_type_owner_of_yojson "owner" _list path;
      category = value_for_key action_category_of_yojson "category" _list path;
    }
     : action_type_identifier)
@@ -756,9 +790,11 @@ let action_type_artifact_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      maximum_count =
-       value_for_key maximum_action_type_artifact_count_of_yojson "maximumCount" _list path;
+       value_for_key_or ~default:0 maximum_action_type_artifact_count_of_yojson "maximumCount" _list
+         path;
      minimum_count =
-       value_for_key minimum_action_type_artifact_count_of_yojson "minimumCount" _list path;
+       value_for_key_or ~default:0 minimum_action_type_artifact_count_of_yojson "minimumCount" _list
+         path;
    }
     : action_type_artifact_details)
 
@@ -767,7 +803,10 @@ let allowed_accounts_of_yojson tree path = list_of_yojson allowed_account_of_yoj
 
 let action_type_permissions_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ allowed_accounts = value_for_key allowed_accounts_of_yojson "allowedAccounts" _list path }
+  ({
+     allowed_accounts =
+       value_for_key_or ~default:[] allowed_accounts_of_yojson "allowedAccounts" _list path;
+   }
     : action_type_permissions)
 
 let boolean__of_yojson = bool_of_yojson
@@ -778,11 +817,11 @@ let action_type_property_of_yojson tree path =
   ({
      description =
        option_of_yojson (value_for_key property_description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     no_echo = value_for_key boolean__of_yojson "noEcho" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     optional = value_for_key boolean__of_yojson "optional" _list path;
-     name = value_for_key action_configuration_key_of_yojson "name" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     no_echo = value_for_key_or ~default:false boolean__of_yojson "noEcho" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     optional = value_for_key_or ~default:false boolean__of_yojson "optional" _list path;
+     name = value_for_key_or ~default:"" action_configuration_key_of_yojson "name" _list path;
    }
     : action_type_property)
 
@@ -812,9 +851,13 @@ let action_type_declaration_of_yojson tree path =
      permissions =
        option_of_yojson (value_for_key action_type_permissions_of_yojson "permissions") _list path;
      output_artifact_details =
-       value_for_key action_type_artifact_details_of_yojson "outputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : action_type_artifact_details)
+         action_type_artifact_details_of_yojson "outputArtifactDetails" _list path;
      input_artifact_details =
-       value_for_key action_type_artifact_details_of_yojson "inputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : action_type_artifact_details)
+         action_type_artifact_details_of_yojson "inputArtifactDetails" _list path;
      id = value_for_key action_type_identifier_of_yojson "id" _list path;
      executor = value_for_key action_type_executor_of_yojson "executor" _list path;
      description =
@@ -847,8 +890,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_input)
 
@@ -910,7 +953,7 @@ let transition_state_of_yojson tree path =
        option_of_yojson (value_for_key last_changed_at_of_yojson "lastChangedAt") _list path;
      last_changed_by =
        option_of_yojson (value_for_key last_changed_by_of_yojson "lastChangedBy") _list path;
-     enabled = option_of_yojson (value_for_key enabled_of_yojson "enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false enabled_of_yojson "enabled" _list path);
    }
     : transition_state)
 
@@ -996,8 +1039,8 @@ let s3_object_key_of_yojson = string_of_yojson
 let s3_artifact_location_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     object_key = value_for_key s3_object_key_of_yojson "objectKey" _list path;
-     bucket_name = value_for_key s3_bucket_name_of_yojson "bucketName" _list path;
+     object_key = value_for_key_or ~default:"" s3_object_key_of_yojson "objectKey" _list path;
+     bucket_name = value_for_key_or ~default:"" s3_bucket_name_of_yojson "bucketName" _list path;
    }
     : s3_artifact_location)
 
@@ -1027,9 +1070,10 @@ let session_token_of_yojson = string_of_yojson
 let aws_session_credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     session_token = value_for_key session_token_of_yojson "sessionToken" _list path;
-     secret_access_key = value_for_key secret_access_key_of_yojson "secretAccessKey" _list path;
-     access_key_id = value_for_key access_key_id_of_yojson "accessKeyId" _list path;
+     session_token = value_for_key_or ~default:"" session_token_of_yojson "sessionToken" _list path;
+     secret_access_key =
+       value_for_key_or ~default:"" secret_access_key_of_yojson "secretAccessKey" _list path;
+     access_key_id = value_for_key_or ~default:"" access_key_id_of_yojson "accessKeyId" _list path;
    }
     : aws_session_credentials)
 
@@ -1103,8 +1147,8 @@ let tag_resource_output_of_yojson tree path =
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_input)
 
@@ -1132,8 +1176,8 @@ let stop_pipeline_execution_input_of_yojson tree path =
        option_of_yojson (value_for_key stop_pipeline_execution_reason_of_yojson "reason") _list path;
      abandon = option_of_yojson (value_for_key boolean__of_yojson "abandon") _list path;
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : stop_pipeline_execution_input)
 
@@ -1187,8 +1231,8 @@ let start_pipeline_execution_output_of_yojson tree path =
 let pipeline_variable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key pipeline_variable_value_of_yojson "value" _list path;
-     name = value_for_key pipeline_variable_name_of_yojson "name" _list path;
+     value = value_for_key_or ~default:"" pipeline_variable_value_of_yojson "value" _list path;
+     name = value_for_key_or ~default:"" pipeline_variable_name_of_yojson "name" _list path;
    }
     : pipeline_variable)
 
@@ -1211,9 +1255,9 @@ let source_revision_type_of_yojson (tree : t) path =
 let source_revision_override_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     revision_value = value_for_key revision_of_yojson "revisionValue" _list path;
+     revision_value = value_for_key_or ~default:"" revision_of_yojson "revisionValue" _list path;
      revision_type = value_for_key source_revision_type_of_yojson "revisionType" _list path;
-     action_name = value_for_key action_name_of_yojson "actionName" _list path;
+     action_name = value_for_key_or ~default:"" action_name_of_yojson "actionName" _list path;
    }
     : source_revision_override)
 
@@ -1233,7 +1277,7 @@ let start_pipeline_execution_input_of_yojson tree path =
          _list path;
      variables =
        option_of_yojson (value_for_key pipeline_variable_list_of_yojson "variables") _list path;
-     name = value_for_key pipeline_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" pipeline_name_of_yojson "name" _list path;
    }
     : start_pipeline_execution_input)
 
@@ -1281,7 +1325,7 @@ let stage_execution_of_yojson tree path =
      type_ = option_of_yojson (value_for_key execution_type_of_yojson "type") _list path;
      status = value_for_key stage_execution_status_of_yojson "status" _list path;
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
    }
     : stage_execution)
 
@@ -1291,10 +1335,14 @@ let revision_change_identifier_of_yojson = string_of_yojson
 let action_revision_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     created = value_for_key timestamp_of_yojson "created" _list path;
+     created =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "created" _list path;
      revision_change_id =
-       value_for_key revision_change_identifier_of_yojson "revisionChangeId" _list path;
-     revision_id = value_for_key revision_of_yojson "revisionId" _list path;
+       value_for_key_or ~default:"" revision_change_identifier_of_yojson "revisionChangeId" _list
+         path;
+     revision_id = value_for_key_or ~default:"" revision_of_yojson "revisionId" _list path;
    }
     : action_revision)
 
@@ -1405,10 +1453,14 @@ let condition_execution_of_yojson tree path =
 let rule_revision_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     created = value_for_key timestamp_of_yojson "created" _list path;
+     created =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "created" _list path;
      revision_change_id =
-       value_for_key revision_change_identifier_of_yojson "revisionChangeId" _list path;
-     revision_id = value_for_key revision_of_yojson "revisionId" _list path;
+       value_for_key_or ~default:"" revision_change_identifier_of_yojson "revisionChangeId" _list
+         path;
+     revision_id = value_for_key_or ~default:"" revision_of_yojson "revisionId" _list path;
    }
     : rule_revision)
 
@@ -1568,7 +1620,7 @@ let source_revision_of_yojson tree path =
      revision_summary =
        option_of_yojson (value_for_key revision_summary_of_yojson "revisionSummary") _list path;
      revision_id = option_of_yojson (value_for_key revision_of_yojson "revisionId") _list path;
-     action_name = value_for_key action_name_of_yojson "actionName" _list path;
+     action_name = value_for_key_or ~default:"" action_name_of_yojson "actionName" _list path;
    }
     : source_revision)
 
@@ -1617,11 +1669,11 @@ let rule_configuration_property_of_yojson tree path =
      type_ =
        option_of_yojson (value_for_key rule_configuration_property_type_of_yojson "type") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     secret = value_for_key boolean__of_yojson "secret" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     required = value_for_key boolean__of_yojson "required" _list path;
-     name = value_for_key rule_configuration_key_of_yojson "name" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     secret = value_for_key_or ~default:false boolean__of_yojson "secret" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     required = value_for_key_or ~default:false boolean__of_yojson "required" _list path;
+     name = value_for_key_or ~default:"" rule_configuration_key_of_yojson "name" _list path;
    }
     : rule_configuration_property)
 
@@ -1634,8 +1686,10 @@ let maximum_artifact_count_of_yojson = int_of_yojson
 let artifact_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     maximum_count = value_for_key maximum_artifact_count_of_yojson "maximumCount" _list path;
-     minimum_count = value_for_key minimum_artifact_count_of_yojson "minimumCount" _list path;
+     maximum_count =
+       value_for_key_or ~default:0 maximum_artifact_count_of_yojson "maximumCount" _list path;
+     minimum_count =
+       value_for_key_or ~default:0 minimum_artifact_count_of_yojson "minimumCount" _list path;
    }
     : artifact_details)
 
@@ -1643,7 +1697,9 @@ let rule_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      input_artifact_details =
-       value_for_key artifact_details_of_yojson "inputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : artifact_details)
+         artifact_details_of_yojson "inputArtifactDetails" _list path;
      rule_configuration_properties =
        option_of_yojson
          (value_for_key rule_configuration_property_list_of_yojson "ruleConfigurationProperties")
@@ -1718,7 +1774,7 @@ let latest_in_pipeline_execution_filter_of_yojson tree path =
   ({
      start_time_range = value_for_key start_time_range_of_yojson "startTimeRange" _list path;
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
    }
     : latest_in_pipeline_execution_filter)
 
@@ -1766,7 +1822,7 @@ let rollback_stage_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
    }
     : rollback_stage_output)
 
@@ -1774,9 +1830,10 @@ let rollback_stage_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      target_pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "targetPipelineExecutionId" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "targetPipelineExecutionId"
+         _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : rollback_stage_input)
 
@@ -1805,9 +1862,9 @@ let retry_stage_execution_input_of_yojson tree path =
   ({
      retry_mode = value_for_key stage_retry_mode_of_yojson "retryMode" _list path;
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : retry_stage_execution_input)
 
@@ -1879,8 +1936,9 @@ let current_revision_of_yojson tree path =
        option_of_yojson (value_for_key revision_summary_of_yojson "revisionSummary") _list path;
      created = option_of_yojson (value_for_key time_of_yojson "created") _list path;
      change_identifier =
-       value_for_key revision_change_identifier_of_yojson "changeIdentifier" _list path;
-     revision = value_for_key revision_of_yojson "revision" _list path;
+       value_for_key_or ~default:"" revision_change_identifier_of_yojson "changeIdentifier" _list
+         path;
+     revision = value_for_key_or ~default:"" revision_of_yojson "revision" _list path;
    }
     : current_revision)
 
@@ -1904,8 +1962,8 @@ let put_third_party_job_success_result_input_of_yojson tree path =
        option_of_yojson (value_for_key continuation_token_of_yojson "continuationToken") _list path;
      current_revision =
        option_of_yojson (value_for_key current_revision_of_yojson "currentRevision") _list path;
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
-     job_id = value_for_key third_party_job_id_of_yojson "jobId" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
+     job_id = value_for_key_or ~default:"" third_party_job_id_of_yojson "jobId" _list path;
    }
     : put_third_party_job_success_result_input)
 
@@ -1942,7 +2000,7 @@ let failure_details_of_yojson tree path =
   ({
      external_execution_id =
        option_of_yojson (value_for_key execution_id_of_yojson "externalExecutionId") _list path;
-     message = value_for_key message_of_yojson "message" _list path;
+     message = value_for_key_or ~default:"" message_of_yojson "message" _list path;
      type_ = value_for_key failure_type_of_yojson "type" _list path;
    }
     : failure_details)
@@ -1951,8 +2009,8 @@ let put_third_party_job_failure_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      failure_details = value_for_key failure_details_of_yojson "failureDetails" _list path;
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
-     job_id = value_for_key third_party_job_id_of_yojson "jobId" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
+     job_id = value_for_key_or ~default:"" third_party_job_id_of_yojson "jobId" _list path;
    }
     : put_third_party_job_failure_result_input)
 
@@ -1973,7 +2031,7 @@ let put_job_success_result_input_of_yojson tree path =
        option_of_yojson (value_for_key continuation_token_of_yojson "continuationToken") _list path;
      current_revision =
        option_of_yojson (value_for_key current_revision_of_yojson "currentRevision") _list path;
-     job_id = value_for_key job_id_of_yojson "jobId" _list path;
+     job_id = value_for_key_or ~default:"" job_id_of_yojson "jobId" _list path;
    }
     : put_job_success_result_input)
 
@@ -1986,7 +2044,7 @@ let put_job_failure_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      failure_details = value_for_key failure_details_of_yojson "failureDetails" _list path;
-     job_id = value_for_key job_id_of_yojson "jobId" _list path;
+     job_id = value_for_key_or ~default:"" job_id_of_yojson "jobId" _list path;
    }
     : put_job_failure_result_input)
 
@@ -2010,7 +2068,7 @@ let approval_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      status = value_for_key approval_status_of_yojson "status" _list path;
-     summary = value_for_key approval_summary_of_yojson "summary" _list path;
+     summary = value_for_key_or ~default:"" approval_summary_of_yojson "summary" _list path;
    }
     : approval_result)
 
@@ -2019,11 +2077,11 @@ let approval_token_of_yojson = string_of_yojson
 let put_approval_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     token = value_for_key approval_token_of_yojson "token" _list path;
+     token = value_for_key_or ~default:"" approval_token_of_yojson "token" _list path;
      result_ = value_for_key approval_result_of_yojson "result" _list path;
-     action_name = value_for_key action_name_of_yojson "actionName" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     action_name = value_for_key_or ~default:"" action_name_of_yojson "actionName" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : put_approval_result_input)
 
@@ -2049,17 +2107,27 @@ let put_action_revision_output_of_yojson tree path =
        option_of_yojson
          (value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId")
          _list path;
-     new_revision = option_of_yojson (value_for_key boolean__of_yojson "newRevision") _list path;
+     new_revision =
+       Some (value_for_key_or ~default:false boolean__of_yojson "newRevision" _list path);
    }
     : put_action_revision_output)
 
 let put_action_revision_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     action_revision = value_for_key action_revision_of_yojson "actionRevision" _list path;
-     action_name = value_for_key action_name_of_yojson "actionName" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     action_revision =
+       value_for_key_or
+         ~default:
+           ({
+              created = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
+              revision_change_id = "";
+              revision_id = "";
+            }
+             : action_revision)
+         action_revision_of_yojson "actionRevision" _list path;
+     action_name = value_for_key_or ~default:"" action_name_of_yojson "actionName" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : put_action_revision_input)
 
@@ -2321,9 +2389,9 @@ let override_stage_condition_input_of_yojson tree path =
   ({
      condition_type = value_for_key condition_type_of_yojson "conditionType" _list path;
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : override_stage_condition_input)
 
@@ -2370,13 +2438,13 @@ let list_tags_for_resource_input_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
    }
     : list_tags_for_resource_input)
 
 let list_rule_types_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rule_types = value_for_key rule_type_list_of_yojson "ruleTypes" _list path }
+  ({ rule_types = value_for_key_or ~default:[] rule_type_list_of_yojson "ruleTypes" _list path }
     : list_rule_types_output)
 
 let list_rule_types_input_of_yojson tree path =
@@ -2406,7 +2474,7 @@ let list_rule_executions_input_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      filter = option_of_yojson (value_for_key rule_execution_filter_of_yojson "filter") _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : list_rule_executions_input)
 
@@ -2444,7 +2512,7 @@ let list_pipeline_executions_input_of_yojson tree path =
      filter =
        option_of_yojson (value_for_key pipeline_execution_filter_of_yojson "filter") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : list_pipeline_executions_input)
 
@@ -2505,7 +2573,7 @@ let list_deploy_action_execution_targets_input_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      filters = option_of_yojson (value_for_key target_filter_list_of_yojson "filters") _list path;
      action_execution_id =
-       value_for_key action_execution_id_of_yojson "actionExecutionId" _list path;
+       value_for_key_or ~default:"" action_execution_id_of_yojson "actionExecutionId" _list path;
      pipeline_name =
        option_of_yojson (value_for_key pipeline_name_of_yojson "pipelineName") _list path;
    }
@@ -2549,11 +2617,11 @@ let action_configuration_property_of_yojson tree path =
          (value_for_key action_configuration_property_type_of_yojson "type")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     queryable = option_of_yojson (value_for_key boolean__of_yojson "queryable") _list path;
-     secret = value_for_key boolean__of_yojson "secret" _list path;
-     key = value_for_key boolean__of_yojson "key" _list path;
-     required = value_for_key boolean__of_yojson "required" _list path;
-     name = value_for_key action_configuration_key_of_yojson "name" _list path;
+     queryable = Some (value_for_key_or ~default:false boolean__of_yojson "queryable" _list path);
+     secret = value_for_key_or ~default:false boolean__of_yojson "secret" _list path;
+     key = value_for_key_or ~default:false boolean__of_yojson "key" _list path;
+     required = value_for_key_or ~default:false boolean__of_yojson "required" _list path;
+     name = value_for_key_or ~default:"" action_configuration_key_of_yojson "name" _list path;
    }
     : action_configuration_property)
 
@@ -2564,9 +2632,13 @@ let action_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      output_artifact_details =
-       value_for_key artifact_details_of_yojson "outputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : artifact_details)
+         artifact_details_of_yojson "outputArtifactDetails" _list path;
      input_artifact_details =
-       value_for_key artifact_details_of_yojson "inputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : artifact_details)
+         artifact_details_of_yojson "inputArtifactDetails" _list path;
      action_configuration_properties =
        option_of_yojson
          (value_for_key action_configuration_property_list_of_yojson "actionConfigurationProperties")
@@ -2583,7 +2655,7 @@ let list_action_types_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     action_types = value_for_key action_type_list_of_yojson "actionTypes" _list path;
+     action_types = value_for_key_or ~default:[] action_type_list_of_yojson "actionTypes" _list path;
    }
     : list_action_types_output)
 
@@ -2710,7 +2782,7 @@ let list_action_executions_input_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      filter = option_of_yojson (value_for_key action_execution_filter_of_yojson "filter") _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : list_action_executions_input)
 
@@ -2758,8 +2830,8 @@ let get_third_party_job_details_output_of_yojson tree path =
 let get_third_party_job_details_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
-     job_id = value_for_key third_party_job_id_of_yojson "jobId" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
+     job_id = value_for_key_or ~default:"" third_party_job_id_of_yojson "jobId" _list path;
    }
     : get_third_party_job_details_input)
 
@@ -2779,7 +2851,8 @@ let get_pipeline_state_output_of_yojson tree path =
 
 let get_pipeline_state_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key pipeline_name_of_yojson "name" _list path } : get_pipeline_state_input)
+  ({ name = value_for_key_or ~default:"" pipeline_name_of_yojson "name" _list path }
+    : get_pipeline_state_input)
 
 let get_pipeline_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2794,7 +2867,7 @@ let get_pipeline_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = option_of_yojson (value_for_key pipeline_version_of_yojson "version") _list path;
-     name = value_for_key pipeline_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" pipeline_name_of_yojson "name" _list path;
    }
     : get_pipeline_input)
 
@@ -2810,8 +2883,8 @@ let get_pipeline_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      pipeline_execution_id =
-       value_for_key pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+       value_for_key_or ~default:"" pipeline_execution_id_of_yojson "pipelineExecutionId" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : get_pipeline_execution_input)
 
@@ -2822,7 +2895,8 @@ let get_job_details_output_of_yojson tree path =
 
 let get_job_details_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key job_id_of_yojson "jobId" _list path } : get_job_details_input)
+  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "jobId" _list path }
+    : get_job_details_input)
 
 let get_action_type_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2835,9 +2909,9 @@ let get_action_type_output_of_yojson tree path =
 let get_action_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key version_of_yojson "version" _list path;
-     provider = value_for_key action_provider_of_yojson "provider" _list path;
-     owner = value_for_key action_type_owner_of_yojson "owner" _list path;
+     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
+     provider = value_for_key_or ~default:"" action_provider_of_yojson "provider" _list path;
+     owner = value_for_key_or ~default:"" action_type_owner_of_yojson "owner" _list path;
      category = value_for_key action_category_of_yojson "category" _list path;
    }
     : get_action_type_input)
@@ -2846,18 +2920,18 @@ let enable_stage_transition_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      transition_type = value_for_key stage_transition_type_of_yojson "transitionType" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : enable_stage_transition_input)
 
 let disable_stage_transition_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     reason = value_for_key disabled_reason_of_yojson "reason" _list path;
+     reason = value_for_key_or ~default:"" disabled_reason_of_yojson "reason" _list path;
      transition_type = value_for_key stage_transition_type_of_yojson "transitionType" _list path;
-     stage_name = value_for_key stage_name_of_yojson "stageName" _list path;
-     pipeline_name = value_for_key pipeline_name_of_yojson "pipelineName" _list path;
+     stage_name = value_for_key_or ~default:"" stage_name_of_yojson "stageName" _list path;
+     pipeline_name = value_for_key_or ~default:"" pipeline_name_of_yojson "pipelineName" _list path;
    }
     : disable_stage_transition_input)
 
@@ -2878,17 +2952,19 @@ let delete_webhook_output_of_yojson tree path =
 
 let delete_webhook_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key webhook_name_of_yojson "name" _list path } : delete_webhook_input)
+  ({ name = value_for_key_or ~default:"" webhook_name_of_yojson "name" _list path }
+    : delete_webhook_input)
 
 let delete_pipeline_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key pipeline_name_of_yojson "name" _list path } : delete_pipeline_input)
+  ({ name = value_for_key_or ~default:"" pipeline_name_of_yojson "name" _list path }
+    : delete_pipeline_input)
 
 let delete_custom_action_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key version_of_yojson "version" _list path;
-     provider = value_for_key action_provider_of_yojson "provider" _list path;
+     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
+     provider = value_for_key_or ~default:"" action_provider_of_yojson "provider" _list path;
      category = value_for_key action_category_of_yojson "category" _list path;
    }
     : delete_custom_action_type_input)
@@ -2906,7 +2982,23 @@ let create_pipeline_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     pipeline = value_for_key pipeline_declaration_of_yojson "pipeline" _list path;
+     pipeline =
+       value_for_key_or
+         ~default:
+           ({
+              triggers = None;
+              variables = None;
+              pipeline_type = None;
+              execution_mode = None;
+              version = None;
+              stages = [];
+              artifact_stores = None;
+              artifact_store = None;
+              role_arn = "";
+              name = "";
+            }
+             : pipeline_declaration)
+         pipeline_declaration_of_yojson "pipeline" _list path;
    }
     : create_pipeline_input)
 
@@ -2923,17 +3015,21 @@ let create_custom_action_type_input_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      output_artifact_details =
-       value_for_key artifact_details_of_yojson "outputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : artifact_details)
+         artifact_details_of_yojson "outputArtifactDetails" _list path;
      input_artifact_details =
-       value_for_key artifact_details_of_yojson "inputArtifactDetails" _list path;
+       value_for_key_or
+         ~default:({ maximum_count = 0; minimum_count = 0 } : artifact_details)
+         artifact_details_of_yojson "inputArtifactDetails" _list path;
      configuration_properties =
        option_of_yojson
          (value_for_key action_configuration_property_list_of_yojson "configurationProperties")
          _list path;
      settings =
        option_of_yojson (value_for_key action_type_settings_of_yojson "settings") _list path;
-     version = value_for_key version_of_yojson "version" _list path;
-     provider = value_for_key action_provider_of_yojson "provider" _list path;
+     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
+     provider = value_for_key_or ~default:"" action_provider_of_yojson "provider" _list path;
      category = value_for_key action_category_of_yojson "category" _list path;
    }
     : create_custom_action_type_input)
@@ -2946,9 +3042,9 @@ let acknowledge_third_party_job_output_of_yojson tree path =
 let acknowledge_third_party_job_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     client_token = value_for_key client_token_of_yojson "clientToken" _list path;
-     nonce = value_for_key nonce_of_yojson "nonce" _list path;
-     job_id = value_for_key third_party_job_id_of_yojson "jobId" _list path;
+     client_token = value_for_key_or ~default:"" client_token_of_yojson "clientToken" _list path;
+     nonce = value_for_key_or ~default:"" nonce_of_yojson "nonce" _list path;
+     job_id = value_for_key_or ~default:"" third_party_job_id_of_yojson "jobId" _list path;
    }
     : acknowledge_third_party_job_input)
 
@@ -2960,7 +3056,7 @@ let acknowledge_job_output_of_yojson tree path =
 let acknowledge_job_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     nonce = value_for_key nonce_of_yojson "nonce" _list path;
-     job_id = value_for_key job_id_of_yojson "jobId" _list path;
+     nonce = value_for_key_or ~default:"" nonce_of_yojson "nonce" _list path;
+     job_id = value_for_key_or ~default:"" job_id_of_yojson "jobId" _list path;
    }
     : acknowledge_job_input)

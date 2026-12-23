@@ -53,10 +53,11 @@ let query_what_if_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = value_for_key filters_of_yojson "Filters" _list path;
+     filters = value_for_key_or ~default:[] filters_of_yojson "Filters" _list path;
      end_date = option_of_yojson (value_for_key date_time_of_yojson "EndDate") _list path;
      start_date = option_of_yojson (value_for_key date_time_of_yojson "StartDate") _list path;
-     what_if_forecast_arn = value_for_key long_arn_of_yojson "WhatIfForecastArn" _list path;
+     what_if_forecast_arn =
+       value_for_key_or ~default:"" long_arn_of_yojson "WhatIfForecastArn" _list path;
    }
     : query_what_if_forecast_request)
 
@@ -86,9 +87,9 @@ let query_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     filters = value_for_key filters_of_yojson "Filters" _list path;
+     filters = value_for_key_or ~default:[] filters_of_yojson "Filters" _list path;
      end_date = option_of_yojson (value_for_key date_time_of_yojson "EndDate") _list path;
      start_date = option_of_yojson (value_for_key date_time_of_yojson "StartDate") _list path;
-     forecast_arn = value_for_key arn_of_yojson "ForecastArn" _list path;
+     forecast_arn = value_for_key_or ~default:"" arn_of_yojson "ForecastArn" _list path;
    }
     : query_forecast_request)

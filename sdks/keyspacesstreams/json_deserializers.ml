@@ -66,11 +66,11 @@ let stream_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      stream_label =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "streamLabel" _list
-         path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
-     stream_arn = value_for_key stream_arn_of_yojson "streamArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "streamLabel" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
+     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
    }
     : stream)
 
@@ -197,12 +197,7 @@ and keyspaces_cell_map_definition_of_yojson tree path =
     : keyspaces_cell_map_definition)
 
 and keyspaces_cell_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "udtT" -> UdtT (keyspaces_udt_map_of_yojson value_ path)
    | "varintT" -> VarintT (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
@@ -330,15 +325,18 @@ let get_stream_output_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key shard_id_token_of_yojson "nextToken") _list path;
      shards = option_of_yojson (value_for_key shard_description_list_of_yojson "shards") _list path;
-     table_name = value_for_key table_name_of_yojson "tableName" _list path;
-     keyspace_name = value_for_key keyspace_name_of_yojson "keyspaceName" _list path;
-     creation_request_date_time = value_for_key date_of_yojson "creationRequestDateTime" _list path;
+     table_name = value_for_key_or ~default:"" table_name_of_yojson "tableName" _list path;
+     keyspace_name = value_for_key_or ~default:"" keyspace_name_of_yojson "keyspaceName" _list path;
+     creation_request_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         date_of_yojson "creationRequestDateTime" _list path;
      stream_view_type = value_for_key stream_view_type_of_yojson "streamViewType" _list path;
      stream_status = value_for_key stream_status_of_yojson "streamStatus" _list path;
      stream_label =
-       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "streamLabel" _list
-         path;
-     stream_arn = value_for_key stream_arn_of_yojson "streamArn" _list path;
+       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+         "streamLabel" _list path;
+     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
    }
     : get_stream_output)
 
@@ -351,7 +349,7 @@ let get_stream_input_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     stream_arn = value_for_key stream_arn_of_yojson "streamArn" _list path;
+     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
    }
     : get_stream_input)
 
@@ -370,8 +368,8 @@ let get_shard_iterator_input_of_yojson tree path =
        option_of_yojson (value_for_key sequence_number_of_yojson "sequenceNumber") _list path;
      shard_iterator_type =
        value_for_key shard_iterator_type_of_yojson "shardIteratorType" _list path;
-     shard_id = value_for_key shard_id_of_yojson "shardId" _list path;
-     stream_arn = value_for_key stream_arn_of_yojson "streamArn" _list path;
+     shard_id = value_for_key_or ~default:"" shard_id_of_yojson "shardId" _list path;
+     stream_arn = value_for_key_or ~default:"" stream_arn_of_yojson "streamArn" _list path;
    }
     : get_shard_iterator_input)
 
@@ -413,6 +411,7 @@ let get_records_input_of_yojson tree path =
        option_of_yojson
          (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "maxResults")
          _list path;
-     shard_iterator = value_for_key shard_iterator_of_yojson "shardIterator" _list path;
+     shard_iterator =
+       value_for_key_or ~default:"" shard_iterator_of_yojson "shardIterator" _list path;
    }
     : get_records_input)

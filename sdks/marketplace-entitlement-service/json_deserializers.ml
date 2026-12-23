@@ -90,6 +90,6 @@ let get_entitlements_request_of_yojson tree path =
        option_of_yojson (value_for_key page_size_integer_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key non_empty_string_of_yojson "NextToken") _list path;
      filter = option_of_yojson (value_for_key get_entitlement_filters_of_yojson "Filter") _list path;
-     product_code = value_for_key product_code_of_yojson "ProductCode" _list path;
+     product_code = value_for_key_or ~default:"" product_code_of_yojson "ProductCode" _list path;
    }
     : get_entitlements_request)

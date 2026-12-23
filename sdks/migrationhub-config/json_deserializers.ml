@@ -9,8 +9,9 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
-     message = value_for_key error_message_of_yojson "Message" _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
    }
     : throttling_exception)
 
@@ -120,7 +121,7 @@ let delete_home_region_control_result_of_yojson tree path =
 
 let delete_home_region_control_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ control_id = value_for_key control_id_of_yojson "ControlId" _list path }
+  ({ control_id = value_for_key_or ~default:"" control_id_of_yojson "ControlId" _list path }
     : delete_home_region_control_request)
 
 let create_home_region_control_result_of_yojson tree path =
@@ -136,6 +137,6 @@ let create_home_region_control_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      target = value_for_key target_of_yojson "Target" _list path;
-     home_region = value_for_key home_region_of_yojson "HomeRegion" _list path;
+     home_region = value_for_key_or ~default:"" home_region_of_yojson "HomeRegion" _list path;
    }
     : create_home_region_control_request)

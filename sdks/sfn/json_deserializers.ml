@@ -73,8 +73,11 @@ let validate_state_machine_definition_diagnostic_of_yojson tree path =
          (value_for_key validate_state_machine_definition_location_of_yojson "location")
          _list path;
      message =
-       value_for_key validate_state_machine_definition_message_of_yojson "message" _list path;
-     code = value_for_key validate_state_machine_definition_code_of_yojson "code" _list path;
+       value_for_key_or ~default:"" validate_state_machine_definition_message_of_yojson "message"
+         _list path;
+     code =
+       value_for_key_or ~default:"" validate_state_machine_definition_code_of_yojson "code" _list
+         path;
      severity =
        value_for_key validate_state_machine_definition_severity_of_yojson "severity" _list path;
    }
@@ -91,8 +94,8 @@ let validate_state_machine_definition_output_of_yojson tree path =
          (value_for_key validate_state_machine_definition_truncated_of_yojson "truncated")
          _list path;
      diagnostics =
-       value_for_key validate_state_machine_definition_diagnostic_list_of_yojson "diagnostics" _list
-         path;
+       value_for_key_or ~default:[] validate_state_machine_definition_diagnostic_list_of_yojson
+         "diagnostics" _list path;
      result_ =
        value_for_key validate_state_machine_definition_result_code_of_yojson "result" _list path;
    }
@@ -122,7 +125,7 @@ let validate_state_machine_definition_input_of_yojson tree path =
          (value_for_key validate_state_machine_definition_severity_of_yojson "severity")
          _list path;
      type_ = option_of_yojson (value_for_key state_machine_type_of_yojson "type") _list path;
-     definition = value_for_key definition_of_yojson "definition" _list path;
+     definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
    }
     : validate_state_machine_definition_input)
 
@@ -136,7 +139,10 @@ let update_state_machine_output_of_yojson tree path =
      state_machine_version_arn =
        option_of_yojson (value_for_key arn_of_yojson "stateMachineVersionArn") _list path;
      revision_id = option_of_yojson (value_for_key revision_id_of_yojson "revisionId") _list path;
-     update_date = value_for_key timestamp_of_yojson "updateDate" _list path;
+     update_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "updateDate" _list path;
    }
     : update_state_machine_output)
 
@@ -176,9 +182,9 @@ let logging_configuration_of_yojson tree path =
      destinations =
        option_of_yojson (value_for_key log_destination_list_of_yojson "destinations") _list path;
      include_execution_data =
-       option_of_yojson
-         (value_for_key include_execution_data_of_yojson "includeExecutionData")
-         _list path;
+       Some
+         (value_for_key_or ~default:false include_execution_data_of_yojson "includeExecutionData"
+            _list path);
      level = option_of_yojson (value_for_key log_level_of_yojson "level") _list path;
    }
     : logging_configuration)
@@ -187,7 +193,7 @@ let enabled_of_yojson = bool_of_yojson
 
 let tracing_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = option_of_yojson (value_for_key enabled_of_yojson "enabled") _list path }
+  ({ enabled = Some (value_for_key_or ~default:false enabled_of_yojson "enabled" _list path) }
     : tracing_configuration)
 
 let publish_of_yojson = bool_of_yojson
@@ -237,13 +243,18 @@ let update_state_machine_input_of_yojson tree path =
          _list path;
      role_arn = option_of_yojson (value_for_key arn_of_yojson "roleArn") _list path;
      definition = option_of_yojson (value_for_key definition_of_yojson "definition") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : update_state_machine_input)
 
 let update_state_machine_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ update_date = value_for_key timestamp_of_yojson "updateDate" _list path }
+  ({
+     update_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "updateDate" _list path;
+   }
     : update_state_machine_alias_output)
 
 let alias_description_of_yojson = string_of_yojson
@@ -251,8 +262,9 @@ let alias_description_of_yojson = string_of_yojson
 let routing_configuration_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     weight = value_for_key version_weight_of_yojson "weight" _list path;
-     state_machine_version_arn = value_for_key arn_of_yojson "stateMachineVersionArn" _list path;
+     weight = value_for_key_or ~default:0 version_weight_of_yojson "weight" _list path;
+     state_machine_version_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineVersionArn" _list path;
    }
     : routing_configuration_list_item)
 
@@ -268,7 +280,8 @@ let update_state_machine_alias_input_of_yojson tree path =
          _list path;
      description =
        option_of_yojson (value_for_key alias_description_of_yojson "description") _list path;
-     state_machine_alias_arn = value_for_key arn_of_yojson "stateMachineAliasArn" _list path;
+     state_machine_alias_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineAliasArn" _list path;
    }
     : update_state_machine_alias_input)
 
@@ -362,7 +375,7 @@ let update_map_run_input_of_yojson tree path =
          _list path;
      max_concurrency =
        option_of_yojson (value_for_key max_concurrency_of_yojson "maxConcurrency") _list path;
-     map_run_arn = value_for_key long_arn_of_yojson "mapRunArn" _list path;
+     map_run_arn = value_for_key_or ~default:"" long_arn_of_yojson "mapRunArn" _list path;
    }
     : update_map_run_input)
 
@@ -376,8 +389,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_input)
 
@@ -605,7 +618,7 @@ let test_state_input_of_yojson tree path =
        option_of_yojson (value_for_key inspection_level_of_yojson "inspectionLevel") _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
      role_arn = option_of_yojson (value_for_key arn_of_yojson "roleArn") _list path;
-     definition = value_for_key definition_of_yojson "definition" _list path;
+     definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
    }
     : test_state_input)
 
@@ -622,8 +635,8 @@ let task_timed_out_event_details_of_yojson tree path =
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_timed_out_event_details)
 
@@ -634,7 +647,7 @@ let task_timed_out_of_yojson tree path =
 
 let history_event_execution_data_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path }
+  ({ truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path) }
     : history_event_execution_data_details)
 
 let task_succeeded_event_details_of_yojson tree path =
@@ -645,8 +658,8 @@ let task_succeeded_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "outputDetails")
          _list path;
      output = option_of_yojson (value_for_key sensitive_data_of_yojson "output") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_succeeded_event_details)
 
@@ -658,8 +671,8 @@ let task_submitted_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "outputDetails")
          _list path;
      output = option_of_yojson (value_for_key sensitive_data_of_yojson "output") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_submitted_event_details)
 
@@ -668,16 +681,16 @@ let task_submit_failed_event_details_of_yojson tree path =
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_submit_failed_event_details)
 
 let task_started_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_started_event_details)
 
@@ -686,8 +699,8 @@ let task_start_failed_event_details_of_yojson tree path =
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_start_failed_event_details)
 
@@ -707,10 +720,11 @@ let task_scheduled_event_details_of_yojson tree path =
        option_of_yojson (value_for_key timeout_in_seconds_of_yojson "heartbeatInSeconds") _list path;
      timeout_in_seconds =
        option_of_yojson (value_for_key timeout_in_seconds_of_yojson "timeoutInSeconds") _list path;
-     parameters = value_for_key connector_parameters_of_yojson "parameters" _list path;
-     region = value_for_key name_of_yojson "region" _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     parameters =
+       value_for_key_or ~default:"" connector_parameters_of_yojson "parameters" _list path;
+     region = value_for_key_or ~default:"" name_of_yojson "region" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_scheduled_event_details)
 
@@ -719,8 +733,8 @@ let task_failed_event_details_of_yojson tree path =
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     resource = value_for_key name_of_yojson "resource" _list path;
-     resource_type = value_for_key name_of_yojson "resourceType" _list path;
+     resource = value_for_key_or ~default:"" name_of_yojson "resource" _list path;
+     resource_type = value_for_key_or ~default:"" name_of_yojson "resourceType" _list path;
    }
     : task_failed_event_details)
 
@@ -748,8 +762,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_input)
 
@@ -765,14 +779,20 @@ let sync_execution_status_of_yojson (tree : t) path =
 
 let stop_execution_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ stop_date = value_for_key timestamp_of_yojson "stopDate" _list path } : stop_execution_output)
+  ({
+     stop_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "stopDate" _list path;
+   }
+    : stop_execution_output)
 
 let stop_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : stop_execution_input)
 
@@ -805,9 +825,12 @@ let execution_does_not_exist_of_yojson tree path =
 let state_machine_version_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
      state_machine_version_arn =
-       value_for_key long_arn_of_yojson "stateMachineVersionArn" _list path;
+       value_for_key_or ~default:"" long_arn_of_yojson "stateMachineVersionArn" _list path;
    }
     : state_machine_version_list_item)
 
@@ -831,10 +854,13 @@ let state_machine_status_of_yojson (tree : t) path =
 let state_machine_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
      type_ = value_for_key state_machine_type_of_yojson "type" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : state_machine_list_item)
 
@@ -854,8 +880,12 @@ let state_machine_already_exists_of_yojson tree path =
 let state_machine_alias_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     state_machine_alias_arn = value_for_key long_arn_of_yojson "stateMachineAliasArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     state_machine_alias_arn =
+       value_for_key_or ~default:"" long_arn_of_yojson "stateMachineAliasArn" _list path;
    }
     : state_machine_alias_list_item)
 
@@ -867,7 +897,7 @@ let assigned_variables_of_yojson tree path =
 
 let assigned_variables_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ truncated = option_of_yojson (value_for_key truncated_of_yojson "truncated") _list path }
+  ({ truncated = Some (value_for_key_or ~default:false truncated_of_yojson "truncated" _list path) }
     : assigned_variables_details)
 
 let state_exited_event_details_of_yojson tree path =
@@ -884,7 +914,7 @@ let state_exited_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "outputDetails")
          _list path;
      output = option_of_yojson (value_for_key sensitive_data_of_yojson "output") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : state_exited_event_details)
 
@@ -896,13 +926,16 @@ let state_entered_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "inputDetails")
          _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : state_entered_event_details)
 
 let cloud_watch_events_execution_data_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ included = option_of_yojson (value_for_key included_details_of_yojson "included") _list path }
+  ({
+     included =
+       Some (value_for_key_or ~default:false included_details_of_yojson "included" _list path);
+   }
     : cloud_watch_events_execution_data_details)
 
 let billed_memory_used_of_yojson = long_of_yojson
@@ -912,13 +945,13 @@ let billing_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      billed_duration_in_milliseconds =
-       option_of_yojson
-         (value_for_key billed_duration_of_yojson "billedDurationInMilliseconds")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L billed_duration_of_yojson "billedDurationInMilliseconds"
+            _list path);
      billed_memory_used_in_m_b =
-       option_of_yojson
-         (value_for_key billed_memory_used_of_yojson "billedMemoryUsedInMB")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L billed_memory_used_of_yojson "billedMemoryUsedInMB" _list
+            path);
    }
     : billing_details)
 
@@ -941,11 +974,17 @@ let start_sync_execution_output_of_yojson tree path =
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
      status = value_for_key sync_execution_status_of_yojson "status" _list path;
-     stop_date = value_for_key timestamp_of_yojson "stopDate" _list path;
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
+     stop_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "stopDate" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
      state_machine_arn = option_of_yojson (value_for_key arn_of_yojson "stateMachineArn") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : start_sync_execution_output)
 
@@ -966,7 +1005,7 @@ let start_sync_execution_input_of_yojson tree path =
      trace_header = option_of_yojson (value_for_key trace_header_of_yojson "traceHeader") _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : start_sync_execution_input)
 
@@ -978,8 +1017,11 @@ let invalid_name_of_yojson tree path =
 let start_execution_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : start_execution_output)
 
@@ -989,7 +1031,7 @@ let start_execution_input_of_yojson tree path =
      trace_header = option_of_yojson (value_for_key trace_header_of_yojson "traceHeader") _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : start_execution_input)
 
@@ -1012,8 +1054,8 @@ let send_task_success_output_of_yojson tree path =
 let send_task_success_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     output = value_for_key sensitive_data_of_yojson "output" _list path;
-     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
+     output = value_for_key_or ~default:"" sensitive_data_of_yojson "output" _list path;
+     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
    }
     : send_task_success_input)
 
@@ -1033,7 +1075,7 @@ let send_task_heartbeat_output_of_yojson tree path =
 
 let send_task_heartbeat_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ task_token = value_for_key task_token_of_yojson "taskToken" _list path }
+  ({ task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path }
     : send_task_heartbeat_input)
 
 let send_task_failure_output_of_yojson tree path =
@@ -1045,7 +1087,7 @@ let send_task_failure_input_of_yojson tree path =
   ({
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
      error = option_of_yojson (value_for_key sensitive_error_of_yojson "error") _list path;
-     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
    }
     : send_task_failure_input)
 
@@ -1053,7 +1095,12 @@ let reverse_order_of_yojson = bool_of_yojson
 
 let redrive_execution_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ redrive_date = value_for_key timestamp_of_yojson "redriveDate" _list path }
+  ({
+     redrive_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "redriveDate" _list path;
+   }
     : redrive_execution_output)
 
 let client_token_of_yojson = string_of_yojson
@@ -1062,7 +1109,7 @@ let redrive_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      client_token = option_of_yojson (value_for_key client_token_of_yojson "clientToken") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : redrive_execution_input)
 
@@ -1076,8 +1123,12 @@ let redrive_count_of_yojson = int_of_yojson
 let publish_state_machine_version_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state_machine_version_arn = value_for_key arn_of_yojson "stateMachineVersionArn" _list path;
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
+     state_machine_version_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineVersionArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
    }
     : publish_state_machine_version_output)
 
@@ -1087,7 +1138,7 @@ let publish_state_machine_version_input_of_yojson tree path =
      description =
        option_of_yojson (value_for_key version_description_of_yojson "description") _list path;
      revision_id = option_of_yojson (value_for_key revision_id_of_yojson "revisionId") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : publish_state_machine_version_input)
 
@@ -1096,7 +1147,7 @@ let page_size_of_yojson = int_of_yojson
 
 let map_state_started_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ length = option_of_yojson (value_for_key unsigned_integer_of_yojson "length") _list path }
+  ({ length = Some (value_for_key_or ~default:0 unsigned_integer_of_yojson "length" _list path) }
     : map_state_started_event_details)
 
 let map_run_status_of_yojson (tree : t) path =
@@ -1128,10 +1179,13 @@ let map_run_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      stop_date = option_of_yojson (value_for_key timestamp_of_yojson "stopDate") _list path;
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
-     map_run_arn = value_for_key long_arn_of_yojson "mapRunArn" _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
+     map_run_arn = value_for_key_or ~default:"" long_arn_of_yojson "mapRunArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : map_run_list_item)
 
@@ -1146,14 +1200,15 @@ let map_run_item_counts_of_yojson tree path =
        option_of_yojson (value_for_key long_object_of_yojson "pendingRedrive") _list path;
      failures_not_redrivable =
        option_of_yojson (value_for_key long_object_of_yojson "failuresNotRedrivable") _list path;
-     results_written = value_for_key unsigned_long_of_yojson "resultsWritten" _list path;
-     total = value_for_key unsigned_long_of_yojson "total" _list path;
-     aborted = value_for_key unsigned_long_of_yojson "aborted" _list path;
-     timed_out = value_for_key unsigned_long_of_yojson "timedOut" _list path;
-     failed = value_for_key unsigned_long_of_yojson "failed" _list path;
-     succeeded = value_for_key unsigned_long_of_yojson "succeeded" _list path;
-     running = value_for_key unsigned_long_of_yojson "running" _list path;
-     pending = value_for_key unsigned_long_of_yojson "pending" _list path;
+     results_written =
+       value_for_key_or ~default:0L unsigned_long_of_yojson "resultsWritten" _list path;
+     total = value_for_key_or ~default:0L unsigned_long_of_yojson "total" _list path;
+     aborted = value_for_key_or ~default:0L unsigned_long_of_yojson "aborted" _list path;
+     timed_out = value_for_key_or ~default:0L unsigned_long_of_yojson "timedOut" _list path;
+     failed = value_for_key_or ~default:0L unsigned_long_of_yojson "failed" _list path;
+     succeeded = value_for_key_or ~default:0L unsigned_long_of_yojson "succeeded" _list path;
+     running = value_for_key_or ~default:0L unsigned_long_of_yojson "running" _list path;
+     pending = value_for_key_or ~default:0L unsigned_long_of_yojson "pending" _list path;
    }
     : map_run_item_counts)
 
@@ -1172,21 +1227,22 @@ let map_run_execution_counts_of_yojson tree path =
        option_of_yojson (value_for_key long_object_of_yojson "pendingRedrive") _list path;
      failures_not_redrivable =
        option_of_yojson (value_for_key long_object_of_yojson "failuresNotRedrivable") _list path;
-     results_written = value_for_key unsigned_long_of_yojson "resultsWritten" _list path;
-     total = value_for_key unsigned_long_of_yojson "total" _list path;
-     aborted = value_for_key unsigned_long_of_yojson "aborted" _list path;
-     timed_out = value_for_key unsigned_long_of_yojson "timedOut" _list path;
-     failed = value_for_key unsigned_long_of_yojson "failed" _list path;
-     succeeded = value_for_key unsigned_long_of_yojson "succeeded" _list path;
-     running = value_for_key unsigned_long_of_yojson "running" _list path;
-     pending = value_for_key unsigned_long_of_yojson "pending" _list path;
+     results_written =
+       value_for_key_or ~default:0L unsigned_long_of_yojson "resultsWritten" _list path;
+     total = value_for_key_or ~default:0L unsigned_long_of_yojson "total" _list path;
+     aborted = value_for_key_or ~default:0L unsigned_long_of_yojson "aborted" _list path;
+     timed_out = value_for_key_or ~default:0L unsigned_long_of_yojson "timedOut" _list path;
+     failed = value_for_key_or ~default:0L unsigned_long_of_yojson "failed" _list path;
+     succeeded = value_for_key_or ~default:0L unsigned_long_of_yojson "succeeded" _list path;
+     running = value_for_key_or ~default:0L unsigned_long_of_yojson "running" _list path;
+     pending = value_for_key_or ~default:0L unsigned_long_of_yojson "pending" _list path;
    }
     : map_run_execution_counts)
 
 let map_iteration_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     index = option_of_yojson (value_for_key unsigned_integer_of_yojson "index") _list path;
+     index = Some (value_for_key_or ~default:0 unsigned_integer_of_yojson "index" _list path);
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
    }
     : map_iteration_event_details)
@@ -1198,14 +1254,15 @@ let list_tags_for_resource_output_of_yojson tree path =
 
 let list_tags_for_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_input)
 
 let list_state_machines_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     state_machines = value_for_key state_machine_list_of_yojson "stateMachines" _list path;
+     state_machines =
+       value_for_key_or ~default:[] state_machine_list_of_yojson "stateMachines" _list path;
    }
     : list_state_machines_output)
 
@@ -1222,7 +1279,8 @@ let list_state_machine_versions_output_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
      state_machine_versions =
-       value_for_key state_machine_version_list_of_yojson "stateMachineVersions" _list path;
+       value_for_key_or ~default:[] state_machine_version_list_of_yojson "stateMachineVersions"
+         _list path;
    }
     : list_state_machine_versions_output)
 
@@ -1231,7 +1289,7 @@ let list_state_machine_versions_input_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : list_state_machine_versions_input)
 
@@ -1240,7 +1298,8 @@ let list_state_machine_aliases_output_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
      state_machine_aliases =
-       value_for_key state_machine_alias_list_of_yojson "stateMachineAliases" _list path;
+       value_for_key_or ~default:[] state_machine_alias_list_of_yojson "stateMachineAliases" _list
+         path;
    }
     : list_state_machine_aliases_output)
 
@@ -1249,7 +1308,7 @@ let list_state_machine_aliases_input_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : list_state_machine_aliases_input)
 
@@ -1257,7 +1316,7 @@ let list_map_runs_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     map_runs = value_for_key map_run_list_of_yojson "mapRuns" _list path;
+     map_runs = value_for_key_or ~default:[] map_run_list_of_yojson "mapRuns" _list path;
    }
     : list_map_runs_output)
 
@@ -1266,7 +1325,7 @@ let list_map_runs_input_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : list_map_runs_input)
 
@@ -1298,11 +1357,14 @@ let execution_list_item_of_yojson tree path =
      item_count = option_of_yojson (value_for_key unsigned_integer_of_yojson "itemCount") _list path;
      map_run_arn = option_of_yojson (value_for_key long_arn_of_yojson "mapRunArn") _list path;
      stop_date = option_of_yojson (value_for_key timestamp_of_yojson "stopDate") _list path;
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
      status = value_for_key execution_status_of_yojson "status" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : execution_list_item)
 
@@ -1313,7 +1375,7 @@ let list_executions_output_of_yojson tree path =
   ({
      next_token =
        option_of_yojson (value_for_key list_executions_page_token_of_yojson "nextToken") _list path;
-     executions = value_for_key execution_list_of_yojson "executions" _list path;
+     executions = value_for_key_or ~default:[] execution_list_of_yojson "executions" _list path;
    }
     : list_executions_output)
 
@@ -1347,9 +1409,12 @@ let list_executions_input_of_yojson tree path =
 let activity_list_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     activity_arn = value_for_key arn_of_yojson "activityArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path;
    }
     : activity_list_item)
 
@@ -1359,7 +1424,7 @@ let list_activities_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     activities = value_for_key activity_list_of_yojson "activities" _list path;
+     activities = value_for_key_or ~default:[] activity_list_of_yojson "activities" _list path;
    }
     : list_activities_output)
 
@@ -1410,7 +1475,7 @@ let lambda_function_scheduled_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "inputDetails")
          _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
-     resource = value_for_key arn_of_yojson "resource" _list path;
+     resource = value_for_key_or ~default:"" arn_of_yojson "resource" _list path;
    }
     : lambda_function_scheduled_event_details)
 
@@ -1532,7 +1597,7 @@ let activity_scheduled_event_details_of_yojson tree path =
          (value_for_key history_event_execution_data_details_of_yojson "inputDetails")
          _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
-     resource = value_for_key arn_of_yojson "resource" _list path;
+     resource = value_for_key_or ~default:"" arn_of_yojson "resource" _list path;
    }
     : activity_scheduled_event_details)
 
@@ -1624,7 +1689,7 @@ let evaluation_failure_location_of_yojson = string_of_yojson
 let evaluation_failed_event_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     state = value_for_key state_name_of_yojson "state" _list path;
+     state = value_for_key_or ~default:"" state_name_of_yojson "state" _list path;
      location =
        option_of_yojson (value_for_key evaluation_failure_location_of_yojson "location") _list path;
      cause = option_of_yojson (value_for_key sensitive_cause_of_yojson "cause") _list path;
@@ -1791,10 +1856,13 @@ let history_event_of_yojson tree path =
          (value_for_key activity_failed_event_details_of_yojson "activityFailedEventDetails")
          _list path;
      previous_event_id =
-       option_of_yojson (value_for_key event_id_of_yojson "previousEventId") _list path;
-     id = value_for_key event_id_of_yojson "id" _list path;
+       Some (value_for_key_or ~default:0L event_id_of_yojson "previousEventId" _list path);
+     id = value_for_key_or ~default:0L event_id_of_yojson "id" _list path;
      type_ = value_for_key history_event_type_of_yojson "type" _list path;
-     timestamp = value_for_key timestamp_of_yojson "timestamp" _list path;
+     timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "timestamp" _list path;
    }
     : history_event)
 
@@ -1804,7 +1872,7 @@ let get_execution_history_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key page_token_of_yojson "nextToken") _list path;
-     events = value_for_key history_event_list_of_yojson "events" _list path;
+     events = value_for_key_or ~default:[] history_event_list_of_yojson "events" _list path;
    }
     : get_execution_history_output)
 
@@ -1820,7 +1888,7 @@ let get_execution_history_input_of_yojson tree path =
      reverse_order =
        option_of_yojson (value_for_key reverse_order_of_yojson "reverseOrder") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : get_execution_history_input)
 
@@ -1836,7 +1904,7 @@ let get_activity_task_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      worker_name = option_of_yojson (value_for_key name_of_yojson "workerName") _list path;
-     activity_arn = value_for_key arn_of_yojson "activityArn" _list path;
+     activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path;
    }
     : get_activity_task_input)
 
@@ -1884,13 +1952,16 @@ let describe_state_machine_output_of_yojson tree path =
        option_of_yojson
          (value_for_key logging_configuration_of_yojson "loggingConfiguration")
          _list path;
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
      type_ = value_for_key state_machine_type_of_yojson "type" _list path;
-     role_arn = value_for_key arn_of_yojson "roleArn" _list path;
-     definition = value_for_key definition_of_yojson "definition" _list path;
+     role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path;
+     definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
      status = option_of_yojson (value_for_key state_machine_status_of_yojson "status") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : describe_state_machine_output)
 
@@ -1899,7 +1970,7 @@ let describe_state_machine_input_of_yojson tree path =
   ({
      included_data =
        option_of_yojson (value_for_key included_data_of_yojson "includedData") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : describe_state_machine_input)
 
@@ -1925,11 +1996,14 @@ let describe_state_machine_for_execution_output_of_yojson tree path =
        option_of_yojson
          (value_for_key logging_configuration_of_yojson "loggingConfiguration")
          _list path;
-     update_date = value_for_key timestamp_of_yojson "updateDate" _list path;
-     role_arn = value_for_key arn_of_yojson "roleArn" _list path;
-     definition = value_for_key definition_of_yojson "definition" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     update_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "updateDate" _list path;
+     role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path;
+     definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : describe_state_machine_for_execution_output)
 
@@ -1938,7 +2012,7 @@ let describe_state_machine_for_execution_input_of_yojson tree path =
   ({
      included_data =
        option_of_yojson (value_for_key included_data_of_yojson "includedData") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : describe_state_machine_for_execution_input)
 
@@ -1961,7 +2035,10 @@ let describe_state_machine_alias_output_of_yojson tree path =
 
 let describe_state_machine_alias_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ state_machine_alias_arn = value_for_key arn_of_yojson "stateMachineAliasArn" _list path }
+  ({
+     state_machine_alias_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineAliasArn" _list path;
+   }
     : describe_state_machine_alias_input)
 
 let describe_map_run_output_of_yojson tree path =
@@ -1971,24 +2048,61 @@ let describe_map_run_output_of_yojson tree path =
      redrive_count =
        option_of_yojson (value_for_key redrive_count_of_yojson "redriveCount") _list path;
      execution_counts =
-       value_for_key map_run_execution_counts_of_yojson "executionCounts" _list path;
-     item_counts = value_for_key map_run_item_counts_of_yojson "itemCounts" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              pending_redrive = None;
+              failures_not_redrivable = None;
+              results_written = 0L;
+              total = 0L;
+              aborted = 0L;
+              timed_out = 0L;
+              failed = 0L;
+              succeeded = 0L;
+              running = 0L;
+              pending = 0L;
+            }
+             : map_run_execution_counts)
+         map_run_execution_counts_of_yojson "executionCounts" _list path;
+     item_counts =
+       value_for_key_or
+         ~default:
+           ({
+              pending_redrive = None;
+              failures_not_redrivable = None;
+              results_written = 0L;
+              total = 0L;
+              aborted = 0L;
+              timed_out = 0L;
+              failed = 0L;
+              succeeded = 0L;
+              running = 0L;
+              pending = 0L;
+            }
+             : map_run_item_counts)
+         map_run_item_counts_of_yojson "itemCounts" _list path;
      tolerated_failure_count =
-       value_for_key tolerated_failure_count_of_yojson "toleratedFailureCount" _list path;
+       value_for_key_or ~default:0L tolerated_failure_count_of_yojson "toleratedFailureCount" _list
+         path;
      tolerated_failure_percentage =
-       value_for_key tolerated_failure_percentage_of_yojson "toleratedFailurePercentage" _list path;
-     max_concurrency = value_for_key max_concurrency_of_yojson "maxConcurrency" _list path;
+       value_for_key_or ~default:0. tolerated_failure_percentage_of_yojson
+         "toleratedFailurePercentage" _list path;
+     max_concurrency =
+       value_for_key_or ~default:0 max_concurrency_of_yojson "maxConcurrency" _list path;
      stop_date = option_of_yojson (value_for_key timestamp_of_yojson "stopDate") _list path;
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
      status = value_for_key map_run_status_of_yojson "status" _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
-     map_run_arn = value_for_key long_arn_of_yojson "mapRunArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
+     map_run_arn = value_for_key_or ~default:"" long_arn_of_yojson "mapRunArn" _list path;
    }
     : describe_map_run_output)
 
 let describe_map_run_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ map_run_arn = value_for_key long_arn_of_yojson "mapRunArn" _list path }
+  ({ map_run_arn = value_for_key_or ~default:"" long_arn_of_yojson "mapRunArn" _list path }
     : describe_map_run_input)
 
 let describe_execution_output_of_yojson tree path =
@@ -2022,11 +2136,14 @@ let describe_execution_output_of_yojson tree path =
          _list path;
      input = option_of_yojson (value_for_key sensitive_data_of_yojson "input") _list path;
      stop_date = option_of_yojson (value_for_key timestamp_of_yojson "stopDate") _list path;
-     start_date = value_for_key timestamp_of_yojson "startDate" _list path;
+     start_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "startDate" _list path;
      status = value_for_key execution_status_of_yojson "status" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : describe_execution_output)
 
@@ -2035,7 +2152,7 @@ let describe_execution_input_of_yojson tree path =
   ({
      included_data =
        option_of_yojson (value_for_key included_data_of_yojson "includedData") _list path;
-     execution_arn = value_for_key arn_of_yojson "executionArn" _list path;
+     execution_arn = value_for_key_or ~default:"" arn_of_yojson "executionArn" _list path;
    }
     : describe_execution_input)
 
@@ -2046,15 +2163,18 @@ let describe_activity_output_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_configuration_of_yojson "encryptionConfiguration")
          _list path;
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
-     activity_arn = value_for_key arn_of_yojson "activityArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path;
    }
     : describe_activity_output)
 
 let describe_activity_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ activity_arn = value_for_key arn_of_yojson "activityArn" _list path }
+  ({ activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path }
     : describe_activity_input)
 
 let delete_state_machine_version_output_of_yojson tree path =
@@ -2065,7 +2185,7 @@ let delete_state_machine_version_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      state_machine_version_arn =
-       value_for_key long_arn_of_yojson "stateMachineVersionArn" _list path;
+       value_for_key_or ~default:"" long_arn_of_yojson "stateMachineVersionArn" _list path;
    }
     : delete_state_machine_version_input)
 
@@ -2075,7 +2195,7 @@ let delete_state_machine_output_of_yojson tree path =
 
 let delete_state_machine_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path }
+  ({ state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path }
     : delete_state_machine_input)
 
 let delete_state_machine_alias_output_of_yojson tree path =
@@ -2084,7 +2204,10 @@ let delete_state_machine_alias_output_of_yojson tree path =
 
 let delete_state_machine_alias_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ state_machine_alias_arn = value_for_key arn_of_yojson "stateMachineAliasArn" _list path }
+  ({
+     state_machine_alias_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineAliasArn" _list path;
+   }
     : delete_state_machine_alias_input)
 
 let delete_activity_output_of_yojson tree path =
@@ -2093,15 +2216,19 @@ let delete_activity_output_of_yojson tree path =
 
 let delete_activity_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ activity_arn = value_for_key arn_of_yojson "activityArn" _list path } : delete_activity_input)
+  ({ activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path }
+    : delete_activity_input)
 
 let create_state_machine_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      state_machine_version_arn =
        option_of_yojson (value_for_key arn_of_yojson "stateMachineVersionArn") _list path;
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     state_machine_arn = value_for_key arn_of_yojson "stateMachineArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     state_machine_arn = value_for_key_or ~default:"" arn_of_yojson "stateMachineArn" _list path;
    }
     : create_state_machine_output)
 
@@ -2127,17 +2254,21 @@ let create_state_machine_input_of_yojson tree path =
          (value_for_key logging_configuration_of_yojson "loggingConfiguration")
          _list path;
      type_ = option_of_yojson (value_for_key state_machine_type_of_yojson "type") _list path;
-     role_arn = value_for_key arn_of_yojson "roleArn" _list path;
-     definition = value_for_key definition_of_yojson "definition" _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path;
+     definition = value_for_key_or ~default:"" definition_of_yojson "definition" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : create_state_machine_input)
 
 let create_state_machine_alias_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     state_machine_alias_arn = value_for_key arn_of_yojson "stateMachineAliasArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     state_machine_alias_arn =
+       value_for_key_or ~default:"" arn_of_yojson "stateMachineAliasArn" _list path;
    }
     : create_state_machine_alias_output)
 
@@ -2147,8 +2278,9 @@ let create_state_machine_alias_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      routing_configuration =
-       value_for_key routing_configuration_list_of_yojson "routingConfiguration" _list path;
-     name = value_for_key character_restricted_name_of_yojson "name" _list path;
+       value_for_key_or ~default:[] routing_configuration_list_of_yojson "routingConfiguration"
+         _list path;
+     name = value_for_key_or ~default:"" character_restricted_name_of_yojson "name" _list path;
      description =
        option_of_yojson (value_for_key alias_description_of_yojson "description") _list path;
    }
@@ -2157,8 +2289,11 @@ let create_state_machine_alias_input_of_yojson tree path =
 let create_activity_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
-     activity_arn = value_for_key arn_of_yojson "activityArn" _list path;
+     creation_date =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "creationDate" _list path;
+     activity_arn = value_for_key_or ~default:"" arn_of_yojson "activityArn" _list path;
    }
     : create_activity_output)
 
@@ -2170,7 +2305,7 @@ let create_activity_input_of_yojson tree path =
          (value_for_key encryption_configuration_of_yojson "encryptionConfiguration")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     name = value_for_key name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
    }
     : create_activity_input)
 

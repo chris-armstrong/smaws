@@ -16,11 +16,12 @@ let security_group_id_list_of_yojson tree path =
 let vpc_configuration_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vpc_id = value_for_key non_empty_string_without_whitespace_of_yojson "VpcId" _list path;
+     vpc_id =
+       value_for_key_or ~default:"" non_empty_string_without_whitespace_of_yojson "VpcId" _list path;
      security_group_ids =
-       value_for_key security_group_id_list_of_yojson "SecurityGroupIds" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
-     subnet_ids = value_for_key subnet_id_list_of_yojson "SubnetIds" _list path;
+       value_for_key_or ~default:[] security_group_id_list_of_yojson "SecurityGroupIds" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_id_list_of_yojson "SubnetIds" _list path;
    }
     : vpc_configuration_description)
 
@@ -28,9 +29,9 @@ let vpc_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      security_group_ids =
-       value_for_key security_group_id_list_of_yojson "SecurityGroupIds" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
-     subnet_ids = value_for_key subnet_id_list_of_yojson "SubnetIds" _list path;
+       value_for_key_or ~default:[] security_group_id_list_of_yojson "SecurityGroupIds" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
+     subnet_ids = value_for_key_or ~default:[] subnet_id_list_of_yojson "SubnetIds" _list path;
    }
     : vpc_configuration)
 
@@ -82,7 +83,10 @@ let awskms_key_ar_n_of_yojson = string_of_yojson
 
 let kms_encryption_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ awskms_key_ar_n = value_for_key awskms_key_ar_n_of_yojson "AWSKMSKeyARN" _list path }
+  ({
+     awskms_key_ar_n =
+       value_for_key_or ~default:"" awskms_key_ar_n_of_yojson "AWSKMSKeyARN" _list path;
+   }
     : kms_encryption_config)
 
 let encryption_configuration_of_yojson tree path =
@@ -174,7 +178,8 @@ let processor_parameter_value_of_yojson = string_of_yojson
 let processor_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     parameter_value = value_for_key processor_parameter_value_of_yojson "ParameterValue" _list path;
+     parameter_value =
+       value_for_key_or ~default:"" processor_parameter_value_of_yojson "ParameterValue" _list path;
      parameter_name = value_for_key processor_parameter_name_of_yojson "ParameterName" _list path;
    }
     : processor_parameter)
@@ -508,7 +513,8 @@ let copy_command_of_yojson tree path =
      copy_options = option_of_yojson (value_for_key copy_options_of_yojson "CopyOptions") _list path;
      data_table_columns =
        option_of_yojson (value_for_key data_table_columns_of_yojson "DataTableColumns") _list path;
-     data_table_name = value_for_key data_table_name_of_yojson "DataTableName" _list path;
+     data_table_name =
+       value_for_key_or ~default:"" data_table_name_of_yojson "DataTableName" _list path;
    }
     : copy_command)
 
@@ -540,7 +546,7 @@ let secret_ar_n_of_yojson = string_of_yojson
 let secrets_manager_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     enabled = value_for_key boolean_object_of_yojson "Enabled" _list path;
+     enabled = value_for_key_or ~default:false boolean_object_of_yojson "Enabled" _list path;
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
      secret_ar_n = option_of_yojson (value_for_key secret_ar_n_of_yojson "SecretARN") _list path;
    }
@@ -879,7 +885,7 @@ let http_endpoint_configuration_of_yojson tree path =
      access_key =
        option_of_yojson (value_for_key http_endpoint_access_key_of_yojson "AccessKey") _list path;
      name = option_of_yojson (value_for_key http_endpoint_name_of_yojson "Name") _list path;
-     url = value_for_key http_endpoint_url_of_yojson "Url" _list path;
+     url = value_for_key_or ~default:"" http_endpoint_url_of_yojson "Url" _list path;
    }
     : http_endpoint_configuration)
 
@@ -916,9 +922,11 @@ let http_endpoint_common_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      attribute_value =
-       value_for_key http_endpoint_attribute_value_of_yojson "AttributeValue" _list path;
+       value_for_key_or ~default:"" http_endpoint_attribute_value_of_yojson "AttributeValue" _list
+         path;
      attribute_name =
-       value_for_key http_endpoint_attribute_name_of_yojson "AttributeName" _list path;
+       value_for_key_or ~default:"" http_endpoint_attribute_name_of_yojson "AttributeName" _list
+         path;
    }
     : http_endpoint_common_attribute)
 
@@ -1200,7 +1208,8 @@ let partition_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      source_name =
-       value_for_key non_empty_string_without_whitespace_of_yojson "SourceName" _list path;
+       value_for_key_or ~default:"" non_empty_string_without_whitespace_of_yojson "SourceName" _list
+         path;
    }
     : partition_field)
 
@@ -1225,11 +1234,11 @@ let destination_table_configuration_of_yojson tree path =
          (value_for_key list_of_non_empty_strings_without_whitespace_of_yojson "UniqueKeys")
          _list path;
      destination_database_name =
-       value_for_key string_with_letters_digits_underscores_dots_of_yojson "DestinationDatabaseName"
-         _list path;
+       value_for_key_or ~default:"" string_with_letters_digits_underscores_dots_of_yojson
+         "DestinationDatabaseName" _list path;
      destination_table_name =
-       value_for_key string_with_letters_digits_underscores_dots_of_yojson "DestinationTableName"
-         _list path;
+       value_for_key_or ~default:"" string_with_letters_digits_underscores_dots_of_yojson
+         "DestinationTableName" _list path;
    }
     : destination_table_configuration)
 
@@ -1238,12 +1247,12 @@ let destination_table_configuration_list_of_yojson tree path =
 
 let schema_evolution_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = value_for_key boolean_object_of_yojson "Enabled" _list path }
+  ({ enabled = value_for_key_or ~default:false boolean_object_of_yojson "Enabled" _list path }
     : schema_evolution_configuration)
 
 let table_creation_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enabled = value_for_key boolean_object_of_yojson "Enabled" _list path }
+  ({ enabled = value_for_key_or ~default:false boolean_object_of_yojson "Enabled" _list path }
     : table_creation_configuration)
 
 let iceberg_s3_backup_mode_of_yojson (tree : t) path =
@@ -1285,8 +1294,8 @@ let s3_destination_configuration_of_yojson tree path =
      error_output_prefix =
        option_of_yojson (value_for_key error_output_prefix_of_yojson "ErrorOutputPrefix") _list path;
      prefix = option_of_yojson (value_for_key prefix_of_yojson "Prefix") _list path;
-     bucket_ar_n = value_for_key bucket_ar_n_of_yojson "BucketARN" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     bucket_ar_n = value_for_key_or ~default:"" bucket_ar_n_of_yojson "BucketARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : s3_destination_configuration)
 
@@ -1378,12 +1387,13 @@ let update_destination_input_of_yojson tree path =
        option_of_yojson
          (value_for_key s3_destination_update_of_yojson "S3DestinationUpdate")
          _list path;
-     destination_id = value_for_key destination_id_of_yojson "DestinationId" _list path;
+     destination_id =
+       value_for_key_or ~default:"" destination_id_of_yojson "DestinationId" _list path;
      current_delivery_stream_version_id =
-       value_for_key delivery_stream_version_id_of_yojson "CurrentDeliveryStreamVersionId" _list
-         path;
+       value_for_key_or ~default:"" delivery_stream_version_id_of_yojson
+         "CurrentDeliveryStreamVersionId" _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : update_destination_input)
 
@@ -1419,9 +1429,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_delivery_stream_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : untag_delivery_stream_input)
 
@@ -1443,7 +1453,7 @@ let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key tag_value_of_yojson "Value") _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -1452,9 +1462,10 @@ let tag_delivery_stream_input_tag_list_of_yojson tree path = list_of_yojson tag_
 let tag_delivery_stream_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_delivery_stream_input_tag_list_of_yojson "Tags" _list path;
+     tags =
+       value_for_key_or ~default:[] tag_delivery_stream_input_tag_list_of_yojson "Tags" _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : tag_delivery_stream_input)
 
@@ -1466,7 +1477,7 @@ let stop_delivery_stream_encryption_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : stop_delivery_stream_encryption_input)
 
@@ -1503,7 +1514,7 @@ let start_delivery_stream_encryption_input_of_yojson tree path =
             "DeliveryStreamEncryptionConfigurationInput")
          _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : start_delivery_stream_encryption_input)
 
@@ -1525,14 +1536,21 @@ let s3_destination_description_of_yojson tree path =
          (value_for_key cloud_watch_logging_options_of_yojson "CloudWatchLoggingOptions")
          _list path;
      encryption_configuration =
-       value_for_key encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({ kms_encryption_config = None; no_encryption_config = None }
+             : encryption_configuration)
+         encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
      compression_format = value_for_key compression_format_of_yojson "CompressionFormat" _list path;
-     buffering_hints = value_for_key buffering_hints_of_yojson "BufferingHints" _list path;
+     buffering_hints =
+       value_for_key_or
+         ~default:({ interval_in_seconds = None; size_in_m_bs = None } : buffering_hints)
+         buffering_hints_of_yojson "BufferingHints" _list path;
      error_output_prefix =
        option_of_yojson (value_for_key error_output_prefix_of_yojson "ErrorOutputPrefix") _list path;
      prefix = option_of_yojson (value_for_key prefix_of_yojson "Prefix") _list path;
-     bucket_ar_n = value_for_key bucket_ar_n_of_yojson "BucketARN" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     bucket_ar_n = value_for_key_or ~default:"" bucket_ar_n_of_yojson "BucketARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : s3_destination_description)
 
@@ -1591,7 +1609,20 @@ let splunk_destination_configuration_of_yojson tree path =
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson (value_for_key splunk_s3_backup_mode_of_yojson "S3BackupMode") _list path;
      retry_options =
@@ -1603,7 +1634,7 @@ let splunk_destination_configuration_of_yojson tree path =
          _list path;
      hec_token = option_of_yojson (value_for_key hec_token_of_yojson "HECToken") _list path;
      hec_endpoint_type = value_for_key hec_endpoint_type_of_yojson "HECEndpointType" _list path;
-     hec_endpoint = value_for_key hec_endpoint_of_yojson "HECEndpoint" _list path;
+     hec_endpoint = value_for_key_or ~default:"" hec_endpoint_of_yojson "HECEndpoint" _list path;
    }
     : splunk_destination_configuration)
 
@@ -1648,7 +1679,7 @@ let authentication_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      connectivity = value_for_key connectivity_of_yojson "Connectivity" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : authentication_configuration)
 
@@ -1799,7 +1830,7 @@ let delivery_stream_failure_type_of_yojson (tree : t) path =
 let failure_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     details = value_for_key non_empty_string_of_yojson "Details" _list path;
+     details = value_for_key_or ~default:"" non_empty_string_of_yojson "Details" _list path;
      type_ = value_for_key delivery_stream_failure_type_of_yojson "Type" _list path;
    }
     : failure_description)
@@ -1813,9 +1844,12 @@ let database_snapshot_info_of_yojson tree path =
          _list path;
      status = value_for_key snapshot_status_of_yojson "Status" _list path;
      requested_by = value_for_key snapshot_requested_by_of_yojson "RequestedBy" _list path;
-     request_timestamp = value_for_key timestamp_of_yojson "RequestTimestamp" _list path;
-     table = value_for_key database_table_name_of_yojson "Table" _list path;
-     id = value_for_key non_empty_string_without_whitespace_of_yojson "Id" _list path;
+     request_timestamp =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         timestamp_of_yojson "RequestTimestamp" _list path;
+     table = value_for_key_or ~default:"" database_table_name_of_yojson "Table" _list path;
+     id = value_for_key_or ~default:"" non_empty_string_without_whitespace_of_yojson "Id" _list path;
    }
     : database_snapshot_info)
 
@@ -1826,8 +1860,11 @@ let database_source_authentication_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      secrets_manager_configuration =
-       value_for_key secrets_manager_configuration_of_yojson "SecretsManagerConfiguration" _list
-         path;
+       value_for_key_or
+         ~default:
+           ({ enabled = false; role_ar_n = None; secret_ar_n = None }
+             : secrets_manager_configuration)
+         secrets_manager_configuration_of_yojson "SecretsManagerConfiguration" _list path;
    }
     : database_source_authentication_configuration)
 
@@ -1835,7 +1872,8 @@ let database_source_vpc_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vpc_endpoint_service_name =
-       value_for_key vpc_endpoint_service_name_of_yojson "VpcEndpointServiceName" _list path;
+       value_for_key_or ~default:"" vpc_endpoint_service_name_of_yojson "VpcEndpointServiceName"
+         _list path;
    }
     : database_source_vpc_configuration)
 
@@ -1901,7 +1939,8 @@ let snowflake_vpc_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      private_link_vpce_id =
-       value_for_key snowflake_private_link_vpce_id_of_yojson "PrivateLinkVpceId" _list path;
+       value_for_key_or ~default:"" snowflake_private_link_vpce_id_of_yojson "PrivateLinkVpceId"
+         _list path;
    }
     : snowflake_vpc_configuration)
 
@@ -1974,12 +2013,25 @@ let snowflake_destination_configuration_of_yojson tree path =
          (value_for_key secrets_manager_configuration_of_yojson "SecretsManagerConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson (value_for_key snowflake_s3_backup_mode_of_yojson "S3BackupMode") _list path;
      retry_options =
        option_of_yojson (value_for_key snowflake_retry_options_of_yojson "RetryOptions") _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
      processing_configuration =
        option_of_yojson
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
@@ -2008,9 +2060,9 @@ let snowflake_destination_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key snowflake_role_configuration_of_yojson "SnowflakeRoleConfiguration")
          _list path;
-     table = value_for_key snowflake_table_of_yojson "Table" _list path;
-     schema = value_for_key snowflake_schema_of_yojson "Schema" _list path;
-     database = value_for_key snowflake_database_of_yojson "Database" _list path;
+     table = value_for_key_or ~default:"" snowflake_table_of_yojson "Table" _list path;
+     schema = value_for_key_or ~default:"" snowflake_schema_of_yojson "Schema" _list path;
+     database = value_for_key_or ~default:"" snowflake_database_of_yojson "Database" _list path;
      user = option_of_yojson (value_for_key snowflake_user_of_yojson "User") _list path;
      key_passphrase =
        option_of_yojson
@@ -2018,7 +2070,8 @@ let snowflake_destination_configuration_of_yojson tree path =
          _list path;
      private_key =
        option_of_yojson (value_for_key snowflake_private_key_of_yojson "PrivateKey") _list path;
-     account_url = value_for_key snowflake_account_url_of_yojson "AccountUrl" _list path;
+     account_url =
+       value_for_key_or ~default:"" snowflake_account_url_of_yojson "AccountUrl" _list path;
    }
     : snowflake_destination_configuration)
 
@@ -2053,9 +2106,14 @@ let redshift_destination_description_of_yojson tree path =
      retry_options =
        option_of_yojson (value_for_key redshift_retry_options_of_yojson "RetryOptions") _list path;
      username = option_of_yojson (value_for_key username_of_yojson "Username") _list path;
-     copy_command = value_for_key copy_command_of_yojson "CopyCommand" _list path;
-     cluster_jdbcur_l = value_for_key cluster_jdbcur_l_of_yojson "ClusterJDBCURL" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     copy_command =
+       value_for_key_or
+         ~default:
+           ({ copy_options = None; data_table_columns = None; data_table_name = "" } : copy_command)
+         copy_command_of_yojson "CopyCommand" _list path;
+     cluster_jdbcur_l =
+       value_for_key_or ~default:"" cluster_jdbcur_l_of_yojson "ClusterJDBCURL" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : redshift_destination_description)
 
@@ -2081,14 +2139,32 @@ let redshift_destination_configuration_of_yojson tree path =
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      retry_options =
        option_of_yojson (value_for_key redshift_retry_options_of_yojson "RetryOptions") _list path;
      password = option_of_yojson (value_for_key password_of_yojson "Password") _list path;
      username = option_of_yojson (value_for_key username_of_yojson "Username") _list path;
-     copy_command = value_for_key copy_command_of_yojson "CopyCommand" _list path;
-     cluster_jdbcur_l = value_for_key cluster_jdbcur_l_of_yojson "ClusterJDBCURL" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     copy_command =
+       value_for_key_or
+         ~default:
+           ({ copy_options = None; data_table_columns = None; data_table_name = "" } : copy_command)
+         copy_command_of_yojson "CopyCommand" _list path;
+     cluster_jdbcur_l =
+       value_for_key_or ~default:"" cluster_jdbcur_l_of_yojson "ClusterJDBCURL" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : redshift_destination_configuration)
 
@@ -2096,7 +2172,8 @@ let data_of_yojson = blob_of_yojson
 
 let record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ data = value_for_key data_of_yojson "Data" _list path } : record)
+  ({ data = value_for_key_or ~default:Stdlib.Bytes.empty data_of_yojson "Data" _list path }
+    : record)
 
 let put_response_record_id_of_yojson = string_of_yojson
 
@@ -2104,16 +2181,19 @@ let put_record_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      encrypted = option_of_yojson (value_for_key boolean_object_of_yojson "Encrypted") _list path;
-     record_id = value_for_key put_response_record_id_of_yojson "RecordId" _list path;
+     record_id = value_for_key_or ~default:"" put_response_record_id_of_yojson "RecordId" _list path;
    }
     : put_record_output)
 
 let put_record_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     record = value_for_key record_of_yojson "Record" _list path;
+     record =
+       value_for_key_or
+         ~default:({ data = Stdlib.Bytes.empty } : record)
+         record_of_yojson "Record" _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : put_record_input)
 
@@ -2138,19 +2218,22 @@ let put_record_batch_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      request_responses =
-       value_for_key put_record_batch_response_entry_list_of_yojson "RequestResponses" _list path;
+       value_for_key_or ~default:[] put_record_batch_response_entry_list_of_yojson
+         "RequestResponses" _list path;
      encrypted = option_of_yojson (value_for_key boolean_object_of_yojson "Encrypted") _list path;
      failed_put_count =
-       value_for_key non_negative_integer_object_of_yojson "FailedPutCount" _list path;
+       value_for_key_or ~default:0 non_negative_integer_object_of_yojson "FailedPutCount" _list path;
    }
     : put_record_batch_output)
 
 let put_record_batch_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     records = value_for_key put_record_batch_request_entry_list_of_yojson "Records" _list path;
+     records =
+       value_for_key_or ~default:[] put_record_batch_request_entry_list_of_yojson "Records" _list
+         path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : put_record_batch_input)
 
@@ -2169,8 +2252,9 @@ let msk_source_configuration_of_yojson tree path =
        option_of_yojson (value_for_key read_from_timestamp_of_yojson "ReadFromTimestamp") _list path;
      authentication_configuration =
        value_for_key authentication_configuration_of_yojson "AuthenticationConfiguration" _list path;
-     topic_name = value_for_key topic_name_of_yojson "TopicName" _list path;
-     msk_cluster_ar_n = value_for_key msk_cluster_ar_n_of_yojson "MSKClusterARN" _list path;
+     topic_name = value_for_key_or ~default:"" topic_name_of_yojson "TopicName" _list path;
+     msk_cluster_ar_n =
+       value_for_key_or ~default:"" msk_cluster_ar_n_of_yojson "MSKClusterARN" _list path;
    }
     : msk_source_configuration)
 
@@ -2180,8 +2264,11 @@ let list_tags_for_delivery_stream_output_tag_list_of_yojson tree path =
 let list_tags_for_delivery_stream_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     has_more_tags = value_for_key boolean_object_of_yojson "HasMoreTags" _list path;
-     tags = value_for_key list_tags_for_delivery_stream_output_tag_list_of_yojson "Tags" _list path;
+     has_more_tags =
+       value_for_key_or ~default:false boolean_object_of_yojson "HasMoreTags" _list path;
+     tags =
+       value_for_key_or ~default:[] list_tags_for_delivery_stream_output_tag_list_of_yojson "Tags"
+         _list path;
    }
     : list_tags_for_delivery_stream_output)
 
@@ -2197,7 +2284,7 @@ let list_tags_for_delivery_stream_input_of_yojson tree path =
      exclusive_start_tag_key =
        option_of_yojson (value_for_key tag_key_of_yojson "ExclusiveStartTagKey") _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : list_tags_for_delivery_stream_input)
 
@@ -2208,9 +2295,10 @@ let list_delivery_streams_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      has_more_delivery_streams =
-       value_for_key boolean_object_of_yojson "HasMoreDeliveryStreams" _list path;
+       value_for_key_or ~default:false boolean_object_of_yojson "HasMoreDeliveryStreams" _list path;
      delivery_stream_names =
-       value_for_key delivery_stream_name_list_of_yojson "DeliveryStreamNames" _list path;
+       value_for_key_or ~default:[] delivery_stream_name_list_of_yojson "DeliveryStreamNames" _list
+         path;
    }
     : list_delivery_streams_output)
 
@@ -2248,8 +2336,9 @@ let list_delivery_streams_input_of_yojson tree path =
 let kinesis_stream_source_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
-     kinesis_stream_ar_n = value_for_key kinesis_stream_ar_n_of_yojson "KinesisStreamARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
+     kinesis_stream_ar_n =
+       value_for_key_or ~default:"" kinesis_stream_ar_n_of_yojson "KinesisStreamARN" _list path;
    }
     : kinesis_stream_source_configuration)
 
@@ -2300,11 +2389,26 @@ let iceberg_destination_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      catalog_configuration =
-       value_for_key catalog_configuration_of_yojson "CatalogConfiguration" _list path;
+       value_for_key_or
+         ~default:({ warehouse_location = None; catalog_ar_n = None } : catalog_configuration)
+         catalog_configuration_of_yojson "CatalogConfiguration" _list path;
      append_only = option_of_yojson (value_for_key boolean_object_of_yojson "AppendOnly") _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
      retry_options =
        option_of_yojson (value_for_key retry_options_of_yojson "RetryOptions") _list path;
      s3_backup_mode =
@@ -2394,7 +2498,20 @@ let http_endpoint_destination_configuration_of_yojson tree path =
          (value_for_key secrets_manager_configuration_of_yojson "SecretsManagerConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson
          (value_for_key http_endpoint_s3_backup_mode_of_yojson "S3BackupMode")
@@ -2421,7 +2538,9 @@ let http_endpoint_destination_configuration_of_yojson tree path =
          (value_for_key http_endpoint_buffering_hints_of_yojson "BufferingHints")
          _list path;
      endpoint_configuration =
-       value_for_key http_endpoint_configuration_of_yojson "EndpointConfiguration" _list path;
+       value_for_key_or
+         ~default:({ access_key = None; name = None; url = "" } : http_endpoint_configuration)
+         http_endpoint_configuration_of_yojson "EndpointConfiguration" _list path;
    }
     : http_endpoint_destination_configuration)
 
@@ -2503,14 +2622,21 @@ let extended_s3_destination_description_of_yojson tree path =
          (value_for_key cloud_watch_logging_options_of_yojson "CloudWatchLoggingOptions")
          _list path;
      encryption_configuration =
-       value_for_key encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({ kms_encryption_config = None; no_encryption_config = None }
+             : encryption_configuration)
+         encryption_configuration_of_yojson "EncryptionConfiguration" _list path;
      compression_format = value_for_key compression_format_of_yojson "CompressionFormat" _list path;
-     buffering_hints = value_for_key buffering_hints_of_yojson "BufferingHints" _list path;
+     buffering_hints =
+       value_for_key_or
+         ~default:({ interval_in_seconds = None; size_in_m_bs = None } : buffering_hints)
+         buffering_hints_of_yojson "BufferingHints" _list path;
      error_output_prefix =
        option_of_yojson (value_for_key error_output_prefix_of_yojson "ErrorOutputPrefix") _list path;
      prefix = option_of_yojson (value_for_key prefix_of_yojson "Prefix") _list path;
-     bucket_ar_n = value_for_key bucket_ar_n_of_yojson "BucketARN" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     bucket_ar_n = value_for_key_or ~default:"" bucket_ar_n_of_yojson "BucketARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : extended_s3_destination_description)
 
@@ -2748,7 +2874,8 @@ let destination_description_of_yojson tree path =
        option_of_yojson
          (value_for_key s3_destination_description_of_yojson "S3DestinationDescription")
          _list path;
-     destination_id = value_for_key destination_id_of_yojson "DestinationId" _list path;
+     destination_id =
+       value_for_key_or ~default:"" destination_id_of_yojson "DestinationId" _list path;
    }
     : destination_description)
 
@@ -2758,14 +2885,17 @@ let destination_description_list_of_yojson tree path =
 let delivery_stream_description_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     has_more_destinations = value_for_key boolean_object_of_yojson "HasMoreDestinations" _list path;
-     destinations = value_for_key destination_description_list_of_yojson "Destinations" _list path;
+     has_more_destinations =
+       value_for_key_or ~default:false boolean_object_of_yojson "HasMoreDestinations" _list path;
+     destinations =
+       value_for_key_or ~default:[] destination_description_list_of_yojson "Destinations" _list path;
      source = option_of_yojson (value_for_key source_description_of_yojson "Source") _list path;
      last_update_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "LastUpdateTimestamp") _list path;
      create_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "CreateTimestamp") _list path;
-     version_id = value_for_key delivery_stream_version_id_of_yojson "VersionId" _list path;
+     version_id =
+       value_for_key_or ~default:"" delivery_stream_version_id_of_yojson "VersionId" _list path;
      delivery_stream_type =
        value_for_key delivery_stream_type_of_yojson "DeliveryStreamType" _list path;
      delivery_stream_encryption_configuration =
@@ -2780,9 +2910,9 @@ let delivery_stream_description_of_yojson tree path =
      delivery_stream_status =
        value_for_key delivery_stream_status_of_yojson "DeliveryStreamStatus" _list path;
      delivery_stream_ar_n =
-       value_for_key delivery_stream_ar_n_of_yojson "DeliveryStreamARN" _list path;
+       value_for_key_or ~default:"" delivery_stream_ar_n_of_yojson "DeliveryStreamARN" _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : delivery_stream_description)
 
@@ -2808,7 +2938,7 @@ let describe_delivery_stream_input_of_yojson tree path =
          (value_for_key describe_delivery_stream_input_limit_of_yojson "Limit")
          _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : describe_delivery_stream_input)
 
@@ -2822,7 +2952,7 @@ let delete_delivery_stream_input_of_yojson tree path =
      allow_force_delete =
        option_of_yojson (value_for_key boolean_object_of_yojson "AllowForceDelete") _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : delete_delivery_stream_input)
 
@@ -2840,7 +2970,8 @@ let direct_put_source_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      throughput_hint_in_m_bs =
-       value_for_key throughput_hint_in_m_bs_of_yojson "ThroughputHintInMBs" _list path;
+       value_for_key_or ~default:0 throughput_hint_in_m_bs_of_yojson "ThroughputHintInMBs" _list
+         path;
    }
     : direct_put_source_configuration)
 
@@ -2886,8 +3017,8 @@ let extended_s3_destination_configuration_of_yojson tree path =
      error_output_prefix =
        option_of_yojson (value_for_key error_output_prefix_of_yojson "ErrorOutputPrefix") _list path;
      prefix = option_of_yojson (value_for_key prefix_of_yojson "Prefix") _list path;
-     bucket_ar_n = value_for_key bucket_ar_n_of_yojson "BucketARN" _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     bucket_ar_n = value_for_key_or ~default:"" bucket_ar_n_of_yojson "BucketARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : extended_s3_destination_configuration)
 
@@ -2907,7 +3038,20 @@ let elasticsearch_destination_configuration_of_yojson tree path =
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson
          (value_for_key elasticsearch_s3_backup_mode_of_yojson "S3BackupMode")
@@ -2926,14 +3070,15 @@ let elasticsearch_destination_configuration_of_yojson tree path =
          _list path;
      type_name =
        option_of_yojson (value_for_key elasticsearch_type_name_of_yojson "TypeName") _list path;
-     index_name = value_for_key elasticsearch_index_name_of_yojson "IndexName" _list path;
+     index_name =
+       value_for_key_or ~default:"" elasticsearch_index_name_of_yojson "IndexName" _list path;
      cluster_endpoint =
        option_of_yojson
          (value_for_key elasticsearch_cluster_endpoint_of_yojson "ClusterEndpoint")
          _list path;
      domain_ar_n =
        option_of_yojson (value_for_key elasticsearch_domain_ar_n_of_yojson "DomainARN") _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : elasticsearch_destination_configuration)
 
@@ -2953,7 +3098,20 @@ let amazonopensearchservice_destination_configuration_of_yojson tree path =
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson
          (value_for_key amazonopensearchservice_s3_backup_mode_of_yojson "S3BackupMode")
@@ -2975,7 +3133,9 @@ let amazonopensearchservice_destination_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key amazonopensearchservice_type_name_of_yojson "TypeName")
          _list path;
-     index_name = value_for_key amazonopensearchservice_index_name_of_yojson "IndexName" _list path;
+     index_name =
+       value_for_key_or ~default:"" amazonopensearchservice_index_name_of_yojson "IndexName" _list
+         path;
      cluster_endpoint =
        option_of_yojson
          (value_for_key amazonopensearchservice_cluster_endpoint_of_yojson "ClusterEndpoint")
@@ -2984,7 +3144,7 @@ let amazonopensearchservice_destination_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key amazonopensearchservice_domain_ar_n_of_yojson "DomainARN")
          _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : amazonopensearchservice_destination_configuration)
 
@@ -3002,7 +3162,20 @@ let amazon_open_search_serverless_destination_configuration_of_yojson tree path 
          (value_for_key processing_configuration_of_yojson "ProcessingConfiguration")
          _list path;
      s3_configuration =
-       value_for_key s3_destination_configuration_of_yojson "S3Configuration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              cloud_watch_logging_options = None;
+              encryption_configuration = None;
+              compression_format = None;
+              buffering_hints = None;
+              error_output_prefix = None;
+              prefix = None;
+              bucket_ar_n = "";
+              role_ar_n = "";
+            }
+             : s3_destination_configuration)
+         s3_destination_configuration_of_yojson "S3Configuration" _list path;
      s3_backup_mode =
        option_of_yojson
          (value_for_key amazon_open_search_serverless_s3_backup_mode_of_yojson "S3BackupMode")
@@ -3016,13 +3189,14 @@ let amazon_open_search_serverless_destination_configuration_of_yojson tree path 
          (value_for_key amazon_open_search_serverless_buffering_hints_of_yojson "BufferingHints")
          _list path;
      index_name =
-       value_for_key amazon_open_search_serverless_index_name_of_yojson "IndexName" _list path;
+       value_for_key_or ~default:"" amazon_open_search_serverless_index_name_of_yojson "IndexName"
+         _list path;
      collection_endpoint =
        option_of_yojson
          (value_for_key amazon_open_search_serverless_collection_endpoint_of_yojson
             "CollectionEndpoint")
          _list path;
-     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
    }
     : amazon_open_search_serverless_destination_configuration)
 
@@ -3033,23 +3207,39 @@ let database_source_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      database_source_vpc_configuration =
-       value_for_key database_source_vpc_configuration_of_yojson "DatabaseSourceVPCConfiguration"
-         _list path;
+       value_for_key_or
+         ~default:({ vpc_endpoint_service_name = "" } : database_source_vpc_configuration)
+         database_source_vpc_configuration_of_yojson "DatabaseSourceVPCConfiguration" _list path;
      database_source_authentication_configuration =
-       value_for_key database_source_authentication_configuration_of_yojson
+       value_for_key_or
+         ~default:
+           ({
+              secrets_manager_configuration =
+                ({ enabled = false; role_ar_n = None; secret_ar_n = None }
+                  : secrets_manager_configuration);
+            }
+             : database_source_authentication_configuration)
+         database_source_authentication_configuration_of_yojson
          "DatabaseSourceAuthenticationConfiguration" _list path;
      snapshot_watermark_table =
-       value_for_key database_table_name_of_yojson "SnapshotWatermarkTable" _list path;
+       value_for_key_or ~default:"" database_table_name_of_yojson "SnapshotWatermarkTable" _list
+         path;
      surrogate_keys =
        option_of_yojson
          (value_for_key database_surrogate_key_list_of_yojson "SurrogateKeys")
          _list path;
      columns = option_of_yojson (value_for_key database_column_list_of_yojson "Columns") _list path;
-     tables = value_for_key database_table_list_of_yojson "Tables" _list path;
-     databases = value_for_key database_list_of_yojson "Databases" _list path;
+     tables =
+       value_for_key_or
+         ~default:({ exclude = None; include_ = None } : database_table_list)
+         database_table_list_of_yojson "Tables" _list path;
+     databases =
+       value_for_key_or
+         ~default:({ exclude = None; include_ = None } : database_list)
+         database_list_of_yojson "Databases" _list path;
      ssl_mode = option_of_yojson (value_for_key ssl_mode_of_yojson "SSLMode") _list path;
-     port = value_for_key database_port_of_yojson "Port" _list path;
-     endpoint = value_for_key database_endpoint_of_yojson "Endpoint" _list path;
+     port = value_for_key_or ~default:0 database_port_of_yojson "Port" _list path;
+     endpoint = value_for_key_or ~default:"" database_endpoint_of_yojson "Endpoint" _list path;
      type_ = value_for_key database_type_of_yojson "Type" _list path;
    }
     : database_source_configuration)
@@ -3136,6 +3326,6 @@ let create_delivery_stream_input_of_yojson tree path =
          (value_for_key delivery_stream_type_of_yojson "DeliveryStreamType")
          _list path;
      delivery_stream_name =
-       value_for_key delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
+       value_for_key_or ~default:"" delivery_stream_name_of_yojson "DeliveryStreamName" _list path;
    }
     : create_delivery_stream_input)

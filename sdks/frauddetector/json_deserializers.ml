@@ -13,8 +13,8 @@ let tag_key_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "value" _list path;
-     key = value_for_key tag_key_of_yojson "key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "key" _list path;
    }
     : tag)
 
@@ -84,7 +84,8 @@ let training_data_schema_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      label_schema = option_of_yojson (value_for_key label_schema_of_yojson "labelSchema") _list path;
-     model_variables = value_for_key list_of_strings_of_yojson "modelVariables" _list path;
+     model_variables =
+       value_for_key_or ~default:[] list_of_strings_of_yojson "modelVariables" _list path;
    }
     : training_data_schema)
 
@@ -93,16 +94,18 @@ let iam_role_arn_of_yojson = string_of_yojson
 let external_events_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     data_access_role_arn = value_for_key iam_role_arn_of_yojson "dataAccessRoleArn" _list path;
-     data_location = value_for_key s3_bucket_location_of_yojson "dataLocation" _list path;
+     data_access_role_arn =
+       value_for_key_or ~default:"" iam_role_arn_of_yojson "dataAccessRoleArn" _list path;
+     data_location =
+       value_for_key_or ~default:"" s3_bucket_location_of_yojson "dataLocation" _list path;
    }
     : external_events_detail)
 
 let ingested_events_time_window_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_time = value_for_key time_of_yojson "endTime" _list path;
-     start_time = value_for_key time_of_yojson "startTime" _list path;
+     end_time = value_for_key_or ~default:"" time_of_yojson "endTime" _list path;
+     start_time = value_for_key_or ~default:"" time_of_yojson "startTime" _list path;
    }
     : ingested_events_time_window)
 
@@ -110,7 +113,9 @@ let ingested_events_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      ingested_events_time_window =
-       value_for_key ingested_events_time_window_of_yojson "ingestedEventsTimeWindow" _list path;
+       value_for_key_or
+         ~default:({ end_time = ""; start_time = "" } : ingested_events_time_window)
+         ingested_events_time_window_of_yojson "ingestedEventsTimeWindow" _list path;
    }
     : ingested_events_detail)
 
@@ -183,9 +188,10 @@ let training_metrics_of_yojson tree path =
 let log_odds_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     variable_importance = value_for_key float__of_yojson "variableImportance" _list path;
-     variable_type = value_for_key string__of_yojson "variableType" _list path;
-     variable_name = value_for_key string__of_yojson "variableName" _list path;
+     variable_importance =
+       value_for_key_or ~default:0. float__of_yojson "variableImportance" _list path;
+     variable_type = value_for_key_or ~default:"" string__of_yojson "variableType" _list path;
+     variable_name = value_for_key_or ~default:"" string__of_yojson "variableName" _list path;
    }
     : log_odds_metric)
 
@@ -236,8 +242,8 @@ let ofi_metric_data_points_list_of_yojson tree path =
 let uncertainty_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     upper_bound_value = value_for_key float__of_yojson "upperBoundValue" _list path;
-     lower_bound_value = value_for_key float__of_yojson "lowerBoundValue" _list path;
+     upper_bound_value = value_for_key_or ~default:0. float__of_yojson "upperBoundValue" _list path;
+     lower_bound_value = value_for_key_or ~default:0. float__of_yojson "lowerBoundValue" _list path;
    }
     : uncertainty_range)
 
@@ -345,8 +351,9 @@ let aggregated_log_odds_metric_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      aggregated_variables_importance =
-       value_for_key float__of_yojson "aggregatedVariablesImportance" _list path;
-     variable_names = value_for_key list_of_strings_of_yojson "variableNames" _list path;
+       value_for_key_or ~default:0. float__of_yojson "aggregatedVariablesImportance" _list path;
+     variable_names =
+       value_for_key_or ~default:[] list_of_strings_of_yojson "variableNames" _list path;
    }
     : aggregated_log_odds_metric)
 
@@ -462,8 +469,9 @@ let entity_restricted_string_of_yojson = string_of_yojson
 let entity_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entity_id = value_for_key entity_restricted_string_of_yojson "entityId" _list path;
-     entity_type = value_for_key string__of_yojson "entityType" _list path;
+     entity_id =
+       value_for_key_or ~default:"" entity_restricted_string_of_yojson "entityId" _list path;
+     entity_type = value_for_key_or ~default:"" string__of_yojson "entityType" _list path;
    }
     : entity)
 
@@ -518,7 +526,10 @@ let boolean__of_yojson = bool_of_yojson
 
 let event_orchestration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ event_bridge_enabled = value_for_key boolean__of_yojson "eventBridgeEnabled" _list path }
+  ({
+     event_bridge_enabled =
+       value_for_key_or ~default:false boolean__of_yojson "eventBridgeEnabled" _list path;
+   }
     : event_orchestration)
 
 let event_type_of_yojson tree path =
@@ -628,7 +639,8 @@ let variable_entry_list_of_yojson tree path = list_of_yojson variable_entry_of_y
 
 let validation_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path } : validation_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
+    : validation_exception)
 
 let use_event_variables_of_yojson = bool_of_yojson
 
@@ -642,37 +654,42 @@ let update_variable_request_of_yojson tree path =
      variable_type = option_of_yojson (value_for_key string__of_yojson "variableType") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "description") _list path;
      default_value = option_of_yojson (value_for_key string__of_yojson "defaultValue") _list path;
-     name = value_for_key string__of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
    }
     : update_variable_request)
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path } : throttling_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
+    : throttling_exception)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path }
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
     : resource_not_found_exception)
 
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path } : internal_server_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
+    : internal_server_exception)
 
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path } : conflict_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
+    : conflict_exception)
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key string__of_yojson "message" _list path } : access_denied_exception)
+  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
+    : access_denied_exception)
 
 let rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rule_version = value_for_key whole_number_version_string_of_yojson "ruleVersion" _list path;
-     rule_id = value_for_key identifier_of_yojson "ruleId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+     rule_version =
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "ruleVersion" _list path;
+     rule_id = value_for_key_or ~default:"" identifier_of_yojson "ruleId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : rule)
 
@@ -693,11 +710,15 @@ let update_rule_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     outcomes = value_for_key non_empty_list_of_strings_of_yojson "outcomes" _list path;
+     outcomes =
+       value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "outcomes" _list path;
      language = value_for_key language_of_yojson "language" _list path;
-     expression = value_for_key rule_expression_of_yojson "expression" _list path;
+     expression = value_for_key_or ~default:"" rule_expression_of_yojson "expression" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     rule = value_for_key rule_of_yojson "rule" _list path;
+     rule =
+       value_for_key_or
+         ~default:({ rule_version = ""; rule_id = ""; detector_id = "" } : rule)
+         rule_of_yojson "rule" _list path;
    }
     : update_rule_version_request)
 
@@ -708,8 +729,11 @@ let update_rule_metadata_result_of_yojson tree path =
 let update_rule_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     description = value_for_key description_of_yojson "description" _list path;
-     rule = value_for_key rule_of_yojson "rule" _list path;
+     description = value_for_key_or ~default:"" description_of_yojson "description" _list path;
+     rule =
+       value_for_key_or
+         ~default:({ rule_version = ""; rule_id = ""; detector_id = "" } : rule)
+         rule_of_yojson "rule" _list path;
    }
     : update_rule_metadata_request)
 
@@ -732,9 +756,9 @@ let update_model_version_status_request_of_yojson tree path =
   ({
      status = value_for_key model_version_status_of_yojson "status" _list path;
      model_version_number =
-       value_for_key float_version_string_of_yojson "modelVersionNumber" _list path;
+       value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_version_status_request)
 
@@ -764,9 +788,10 @@ let update_model_version_request_of_yojson tree path =
          (value_for_key external_events_detail_of_yojson "externalEventsDetail")
          _list path;
      major_version_number =
-       value_for_key whole_number_version_string_of_yojson "majorVersionNumber" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "majorVersionNumber" _list
+         path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_version_request)
 
@@ -779,7 +804,7 @@ let update_model_request_of_yojson tree path =
   ({
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : update_model_request)
 
@@ -809,7 +834,7 @@ let update_list_request_of_yojson tree path =
        option_of_yojson (value_for_key list_update_mode_of_yojson "updateMode") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      elements = option_of_yojson (value_for_key elements_list_of_yojson "elements") _list path;
-     name = value_for_key no_dash_identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" no_dash_identifier_of_yojson "name" _list path;
    }
     : update_list_request)
 
@@ -820,10 +845,11 @@ let update_event_label_result_of_yojson tree path =
 let update_event_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     label_timestamp = value_for_key utc_timestamp_is_o8601_of_yojson "labelTimestamp" _list path;
-     assigned_label = value_for_key identifier_of_yojson "assignedLabel" _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     event_id = value_for_key identifier_of_yojson "eventId" _list path;
+     label_timestamp =
+       value_for_key_or ~default:"" utc_timestamp_is_o8601_of_yojson "labelTimestamp" _list path;
+     assigned_label = value_for_key_or ~default:"" identifier_of_yojson "assignedLabel" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" identifier_of_yojson "eventId" _list path;
    }
     : update_event_label_request)
 
@@ -847,8 +873,9 @@ let update_detector_version_status_request_of_yojson tree path =
   ({
      status = value_for_key detector_version_status_of_yojson "status" _list path;
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : update_detector_version_status_request)
 
@@ -863,9 +890,9 @@ let model_version_of_yojson tree path =
   ({
      arn = option_of_yojson (value_for_key fraud_detector_arn_of_yojson "arn") _list path;
      model_version_number =
-       value_for_key float_version_string_of_yojson "modelVersionNumber" _list path;
+       value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : model_version)
 
@@ -888,12 +915,13 @@ let update_detector_version_request_of_yojson tree path =
      model_versions =
        option_of_yojson (value_for_key list_of_model_versions_of_yojson "modelVersions") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     rules = value_for_key rule_list_of_yojson "rules" _list path;
+     rules = value_for_key_or ~default:[] rule_list_of_yojson "rules" _list path;
      external_model_endpoints =
-       value_for_key list_of_strings_of_yojson "externalModelEndpoints" _list path;
+       value_for_key_or ~default:[] list_of_strings_of_yojson "externalModelEndpoints" _list path;
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : update_detector_version_request)
 
@@ -904,10 +932,11 @@ let update_detector_version_metadata_result_of_yojson tree path =
 let update_detector_version_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     description = value_for_key description_of_yojson "description" _list path;
+     description = value_for_key_or ~default:"" description_of_yojson "description" _list path;
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : update_detector_version_metadata_request)
 
@@ -918,8 +947,9 @@ let untag_resource_result_of_yojson tree path =
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
-     resource_ar_n = value_for_key fraud_detector_arn_of_yojson "resourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" fraud_detector_arn_of_yojson "resourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -932,8 +962,9 @@ let tag_resource_result_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "tags" _list path;
-     resource_ar_n = value_for_key fraud_detector_arn_of_yojson "resourceARN" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" fraud_detector_arn_of_yojson "resourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -947,15 +978,17 @@ let event_variable_map_of_yojson tree path =
 let send_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entities = value_for_key list_of_entities_of_yojson "entities" _list path;
+     entities = value_for_key_or ~default:[] list_of_entities_of_yojson "entities" _list path;
      label_timestamp =
        option_of_yojson (value_for_key utc_timestamp_is_o8601_of_yojson "labelTimestamp") _list path;
      assigned_label =
        option_of_yojson (value_for_key identifier_of_yojson "assignedLabel") _list path;
-     event_variables = value_for_key event_variable_map_of_yojson "eventVariables" _list path;
-     event_timestamp = value_for_key utc_timestamp_is_o8601_of_yojson "eventTimestamp" _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     event_id = value_for_key identifier_of_yojson "eventId" _list path;
+     event_variables =
+       value_for_key_or ~default:[] event_variable_map_of_yojson "eventVariables" _list path;
+     event_timestamp =
+       value_for_key_or ~default:"" utc_timestamp_is_o8601_of_yojson "eventTimestamp" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" identifier_of_yojson "eventId" _list path;
    }
     : send_event_request)
 
@@ -1006,7 +1039,7 @@ let put_outcome_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path;
    }
     : put_outcome_request)
 
@@ -1019,7 +1052,7 @@ let put_label_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path;
    }
     : put_label_request)
 
@@ -1033,7 +1066,8 @@ let put_kms_encryption_key_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_encryption_key_arn =
-       value_for_key kms_encryption_key_arn_of_yojson "kmsEncryptionKeyArn" _list path;
+       value_for_key_or ~default:"" kms_encryption_key_arn_of_yojson "kmsEncryptionKeyArn" _list
+         path;
    }
     : put_kms_encryption_key_request)
 
@@ -1069,7 +1103,7 @@ let model_input_configuration_of_yojson tree path =
          (value_for_key model_input_template_of_yojson "jsonInputTemplate")
          _list path;
      use_event_variables =
-       value_for_key use_event_variables_of_yojson "useEventVariables" _list path;
+       value_for_key_or ~default:false use_event_variables_of_yojson "useEventVariables" _list path;
      format = option_of_yojson (value_for_key model_input_data_format_of_yojson "format") _list path;
      event_type_name =
        option_of_yojson (value_for_key identifier_of_yojson "eventTypeName") _list path;
@@ -1125,12 +1159,23 @@ let put_external_model_request_of_yojson tree path =
      output_configuration =
        value_for_key model_output_configuration_of_yojson "outputConfiguration" _list path;
      input_configuration =
-       value_for_key model_input_configuration_of_yojson "inputConfiguration" _list path;
+       value_for_key_or
+         ~default:
+           ({
+              csv_input_template = None;
+              json_input_template = None;
+              use_event_variables = false;
+              format = None;
+              event_type_name = None;
+            }
+             : model_input_configuration)
+         model_input_configuration_of_yojson "inputConfiguration" _list path;
      invoke_model_endpoint_role_arn =
-       value_for_key string__of_yojson "invokeModelEndpointRoleArn" _list path;
+       value_for_key_or ~default:"" string__of_yojson "invokeModelEndpointRoleArn" _list path;
      model_source = value_for_key model_source_of_yojson "modelSource" _list path;
      model_endpoint =
-       value_for_key sage_maker_endpoint_identifier_of_yojson "modelEndpoint" _list path;
+       value_for_key_or ~default:"" sage_maker_endpoint_identifier_of_yojson "modelEndpoint" _list
+         path;
    }
     : put_external_model_request)
 
@@ -1148,11 +1193,13 @@ let put_event_type_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      event_ingestion =
        option_of_yojson (value_for_key event_ingestion_of_yojson "eventIngestion") _list path;
-     entity_types = value_for_key non_empty_list_of_strings_of_yojson "entityTypes" _list path;
+     entity_types =
+       value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "entityTypes" _list path;
      labels = option_of_yojson (value_for_key list_of_strings_of_yojson "labels") _list path;
-     event_variables = value_for_key non_empty_list_of_strings_of_yojson "eventVariables" _list path;
+     event_variables =
+       value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "eventVariables" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path;
    }
     : put_event_type_request)
 
@@ -1165,7 +1212,7 @@ let put_entity_type_request_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path;
    }
     : put_entity_type_request)
 
@@ -1177,17 +1224,17 @@ let put_detector_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : put_detector_request)
 
 let prediction_time_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_time = value_for_key time_of_yojson "endTime" _list path;
-     start_time = value_for_key time_of_yojson "startTime" _list path;
+     end_time = value_for_key_or ~default:"" time_of_yojson "endTime" _list path;
+     start_time = value_for_key_or ~default:"" time_of_yojson "startTime" _list path;
    }
     : prediction_time_range)
 
@@ -1289,7 +1336,8 @@ let list_tags_for_resource_request_of_yojson tree path =
      max_results =
        option_of_yojson (value_for_key tags_max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     resource_ar_n = value_for_key fraud_detector_arn_of_yojson "resourceARN" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" fraud_detector_arn_of_yojson "resourceARN" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -1477,7 +1525,7 @@ let get_rules_request_of_yojson tree path =
        option_of_yojson
          (value_for_key whole_number_version_string_of_yojson "ruleVersion")
          _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
      rule_id = option_of_yojson (value_for_key identifier_of_yojson "ruleId") _list path;
    }
     : get_rules_request)
@@ -1553,9 +1601,9 @@ let get_model_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      model_version_number =
-       value_for_key float_version_string_of_yojson "modelVersionNumber" _list path;
+       value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : get_model_version_request)
 
@@ -1568,7 +1616,7 @@ let allow_deny_list_of_yojson tree path =
      variable_type =
        option_of_yojson (value_for_key variable_type_of_yojson "variableType") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key no_dash_identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" no_dash_identifier_of_yojson "name" _list path;
    }
     : allow_deny_list)
 
@@ -1606,7 +1654,7 @@ let get_list_elements_request_of_yojson tree path =
      max_results =
        option_of_yojson (value_for_key lists_elements_max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     name = value_for_key no_dash_identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" no_dash_identifier_of_yojson "name" _list path;
    }
     : get_list_elements_request)
 
@@ -1730,8 +1778,8 @@ let get_event_result_of_yojson tree path =
 let get_event_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     event_type_name = value_for_key string__of_yojson "eventTypeName" _list path;
-     event_id = value_for_key string__of_yojson "eventId" _list path;
+     event_type_name = value_for_key_or ~default:"" string__of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" string__of_yojson "eventId" _list path;
    }
     : get_event_request)
 
@@ -1761,16 +1809,18 @@ let get_event_prediction_request_of_yojson tree path =
          (value_for_key external_model_endpoint_data_blob_map_of_yojson
             "externalModelEndpointDataBlobs")
          _list path;
-     event_variables = value_for_key event_variable_map_of_yojson "eventVariables" _list path;
-     event_timestamp = value_for_key utc_timestamp_is_o8601_of_yojson "eventTimestamp" _list path;
-     entities = value_for_key list_of_entities_of_yojson "entities" _list path;
-     event_type_name = value_for_key string__of_yojson "eventTypeName" _list path;
-     event_id = value_for_key string__of_yojson "eventId" _list path;
+     event_variables =
+       value_for_key_or ~default:[] event_variable_map_of_yojson "eventVariables" _list path;
+     event_timestamp =
+       value_for_key_or ~default:"" utc_timestamp_is_o8601_of_yojson "eventTimestamp" _list path;
+     entities = value_for_key_or ~default:[] list_of_entities_of_yojson "entities" _list path;
+     event_type_name = value_for_key_or ~default:"" string__of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" string__of_yojson "eventId" _list path;
      detector_version_id =
        option_of_yojson
          (value_for_key whole_number_version_string_of_yojson "detectorVersionId")
          _list path;
-     detector_id = value_for_key string__of_yojson "detectorId" _list path;
+     detector_id = value_for_key_or ~default:"" string__of_yojson "detectorId" _list path;
    }
     : get_event_prediction_request)
 
@@ -1834,12 +1884,14 @@ let get_event_prediction_metadata_result_of_yojson tree path =
 let get_event_prediction_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     prediction_timestamp = value_for_key time_of_yojson "predictionTimestamp" _list path;
+     prediction_timestamp =
+       value_for_key_or ~default:"" time_of_yojson "predictionTimestamp" _list path;
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     event_id = value_for_key identifier_of_yojson "eventId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" identifier_of_yojson "eventId" _list path;
    }
     : get_event_prediction_metadata_request)
 
@@ -1928,8 +1980,9 @@ let get_detector_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : get_detector_version_request)
 
@@ -1958,7 +2011,9 @@ let get_delete_events_by_event_type_status_result_of_yojson tree path =
 
 let get_delete_events_by_event_type_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path }
+  ({
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+   }
     : get_delete_events_by_event_type_status_request)
 
 let batch_prediction_of_yojson tree path =
@@ -2128,7 +2183,7 @@ let describe_detector_request_of_yojson tree path =
          (value_for_key detector_version_max_results_of_yojson "maxResults")
          _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : describe_detector_request)
 
@@ -2138,7 +2193,8 @@ let delete_variable_result_of_yojson tree path =
 
 let delete_variable_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key string__of_yojson "name" _list path } : delete_variable_request)
+  ({ name = value_for_key_or ~default:"" string__of_yojson "name" _list path }
+    : delete_variable_request)
 
 let delete_rule_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2146,7 +2202,13 @@ let delete_rule_result_of_yojson tree path =
 
 let delete_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rule = value_for_key rule_of_yojson "rule" _list path } : delete_rule_request)
+  ({
+     rule =
+       value_for_key_or
+         ~default:({ rule_version = ""; rule_id = ""; detector_id = "" } : rule)
+         rule_of_yojson "rule" _list path;
+   }
+    : delete_rule_request)
 
 let delete_outcome_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2154,7 +2216,8 @@ let delete_outcome_result_of_yojson tree path =
 
 let delete_outcome_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key identifier_of_yojson "name" _list path } : delete_outcome_request)
+  ({ name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path }
+    : delete_outcome_request)
 
 let delete_model_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2164,9 +2227,9 @@ let delete_model_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      model_version_number =
-       value_for_key float_version_string_of_yojson "modelVersionNumber" _list path;
+       value_for_key_or ~default:"" float_version_string_of_yojson "modelVersionNumber" _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : delete_model_version_request)
 
@@ -2178,7 +2241,7 @@ let delete_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : delete_model_request)
 
@@ -2188,7 +2251,8 @@ let delete_list_result_of_yojson tree path =
 
 let delete_list_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key no_dash_identifier_of_yojson "name" _list path } : delete_list_request)
+  ({ name = value_for_key_or ~default:"" no_dash_identifier_of_yojson "name" _list path }
+    : delete_list_request)
 
 let delete_label_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2196,7 +2260,8 @@ let delete_label_result_of_yojson tree path =
 
 let delete_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key identifier_of_yojson "name" _list path } : delete_label_request)
+  ({ name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path }
+    : delete_label_request)
 
 let delete_external_model_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2206,7 +2271,8 @@ let delete_external_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      model_endpoint =
-       value_for_key sage_maker_endpoint_identifier_of_yojson "modelEndpoint" _list path;
+       value_for_key_or ~default:"" sage_maker_endpoint_identifier_of_yojson "modelEndpoint" _list
+         path;
    }
     : delete_external_model_request)
 
@@ -2222,7 +2288,9 @@ let delete_events_by_event_type_result_of_yojson tree path =
 
 let delete_events_by_event_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path }
+  ({
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+   }
     : delete_events_by_event_type_request)
 
 let delete_event_type_result_of_yojson tree path =
@@ -2231,7 +2299,8 @@ let delete_event_type_result_of_yojson tree path =
 
 let delete_event_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key identifier_of_yojson "name" _list path } : delete_event_type_request)
+  ({ name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path }
+    : delete_event_type_request)
 
 let delete_event_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2246,8 +2315,8 @@ let delete_event_request_of_yojson tree path =
        option_of_yojson
          (value_for_key delete_audit_history_of_yojson "deleteAuditHistory")
          _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     event_id = value_for_key identifier_of_yojson "eventId" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     event_id = value_for_key_or ~default:"" identifier_of_yojson "eventId" _list path;
    }
     : delete_event_request)
 
@@ -2257,7 +2326,8 @@ let delete_entity_type_result_of_yojson tree path =
 
 let delete_entity_type_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key identifier_of_yojson "name" _list path } : delete_entity_type_request)
+  ({ name = value_for_key_or ~default:"" identifier_of_yojson "name" _list path }
+    : delete_entity_type_request)
 
 let delete_detector_version_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2267,8 +2337,9 @@ let delete_detector_version_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      detector_version_id =
-       value_for_key whole_number_version_string_of_yojson "detectorVersionId" _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+       value_for_key_or ~default:"" whole_number_version_string_of_yojson "detectorVersionId" _list
+         path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : delete_detector_version_request)
 
@@ -2278,7 +2349,7 @@ let delete_detector_result_of_yojson tree path =
 
 let delete_detector_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ detector_id = value_for_key identifier_of_yojson "detectorId" _list path }
+  ({ detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path }
     : delete_detector_request)
 
 let delete_batch_prediction_job_result_of_yojson tree path =
@@ -2287,7 +2358,7 @@ let delete_batch_prediction_job_result_of_yojson tree path =
 
 let delete_batch_prediction_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key identifier_of_yojson "jobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path }
     : delete_batch_prediction_job_request)
 
 let delete_batch_import_job_result_of_yojson tree path =
@@ -2296,7 +2367,7 @@ let delete_batch_import_job_result_of_yojson tree path =
 
 let delete_batch_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key identifier_of_yojson "jobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path }
     : delete_batch_import_job_request)
 
 let create_variable_result_of_yojson tree path =
@@ -2309,10 +2380,10 @@ let create_variable_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      variable_type = option_of_yojson (value_for_key string__of_yojson "variableType") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "description") _list path;
-     default_value = value_for_key string__of_yojson "defaultValue" _list path;
+     default_value = value_for_key_or ~default:"" string__of_yojson "defaultValue" _list path;
      data_source = value_for_key data_source_of_yojson "dataSource" _list path;
      data_type = value_for_key data_type_of_yojson "dataType" _list path;
-     name = value_for_key string__of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
    }
     : create_variable_request)
 
@@ -2325,12 +2396,13 @@ let create_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     outcomes = value_for_key non_empty_list_of_strings_of_yojson "outcomes" _list path;
+     outcomes =
+       value_for_key_or ~default:[] non_empty_list_of_strings_of_yojson "outcomes" _list path;
      language = value_for_key language_of_yojson "language" _list path;
-     expression = value_for_key rule_expression_of_yojson "expression" _list path;
+     expression = value_for_key_or ~default:"" rule_expression_of_yojson "expression" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
-     rule_id = value_for_key identifier_of_yojson "ruleId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
+     rule_id = value_for_key_or ~default:"" identifier_of_yojson "ruleId" _list path;
    }
     : create_rule_request)
 
@@ -2360,11 +2432,13 @@ let create_model_version_request_of_yojson tree path =
          (value_for_key external_events_detail_of_yojson "externalEventsDetail")
          _list path;
      training_data_schema =
-       value_for_key training_data_schema_of_yojson "trainingDataSchema" _list path;
+       value_for_key_or
+         ~default:({ label_schema = None; model_variables = [] } : training_data_schema)
+         training_data_schema_of_yojson "trainingDataSchema" _list path;
      training_data_source =
        value_for_key training_data_source_enum_of_yojson "trainingDataSource" _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : create_model_version_request)
 
@@ -2376,10 +2450,10 @@ let create_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     event_type_name = value_for_key string__of_yojson "eventTypeName" _list path;
+     event_type_name = value_for_key_or ~default:"" string__of_yojson "eventTypeName" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      model_type = value_for_key model_type_enum_of_yojson "modelType" _list path;
-     model_id = value_for_key model_identifier_of_yojson "modelId" _list path;
+     model_id = value_for_key_or ~default:"" model_identifier_of_yojson "modelId" _list path;
    }
     : create_model_request)
 
@@ -2395,7 +2469,7 @@ let create_list_request_of_yojson tree path =
      variable_type =
        option_of_yojson (value_for_key variable_type_of_yojson "variableType") _list path;
      elements = option_of_yojson (value_for_key elements_list_of_yojson "elements") _list path;
-     name = value_for_key no_dash_identifier_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" no_dash_identifier_of_yojson "name" _list path;
    }
     : create_list_request)
 
@@ -2419,13 +2493,13 @@ let create_detector_version_request_of_yojson tree path =
        option_of_yojson (value_for_key rule_execution_mode_of_yojson "ruleExecutionMode") _list path;
      model_versions =
        option_of_yojson (value_for_key list_of_model_versions_of_yojson "modelVersions") _list path;
-     rules = value_for_key rule_list_of_yojson "rules" _list path;
+     rules = value_for_key_or ~default:[] rule_list_of_yojson "rules" _list path;
      external_model_endpoints =
        option_of_yojson
          (value_for_key list_of_strings_of_yojson "externalModelEndpoints")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     detector_id = value_for_key identifier_of_yojson "detectorId" _list path;
+     detector_id = value_for_key_or ~default:"" identifier_of_yojson "detectorId" _list path;
    }
     : create_detector_version_request)
 
@@ -2437,16 +2511,16 @@ let create_batch_prediction_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     iam_role_arn = value_for_key iam_role_arn_of_yojson "iamRoleArn" _list path;
+     iam_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "iamRoleArn" _list path;
      detector_version =
        option_of_yojson
          (value_for_key whole_number_version_string_of_yojson "detectorVersion")
          _list path;
-     detector_name = value_for_key identifier_of_yojson "detectorName" _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     output_path = value_for_key s3_bucket_location_of_yojson "outputPath" _list path;
-     input_path = value_for_key s3_bucket_location_of_yojson "inputPath" _list path;
-     job_id = value_for_key identifier_of_yojson "jobId" _list path;
+     detector_name = value_for_key_or ~default:"" identifier_of_yojson "detectorName" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     output_path = value_for_key_or ~default:"" s3_bucket_location_of_yojson "outputPath" _list path;
+     input_path = value_for_key_or ~default:"" s3_bucket_location_of_yojson "inputPath" _list path;
+     job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path;
    }
     : create_batch_prediction_job_request)
 
@@ -2458,11 +2532,11 @@ let create_batch_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     iam_role_arn = value_for_key iam_role_arn_of_yojson "iamRoleArn" _list path;
-     event_type_name = value_for_key identifier_of_yojson "eventTypeName" _list path;
-     output_path = value_for_key s3_bucket_location_of_yojson "outputPath" _list path;
-     input_path = value_for_key s3_bucket_location_of_yojson "inputPath" _list path;
-     job_id = value_for_key identifier_of_yojson "jobId" _list path;
+     iam_role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "iamRoleArn" _list path;
+     event_type_name = value_for_key_or ~default:"" identifier_of_yojson "eventTypeName" _list path;
+     output_path = value_for_key_or ~default:"" s3_bucket_location_of_yojson "outputPath" _list path;
+     input_path = value_for_key_or ~default:"" s3_bucket_location_of_yojson "inputPath" _list path;
+     job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path;
    }
     : create_batch_import_job_request)
 
@@ -2472,7 +2546,7 @@ let cancel_batch_prediction_job_result_of_yojson tree path =
 
 let cancel_batch_prediction_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key identifier_of_yojson "jobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path }
     : cancel_batch_prediction_job_request)
 
 let cancel_batch_import_job_result_of_yojson tree path =
@@ -2481,14 +2555,14 @@ let cancel_batch_import_job_result_of_yojson tree path =
 
 let cancel_batch_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key identifier_of_yojson "jobId" _list path }
+  ({ job_id = value_for_key_or ~default:"" identifier_of_yojson "jobId" _list path }
     : cancel_batch_import_job_request)
 
 let batch_get_variable_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
-     code = option_of_yojson (value_for_key integer2_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer2_of_yojson "code" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
    }
     : batch_get_variable_error)
@@ -2507,13 +2581,14 @@ let batch_get_variable_result_of_yojson tree path =
 
 let batch_get_variable_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ names = value_for_key name_list_of_yojson "names" _list path } : batch_get_variable_request)
+  ({ names = value_for_key_or ~default:[] name_list_of_yojson "names" _list path }
+    : batch_get_variable_request)
 
 let batch_create_variable_error_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
-     code = option_of_yojson (value_for_key integer2_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer2_of_yojson "code" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
    }
     : batch_create_variable_error)
@@ -2535,6 +2610,7 @@ let batch_create_variable_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     variable_entries = value_for_key variable_entry_list_of_yojson "variableEntries" _list path;
+     variable_entries =
+       value_for_key_or ~default:[] variable_entry_list_of_yojson "variableEntries" _list path;
    }
     : batch_create_variable_request)

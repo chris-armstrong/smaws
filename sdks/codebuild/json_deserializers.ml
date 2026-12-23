@@ -52,7 +52,7 @@ let webhook_filter_of_yojson tree path =
   ({
      exclude_matched_pattern =
        option_of_yojson (value_for_key wrapper_boolean_of_yojson "excludeMatchedPattern") _list path;
-     pattern = value_for_key string__of_yojson "pattern" _list path;
+     pattern = value_for_key_or ~default:"" string__of_yojson "pattern" _list path;
      type_ = value_for_key webhook_filter_type_of_yojson "type" _list path;
    }
     : webhook_filter)
@@ -77,7 +77,7 @@ let scope_configuration_of_yojson tree path =
   ({
      scope = value_for_key webhook_scope_type_of_yojson "scope" _list path;
      domain = option_of_yojson (value_for_key string__of_yojson "domain") _list path;
-     name = value_for_key string__of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
    }
     : scope_configuration)
 
@@ -195,7 +195,7 @@ let update_webhook_input_of_yojson tree path =
        option_of_yojson (value_for_key filter_groups_of_yojson "filterGroups") _list path;
      rotate_secret = option_of_yojson (value_for_key boolean__of_yojson "rotateSecret") _list path;
      branch_filter = option_of_yojson (value_for_key string__of_yojson "branchFilter") _list path;
-     project_name = value_for_key project_name_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" project_name_of_yojson "projectName" _list path;
    }
     : update_webhook_input)
 
@@ -322,7 +322,7 @@ let update_report_group_input_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      export_config =
        option_of_yojson (value_for_key report_export_config_of_yojson "exportConfig") _list path;
-     arn = value_for_key non_empty_string_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path;
    }
     : update_report_group_input)
 
@@ -357,7 +357,7 @@ let update_project_visibility_input_of_yojson tree path =
        option_of_yojson (value_for_key non_empty_string_of_yojson "resourceAccessRole") _list path;
      project_visibility =
        value_for_key project_visibility_type_of_yojson "projectVisibility" _list path;
-     project_arn = value_for_key non_empty_string_of_yojson "projectArn" _list path;
+     project_arn = value_for_key_or ~default:"" non_empty_string_of_yojson "projectArn" _list path;
    }
     : update_project_visibility_input)
 
@@ -383,7 +383,10 @@ let git_clone_depth_of_yojson = int_of_yojson
 
 let git_submodules_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fetch_submodules = value_for_key wrapper_boolean_of_yojson "fetchSubmodules" _list path }
+  ({
+     fetch_submodules =
+       value_for_key_or ~default:false wrapper_boolean_of_yojson "fetchSubmodules" _list path;
+   }
     : git_submodules_config)
 
 let source_auth_type_of_yojson (tree : t) path =
@@ -441,8 +444,9 @@ let project_sources_of_yojson tree path = list_of_yojson project_source_of_yojso
 let project_source_version_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     source_version = value_for_key string__of_yojson "sourceVersion" _list path;
-     source_identifier = value_for_key string__of_yojson "sourceIdentifier" _list path;
+     source_version = value_for_key_or ~default:"" string__of_yojson "sourceVersion" _list path;
+     source_identifier =
+       value_for_key_or ~default:"" string__of_yojson "sourceIdentifier" _list path;
    }
     : project_source_version)
 
@@ -624,8 +628,8 @@ let environment_variable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key environment_variable_type_of_yojson "type") _list path;
-     value = value_for_key string__of_yojson "value" _list path;
-     name = value_for_key non_empty_string_of_yojson "name" _list path;
+     value = value_for_key_or ~default:"" string__of_yojson "value" _list path;
+     name = value_for_key_or ~default:"" non_empty_string_of_yojson "name" _list path;
    }
     : environment_variable)
 
@@ -646,7 +650,7 @@ let registry_credential_of_yojson tree path =
   ({
      credential_provider =
        value_for_key credential_provider_type_of_yojson "credentialProvider" _list path;
-     credential = value_for_key non_empty_string_of_yojson "credential" _list path;
+     credential = value_for_key_or ~default:"" non_empty_string_of_yojson "credential" _list path;
    }
     : registry_credential)
 
@@ -715,7 +719,7 @@ let project_environment_of_yojson tree path =
          (value_for_key compute_configuration_of_yojson "computeConfiguration")
          _list path;
      compute_type = value_for_key compute_type_of_yojson "computeType" _list path;
-     image = value_for_key non_empty_string_of_yojson "image" _list path;
+     image = value_for_key_or ~default:"" non_empty_string_of_yojson "image" _list path;
      type_ = value_for_key environment_type_of_yojson "type" _list path;
    }
     : project_environment)
@@ -728,7 +732,8 @@ let project_badge_of_yojson tree path =
   ({
      badge_request_url =
        option_of_yojson (value_for_key string__of_yojson "badgeRequestUrl") _list path;
-     badge_enabled = option_of_yojson (value_for_key boolean__of_yojson "badgeEnabled") _list path;
+     badge_enabled =
+       Some (value_for_key_or ~default:false boolean__of_yojson "badgeEnabled" _list path);
    }
     : project_badge)
 
@@ -952,7 +957,7 @@ let update_project_input_of_yojson tree path =
      source = option_of_yojson (value_for_key project_source_of_yojson "source") _list path;
      description =
        option_of_yojson (value_for_key project_description_of_yojson "description") _list path;
-     name = value_for_key non_empty_string_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" non_empty_string_of_yojson "name" _list path;
    }
     : update_project_input)
 
@@ -1088,7 +1093,8 @@ let fleet_proxy_rule_entities_of_yojson tree path = list_of_yojson string__of_yo
 let fleet_proxy_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entities = value_for_key fleet_proxy_rule_entities_of_yojson "entities" _list path;
+     entities =
+       value_for_key_or ~default:[] fleet_proxy_rule_entities_of_yojson "entities" _list path;
      effect_ = value_for_key fleet_proxy_rule_effect_type_of_yojson "effect" _list path;
      type_ = value_for_key fleet_proxy_rule_type_of_yojson "type" _list path;
    }
@@ -1195,7 +1201,7 @@ let update_fleet_input_of_yojson tree path =
        option_of_yojson (value_for_key environment_type_of_yojson "environmentType") _list path;
      base_capacity =
        option_of_yojson (value_for_key fleet_capacity_of_yojson "baseCapacity") _list path;
-     arn = value_for_key non_empty_string_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path;
    }
     : update_fleet_input)
 
@@ -1211,9 +1217,10 @@ let test_report_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      duration_in_nano_seconds =
-       value_for_key wrapper_long_of_yojson "durationInNanoSeconds" _list path;
-     status_counts = value_for_key report_status_counts_of_yojson "statusCounts" _list path;
-     total = value_for_key wrapper_int_of_yojson "total" _list path;
+       value_for_key_or ~default:0L wrapper_long_of_yojson "durationInNanoSeconds" _list path;
+     status_counts =
+       value_for_key_or ~default:[] report_status_counts_of_yojson "statusCounts" _list path;
+     total = value_for_key_or ~default:0 wrapper_int_of_yojson "total" _list path;
    }
     : test_report_summary)
 
@@ -1377,7 +1384,8 @@ let stop_sandbox_output_of_yojson tree path =
 
 let stop_sandbox_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key non_empty_string_of_yojson "id" _list path } : stop_sandbox_input)
+  ({ id = value_for_key_or ~default:"" non_empty_string_of_yojson "id" _list path }
+    : stop_sandbox_input)
 
 let build_phase_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1491,7 +1499,8 @@ let build_of_yojson tree path =
        option_of_yojson (value_for_key network_interface_of_yojson "networkInterface") _list path;
      vpc_config = option_of_yojson (value_for_key vpc_config_of_yojson "vpcConfig") _list path;
      initiator = option_of_yojson (value_for_key string__of_yojson "initiator") _list path;
-     build_complete = option_of_yojson (value_for_key boolean__of_yojson "buildComplete") _list path;
+     build_complete =
+       Some (value_for_key_or ~default:false boolean__of_yojson "buildComplete" _list path);
      queued_timeout_in_minutes =
        option_of_yojson (value_for_key wrapper_int_of_yojson "queuedTimeoutInMinutes") _list path;
      timeout_in_minutes =
@@ -1540,7 +1549,8 @@ let stop_build_output_of_yojson tree path =
 
 let stop_build_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key non_empty_string_of_yojson "id" _list path } : stop_build_input)
+  ({ id = value_for_key_or ~default:"" non_empty_string_of_yojson "id" _list path }
+    : stop_build_input)
 
 let build_batch_phase_type_of_yojson (tree : t) path =
   ((match tree with
@@ -1609,7 +1619,8 @@ let build_group_of_yojson tree path =
        option_of_yojson (value_for_key build_summaries_of_yojson "priorBuildSummaryList") _list path;
      current_build_summary =
        option_of_yojson (value_for_key build_summary_of_yojson "currentBuildSummary") _list path;
-     ignore_failure = option_of_yojson (value_for_key boolean__of_yojson "ignoreFailure") _list path;
+     ignore_failure =
+       Some (value_for_key_or ~default:false boolean__of_yojson "ignoreFailure" _list path);
      depends_on = option_of_yojson (value_for_key identifiers_of_yojson "dependsOn") _list path;
      identifier = option_of_yojson (value_for_key string__of_yojson "identifier") _list path;
    }
@@ -1639,7 +1650,7 @@ let build_batch_of_yojson tree path =
        option_of_yojson (value_for_key non_empty_string_of_yojson "encryptionKey") _list path;
      vpc_config = option_of_yojson (value_for_key vpc_config_of_yojson "vpcConfig") _list path;
      initiator = option_of_yojson (value_for_key string__of_yojson "initiator") _list path;
-     complete = option_of_yojson (value_for_key boolean__of_yojson "complete") _list path;
+     complete = Some (value_for_key_or ~default:false boolean__of_yojson "complete" _list path);
      queued_timeout_in_minutes =
        option_of_yojson (value_for_key wrapper_int_of_yojson "queuedTimeoutInMinutes") _list path;
      build_timeout_in_minutes =
@@ -1688,7 +1699,8 @@ let stop_build_batch_output_of_yojson tree path =
 
 let stop_build_batch_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key non_empty_string_of_yojson "id" _list path } : stop_build_batch_input)
+  ({ id = value_for_key_or ~default:"" non_empty_string_of_yojson "id" _list path }
+    : stop_build_batch_input)
 
 let start_sandbox_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1723,7 +1735,7 @@ let start_sandbox_connection_output_of_yojson tree path =
 
 let start_sandbox_connection_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ sandbox_id = value_for_key non_empty_string_of_yojson "sandboxId" _list path }
+  ({ sandbox_id = value_for_key_or ~default:"" non_empty_string_of_yojson "sandboxId" _list path }
     : start_sandbox_connection_input)
 
 let account_suspended_exception_of_yojson tree path =
@@ -1780,8 +1792,9 @@ let start_command_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key command_type_of_yojson "type") _list path;
-     command = value_for_key sensitive_non_empty_string_of_yojson "command" _list path;
-     sandbox_id = value_for_key non_empty_string_of_yojson "sandboxId" _list path;
+     command =
+       value_for_key_or ~default:"" sensitive_non_empty_string_of_yojson "command" _list path;
+     sandbox_id = value_for_key_or ~default:"" non_empty_string_of_yojson "sandboxId" _list path;
    }
     : start_command_execution_input)
 
@@ -1887,7 +1900,7 @@ let start_build_input_of_yojson tree path =
        option_of_yojson
          (value_for_key project_sources_of_yojson "secondarySourcesOverride")
          _list path;
-     project_name = value_for_key non_empty_string_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" non_empty_string_of_yojson "projectName" _list path;
    }
     : start_build_input)
 
@@ -1987,7 +2000,7 @@ let start_build_batch_input_of_yojson tree path =
        option_of_yojson
          (value_for_key project_sources_of_yojson "secondarySourcesOverride")
          _list path;
-     project_name = value_for_key non_empty_string_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" non_empty_string_of_yojson "projectName" _list path;
    }
     : start_build_batch_input)
 
@@ -2233,8 +2246,8 @@ let put_resource_policy_output_of_yojson tree path =
 let put_resource_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_arn = value_for_key non_empty_string_of_yojson "resourceArn" _list path;
-     policy = value_for_key non_empty_string_of_yojson "policy" _list path;
+     resource_arn = value_for_key_or ~default:"" non_empty_string_of_yojson "resourceArn" _list path;
+     policy = value_for_key_or ~default:"" non_empty_string_of_yojson "policy" _list path;
    }
     : put_resource_policy_input)
 
@@ -2350,7 +2363,7 @@ let list_sandboxes_for_project_input_of_yojson tree path =
      next_token = option_of_yojson (value_for_key sensitive_string_of_yojson "nextToken") _list path;
      sort_order = option_of_yojson (value_for_key sort_order_type_of_yojson "sortOrder") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
-     project_name = value_for_key non_empty_string_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" non_empty_string_of_yojson "projectName" _list path;
    }
     : list_sandboxes_for_project_input)
 
@@ -2387,7 +2400,7 @@ let list_reports_for_report_group_input_of_yojson tree path =
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
      sort_order = option_of_yojson (value_for_key sort_order_type_of_yojson "sortOrder") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     report_group_arn = value_for_key string__of_yojson "reportGroupArn" _list path;
+     report_group_arn = value_for_key_or ~default:"" string__of_yojson "reportGroupArn" _list path;
    }
     : list_reports_for_report_group_input)
 
@@ -2540,7 +2553,7 @@ let list_command_executions_for_sandbox_input_of_yojson tree path =
      next_token = option_of_yojson (value_for_key sensitive_string_of_yojson "nextToken") _list path;
      sort_order = option_of_yojson (value_for_key sort_order_type_of_yojson "sortOrder") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
-     sandbox_id = value_for_key non_empty_string_of_yojson "sandboxId" _list path;
+     sandbox_id = value_for_key_or ~default:"" non_empty_string_of_yojson "sandboxId" _list path;
    }
     : list_command_executions_for_sandbox_input)
 
@@ -2575,7 +2588,7 @@ let list_builds_for_project_input_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
      sort_order = option_of_yojson (value_for_key sort_order_type_of_yojson "sortOrder") _list path;
-     project_name = value_for_key non_empty_string_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" non_empty_string_of_yojson "projectName" _list path;
    }
     : list_builds_for_project_input)
 
@@ -2630,7 +2643,9 @@ let invalidate_project_cache_output_of_yojson tree path =
 
 let invalidate_project_cache_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ project_name = value_for_key non_empty_string_of_yojson "projectName" _list path }
+  ({
+     project_name = value_for_key_or ~default:"" non_empty_string_of_yojson "projectName" _list path;
+   }
     : invalidate_project_cache_input)
 
 let import_source_credentials_output_of_yojson tree path =
@@ -2645,7 +2660,7 @@ let import_source_credentials_input_of_yojson tree path =
        option_of_yojson (value_for_key wrapper_boolean_of_yojson "shouldOverwrite") _list path;
      auth_type = value_for_key auth_type_of_yojson "authType" _list path;
      server_type = value_for_key server_type_of_yojson "serverType" _list path;
-     token = value_for_key sensitive_non_empty_string_of_yojson "token" _list path;
+     token = value_for_key_or ~default:"" sensitive_non_empty_string_of_yojson "token" _list path;
      username = option_of_yojson (value_for_key non_empty_string_of_yojson "username") _list path;
    }
     : import_source_credentials_input)
@@ -2657,7 +2672,9 @@ let get_resource_policy_output_of_yojson tree path =
 
 let get_resource_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key non_empty_string_of_yojson "resourceArn" _list path }
+  ({
+     resource_arn = value_for_key_or ~default:"" non_empty_string_of_yojson "resourceArn" _list path;
+   }
     : get_resource_policy_input)
 
 let get_report_group_trend_output_of_yojson tree path =
@@ -2676,7 +2693,8 @@ let get_report_group_trend_input_of_yojson tree path =
   ({
      trend_field = value_for_key report_group_trend_field_type_of_yojson "trendField" _list path;
      num_of_reports = option_of_yojson (value_for_key page_size_of_yojson "numOfReports") _list path;
-     report_group_arn = value_for_key non_empty_string_of_yojson "reportGroupArn" _list path;
+     report_group_arn =
+       value_for_key_or ~default:"" non_empty_string_of_yojson "reportGroupArn" _list path;
    }
     : get_report_group_trend_input)
 
@@ -2697,7 +2715,7 @@ let describe_test_cases_input_of_yojson tree path =
      filter = option_of_yojson (value_for_key test_case_filter_of_yojson "filter") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     report_arn = value_for_key string__of_yojson "reportArn" _list path;
+     report_arn = value_for_key_or ~default:"" string__of_yojson "reportArn" _list path;
    }
     : describe_test_cases_input)
 
@@ -2749,7 +2767,7 @@ let describe_code_coverages_input_of_yojson tree path =
      sort_order = option_of_yojson (value_for_key sort_order_type_of_yojson "sortOrder") _list path;
      max_results = option_of_yojson (value_for_key page_size_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "nextToken") _list path;
-     report_arn = value_for_key non_empty_string_of_yojson "reportArn" _list path;
+     report_arn = value_for_key_or ~default:"" non_empty_string_of_yojson "reportArn" _list path;
    }
     : describe_code_coverages_input)
 
@@ -2759,7 +2777,7 @@ let delete_webhook_output_of_yojson tree path =
 
 let delete_webhook_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ project_name = value_for_key project_name_of_yojson "projectName" _list path }
+  ({ project_name = value_for_key_or ~default:"" project_name_of_yojson "projectName" _list path }
     : delete_webhook_input)
 
 let delete_source_credentials_output_of_yojson tree path =
@@ -2769,7 +2787,7 @@ let delete_source_credentials_output_of_yojson tree path =
 
 let delete_source_credentials_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key non_empty_string_of_yojson "arn" _list path }
+  ({ arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path }
     : delete_source_credentials_input)
 
 let delete_resource_policy_output_of_yojson tree path =
@@ -2778,7 +2796,9 @@ let delete_resource_policy_output_of_yojson tree path =
 
 let delete_resource_policy_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key non_empty_string_of_yojson "resourceArn" _list path }
+  ({
+     resource_arn = value_for_key_or ~default:"" non_empty_string_of_yojson "resourceArn" _list path;
+   }
     : delete_resource_policy_input)
 
 let delete_report_output_of_yojson tree path =
@@ -2787,7 +2807,8 @@ let delete_report_output_of_yojson tree path =
 
 let delete_report_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key non_empty_string_of_yojson "arn" _list path } : delete_report_input)
+  ({ arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path }
+    : delete_report_input)
 
 let delete_report_group_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2797,7 +2818,7 @@ let delete_report_group_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      delete_reports = option_of_yojson (value_for_key boolean__of_yojson "deleteReports") _list path;
-     arn = value_for_key non_empty_string_of_yojson "arn" _list path;
+     arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path;
    }
     : delete_report_group_input)
 
@@ -2807,7 +2828,8 @@ let delete_project_output_of_yojson tree path =
 
 let delete_project_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key non_empty_string_of_yojson "name" _list path } : delete_project_input)
+  ({ name = value_for_key_or ~default:"" non_empty_string_of_yojson "name" _list path }
+    : delete_project_input)
 
 let delete_fleet_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2815,7 +2837,8 @@ let delete_fleet_output_of_yojson tree path =
 
 let delete_fleet_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key non_empty_string_of_yojson "arn" _list path } : delete_fleet_input)
+  ({ arn = value_for_key_or ~default:"" non_empty_string_of_yojson "arn" _list path }
+    : delete_fleet_input)
 
 let build_not_deleted_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2840,7 +2863,8 @@ let delete_build_batch_output_of_yojson tree path =
 
 let delete_build_batch_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key non_empty_string_of_yojson "id" _list path } : delete_build_batch_input)
+  ({ id = value_for_key_or ~default:"" non_empty_string_of_yojson "id" _list path }
+    : delete_build_batch_input)
 
 let create_webhook_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2865,7 +2889,7 @@ let create_webhook_input_of_yojson tree path =
      filter_groups =
        option_of_yojson (value_for_key filter_groups_of_yojson "filterGroups") _list path;
      branch_filter = option_of_yojson (value_for_key string__of_yojson "branchFilter") _list path;
-     project_name = value_for_key project_name_of_yojson "projectName" _list path;
+     project_name = value_for_key_or ~default:"" project_name_of_yojson "projectName" _list path;
    }
     : create_webhook_input)
 
@@ -2880,9 +2904,12 @@ let create_report_group_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     export_config = value_for_key report_export_config_of_yojson "exportConfig" _list path;
+     export_config =
+       value_for_key_or
+         ~default:({ s3_destination = None; export_config_type = None } : report_export_config)
+         report_export_config_of_yojson "exportConfig" _list path;
      type_ = value_for_key report_type_of_yojson "type" _list path;
-     name = value_for_key report_group_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" report_group_name_of_yojson "name" _list path;
    }
     : create_report_group_input)
 
@@ -2917,7 +2944,7 @@ let create_project_input_of_yojson tree path =
        option_of_yojson (value_for_key time_out_of_yojson "queuedTimeoutInMinutes") _list path;
      timeout_in_minutes =
        option_of_yojson (value_for_key build_time_out_of_yojson "timeoutInMinutes") _list path;
-     service_role = value_for_key non_empty_string_of_yojson "serviceRole" _list path;
+     service_role = value_for_key_or ~default:"" non_empty_string_of_yojson "serviceRole" _list path;
      environment = value_for_key project_environment_of_yojson "environment" _list path;
      cache = option_of_yojson (value_for_key project_cache_of_yojson "cache") _list path;
      secondary_artifacts =
@@ -2935,7 +2962,7 @@ let create_project_input_of_yojson tree path =
      source = value_for_key project_source_of_yojson "source" _list path;
      description =
        option_of_yojson (value_for_key project_description_of_yojson "description") _list path;
-     name = value_for_key project_name_of_yojson "name" _list path;
+     name = value_for_key_or ~default:"" project_name_of_yojson "name" _list path;
    }
     : create_project_input)
 
@@ -2970,8 +2997,8 @@ let create_fleet_input_of_yojson tree path =
          _list path;
      compute_type = value_for_key compute_type_of_yojson "computeType" _list path;
      environment_type = value_for_key environment_type_of_yojson "environmentType" _list path;
-     base_capacity = value_for_key fleet_capacity_of_yojson "baseCapacity" _list path;
-     name = value_for_key fleet_name_of_yojson "name" _list path;
+     base_capacity = value_for_key_or ~default:0 fleet_capacity_of_yojson "baseCapacity" _list path;
+     name = value_for_key_or ~default:"" fleet_name_of_yojson "name" _list path;
    }
     : create_fleet_input)
 
@@ -2988,7 +3015,8 @@ let batch_get_sandboxes_output_of_yojson tree path =
 
 let batch_get_sandboxes_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ids = value_for_key sandbox_ids_of_yojson "ids" _list path } : batch_get_sandboxes_input)
+  ({ ids = value_for_key_or ~default:[] sandbox_ids_of_yojson "ids" _list path }
+    : batch_get_sandboxes_input)
 
 let batch_get_reports_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3001,7 +3029,7 @@ let batch_get_reports_output_of_yojson tree path =
 
 let batch_get_reports_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ report_arns = value_for_key report_arns_of_yojson "reportArns" _list path }
+  ({ report_arns = value_for_key_or ~default:[] report_arns_of_yojson "reportArns" _list path }
     : batch_get_reports_input)
 
 let batch_get_report_groups_output_of_yojson tree path =
@@ -3018,7 +3046,10 @@ let batch_get_report_groups_output_of_yojson tree path =
 
 let batch_get_report_groups_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ report_group_arns = value_for_key report_group_arns_of_yojson "reportGroupArns" _list path }
+  ({
+     report_group_arns =
+       value_for_key_or ~default:[] report_group_arns_of_yojson "reportGroupArns" _list path;
+   }
     : batch_get_report_groups_input)
 
 let batch_get_projects_output_of_yojson tree path =
@@ -3032,7 +3063,8 @@ let batch_get_projects_output_of_yojson tree path =
 
 let batch_get_projects_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ names = value_for_key project_names_of_yojson "names" _list path } : batch_get_projects_input)
+  ({ names = value_for_key_or ~default:[] project_names_of_yojson "names" _list path }
+    : batch_get_projects_input)
 
 let batch_get_fleets_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3045,7 +3077,8 @@ let batch_get_fleets_output_of_yojson tree path =
 
 let batch_get_fleets_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ names = value_for_key fleet_names_of_yojson "names" _list path } : batch_get_fleets_input)
+  ({ names = value_for_key_or ~default:[] fleet_names_of_yojson "names" _list path }
+    : batch_get_fleets_input)
 
 let batch_get_command_executions_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3063,8 +3096,8 @@ let batch_get_command_executions_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      command_execution_ids =
-       value_for_key command_execution_ids_of_yojson "commandExecutionIds" _list path;
-     sandbox_id = value_for_key non_empty_string_of_yojson "sandboxId" _list path;
+       value_for_key_or ~default:[] command_execution_ids_of_yojson "commandExecutionIds" _list path;
+     sandbox_id = value_for_key_or ~default:"" non_empty_string_of_yojson "sandboxId" _list path;
    }
     : batch_get_command_executions_input)
 
@@ -3081,7 +3114,8 @@ let batch_get_builds_output_of_yojson tree path =
 
 let batch_get_builds_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ids = value_for_key build_ids_of_yojson "ids" _list path } : batch_get_builds_input)
+  ({ ids = value_for_key_or ~default:[] build_ids_of_yojson "ids" _list path }
+    : batch_get_builds_input)
 
 let build_batches_of_yojson tree path = list_of_yojson build_batch_of_yojson tree path
 
@@ -3097,7 +3131,7 @@ let batch_get_build_batches_output_of_yojson tree path =
 
 let batch_get_build_batches_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ids = value_for_key build_batch_ids_of_yojson "ids" _list path }
+  ({ ids = value_for_key_or ~default:[] build_batch_ids_of_yojson "ids" _list path }
     : batch_get_build_batches_input)
 
 let batch_delete_builds_output_of_yojson tree path =
@@ -3112,4 +3146,5 @@ let batch_delete_builds_output_of_yojson tree path =
 
 let batch_delete_builds_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ids = value_for_key build_ids_of_yojson "ids" _list path } : batch_delete_builds_input)
+  ({ ids = value_for_key_or ~default:[] build_ids_of_yojson "ids" _list path }
+    : batch_delete_builds_input)

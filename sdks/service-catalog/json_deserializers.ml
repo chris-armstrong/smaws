@@ -48,7 +48,7 @@ let update_tag_option_input_of_yojson tree path =
   ({
      active = option_of_yojson (value_for_key tag_option_active_of_yojson "Active") _list path;
      value = option_of_yojson (value_for_key tag_option_value_of_yojson "Value") _list path;
-     id = value_for_key tag_option_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" tag_option_id_of_yojson "Id" _list path;
    }
     : update_tag_option_input)
 
@@ -161,7 +161,7 @@ let update_service_action_input_of_yojson tree path =
          (value_for_key service_action_definition_map_of_yojson "Definition")
          _list path;
      name = option_of_yojson (value_for_key service_action_name_of_yojson "Name") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
    }
     : update_service_action_input)
 
@@ -224,7 +224,8 @@ let update_provisioning_parameter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      use_previous_value =
-       option_of_yojson (value_for_key use_previous_value_of_yojson "UsePreviousValue") _list path;
+       Some
+         (value_for_key_or ~default:false use_previous_value_of_yojson "UsePreviousValue" _list path);
      value = option_of_yojson (value_for_key parameter_value_of_yojson "Value") _list path;
      key = option_of_yojson (value_for_key parameter_key_of_yojson "Key") _list path;
    }
@@ -332,8 +333,9 @@ let update_provisioning_artifact_input_of_yojson tree path =
          (value_for_key provisioning_artifact_description_of_yojson "Description")
          _list path;
      name = option_of_yojson (value_for_key provisioning_artifact_name_of_yojson "Name") _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -384,11 +386,13 @@ let idempotency_token_of_yojson = string_of_yojson
 let update_provisioned_product_properties_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      provisioned_product_properties =
-       value_for_key provisioned_product_properties_of_yojson "ProvisionedProductProperties" _list
-         path;
-     provisioned_product_id = value_for_key id_of_yojson "ProvisionedProductId" _list path;
+       value_for_key_or ~default:[] provisioned_product_properties_of_yojson
+         "ProvisionedProductProperties" _list path;
+     provisioned_product_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisionedProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -477,8 +481,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -487,7 +491,8 @@ let tags_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let update_provisioned_product_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     update_token = value_for_key idempotency_token_of_yojson "UpdateToken" _list path;
+     update_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "UpdateToken" _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      provisioning_preferences =
        option_of_yojson
@@ -552,7 +557,7 @@ let product_view_summary_of_yojson tree path =
      support_email =
        option_of_yojson (value_for_key support_email_of_yojson "SupportEmail") _list path;
      has_default_path =
-       option_of_yojson (value_for_key has_default_path_of_yojson "HasDefaultPath") _list path;
+       Some (value_for_key_or ~default:false has_default_path_of_yojson "HasDefaultPath" _list path);
      distributor =
        option_of_yojson (value_for_key product_view_distributor_of_yojson "Distributor") _list path;
      type_ = option_of_yojson (value_for_key product_type_of_yojson "Type") _list path;
@@ -585,10 +590,12 @@ let repository_artifact_path_of_yojson = string_of_yojson
 let code_star_parameters_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     artifact_path = value_for_key repository_artifact_path_of_yojson "ArtifactPath" _list path;
-     branch = value_for_key repository_branch_of_yojson "Branch" _list path;
-     repository = value_for_key repository_of_yojson "Repository" _list path;
-     connection_arn = value_for_key code_star_connection_arn_of_yojson "ConnectionArn" _list path;
+     artifact_path =
+       value_for_key_or ~default:"" repository_artifact_path_of_yojson "ArtifactPath" _list path;
+     branch = value_for_key_or ~default:"" repository_branch_of_yojson "Branch" _list path;
+     repository = value_for_key_or ~default:"" repository_of_yojson "Repository" _list path;
+     connection_arn =
+       value_for_key_or ~default:"" code_star_connection_arn_of_yojson "ConnectionArn" _list path;
    }
     : code_star_parameters)
 
@@ -681,7 +688,9 @@ let source_connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      connection_parameters =
-       value_for_key source_connection_parameters_of_yojson "ConnectionParameters" _list path;
+       value_for_key_or
+         ~default:({ code_star = None } : source_connection_parameters)
+         source_connection_parameters_of_yojson "ConnectionParameters" _list path;
      type_ = option_of_yojson (value_for_key source_type_of_yojson "Type") _list path;
    }
     : source_connection)
@@ -708,7 +717,7 @@ let update_product_input_of_yojson tree path =
          _list path;
      owner = option_of_yojson (value_for_key product_view_owner_of_yojson "Owner") _list path;
      name = option_of_yojson (value_for_key product_view_name_of_yojson "Name") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -768,7 +777,7 @@ let update_portfolio_share_input_of_yojson tree path =
      organization_node =
        option_of_yojson (value_for_key organization_node_of_yojson "OrganizationNode") _list path;
      account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -818,7 +827,7 @@ let update_portfolio_input_of_yojson tree path =
        option_of_yojson (value_for_key portfolio_description_of_yojson "Description") _list path;
      display_name =
        option_of_yojson (value_for_key portfolio_display_name_of_yojson "DisplayName") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -867,7 +876,7 @@ let update_constraint_input_of_yojson tree path =
        option_of_yojson (value_for_key constraint_parameters_of_yojson "Parameters") _list path;
      description =
        option_of_yojson (value_for_key constraint_description_of_yojson "Description") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -908,7 +917,8 @@ let terminate_provisioned_product_input_of_yojson tree path =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      ignore_errors =
        option_of_yojson (value_for_key ignore_errors_of_yojson "IgnoreErrors") _list path;
-     terminate_token = value_for_key idempotency_token_of_yojson "TerminateToken" _list path;
+     terminate_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "TerminateToken" _list path;
      provisioned_product_id =
        option_of_yojson (value_for_key id_of_yojson "ProvisionedProductId") _list path;
      provisioned_product_name =
@@ -1016,9 +1026,10 @@ let service_action_summaries_of_yojson tree path =
 let service_action_association_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
    }
     : service_action_association)
 
@@ -1110,7 +1121,8 @@ let search_provisioned_products_output_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "NextPageToken") _list path;
      total_results_count =
-       option_of_yojson (value_for_key total_results_count_of_yojson "TotalResultsCount") _list path;
+       Some
+         (value_for_key_or ~default:0 total_results_count_of_yojson "TotalResultsCount" _list path);
      provisioned_products =
        option_of_yojson
          (value_for_key provisioned_product_attributes_of_yojson "ProvisionedProducts")
@@ -1186,7 +1198,7 @@ let product_view_aggregation_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      approximate_count =
-       option_of_yojson (value_for_key approximate_count_of_yojson "ApproximateCount") _list path;
+       Some (value_for_key_or ~default:0 approximate_count_of_yojson "ApproximateCount" _list path);
      value = option_of_yojson (value_for_key attribute_value_of_yojson "Value") _list path;
    }
     : product_view_aggregation_value)
@@ -1528,7 +1540,7 @@ let reject_portfolio_share_input_of_yojson tree path =
        option_of_yojson
          (value_for_key portfolio_share_type_of_yojson "PortfolioShareType")
          _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -1660,9 +1672,9 @@ let provisioning_artifact_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      disable_template_validation =
-       option_of_yojson
-         (value_for_key disable_template_validation_of_yojson "DisableTemplateValidation")
-         _list path;
+       Some
+         (value_for_key_or ~default:false disable_template_validation_of_yojson
+            "DisableTemplateValidation" _list path);
      type_ = option_of_yojson (value_for_key provisioning_artifact_type_of_yojson "Type") _list path;
      info = option_of_yojson (value_for_key provisioning_artifact_info_of_yojson "Info") _list path;
      description =
@@ -1712,7 +1724,7 @@ let provisioning_artifact_parameter_of_yojson tree path =
          (value_for_key parameter_constraints_of_yojson "ParameterConstraints")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     is_no_echo = option_of_yojson (value_for_key no_echo_of_yojson "IsNoEcho") _list path;
+     is_no_echo = Some (value_for_key_or ~default:false no_echo_of_yojson "IsNoEcho" _list path);
      parameter_type =
        option_of_yojson (value_for_key parameter_type_of_yojson "ParameterType") _list path;
      default_value =
@@ -1849,7 +1861,8 @@ let provision_product_output_of_yojson tree path =
 let provision_product_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     provision_token = value_for_key idempotency_token_of_yojson "ProvisionToken" _list path;
+     provision_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "ProvisionToken" _list path;
      notification_arns =
        option_of_yojson (value_for_key notification_arns_of_yojson "NotificationArns") _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
@@ -1862,7 +1875,8 @@ let provision_product_input_of_yojson tree path =
          (value_for_key provisioning_parameters_of_yojson "ProvisioningParameters")
          _list path;
      provisioned_product_name =
-       value_for_key provisioned_product_name_of_yojson "ProvisionedProductName" _list path;
+       value_for_key_or ~default:"" provisioned_product_name_of_yojson "ProvisionedProductName"
+         _list path;
      path_name =
        option_of_yojson (value_for_key portfolio_display_name_of_yojson "PathName") _list path;
      path_id = option_of_yojson (value_for_key id_of_yojson "PathId") _list path;
@@ -1922,10 +1936,10 @@ let portfolio_share_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      share_principals =
-       option_of_yojson (value_for_key boolean__of_yojson "SharePrincipals") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "SharePrincipals" _list path);
      share_tag_options =
-       option_of_yojson (value_for_key boolean__of_yojson "ShareTagOptions") _list path;
-     accepted = option_of_yojson (value_for_key boolean__of_yojson "Accepted") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "ShareTagOptions" _list path);
+     accepted = Some (value_for_key_or ~default:false boolean__of_yojson "Accepted" _list path);
      type_ =
        option_of_yojson (value_for_key describe_portfolio_share_type_of_yojson "Type") _list path;
      principal_id = option_of_yojson (value_for_key id_of_yojson "PrincipalId") _list path;
@@ -1961,15 +1975,17 @@ let engine_workflow_failure_reason_of_yojson = string_of_yojson
 let notify_update_provisioned_product_engine_workflow_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      outputs = option_of_yojson (value_for_key record_outputs_of_yojson "Outputs") _list path;
      failure_reason =
        option_of_yojson
          (value_for_key engine_workflow_failure_reason_of_yojson "FailureReason")
          _list path;
      status = value_for_key engine_workflow_status_of_yojson "Status" _list path;
-     record_id = value_for_key id_of_yojson "RecordId" _list path;
-     workflow_token = value_for_key engine_workflow_token_of_yojson "WorkflowToken" _list path;
+     record_id = value_for_key_or ~default:"" id_of_yojson "RecordId" _list path;
+     workflow_token =
+       value_for_key_or ~default:"" engine_workflow_token_of_yojson "WorkflowToken" _list path;
    }
     : notify_update_provisioned_product_engine_workflow_result_input)
 
@@ -1980,14 +1996,16 @@ let notify_terminate_provisioned_product_engine_workflow_result_output_of_yojson
 let notify_terminate_provisioned_product_engine_workflow_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      failure_reason =
        option_of_yojson
          (value_for_key engine_workflow_failure_reason_of_yojson "FailureReason")
          _list path;
      status = value_for_key engine_workflow_status_of_yojson "Status" _list path;
-     record_id = value_for_key id_of_yojson "RecordId" _list path;
-     workflow_token = value_for_key engine_workflow_token_of_yojson "WorkflowToken" _list path;
+     record_id = value_for_key_or ~default:"" id_of_yojson "RecordId" _list path;
+     workflow_token =
+       value_for_key_or ~default:"" engine_workflow_token_of_yojson "WorkflowToken" _list path;
    }
     : notify_terminate_provisioned_product_engine_workflow_result_input)
 
@@ -2008,7 +2026,8 @@ let engine_workflow_resource_identifier_of_yojson tree path =
 let notify_provision_product_engine_workflow_result_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      outputs = option_of_yojson (value_for_key record_outputs_of_yojson "Outputs") _list path;
      resource_identifier =
        option_of_yojson
@@ -2019,8 +2038,9 @@ let notify_provision_product_engine_workflow_result_input_of_yojson tree path =
          (value_for_key engine_workflow_failure_reason_of_yojson "FailureReason")
          _list path;
      status = value_for_key engine_workflow_status_of_yojson "Status" _list path;
-     record_id = value_for_key id_of_yojson "RecordId" _list path;
-     workflow_token = value_for_key engine_workflow_token_of_yojson "WorkflowToken" _list path;
+     record_id = value_for_key_or ~default:"" id_of_yojson "RecordId" _list path;
+     workflow_token =
+       value_for_key_or ~default:"" engine_workflow_token_of_yojson "WorkflowToken" _list path;
    }
     : notify_provision_product_engine_workflow_result_input)
 
@@ -2067,7 +2087,8 @@ let list_stack_instances_for_provisioned_product_input_of_yojson tree path =
   ({
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
-     provisioned_product_id = value_for_key id_of_yojson "ProvisionedProductId" _list path;
+     provisioned_product_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisionedProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2114,8 +2135,9 @@ let list_service_actions_for_provisioning_artifact_input_of_yojson tree path =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
    }
     : list_service_actions_for_provisioning_artifact_input)
 
@@ -2135,7 +2157,7 @@ let list_resources_for_tag_option_input_of_yojson tree path =
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
      resource_type =
        option_of_yojson (value_for_key resource_type_of_yojson "ResourceType") _list path;
-     tag_option_id = value_for_key tag_option_id_of_yojson "TagOptionId" _list path;
+     tag_option_id = value_for_key_or ~default:"" tag_option_id_of_yojson "TagOptionId" _list path;
    }
     : list_resources_for_tag_option_input)
 
@@ -2188,7 +2210,7 @@ let list_provisioning_artifacts_output_of_yojson tree path =
 let list_provisioning_artifacts_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2213,7 +2235,7 @@ let list_provisioning_artifacts_for_service_action_input_of_yojson tree path =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
    }
     : list_provisioning_artifacts_for_service_action_input)
 
@@ -2257,7 +2279,7 @@ let list_principals_for_portfolio_input_of_yojson tree path =
   ({
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2298,7 +2320,7 @@ let list_portfolios_for_product_input_of_yojson tree path =
   ({
      page_size = option_of_yojson (value_for_key page_size_max100_of_yojson "PageSize") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2322,7 +2344,7 @@ let list_portfolio_access_input_of_yojson tree path =
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      organization_parent_id =
        option_of_yojson (value_for_key id_of_yojson "OrganizationParentId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2345,7 +2367,7 @@ let list_organization_portfolio_access_input_of_yojson tree path =
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      organization_node_type =
        value_for_key organization_node_type_of_yojson "OrganizationNodeType" _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2395,7 +2417,7 @@ let list_launch_paths_input_of_yojson tree path =
   ({
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2419,7 +2441,7 @@ let list_constraints_for_portfolio_input_of_yojson tree path =
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
      product_id = option_of_yojson (value_for_key id_of_yojson "ProductId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2448,7 +2470,7 @@ let list_budgets_for_resource_input_of_yojson tree path =
   ({
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     resource_id = value_for_key id_of_yojson "ResourceId" _list path;
+     resource_id = value_for_key_or ~default:"" id_of_yojson "ResourceId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2499,12 +2521,15 @@ let import_as_provisioned_product_output_of_yojson tree path =
 let import_as_provisioned_product_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
-     physical_id = value_for_key physical_id_of_yojson "PhysicalId" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     physical_id = value_for_key_or ~default:"" physical_id_of_yojson "PhysicalId" _list path;
      provisioned_product_name =
-       value_for_key provisioned_product_name_of_yojson "ProvisionedProductName" _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+       value_for_key_or ~default:"" provisioned_product_name_of_yojson "ProvisionedProductName"
+         _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2619,9 +2644,11 @@ let execute_provisioned_product_service_action_input_of_yojson tree path =
        option_of_yojson (value_for_key execution_parameter_map_of_yojson "Parameters") _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     execute_token = value_for_key idempotency_token_of_yojson "ExecuteToken" _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
-     provisioned_product_id = value_for_key id_of_yojson "ProvisionedProductId" _list path;
+     execute_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "ExecuteToken" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
+     provisioned_product_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisionedProductId" _list path;
    }
     : execute_provisioned_product_service_action_input)
 
@@ -2636,8 +2663,9 @@ let execute_provisioned_product_plan_output_of_yojson tree path =
 let execute_provisioned_product_plan_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
-     plan_id = value_for_key id_of_yojson "PlanId" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     plan_id = value_for_key_or ~default:"" id_of_yojson "PlanId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2658,8 +2686,8 @@ let disassociate_tag_option_from_resource_output_of_yojson tree path =
 let disassociate_tag_option_from_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_option_id = value_for_key tag_option_id_of_yojson "TagOptionId" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tag_option_id = value_for_key_or ~default:"" tag_option_id_of_yojson "TagOptionId" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
    }
     : disassociate_tag_option_from_resource_input)
 
@@ -2674,9 +2702,10 @@ let disassociate_service_action_from_provisioning_artifact_input_of_yojson tree 
        option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
    }
     : disassociate_service_action_from_provisioning_artifact_input)
 
@@ -2687,8 +2716,8 @@ let disassociate_product_from_portfolio_output_of_yojson tree path =
 let disassociate_product_from_portfolio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2703,8 +2732,9 @@ let disassociate_principal_from_portfolio_input_of_yojson tree path =
   ({
      principal_type =
        option_of_yojson (value_for_key principal_type_of_yojson "PrincipalType") _list path;
-     principal_ar_n = value_for_key principal_ar_n_of_yojson "PrincipalARN" _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     principal_ar_n =
+       value_for_key_or ~default:"" principal_ar_n_of_yojson "PrincipalARN" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2717,8 +2747,8 @@ let disassociate_budget_from_resource_output_of_yojson tree path =
 let disassociate_budget_from_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key id_of_yojson "ResourceId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
+     resource_id = value_for_key_or ~default:"" id_of_yojson "ResourceId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
    }
     : disassociate_budget_from_resource_input)
 
@@ -2740,7 +2770,8 @@ let describe_tag_option_output_of_yojson tree path =
 
 let describe_tag_option_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key tag_option_id_of_yojson "Id" _list path } : describe_tag_option_input)
+  ({ id = value_for_key_or ~default:"" tag_option_id_of_yojson "Id" _list path }
+    : describe_tag_option_input)
 
 let describe_service_action_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2757,7 +2788,7 @@ let describe_service_action_input_of_yojson tree path =
   ({
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
    }
     : describe_service_action_input)
 
@@ -2776,8 +2807,9 @@ let describe_service_action_execution_parameters_input_of_yojson tree path =
   ({
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
-     provisioned_product_id = value_for_key id_of_yojson "ProvisionedProductId" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
+     provisioned_product_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisionedProductId" _list path;
    }
     : describe_service_action_execution_parameters_input)
 
@@ -2798,7 +2830,7 @@ let describe_record_input_of_yojson tree path =
   ({
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2912,7 +2944,7 @@ let describe_provisioned_product_plan_input_of_yojson tree path =
   ({
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      page_size = option_of_yojson (value_for_key page_size_of_yojson "PageSize") _list path;
-     plan_id = value_for_key id_of_yojson "PlanId" _list path;
+     plan_id = value_for_key_or ~default:"" id_of_yojson "PlanId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -2971,7 +3003,7 @@ let describe_product_view_output_of_yojson tree path =
 let describe_product_view_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3049,7 +3081,7 @@ let describe_portfolio_shares_input_of_yojson tree path =
      page_size = option_of_yojson (value_for_key page_size_max100_of_yojson "PageSize") _list path;
      page_token = option_of_yojson (value_for_key page_token_of_yojson "PageToken") _list path;
      type_ = value_for_key describe_portfolio_share_type_of_yojson "Type" _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
    }
     : describe_portfolio_shares_input)
 
@@ -3071,7 +3103,10 @@ let describe_portfolio_share_status_output_of_yojson tree path =
 
 let describe_portfolio_share_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ portfolio_share_token = value_for_key id_of_yojson "PortfolioShareToken" _list path }
+  ({
+     portfolio_share_token =
+       value_for_key_or ~default:"" id_of_yojson "PortfolioShareToken" _list path;
+   }
     : describe_portfolio_share_status_input)
 
 let describe_portfolio_output_of_yojson tree path =
@@ -3089,7 +3124,7 @@ let describe_portfolio_output_of_yojson tree path =
 let describe_portfolio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3119,7 +3154,7 @@ let describe_copy_product_status_output_of_yojson tree path =
 let describe_copy_product_status_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     copy_product_token = value_for_key id_of_yojson "CopyProductToken" _list path;
+     copy_product_token = value_for_key_or ~default:"" id_of_yojson "CopyProductToken" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3141,7 +3176,7 @@ let describe_constraint_output_of_yojson tree path =
 let describe_constraint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3153,7 +3188,8 @@ let delete_tag_option_output_of_yojson tree path =
 
 let delete_tag_option_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key tag_option_id_of_yojson "Id" _list path } : delete_tag_option_input)
+  ({ id = value_for_key_or ~default:"" tag_option_id_of_yojson "Id" _list path }
+    : delete_tag_option_input)
 
 let delete_service_action_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -3166,7 +3202,7 @@ let delete_service_action_input_of_yojson tree path =
        option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
    }
     : delete_service_action_input)
 
@@ -3177,8 +3213,9 @@ let delete_provisioning_artifact_output_of_yojson tree path =
 let delete_provisioning_artifact_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3193,7 +3230,7 @@ let delete_provisioned_product_plan_input_of_yojson tree path =
   ({
      ignore_errors =
        option_of_yojson (value_for_key ignore_errors_of_yojson "IgnoreErrors") _list path;
-     plan_id = value_for_key id_of_yojson "PlanId" _list path;
+     plan_id = value_for_key_or ~default:"" id_of_yojson "PlanId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3206,7 +3243,7 @@ let delete_product_output_of_yojson tree path =
 let delete_product_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3226,7 +3263,7 @@ let delete_portfolio_share_input_of_yojson tree path =
      organization_node =
        option_of_yojson (value_for_key organization_node_of_yojson "OrganizationNode") _list path;
      account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3239,7 +3276,7 @@ let delete_portfolio_output_of_yojson tree path =
 let delete_portfolio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3252,7 +3289,7 @@ let delete_constraint_output_of_yojson tree path =
 let delete_constraint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" id_of_yojson "Id" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3269,8 +3306,8 @@ let create_tag_option_output_of_yojson tree path =
 let create_tag_option_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_option_value_of_yojson "Value" _list path;
-     key = value_for_key tag_option_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_option_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_option_key_of_yojson "Key" _list path;
    }
     : create_tag_option_input)
 
@@ -3287,17 +3324,19 @@ let create_service_action_output_of_yojson tree path =
 let create_service_action_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      description =
        option_of_yojson
          (value_for_key service_action_description_of_yojson "Description")
          _list path;
-     definition = value_for_key service_action_definition_map_of_yojson "Definition" _list path;
+     definition =
+       value_for_key_or ~default:[] service_action_definition_map_of_yojson "Definition" _list path;
      definition_type =
        value_for_key service_action_definition_type_of_yojson "DefinitionType" _list path;
-     name = value_for_key service_action_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" service_action_name_of_yojson "Name" _list path;
    }
     : create_service_action_input)
 
@@ -3316,9 +3355,21 @@ let create_provisioning_artifact_output_of_yojson tree path =
 let create_provisioning_artifact_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
-     parameters = value_for_key provisioning_artifact_properties_of_yojson "Parameters" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     parameters =
+       value_for_key_or
+         ~default:
+           ({
+              disable_template_validation = Some false;
+              type_ = None;
+              info = None;
+              description = None;
+              name = None;
+            }
+             : provisioning_artifact_properties)
+         provisioning_artifact_properties_of_yojson "Parameters" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3347,20 +3398,24 @@ let create_provisioned_product_plan_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      provisioning_parameters =
        option_of_yojson
          (value_for_key update_provisioning_parameters_of_yojson "ProvisioningParameters")
          _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
      provisioned_product_name =
-       value_for_key provisioned_product_name_of_yojson "ProvisionedProductName" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+       value_for_key_or ~default:"" provisioned_product_name_of_yojson "ProvisionedProductName"
+         _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      path_id = option_of_yojson (value_for_key id_of_yojson "PathId") _list path;
      notification_arns =
        option_of_yojson (value_for_key notification_arns_of_yojson "NotificationArns") _list path;
      plan_type = value_for_key provisioned_product_plan_type_of_yojson "PlanType" _list path;
-     plan_name = value_for_key provisioned_product_plan_name_of_yojson "PlanName" _list path;
+     plan_name =
+       value_for_key_or ~default:"" provisioned_product_plan_name_of_yojson "PlanName" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3384,7 +3439,8 @@ let create_product_input_of_yojson tree path =
   ({
      source_connection =
        option_of_yojson (value_for_key source_connection_of_yojson "SourceConnection") _list path;
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      provisioning_artifact_parameters =
        option_of_yojson
          (value_for_key provisioning_artifact_properties_of_yojson "ProvisioningArtifactParameters")
@@ -3404,8 +3460,8 @@ let create_product_input_of_yojson tree path =
        option_of_yojson
          (value_for_key product_view_short_description_of_yojson "Description")
          _list path;
-     owner = value_for_key product_view_owner_of_yojson "Owner" _list path;
-     name = value_for_key product_view_name_of_yojson "Name" _list path;
+     owner = value_for_key_or ~default:"" product_view_owner_of_yojson "Owner" _list path;
+     name = value_for_key_or ~default:"" product_view_name_of_yojson "Name" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3429,7 +3485,7 @@ let create_portfolio_share_input_of_yojson tree path =
      organization_node =
        option_of_yojson (value_for_key organization_node_of_yojson "OrganizationNode") _list path;
      account_id = option_of_yojson (value_for_key account_id_of_yojson "AccountId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3447,12 +3503,14 @@ let create_portfolio_output_of_yojson tree path =
 let create_portfolio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      tags = option_of_yojson (value_for_key add_tags_of_yojson "Tags") _list path;
-     provider_name = value_for_key provider_name_of_yojson "ProviderName" _list path;
+     provider_name = value_for_key_or ~default:"" provider_name_of_yojson "ProviderName" _list path;
      description =
        option_of_yojson (value_for_key portfolio_description_of_yojson "Description") _list path;
-     display_name = value_for_key portfolio_display_name_of_yojson "DisplayName" _list path;
+     display_name =
+       value_for_key_or ~default:"" portfolio_display_name_of_yojson "DisplayName" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3474,13 +3532,15 @@ let create_constraint_output_of_yojson tree path =
 let create_constraint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      description =
        option_of_yojson (value_for_key constraint_description_of_yojson "Description") _list path;
-     type_ = value_for_key constraint_type_of_yojson "Type" _list path;
-     parameters = value_for_key constraint_parameters_of_yojson "Parameters" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     type_ = value_for_key_or ~default:"" constraint_type_of_yojson "Type" _list path;
+     parameters =
+       value_for_key_or ~default:"" constraint_parameters_of_yojson "Parameters" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3507,7 +3567,8 @@ let copy_options_of_yojson tree path = list_of_yojson copy_option_of_yojson tree
 let copy_product_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token =
+       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
      copy_options = option_of_yojson (value_for_key copy_options_of_yojson "CopyOptions") _list path;
      source_provisioning_artifact_identifiers =
        option_of_yojson
@@ -3517,7 +3578,8 @@ let copy_product_input_of_yojson tree path =
      target_product_name =
        option_of_yojson (value_for_key product_view_name_of_yojson "TargetProductName") _list path;
      target_product_id = option_of_yojson (value_for_key id_of_yojson "TargetProductId") _list path;
-     source_product_arn = value_for_key product_arn_of_yojson "SourceProductArn" _list path;
+     source_product_arn =
+       value_for_key_or ~default:"" product_arn_of_yojson "SourceProductArn" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3540,7 +3602,8 @@ let batch_disassociate_service_action_from_provisioning_artifact_input_of_yojson
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      service_action_associations =
-       value_for_key service_action_associations_of_yojson "ServiceActionAssociations" _list path;
+       value_for_key_or ~default:[] service_action_associations_of_yojson
+         "ServiceActionAssociations" _list path;
    }
     : batch_disassociate_service_action_from_provisioning_artifact_input)
 
@@ -3561,7 +3624,8 @@ let batch_associate_service_action_with_provisioning_artifact_input_of_yojson tr
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
      service_action_associations =
-       value_for_key service_action_associations_of_yojson "ServiceActionAssociations" _list path;
+       value_for_key_or ~default:[] service_action_associations_of_yojson
+         "ServiceActionAssociations" _list path;
    }
     : batch_associate_service_action_with_provisioning_artifact_input)
 
@@ -3572,8 +3636,8 @@ let associate_tag_option_with_resource_output_of_yojson tree path =
 let associate_tag_option_with_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_option_id = value_for_key tag_option_id_of_yojson "TagOptionId" _list path;
-     resource_id = value_for_key resource_id_of_yojson "ResourceId" _list path;
+     tag_option_id = value_for_key_or ~default:"" tag_option_id_of_yojson "TagOptionId" _list path;
+     resource_id = value_for_key_or ~default:"" resource_id_of_yojson "ResourceId" _list path;
    }
     : associate_tag_option_with_resource_input)
 
@@ -3588,9 +3652,10 @@ let associate_service_action_with_provisioning_artifact_input_of_yojson tree pat
        option_of_yojson (value_for_key idempotency_token_of_yojson "IdempotencyToken") _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
-     service_action_id = value_for_key id_of_yojson "ServiceActionId" _list path;
-     provisioning_artifact_id = value_for_key id_of_yojson "ProvisioningArtifactId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     service_action_id = value_for_key_or ~default:"" id_of_yojson "ServiceActionId" _list path;
+     provisioning_artifact_id =
+       value_for_key_or ~default:"" id_of_yojson "ProvisioningArtifactId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
    }
     : associate_service_action_with_provisioning_artifact_input)
 
@@ -3603,8 +3668,8 @@ let associate_product_with_portfolio_input_of_yojson tree path =
   ({
      source_portfolio_id =
        option_of_yojson (value_for_key id_of_yojson "SourcePortfolioId") _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
-     product_id = value_for_key id_of_yojson "ProductId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
+     product_id = value_for_key_or ~default:"" id_of_yojson "ProductId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3618,8 +3683,9 @@ let associate_principal_with_portfolio_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_ar_n = value_for_key principal_ar_n_of_yojson "PrincipalARN" _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     principal_ar_n =
+       value_for_key_or ~default:"" principal_ar_n_of_yojson "PrincipalARN" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }
@@ -3632,8 +3698,8 @@ let associate_budget_with_resource_output_of_yojson tree path =
 let associate_budget_with_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key id_of_yojson "ResourceId" _list path;
-     budget_name = value_for_key budget_name_of_yojson "BudgetName" _list path;
+     resource_id = value_for_key_or ~default:"" id_of_yojson "ResourceId" _list path;
+     budget_name = value_for_key_or ~default:"" budget_name_of_yojson "BudgetName" _list path;
    }
     : associate_budget_with_resource_input)
 
@@ -3648,7 +3714,7 @@ let accept_portfolio_share_input_of_yojson tree path =
        option_of_yojson
          (value_for_key portfolio_share_type_of_yojson "PortfolioShareType")
          _list path;
-     portfolio_id = value_for_key id_of_yojson "PortfolioId" _list path;
+     portfolio_id = value_for_key_or ~default:"" id_of_yojson "PortfolioId" _list path;
      accept_language =
        option_of_yojson (value_for_key accept_language_of_yojson "AcceptLanguage") _list path;
    }

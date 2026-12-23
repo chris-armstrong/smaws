@@ -107,14 +107,20 @@ let s3_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      kms_key_arn = option_of_yojson (value_for_key kms_key_arn_of_yojson "KMSKeyArn") _list path;
-     role_arn = value_for_key arn_of_yojson "RoleArn" _list path;
-     path = value_for_key s3_path_of_yojson "Path" _list path;
+     role_arn = value_for_key_or ~default:"" arn_of_yojson "RoleArn" _list path;
+     path = value_for_key_or ~default:"" s3_path_of_yojson "Path" _list path;
    }
     : s3_config)
 
 let data_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_config = value_for_key s3_config_of_yojson "S3Config" _list path } : data_destination)
+  ({
+     s3_config =
+       value_for_key_or
+         ~default:({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config)
+         s3_config_of_yojson "S3Config" _list path;
+   }
+    : data_destination)
 
 let what_if_forecast_export_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -172,8 +178,8 @@ let arn_list_of_yojson tree path = list_of_yojson arn_of_yojson tree path
 let update_dataset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     dataset_arns = value_for_key arn_list_of_yojson "DatasetArns" _list path;
-     dataset_group_arn = value_for_key arn_of_yojson "DatasetGroupArn" _list path;
+     dataset_arns = value_for_key_or ~default:[] arn_list_of_yojson "DatasetArns" _list path;
+     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetGroupArn" _list path;
    }
     : update_dataset_group_request)
 
@@ -202,8 +208,8 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_keys_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -231,9 +237,9 @@ let operation_of_yojson (tree : t) path =
 let action_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key double_of_yojson "Value" _list path;
+     value = value_for_key_or ~default:0. double_of_yojson "Value" _list path;
      operation = value_for_key operation_of_yojson "Operation" _list path;
-     attribute_name = value_for_key name_of_yojson "AttributeName" _list path;
+     attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
    }
     : action)
 
@@ -254,8 +260,9 @@ let time_series_condition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      condition = value_for_key condition_of_yojson "Condition" _list path;
-     attribute_value = value_for_key attribute_value_of_yojson "AttributeValue" _list path;
-     attribute_name = value_for_key name_of_yojson "AttributeName" _list path;
+     attribute_value =
+       value_for_key_or ~default:"" attribute_value_of_yojson "AttributeValue" _list path;
+     attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
    }
     : time_series_condition)
 
@@ -278,7 +285,13 @@ let time_series_transformations_of_yojson tree path =
 
 let data_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_config = value_for_key s3_config_of_yojson "S3Config" _list path } : data_source)
+  ({
+     s3_config =
+       value_for_key_or
+         ~default:({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config)
+         s3_config_of_yojson "S3Config" _list path;
+   }
+    : data_source)
 
 let attribute_type_of_yojson (tree : t) path =
   ((match tree with
@@ -338,8 +351,14 @@ let time_series_replacements_data_source_of_yojson tree path =
      timestamp_format =
        option_of_yojson (value_for_key timestamp_format_of_yojson "TimestampFormat") _list path;
      format = option_of_yojson (value_for_key format_of_yojson "Format") _list path;
-     schema = value_for_key schema_of_yojson "Schema" _list path;
-     s3_config = value_for_key s3_config_of_yojson "S3Config" _list path;
+     schema =
+       value_for_key_or
+         ~default:({ attributes = None } : schema)
+         schema_of_yojson "Schema" _list path;
+     s3_config =
+       value_for_key_or
+         ~default:({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config)
+         s3_config_of_yojson "S3Config" _list path;
    }
     : time_series_replacements_data_source)
 
@@ -430,8 +449,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -444,8 +463,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tags_of_yojson "Tags" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -457,8 +476,8 @@ let limit_exceeded_exception_of_yojson tree path =
 let supplementary_feature_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key value_of_yojson "Value" _list path;
-     name = value_for_key name_of_yojson "Name" _list path;
+     value = value_for_key_or ~default:"" value_of_yojson "Value" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
    }
     : supplementary_feature)
 
@@ -469,7 +488,8 @@ let string__of_yojson = string_of_yojson
 
 let stop_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path } : stop_resource_request)
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
+    : stop_resource_request)
 
 let long_of_yojson = long_of_yojson
 
@@ -514,7 +534,7 @@ let scaling_type_of_yojson (tree : t) path =
 
 let resume_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
     : resume_resource_request)
 
 let resource_already_exists_exception_of_yojson tree path =
@@ -689,8 +709,8 @@ let predictor_backtest_export_jobs_of_yojson tree path =
 let categorical_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key values_of_yojson "Values" _list path;
-     name = value_for_key name_of_yojson "Name" _list path;
+     values = value_for_key_or ~default:[] values_of_yojson "Values" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
    }
     : categorical_parameter_range)
 
@@ -701,9 +721,9 @@ let continuous_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scaling_type = option_of_yojson (value_for_key scaling_type_of_yojson "ScalingType") _list path;
-     min_value = value_for_key double_of_yojson "MinValue" _list path;
-     max_value = value_for_key double_of_yojson "MaxValue" _list path;
-     name = value_for_key name_of_yojson "Name" _list path;
+     min_value = value_for_key_or ~default:0. double_of_yojson "MinValue" _list path;
+     max_value = value_for_key_or ~default:0. double_of_yojson "MaxValue" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
    }
     : continuous_parameter_range)
 
@@ -714,9 +734,9 @@ let integer_parameter_range_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scaling_type = option_of_yojson (value_for_key scaling_type_of_yojson "ScalingType") _list path;
-     min_value = value_for_key integer_of_yojson "MinValue" _list path;
-     max_value = value_for_key integer_of_yojson "MaxValue" _list path;
-     name = value_for_key name_of_yojson "Name" _list path;
+     min_value = value_for_key_or ~default:0 integer_of_yojson "MinValue" _list path;
+     max_value = value_for_key_or ~default:0 integer_of_yojson "MaxValue" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
    }
     : integer_parameter_range)
 
@@ -780,7 +800,8 @@ let monitor_info_of_yojson tree path =
 
 let monitor_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monitor_name = value_for_key name_of_yojson "MonitorName" _list path } : monitor_config)
+  ({ monitor_name = value_for_key_or ~default:"" name_of_yojson "MonitorName" _list path }
+    : monitor_config)
 
 let max_results_of_yojson = int_of_yojson
 let long_arn_list_of_yojson tree path = list_of_yojson long_arn_of_yojson tree path
@@ -809,8 +830,8 @@ let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      condition = value_for_key filter_condition_string_of_yojson "Condition" _list path;
-     value = value_for_key arn_of_yojson "Value" _list path;
-     key = value_for_key string__of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" arn_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" string__of_yojson "Key" _list path;
    }
     : filter)
 
@@ -875,7 +896,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_predictors_response_of_yojson tree path =
@@ -947,7 +968,7 @@ let list_monitor_evaluations_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      filters = option_of_yojson (value_for_key filters_of_yojson "Filters") _list path;
-     monitor_arn = value_for_key arn_of_yojson "MonitorArn" _list path;
+     monitor_arn = value_for_key_or ~default:"" arn_of_yojson "MonitorArn" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
@@ -1260,7 +1281,7 @@ let input_data_config_of_yojson tree path =
        option_of_yojson
          (value_for_key supplementary_features_of_yojson "SupplementaryFeatures")
          _list path;
-     dataset_group_arn = value_for_key arn_of_yojson "DatasetGroupArn" _list path;
+     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetGroupArn" _list path;
    }
     : input_data_config)
 
@@ -1304,7 +1325,7 @@ let get_accuracy_metrics_response_of_yojson tree path =
 
 let get_accuracy_metrics_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path }
+  ({ predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path }
     : get_accuracy_metrics_request)
 
 let geolocation_format_of_yojson = string_of_yojson
@@ -1349,7 +1370,7 @@ let featurization_of_yojson tree path =
        option_of_yojson
          (value_for_key featurization_pipeline_of_yojson "FeaturizationPipeline")
          _list path;
-     attribute_name = value_for_key name_of_yojson "AttributeName" _list path;
+     attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
    }
     : featurization)
 
@@ -1364,7 +1385,8 @@ let featurization_config_of_yojson tree path =
        option_of_yojson
          (value_for_key forecast_dimensions_of_yojson "ForecastDimensions")
          _list path;
-     forecast_frequency = value_for_key frequency_of_yojson "ForecastFrequency" _list path;
+     forecast_frequency =
+       value_for_key_or ~default:"" frequency_of_yojson "ForecastFrequency" _list path;
    }
     : featurization_config)
 
@@ -1390,8 +1412,8 @@ let evaluation_parameters_of_yojson tree path =
 let encryption_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     kms_key_arn = value_for_key kms_key_arn_of_yojson "KMSKeyArn" _list path;
-     role_arn = value_for_key arn_of_yojson "RoleArn" _list path;
+     kms_key_arn = value_for_key_or ~default:"" kms_key_arn_of_yojson "KMSKeyArn" _list path;
+     role_arn = value_for_key_or ~default:"" arn_of_yojson "RoleArn" _list path;
    }
     : encryption_config)
 
@@ -1427,7 +1449,10 @@ let describe_what_if_forecast_response_of_yojson tree path =
 
 let describe_what_if_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ what_if_forecast_arn = value_for_key long_arn_of_yojson "WhatIfForecastArn" _list path }
+  ({
+     what_if_forecast_arn =
+       value_for_key_or ~default:"" long_arn_of_yojson "WhatIfForecastArn" _list path;
+   }
     : describe_what_if_forecast_request)
 
 let describe_what_if_forecast_export_response_of_yojson tree path =
@@ -1456,7 +1481,7 @@ let describe_what_if_forecast_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      what_if_forecast_export_arn =
-       value_for_key long_arn_of_yojson "WhatIfForecastExportArn" _list path;
+       value_for_key_or ~default:"" long_arn_of_yojson "WhatIfForecastExportArn" _list path;
    }
     : describe_what_if_forecast_export_request)
 
@@ -1484,7 +1509,10 @@ let describe_what_if_analysis_response_of_yojson tree path =
 
 let describe_what_if_analysis_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ what_if_analysis_arn = value_for_key arn_of_yojson "WhatIfAnalysisArn" _list path }
+  ({
+     what_if_analysis_arn =
+       value_for_key_or ~default:"" arn_of_yojson "WhatIfAnalysisArn" _list path;
+   }
     : describe_what_if_analysis_request)
 
 let describe_predictor_response_of_yojson tree path =
@@ -1550,7 +1578,7 @@ let describe_predictor_response_of_yojson tree path =
 
 let describe_predictor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path }
+  ({ predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path }
     : describe_predictor_request)
 
 let describe_predictor_backtest_export_job_response_of_yojson tree path =
@@ -1576,7 +1604,7 @@ let describe_predictor_backtest_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      predictor_backtest_export_job_arn =
-       value_for_key arn_of_yojson "PredictorBacktestExportJobArn" _list path;
+       value_for_key_or ~default:"" arn_of_yojson "PredictorBacktestExportJobArn" _list path;
    }
     : describe_predictor_backtest_export_job_request)
 
@@ -1613,7 +1641,8 @@ let describe_monitor_response_of_yojson tree path =
 
 let describe_monitor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monitor_arn = value_for_key arn_of_yojson "MonitorArn" _list path } : describe_monitor_request)
+  ({ monitor_arn = value_for_key_or ~default:"" arn_of_yojson "MonitorArn" _list path }
+    : describe_monitor_request)
 
 let describe_forecast_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1640,7 +1669,7 @@ let describe_forecast_response_of_yojson tree path =
 
 let describe_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ forecast_arn = value_for_key arn_of_yojson "ForecastArn" _list path }
+  ({ forecast_arn = value_for_key_or ~default:"" arn_of_yojson "ForecastArn" _list path }
     : describe_forecast_request)
 
 let describe_forecast_export_job_response_of_yojson tree path =
@@ -1664,7 +1693,10 @@ let describe_forecast_export_job_response_of_yojson tree path =
 
 let describe_forecast_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ forecast_export_job_arn = value_for_key arn_of_yojson "ForecastExportJobArn" _list path }
+  ({
+     forecast_export_job_arn =
+       value_for_key_or ~default:"" arn_of_yojson "ForecastExportJobArn" _list path;
+   }
     : describe_forecast_export_job_request)
 
 let describe_explainability_response_of_yojson tree path =
@@ -1699,7 +1731,9 @@ let describe_explainability_response_of_yojson tree path =
 
 let describe_explainability_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ explainability_arn = value_for_key arn_of_yojson "ExplainabilityArn" _list path }
+  ({
+     explainability_arn = value_for_key_or ~default:"" arn_of_yojson "ExplainabilityArn" _list path;
+   }
     : describe_explainability_request)
 
 let describe_explainability_export_response_of_yojson tree path =
@@ -1724,7 +1758,10 @@ let describe_explainability_export_response_of_yojson tree path =
 
 let describe_explainability_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ explainability_export_arn = value_for_key arn_of_yojson "ExplainabilityExportArn" _list path }
+  ({
+     explainability_export_arn =
+       value_for_key_or ~default:"" arn_of_yojson "ExplainabilityExportArn" _list path;
+   }
     : describe_explainability_export_request)
 
 let describe_dataset_response_of_yojson tree path =
@@ -1748,7 +1785,8 @@ let describe_dataset_response_of_yojson tree path =
 
 let describe_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_arn = value_for_key arn_of_yojson "DatasetArn" _list path } : describe_dataset_request)
+  ({ dataset_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetArn" _list path }
+    : describe_dataset_request)
 
 let describe_dataset_import_job_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1769,9 +1807,9 @@ let describe_dataset_import_job_response_of_yojson tree path =
      geolocation_format =
        option_of_yojson (value_for_key geolocation_format_of_yojson "GeolocationFormat") _list path;
      use_geolocation_for_time_zone =
-       option_of_yojson
-         (value_for_key use_geolocation_for_time_zone_of_yojson "UseGeolocationForTimeZone")
-         _list path;
+       Some
+         (value_for_key_or ~default:false use_geolocation_for_time_zone_of_yojson
+            "UseGeolocationForTimeZone" _list path);
      time_zone = option_of_yojson (value_for_key time_zone_of_yojson "TimeZone") _list path;
      timestamp_format =
        option_of_yojson (value_for_key timestamp_format_of_yojson "TimestampFormat") _list path;
@@ -1785,7 +1823,10 @@ let describe_dataset_import_job_response_of_yojson tree path =
 
 let describe_dataset_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_import_job_arn = value_for_key arn_of_yojson "DatasetImportJobArn" _list path }
+  ({
+     dataset_import_job_arn =
+       value_for_key_or ~default:"" arn_of_yojson "DatasetImportJobArn" _list path;
+   }
     : describe_dataset_import_job_request)
 
 let describe_dataset_group_response_of_yojson tree path =
@@ -1805,14 +1846,15 @@ let describe_dataset_group_response_of_yojson tree path =
 
 let describe_dataset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_group_arn = value_for_key arn_of_yojson "DatasetGroupArn" _list path }
+  ({ dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetGroupArn" _list path }
     : describe_dataset_group_request)
 
 let attribute_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     transformations = value_for_key transformations_of_yojson "Transformations" _list path;
-     attribute_name = value_for_key name_of_yojson "AttributeName" _list path;
+     transformations =
+       value_for_key_or ~default:[] transformations_of_yojson "Transformations" _list path;
+     attribute_name = value_for_key_or ~default:"" name_of_yojson "AttributeName" _list path;
    }
     : attribute_config)
 
@@ -1824,7 +1866,7 @@ let additional_dataset_of_yojson tree path =
   ({
      configuration =
        option_of_yojson (value_for_key configuration_of_yojson "Configuration") _list path;
-     name = value_for_key name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
    }
     : additional_dataset)
 
@@ -1839,7 +1881,7 @@ let data_config_of_yojson tree path =
          _list path;
      attribute_configs =
        option_of_yojson (value_for_key attribute_configs_of_yojson "AttributeConfigs") _list path;
-     dataset_group_arn = value_for_key arn_of_yojson "DatasetGroupArn" _list path;
+     dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetGroupArn" _list path;
    }
     : data_config)
 
@@ -1892,81 +1934,100 @@ let describe_auto_predictor_response_of_yojson tree path =
 
 let describe_auto_predictor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path }
+  ({ predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path }
     : describe_auto_predictor_request)
 
 let delete_what_if_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ what_if_forecast_arn = value_for_key long_arn_of_yojson "WhatIfForecastArn" _list path }
+  ({
+     what_if_forecast_arn =
+       value_for_key_or ~default:"" long_arn_of_yojson "WhatIfForecastArn" _list path;
+   }
     : delete_what_if_forecast_request)
 
 let delete_what_if_forecast_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      what_if_forecast_export_arn =
-       value_for_key long_arn_of_yojson "WhatIfForecastExportArn" _list path;
+       value_for_key_or ~default:"" long_arn_of_yojson "WhatIfForecastExportArn" _list path;
    }
     : delete_what_if_forecast_export_request)
 
 let delete_what_if_analysis_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ what_if_analysis_arn = value_for_key arn_of_yojson "WhatIfAnalysisArn" _list path }
+  ({
+     what_if_analysis_arn =
+       value_for_key_or ~default:"" arn_of_yojson "WhatIfAnalysisArn" _list path;
+   }
     : delete_what_if_analysis_request)
 
 let delete_resource_tree_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
     : delete_resource_tree_request)
 
 let delete_predictor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path }
+  ({ predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path }
     : delete_predictor_request)
 
 let delete_predictor_backtest_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      predictor_backtest_export_job_arn =
-       value_for_key arn_of_yojson "PredictorBacktestExportJobArn" _list path;
+       value_for_key_or ~default:"" arn_of_yojson "PredictorBacktestExportJobArn" _list path;
    }
     : delete_predictor_backtest_export_job_request)
 
 let delete_monitor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ monitor_arn = value_for_key arn_of_yojson "MonitorArn" _list path } : delete_monitor_request)
+  ({ monitor_arn = value_for_key_or ~default:"" arn_of_yojson "MonitorArn" _list path }
+    : delete_monitor_request)
 
 let delete_forecast_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ forecast_arn = value_for_key arn_of_yojson "ForecastArn" _list path }
+  ({ forecast_arn = value_for_key_or ~default:"" arn_of_yojson "ForecastArn" _list path }
     : delete_forecast_request)
 
 let delete_forecast_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ forecast_export_job_arn = value_for_key arn_of_yojson "ForecastExportJobArn" _list path }
+  ({
+     forecast_export_job_arn =
+       value_for_key_or ~default:"" arn_of_yojson "ForecastExportJobArn" _list path;
+   }
     : delete_forecast_export_job_request)
 
 let delete_explainability_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ explainability_arn = value_for_key arn_of_yojson "ExplainabilityArn" _list path }
+  ({
+     explainability_arn = value_for_key_or ~default:"" arn_of_yojson "ExplainabilityArn" _list path;
+   }
     : delete_explainability_request)
 
 let delete_explainability_export_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ explainability_export_arn = value_for_key arn_of_yojson "ExplainabilityExportArn" _list path }
+  ({
+     explainability_export_arn =
+       value_for_key_or ~default:"" arn_of_yojson "ExplainabilityExportArn" _list path;
+   }
     : delete_explainability_export_request)
 
 let delete_dataset_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_arn = value_for_key arn_of_yojson "DatasetArn" _list path } : delete_dataset_request)
+  ({ dataset_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetArn" _list path }
+    : delete_dataset_request)
 
 let delete_dataset_import_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_import_job_arn = value_for_key arn_of_yojson "DatasetImportJobArn" _list path }
+  ({
+     dataset_import_job_arn =
+       value_for_key_or ~default:"" arn_of_yojson "DatasetImportJobArn" _list path;
+   }
     : delete_dataset_import_job_request)
 
 let delete_dataset_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dataset_group_arn = value_for_key arn_of_yojson "DatasetGroupArn" _list path }
+  ({ dataset_group_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetGroupArn" _list path }
     : delete_dataset_group_request)
 
 let create_what_if_forecast_response_of_yojson tree path =
@@ -1990,8 +2051,10 @@ let create_what_if_forecast_request_of_yojson tree path =
        option_of_yojson
          (value_for_key time_series_transformations_of_yojson "TimeSeriesTransformations")
          _list path;
-     what_if_analysis_arn = value_for_key arn_of_yojson "WhatIfAnalysisArn" _list path;
-     what_if_forecast_name = value_for_key name_of_yojson "WhatIfForecastName" _list path;
+     what_if_analysis_arn =
+       value_for_key_or ~default:"" arn_of_yojson "WhatIfAnalysisArn" _list path;
+     what_if_forecast_name =
+       value_for_key_or ~default:"" name_of_yojson "WhatIfForecastName" _list path;
    }
     : create_what_if_forecast_request)
 
@@ -2008,11 +2071,17 @@ let create_what_if_forecast_export_request_of_yojson tree path =
   ({
      format = option_of_yojson (value_for_key format_of_yojson "Format") _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     destination = value_for_key data_destination_of_yojson "Destination" _list path;
+     destination =
+       value_for_key_or
+         ~default:
+           ({ s3_config = ({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config) }
+             : data_destination)
+         data_destination_of_yojson "Destination" _list path;
      what_if_forecast_arns =
-       value_for_key what_if_forecast_arn_list_for_export_of_yojson "WhatIfForecastArns" _list path;
+       value_for_key_or ~default:[] what_if_forecast_arn_list_for_export_of_yojson
+         "WhatIfForecastArns" _list path;
      what_if_forecast_export_name =
-       value_for_key name_of_yojson "WhatIfForecastExportName" _list path;
+       value_for_key_or ~default:"" name_of_yojson "WhatIfForecastExportName" _list path;
    }
     : create_what_if_forecast_export_request)
 
@@ -2032,8 +2101,9 @@ let create_what_if_analysis_request_of_yojson tree path =
        option_of_yojson
          (value_for_key time_series_selector_of_yojson "TimeSeriesSelector")
          _list path;
-     forecast_arn = value_for_key arn_of_yojson "ForecastArn" _list path;
-     what_if_analysis_name = value_for_key name_of_yojson "WhatIfAnalysisName" _list path;
+     forecast_arn = value_for_key_or ~default:"" arn_of_yojson "ForecastArn" _list path;
+     what_if_analysis_name =
+       value_for_key_or ~default:"" name_of_yojson "WhatIfAnalysisName" _list path;
    }
     : create_what_if_analysis_request)
 
@@ -2053,8 +2123,15 @@ let create_predictor_request_of_yojson tree path =
      encryption_config =
        option_of_yojson (value_for_key encryption_config_of_yojson "EncryptionConfig") _list path;
      featurization_config =
-       value_for_key featurization_config_of_yojson "FeaturizationConfig" _list path;
-     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+       value_for_key_or
+         ~default:
+           ({ featurizations = None; forecast_dimensions = None; forecast_frequency = "" }
+             : featurization_config)
+         featurization_config_of_yojson "FeaturizationConfig" _list path;
+     input_data_config =
+       value_for_key_or
+         ~default:({ supplementary_features = None; dataset_group_arn = "" } : input_data_config)
+         input_data_config_of_yojson "InputDataConfig" _list path;
      hpo_config =
        option_of_yojson
          (value_for_key hyper_parameter_tuning_job_config_of_yojson "HPOConfig")
@@ -2076,9 +2153,9 @@ let create_predictor_request_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "PerformAutoML") _list path;
      forecast_types =
        option_of_yojson (value_for_key forecast_types_of_yojson "ForecastTypes") _list path;
-     forecast_horizon = value_for_key integer_of_yojson "ForecastHorizon" _list path;
+     forecast_horizon = value_for_key_or ~default:0 integer_of_yojson "ForecastHorizon" _list path;
      algorithm_arn = option_of_yojson (value_for_key arn_of_yojson "AlgorithmArn") _list path;
-     predictor_name = value_for_key name_of_yojson "PredictorName" _list path;
+     predictor_name = value_for_key_or ~default:"" name_of_yojson "PredictorName" _list path;
    }
     : create_predictor_request)
 
@@ -2095,10 +2172,15 @@ let create_predictor_backtest_export_job_request_of_yojson tree path =
   ({
      format = option_of_yojson (value_for_key format_of_yojson "Format") _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     destination = value_for_key data_destination_of_yojson "Destination" _list path;
-     predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path;
+     destination =
+       value_for_key_or
+         ~default:
+           ({ s3_config = ({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config) }
+             : data_destination)
+         data_destination_of_yojson "Destination" _list path;
+     predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path;
      predictor_backtest_export_job_name =
-       value_for_key name_of_yojson "PredictorBacktestExportJobName" _list path;
+       value_for_key_or ~default:"" name_of_yojson "PredictorBacktestExportJobName" _list path;
    }
     : create_predictor_backtest_export_job_request)
 
@@ -2111,8 +2193,8 @@ let create_monitor_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
-     monitor_name = value_for_key name_of_yojson "MonitorName" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
+     monitor_name = value_for_key_or ~default:"" name_of_yojson "MonitorName" _list path;
    }
     : create_monitor_request)
 
@@ -2131,8 +2213,8 @@ let create_forecast_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      forecast_types =
        option_of_yojson (value_for_key forecast_types_of_yojson "ForecastTypes") _list path;
-     predictor_arn = value_for_key arn_of_yojson "PredictorArn" _list path;
-     forecast_name = value_for_key name_of_yojson "ForecastName" _list path;
+     predictor_arn = value_for_key_or ~default:"" arn_of_yojson "PredictorArn" _list path;
+     forecast_name = value_for_key_or ~default:"" name_of_yojson "ForecastName" _list path;
    }
     : create_forecast_request)
 
@@ -2149,9 +2231,15 @@ let create_forecast_export_job_request_of_yojson tree path =
   ({
      format = option_of_yojson (value_for_key format_of_yojson "Format") _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     destination = value_for_key data_destination_of_yojson "Destination" _list path;
-     forecast_arn = value_for_key arn_of_yojson "ForecastArn" _list path;
-     forecast_export_job_name = value_for_key name_of_yojson "ForecastExportJobName" _list path;
+     destination =
+       value_for_key_or
+         ~default:
+           ({ s3_config = ({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config) }
+             : data_destination)
+         data_destination_of_yojson "Destination" _list path;
+     forecast_arn = value_for_key_or ~default:"" arn_of_yojson "ForecastArn" _list path;
+     forecast_export_job_name =
+       value_for_key_or ~default:"" name_of_yojson "ForecastExportJobName" _list path;
    }
     : create_forecast_export_job_request)
 
@@ -2177,8 +2265,9 @@ let create_explainability_request_of_yojson tree path =
      data_source = option_of_yojson (value_for_key data_source_of_yojson "DataSource") _list path;
      explainability_config =
        value_for_key explainability_config_of_yojson "ExplainabilityConfig" _list path;
-     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
-     explainability_name = value_for_key name_of_yojson "ExplainabilityName" _list path;
+     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
+     explainability_name =
+       value_for_key_or ~default:"" name_of_yojson "ExplainabilityName" _list path;
    }
     : create_explainability_request)
 
@@ -2195,9 +2284,15 @@ let create_explainability_export_request_of_yojson tree path =
   ({
      format = option_of_yojson (value_for_key format_of_yojson "Format") _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     destination = value_for_key data_destination_of_yojson "Destination" _list path;
-     explainability_arn = value_for_key arn_of_yojson "ExplainabilityArn" _list path;
-     explainability_export_name = value_for_key name_of_yojson "ExplainabilityExportName" _list path;
+     destination =
+       value_for_key_or
+         ~default:
+           ({ s3_config = ({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config) }
+             : data_destination)
+         data_destination_of_yojson "Destination" _list path;
+     explainability_arn = value_for_key_or ~default:"" arn_of_yojson "ExplainabilityArn" _list path;
+     explainability_export_name =
+       value_for_key_or ~default:"" name_of_yojson "ExplainabilityExportName" _list path;
    }
     : create_explainability_export_request)
 
@@ -2212,12 +2307,15 @@ let create_dataset_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      encryption_config =
        option_of_yojson (value_for_key encryption_config_of_yojson "EncryptionConfig") _list path;
-     schema = value_for_key schema_of_yojson "Schema" _list path;
+     schema =
+       value_for_key_or
+         ~default:({ attributes = None } : schema)
+         schema_of_yojson "Schema" _list path;
      data_frequency =
        option_of_yojson (value_for_key frequency_of_yojson "DataFrequency") _list path;
      dataset_type = value_for_key dataset_type_of_yojson "DatasetType" _list path;
      domain = value_for_key domain_of_yojson "Domain" _list path;
-     dataset_name = value_for_key name_of_yojson "DatasetName" _list path;
+     dataset_name = value_for_key_or ~default:"" name_of_yojson "DatasetName" _list path;
    }
     : create_dataset_request)
 
@@ -2244,9 +2342,15 @@ let create_dataset_import_job_request_of_yojson tree path =
      time_zone = option_of_yojson (value_for_key time_zone_of_yojson "TimeZone") _list path;
      timestamp_format =
        option_of_yojson (value_for_key timestamp_format_of_yojson "TimestampFormat") _list path;
-     data_source = value_for_key data_source_of_yojson "DataSource" _list path;
-     dataset_arn = value_for_key arn_of_yojson "DatasetArn" _list path;
-     dataset_import_job_name = value_for_key name_of_yojson "DatasetImportJobName" _list path;
+     data_source =
+       value_for_key_or
+         ~default:
+           ({ s3_config = ({ kms_key_arn = None; role_arn = ""; path = "" } : s3_config) }
+             : data_source)
+         data_source_of_yojson "DataSource" _list path;
+     dataset_arn = value_for_key_or ~default:"" arn_of_yojson "DatasetArn" _list path;
+     dataset_import_job_name =
+       value_for_key_or ~default:"" name_of_yojson "DatasetImportJobName" _list path;
    }
     : create_dataset_import_job_request)
 
@@ -2263,7 +2367,7 @@ let create_dataset_group_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      dataset_arns = option_of_yojson (value_for_key arn_list_of_yojson "DatasetArns") _list path;
      domain = value_for_key domain_of_yojson "Domain" _list path;
-     dataset_group_name = value_for_key name_of_yojson "DatasetGroupName" _list path;
+     dataset_group_name = value_for_key_or ~default:"" name_of_yojson "DatasetGroupName" _list path;
    }
     : create_dataset_group_request)
 
@@ -2303,6 +2407,6 @@ let create_auto_predictor_request_of_yojson tree path =
        option_of_yojson (value_for_key forecast_types_of_yojson "ForecastTypes") _list path;
      forecast_horizon =
        option_of_yojson (value_for_key integer_of_yojson "ForecastHorizon") _list path;
-     predictor_name = value_for_key name_of_yojson "PredictorName" _list path;
+     predictor_name = value_for_key_or ~default:"" name_of_yojson "PredictorName" _list path;
    }
     : create_auto_predictor_request)

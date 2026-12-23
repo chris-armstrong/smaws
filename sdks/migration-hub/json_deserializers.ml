@@ -24,8 +24,9 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
-     message = value_for_key error_message_of_yojson "Message" _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
+     message = value_for_key_or ~default:"" error_message_of_yojson "Message" _list path;
    }
     : throttling_exception)
 
@@ -66,7 +67,7 @@ let source_resource_of_yojson tree path =
        option_of_yojson
          (value_for_key source_resource_description_of_yojson "Description")
          _list path;
-     name = value_for_key source_resource_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" source_resource_name_of_yojson "Name" _list path;
    }
     : source_resource)
 
@@ -106,7 +107,7 @@ let resource_attribute_type_of_yojson (tree : t) path =
 let resource_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key resource_attribute_value_of_yojson "Value" _list path;
+     value = value_for_key_or ~default:"" resource_attribute_value_of_yojson "Value" _list path;
      type_ = value_for_key resource_attribute_type_of_yojson "Type" _list path;
    }
     : resource_attribute)
@@ -127,11 +128,13 @@ let put_resource_attributes_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      resource_attribute_list =
-       value_for_key resource_attribute_list_of_yojson "ResourceAttributeList" _list path;
+       value_for_key_or ~default:[] resource_attribute_list_of_yojson "ResourceAttributeList" _list
+         path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : put_resource_attributes_request)
 
@@ -189,13 +192,17 @@ let notify_migration_task_state_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      next_update_seconds =
-       value_for_key next_update_seconds_of_yojson "NextUpdateSeconds" _list path;
-     update_date_time = value_for_key update_date_time_of_yojson "UpdateDateTime" _list path;
+       value_for_key_or ~default:0 next_update_seconds_of_yojson "NextUpdateSeconds" _list path;
+     update_date_time =
+       value_for_key_or
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
+         update_date_time_of_yojson "UpdateDateTime" _list path;
      task = value_for_key task_of_yojson "Task" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : notify_migration_task_state_request)
 
@@ -222,7 +229,8 @@ let notify_application_state_request_of_yojson tree path =
      update_date_time =
        option_of_yojson (value_for_key update_date_time_of_yojson "UpdateDateTime") _list path;
      status = value_for_key application_status_of_yojson "Status" _list path;
-     application_id = value_for_key application_id_of_yojson "ApplicationId" _list path;
+     application_id =
+       value_for_key_or ~default:"" application_id_of_yojson "ApplicationId" _list path;
    }
     : notify_application_state_request)
 
@@ -309,9 +317,10 @@ let list_source_resources_request_of_yojson tree path =
          _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : list_source_resources_request)
 
@@ -373,9 +382,10 @@ let list_migration_task_updates_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : list_migration_task_updates_request)
 
@@ -389,7 +399,8 @@ let discovered_resource_of_yojson tree path =
        option_of_yojson
          (value_for_key discovered_resource_description_of_yojson "Description")
          _list path;
-     configuration_id = value_for_key configuration_id_of_yojson "ConfigurationId" _list path;
+     configuration_id =
+       value_for_key_or ~default:"" configuration_id_of_yojson "ConfigurationId" _list path;
    }
     : discovered_resource)
 
@@ -414,9 +425,10 @@ let list_discovered_resources_request_of_yojson tree path =
        option_of_yojson (value_for_key max_results_resources_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : list_discovered_resources_request)
 
@@ -430,7 +442,7 @@ let created_artifact_of_yojson tree path =
        option_of_yojson
          (value_for_key created_artifact_description_of_yojson "Description")
          _list path;
-     name = value_for_key created_artifact_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" created_artifact_name_of_yojson "Name" _list path;
    }
     : created_artifact)
 
@@ -456,9 +468,10 @@ let list_created_artifacts_request_of_yojson tree path =
          _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : list_created_artifacts_request)
 
@@ -509,9 +522,10 @@ let import_migration_task_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : import_migration_task_request)
 
@@ -524,11 +538,12 @@ let disassociate_source_resource_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      source_resource_name =
-       value_for_key source_resource_name_of_yojson "SourceResourceName" _list path;
+       value_for_key_or ~default:"" source_resource_name_of_yojson "SourceResourceName" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : disassociate_source_resource_request)
 
@@ -540,11 +555,13 @@ let disassociate_discovered_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
-     configuration_id = value_for_key configuration_id_of_yojson "ConfigurationId" _list path;
+     configuration_id =
+       value_for_key_or ~default:"" configuration_id_of_yojson "ConfigurationId" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : disassociate_discovered_resource_request)
 
@@ -557,11 +574,12 @@ let disassociate_created_artifact_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      created_artifact_name =
-       value_for_key created_artifact_name_of_yojson "CreatedArtifactName" _list path;
+       value_for_key_or ~default:"" created_artifact_name_of_yojson "CreatedArtifactName" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : disassociate_created_artifact_request)
 
@@ -577,9 +595,10 @@ let describe_migration_task_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : describe_migration_task_request)
 
@@ -595,7 +614,10 @@ let describe_application_state_result_of_yojson tree path =
 
 let describe_application_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ application_id = value_for_key application_id_of_yojson "ApplicationId" _list path }
+  ({
+     application_id =
+       value_for_key_or ~default:"" application_id_of_yojson "ApplicationId" _list path;
+   }
     : describe_application_state_request)
 
 let delete_progress_update_stream_result_of_yojson tree path =
@@ -607,7 +629,8 @@ let delete_progress_update_stream_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      progress_update_stream_name =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStreamName" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStreamName"
+         _list path;
    }
     : delete_progress_update_stream_request)
 
@@ -620,7 +643,8 @@ let create_progress_update_stream_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      progress_update_stream_name =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStreamName" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStreamName"
+         _list path;
    }
     : create_progress_update_stream_request)
 
@@ -632,11 +656,15 @@ let associate_source_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
-     source_resource = value_for_key source_resource_of_yojson "SourceResource" _list path;
+     source_resource =
+       value_for_key_or
+         ~default:({ status_detail = None; description = None; name = "" } : source_resource)
+         source_resource_of_yojson "SourceResource" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : associate_source_resource_request)
 
@@ -649,11 +677,14 @@ let associate_discovered_resource_request_of_yojson tree path =
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
      discovered_resource =
-       value_for_key discovered_resource_of_yojson "DiscoveredResource" _list path;
+       value_for_key_or
+         ~default:({ description = None; configuration_id = "" } : discovered_resource)
+         discovered_resource_of_yojson "DiscoveredResource" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : associate_discovered_resource_request)
 
@@ -665,10 +696,14 @@ let associate_created_artifact_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dry_run = option_of_yojson (value_for_key dry_run_of_yojson "DryRun") _list path;
-     created_artifact = value_for_key created_artifact_of_yojson "CreatedArtifact" _list path;
+     created_artifact =
+       value_for_key_or
+         ~default:({ description = None; name = "" } : created_artifact)
+         created_artifact_of_yojson "CreatedArtifact" _list path;
      migration_task_name =
-       value_for_key migration_task_name_of_yojson "MigrationTaskName" _list path;
+       value_for_key_or ~default:"" migration_task_name_of_yojson "MigrationTaskName" _list path;
      progress_update_stream =
-       value_for_key progress_update_stream_of_yojson "ProgressUpdateStream" _list path;
+       value_for_key_or ~default:"" progress_update_stream_of_yojson "ProgressUpdateStream" _list
+         path;
    }
     : associate_created_artifact_request)

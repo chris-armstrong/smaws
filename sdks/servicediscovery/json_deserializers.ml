@@ -29,7 +29,7 @@ let record_tt_l_of_yojson = long_of_yojson
 let dns_record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tt_l = value_for_key record_tt_l_of_yojson "TTL" _list path;
+     tt_l = value_for_key_or ~default:0L record_tt_l_of_yojson "TTL" _list path;
      type_ = value_for_key record_type_of_yojson "Type" _list path;
    }
     : dns_record)
@@ -38,7 +38,7 @@ let dns_record_list_of_yojson tree path = list_of_yojson dns_record_of_yojson tr
 
 let dns_config_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ dns_records = value_for_key dns_record_list_of_yojson "DnsRecords" _list path }
+  ({ dns_records = value_for_key_or ~default:[] dns_record_list_of_yojson "DnsRecords" _list path }
     : dns_config_change)
 
 let health_check_type_of_yojson (tree : t) path =
@@ -80,8 +80,12 @@ let service_change_of_yojson tree path =
 let update_service_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     service = value_for_key service_change_of_yojson "Service" _list path;
-     id = value_for_key arn_of_yojson "Id" _list path;
+     service =
+       value_for_key_or
+         ~default:
+           ({ health_check_config = None; dns_config = None; description = None } : service_change)
+         service_change_of_yojson "Service" _list path;
+     id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path;
    }
     : update_service_request)
 
@@ -98,8 +102,9 @@ let service_attributes_map_of_yojson tree path =
 let update_service_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attributes = value_for_key service_attributes_map_of_yojson "Attributes" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     attributes =
+       value_for_key_or ~default:[] service_attributes_map_of_yojson "Attributes" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : update_service_attributes_request)
 
@@ -140,18 +145,23 @@ let resource_id_of_yojson = string_of_yojson
 
 let soa_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ tt_l = value_for_key record_tt_l_of_yojson "TTL" _list path } : soa_change)
+  ({ tt_l = value_for_key_or ~default:0L record_tt_l_of_yojson "TTL" _list path } : soa_change)
 
 let public_dns_properties_mutable_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ so_a = value_for_key soa_change_of_yojson "SOA" _list path }
+  ({
+     so_a =
+       value_for_key_or ~default:({ tt_l = 0L } : soa_change) soa_change_of_yojson "SOA" _list path;
+   }
     : public_dns_properties_mutable_change)
 
 let public_dns_namespace_properties_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dns_properties =
-       value_for_key public_dns_properties_mutable_change_of_yojson "DnsProperties" _list path;
+       value_for_key_or
+         ~default:({ so_a = ({ tt_l = 0L } : soa_change) } : public_dns_properties_mutable_change)
+         public_dns_properties_mutable_change_of_yojson "DnsProperties" _list path;
    }
     : public_dns_namespace_properties_change)
 
@@ -170,10 +180,13 @@ let public_dns_namespace_change_of_yojson tree path =
 let update_public_dns_namespace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     namespace = value_for_key public_dns_namespace_change_of_yojson "Namespace" _list path;
+     namespace =
+       value_for_key_or
+         ~default:({ properties = None; description = None } : public_dns_namespace_change)
+         public_dns_namespace_change_of_yojson "Namespace" _list path;
      updater_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "UpdaterRequestId") _list path;
-     id = value_for_key arn_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path;
    }
     : update_public_dns_namespace_request)
 
@@ -196,14 +209,19 @@ let update_private_dns_namespace_response_of_yojson tree path =
 
 let private_dns_properties_mutable_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ so_a = value_for_key soa_change_of_yojson "SOA" _list path }
+  ({
+     so_a =
+       value_for_key_or ~default:({ tt_l = 0L } : soa_change) soa_change_of_yojson "SOA" _list path;
+   }
     : private_dns_properties_mutable_change)
 
 let private_dns_namespace_properties_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dns_properties =
-       value_for_key private_dns_properties_mutable_change_of_yojson "DnsProperties" _list path;
+       value_for_key_or
+         ~default:({ so_a = ({ tt_l = 0L } : soa_change) } : private_dns_properties_mutable_change)
+         private_dns_properties_mutable_change_of_yojson "DnsProperties" _list path;
    }
     : private_dns_namespace_properties_change)
 
@@ -222,10 +240,13 @@ let private_dns_namespace_change_of_yojson tree path =
 let update_private_dns_namespace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     namespace = value_for_key private_dns_namespace_change_of_yojson "Namespace" _list path;
+     namespace =
+       value_for_key_or
+         ~default:({ properties = None; description = None } : private_dns_namespace_change)
+         private_dns_namespace_change_of_yojson "Namespace" _list path;
      updater_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "UpdaterRequestId") _list path;
-     id = value_for_key arn_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path;
    }
     : update_private_dns_namespace_request)
 
@@ -242,8 +263,8 @@ let update_instance_custom_health_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      status = value_for_key custom_health_status_of_yojson "Status" _list path;
-     instance_id = value_for_key resource_id_of_yojson "InstanceId" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     instance_id = value_for_key_or ~default:"" resource_id_of_yojson "InstanceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : update_instance_custom_health_status_request)
 
@@ -266,16 +287,22 @@ let update_http_namespace_response_of_yojson tree path =
 
 let http_namespace_change_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ description = value_for_key resource_description_of_yojson "Description" _list path }
+  ({
+     description =
+       value_for_key_or ~default:"" resource_description_of_yojson "Description" _list path;
+   }
     : http_namespace_change)
 
 let update_http_namespace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     namespace = value_for_key http_namespace_change_of_yojson "Namespace" _list path;
+     namespace =
+       value_for_key_or
+         ~default:({ description = "" } : http_namespace_change)
+         http_namespace_change_of_yojson "Namespace" _list path;
      updater_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "UpdaterRequestId") _list path;
-     id = value_for_key arn_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path;
    }
     : update_http_namespace_request)
 
@@ -290,8 +317,9 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -319,8 +347,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -329,8 +357,9 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -368,7 +397,7 @@ let routing_policy_of_yojson (tree : t) path =
 let dns_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     dns_records = value_for_key dns_record_list_of_yojson "DnsRecords" _list path;
+     dns_records = value_for_key_or ~default:[] dns_record_list_of_yojson "DnsRecords" _list path;
      routing_policy =
        option_of_yojson (value_for_key routing_policy_of_yojson "RoutingPolicy") _list path;
      namespace_id = option_of_yojson (value_for_key resource_id_of_yojson "NamespaceId") _list path;
@@ -438,7 +467,7 @@ let service_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
-     values = value_for_key filter_values_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
      name = value_for_key service_filter_name_of_yojson "Name" _list path;
    }
     : service_filter)
@@ -501,7 +530,7 @@ let service_of_yojson tree path =
 
 let so_a_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ tt_l = value_for_key record_tt_l_of_yojson "TTL" _list path } : so_a)
+  ({ tt_l = value_for_key_or ~default:0L record_tt_l_of_yojson "TTL" _list path } : so_a)
 
 let resource_limit_exceeded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -523,11 +552,11 @@ let attributes_of_yojson tree path = map_of_yojson attr_key_of_yojson attr_value
 let register_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attributes = value_for_key attributes_of_yojson "Attributes" _list path;
+     attributes = value_for_key_or ~default:[] attributes_of_yojson "Attributes" _list path;
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
-     instance_id = value_for_key instance_id_of_yojson "InstanceId" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     instance_id = value_for_key_or ~default:"" instance_id_of_yojson "InstanceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : register_instance_request)
 
@@ -538,7 +567,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
+  ({
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+   }
     : list_tags_for_resource_request)
 
 let next_token_of_yojson = string_of_yojson
@@ -610,7 +642,7 @@ let operation_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
-     values = value_for_key filter_values_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
      name = value_for_key operation_filter_name_of_yojson "Name" _list path;
    }
     : operation_filter)
@@ -708,7 +740,7 @@ let namespace_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      condition = option_of_yojson (value_for_key filter_condition_of_yojson "Condition") _list path;
-     values = value_for_key filter_values_of_yojson "Values" _list path;
+     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
      name = value_for_key namespace_filter_name_of_yojson "Name" _list path;
    }
     : namespace_filter)
@@ -752,7 +784,7 @@ let list_instances_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : list_instances_request)
 
@@ -766,7 +798,7 @@ let get_service_attributes_response_of_yojson tree path =
 
 let get_service_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ service_id = value_for_key arn_of_yojson "ServiceId" _list path }
+  ({ service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path }
     : get_service_attributes_request)
 
 let get_service_response_of_yojson tree path =
@@ -776,7 +808,7 @@ let get_service_response_of_yojson tree path =
 
 let get_service_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key arn_of_yojson "Id" _list path } : get_service_request)
+  ({ id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path } : get_service_request)
 
 let operation_not_found_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -838,7 +870,7 @@ let get_operation_request_of_yojson tree path =
   ({
      owner_account =
        option_of_yojson (value_for_key aws_account_id_of_yojson "OwnerAccount") _list path;
-     operation_id = value_for_key operation_id_of_yojson "OperationId" _list path;
+     operation_id = value_for_key_or ~default:"" operation_id_of_yojson "OperationId" _list path;
    }
     : get_operation_request)
 
@@ -870,7 +902,7 @@ let get_namespace_response_of_yojson tree path =
 
 let get_namespace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key arn_of_yojson "Id" _list path } : get_namespace_request)
+  ({ id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path } : get_namespace_request)
 
 let health_status_of_yojson (tree : t) path =
   ((match tree with
@@ -902,7 +934,7 @@ let get_instances_health_status_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      instances = option_of_yojson (value_for_key instance_id_list_of_yojson "Instances") _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : get_instances_health_status_request)
 
@@ -914,7 +946,7 @@ let instance_of_yojson tree path =
      attributes = option_of_yojson (value_for_key attributes_of_yojson "Attributes") _list path;
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
-     id = value_for_key resource_id_of_yojson "Id" _list path;
+     id = value_for_key_or ~default:"" resource_id_of_yojson "Id" _list path;
    }
     : instance)
 
@@ -930,8 +962,8 @@ let get_instance_response_of_yojson tree path =
 let get_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_id = value_for_key resource_id_of_yojson "InstanceId" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     instance_id = value_for_key_or ~default:"" resource_id_of_yojson "InstanceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : get_instance_request)
 
@@ -955,8 +987,9 @@ let discover_instances_revision_request_of_yojson tree path =
   ({
      owner_account =
        option_of_yojson (value_for_key aws_account_id_of_yojson "OwnerAccount") _list path;
-     service_name = value_for_key service_name_of_yojson "ServiceName" _list path;
-     namespace_name = value_for_key namespace_name_of_yojson "NamespaceName" _list path;
+     service_name = value_for_key_or ~default:"" service_name_of_yojson "ServiceName" _list path;
+     namespace_name =
+       value_for_key_or ~default:"" namespace_name_of_yojson "NamespaceName" _list path;
    }
     : discover_instances_revision_request)
 
@@ -1014,8 +1047,9 @@ let discover_instances_request_of_yojson tree path =
        option_of_yojson (value_for_key attributes_of_yojson "QueryParameters") _list path;
      max_results =
        option_of_yojson (value_for_key discover_max_results_of_yojson "MaxResults") _list path;
-     service_name = value_for_key service_name_of_yojson "ServiceName" _list path;
-     namespace_name = value_for_key namespace_name_of_yojson "NamespaceName" _list path;
+     service_name = value_for_key_or ~default:"" service_name_of_yojson "ServiceName" _list path;
+     namespace_name =
+       value_for_key_or ~default:"" namespace_name_of_yojson "NamespaceName" _list path;
    }
     : discover_instances_request)
 
@@ -1029,8 +1063,8 @@ let deregister_instance_response_of_yojson tree path =
 let deregister_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     instance_id = value_for_key resource_id_of_yojson "InstanceId" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     instance_id = value_for_key_or ~default:"" resource_id_of_yojson "InstanceId" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : deregister_instance_request)
 
@@ -1041,8 +1075,9 @@ let delete_service_attributes_response_of_yojson tree path =
 let delete_service_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attributes = value_for_key service_attribute_key_list_of_yojson "Attributes" _list path;
-     service_id = value_for_key arn_of_yojson "ServiceId" _list path;
+     attributes =
+       value_for_key_or ~default:[] service_attribute_key_list_of_yojson "Attributes" _list path;
+     service_id = value_for_key_or ~default:"" arn_of_yojson "ServiceId" _list path;
    }
     : delete_service_attributes_request)
 
@@ -1052,7 +1087,7 @@ let delete_service_response_of_yojson tree path =
 
 let delete_service_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key arn_of_yojson "Id" _list path } : delete_service_request)
+  ({ id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path } : delete_service_request)
 
 let delete_namespace_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1063,7 +1098,7 @@ let delete_namespace_response_of_yojson tree path =
 
 let delete_namespace_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key arn_of_yojson "Id" _list path } : delete_namespace_request)
+  ({ id = value_for_key_or ~default:"" arn_of_yojson "Id" _list path } : delete_namespace_request)
 
 let create_service_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1087,7 +1122,7 @@ let create_service_request_of_yojson tree path =
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
      namespace_id = option_of_yojson (value_for_key arn_of_yojson "NamespaceId") _list path;
-     name = value_for_key service_name_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" service_name_of_yojson "Name" _list path;
    }
     : create_service_request)
 
@@ -1112,13 +1147,16 @@ let namespace_name_public_of_yojson = string_of_yojson
 
 let public_dns_properties_mutable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ so_a = value_for_key so_a_of_yojson "SOA" _list path } : public_dns_properties_mutable)
+  ({ so_a = value_for_key_or ~default:({ tt_l = 0L } : so_a) so_a_of_yojson "SOA" _list path }
+    : public_dns_properties_mutable)
 
 let public_dns_namespace_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dns_properties =
-       value_for_key public_dns_properties_mutable_of_yojson "DnsProperties" _list path;
+       value_for_key_or
+         ~default:({ so_a = ({ tt_l = 0L } : so_a) } : public_dns_properties_mutable)
+         public_dns_properties_mutable_of_yojson "DnsProperties" _list path;
    }
     : public_dns_namespace_properties)
 
@@ -1134,7 +1172,7 @@ let create_public_dns_namespace_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
-     name = value_for_key namespace_name_public_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" namespace_name_public_of_yojson "Name" _list path;
    }
     : create_public_dns_namespace_request)
 
@@ -1149,13 +1187,16 @@ let namespace_name_private_of_yojson = string_of_yojson
 
 let private_dns_properties_mutable_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ so_a = value_for_key so_a_of_yojson "SOA" _list path } : private_dns_properties_mutable)
+  ({ so_a = value_for_key_or ~default:({ tt_l = 0L } : so_a) so_a_of_yojson "SOA" _list path }
+    : private_dns_properties_mutable)
 
 let private_dns_namespace_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dns_properties =
-       value_for_key private_dns_properties_mutable_of_yojson "DnsProperties" _list path;
+       value_for_key_or
+         ~default:({ so_a = ({ tt_l = 0L } : so_a) } : private_dns_properties_mutable)
+         private_dns_properties_mutable_of_yojson "DnsProperties" _list path;
    }
     : private_dns_namespace_properties)
 
@@ -1167,12 +1208,12 @@ let create_private_dns_namespace_request_of_yojson tree path =
          (value_for_key private_dns_namespace_properties_of_yojson "Properties")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     vpc = value_for_key resource_id_of_yojson "Vpc" _list path;
+     vpc = value_for_key_or ~default:"" resource_id_of_yojson "Vpc" _list path;
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
-     name = value_for_key namespace_name_private_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" namespace_name_private_of_yojson "Name" _list path;
    }
     : create_private_dns_namespace_request)
 
@@ -1191,6 +1232,6 @@ let create_http_namespace_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
      creator_request_id =
        option_of_yojson (value_for_key resource_id_of_yojson "CreatorRequestId") _list path;
-     name = value_for_key namespace_name_http_of_yojson "Name" _list path;
+     name = value_for_key_or ~default:"" namespace_name_http_of_yojson "Name" _list path;
    }
     : create_http_namespace_request)

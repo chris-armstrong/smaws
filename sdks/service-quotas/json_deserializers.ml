@@ -72,8 +72,9 @@ let input_tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree p
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key input_tag_keys_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key_or ~default:[] input_tag_keys_of_yojson "TagKeys" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -98,8 +99,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key tag_value_of_yojson "Value" _list path;
-     key = value_for_key tag_key_of_yojson "Key" _list path;
+     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
+     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -108,8 +109,9 @@ let input_tags_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key input_tags_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key_or ~default:[] input_tags_of_yojson "Tags" _list path;
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -288,7 +290,8 @@ let requested_service_quota_change_of_yojson tree path =
          (value_for_key applied_level_enum_of_yojson "QuotaRequestedAtLevel")
          _list path;
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      quota_arn = option_of_yojson (value_for_key quota_arn_of_yojson "QuotaArn") _list path;
      requester = option_of_yojson (value_for_key requester_of_yojson "Requester") _list path;
      last_updated = option_of_yojson (value_for_key date_time_of_yojson "LastUpdated") _list path;
@@ -325,9 +328,9 @@ let request_service_quota_increase_request_of_yojson tree path =
          (value_for_key support_case_allowed_of_yojson "SupportCaseAllowed")
          _list path;
      context_id = option_of_yojson (value_for_key quota_context_id_of_yojson "ContextId") _list path;
-     desired_value = value_for_key quota_value_of_yojson "DesiredValue" _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     desired_value = value_for_key_or ~default:0. quota_value_of_yojson "DesiredValue" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : request_service_quota_increase_request)
 
@@ -346,7 +349,8 @@ let aws_region_of_yojson = string_of_yojson
 let service_quota_increase_request_in_template_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
      aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
      desired_value =
@@ -372,10 +376,10 @@ let put_service_quota_increase_request_into_template_response_of_yojson tree pat
 let put_service_quota_increase_request_into_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     desired_value = value_for_key quota_value_of_yojson "DesiredValue" _list path;
-     aws_region = value_for_key aws_region_of_yojson "AwsRegion" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
+     desired_value = value_for_key_or ~default:0. quota_value_of_yojson "DesiredValue" _list path;
+     aws_region = value_for_key_or ~default:"" aws_region_of_yojson "AwsRegion" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
    }
     : put_service_quota_increase_request_into_template_request)
 
@@ -388,7 +392,10 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
+  ({
+     resource_ar_n =
+       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+   }
     : list_tags_for_resource_request)
 
 let next_token_of_yojson = string_of_yojson
@@ -514,9 +521,10 @@ let service_quota_of_yojson tree path =
      error_reason = option_of_yojson (value_for_key error_reason_of_yojson "ErrorReason") _list path;
      period = option_of_yojson (value_for_key quota_period_of_yojson "Period") _list path;
      usage_metric = option_of_yojson (value_for_key metric_info_of_yojson "UsageMetric") _list path;
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      adjustable =
-       option_of_yojson (value_for_key quota_adjustable_of_yojson "Adjustable") _list path;
+       Some (value_for_key_or ~default:false quota_adjustable_of_yojson "Adjustable" _list path);
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
      value = option_of_yojson (value_for_key quota_value_of_yojson "Value") _list path;
      quota_name = option_of_yojson (value_for_key quota_name_of_yojson "QuotaName") _list path;
@@ -549,7 +557,7 @@ let list_service_quotas_request_of_yojson tree path =
      quota_code = option_of_yojson (value_for_key quota_code_of_yojson "QuotaCode") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : list_service_quotas_request)
 
@@ -603,8 +611,8 @@ let list_requested_service_quota_change_history_by_quota_request_of_yojson tree 
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      status = option_of_yojson (value_for_key request_status_of_yojson "Status") _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : list_requested_service_quota_change_history_by_quota_request)
 
@@ -648,7 +656,7 @@ let list_aws_default_service_quotas_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : list_aws_default_service_quotas_request)
 
@@ -666,9 +674,9 @@ let get_service_quota_increase_request_from_template_response_of_yojson tree pat
 let get_service_quota_increase_request_from_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     aws_region = value_for_key aws_region_of_yojson "AwsRegion" _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     aws_region = value_for_key_or ~default:"" aws_region_of_yojson "AwsRegion" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : get_service_quota_increase_request_from_template_request)
 
@@ -681,8 +689,8 @@ let get_service_quota_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      context_id = option_of_yojson (value_for_key quota_context_id_of_yojson "ContextId") _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : get_service_quota_request)
 
@@ -698,7 +706,7 @@ let get_requested_service_quota_change_response_of_yojson tree path =
 
 let get_requested_service_quota_change_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ request_id = value_for_key request_id_of_yojson "RequestId" _list path }
+  ({ request_id = value_for_key_or ~default:"" request_id_of_yojson "RequestId" _list path }
     : get_requested_service_quota_change_request)
 
 let default_value_of_yojson = double_of_yojson
@@ -708,7 +716,7 @@ let quota_utilization_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      adjustable =
-       option_of_yojson (value_for_key quota_adjustable_of_yojson "Adjustable") _list path;
+       Some (value_for_key_or ~default:false quota_adjustable_of_yojson "Adjustable" _list path);
      service_name = option_of_yojson (value_for_key service_name_of_yojson "ServiceName") _list path;
      applied_value =
        option_of_yojson (value_for_key applied_value_of_yojson "AppliedValue") _list path;
@@ -755,7 +763,7 @@ let get_quota_utilization_report_request_of_yojson tree path =
      max_results =
        option_of_yojson (value_for_key max_results_utilization_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     report_id = value_for_key report_id_of_yojson "ReportId" _list path;
+     report_id = value_for_key_or ~default:"" report_id_of_yojson "ReportId" _list path;
    }
     : get_quota_utilization_report_request)
 
@@ -767,8 +775,8 @@ let get_aws_default_service_quota_response_of_yojson tree path =
 let get_aws_default_service_quota_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : get_aws_default_service_quota_request)
 
@@ -858,9 +866,9 @@ let delete_service_quota_increase_request_from_template_response_of_yojson tree 
 let delete_service_quota_increase_request_from_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     aws_region = value_for_key aws_region_of_yojson "AwsRegion" _list path;
-     quota_code = value_for_key quota_code_of_yojson "QuotaCode" _list path;
-     service_code = value_for_key service_code_of_yojson "ServiceCode" _list path;
+     aws_region = value_for_key_or ~default:"" aws_region_of_yojson "AwsRegion" _list path;
+     quota_code = value_for_key_or ~default:"" quota_code_of_yojson "QuotaCode" _list path;
+     service_code = value_for_key_or ~default:"" service_code_of_yojson "ServiceCode" _list path;
    }
     : delete_service_quota_increase_request_from_template_request)
 
@@ -870,7 +878,7 @@ let create_support_case_response_of_yojson tree path =
 
 let create_support_case_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ request_id = value_for_key request_id_of_yojson "RequestId" _list path }
+  ({ request_id = value_for_key_or ~default:"" request_id_of_yojson "RequestId" _list path }
     : create_support_case_request)
 
 let organization_not_in_all_features_mode_exception_of_yojson tree path =

@@ -46,8 +46,8 @@ let untag_resource_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
-     resource_ar_n = Smaws_Lib.Xml.Parse.required "ResourceARN" (( ! ) r_resource_ar_n) i;
+     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
+     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
    }
     : untag_resource_input)
 
@@ -169,8 +169,8 @@ let tag_of_xml i =
           r_key := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
-     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
+     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
+     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
    }
     : tag)
 
@@ -196,8 +196,8 @@ let tag_resource_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
-     resource_ar_n = Smaws_Lib.Xml.Parse.required "ResourceARN" (( ! ) r_resource_ar_n) i;
+     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
    }
     : tag_resource_input)
 
@@ -234,7 +234,7 @@ let stop_metric_streams_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ names = Smaws_Lib.Xml.Parse.required "Names" (( ! ) r_names) i } : stop_metric_streams_input)
+  ({ names = Stdlib.Option.value (( ! ) r_names) ~default:[] } : stop_metric_streams_input)
 
 let missing_required_parameter_exception_of_xml i =
   let r_message = ref None in
@@ -305,10 +305,10 @@ let statistic_set_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     maximum = Smaws_Lib.Xml.Parse.required "Maximum" (( ! ) r_maximum) i;
-     minimum = Smaws_Lib.Xml.Parse.required "Minimum" (( ! ) r_minimum) i;
-     sum = Smaws_Lib.Xml.Parse.required "Sum" (( ! ) r_sum) i;
-     sample_count = Smaws_Lib.Xml.Parse.required "SampleCount" (( ! ) r_sample_count) i;
+     maximum = Stdlib.Option.value (( ! ) r_maximum) ~default:0.;
+     minimum = Stdlib.Option.value (( ! ) r_minimum) ~default:0.;
+     sum = Stdlib.Option.value (( ! ) r_sum) ~default:0.;
+     sample_count = Stdlib.Option.value (( ! ) r_sample_count) ~default:0.;
    }
     : statistic_set)
 
@@ -346,7 +346,7 @@ let start_metric_streams_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ names = Smaws_Lib.Xml.Parse.required "Names" (( ! ) r_names) i } : start_metric_streams_input)
+  ({ names = Stdlib.Option.value (( ! ) r_names) ~default:[] } : start_metric_streams_input)
 
 let standard_unit_of_xml i =
   let s = Smaws_Lib.Xml.Parse.Read.data i in
@@ -407,8 +407,8 @@ let dimension_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> dimension_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : dimension)
 
@@ -498,9 +498,9 @@ let set_alarm_state_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      state_reason_data = ( ! ) r_state_reason_data;
-     state_reason = Smaws_Lib.Xml.Parse.required "StateReason" (( ! ) r_state_reason) i;
+     state_reason = Stdlib.Option.value (( ! ) r_state_reason) ~default:"";
      state_value = Smaws_Lib.Xml.Parse.required "StateValue" (( ! ) r_state_value) i;
-     alarm_name = Smaws_Lib.Xml.Parse.required "AlarmName" (( ! ) r_alarm_name) i;
+     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
    }
     : set_alarm_state_input)
 
@@ -565,8 +565,7 @@ let schedule_configuration_of_xml i =
   ({
      end_time_offset = ( ! ) r_end_time_offset;
      start_time_offset = ( ! ) r_start_time_offset;
-     schedule_expression =
-       Smaws_Lib.Xml.Parse.required "ScheduleExpression" (( ! ) r_schedule_expression) i;
+     schedule_expression = Stdlib.Option.value (( ! ) r_schedule_expression) ~default:"";
    }
     : schedule_configuration)
 
@@ -640,15 +639,16 @@ let scheduled_query_configuration_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     aggregation_expression =
-       Smaws_Lib.Xml.Parse.required "AggregationExpression" (( ! ) r_aggregation_expression) i;
+     aggregation_expression = Stdlib.Option.value (( ! ) r_aggregation_expression) ~default:"";
      schedule_configuration =
-       Smaws_Lib.Xml.Parse.required "ScheduleConfiguration" (( ! ) r_schedule_configuration) i;
-     scheduled_query_role_ar_n =
-       Smaws_Lib.Xml.Parse.required "ScheduledQueryRoleARN" (( ! ) r_scheduled_query_role_ar_n) i;
+       Stdlib.Option.value (( ! ) r_schedule_configuration)
+         ~default:
+           ({ end_time_offset = None; start_time_offset = None; schedule_expression = "" }
+             : schedule_configuration);
+     scheduled_query_role_ar_n = Stdlib.Option.value (( ! ) r_scheduled_query_role_ar_n) ~default:"";
      query_ar_n = ( ! ) r_query_ar_n;
      log_group_identifiers = ( ! ) r_log_group_identifiers;
-     query_string = Smaws_Lib.Xml.Parse.required "QueryString" (( ! ) r_query_string) i;
+     query_string = Stdlib.Option.value (( ! ) r_query_string) ~default:"";
    }
     : scheduled_query_configuration)
 
@@ -675,8 +675,8 @@ let schedule_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      timezone = ( ! ) r_timezone;
-     duration = Smaws_Lib.Xml.Parse.required "Duration" (( ! ) r_duration) i;
-     expression = Smaws_Lib.Xml.Parse.required "Expression" (( ! ) r_expression) i;
+     duration = Stdlib.Option.value (( ! ) r_duration) ~default:"";
+     expression = Stdlib.Option.value (( ! ) r_expression) ~default:"";
    }
     : schedule)
 
@@ -696,7 +696,12 @@ let rule_of_xml i =
           r_schedule :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Schedule" (fun i _ -> schedule_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ schedule = Smaws_Lib.Xml.Parse.required "Schedule" (( ! ) r_schedule) i } : rule)
+  ({
+     schedule =
+       Stdlib.Option.value (( ! ) r_schedule)
+         ~default:({ timezone = None; duration = ""; expression = "" } : schedule);
+   }
+    : rule)
 
 let return_data_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -738,8 +743,12 @@ let range_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "StartTime" (fun i _ -> timestamp_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     end_time = Smaws_Lib.Xml.Parse.required "EndTime" (( ! ) r_end_time) i;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
+     end_time =
+       Stdlib.Option.value (( ! ) r_end_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
    }
     : range)
 
@@ -817,8 +826,8 @@ let metric_stream_statistics_metric_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Namespace" (fun i _ -> namespace_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     metric_name = Smaws_Lib.Xml.Parse.required "MetricName" (( ! ) r_metric_name) i;
-     namespace = Smaws_Lib.Xml.Parse.required "Namespace" (( ! ) r_namespace) i;
+     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
+     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
    }
     : metric_stream_statistics_metric)
 
@@ -858,9 +867,8 @@ let metric_stream_statistics_configuration_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     additional_statistics =
-       Smaws_Lib.Xml.Parse.required "AdditionalStatistics" (( ! ) r_additional_statistics) i;
-     include_metrics = Smaws_Lib.Xml.Parse.required "IncludeMetrics" (( ! ) r_include_metrics) i;
+     additional_statistics = Stdlib.Option.value (( ! ) r_additional_statistics) ~default:[];
+     include_metrics = Stdlib.Option.value (( ! ) r_include_metrics) ~default:[];
    }
     : metric_stream_statistics_configuration)
 
@@ -965,11 +973,11 @@ let put_metric_stream_input_of_xml i =
      statistics_configurations = ( ! ) r_statistics_configurations;
      tags = ( ! ) r_tags;
      output_format = Smaws_Lib.Xml.Parse.required "OutputFormat" (( ! ) r_output_format) i;
-     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
-     firehose_arn = Smaws_Lib.Xml.Parse.required "FirehoseArn" (( ! ) r_firehose_arn) i;
+     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
+     firehose_arn = Stdlib.Option.value (( ! ) r_firehose_arn) ~default:"";
      exclude_filters = ( ! ) r_exclude_filters;
      include_filters = ( ! ) r_include_filters;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : put_metric_stream_input)
 
@@ -1076,7 +1084,7 @@ let metric_datum_of_xml i =
      value = ( ! ) r_value;
      timestamp = ( ! ) r_timestamp;
      dimensions = ( ! ) r_dimensions;
-     metric_name = Smaws_Lib.Xml.Parse.required "MetricName" (( ! ) r_metric_name) i;
+     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
    }
     : metric_datum)
 
@@ -1233,7 +1241,7 @@ let put_metric_data_input_of_xml i =
      strict_entity_validation = ( ! ) r_strict_entity_validation;
      entity_metric_data = ( ! ) r_entity_metric_data;
      metric_data = ( ! ) r_metric_data;
-     namespace = Smaws_Lib.Xml.Parse.required "Namespace" (( ! ) r_namespace) i;
+     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
    }
     : put_metric_data_input)
 
@@ -1322,9 +1330,11 @@ let metric_stat_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      unit_ = ( ! ) r_unit_;
-     stat = Smaws_Lib.Xml.Parse.required "Stat" (( ! ) r_stat) i;
-     period = Smaws_Lib.Xml.Parse.required "Period" (( ! ) r_period) i;
-     metric = Smaws_Lib.Xml.Parse.required "Metric" (( ! ) r_metric) i;
+     stat = Stdlib.Option.value (( ! ) r_stat) ~default:"";
+     period = Stdlib.Option.value (( ! ) r_period) ~default:0;
+     metric =
+       Stdlib.Option.value (( ! ) r_metric)
+         ~default:({ dimensions = None; metric_name = None; namespace = None } : metric);
    }
     : metric_stat)
 
@@ -1380,7 +1390,7 @@ let metric_data_query_of_xml i =
      label = ( ! ) r_label;
      expression = ( ! ) r_expression;
      metric_stat = ( ! ) r_metric_stat;
-     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
+     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
    }
     : metric_data_query)
 
@@ -1442,7 +1452,7 @@ let alarm_prom_ql_criteria_of_xml i =
   ({
      recovery_period = ( ! ) r_recovery_period;
      pending_period = ( ! ) r_pending_period;
-     query = Smaws_Lib.Xml.Parse.required "Query" (( ! ) r_query) i;
+     query = Stdlib.Option.value (( ! ) r_query) ~default:"";
    }
     : alarm_prom_ql_criteria)
 
@@ -1696,7 +1706,7 @@ let put_metric_alarm_input_of_xml i =
      ok_actions = ( ! ) r_ok_actions;
      actions_enabled = ( ! ) r_actions_enabled;
      alarm_description = ( ! ) r_alarm_description;
-     alarm_name = Smaws_Lib.Xml.Parse.required "AlarmName" (( ! ) r_alarm_name) i;
+     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
    }
     : put_metric_alarm_input)
 
@@ -1805,8 +1815,8 @@ let managed_rule_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     resource_ar_n = Smaws_Lib.Xml.Parse.required "ResourceARN" (( ! ) r_resource_ar_n) i;
-     template_name = Smaws_Lib.Xml.Parse.required "TemplateName" (( ! ) r_template_name) i;
+     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
+     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
    }
     : managed_rule)
 
@@ -1827,7 +1837,7 @@ let put_managed_insight_rules_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ managed_rules = Smaws_Lib.Xml.Parse.required "ManagedRules" (( ! ) r_managed_rules) i }
+  ({ managed_rules = Stdlib.Option.value (( ! ) r_managed_rules) ~default:[] }
     : put_managed_insight_rules_input)
 
 let action_log_line_count_of_xml i =
@@ -1972,11 +1982,9 @@ let put_log_alarm_input_of_xml i =
      treat_missing_data = ( ! ) r_treat_missing_data;
      comparison_operator =
        Smaws_Lib.Xml.Parse.required "ComparisonOperator" (( ! ) r_comparison_operator) i;
-     threshold = Smaws_Lib.Xml.Parse.required "Threshold" (( ! ) r_threshold) i;
-     query_results_to_alarm =
-       Smaws_Lib.Xml.Parse.required "QueryResultsToAlarm" (( ! ) r_query_results_to_alarm) i;
-     query_results_to_evaluate =
-       Smaws_Lib.Xml.Parse.required "QueryResultsToEvaluate" (( ! ) r_query_results_to_evaluate) i;
+     threshold = Stdlib.Option.value (( ! ) r_threshold) ~default:0.;
+     query_results_to_alarm = Stdlib.Option.value (( ! ) r_query_results_to_alarm) ~default:0;
+     query_results_to_evaluate = Stdlib.Option.value (( ! ) r_query_results_to_evaluate) ~default:0;
      insufficient_data_actions = ( ! ) r_insufficient_data_actions;
      alarm_actions = ( ! ) r_alarm_actions;
      ok_actions = ( ! ) r_ok_actions;
@@ -1984,11 +1992,23 @@ let put_log_alarm_input_of_xml i =
      action_log_line_role_arn = ( ! ) r_action_log_line_role_arn;
      action_log_line_count = ( ! ) r_action_log_line_count;
      scheduled_query_configuration =
-       Smaws_Lib.Xml.Parse.required "ScheduledQueryConfiguration"
+       Stdlib.Option.value
          (( ! ) r_scheduled_query_configuration)
-         i;
+         ~default:
+           ({
+              tags = None;
+              aggregation_expression = "";
+              schedule_configuration =
+                ({ end_time_offset = None; start_time_offset = None; schedule_expression = "" }
+                  : schedule_configuration);
+              scheduled_query_role_ar_n = "";
+              query_ar_n = None;
+              log_group_identifiers = None;
+              query_string = "";
+            }
+             : scheduled_query_configuration);
      alarm_description = ( ! ) r_alarm_description;
-     alarm_name = Smaws_Lib.Xml.Parse.required "AlarmName" (( ! ) r_alarm_name) i;
+     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
    }
     : put_log_alarm_input)
 
@@ -2044,9 +2064,9 @@ let put_insight_rule_input_of_xml i =
   ({
      apply_on_transformed_logs = ( ! ) r_apply_on_transformed_logs;
      tags = ( ! ) r_tags;
-     rule_definition = Smaws_Lib.Xml.Parse.required "RuleDefinition" (( ! ) r_rule_definition) i;
+     rule_definition = Stdlib.Option.value (( ! ) r_rule_definition) ~default:"";
      rule_state = ( ! ) r_rule_state;
-     rule_name = Smaws_Lib.Xml.Parse.required "RuleName" (( ! ) r_rule_name) i;
+     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
    }
     : put_insight_rule_input)
 
@@ -2133,8 +2153,8 @@ let put_dashboard_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     dashboard_body = Smaws_Lib.Xml.Parse.required "DashboardBody" (( ! ) r_dashboard_body) i;
-     dashboard_name = Smaws_Lib.Xml.Parse.required "DashboardName" (( ! ) r_dashboard_name) i;
+     dashboard_body = Stdlib.Option.value (( ! ) r_dashboard_body) ~default:"";
+     dashboard_name = Stdlib.Option.value (( ! ) r_dashboard_name) ~default:"";
    }
     : put_dashboard_input)
 
@@ -2278,8 +2298,8 @@ let put_composite_alarm_input_of_xml i =
      tags = ( ! ) r_tags;
      ok_actions = ( ! ) r_ok_actions;
      insufficient_data_actions = ( ! ) r_insufficient_data_actions;
-     alarm_rule = Smaws_Lib.Xml.Parse.required "AlarmRule" (( ! ) r_alarm_rule) i;
-     alarm_name = Smaws_Lib.Xml.Parse.required "AlarmName" (( ! ) r_alarm_name) i;
+     alarm_rule = Stdlib.Option.value (( ! ) r_alarm_rule) ~default:"";
+     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
      alarm_description = ( ! ) r_alarm_description;
      alarm_actions = ( ! ) r_alarm_actions;
      actions_enabled = ( ! ) r_actions_enabled;
@@ -2449,8 +2469,7 @@ let mute_targets_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> name_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Smaws_Lib.Xml.Parse.required "AlarmNames" (( ! ) r_alarm_names) i }
-    : mute_targets)
+  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] } : mute_targets)
 
 let put_alarm_mute_rule_input_of_xml i =
   let r_expire_date = ref None in
@@ -2501,9 +2520,12 @@ let put_alarm_mute_rule_input_of_xml i =
      start_date = ( ! ) r_start_date;
      tags = ( ! ) r_tags;
      mute_targets = ( ! ) r_mute_targets;
-     rule = Smaws_Lib.Xml.Parse.required "Rule" (( ! ) r_rule) i;
+     rule =
+       Stdlib.Option.value (( ! ) r_rule)
+         ~default:
+           ({ schedule = ({ timezone = None; duration = ""; expression = "" } : schedule) } : rule);
      description = ( ! ) r_description;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : put_alarm_mute_rule_input)
 
@@ -3016,8 +3038,8 @@ let managed_rule_state_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     state = Smaws_Lib.Xml.Parse.required "State" (( ! ) r_state) i;
-     rule_name = Smaws_Lib.Xml.Parse.required "RuleName" (( ! ) r_rule_name) i;
+     state = Stdlib.Option.value (( ! ) r_state) ~default:"";
+     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
    }
     : managed_rule_state)
 
@@ -3295,7 +3317,7 @@ let list_tags_for_resource_input_of_xml i =
                  (fun i _ -> amazon_resource_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_ar_n = Smaws_Lib.Xml.Parse.required "ResourceARN" (( ! ) r_resource_ar_n) i }
+  ({ resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"" }
     : list_tags_for_resource_input)
 
 let list_metrics_output_of_xml i =
@@ -3345,7 +3367,7 @@ let dimension_filter_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> dimension_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ value = ( ! ) r_value; name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i }
+  ({ value = ( ! ) r_value; name = Stdlib.Option.value (( ! ) r_name) ~default:"" }
     : dimension_filter)
 
 let dimension_filters_of_xml i =
@@ -3532,7 +3554,7 @@ let list_managed_insight_rules_input_of_xml i =
   ({
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     resource_ar_n = Smaws_Lib.Xml.Parse.required "ResourceARN" (( ! ) r_resource_ar_n) i;
+     resource_ar_n = Stdlib.Option.value (( ! ) r_resource_ar_n) ~default:"";
    }
     : list_managed_insight_rules_input)
 
@@ -3771,8 +3793,7 @@ let kms_key_not_found_exception_of_xml i =
           r_message :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i }
-    : kms_key_not_found_exception)
+  ({ message = Stdlib.Option.value (( ! ) r_message) ~default:"" } : kms_key_not_found_exception)
 
 let kms_key_disabled_exception_of_xml i =
   let r_message = ref None in
@@ -3782,8 +3803,7 @@ let kms_key_disabled_exception_of_xml i =
           r_message :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i }
-    : kms_key_disabled_exception)
+  ({ message = Stdlib.Option.value (( ! ) r_message) ~default:"" } : kms_key_disabled_exception)
 
 let kms_key_arn_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -3795,8 +3815,7 @@ let kms_access_denied_exception_of_xml i =
           r_message :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i }
-    : kms_access_denied_exception)
+  ({ message = Stdlib.Option.value (( ! ) r_message) ~default:"" } : kms_access_denied_exception)
 
 let insight_rule_schema_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -3854,10 +3873,10 @@ let insight_rule_of_xml i =
   ({
      apply_on_transformed_logs = ( ! ) r_apply_on_transformed_logs;
      managed_rule = ( ! ) r_managed_rule;
-     definition = Smaws_Lib.Xml.Parse.required "Definition" (( ! ) r_definition) i;
-     schema = Smaws_Lib.Xml.Parse.required "Schema" (( ! ) r_schema) i;
-     state = Smaws_Lib.Xml.Parse.required "State" (( ! ) r_state) i;
-     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     definition = Stdlib.Option.value (( ! ) r_definition) ~default:"";
+     schema = Stdlib.Option.value (( ! ) r_schema) ~default:"";
+     state = Stdlib.Option.value (( ! ) r_state) ~default:"";
+     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
    }
     : insight_rule)
 
@@ -3959,7 +3978,9 @@ let insight_rule_metric_datapoint_of_xml i =
      sample_count = ( ! ) r_sample_count;
      max_contributor_value = ( ! ) r_max_contributor_value;
      unique_contributors = ( ! ) r_unique_contributors;
-     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
+     timestamp =
+       Stdlib.Option.value (( ! ) r_timestamp)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
    }
     : insight_rule_metric_datapoint)
 
@@ -3992,9 +4013,10 @@ let insight_rule_contributor_datapoint_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Timestamp" (fun i _ -> timestamp_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     approximate_value =
-       Smaws_Lib.Xml.Parse.required "ApproximateValue" (( ! ) r_approximate_value) i;
-     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
+     approximate_value = Stdlib.Option.value (( ! ) r_approximate_value) ~default:0.;
+     timestamp =
+       Stdlib.Option.value (( ! ) r_timestamp)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
    }
     : insight_rule_contributor_datapoint)
 
@@ -4036,12 +4058,10 @@ let insight_rule_contributor_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     datapoints = Smaws_Lib.Xml.Parse.required "Datapoints" (( ! ) r_datapoints) i;
+     datapoints = Stdlib.Option.value (( ! ) r_datapoints) ~default:[];
      approximate_aggregate_value =
-       Smaws_Lib.Xml.Parse.required "ApproximateAggregateValue"
-         (( ! ) r_approximate_aggregate_value)
-         i;
-     keys = Smaws_Lib.Xml.Parse.required "Keys" (( ! ) r_keys) i;
+       Stdlib.Option.value (( ! ) r_approximate_aggregate_value) ~default:0.;
+     keys = Stdlib.Option.value (( ! ) r_keys) ~default:[];
    }
     : insight_rule_contributor)
 
@@ -4120,7 +4140,7 @@ let get_metric_widget_image_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      output_format = ( ! ) r_output_format;
-     metric_widget = Smaws_Lib.Xml.Parse.required "MetricWidget" (( ! ) r_metric_widget) i;
+     metric_widget = Stdlib.Option.value (( ! ) r_metric_widget) ~default:"";
    }
     : get_metric_widget_image_input)
 
@@ -4262,7 +4282,7 @@ let get_metric_stream_input_of_xml i =
                  (fun i _ -> metric_stream_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i } : get_metric_stream_input)
+  ({ name = Stdlib.Option.value (( ! ) r_name) ~default:"" } : get_metric_stream_input)
 
 let datapoint_value_map_of_xml i =
   Smaws_Lib.Xml.Parse.Read.sequences i "entry"
@@ -4463,12 +4483,16 @@ let get_metric_statistics_input_of_xml i =
      unit_ = ( ! ) r_unit_;
      extended_statistics = ( ! ) r_extended_statistics;
      statistics = ( ! ) r_statistics;
-     period = Smaws_Lib.Xml.Parse.required "Period" (( ! ) r_period) i;
-     end_time = Smaws_Lib.Xml.Parse.required "EndTime" (( ! ) r_end_time) i;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
+     period = Stdlib.Option.value (( ! ) r_period) ~default:0;
+     end_time =
+       Stdlib.Option.value (( ! ) r_end_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
      dimensions = ( ! ) r_dimensions;
-     metric_name = Smaws_Lib.Xml.Parse.required "MetricName" (( ! ) r_metric_name) i;
-     namespace = Smaws_Lib.Xml.Parse.required "Namespace" (( ! ) r_namespace) i;
+     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
+     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
    }
     : get_metric_statistics_input)
 
@@ -4572,10 +4596,13 @@ let get_metric_data_input_of_xml i =
      max_datapoints = ( ! ) r_max_datapoints;
      scan_by = ( ! ) r_scan_by;
      next_token = ( ! ) r_next_token;
-     end_time = Smaws_Lib.Xml.Parse.required "EndTime" (( ! ) r_end_time) i;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
-     metric_data_queries =
-       Smaws_Lib.Xml.Parse.required "MetricDataQueries" (( ! ) r_metric_data_queries) i;
+     end_time =
+       Stdlib.Option.value (( ! ) r_end_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     metric_data_queries = Stdlib.Option.value (( ! ) r_metric_data_queries) ~default:[];
    }
     : get_metric_data_input)
 
@@ -4706,10 +4733,14 @@ let get_insight_rule_report_input_of_xml i =
      order_by = ( ! ) r_order_by;
      metrics = ( ! ) r_metrics;
      max_contributor_count = ( ! ) r_max_contributor_count;
-     period = Smaws_Lib.Xml.Parse.required "Period" (( ! ) r_period) i;
-     end_time = Smaws_Lib.Xml.Parse.required "EndTime" (( ! ) r_end_time) i;
-     start_time = Smaws_Lib.Xml.Parse.required "StartTime" (( ! ) r_start_time) i;
-     rule_name = Smaws_Lib.Xml.Parse.required "RuleName" (( ! ) r_rule_name) i;
+     period = Stdlib.Option.value (( ! ) r_period) ~default:0;
+     end_time =
+       Stdlib.Option.value (( ! ) r_end_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     start_time =
+       Stdlib.Option.value (( ! ) r_start_time)
+         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     rule_name = Stdlib.Option.value (( ! ) r_rule_name) ~default:"";
    }
     : get_insight_rule_report_input)
 
@@ -4736,8 +4767,8 @@ let get_dataset_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      kms_key_arn = ( ! ) r_kms_key_arn;
-     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
-     dataset_id = Smaws_Lib.Xml.Parse.required "DatasetId" (( ! ) r_dataset_id) i;
+     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
+     dataset_id = Stdlib.Option.value (( ! ) r_dataset_id) ~default:"";
    }
     : get_dataset_output)
 
@@ -4754,10 +4785,7 @@ let get_dataset_input_of_xml i =
                  (fun i _ -> dataset_identifier_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     dataset_identifier =
-       Smaws_Lib.Xml.Parse.required "DatasetIdentifier" (( ! ) r_dataset_identifier) i;
-   }
+  ({ dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"" }
     : get_dataset_input)
 
 let dashboard_not_found_error_of_xml i =
@@ -4817,7 +4845,7 @@ let get_dashboard_input_of_xml i =
                  (fun i _ -> dashboard_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dashboard_name = Smaws_Lib.Xml.Parse.required "DashboardName" (( ! ) r_dashboard_name) i }
+  ({ dashboard_name = Stdlib.Option.value (( ! ) r_dashboard_name) ~default:"" }
     : get_dashboard_input)
 
 let get_alarm_mute_rule_output_of_xml i =
@@ -4914,10 +4942,7 @@ let get_alarm_mute_rule_input_of_xml i =
                  (fun i _ -> name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     alarm_mute_rule_name =
-       Smaws_Lib.Xml.Parse.required "AlarmMuteRuleName" (( ! ) r_alarm_mute_rule_name) i;
-   }
+  ({ alarm_mute_rule_name = Stdlib.Option.value (( ! ) r_alarm_mute_rule_name) ~default:"" }
     : get_alarm_mute_rule_input)
 
 let enable_insight_rules_output_of_xml i =
@@ -4950,7 +4975,7 @@ let enable_insight_rules_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Smaws_Lib.Xml.Parse.required "RuleNames" (( ! ) r_rule_names) i }
+  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
     : enable_insight_rules_input)
 
 let alarm_names_of_xml i =
@@ -4968,7 +4993,7 @@ let enable_alarm_actions_input_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Smaws_Lib.Xml.Parse.required "AlarmNames" (( ! ) r_alarm_names) i }
+  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] }
     : enable_alarm_actions_input)
 
 let disassociate_dataset_kms_key_output_of_xml i = ()
@@ -4984,10 +5009,7 @@ let disassociate_dataset_kms_key_input_of_xml i =
                  (fun i _ -> dataset_identifier_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     dataset_identifier =
-       Smaws_Lib.Xml.Parse.required "DatasetIdentifier" (( ! ) r_dataset_identifier) i;
-   }
+  ({ dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"" }
     : disassociate_dataset_kms_key_input)
 
 let disable_insight_rules_output_of_xml i =
@@ -5020,7 +5042,7 @@ let disable_insight_rules_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Smaws_Lib.Xml.Parse.required "RuleNames" (( ! ) r_rule_names) i }
+  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
     : disable_insight_rules_input)
 
 let disable_alarm_actions_input_of_xml i =
@@ -5035,7 +5057,7 @@ let disable_alarm_actions_input_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Smaws_Lib.Xml.Parse.required "AlarmNames" (( ! ) r_alarm_names) i }
+  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] }
     : disable_alarm_actions_input)
 
 let describe_insight_rules_output_of_xml i =
@@ -5340,8 +5362,8 @@ let describe_alarms_for_metric_input_of_xml i =
      dimensions = ( ! ) r_dimensions;
      extended_statistic = ( ! ) r_extended_statistic;
      statistic = ( ! ) r_statistic;
-     namespace = Smaws_Lib.Xml.Parse.required "Namespace" (( ! ) r_namespace) i;
-     metric_name = Smaws_Lib.Xml.Parse.required "MetricName" (( ! ) r_metric_name) i;
+     namespace = Stdlib.Option.value (( ! ) r_namespace) ~default:"";
+     metric_name = Stdlib.Option.value (( ! ) r_metric_name) ~default:"";
    }
     : describe_alarms_for_metric_input)
 
@@ -5954,10 +5976,9 @@ let alarm_contributor_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      state_transitioned_timestamp = ( ! ) r_state_transitioned_timestamp;
-     state_reason = Smaws_Lib.Xml.Parse.required "StateReason" (( ! ) r_state_reason) i;
-     contributor_attributes =
-       Smaws_Lib.Xml.Parse.required "ContributorAttributes" (( ! ) r_contributor_attributes) i;
-     contributor_id = Smaws_Lib.Xml.Parse.required "ContributorId" (( ! ) r_contributor_id) i;
+     state_reason = Stdlib.Option.value (( ! ) r_state_reason) ~default:"";
+     contributor_attributes = Stdlib.Option.value (( ! ) r_contributor_attributes) ~default:[];
+     contributor_id = Stdlib.Option.value (( ! ) r_contributor_id) ~default:"";
    }
     : alarm_contributor)
 
@@ -5985,8 +6006,7 @@ let describe_alarm_contributors_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     alarm_contributors =
-       Smaws_Lib.Xml.Parse.required "AlarmContributors" (( ! ) r_alarm_contributors) i;
+     alarm_contributors = Stdlib.Option.value (( ! ) r_alarm_contributors) ~default:[];
    }
     : describe_alarm_contributors_output)
 
@@ -6006,7 +6026,7 @@ let describe_alarm_contributors_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     alarm_name = Smaws_Lib.Xml.Parse.required "AlarmName" (( ! ) r_alarm_name) i;
+     alarm_name = Stdlib.Option.value (( ! ) r_alarm_name) ~default:"";
    }
     : describe_alarm_contributors_input)
 
@@ -6023,7 +6043,7 @@ let delete_metric_stream_input_of_xml i =
                  (fun i _ -> metric_stream_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i } : delete_metric_stream_input)
+  ({ name = Stdlib.Option.value (( ! ) r_name) ~default:"" } : delete_metric_stream_input)
 
 let delete_insight_rules_output_of_xml i =
   let r_failures = ref None in
@@ -6055,7 +6075,7 @@ let delete_insight_rules_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ rule_names = Smaws_Lib.Xml.Parse.required "RuleNames" (( ! ) r_rule_names) i }
+  ({ rule_names = Stdlib.Option.value (( ! ) r_rule_names) ~default:[] }
     : delete_insight_rules_input)
 
 let delete_dashboards_output_of_xml i = ()
@@ -6077,7 +6097,7 @@ let delete_dashboards_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ dashboard_names = Smaws_Lib.Xml.Parse.required "DashboardNames" (( ! ) r_dashboard_names) i }
+  ({ dashboard_names = Stdlib.Option.value (( ! ) r_dashboard_names) ~default:[] }
     : delete_dashboards_input)
 
 let delete_anomaly_detector_output_of_xml i = ()
@@ -6157,8 +6177,7 @@ let delete_alarms_input_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> alarm_name_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ alarm_names = Smaws_Lib.Xml.Parse.required "AlarmNames" (( ! ) r_alarm_names) i }
-    : delete_alarms_input)
+  ({ alarm_names = Stdlib.Option.value (( ! ) r_alarm_names) ~default:[] } : delete_alarms_input)
 
 let delete_alarm_mute_rule_input_of_xml i =
   let r_alarm_mute_rule_name = ref None in
@@ -6171,10 +6190,7 @@ let delete_alarm_mute_rule_input_of_xml i =
                  (fun i _ -> name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     alarm_mute_rule_name =
-       Smaws_Lib.Xml.Parse.required "AlarmMuteRuleName" (( ! ) r_alarm_mute_rule_name) i;
-   }
+  ({ alarm_mute_rule_name = Stdlib.Option.value (( ! ) r_alarm_mute_rule_name) ~default:"" }
     : delete_alarm_mute_rule_input)
 
 let associate_dataset_kms_key_output_of_xml i = ()
@@ -6196,8 +6212,7 @@ let associate_dataset_kms_key_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     kms_key_arn = Smaws_Lib.Xml.Parse.required "KmsKeyArn" (( ! ) r_kms_key_arn) i;
-     dataset_identifier =
-       Smaws_Lib.Xml.Parse.required "DatasetIdentifier" (( ! ) r_dataset_identifier) i;
+     kms_key_arn = Stdlib.Option.value (( ! ) r_kms_key_arn) ~default:"";
+     dataset_identifier = Stdlib.Option.value (( ! ) r_dataset_identifier) ~default:"";
    }
     : associate_dataset_kms_key_input)
