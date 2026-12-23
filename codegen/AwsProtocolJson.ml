@@ -436,12 +436,7 @@ module Deserialiser = struct
     let type_name = B.ptyp_constr (lident_noloc type_name_s) [] in
     let forecode =
       [%expr
-        let _list = assoc_of_yojson tree path in
-        let key, value_ =
-          match _list with
-          | (key, value_) :: _ -> (key, value_)
-          | _ -> raise (deserialize_wrong_type_error path "union")
-        in
+        let key, value_ = union_member_of_yojson tree path in
         ([%e match_exp] : [%t type_name])]
     in
     exp_fun "tree" "t" (exp_fun_untyped "path" forecode)

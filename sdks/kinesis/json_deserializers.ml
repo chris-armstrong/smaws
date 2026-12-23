@@ -353,12 +353,7 @@ let internal_failure_exception_of_yojson tree path =
     : internal_failure_exception)
 
 let subscribe_to_shard_event_stream_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "InternalFailureException" ->
        InternalFailureException (internal_failure_exception_of_yojson value_ path)

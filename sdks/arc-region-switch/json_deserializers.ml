@@ -769,12 +769,7 @@ let execution_block_type_of_yojson (tree : t) path =
     : execution_block_type)
 
 let rec execution_block_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "neptuneGlobalDatabaseConfig" ->
        NeptuneGlobalDatabaseConfig (neptune_global_database_configuration_of_yojson value_ path)
@@ -938,12 +933,7 @@ let s3_report_output_configuration_of_yojson tree path =
     : s3_report_output_configuration)
 
 let report_output_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "s3Configuration" -> S3Configuration (s3_report_output_configuration_of_yojson value_ path)
    | _ as unknown ->
@@ -1372,12 +1362,7 @@ let failed_report_output_of_yojson tree path =
     : failed_report_output)
 
 let report_output_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "failedReportOutput" -> FailedReportOutput (failed_report_output_of_yojson value_ path)
    | "s3ReportOutput" -> S3ReportOutput (s3_report_output_of_yojson value_ path)

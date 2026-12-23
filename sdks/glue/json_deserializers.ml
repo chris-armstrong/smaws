@@ -1422,12 +1422,7 @@ let table_optimizer_type_of_yojson (tree : t) path =
     : table_optimizer_type)
 
 let table_optimizer_vpc_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "glueConnectionName" -> GlueConnectionName (glue_connection_name_string_of_yojson value_ path)
    | _ as unknown ->
@@ -8280,12 +8275,7 @@ let search_map_key_of_yojson = string_of_yojson
 let search_filter_string_value_of_yojson = string_of_yojson
 
 let search_map_filter_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "StringValue" -> StringValue (search_filter_string_value_of_yojson value_ path)
    | _ as unknown ->
@@ -8304,12 +8294,7 @@ let search_map_filter_of_yojson tree path =
 let search_filter_long_value_of_yojson = long_of_yojson
 
 let search_filter_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "LongValue" -> LongValue (search_filter_long_value_of_yojson value_ path)
    | "StringValue" -> StringValue (search_filter_string_value_of_yojson value_ path)
@@ -8340,12 +8325,7 @@ let search_attribute_filter_of_yojson tree path =
     : search_attribute_filter)
 
 let rec search_filter_clause_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "MapFilter" -> MapFilter (search_map_filter_of_yojson value_ path)
    | "AttributeFilter" -> AttributeFilter (search_attribute_filter_of_yojson value_ path)

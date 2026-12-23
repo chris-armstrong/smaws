@@ -83,12 +83,7 @@ let on_change_state_template_update_strategy_of_yojson tree path =
   (() : unit)
 
 let state_template_update_strategy_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "onChange" -> OnChange (on_change_state_template_update_strategy_of_yojson value_ path)
    | "periodic" -> Periodic (periodic_state_template_update_strategy_of_yojson value_ path)
@@ -747,12 +742,7 @@ let custom_property_of_yojson tree path =
     : custom_property)
 
 let node_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "property" -> Property (custom_property_of_yojson value_ path)
    | "struct" -> Struct (custom_struct_of_yojson value_ path)
@@ -937,12 +927,7 @@ let ros2_primitive_message_definition_of_yojson tree path =
     : ros2_primitive_message_definition)
 
 let primitive_message_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ros2PrimitiveMessageDefinition" ->
        Ros2PrimitiveMessageDefinition (ros2_primitive_message_definition_of_yojson value_ path)
@@ -964,12 +949,7 @@ let structured_message_list_type_of_yojson (tree : t) path =
     : structured_message_list_type)
 
 let rec structured_message_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "structuredMessageDefinition" ->
        StructuredMessageDefinition (structured_message_definition_of_yojson value_ path)
@@ -1514,12 +1494,7 @@ let condition_based_signal_fetch_config_of_yojson tree path =
     : condition_based_signal_fetch_config)
 
 let signal_fetch_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "conditionBased" -> ConditionBased (condition_based_signal_fetch_config_of_yojson value_ path)
    | "timeBased" -> TimeBased (time_based_signal_fetch_config_of_yojson value_ path)
@@ -1711,12 +1686,7 @@ let can_dbc_definition_of_yojson tree path =
     : can_dbc_definition)
 
 let network_file_definition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "canDbc" -> CanDbc (can_dbc_definition_of_yojson value_ path)
    | _ as unknown ->
@@ -2125,12 +2095,7 @@ let import_signal_catalog_response_of_yojson tree path =
     : import_signal_catalog_response)
 
 let formatted_vss_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "vssJson" -> VssJson (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "FormattedVss" unknown)
@@ -2325,12 +2290,7 @@ let condition_based_collection_scheme_of_yojson tree path =
     : condition_based_collection_scheme)
 
 let collection_scheme_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "conditionBasedCollectionScheme" ->
        ConditionBasedCollectionScheme (condition_based_collection_scheme_of_yojson value_ path)
@@ -2340,12 +2300,7 @@ let collection_scheme_of_yojson (tree : t) path =
     : collection_scheme)
 
 let data_destination_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "mqttTopicConfig" -> MqttTopicConfig (mqtt_topic_config_of_yojson value_ path)
    | "timestreamConfig" -> TimestreamConfig (timestream_config_of_yojson value_ path)

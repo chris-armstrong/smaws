@@ -427,12 +427,7 @@ let sentiment_filter_of_yojson tree path =
     : sentiment_filter)
 
 let rule_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "SentimentFilter" -> SentimentFilter (sentiment_filter_of_yojson value_ path)
    | "TranscriptFilter" -> TranscriptFilter (transcript_filter_of_yojson value_ path)

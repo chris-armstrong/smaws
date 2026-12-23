@@ -2,7 +2,7 @@ open Alcotest
 open Smaws_Test_Support_Lib
 open Query
 
-let aws_query_date_time_with_negative_offset () =
+let aws_query_date_time_with_negative_offset_response () =
   Eio.Switch.run ~name:"AwsQueryDateTimeWithNegativeOffset" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -32,7 +32,7 @@ let aws_query_date_time_with_negative_offset () =
         "expected output" expected result
   | Error error -> failwith (DatetimeOffsets.error_to_string error)
 
-let aws_query_date_time_with_positive_offset () =
+let aws_query_date_time_with_positive_offset_response () =
   Eio.Switch.run ~name:"AwsQueryDateTimeWithPositiveOffset" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -65,11 +65,15 @@ let aws_query_date_time_with_positive_offset () =
 let datetime_offsets_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#DatetimeOffsets",
     [
-      ("AwsQueryDateTimeWithNegativeOffset", `Quick, aws_query_date_time_with_negative_offset);
-      ("AwsQueryDateTimeWithPositiveOffset", `Quick, aws_query_date_time_with_positive_offset);
+      ( "AwsQueryDateTimeWithNegativeOffset",
+        `Quick,
+        aws_query_date_time_with_negative_offset_response );
+      ( "AwsQueryDateTimeWithPositiveOffset",
+        `Quick,
+        aws_query_date_time_with_positive_offset_response );
     ] )
 
-let query_empty_input_and_empty_output () =
+let query_empty_input_and_empty_output_request () =
   Eio.Switch.run ~name:"QueryEmptyInputAndEmptyOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -100,7 +104,7 @@ let query_empty_input_and_empty_output () =
   in
   ()
 
-let query_empty_input_and_empty_output () =
+let query_empty_input_and_empty_output_response () =
   Eio.Switch.run ~name:"QueryEmptyInputAndEmptyOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -120,11 +124,11 @@ let query_empty_input_and_empty_output () =
 let empty_input_and_empty_output_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#EmptyInputAndEmptyOutput",
     [
-      ("QueryEmptyInputAndEmptyOutput", `Quick, query_empty_input_and_empty_output);
-      ("QueryEmptyInputAndEmptyOutput", `Quick, query_empty_input_and_empty_output);
+      ("QueryEmptyInputAndEmptyOutput", `Quick, query_empty_input_and_empty_output_request);
+      ("QueryEmptyInputAndEmptyOutput", `Quick, query_empty_input_and_empty_output_response);
     ] )
 
-let aws_query_endpoint_trait () =
+let aws_query_endpoint_trait_request () =
   Eio.Switch.run ~name:"AwsQueryEndpointTrait" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -162,9 +166,9 @@ let aws_query_endpoint_trait () =
 
 let endpoint_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#EndpointOperation",
-    [ ("AwsQueryEndpointTrait", `Quick, aws_query_endpoint_trait) ] )
+    [ ("AwsQueryEndpointTrait", `Quick, aws_query_endpoint_trait_request) ] )
 
-let aws_query_endpoint_trait_with_host_label () =
+let aws_query_endpoint_trait_with_host_label_request () =
   Eio.Switch.run ~name:"AwsQueryEndpointTraitWithHostLabel" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -202,9 +206,13 @@ let aws_query_endpoint_trait_with_host_label () =
 
 let endpoint_with_host_label_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#EndpointWithHostLabelOperation",
-    [ ("AwsQueryEndpointTraitWithHostLabel", `Quick, aws_query_endpoint_trait_with_host_label) ] )
+    [
+      ( "AwsQueryEndpointTraitWithHostLabel",
+        `Quick,
+        aws_query_endpoint_trait_with_host_label_request );
+    ] )
 
-let query_query_flattened_xml_map () =
+let query_query_flattened_xml_map_response () =
   Eio.Switch.run ~name:"QueryQueryFlattenedXmlMap" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -242,9 +250,9 @@ let query_query_flattened_xml_map () =
 
 let flattened_xml_map_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#FlattenedXmlMap",
-    [ ("QueryQueryFlattenedXmlMap", `Quick, query_query_flattened_xml_map) ] )
+    [ ("QueryQueryFlattenedXmlMap", `Quick, query_query_flattened_xml_map_response) ] )
 
-let query_query_flattened_xml_map_with_xml_name () =
+let query_query_flattened_xml_map_with_xml_name_response () =
   Eio.Switch.run ~name:"QueryQueryFlattenedXmlMapWithXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -284,10 +292,12 @@ let query_query_flattened_xml_map_with_xml_name () =
 let flattened_xml_map_with_xml_name_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#FlattenedXmlMapWithXmlName",
     [
-      ("QueryQueryFlattenedXmlMapWithXmlName", `Quick, query_query_flattened_xml_map_with_xml_name);
+      ( "QueryQueryFlattenedXmlMapWithXmlName",
+        `Quick,
+        query_query_flattened_xml_map_with_xml_name_response );
     ] )
 
-let query_query_flattened_xml_map_with_xml_namespace () =
+let query_query_flattened_xml_map_with_xml_namespace_response () =
   Eio.Switch.run ~name:"QueryQueryFlattenedXmlMapWithXmlNamespace" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -329,10 +339,10 @@ let flattened_xml_map_with_xml_namespace_test_suite : unit Alcotest.test =
     [
       ( "QueryQueryFlattenedXmlMapWithXmlNamespace",
         `Quick,
-        query_query_flattened_xml_map_with_xml_namespace );
+        query_query_flattened_xml_map_with_xml_namespace_response );
     ] )
 
-let aws_query_date_time_with_fractional_seconds () =
+let aws_query_date_time_with_fractional_seconds_response () =
   Eio.Switch.run ~name:"AwsQueryDateTimeWithFractionalSeconds" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -370,10 +380,12 @@ let aws_query_date_time_with_fractional_seconds () =
 let fractional_seconds_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#FractionalSeconds",
     [
-      ("AwsQueryDateTimeWithFractionalSeconds", `Quick, aws_query_date_time_with_fractional_seconds);
+      ( "AwsQueryDateTimeWithFractionalSeconds",
+        `Quick,
+        aws_query_date_time_with_fractional_seconds_response );
     ] )
 
-let query_greeting_with_errors () =
+let query_greeting_with_errors_response () =
   Eio.Switch.run ~name:"QueryGreetingWithErrors" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -400,7 +412,7 @@ let query_greeting_with_errors () =
         "expected output" expected result
   | Error error -> failwith (GreetingWithErrors.error_to_string error)
 
-let query_complex_error () =
+let query_complex_error_error_response () =
   Eio.Switch.run ~name:"QueryComplexError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -435,7 +447,7 @@ let query_complex_error () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let query_customized_error () =
+let query_customized_error_error_response () =
   Eio.Switch.run ~name:"QueryCustomizedError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -465,7 +477,7 @@ let query_customized_error () =
   | Error other -> failwith (GreetingWithErrors.error_to_string other)
   | Ok _ -> failwith "expected an error response, got Ok"
 
-let query_invalid_greeting_error () =
+let query_invalid_greeting_error_error_response () =
   Eio.Switch.run ~name:"QueryInvalidGreetingError" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -498,13 +510,13 @@ let query_invalid_greeting_error () =
 let greeting_with_errors_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#GreetingWithErrors",
     [
-      ("QueryGreetingWithErrors", `Quick, query_greeting_with_errors);
-      ("QueryComplexError", `Quick, query_complex_error);
-      ("QueryCustomizedError", `Quick, query_customized_error);
-      ("QueryInvalidGreetingError", `Quick, query_invalid_greeting_error);
+      ("QueryGreetingWithErrors", `Quick, query_greeting_with_errors_response);
+      ("QueryComplexError", `Quick, query_complex_error_error_response);
+      ("QueryCustomizedError", `Quick, query_customized_error_error_response);
+      ("QueryInvalidGreetingError", `Quick, query_invalid_greeting_error_error_response);
     ] )
 
-let query_host_with_path () =
+let query_host_with_path_request () =
   Eio.Switch.run ~name:"QueryHostWithPath" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -538,9 +550,9 @@ let query_host_with_path () =
 
 let host_with_path_operation_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#HostWithPathOperation",
-    [ ("QueryHostWithPath", `Quick, query_host_with_path) ] )
+    [ ("QueryHostWithPath", `Quick, query_host_with_path_request) ] )
 
-let query_ignores_wrapping_xml_name () =
+let query_ignores_wrapping_xml_name_response () =
   Eio.Switch.run ~name:"QueryIgnoresWrappingXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -569,9 +581,9 @@ let query_ignores_wrapping_xml_name () =
 
 let ignores_wrapping_xml_name_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#IgnoresWrappingXmlName",
-    [ ("QueryIgnoresWrappingXmlName", `Quick, query_ignores_wrapping_xml_name) ] )
+    [ ("QueryIgnoresWrappingXmlName", `Quick, query_ignores_wrapping_xml_name_response) ] )
 
-let nested_structures () =
+let nested_structures_request () =
   Eio.Switch.run ~name:"NestedStructures" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -614,9 +626,10 @@ let nested_structures () =
   ()
 
 let nested_structures_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#NestedStructures", [ ("NestedStructures", `Quick, nested_structures) ])
+  ( "aws.protocoltests.query#NestedStructures",
+    [ ("NestedStructures", `Quick, nested_structures_request) ] )
 
-let query_no_input_and_no_output () =
+let query_no_input_and_no_output_request () =
   Eio.Switch.run ~name:"QueryNoInputAndNoOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -647,7 +660,7 @@ let query_no_input_and_no_output () =
   in
   ()
 
-let query_no_input_and_no_output () =
+let query_no_input_and_no_output_response () =
   Eio.Switch.run ~name:"QueryNoInputAndNoOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -661,7 +674,7 @@ let query_no_input_and_no_output () =
       check Alcotest.unit "expected output" expected result
   | Error error -> failwith (NoInputAndNoOutput.error_to_string error)
 
-let query_no_input_and_no_output_with_response_metadata () =
+let query_no_input_and_no_output_with_response_metadata_response () =
   Eio.Switch.run ~name:"QueryNoInputAndNoOutputWithResponseMetadata" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -686,14 +699,14 @@ let query_no_input_and_no_output_with_response_metadata () =
 let no_input_and_no_output_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#NoInputAndNoOutput",
     [
-      ("QueryNoInputAndNoOutput", `Quick, query_no_input_and_no_output);
-      ("QueryNoInputAndNoOutput", `Quick, query_no_input_and_no_output);
+      ("QueryNoInputAndNoOutput", `Quick, query_no_input_and_no_output_request);
+      ("QueryNoInputAndNoOutput", `Quick, query_no_input_and_no_output_response);
       ( "QueryNoInputAndNoOutputWithResponseMetadata",
         `Quick,
-        query_no_input_and_no_output_with_response_metadata );
+        query_no_input_and_no_output_with_response_metadata_response );
     ] )
 
-let query_no_input_and_output () =
+let query_no_input_and_output_request () =
   Eio.Switch.run ~name:"QueryNoInputAndOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -724,7 +737,7 @@ let query_no_input_and_output () =
   in
   ()
 
-let query_no_input_and_output () =
+let query_no_input_and_output_response () =
   Eio.Switch.run ~name:"QueryNoInputAndOutput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -744,14 +757,14 @@ let query_no_input_and_output () =
 let no_input_and_output_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#NoInputAndOutput",
     [
-      ("QueryNoInputAndOutput", `Quick, query_no_input_and_output);
-      ("QueryNoInputAndOutput", `Quick, query_no_input_and_output);
+      ("QueryNoInputAndOutput", `Quick, query_no_input_and_output_request);
+      ("QueryNoInputAndOutput", `Quick, query_no_input_and_output_response);
     ] )
 
 let put_with_content_encoding_test_suite : unit Alcotest.test =
   ("aws.protocoltests.query#PutWithContentEncoding", [])
 
-let query_protocol_idempotency_token_auto_fill () =
+let query_protocol_idempotency_token_auto_fill_request () =
   Eio.Switch.run ~name:"QueryProtocolIdempotencyTokenAutoFill" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -787,7 +800,7 @@ let query_protocol_idempotency_token_auto_fill () =
   in
   ()
 
-let query_protocol_idempotency_token_auto_fill_is_set () =
+let query_protocol_idempotency_token_auto_fill_is_set_request () =
   Eio.Switch.run ~name:"QueryProtocolIdempotencyTokenAutoFillIsSet" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -824,13 +837,15 @@ let query_protocol_idempotency_token_auto_fill_is_set () =
 let query_idempotency_token_auto_fill_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#QueryIdempotencyTokenAutoFill",
     [
-      ("QueryProtocolIdempotencyTokenAutoFill", `Quick, query_protocol_idempotency_token_auto_fill);
+      ( "QueryProtocolIdempotencyTokenAutoFill",
+        `Quick,
+        query_protocol_idempotency_token_auto_fill_request );
       ( "QueryProtocolIdempotencyTokenAutoFillIsSet",
         `Quick,
-        query_protocol_idempotency_token_auto_fill_is_set );
+        query_protocol_idempotency_token_auto_fill_is_set_request );
     ] )
 
-let query_lists () =
+let query_lists_request () =
   Eio.Switch.run ~name:"QueryLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -871,7 +886,7 @@ let query_lists () =
   in
   ()
 
-let empty_query_lists () =
+let empty_query_lists_request () =
   Eio.Switch.run ~name:"EmptyQueryLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -911,7 +926,7 @@ let empty_query_lists () =
   in
   ()
 
-let flattened_query_lists () =
+let flattened_query_lists_request () =
   Eio.Switch.run ~name:"FlattenedQueryLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -951,7 +966,7 @@ let flattened_query_lists () =
   in
   ()
 
-let query_list_arg_with_xml_name_member () =
+let query_list_arg_with_xml_name_member_request () =
   Eio.Switch.run ~name:"QueryListArgWithXmlNameMember" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -992,7 +1007,7 @@ let query_list_arg_with_xml_name_member () =
   in
   ()
 
-let query_flattened_list_arg_with_xml_name () =
+let query_flattened_list_arg_with_xml_name_request () =
   Eio.Switch.run ~name:"QueryFlattenedListArgWithXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1032,7 +1047,7 @@ let query_flattened_list_arg_with_xml_name () =
   in
   ()
 
-let query_nested_struct_with_list () =
+let query_nested_struct_with_list_request () =
   Eio.Switch.run ~name:"QueryNestedStructWithList" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1076,15 +1091,15 @@ let query_nested_struct_with_list () =
 let query_lists_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#QueryLists",
     [
-      ("QueryLists", `Quick, query_lists);
-      ("EmptyQueryLists", `Quick, empty_query_lists);
-      ("FlattenedQueryLists", `Quick, flattened_query_lists);
-      ("QueryListArgWithXmlNameMember", `Quick, query_list_arg_with_xml_name_member);
-      ("QueryFlattenedListArgWithXmlName", `Quick, query_flattened_list_arg_with_xml_name);
-      ("QueryNestedStructWithList", `Quick, query_nested_struct_with_list);
+      ("QueryLists", `Quick, query_lists_request);
+      ("EmptyQueryLists", `Quick, empty_query_lists_request);
+      ("FlattenedQueryLists", `Quick, flattened_query_lists_request);
+      ("QueryListArgWithXmlNameMember", `Quick, query_list_arg_with_xml_name_member_request);
+      ("QueryFlattenedListArgWithXmlName", `Quick, query_flattened_list_arg_with_xml_name_request);
+      ("QueryNestedStructWithList", `Quick, query_nested_struct_with_list_request);
     ] )
 
-let query_simple_query_maps () =
+let query_simple_query_maps_request () =
   Eio.Switch.run ~name:"QuerySimpleQueryMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1127,7 +1142,7 @@ let query_simple_query_maps () =
   in
   ()
 
-let query_simple_query_maps_with_xml_name () =
+let query_simple_query_maps_with_xml_name_request () =
   Eio.Switch.run ~name:"QuerySimpleQueryMapsWithXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1169,7 +1184,7 @@ let query_simple_query_maps_with_xml_name () =
   in
   ()
 
-let query_complex_query_maps () =
+let query_complex_query_maps_request () =
   Eio.Switch.run ~name:"QueryComplexQueryMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1212,7 +1227,7 @@ let query_complex_query_maps () =
   in
   ()
 
-let query_empty_query_maps () =
+let query_empty_query_maps_request () =
   Eio.Switch.run ~name:"QueryEmptyQueryMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1254,7 +1269,7 @@ let query_empty_query_maps () =
   in
   ()
 
-let query_query_map_with_member_xml_name () =
+let query_query_map_with_member_xml_name_request () =
   Eio.Switch.run ~name:"QueryQueryMapWithMemberXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1297,7 +1312,7 @@ let query_query_map_with_member_xml_name () =
   in
   ()
 
-let query_flattened_query_maps () =
+let query_flattened_query_maps_request () =
   Eio.Switch.run ~name:"QueryFlattenedQueryMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1340,7 +1355,7 @@ let query_flattened_query_maps () =
   in
   ()
 
-let query_flattened_query_maps_with_xml_name () =
+let query_flattened_query_maps_with_xml_name_request () =
   Eio.Switch.run ~name:"QueryFlattenedQueryMapsWithXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1382,7 +1397,7 @@ let query_flattened_query_maps_with_xml_name () =
   in
   ()
 
-let query_query_map_of_lists () =
+let query_query_map_of_lists_request () =
   Eio.Switch.run ~name:"QueryQueryMapOfLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1425,7 +1440,7 @@ let query_query_map_of_lists () =
   in
   ()
 
-let query_nested_struct_with_map () =
+let query_nested_struct_with_map_request () =
   Eio.Switch.run ~name:"QueryNestedStructWithMap" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1471,18 +1486,20 @@ let query_nested_struct_with_map () =
 let query_maps_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#QueryMaps",
     [
-      ("QuerySimpleQueryMaps", `Quick, query_simple_query_maps);
-      ("QuerySimpleQueryMapsWithXmlName", `Quick, query_simple_query_maps_with_xml_name);
-      ("QueryComplexQueryMaps", `Quick, query_complex_query_maps);
-      ("QueryEmptyQueryMaps", `Quick, query_empty_query_maps);
-      ("QueryQueryMapWithMemberXmlName", `Quick, query_query_map_with_member_xml_name);
-      ("QueryFlattenedQueryMaps", `Quick, query_flattened_query_maps);
-      ("QueryFlattenedQueryMapsWithXmlName", `Quick, query_flattened_query_maps_with_xml_name);
-      ("QueryQueryMapOfLists", `Quick, query_query_map_of_lists);
-      ("QueryNestedStructWithMap", `Quick, query_nested_struct_with_map);
+      ("QuerySimpleQueryMaps", `Quick, query_simple_query_maps_request);
+      ("QuerySimpleQueryMapsWithXmlName", `Quick, query_simple_query_maps_with_xml_name_request);
+      ("QueryComplexQueryMaps", `Quick, query_complex_query_maps_request);
+      ("QueryEmptyQueryMaps", `Quick, query_empty_query_maps_request);
+      ("QueryQueryMapWithMemberXmlName", `Quick, query_query_map_with_member_xml_name_request);
+      ("QueryFlattenedQueryMaps", `Quick, query_flattened_query_maps_request);
+      ( "QueryFlattenedQueryMapsWithXmlName",
+        `Quick,
+        query_flattened_query_maps_with_xml_name_request );
+      ("QueryQueryMapOfLists", `Quick, query_query_map_of_lists_request);
+      ("QueryNestedStructWithMap", `Quick, query_nested_struct_with_map_request);
     ] )
 
-let query_timestamps_input () =
+let query_timestamps_input_request () =
   Eio.Switch.run ~name:"QueryTimestampsInput" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1522,9 +1539,9 @@ let query_timestamps_input () =
 
 let query_timestamps_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#QueryTimestamps",
-    [ ("QueryTimestampsInput", `Quick, query_timestamps_input) ] )
+    [ ("QueryTimestampsInput", `Quick, query_timestamps_input_request) ] )
 
-let query_recursive_shapes () =
+let query_recursive_shapes_response () =
   Eio.Switch.run ~name:"QueryRecursiveShapes" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1584,9 +1601,9 @@ let query_recursive_shapes () =
 
 let recursive_xml_shapes_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#RecursiveXmlShapes",
-    [ ("QueryRecursiveShapes", `Quick, query_recursive_shapes) ] )
+    [ ("QueryRecursiveShapes", `Quick, query_recursive_shapes_response) ] )
 
-let query_simple_input_params_strings () =
+let query_simple_input_params_strings_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsStrings" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1629,7 +1646,7 @@ let query_simple_input_params_strings () =
   in
   ()
 
-let query_simple_input_params_string_and_boolean_true () =
+let query_simple_input_params_string_and_boolean_true_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsStringAndBooleanTrue" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1672,7 +1689,7 @@ let query_simple_input_params_string_and_boolean_true () =
   in
   ()
 
-let query_simple_input_params_strings_and_boolean_false () =
+let query_simple_input_params_strings_and_boolean_false_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsStringsAndBooleanFalse" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1715,7 +1732,7 @@ let query_simple_input_params_strings_and_boolean_false () =
   in
   ()
 
-let query_simple_input_params_integer () =
+let query_simple_input_params_integer_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsInteger" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1758,7 +1775,7 @@ let query_simple_input_params_integer () =
   in
   ()
 
-let query_simple_input_params_float () =
+let query_simple_input_params_float_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsFloat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1801,7 +1818,7 @@ let query_simple_input_params_float () =
   in
   ()
 
-let query_simple_input_params_blob () =
+let query_simple_input_params_blob_request () =
   Eio.Switch.run ~name:"QuerySimpleInputParamsBlob" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1844,7 +1861,7 @@ let query_simple_input_params_blob () =
   in
   ()
 
-let query_enums () =
+let query_enums_request () =
   Eio.Switch.run ~name:"QueryEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1887,7 +1904,7 @@ let query_enums () =
   in
   ()
 
-let query_int_enums () =
+let query_int_enums_request () =
   Eio.Switch.run ~name:"QueryIntEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1930,7 +1947,7 @@ let query_int_enums () =
   in
   ()
 
-let aws_query_supports_na_n_float_inputs () =
+let aws_query_supports_na_n_float_inputs_request () =
   Eio.Switch.run ~name:"AwsQuerySupportsNaNFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -1973,7 +1990,7 @@ let aws_query_supports_na_n_float_inputs () =
   in
   ()
 
-let aws_query_supports_infinity_float_inputs () =
+let aws_query_supports_infinity_float_inputs_request () =
   Eio.Switch.run ~name:"AwsQuerySupportsInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2016,7 +2033,7 @@ let aws_query_supports_infinity_float_inputs () =
   in
   ()
 
-let aws_query_supports_negative_infinity_float_inputs () =
+let aws_query_supports_negative_infinity_float_inputs_request () =
   Eio.Switch.run ~name:"AwsQuerySupportsNegativeInfinityFloatInputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2062,26 +2079,28 @@ let aws_query_supports_negative_infinity_float_inputs () =
 let simple_input_params_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#SimpleInputParams",
     [
-      ("QuerySimpleInputParamsStrings", `Quick, query_simple_input_params_strings);
+      ("QuerySimpleInputParamsStrings", `Quick, query_simple_input_params_strings_request);
       ( "QuerySimpleInputParamsStringAndBooleanTrue",
         `Quick,
-        query_simple_input_params_string_and_boolean_true );
+        query_simple_input_params_string_and_boolean_true_request );
       ( "QuerySimpleInputParamsStringsAndBooleanFalse",
         `Quick,
-        query_simple_input_params_strings_and_boolean_false );
-      ("QuerySimpleInputParamsInteger", `Quick, query_simple_input_params_integer);
-      ("QuerySimpleInputParamsFloat", `Quick, query_simple_input_params_float);
-      ("QuerySimpleInputParamsBlob", `Quick, query_simple_input_params_blob);
-      ("QueryEnums", `Quick, query_enums);
-      ("QueryIntEnums", `Quick, query_int_enums);
-      ("AwsQuerySupportsNaNFloatInputs", `Quick, aws_query_supports_na_n_float_inputs);
-      ("AwsQuerySupportsInfinityFloatInputs", `Quick, aws_query_supports_infinity_float_inputs);
+        query_simple_input_params_strings_and_boolean_false_request );
+      ("QuerySimpleInputParamsInteger", `Quick, query_simple_input_params_integer_request);
+      ("QuerySimpleInputParamsFloat", `Quick, query_simple_input_params_float_request);
+      ("QuerySimpleInputParamsBlob", `Quick, query_simple_input_params_blob_request);
+      ("QueryEnums", `Quick, query_enums_request);
+      ("QueryIntEnums", `Quick, query_int_enums_request);
+      ("AwsQuerySupportsNaNFloatInputs", `Quick, aws_query_supports_na_n_float_inputs_request);
+      ( "AwsQuerySupportsInfinityFloatInputs",
+        `Quick,
+        aws_query_supports_infinity_float_inputs_request );
       ( "AwsQuerySupportsNegativeInfinityFloatInputs",
         `Quick,
-        aws_query_supports_negative_infinity_float_inputs );
+        aws_query_supports_negative_infinity_float_inputs_request );
     ] )
 
-let query_simple_scalar_properties () =
+let query_simple_scalar_properties_response () =
   Eio.Switch.run ~name:"QuerySimpleScalarProperties" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2131,7 +2150,7 @@ let query_simple_scalar_properties () =
         "expected output" expected result
   | Error error -> failwith (SimpleScalarXmlProperties.error_to_string error)
 
-let aws_query_supports_na_n_float_outputs () =
+let aws_query_supports_na_n_float_outputs_response () =
   Eio.Switch.run ~name:"AwsQuerySupportsNaNFloatOutputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2173,7 +2192,7 @@ let aws_query_supports_na_n_float_outputs () =
         "expected output" expected result
   | Error error -> failwith (SimpleScalarXmlProperties.error_to_string error)
 
-let aws_query_supports_infinity_float_outputs () =
+let aws_query_supports_infinity_float_outputs_response () =
   Eio.Switch.run ~name:"AwsQuerySupportsInfinityFloatOutputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2215,7 +2234,7 @@ let aws_query_supports_infinity_float_outputs () =
         "expected output" expected result
   | Error error -> failwith (SimpleScalarXmlProperties.error_to_string error)
 
-let aws_query_supports_negative_infinity_float_outputs () =
+let aws_query_supports_negative_infinity_float_outputs_response () =
   Eio.Switch.run ~name:"AwsQuerySupportsNegativeInfinityFloatOutputs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2260,15 +2279,17 @@ let aws_query_supports_negative_infinity_float_outputs () =
 let simple_scalar_xml_properties_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#SimpleScalarXmlProperties",
     [
-      ("QuerySimpleScalarProperties", `Quick, query_simple_scalar_properties);
-      ("AwsQuerySupportsNaNFloatOutputs", `Quick, aws_query_supports_na_n_float_outputs);
-      ("AwsQuerySupportsInfinityFloatOutputs", `Quick, aws_query_supports_infinity_float_outputs);
+      ("QuerySimpleScalarProperties", `Quick, query_simple_scalar_properties_response);
+      ("AwsQuerySupportsNaNFloatOutputs", `Quick, aws_query_supports_na_n_float_outputs_response);
+      ( "AwsQuerySupportsInfinityFloatOutputs",
+        `Quick,
+        aws_query_supports_infinity_float_outputs_response );
       ( "AwsQuerySupportsNegativeInfinityFloatOutputs",
         `Quick,
-        aws_query_supports_negative_infinity_float_outputs );
+        aws_query_supports_negative_infinity_float_outputs_response );
     ] )
 
-let query_xml_blobs () =
+let query_xml_blobs_response () =
   Eio.Switch.run ~name:"QueryXmlBlobs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2297,9 +2318,9 @@ let query_xml_blobs () =
   | Error error -> failwith (XmlBlobs.error_to_string error)
 
 let xml_blobs_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlBlobs", [ ("QueryXmlBlobs", `Quick, query_xml_blobs) ])
+  ("aws.protocoltests.query#XmlBlobs", [ ("QueryXmlBlobs", `Quick, query_xml_blobs_response) ])
 
-let query_xml_empty_blobs () =
+let query_xml_empty_blobs_response () =
   Eio.Switch.run ~name:"QueryXmlEmptyBlobs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2327,7 +2348,7 @@ let query_xml_empty_blobs () =
         "expected output" expected result
   | Error error -> failwith (XmlEmptyBlobs.error_to_string error)
 
-let query_xml_empty_self_closed_blobs () =
+let query_xml_empty_self_closed_blobs_response () =
   Eio.Switch.run ~name:"QueryXmlEmptySelfClosedBlobs" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2358,11 +2379,11 @@ let query_xml_empty_self_closed_blobs () =
 let xml_empty_blobs_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#XmlEmptyBlobs",
     [
-      ("QueryXmlEmptyBlobs", `Quick, query_xml_empty_blobs);
-      ("QueryXmlEmptySelfClosedBlobs", `Quick, query_xml_empty_self_closed_blobs);
+      ("QueryXmlEmptyBlobs", `Quick, query_xml_empty_blobs_response);
+      ("QueryXmlEmptySelfClosedBlobs", `Quick, query_xml_empty_self_closed_blobs_response);
     ] )
 
-let query_xml_empty_lists () =
+let query_xml_empty_lists_response () =
   Eio.Switch.run ~name:"QueryXmlEmptyLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2409,9 +2430,9 @@ let query_xml_empty_lists () =
 
 let xml_empty_lists_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#XmlEmptyLists",
-    [ ("QueryXmlEmptyLists", `Quick, query_xml_empty_lists) ] )
+    [ ("QueryXmlEmptyLists", `Quick, query_xml_empty_lists_response) ] )
 
-let query_xml_empty_maps () =
+let query_xml_empty_maps_response () =
   Eio.Switch.run ~name:"QueryXmlEmptyMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2438,7 +2459,7 @@ let query_xml_empty_maps () =
         "expected output" expected result
   | Error error -> failwith (XmlEmptyMaps.error_to_string error)
 
-let query_xml_empty_self_closed_maps () =
+let query_xml_empty_self_closed_maps_response () =
   Eio.Switch.run ~name:"QueryXmlEmptySelfClosedMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2467,11 +2488,11 @@ let query_xml_empty_self_closed_maps () =
 let xml_empty_maps_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#XmlEmptyMaps",
     [
-      ("QueryXmlEmptyMaps", `Quick, query_xml_empty_maps);
-      ("QueryXmlEmptySelfClosedMaps", `Quick, query_xml_empty_self_closed_maps);
+      ("QueryXmlEmptyMaps", `Quick, query_xml_empty_maps_response);
+      ("QueryXmlEmptySelfClosedMaps", `Quick, query_xml_empty_self_closed_maps_response);
     ] )
 
-let query_xml_enums () =
+let query_xml_enums_response () =
   Eio.Switch.run ~name:"QueryXmlEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2528,9 +2549,9 @@ let query_xml_enums () =
   | Error error -> failwith (XmlEnums.error_to_string error)
 
 let xml_enums_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlEnums", [ ("QueryXmlEnums", `Quick, query_xml_enums) ])
+  ("aws.protocoltests.query#XmlEnums", [ ("QueryXmlEnums", `Quick, query_xml_enums_response) ])
 
-let query_xml_int_enums () =
+let query_xml_int_enums_response () =
   Eio.Switch.run ~name:"QueryXmlIntEnums" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2588,9 +2609,10 @@ let query_xml_int_enums () =
   | Error error -> failwith (XmlIntEnums.error_to_string error)
 
 let xml_int_enums_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlIntEnums", [ ("QueryXmlIntEnums", `Quick, query_xml_int_enums) ])
+  ( "aws.protocoltests.query#XmlIntEnums",
+    [ ("QueryXmlIntEnums", `Quick, query_xml_int_enums_response) ] )
 
-let query_xml_lists () =
+let query_xml_lists_response () =
   Eio.Switch.run ~name:"QueryXmlLists" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2701,9 +2723,9 @@ let query_xml_lists () =
   | Error error -> failwith (XmlLists.error_to_string error)
 
 let xml_lists_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlLists", [ ("QueryXmlLists", `Quick, query_xml_lists) ])
+  ("aws.protocoltests.query#XmlLists", [ ("QueryXmlLists", `Quick, query_xml_lists_response) ])
 
-let query_xml_maps () =
+let query_xml_maps_response () =
   Eio.Switch.run ~name:"QueryXmlMaps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2746,9 +2768,9 @@ let query_xml_maps () =
   | Error error -> failwith (XmlMaps.error_to_string error)
 
 let xml_maps_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlMaps", [ ("QueryXmlMaps", `Quick, query_xml_maps) ])
+  ("aws.protocoltests.query#XmlMaps", [ ("QueryXmlMaps", `Quick, query_xml_maps_response) ])
 
-let query_query_xml_maps_xml_name () =
+let query_query_xml_maps_xml_name_response () =
   Eio.Switch.run ~name:"QueryQueryXmlMapsXmlName" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2793,9 +2815,9 @@ let query_query_xml_maps_xml_name () =
 
 let xml_maps_xml_name_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#XmlMapsXmlName",
-    [ ("QueryQueryXmlMapsXmlName", `Quick, query_query_xml_maps_xml_name) ] )
+    [ ("QueryQueryXmlMapsXmlName", `Quick, query_query_xml_maps_xml_name_response) ] )
 
-let query_xml_namespaces () =
+let query_xml_namespaces_response () =
   Eio.Switch.run ~name:"QueryXmlNamespaces" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2832,9 +2854,10 @@ let query_xml_namespaces () =
   | Error error -> failwith (XmlNamespaces.error_to_string error)
 
 let xml_namespaces_test_suite : unit Alcotest.test =
-  ("aws.protocoltests.query#XmlNamespaces", [ ("QueryXmlNamespaces", `Quick, query_xml_namespaces) ])
+  ( "aws.protocoltests.query#XmlNamespaces",
+    [ ("QueryXmlNamespaces", `Quick, query_xml_namespaces_response) ] )
 
-let query_xml_timestamps () =
+let query_xml_timestamps_response () =
   Eio.Switch.run ~name:"QueryXmlTimestamps" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2872,7 +2895,7 @@ let query_xml_timestamps () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_date_time_format () =
+let query_xml_timestamps_with_date_time_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithDateTimeFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2910,7 +2933,7 @@ let query_xml_timestamps_with_date_time_format () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_date_time_on_target_format () =
+let query_xml_timestamps_with_date_time_on_target_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithDateTimeOnTargetFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2949,7 +2972,7 @@ let query_xml_timestamps_with_date_time_on_target_format () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_epoch_seconds_format () =
+let query_xml_timestamps_with_epoch_seconds_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithEpochSecondsFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -2987,7 +3010,7 @@ let query_xml_timestamps_with_epoch_seconds_format () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_epoch_seconds_on_target_format () =
+let query_xml_timestamps_with_epoch_seconds_on_target_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithEpochSecondsOnTargetFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3026,7 +3049,7 @@ let query_xml_timestamps_with_epoch_seconds_on_target_format () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_http_date_format () =
+let query_xml_timestamps_with_http_date_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithHttpDateFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3064,7 +3087,7 @@ let query_xml_timestamps_with_http_date_format () =
         "expected output" expected result
   | Error error -> failwith (XmlTimestamps.error_to_string error)
 
-let query_xml_timestamps_with_http_date_on_target_format () =
+let query_xml_timestamps_with_http_date_on_target_format_response () =
   Eio.Switch.run ~name:"QueryXmlTimestampsWithHttpDateOnTargetFormat" @@ fun sw ->
   let module Mock = (val Http_mock.create_http_mock ()) in
   let http_type = ((module Mock) : (module Smaws_Lib.Http.Client with type t = Mock.t)) in
@@ -3106,21 +3129,25 @@ let query_xml_timestamps_with_http_date_on_target_format () =
 let xml_timestamps_test_suite : unit Alcotest.test =
   ( "aws.protocoltests.query#XmlTimestamps",
     [
-      ("QueryXmlTimestamps", `Quick, query_xml_timestamps);
-      ("QueryXmlTimestampsWithDateTimeFormat", `Quick, query_xml_timestamps_with_date_time_format);
+      ("QueryXmlTimestamps", `Quick, query_xml_timestamps_response);
+      ( "QueryXmlTimestampsWithDateTimeFormat",
+        `Quick,
+        query_xml_timestamps_with_date_time_format_response );
       ( "QueryXmlTimestampsWithDateTimeOnTargetFormat",
         `Quick,
-        query_xml_timestamps_with_date_time_on_target_format );
+        query_xml_timestamps_with_date_time_on_target_format_response );
       ( "QueryXmlTimestampsWithEpochSecondsFormat",
         `Quick,
-        query_xml_timestamps_with_epoch_seconds_format );
+        query_xml_timestamps_with_epoch_seconds_format_response );
       ( "QueryXmlTimestampsWithEpochSecondsOnTargetFormat",
         `Quick,
-        query_xml_timestamps_with_epoch_seconds_on_target_format );
-      ("QueryXmlTimestampsWithHttpDateFormat", `Quick, query_xml_timestamps_with_http_date_format);
+        query_xml_timestamps_with_epoch_seconds_on_target_format_response );
+      ( "QueryXmlTimestampsWithHttpDateFormat",
+        `Quick,
+        query_xml_timestamps_with_http_date_format_response );
       ( "QueryXmlTimestampsWithHttpDateOnTargetFormat",
         `Quick,
-        query_xml_timestamps_with_http_date_on_target_format );
+        query_xml_timestamps_with_http_date_on_target_format_response );
     ] )
 
 let () =

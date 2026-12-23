@@ -1195,12 +1195,7 @@ let session_streaming_exception_of_yojson tree path =
     : session_streaming_exception)
 
 let start_live_tail_response_stream_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "SessionStreamingException" ->
        SessionStreamingException (session_streaming_exception_of_yojson value_ path)
@@ -1470,12 +1465,7 @@ let open_search_resource_config_of_yojson tree path =
     : open_search_resource_config)
 
 let resource_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openSearchResourceConfig" ->
        OpenSearchResourceConfig (open_search_resource_config_of_yojson value_ path)
@@ -3206,12 +3196,7 @@ let internal_streaming_exception_of_yojson tree path =
     : internal_streaming_exception)
 
 let get_log_object_response_stream_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "InternalStreamingException" ->
        InternalStreamingException (internal_streaming_exception_of_yojson value_ path)
@@ -3381,12 +3366,7 @@ let get_log_anomaly_detector_request_of_yojson tree path =
     : get_log_anomaly_detector_request)
 
 let integration_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "openSearchIntegrationDetails" ->
        OpenSearchIntegrationDetails (open_search_integration_details_of_yojson value_ path)

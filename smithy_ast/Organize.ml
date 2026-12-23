@@ -27,7 +27,16 @@ let partitionOperationShapes shapesWithTargets =
         | OperationShape x -> Base.Either.First (name, x, targets)
         | _ -> Base.Either.Second { name; descriptor; targets; recursWith })
   in
-  (List.hd service, operations |> List.rev, structured)
+  (* AWS service models have one service per namespace, but the protocol-test
+     model sometimes adds a small auxiliary service next to the main one. *)
+  let main_service =
+    List.max_elt service ~compare:(fun (_, a) (_, b) ->
+        let count (s : serviceShapeDetails) =
+          Option.value_map s.operations ~default:0 ~f:List.length
+        in
+        Int.compare (count a) (count b))
+  in
+  (main_service, operations |> List.rev, structured)
 
 let operationDependencies (operationDetailsList : operationTriple list) =
   operationDetailsList |> List.map ~f:(fun (_, _, targets) -> targets) |> List.concat

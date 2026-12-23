@@ -1041,12 +1041,7 @@ let start_metadata_model_creation_response_of_yojson tree path =
     : start_metadata_model_creation_response)
 
 let metadata_model_properties_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "StatementProperties" -> StatementProperties (statement_properties_of_yojson value_ path)
    | _ as unknown ->
@@ -1231,12 +1226,7 @@ let default_error_details_of_yojson tree path =
     : default_error_details)
 
 let error_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "defaultErrorDetails" -> DefaultErrorDetails (default_error_details_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ErrorDetails" unknown)
@@ -3508,12 +3498,7 @@ let ibm_db2z_os_data_provider_settings_of_yojson tree path =
     : ibm_db2z_os_data_provider_settings)
 
 let data_provider_settings_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "MongoDbSettings" -> MongoDbSettings (mongo_db_data_provider_settings_of_yojson value_ path)
    | "IbmDb2zOsSettings" ->

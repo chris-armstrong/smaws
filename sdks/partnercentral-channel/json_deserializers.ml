@@ -125,12 +125,7 @@ let resold_unified_operations_of_yojson tree path =
     : resold_unified_operations)
 
 let support_plan_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "resoldUnifiedOperations" ->
        ResoldUnifiedOperations (resold_unified_operations_of_yojson value_ path)
@@ -804,12 +799,7 @@ let list_program_management_accounts_request_of_yojson tree path =
     : list_program_management_accounts_request)
 
 let list_channel_handshakes_type_sort_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "programManagementAccountTypeSort" ->
        ProgramManagementAccountTypeSort (program_management_account_type_sort_of_yojson value_ path)
@@ -822,12 +812,7 @@ let list_channel_handshakes_type_sort_of_yojson (tree : t) path =
     : list_channel_handshakes_type_sort)
 
 let list_channel_handshakes_type_filters_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "programManagementAccountTypeFilters" ->
        ProgramManagementAccountTypeFilters
@@ -853,12 +838,7 @@ let handshake_type_of_yojson (tree : t) path =
 let associated_resource_id_of_yojson = string_of_yojson
 
 let handshake_detail_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "programManagementAccountHandshakeDetail" ->
        ProgramManagementAccountHandshakeDetail
@@ -1092,12 +1072,7 @@ let create_channel_handshake_response_of_yojson tree path =
     : create_channel_handshake_response)
 
 let channel_handshake_payload_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "revokeServicePeriodPayload" ->
        RevokeServicePeriodPayload (revoke_service_period_payload_of_yojson value_ path)
