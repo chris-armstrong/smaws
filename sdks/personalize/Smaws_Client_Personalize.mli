@@ -4295,7 +4295,7 @@ end
    {{:https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeRecommender.html}DescribeRecommender} \
    operation. \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateSolution : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4342,6 +4342,10 @@ end
    {{:https://docs.aws.amazon.com/personalize/latest/dg/API_DescribeSolution.html}DescribeSolution} \
    API operation and find the status in the [latestSolutionUpdate]. \n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

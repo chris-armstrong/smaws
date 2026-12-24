@@ -52,6 +52,7 @@ rec {
       xmlm
       base64
       digestif
+      mirage-crypto-ec
       eio-ssl
       uri
       httpun

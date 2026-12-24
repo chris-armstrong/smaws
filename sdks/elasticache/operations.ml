@@ -148,15 +148,15 @@ module AddTagsToResource = struct
 
   let request context (request : add_tags_to_resource_message) =
     let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AddTagsToResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AddTagsToResource"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : add_tags_to_resource_message) =
     let fields = add_tags_to_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AddTagsToResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AddTagsToResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 end
 
 module AuthorizeCacheSecurityGroupIngress = struct
@@ -214,13 +214,15 @@ module AuthorizeCacheSecurityGroupIngress = struct
 
   let request context (request : authorize_cache_security_group_ingress_message) =
     let fields = authorize_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AuthorizeCacheSecurityGroupIngress"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"AuthorizeCacheSecurityGroupIngress"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:authorize_cache_security_group_ingress_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : authorize_cache_security_group_ingress_message) =
     let fields = authorize_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AuthorizeCacheSecurityGroupIngress"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AuthorizeCacheSecurityGroupIngress"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:authorize_cache_security_group_ingress_result_of_xml ~error_deserializer
 end
@@ -252,13 +254,14 @@ module BatchApplyUpdateAction = struct
 
   let request context (request : batch_apply_update_action_message) =
     let fields = batch_apply_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"BatchApplyUpdateAction"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"BatchApplyUpdateAction"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : batch_apply_update_action_message) =
     let fields = batch_apply_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"BatchApplyUpdateAction"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"BatchApplyUpdateAction"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 end
@@ -290,13 +293,14 @@ module BatchStopUpdateAction = struct
 
   let request context (request : batch_stop_update_action_message) =
     let fields = batch_stop_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"BatchStopUpdateAction"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"BatchStopUpdateAction"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : batch_stop_update_action_message) =
     let fields = batch_stop_update_action_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"BatchStopUpdateAction"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"BatchStopUpdateAction"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_action_results_message_of_xml ~error_deserializer
 end
@@ -337,15 +341,16 @@ module CompleteMigration = struct
 
   let request context (request : complete_migration_message) =
     let fields = complete_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CompleteMigration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CompleteMigration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:complete_migration_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : complete_migration_message) =
     let fields = complete_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CompleteMigration"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:complete_migration_response_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CompleteMigration" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:complete_migration_response_of_xml
+      ~error_deserializer
 end
 
 module CopyServerlessCacheSnapshot = struct
@@ -429,13 +434,14 @@ module CopyServerlessCacheSnapshot = struct
 
   let request context (request : copy_serverless_cache_snapshot_request) =
     let fields = copy_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CopyServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopyServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:copy_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : copy_serverless_cache_snapshot_request) =
     let fields = copy_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CopyServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CopyServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:copy_serverless_cache_snapshot_response_of_xml ~error_deserializer
 end
@@ -508,13 +514,13 @@ module CopySnapshot = struct
 
   let request context (request : copy_snapshot_message) =
     let fields = copy_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CopySnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CopySnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:copy_snapshot_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : copy_snapshot_message) =
     let fields = copy_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CopySnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CopySnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:copy_snapshot_result_of_xml ~error_deserializer
 end
@@ -651,15 +657,16 @@ module CreateCacheCluster = struct
 
   let request context (request : create_cache_cluster_message) =
     let fields = create_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateCacheCluster"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheCluster"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_cluster_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_cache_cluster_message) =
     let fields = create_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:create_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:create_cache_cluster_result_of_xml
+      ~error_deserializer
 end
 
 module CreateCacheParameterGroup = struct
@@ -725,13 +732,14 @@ module CreateCacheParameterGroup = struct
 
   let request context (request : create_cache_parameter_group_message) =
     let fields = create_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_parameter_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_cache_parameter_group_message) =
     let fields = create_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_parameter_group_result_of_xml ~error_deserializer
 end
@@ -790,13 +798,14 @@ module CreateCacheSecurityGroup = struct
 
   let request context (request : create_cache_security_group_message) =
     let fields = create_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateCacheSecurityGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheSecurityGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_security_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_cache_security_group_message) =
     let fields = create_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateCacheSecurityGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateCacheSecurityGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_security_group_result_of_xml ~error_deserializer
 end
@@ -861,13 +870,14 @@ module CreateCacheSubnetGroup = struct
 
   let request context (request : create_cache_subnet_group_message) =
     let fields = create_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_subnet_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_cache_subnet_group_message) =
     let fields = create_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_cache_subnet_group_result_of_xml ~error_deserializer
 end
@@ -926,13 +936,14 @@ module CreateGlobalReplicationGroup = struct
 
   let request context (request : create_global_replication_group_message) =
     let fields = create_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_global_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_global_replication_group_message) =
     let fields = create_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_global_replication_group_result_of_xml ~error_deserializer
 end
@@ -1111,13 +1122,14 @@ module CreateReplicationGroup = struct
 
   let request context (request : create_replication_group_message) =
     let fields = create_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_replication_group_message) =
     let fields = create_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_replication_group_result_of_xml ~error_deserializer
 end
@@ -1226,13 +1238,14 @@ module CreateServerlessCache = struct
 
   let request context (request : create_serverless_cache_request) =
     let fields = create_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_serverless_cache_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_serverless_cache_request) =
     let fields = create_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_serverless_cache_response_of_xml ~error_deserializer
 end
@@ -1317,13 +1330,14 @@ module CreateServerlessCacheSnapshot = struct
 
   let request context (request : create_serverless_cache_snapshot_request) =
     let fields = create_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_serverless_cache_snapshot_request) =
     let fields = create_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_serverless_cache_snapshot_response_of_xml ~error_deserializer
 end
@@ -1422,13 +1436,13 @@ module CreateSnapshot = struct
 
   let request context (request : create_snapshot_message) =
     let fields = create_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_snapshot_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_snapshot_message) =
     let fields = create_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:create_snapshot_result_of_xml ~error_deserializer
 end
@@ -1502,13 +1516,13 @@ module CreateUser = struct
 
   let request context (request : create_user_message) =
     let fields = create_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateUser"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_user_message) =
     let fields = create_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateUser"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 end
@@ -1589,13 +1603,13 @@ module CreateUserGroup = struct
 
   let request context (request : create_user_group_message) =
     let fields = create_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_user_group_message) =
     let fields = create_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 end
@@ -1646,7 +1660,8 @@ module DecreaseNodeGroupsInGlobalReplicationGroup = struct
 
   let request context (request : decrease_node_groups_in_global_replication_group_message) =
     let fields = decrease_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DecreaseNodeGroupsInGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DecreaseNodeGroupsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:decrease_node_groups_in_global_replication_group_result_of_xml
       ~error_deserializer
@@ -1654,7 +1669,7 @@ module DecreaseNodeGroupsInGlobalReplicationGroup = struct
   let request_with_metadata context
       (request : decrease_node_groups_in_global_replication_group_message) =
     let fields = decrease_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"DecreaseNodeGroupsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:decrease_node_groups_in_global_replication_group_result_of_xml
@@ -1775,13 +1790,14 @@ module DecreaseReplicaCount = struct
 
   let request context (request : decrease_replica_count_message) =
     let fields = decrease_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DecreaseReplicaCount"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DecreaseReplicaCount"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:decrease_replica_count_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : decrease_replica_count_message) =
     let fields = decrease_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DecreaseReplicaCount"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DecreaseReplicaCount"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:decrease_replica_count_result_of_xml ~error_deserializer
 end
@@ -1855,15 +1871,16 @@ module DeleteCacheCluster = struct
 
   let request context (request : delete_cache_cluster_message) =
     let fields = delete_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteCacheCluster"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheCluster"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_cache_cluster_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_cache_cluster_message) =
     let fields = delete_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:delete_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:delete_cache_cluster_result_of_xml
+      ~error_deserializer
 end
 
 module DeleteCacheParameterGroup = struct
@@ -1912,13 +1929,14 @@ module DeleteCacheParameterGroup = struct
 
   let request context (request : delete_cache_parameter_group_message) =
     let fields = delete_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_cache_parameter_group_message) =
     let fields = delete_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1969,13 +1987,14 @@ module DeleteCacheSecurityGroup = struct
 
   let request context (request : delete_cache_security_group_message) =
     let fields = delete_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteCacheSecurityGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheSecurityGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_cache_security_group_message) =
     let fields = delete_cache_security_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteCacheSecurityGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteCacheSecurityGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -2006,13 +2025,14 @@ module DeleteCacheSubnetGroup = struct
 
   let request context (request : delete_cache_subnet_group_message) =
     let fields = delete_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_cache_subnet_group_message) =
     let fields = delete_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -2054,13 +2074,14 @@ module DeleteGlobalReplicationGroup = struct
 
   let request context (request : delete_global_replication_group_message) =
     let fields = delete_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_global_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_global_replication_group_message) =
     let fields = delete_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_global_replication_group_result_of_xml ~error_deserializer
 end
@@ -2135,13 +2156,14 @@ module DeleteReplicationGroup = struct
 
   let request context (request : delete_replication_group_message) =
     let fields = delete_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_replication_group_message) =
     let fields = delete_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_replication_group_result_of_xml ~error_deserializer
 end
@@ -2217,13 +2239,14 @@ module DeleteServerlessCache = struct
 
   let request context (request : delete_serverless_cache_request) =
     let fields = delete_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_serverless_cache_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_serverless_cache_request) =
     let fields = delete_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_serverless_cache_response_of_xml ~error_deserializer
 end
@@ -2274,13 +2297,14 @@ module DeleteServerlessCacheSnapshot = struct
 
   let request context (request : delete_serverless_cache_snapshot_request) =
     let fields = delete_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_serverless_cache_snapshot_request) =
     let fields = delete_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_serverless_cache_snapshot_response_of_xml ~error_deserializer
 end
@@ -2329,13 +2353,13 @@ module DeleteSnapshot = struct
 
   let request context (request : delete_snapshot_message) =
     let fields = delete_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_snapshot_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_snapshot_message) =
     let fields = delete_snapshot_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:delete_snapshot_result_of_xml ~error_deserializer
 end
@@ -2393,13 +2417,13 @@ module DeleteUser = struct
 
   let request context (request : delete_user_message) =
     let fields = delete_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteUser"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_user_message) =
     let fields = delete_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteUser"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 end
@@ -2448,13 +2472,13 @@ module DeleteUserGroup = struct
 
   let request context (request : delete_user_group_message) =
     let fields = delete_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_user_group_message) =
     let fields = delete_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 end
@@ -2495,13 +2519,14 @@ module DescribeCacheClusters = struct
 
   let request context (request : describe_cache_clusters_message) =
     let fields = describe_cache_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheClusters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheClusters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_cluster_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_clusters_message) =
     let fields = describe_cache_clusters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheClusters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheClusters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_cluster_message_of_xml ~error_deserializer
 end
@@ -2514,13 +2539,14 @@ module DescribeCacheEngineVersions = struct
 
   let request context (request : describe_cache_engine_versions_message) =
     let fields = describe_cache_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheEngineVersions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheEngineVersions"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_engine_version_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_engine_versions_message) =
     let fields = describe_cache_engine_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheEngineVersions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheEngineVersions"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_engine_version_message_of_xml ~error_deserializer
 end
@@ -2562,13 +2588,14 @@ module DescribeCacheParameterGroups = struct
 
   let request context (request : describe_cache_parameter_groups_message) =
     let fields = describe_cache_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheParameterGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheParameterGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_groups_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_parameter_groups_message) =
     let fields = describe_cache_parameter_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheParameterGroups"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheParameterGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_groups_message_of_xml ~error_deserializer
 end
@@ -2610,13 +2637,14 @@ module DescribeCacheParameters = struct
 
   let request context (request : describe_cache_parameters_message) =
     let fields = describe_cache_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheParameters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheParameters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_details_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_parameters_message) =
     let fields = describe_cache_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheParameters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheParameters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_details_of_xml ~error_deserializer
 end
@@ -2658,13 +2686,14 @@ module DescribeCacheSecurityGroups = struct
 
   let request context (request : describe_cache_security_groups_message) =
     let fields = describe_cache_security_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheSecurityGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheSecurityGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_security_group_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_security_groups_message) =
     let fields = describe_cache_security_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheSecurityGroups"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheSecurityGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_security_group_message_of_xml ~error_deserializer
 end
@@ -2687,13 +2716,14 @@ module DescribeCacheSubnetGroups = struct
 
   let request context (request : describe_cache_subnet_groups_message) =
     let fields = describe_cache_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeCacheSubnetGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeCacheSubnetGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_subnet_group_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_cache_subnet_groups_message) =
     let fields = describe_cache_subnet_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeCacheSubnetGroups"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeCacheSubnetGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_subnet_group_message_of_xml ~error_deserializer
 end
@@ -2726,13 +2756,15 @@ module DescribeEngineDefaultParameters = struct
 
   let request context (request : describe_engine_default_parameters_message) =
     let fields = describe_engine_default_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEngineDefaultParameters"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeEngineDefaultParameters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_engine_default_parameters_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_engine_default_parameters_message) =
     let fields = describe_engine_default_parameters_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEngineDefaultParameters"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeEngineDefaultParameters"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_engine_default_parameters_result_of_xml ~error_deserializer
 end
@@ -2765,13 +2797,13 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_message) =
     let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:events_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_events_message) =
     let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:events_message_of_xml ~error_deserializer
 end
@@ -2813,13 +2845,15 @@ module DescribeGlobalReplicationGroups = struct
 
   let request context (request : describe_global_replication_groups_message) =
     let fields = describe_global_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeGlobalReplicationGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeGlobalReplicationGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_global_replication_groups_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_global_replication_groups_message) =
     let fields = describe_global_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeGlobalReplicationGroups"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeGlobalReplicationGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_global_replication_groups_result_of_xml ~error_deserializer
 end
@@ -2860,13 +2894,14 @@ module DescribeReplicationGroups = struct
 
   let request context (request : describe_replication_groups_message) =
     let fields = describe_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeReplicationGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReplicationGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:replication_group_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_replication_groups_message) =
     let fields = describe_replication_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeReplicationGroups"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeReplicationGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:replication_group_message_of_xml ~error_deserializer
 end
@@ -2908,13 +2943,14 @@ module DescribeReservedCacheNodes = struct
 
   let request context (request : describe_reserved_cache_nodes_message) =
     let fields = describe_reserved_cache_nodes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeReservedCacheNodes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeReservedCacheNodes"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:reserved_cache_node_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_reserved_cache_nodes_message) =
     let fields = describe_reserved_cache_nodes_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeReservedCacheNodes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeReservedCacheNodes"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:reserved_cache_node_message_of_xml ~error_deserializer
 end
@@ -2956,13 +2992,15 @@ module DescribeReservedCacheNodesOfferings = struct
 
   let request context (request : describe_reserved_cache_nodes_offerings_message) =
     let fields = describe_reserved_cache_nodes_offerings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeReservedCacheNodesOfferings"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeReservedCacheNodesOfferings"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:reserved_cache_nodes_offering_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_reserved_cache_nodes_offerings_message) =
     let fields = describe_reserved_cache_nodes_offerings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeReservedCacheNodesOfferings"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeReservedCacheNodesOfferings"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:reserved_cache_nodes_offering_message_of_xml ~error_deserializer
 end
@@ -3012,13 +3050,15 @@ module DescribeServerlessCacheSnapshots = struct
 
   let request context (request : describe_serverless_cache_snapshots_request) =
     let fields = describe_serverless_cache_snapshots_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeServerlessCacheSnapshots"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeServerlessCacheSnapshots"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_serverless_cache_snapshots_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_serverless_cache_snapshots_request) =
     let fields = describe_serverless_cache_snapshots_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeServerlessCacheSnapshots"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeServerlessCacheSnapshots"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_serverless_cache_snapshots_response_of_xml ~error_deserializer
 end
@@ -3059,13 +3099,14 @@ module DescribeServerlessCaches = struct
 
   let request context (request : describe_serverless_caches_request) =
     let fields = describe_serverless_caches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeServerlessCaches"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeServerlessCaches"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_serverless_caches_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_serverless_caches_request) =
     let fields = describe_serverless_caches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeServerlessCaches"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeServerlessCaches"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_serverless_caches_response_of_xml ~error_deserializer
 end
@@ -3106,13 +3147,14 @@ module DescribeServiceUpdates = struct
 
   let request context (request : describe_service_updates_message) =
     let fields = describe_service_updates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeServiceUpdates"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeServiceUpdates"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:service_updates_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_service_updates_message) =
     let fields = describe_service_updates_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeServiceUpdates"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeServiceUpdates"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:service_updates_message_of_xml ~error_deserializer
 end
@@ -3161,15 +3203,16 @@ module DescribeSnapshots = struct
 
   let request context (request : describe_snapshots_message) =
     let fields = describe_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeSnapshots"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeSnapshots"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_snapshots_list_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_snapshots_message) =
     let fields = describe_snapshots_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeSnapshots"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_snapshots_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeSnapshots" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:describe_snapshots_list_message_of_xml
+      ~error_deserializer
 end
 
 module DescribeUpdateActions = struct
@@ -3200,13 +3243,14 @@ module DescribeUpdateActions = struct
 
   let request context (request : describe_update_actions_message) =
     let fields = describe_update_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeUpdateActions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUpdateActions"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_actions_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_update_actions_message) =
     let fields = describe_update_actions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeUpdateActions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeUpdateActions"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:update_actions_message_of_xml ~error_deserializer
 end
@@ -3247,15 +3291,16 @@ module DescribeUserGroups = struct
 
   let request context (request : describe_user_groups_message) =
     let fields = describe_user_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeUserGroups"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUserGroups"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_user_groups_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_user_groups_message) =
     let fields = describe_user_groups_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeUserGroups"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:describe_user_groups_result_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeUserGroups" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:describe_user_groups_result_of_xml
+      ~error_deserializer
 end
 
 module DescribeUsers = struct
@@ -3294,13 +3339,13 @@ module DescribeUsers = struct
 
   let request context (request : describe_users_message) =
     let fields = describe_users_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeUsers"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeUsers"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_users_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_users_message) =
     let fields = describe_users_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeUsers"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeUsers"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:describe_users_result_of_xml ~error_deserializer
 end
@@ -3351,13 +3396,15 @@ module DisassociateGlobalReplicationGroup = struct
 
   let request context (request : disassociate_global_replication_group_message) =
     let fields = disassociate_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisassociateGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DisassociateGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:disassociate_global_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : disassociate_global_replication_group_message) =
     let fields = disassociate_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DisassociateGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DisassociateGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:disassociate_global_replication_group_result_of_xml ~error_deserializer
 end
@@ -3408,13 +3455,14 @@ module ExportServerlessCacheSnapshot = struct
 
   let request context (request : export_serverless_cache_snapshot_request) =
     let fields = export_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ExportServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ExportServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:export_serverless_cache_snapshot_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : export_serverless_cache_snapshot_request) =
     let fields = export_serverless_cache_snapshot_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ExportServerlessCacheSnapshot"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ExportServerlessCacheSnapshot"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:export_serverless_cache_snapshot_response_of_xml ~error_deserializer
 end
@@ -3465,13 +3513,15 @@ module FailoverGlobalReplicationGroup = struct
 
   let request context (request : failover_global_replication_group_message) =
     let fields = failover_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"FailoverGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"FailoverGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:failover_global_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : failover_global_replication_group_message) =
     let fields = failover_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"FailoverGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"FailoverGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:failover_global_replication_group_result_of_xml ~error_deserializer
 end
@@ -3513,7 +3563,8 @@ module IncreaseNodeGroupsInGlobalReplicationGroup = struct
 
   let request context (request : increase_node_groups_in_global_replication_group_message) =
     let fields = increase_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"IncreaseNodeGroupsInGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"IncreaseNodeGroupsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:increase_node_groups_in_global_replication_group_result_of_xml
       ~error_deserializer
@@ -3521,7 +3572,7 @@ module IncreaseNodeGroupsInGlobalReplicationGroup = struct
   let request_with_metadata context
       (request : increase_node_groups_in_global_replication_group_message) =
     let fields = increase_node_groups_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"IncreaseNodeGroupsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:increase_node_groups_in_global_replication_group_result_of_xml
@@ -3641,13 +3692,14 @@ module IncreaseReplicaCount = struct
 
   let request context (request : increase_replica_count_message) =
     let fields = increase_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"IncreaseReplicaCount"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"IncreaseReplicaCount"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:increase_replica_count_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : increase_replica_count_message) =
     let fields = increase_replica_count_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"IncreaseReplicaCount"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"IncreaseReplicaCount"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:increase_replica_count_result_of_xml ~error_deserializer
 end
@@ -3696,13 +3748,15 @@ module ListAllowedNodeTypeModifications = struct
 
   let request context (request : list_allowed_node_type_modifications_message) =
     let fields = list_allowed_node_type_modifications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListAllowedNodeTypeModifications"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ListAllowedNodeTypeModifications"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:allowed_node_type_modifications_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_allowed_node_type_modifications_message) =
     let fields = list_allowed_node_type_modifications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListAllowedNodeTypeModifications"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListAllowedNodeTypeModifications"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:allowed_node_type_modifications_message_of_xml ~error_deserializer
 end
@@ -3844,15 +3898,15 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_message) =
     let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_message) =
     let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTagsForResource"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:tag_list_message_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListTagsForResource" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 end
 
 module ModifyCacheCluster = struct
@@ -3961,15 +4015,16 @@ module ModifyCacheCluster = struct
 
   let request context (request : modify_cache_cluster_message) =
     let fields = modify_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyCacheCluster"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheCluster"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_cache_cluster_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_cache_cluster_message) =
     let fields = modify_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:modify_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:modify_cache_cluster_result_of_xml
+      ~error_deserializer
 end
 
 module ModifyCacheParameterGroup = struct
@@ -4027,13 +4082,14 @@ module ModifyCacheParameterGroup = struct
 
   let request context (request : modify_cache_parameter_group_message) =
     let fields = modify_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_cache_parameter_group_message) =
     let fields = modify_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 end
@@ -4088,13 +4144,14 @@ module ModifyCacheSubnetGroup = struct
 
   let request context (request : modify_cache_subnet_group_message) =
     let fields = modify_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_cache_subnet_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_cache_subnet_group_message) =
     let fields = modify_cache_subnet_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyCacheSubnetGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyCacheSubnetGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_cache_subnet_group_result_of_xml ~error_deserializer
 end
@@ -4136,13 +4193,14 @@ module ModifyGlobalReplicationGroup = struct
 
   let request context (request : modify_global_replication_group_message) =
     let fields = modify_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_global_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_global_replication_group_message) =
     let fields = modify_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_global_replication_group_result_of_xml ~error_deserializer
 end
@@ -4294,13 +4352,14 @@ module ModifyReplicationGroup = struct
 
   let request context (request : modify_replication_group_message) =
     let fields = modify_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_replication_group_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_replication_group_message) =
     let fields = modify_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_replication_group_result_of_xml ~error_deserializer
 end
@@ -4401,7 +4460,8 @@ module ModifyReplicationGroupShardConfiguration = struct
 
   let request context (request : modify_replication_group_shard_configuration_message) =
     let fields = modify_replication_group_shard_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyReplicationGroupShardConfiguration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ModifyReplicationGroupShardConfiguration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_replication_group_shard_configuration_result_of_xml
       ~error_deserializer
@@ -4409,7 +4469,7 @@ module ModifyReplicationGroupShardConfiguration = struct
   let request_with_metadata context (request : modify_replication_group_shard_configuration_message)
       =
     let fields = modify_replication_group_shard_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"ModifyReplicationGroupShardConfiguration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_replication_group_shard_configuration_result_of_xml
@@ -4494,13 +4554,14 @@ module ModifyServerlessCache = struct
 
   let request context (request : modify_serverless_cache_request) =
     let fields = modify_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_serverless_cache_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_serverless_cache_request) =
     let fields = modify_serverless_cache_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyServerlessCache"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ModifyServerlessCache"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:modify_serverless_cache_response_of_xml ~error_deserializer
 end
@@ -4558,13 +4619,13 @@ module ModifyUser = struct
 
   let request context (request : modify_user_message) =
     let fields = modify_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyUser"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_user_message) =
     let fields = modify_user_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyUser"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ModifyUser"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_of_xml ~error_deserializer
 end
@@ -4646,13 +4707,13 @@ module ModifyUserGroup = struct
 
   let request context (request : modify_user_group_message) =
     let fields = modify_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ModifyUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ModifyUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 
   let request_with_metadata context (request : modify_user_group_message) =
     let fields = modify_user_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ModifyUserGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ModifyUserGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:user_group_of_xml ~error_deserializer
 end
@@ -4720,13 +4781,15 @@ module PurchaseReservedCacheNodesOffering = struct
 
   let request context (request : purchase_reserved_cache_nodes_offering_message) =
     let fields = purchase_reserved_cache_nodes_offering_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PurchaseReservedCacheNodesOffering"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"PurchaseReservedCacheNodesOffering"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:purchase_reserved_cache_nodes_offering_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : purchase_reserved_cache_nodes_offering_message) =
     let fields = purchase_reserved_cache_nodes_offering_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PurchaseReservedCacheNodesOffering"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PurchaseReservedCacheNodesOffering"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:purchase_reserved_cache_nodes_offering_result_of_xml ~error_deserializer
 end
@@ -4768,7 +4831,8 @@ module RebalanceSlotsInGlobalReplicationGroup = struct
 
   let request context (request : rebalance_slots_in_global_replication_group_message) =
     let fields = rebalance_slots_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RebalanceSlotsInGlobalReplicationGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"RebalanceSlotsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:rebalance_slots_in_global_replication_group_result_of_xml
       ~error_deserializer
@@ -4776,7 +4840,7 @@ module RebalanceSlotsInGlobalReplicationGroup = struct
   let request_with_metadata context (request : rebalance_slots_in_global_replication_group_message)
       =
     let fields = rebalance_slots_in_global_replication_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"RebalanceSlotsInGlobalReplicationGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:rebalance_slots_in_global_replication_group_result_of_xml
@@ -4809,15 +4873,16 @@ module RebootCacheCluster = struct
 
   let request context (request : reboot_cache_cluster_message) =
     let fields = reboot_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RebootCacheCluster"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RebootCacheCluster"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:reboot_cache_cluster_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : reboot_cache_cluster_message) =
     let fields = reboot_cache_cluster_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RebootCacheCluster"
-      ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
-      ~output_deserializer:reboot_cache_cluster_result_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RebootCacheCluster" ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/"
+      ~service ~context ~fields ~output_deserializer:reboot_cache_cluster_result_of_xml
+      ~error_deserializer
 end
 
 module RemoveTagsFromResource = struct
@@ -4965,13 +5030,14 @@ module RemoveTagsFromResource = struct
 
   let request context (request : remove_tags_from_resource_message) =
     let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RemoveTagsFromResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RemoveTagsFromResource"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : remove_tags_from_resource_message) =
     let fields = remove_tags_from_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RemoveTagsFromResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RemoveTagsFromResource"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:tag_list_message_of_xml ~error_deserializer
 end
@@ -5031,13 +5097,14 @@ module ResetCacheParameterGroup = struct
 
   let request context (request : reset_cache_parameter_group_message) =
     let fields = reset_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ResetCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ResetCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : reset_cache_parameter_group_message) =
     let fields = reset_cache_parameter_group_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ResetCacheParameterGroup"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ResetCacheParameterGroup"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:cache_parameter_group_name_message_of_xml ~error_deserializer
 end
@@ -5096,13 +5163,15 @@ module RevokeCacheSecurityGroupIngress = struct
 
   let request context (request : revoke_cache_security_group_ingress_message) =
     let fields = revoke_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RevokeCacheSecurityGroupIngress"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"RevokeCacheSecurityGroupIngress"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:revoke_cache_security_group_ingress_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : revoke_cache_security_group_ingress_message) =
     let fields = revoke_cache_security_group_ingress_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RevokeCacheSecurityGroupIngress"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RevokeCacheSecurityGroupIngress"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:revoke_cache_security_group_ingress_result_of_xml ~error_deserializer
 end
@@ -5152,13 +5221,13 @@ module StartMigration = struct
 
   let request context (request : start_migration_message) =
     let fields = start_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StartMigration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartMigration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:start_migration_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : start_migration_message) =
     let fields = start_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StartMigration"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"StartMigration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:start_migration_response_of_xml ~error_deserializer
 end
@@ -5249,13 +5318,13 @@ module TestFailover = struct
 
   let request context (request : test_failover_message) =
     let fields = test_failover_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"TestFailover"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestFailover"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:test_failover_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : test_failover_message) =
     let fields = test_failover_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"TestFailover"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TestFailover"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:test_failover_result_of_xml ~error_deserializer
 end
@@ -5305,13 +5374,13 @@ module TestMigration = struct
 
   let request context (request : test_migration_message) =
     let fields = test_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"TestMigration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestMigration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:test_migration_response_of_xml ~error_deserializer
 
   let request_with_metadata context (request : test_migration_message) =
     let fields = test_migration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"TestMigration"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TestMigration"
       ~xmlNamespace:"http://elasticache.amazonaws.com/doc/2015-02-02/" ~service ~context ~fields
       ~output_deserializer:test_migration_response_of_xml ~error_deserializer
 end

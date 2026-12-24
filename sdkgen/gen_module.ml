@@ -4,7 +4,10 @@ module Ast = Smithy_ast
 let generate ~service_details ~(protocol : SmithyHelpers.protocol) output_fmt =
   Fmt.pf output_fmt "module Types = Types@\n";
   Fmt.pf output_fmt "include Builders@\n";
-  service_details |> Option.iter ~f:(fun _ -> Fmt.pf output_fmt "include Operations@\n");
+  service_details
+  |> Option.iter ~f:(fun _ ->
+      Fmt.pf output_fmt "module Service_metadata = Service_metadata@\n";
+      Fmt.pf output_fmt "include Operations@\n");
   match protocol with
   | Query ->
       Fmt.pf output_fmt "module Query_serializers = Query_serializers\n";
@@ -41,6 +44,10 @@ let generate_mli
       Fmt.pf output_fmt "(** {1:operations Operations} *)@\n@\n";
       Gen_operations.generate_mli ~name ~service ~namespace_resolver ~operation_shapes
         ~structure_shapes ~alias_context ~no_open:true output_fmt);
+  service_details
+  |> Option.iter ~f:(fun _ ->
+      Fmt.pf output_fmt "(** {1:service Service metadata and endpoint resolution} *)@\n@\n";
+      Fmt.pf output_fmt "module Service_metadata = Service_metadata@\n@\n");
   Fmt.pf output_fmt "(** {1:Serialization and Deserialization} *)@\n@\n";
   match protocol with
   | Query ->

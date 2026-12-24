@@ -1751,7 +1751,7 @@ end
    and access control in Secrets Manager}. \n\
   \        "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateResourcePolicy : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1819,6 +1819,10 @@ end
    {{:https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access.html}Authentication \
    and access control in Secrets Manager}. \n\
   \    "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

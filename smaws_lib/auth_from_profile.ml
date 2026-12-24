@@ -26,6 +26,7 @@ type profile = {
   aws_access_key_id : string;
   aws_secret_access_key : string;
   aws_session_token : string option;
+  aws_account_id : string option;
 }
 
 let read_profile profile_name profiles =
@@ -43,6 +44,7 @@ let read_profile profile_name profiles =
             aws_access_key_id = aws_access_key;
             aws_secret_access_key = aws_secret_key;
             aws_session_token;
+            aws_account_id = List.assoc_opt "aws_account_id" profile_values;
             (* role_arn = None; *)
             (* output = None; *)
           }
@@ -80,13 +82,14 @@ let resolve env ?profile_name () =
         let profile_names = List.map (fun (x, _) -> x) profiles in
         s "fromProfile: Loaded profiles %a" (Fmt.list ~sep:Fmt.comma Fmt.string) profile_names);
 
-    let { aws_access_key_id; aws_secret_access_key; aws_session_token; _ } =
+    let { aws_access_key_id; aws_secret_access_key; aws_session_token; aws_account_id } =
       read_profile profile_name profiles
     in
     {
       access_key_id = aws_access_key_id;
       secret_access_key = aws_secret_access_key;
       session_token = aws_session_token;
+      account_id = aws_account_id;
     }
   with Not_found ->
     raise (AuthError "Unable to find $HOME in environment for loading AWS profile")

@@ -2197,7 +2197,7 @@ end
    a Custom User Policy}.\n\
   \                                                                "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateConfigurationSettings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2230,6 +2230,10 @@ end
   \ This action returns a list of messages indicating any errors or warnings associated with the \
    selection of option values.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

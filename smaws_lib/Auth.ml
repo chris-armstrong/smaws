@@ -18,3 +18,6 @@ let rec resolverChain ~resolvers =
   | [] -> raise (AuthError "No authorization resolvers in chain")
 
 module Dummy = Auth_from_dummy
+
+let make ?session_token ?account_id ~access_key_id ~secret_access_key () =
+  { access_key_id; secret_access_key; session_token; account_id }

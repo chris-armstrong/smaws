@@ -2458,7 +2458,7 @@ end
    {{:https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-encryption.html}Encryption \
    at rest for Amazon OpenSearch Serverless}.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateVpcEndpoint : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2492,6 +2492,10 @@ end
   "Updates an OpenSearch Serverless-managed interface endpoint. For more information, see \
    {{:https://docs.aws.amazon.com/opensearch-service/latest/developerguide/serverless-vpc.html}Access \
    Amazon OpenSearch Serverless using an interface endpoint}.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -16,6 +16,7 @@ depends: [
   "xmlm" {>= "1.4.0"}
   "base64" {>= "3.4.0"}
   "digestif" {>= "1.1.4"}
+  "mirage-crypto-ec" {>= "2.4.0"}
   "zarith"
   "uuidm"
   "eio-ssl" {>= "0.3.0"}

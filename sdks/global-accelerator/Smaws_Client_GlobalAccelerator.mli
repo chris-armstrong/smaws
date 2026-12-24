@@ -2923,7 +2923,7 @@ module UpdateListener : sig
 end
 [@@ocaml.doc "Update a listener. \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module WithdrawByoipCidr : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2970,6 +2970,10 @@ end
    {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html}Bring your own IP \
    addresses (BYOIP)} in the {i Global Accelerator Developer Guide}.\n\
   \  "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

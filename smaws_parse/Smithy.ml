@@ -366,8 +366,15 @@ let parseTrait name (value : (jsonTreeRef, jsonParseError) Result.t) =
     | "smithy.api#input" -> Ok Trait.InputTrait
     | "smithy.api#output" -> Ok Trait.OutputTrait
     | "aws.protocols#awsQueryCompatible" -> Ok Trait.AwsProtocolAwsQueryCompatibleTrait
-    | "smithy.rules#endpointRuleSet" -> Ok Trait.RulesEndpointRuleSetTrait
-    | "smithy.rules#endpointTests" -> Ok Trait.RulesEndpointTests
+    | "smithy.rules#endpointRuleSet" ->
+        value |> raw >>= Endpoint_rules_parse.parse_rule_set >>| fun rule_set ->
+        Trait.RulesEndpointRuleSetTrait rule_set
+    | "smithy.rules#endpointTests" ->
+        value |> raw >>= Endpoint_rules_parse.parse_tests >>| fun tests ->
+        Trait.RulesEndpointTests tests
+    | "smithy.rules#clientContextParams" ->
+        value |> raw >>= Endpoint_rules_parse.parse_client_context_params >>| fun params ->
+        Trait.RulesClientContextParams params
     | "smithy.rules#contextParam" ->
         value |> parseObject |> field "name" |> parseString
         |> map ~f:(fun contextParam -> Trait.RulesContextParam contextParam)

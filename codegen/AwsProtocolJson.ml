@@ -800,7 +800,10 @@ module Operations = struct
 
   let generate_request_handler ~name ~operation_name
       ~(operation_shape : Ast.Shape.operationShapeDetails) ~alias_context
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
+    let endpoint_params =
+      Endpoint_params.generate ~shape_resolver ~namespace_resolver ~operation_shape
+    in
     let shape_func_body ~with_metadata =
       let input =
         operation_shape.input
@@ -828,7 +831,8 @@ module Operations = struct
       in
       [%expr
         let input = [%e input] in
-        [%e request_func_name] ~shape_name:[%e const_str service_shape] ~service ~context ~input
+        [%e request_func_name] ~endpoint_params:[%e endpoint_params]
+          ~shape_name:[%e const_str service_shape] ~service ~context ~input
           ~output_deserializer:[%e B.pexp_ident (Location.mknoloc response_shape_deserializer)]
           ~error_deserializer]
     in
@@ -848,11 +852,11 @@ module Operations = struct
     ]
 
   let generate_operation_module ~name ~operation_name ~operation_shape ~dependencies ~alias_context
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     let module_name = SafeNames.safeConstructorName operation_name in
     let request_handlers =
       generate_request_handler ~name ~operation_name ~operation_shape ~alias_context
-        ~namespace_resolver ()
+        ~namespace_resolver ~shape_resolver ()
     in
     let error_handler = generate_error_handler ~operation_shape ~namespace_resolver () in
     let error_to_string = generate_error_to_string ~operation_shape ~namespace_resolver () in
@@ -935,11 +939,11 @@ module Operations = struct
     |> Docs.attach_doc_to_signature_item ~loc ~doc_string
 
   let generate ~name ~operation_shapes ~alias_context
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) ~shape_resolver () =
     operation_shapes
     |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
         generate_operation_module ~name ~operation_name ~operation_shape ~dependencies
-          ~alias_context ~namespace_resolver ())
+          ~alias_context ~namespace_resolver ~shape_resolver ())
 
   let generate_mli ~name ~operation_shapes ~alias_context
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =

@@ -31,13 +31,14 @@ module AssociateAdminAccount = struct
 
   let request context (request : associate_admin_account_request) =
     let input = Json_serializers.associate_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.AssociateAdminAccount" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.AssociateAdminAccount" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_admin_account_request) =
     let input = Json_serializers.associate_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.AssociateAdminAccount" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -70,14 +71,14 @@ module AssociateThirdPartyFirewall = struct
 
   let request context (request : associate_third_party_firewall_request) =
     let input = Json_serializers.associate_third_party_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.AssociateThirdPartyFirewall"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.AssociateThirdPartyFirewall" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_third_party_firewall_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_third_party_firewall_request) =
     let input = Json_serializers.associate_third_party_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.AssociateThirdPartyFirewall" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_third_party_firewall_response_of_yojson
       ~error_deserializer
@@ -113,14 +114,14 @@ module BatchAssociateResource = struct
 
   let request context (request : batch_associate_resource_request) =
     let input = Json_serializers.batch_associate_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.BatchAssociateResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.BatchAssociateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_associate_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_associate_resource_request) =
     let input = Json_serializers.batch_associate_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.BatchAssociateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_associate_resource_response_of_yojson
       ~error_deserializer
@@ -153,14 +154,14 @@ module BatchDisassociateResource = struct
 
   let request context (request : batch_disassociate_resource_request) =
     let input = Json_serializers.batch_disassociate_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.BatchDisassociateResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.BatchDisassociateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_disassociate_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_disassociate_resource_request) =
     let input = Json_serializers.batch_disassociate_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.BatchDisassociateResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_disassociate_resource_response_of_yojson
       ~error_deserializer
@@ -190,14 +191,15 @@ module DeleteAppsList = struct
 
   let request context (request : delete_apps_list_request) =
     let input = Json_serializers.delete_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DeleteAppsList" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeleteAppsList" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_apps_list_request) =
     let input = Json_serializers.delete_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.DeleteAppsList"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeleteAppsList" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -226,14 +228,14 @@ module DeleteNotificationChannel = struct
 
   let request context (request : delete_notification_channel_request) =
     let input = Json_serializers.delete_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DeleteNotificationChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeleteNotificationChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_notification_channel_request) =
     let input = Json_serializers.delete_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.DeleteNotificationChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -269,14 +271,15 @@ module DeletePolicy = struct
 
   let request context (request : delete_policy_request) =
     let input = Json_serializers.delete_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DeletePolicy" ~service ~context
-      ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeletePolicy" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_policy_request) =
     let input = Json_serializers.delete_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.DeletePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeletePolicy" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -305,13 +308,14 @@ module DeleteProtocolsList = struct
 
   let request context (request : delete_protocols_list_request) =
     let input = Json_serializers.delete_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DeleteProtocolsList" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeleteProtocolsList" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_protocols_list_request) =
     let input = Json_serializers.delete_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.DeleteProtocolsList" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -344,13 +348,14 @@ module DeleteResourceSet = struct
 
   let request context (request : delete_resource_set_request) =
     let input = Json_serializers.delete_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DeleteResourceSet" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DeleteResourceSet" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_set_request) =
     let input = Json_serializers.delete_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.DeleteResourceSet" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -380,14 +385,14 @@ module DisassociateAdminAccount = struct
 
   let request context (request : disassociate_admin_account_request) =
     let input = Json_serializers.disassociate_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DisassociateAdminAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DisassociateAdminAccount" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_admin_account_request) =
     let input = Json_serializers.disassociate_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.DisassociateAdminAccount" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -420,14 +425,14 @@ module DisassociateThirdPartyFirewall = struct
 
   let request context (request : disassociate_third_party_firewall_request) =
     let input = Json_serializers.disassociate_third_party_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.DisassociateThirdPartyFirewall"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.DisassociateThirdPartyFirewall" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_third_party_firewall_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_third_party_firewall_request) =
     let input = Json_serializers.disassociate_third_party_firewall_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.DisassociateThirdPartyFirewall" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_third_party_firewall_response_of_yojson
       ~error_deserializer
@@ -457,14 +462,15 @@ module GetAdminAccount = struct
 
   let request context (request : get_admin_account_request) =
     let input = Json_serializers.get_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetAdminAccount" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_admin_account_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAdminAccount" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_admin_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_admin_account_request) =
     let input = Json_serializers.get_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetAdminAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAdminAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_admin_account_response_of_yojson
       ~error_deserializer
 end
@@ -499,14 +505,14 @@ module GetAdminScope = struct
 
   let request context (request : get_admin_scope_request) =
     let input = Json_serializers.get_admin_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetAdminScope" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_admin_scope_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAdminScope" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_admin_scope_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_admin_scope_request) =
     let input = Json_serializers.get_admin_scope_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetAdminScope"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAdminScope" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_admin_scope_response_of_yojson ~error_deserializer
 end
 
@@ -534,14 +540,14 @@ module GetAppsList = struct
 
   let request context (request : get_apps_list_request) =
     let input = Json_serializers.get_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetAppsList" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_apps_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAppsList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_apps_list_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_apps_list_request) =
     let input = Json_serializers.get_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetAppsList"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetAppsList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_apps_list_response_of_yojson ~error_deserializer
 end
 
@@ -572,14 +578,14 @@ module GetComplianceDetail = struct
 
   let request context (request : get_compliance_detail_request) =
     let input = Json_serializers.get_compliance_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetComplianceDetail" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetComplianceDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compliance_detail_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_compliance_detail_request) =
     let input = Json_serializers.get_compliance_detail_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetComplianceDetail" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compliance_detail_response_of_yojson
       ~error_deserializer
@@ -609,14 +615,14 @@ module GetNotificationChannel = struct
 
   let request context (request : get_notification_channel_request) =
     let input = Json_serializers.get_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetNotificationChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetNotificationChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_notification_channel_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_notification_channel_request) =
     let input = Json_serializers.get_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetNotificationChannel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_notification_channel_response_of_yojson
       ~error_deserializer
@@ -649,15 +655,15 @@ module GetPolicy = struct
 
   let request context (request : get_policy_request) =
     let input = Json_serializers.get_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetPolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSFMS_20180101.GetPolicy"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.get_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_policy_request) =
     let input = Json_serializers.get_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetPolicy"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_policy_response_of_yojson ~error_deserializer
 end
 
 module GetProtectionStatus = struct
@@ -683,14 +689,14 @@ module GetProtectionStatus = struct
 
   let request context (request : get_protection_status_request) =
     let input = Json_serializers.get_protection_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetProtectionStatus" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetProtectionStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_protection_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_protection_status_request) =
     let input = Json_serializers.get_protection_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetProtectionStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_protection_status_response_of_yojson
       ~error_deserializer
@@ -720,14 +726,15 @@ module GetProtocolsList = struct
 
   let request context (request : get_protocols_list_request) =
     let input = Json_serializers.get_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetProtocolsList" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_protocols_list_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetProtocolsList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_protocols_list_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_protocols_list_request) =
     let input = Json_serializers.get_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetProtocolsList"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetProtocolsList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_protocols_list_response_of_yojson
       ~error_deserializer
 end
@@ -759,14 +766,15 @@ module GetResourceSet = struct
 
   let request context (request : get_resource_set_request) =
     let input = Json_serializers.get_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetResourceSet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_resource_set_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetResourceSet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_set_request) =
     let input = Json_serializers.get_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.GetResourceSet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetResourceSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_set_response_of_yojson
       ~error_deserializer
 end
@@ -800,7 +808,7 @@ module GetThirdPartyFirewallAssociationStatus = struct
     let input =
       Json_serializers.get_third_party_firewall_association_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetThirdPartyFirewallAssociationStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_third_party_firewall_association_status_response_of_yojson
@@ -811,7 +819,7 @@ module GetThirdPartyFirewallAssociationStatus = struct
     let input =
       Json_serializers.get_third_party_firewall_association_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetThirdPartyFirewallAssociationStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_third_party_firewall_association_status_response_of_yojson
@@ -841,14 +849,14 @@ module GetViolationDetails = struct
 
   let request context (request : get_violation_details_request) =
     let input = Json_serializers.get_violation_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.GetViolationDetails" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.GetViolationDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_violation_details_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_violation_details_request) =
     let input = Json_serializers.get_violation_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.GetViolationDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_violation_details_response_of_yojson
       ~error_deserializer
@@ -881,7 +889,7 @@ module ListAdminAccountsForOrganization = struct
 
   let request context (request : list_admin_accounts_for_organization_request) =
     let input = Json_serializers.list_admin_accounts_for_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListAdminAccountsForOrganization" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_admin_accounts_for_organization_response_of_yojson
@@ -889,7 +897,7 @@ module ListAdminAccountsForOrganization = struct
 
   let request_with_metadata context (request : list_admin_accounts_for_organization_request) =
     let input = Json_serializers.list_admin_accounts_for_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListAdminAccountsForOrganization" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_admin_accounts_for_organization_response_of_yojson
@@ -919,14 +927,14 @@ module ListAdminsManagingAccount = struct
 
   let request context (request : list_admins_managing_account_request) =
     let input = Json_serializers.list_admins_managing_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListAdminsManagingAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListAdminsManagingAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_admins_managing_account_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_admins_managing_account_request) =
     let input = Json_serializers.list_admins_managing_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListAdminsManagingAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_admins_managing_account_response_of_yojson
       ~error_deserializer
@@ -959,14 +967,14 @@ module ListAppsLists = struct
 
   let request context (request : list_apps_lists_request) =
     let input = Json_serializers.list_apps_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListAppsLists" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_apps_lists_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListAppsLists" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_apps_lists_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_apps_lists_request) =
     let input = Json_serializers.list_apps_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.ListAppsLists"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListAppsLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_apps_lists_response_of_yojson ~error_deserializer
 end
 
@@ -990,14 +998,14 @@ module ListComplianceStatus = struct
 
   let request context (request : list_compliance_status_request) =
     let input = Json_serializers.list_compliance_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListComplianceStatus" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListComplianceStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_compliance_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_compliance_status_request) =
     let input = Json_serializers.list_compliance_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListComplianceStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_compliance_status_response_of_yojson
       ~error_deserializer
@@ -1026,14 +1034,14 @@ module ListDiscoveredResources = struct
 
   let request context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListDiscoveredResources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_response_of_yojson
       ~error_deserializer
@@ -1059,14 +1067,14 @@ module ListMemberAccounts = struct
 
   let request context (request : list_member_accounts_request) =
     let input = Json_serializers.list_member_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListMemberAccounts" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListMemberAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_member_accounts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_member_accounts_request) =
     let input = Json_serializers.list_member_accounts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListMemberAccounts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_member_accounts_response_of_yojson
       ~error_deserializer
@@ -1099,14 +1107,14 @@ module ListPolicies = struct
 
   let request context (request : list_policies_request) =
     let input = Json_serializers.list_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListPolicies" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_policies_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListPolicies" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_policies_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_policies_request) =
     let input = Json_serializers.list_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.ListPolicies"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policies_response_of_yojson ~error_deserializer
 end
 
@@ -1134,14 +1142,14 @@ module ListProtocolsLists = struct
 
   let request context (request : list_protocols_lists_request) =
     let input = Json_serializers.list_protocols_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListProtocolsLists" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListProtocolsLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_protocols_lists_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_protocols_lists_request) =
     let input = Json_serializers.list_protocols_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListProtocolsLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_protocols_lists_response_of_yojson
       ~error_deserializer
@@ -1174,14 +1182,14 @@ module ListResourceSetResources = struct
 
   let request context (request : list_resource_set_resources_request) =
     let input = Json_serializers.list_resource_set_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListResourceSetResources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListResourceSetResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_set_resources_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resource_set_resources_request) =
     let input = Json_serializers.list_resource_set_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListResourceSetResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_set_resources_response_of_yojson
       ~error_deserializer
@@ -1210,14 +1218,15 @@ module ListResourceSets = struct
 
   let request context (request : list_resource_sets_request) =
     let input = Json_serializers.list_resource_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListResourceSets" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_resource_sets_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListResourceSets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_resource_sets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resource_sets_request) =
     let input = Json_serializers.list_resource_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.ListResourceSets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListResourceSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_sets_response_of_yojson
       ~error_deserializer
 end
@@ -1249,14 +1258,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.ListTagsForResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1291,7 +1300,7 @@ module ListThirdPartyFirewallFirewallPolicies = struct
     let input =
       Json_serializers.list_third_party_firewall_firewall_policies_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListThirdPartyFirewallFirewallPolicies" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_third_party_firewall_firewall_policies_response_of_yojson
@@ -1302,7 +1311,7 @@ module ListThirdPartyFirewallFirewallPolicies = struct
     let input =
       Json_serializers.list_third_party_firewall_firewall_policies_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.ListThirdPartyFirewallFirewallPolicies" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_third_party_firewall_firewall_policies_response_of_yojson
@@ -1335,14 +1344,15 @@ module PutAdminAccount = struct
 
   let request context (request : put_admin_account_request) =
     let input = Json_serializers.put_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutAdminAccount" ~service
-      ~context ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutAdminAccount" ~service ~context ~input
+      ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_admin_account_request) =
     let input = Json_serializers.put_admin_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.PutAdminAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutAdminAccount" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 end
@@ -1377,14 +1387,14 @@ module PutAppsList = struct
 
   let request context (request : put_apps_list_request) =
     let input = Json_serializers.put_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutAppsList" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_apps_list_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutAppsList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_apps_list_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_apps_list_request) =
     let input = Json_serializers.put_apps_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.PutAppsList"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutAppsList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_apps_list_response_of_yojson ~error_deserializer
 end
 
@@ -1412,14 +1422,14 @@ module PutNotificationChannel = struct
 
   let request context (request : put_notification_channel_request) =
     let input = Json_serializers.put_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutNotificationChannel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutNotificationChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_notification_channel_request) =
     let input = Json_serializers.put_notification_channel_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSFMS_20180101.PutNotificationChannel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1458,15 +1468,15 @@ module PutPolicy = struct
 
   let request context (request : put_policy_request) =
     let input = Json_serializers.put_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutPolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSFMS_20180101.PutPolicy"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.put_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_policy_request) =
     let input = Json_serializers.put_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.PutPolicy"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_policy_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_policy_response_of_yojson ~error_deserializer
 end
 
 module PutProtocolsList = struct
@@ -1499,14 +1509,15 @@ module PutProtocolsList = struct
 
   let request context (request : put_protocols_list_request) =
     let input = Json_serializers.put_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutProtocolsList" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_protocols_list_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutProtocolsList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_protocols_list_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_protocols_list_request) =
     let input = Json_serializers.put_protocols_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.PutProtocolsList"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutProtocolsList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_protocols_list_response_of_yojson
       ~error_deserializer
 end
@@ -1537,14 +1548,15 @@ module PutResourceSet = struct
 
   let request context (request : put_resource_set_request) =
     let input = Json_serializers.put_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.PutResourceSet" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_resource_set_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutResourceSet" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_set_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_set_request) =
     let input = Json_serializers.put_resource_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.PutResourceSet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.PutResourceSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_set_response_of_yojson
       ~error_deserializer
 end
@@ -1579,14 +1591,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.TagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -1617,13 +1629,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSFMS_20180101.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSFMS_20180101.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSFMS_20180101.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end

@@ -24,13 +24,13 @@ module CreateContainer = struct
 
   let request context (request : create_container_input) =
     let input = Json_serializers.create_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.CreateContainer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_container_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.CreateContainer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_container_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_container_input) =
     let input = Json_serializers.create_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.CreateContainer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_container_output_of_yojson ~error_deserializer
 end
@@ -59,13 +59,13 @@ module DeleteContainer = struct
 
   let request context (request : delete_container_input) =
     let input = Json_serializers.delete_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DeleteContainer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_container_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DeleteContainer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_container_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_container_input) =
     let input = Json_serializers.delete_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DeleteContainer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_output_of_yojson ~error_deserializer
 end
@@ -98,14 +98,14 @@ module DeleteContainerPolicy = struct
 
   let request context (request : delete_container_policy_input) =
     let input = Json_serializers.delete_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DeleteContainerPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DeleteContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_container_policy_input) =
     let input = Json_serializers.delete_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DeleteContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_container_policy_output_of_yojson
       ~error_deserializer
@@ -139,13 +139,14 @@ module DeleteCorsPolicy = struct
 
   let request context (request : delete_cors_policy_input) =
     let input = Json_serializers.delete_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DeleteCorsPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_cors_policy_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DeleteCorsPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_cors_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_cors_policy_input) =
     let input = Json_serializers.delete_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DeleteCorsPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_cors_policy_output_of_yojson
       ~error_deserializer
@@ -179,14 +180,14 @@ module DeleteLifecyclePolicy = struct
 
   let request context (request : delete_lifecycle_policy_input) =
     let input = Json_serializers.delete_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DeleteLifecyclePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DeleteLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_lifecycle_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_lifecycle_policy_input) =
     let input = Json_serializers.delete_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DeleteLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_lifecycle_policy_output_of_yojson
       ~error_deserializer
@@ -220,14 +221,14 @@ module DeleteMetricPolicy = struct
 
   let request context (request : delete_metric_policy_input) =
     let input = Json_serializers.delete_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DeleteMetricPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DeleteMetricPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_metric_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_metric_policy_input) =
     let input = Json_serializers.delete_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DeleteMetricPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_metric_policy_output_of_yojson
       ~error_deserializer
@@ -253,13 +254,14 @@ module DescribeContainer = struct
 
   let request context (request : describe_container_input) =
     let input = Json_serializers.describe_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.DescribeContainer" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_container_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.DescribeContainer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_container_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_container_input) =
     let input = Json_serializers.describe_container_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.DescribeContainer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_container_output_of_yojson
       ~error_deserializer
@@ -293,14 +295,14 @@ module GetContainerPolicy = struct
 
   let request context (request : get_container_policy_input) =
     let input = Json_serializers.get_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.GetContainerPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.GetContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_container_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_container_policy_input) =
     let input = Json_serializers.get_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.GetContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_container_policy_output_of_yojson
       ~error_deserializer
@@ -334,13 +336,13 @@ module GetCorsPolicy = struct
 
   let request context (request : get_cors_policy_input) =
     let input = Json_serializers.get_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.GetCorsPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_cors_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.GetCorsPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_cors_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_cors_policy_input) =
     let input = Json_serializers.get_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.GetCorsPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_cors_policy_output_of_yojson ~error_deserializer
 end
@@ -373,14 +375,14 @@ module GetLifecyclePolicy = struct
 
   let request context (request : get_lifecycle_policy_input) =
     let input = Json_serializers.get_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.GetLifecyclePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.GetLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lifecycle_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_lifecycle_policy_input) =
     let input = Json_serializers.get_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.GetLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_lifecycle_policy_output_of_yojson
       ~error_deserializer
@@ -414,13 +416,13 @@ module GetMetricPolicy = struct
 
   let request context (request : get_metric_policy_input) =
     let input = Json_serializers.get_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.GetMetricPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_metric_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.GetMetricPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_metric_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_metric_policy_input) =
     let input = Json_serializers.get_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.GetMetricPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_metric_policy_output_of_yojson ~error_deserializer
 end
@@ -441,13 +443,13 @@ module ListContainers = struct
 
   let request context (request : list_containers_input) =
     let input = Json_serializers.list_containers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.ListContainers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_containers_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.ListContainers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_containers_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_containers_input) =
     let input = Json_serializers.list_containers_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.ListContainers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_containers_output_of_yojson ~error_deserializer
 end
@@ -476,14 +478,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
@@ -513,14 +515,14 @@ module PutContainerPolicy = struct
 
   let request context (request : put_container_policy_input) =
     let input = Json_serializers.put_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.PutContainerPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.PutContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_container_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_container_policy_input) =
     let input = Json_serializers.put_container_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.PutContainerPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_container_policy_output_of_yojson
       ~error_deserializer
@@ -550,13 +552,13 @@ module PutCorsPolicy = struct
 
   let request context (request : put_cors_policy_input) =
     let input = Json_serializers.put_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.PutCorsPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_cors_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.PutCorsPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_cors_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_cors_policy_input) =
     let input = Json_serializers.put_cors_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.PutCorsPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_cors_policy_output_of_yojson ~error_deserializer
 end
@@ -585,14 +587,14 @@ module PutLifecyclePolicy = struct
 
   let request context (request : put_lifecycle_policy_input) =
     let input = Json_serializers.put_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.PutLifecyclePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.PutLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_lifecycle_policy_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_lifecycle_policy_input) =
     let input = Json_serializers.put_lifecycle_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.PutLifecyclePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_lifecycle_policy_output_of_yojson
       ~error_deserializer
@@ -622,13 +624,13 @@ module PutMetricPolicy = struct
 
   let request context (request : put_metric_policy_input) =
     let input = Json_serializers.put_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.PutMetricPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_metric_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.PutMetricPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_metric_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_metric_policy_input) =
     let input = Json_serializers.put_metric_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.PutMetricPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_metric_policy_output_of_yojson ~error_deserializer
 end
@@ -657,14 +659,14 @@ module StartAccessLogging = struct
 
   let request context (request : start_access_logging_input) =
     let input = Json_serializers.start_access_logging_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.StartAccessLogging"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.StartAccessLogging" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_access_logging_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_access_logging_input) =
     let input = Json_serializers.start_access_logging_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.StartAccessLogging" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_access_logging_output_of_yojson
       ~error_deserializer
@@ -694,13 +696,14 @@ module StopAccessLogging = struct
 
   let request context (request : stop_access_logging_input) =
     let input = Json_serializers.stop_access_logging_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.StopAccessLogging" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_access_logging_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.StopAccessLogging" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_access_logging_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_access_logging_input) =
     let input = Json_serializers.stop_access_logging_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.StopAccessLogging" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_access_logging_output_of_yojson
       ~error_deserializer
@@ -730,15 +733,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"MediaStore_20170901.TagResource"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -765,13 +768,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"MediaStore_20170901.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"MediaStore_20170901.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"MediaStore_20170901.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 end

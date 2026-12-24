@@ -40,14 +40,14 @@ module SendSSHPublicKey = struct
 
   let request context (request : send_ssh_public_key_request) =
     let input = Json_serializers.send_ssh_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSEC2InstanceConnectService.SendSSHPublicKey"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSEC2InstanceConnectService.SendSSHPublicKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_ssh_public_key_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_ssh_public_key_request) =
     let input = Json_serializers.send_ssh_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSEC2InstanceConnectService.SendSSHPublicKey" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_ssh_public_key_response_of_yojson
       ~error_deserializer
@@ -117,7 +117,7 @@ module SendSerialConsoleSSHPublicKey = struct
 
   let request context (request : send_serial_console_ssh_public_key_request) =
     let input = Json_serializers.send_serial_console_ssh_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSEC2InstanceConnectService.SendSerialConsoleSSHPublicKey" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.send_serial_console_ssh_public_key_response_of_yojson
@@ -125,7 +125,7 @@ module SendSerialConsoleSSHPublicKey = struct
 
   let request_with_metadata context (request : send_serial_console_ssh_public_key_request) =
     let input = Json_serializers.send_serial_console_ssh_public_key_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSEC2InstanceConnectService.SendSerialConsoleSSHPublicKey" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.send_serial_console_ssh_public_key_response_of_yojson

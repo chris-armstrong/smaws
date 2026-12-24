@@ -2293,7 +2293,7 @@ end
   "Updates the configuration of an existing ACME endpoint. You can change the authorization \
    behavior, contact requirement, or certificate authority settings.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateCertificateOptions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2336,6 +2336,10 @@ end
    Transparency Logging} and \
    {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-exportable-certificates.html}Certificate \
    Manager Exportable Managed Certificates}.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

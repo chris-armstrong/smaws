@@ -153,8 +153,9 @@ type t =
   | RequiresLengthTrait
   | RequestCompressionTrait of string list
   | RetryableTrait
-  | RulesEndpointRuleSetTrait
-  | RulesEndpointTests
+  | RulesEndpointRuleSetTrait of Endpoint_rules.rule_set
+  | RulesEndpointTests of Endpoint_rules.test_case list
+  | RulesClientContextParams of Endpoint_rules.client_context_param list
   | RulesContextParam of string
   | RulesStaticContextParams of staticContextParams
   | RulesOperationContextParams of operationContextParams

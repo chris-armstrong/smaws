@@ -3784,7 +3784,7 @@ end
   \ Neptune also retains the transaction logs so you can do a point-in-time restore if necessary.\n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SwitchoverGlobalCluster : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -3831,6 +3831,10 @@ end
    rotation\" or to fall back to the original primary after a global database failover.\n\
   \   \n\
   \    "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

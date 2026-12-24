@@ -31,14 +31,14 @@ module AcceptAccountLinkInvitation = struct
 
   let request context (request : accept_account_link_invitation_request) =
     let input = Json_serializers.accept_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.AcceptAccountLinkInvitation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.AcceptAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_account_link_invitation_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : accept_account_link_invitation_request) =
     let input = Json_serializers.accept_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AcceptAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.accept_account_link_invitation_result_of_yojson
       ~error_deserializer
@@ -81,14 +81,14 @@ module AssociateConnectionAlias = struct
 
   let request context (request : associate_connection_alias_request) =
     let input = Json_serializers.associate_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.AssociateConnectionAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.AssociateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_connection_alias_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_connection_alias_request) =
     let input = Json_serializers.associate_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AssociateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_connection_alias_result_of_yojson
       ~error_deserializer
@@ -131,13 +131,14 @@ module AssociateIpGroups = struct
 
   let request context (request : associate_ip_groups_request) =
     let input = Json_serializers.associate_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.AssociateIpGroups" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.associate_ip_groups_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.AssociateIpGroups" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.associate_ip_groups_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_ip_groups_request) =
     let input = Json_serializers.associate_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AssociateIpGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_ip_groups_result_of_yojson
       ~error_deserializer
@@ -198,14 +199,14 @@ module AssociateWorkspaceApplication = struct
 
   let request context (request : associate_workspace_application_request) =
     let input = Json_serializers.associate_workspace_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AssociateWorkspaceApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_workspace_application_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_workspace_application_request) =
     let input = Json_serializers.associate_workspace_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AssociateWorkspaceApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_workspace_application_result_of_yojson
       ~error_deserializer
@@ -244,13 +245,14 @@ module AuthorizeIpRules = struct
 
   let request context (request : authorize_ip_rules_request) =
     let input = Json_serializers.authorize_ip_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.AuthorizeIpRules" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.authorize_ip_rules_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.AuthorizeIpRules" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.authorize_ip_rules_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : authorize_ip_rules_request) =
     let input = Json_serializers.authorize_ip_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.AuthorizeIpRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.authorize_ip_rules_result_of_yojson
       ~error_deserializer
@@ -297,13 +299,14 @@ module CopyWorkspaceImage = struct
 
   let request context (request : copy_workspace_image_request) =
     let input = Json_serializers.copy_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CopyWorkspaceImage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.copy_workspace_image_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CopyWorkspaceImage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.copy_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : copy_workspace_image_request) =
     let input = Json_serializers.copy_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CopyWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_workspace_image_result_of_yojson
       ~error_deserializer
@@ -335,14 +338,14 @@ module CreateAccountLinkInvitation = struct
 
   let request context (request : create_account_link_invitation_request) =
     let input = Json_serializers.create_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateAccountLinkInvitation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_account_link_invitation_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_account_link_invitation_request) =
     let input = Json_serializers.create_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_account_link_invitation_result_of_yojson
       ~error_deserializer
@@ -382,14 +385,14 @@ module CreateConnectClientAddIn = struct
 
   let request context (request : create_connect_client_add_in_request) =
     let input = Json_serializers.create_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateConnectClientAddIn"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connect_client_add_in_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_connect_client_add_in_request) =
     let input = Json_serializers.create_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connect_client_add_in_result_of_yojson
       ~error_deserializer
@@ -432,14 +435,14 @@ module CreateConnectionAlias = struct
 
   let request context (request : create_connection_alias_request) =
     let input = Json_serializers.create_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateConnectionAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connection_alias_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_connection_alias_request) =
     let input = Json_serializers.create_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connection_alias_result_of_yojson
       ~error_deserializer
@@ -479,14 +482,14 @@ module CreateIpGroup = struct
 
   let request context (request : create_ip_group_request) =
     let input = Json_serializers.create_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateIpGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_ip_group_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateIpGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_ip_group_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_ip_group_request) =
     let input = Json_serializers.create_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.CreateIpGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateIpGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_ip_group_result_of_yojson ~error_deserializer
 end
 
@@ -523,14 +526,14 @@ module CreateStandbyWorkspaces = struct
 
   let request context (request : create_standby_workspaces_request) =
     let input = Json_serializers.create_standby_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateStandbyWorkspaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateStandbyWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_standby_workspaces_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_standby_workspaces_request) =
     let input = Json_serializers.create_standby_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateStandbyWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_standby_workspaces_result_of_yojson
       ~error_deserializer
@@ -562,15 +565,15 @@ module CreateTags = struct
 
   let request context (request : create_tags_request) =
     let input = Json_serializers.create_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_tags_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_tags_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_tags_request) =
     let input = Json_serializers.create_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.CreateTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_tags_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_tags_result_of_yojson ~error_deserializer
 end
 
 module CreateUpdatedWorkspaceImage = struct
@@ -614,14 +617,14 @@ module CreateUpdatedWorkspaceImage = struct
 
   let request context (request : create_updated_workspace_image_request) =
     let input = Json_serializers.create_updated_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateUpdatedWorkspaceImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateUpdatedWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_updated_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_updated_workspace_image_request) =
     let input = Json_serializers.create_updated_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateUpdatedWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_updated_workspace_image_result_of_yojson
       ~error_deserializer
@@ -664,14 +667,14 @@ module CreateWorkspaceBundle = struct
 
   let request context (request : create_workspace_bundle_request) =
     let input = Json_serializers.create_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateWorkspaceBundle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspace_bundle_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_workspace_bundle_request) =
     let input = Json_serializers.create_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspace_bundle_result_of_yojson
       ~error_deserializer
@@ -718,14 +721,14 @@ module CreateWorkspaceImage = struct
 
   let request context (request : create_workspace_image_request) =
     let input = Json_serializers.create_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateWorkspaceImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_workspace_image_request) =
     let input = Json_serializers.create_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspace_image_result_of_yojson
       ~error_deserializer
@@ -753,13 +756,13 @@ module CreateWorkspaces = struct
 
   let request context (request : create_workspaces_request) =
     let input = Json_serializers.create_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_workspaces_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_workspaces_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_workspaces_request) =
     let input = Json_serializers.create_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspaces_result_of_yojson ~error_deserializer
 end
@@ -801,14 +804,14 @@ module CreateWorkspacesPool = struct
 
   let request context (request : create_workspaces_pool_request) =
     let input = Json_serializers.create_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.CreateWorkspacesPool"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.CreateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspaces_pool_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_workspaces_pool_request) =
     let input = Json_serializers.create_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.CreateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workspaces_pool_result_of_yojson
       ~error_deserializer
@@ -844,14 +847,14 @@ module DeleteAccountLinkInvitation = struct
 
   let request context (request : delete_account_link_invitation_request) =
     let input = Json_serializers.delete_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteAccountLinkInvitation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_account_link_invitation_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_account_link_invitation_request) =
     let input = Json_serializers.delete_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_account_link_invitation_result_of_yojson
       ~error_deserializer
@@ -882,14 +885,14 @@ module DeleteClientBranding = struct
 
   let request context (request : delete_client_branding_request) =
     let input = Json_serializers.delete_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteClientBranding"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_client_branding_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_client_branding_request) =
     let input = Json_serializers.delete_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_client_branding_result_of_yojson
       ~error_deserializer
@@ -920,14 +923,14 @@ module DeleteConnectClientAddIn = struct
 
   let request context (request : delete_connect_client_add_in_request) =
     let input = Json_serializers.delete_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteConnectClientAddIn"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connect_client_add_in_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_connect_client_add_in_request) =
     let input = Json_serializers.delete_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connect_client_add_in_result_of_yojson
       ~error_deserializer
@@ -970,14 +973,14 @@ module DeleteConnectionAlias = struct
 
   let request context (request : delete_connection_alias_request) =
     let input = Json_serializers.delete_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteConnectionAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_alias_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_alias_request) =
     let input = Json_serializers.delete_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_alias_result_of_yojson
       ~error_deserializer
@@ -1012,14 +1015,14 @@ module DeleteIpGroup = struct
 
   let request context (request : delete_ip_group_request) =
     let input = Json_serializers.delete_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteIpGroup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_ip_group_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteIpGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_ip_group_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_ip_group_request) =
     let input = Json_serializers.delete_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.DeleteIpGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteIpGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_ip_group_result_of_yojson ~error_deserializer
 end
 
@@ -1045,15 +1048,15 @@ module DeleteTags = struct
 
   let request context (request : delete_tags_request) =
     let input = Json_serializers.delete_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteTags" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_tags_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_tags_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_tags_request) =
     let input = Json_serializers.delete_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.DeleteTags"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_tags_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_tags_result_of_yojson ~error_deserializer
 end
 
 module DeleteWorkspaceBundle = struct
@@ -1085,14 +1088,14 @@ module DeleteWorkspaceBundle = struct
 
   let request context (request : delete_workspace_bundle_request) =
     let input = Json_serializers.delete_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteWorkspaceBundle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workspace_bundle_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_workspace_bundle_request) =
     let input = Json_serializers.delete_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workspace_bundle_result_of_yojson
       ~error_deserializer
@@ -1122,14 +1125,14 @@ module DeleteWorkspaceImage = struct
 
   let request context (request : delete_workspace_image_request) =
     let input = Json_serializers.delete_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeleteWorkspaceImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeleteWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_workspace_image_request) =
     let input = Json_serializers.delete_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeleteWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workspace_image_result_of_yojson
       ~error_deserializer
@@ -1172,14 +1175,14 @@ module DeployWorkspaceApplications = struct
 
   let request context (request : deploy_workspace_applications_request) =
     let input = Json_serializers.deploy_workspace_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeployWorkspaceApplications"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeployWorkspaceApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deploy_workspace_applications_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deploy_workspace_applications_request) =
     let input = Json_serializers.deploy_workspace_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeployWorkspaceApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deploy_workspace_applications_result_of_yojson
       ~error_deserializer
@@ -1218,14 +1221,14 @@ module DeregisterWorkspaceDirectory = struct
 
   let request context (request : deregister_workspace_directory_request) =
     let input = Json_serializers.deregister_workspace_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DeregisterWorkspaceDirectory"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DeregisterWorkspaceDirectory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_workspace_directory_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deregister_workspace_directory_request) =
     let input = Json_serializers.deregister_workspace_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DeregisterWorkspaceDirectory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deregister_workspace_directory_result_of_yojson
       ~error_deserializer
@@ -1247,13 +1250,13 @@ module DescribeAccount = struct
 
   let request context (request : describe_account_request) =
     let input = Json_serializers.describe_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeAccount" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_account_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeAccount" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_account_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_account_request) =
     let input = Json_serializers.describe_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_result_of_yojson ~error_deserializer
 end
@@ -1274,14 +1277,14 @@ module DescribeAccountModifications = struct
 
   let request context (request : describe_account_modifications_request) =
     let input = Json_serializers.describe_account_modifications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeAccountModifications"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeAccountModifications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_modifications_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_account_modifications_request) =
     let input = Json_serializers.describe_account_modifications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeAccountModifications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_modifications_result_of_yojson
       ~error_deserializer
@@ -1316,14 +1319,14 @@ module DescribeApplicationAssociations = struct
 
   let request context (request : describe_application_associations_request) =
     let input = Json_serializers.describe_application_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeApplicationAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_application_associations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_application_associations_request) =
     let input = Json_serializers.describe_application_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeApplicationAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_application_associations_result_of_yojson
       ~error_deserializer
@@ -1358,14 +1361,14 @@ module DescribeApplications = struct
 
   let request context (request : describe_applications_request) =
     let input = Json_serializers.describe_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeApplications"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_applications_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_applications_request) =
     let input = Json_serializers.describe_applications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_applications_result_of_yojson
       ~error_deserializer
@@ -1400,14 +1403,14 @@ module DescribeBundleAssociations = struct
 
   let request context (request : describe_bundle_associations_request) =
     let input = Json_serializers.describe_bundle_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeBundleAssociations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeBundleAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_bundle_associations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_bundle_associations_request) =
     let input = Json_serializers.describe_bundle_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeBundleAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_bundle_associations_result_of_yojson
       ~error_deserializer
@@ -1438,14 +1441,14 @@ module DescribeClientBranding = struct
 
   let request context (request : describe_client_branding_request) =
     let input = Json_serializers.describe_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeClientBranding"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_client_branding_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_client_branding_request) =
     let input = Json_serializers.describe_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_client_branding_result_of_yojson
       ~error_deserializer
@@ -1476,14 +1479,14 @@ module DescribeClientProperties = struct
 
   let request context (request : describe_client_properties_request) =
     let input = Json_serializers.describe_client_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeClientProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeClientProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_client_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_client_properties_request) =
     let input = Json_serializers.describe_client_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeClientProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_client_properties_result_of_yojson
       ~error_deserializer
@@ -1514,14 +1517,14 @@ module DescribeConnectClientAddIns = struct
 
   let request context (request : describe_connect_client_add_ins_request) =
     let input = Json_serializers.describe_connect_client_add_ins_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeConnectClientAddIns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeConnectClientAddIns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connect_client_add_ins_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connect_client_add_ins_request) =
     let input = Json_serializers.describe_connect_client_add_ins_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeConnectClientAddIns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connect_client_add_ins_result_of_yojson
       ~error_deserializer
@@ -1552,14 +1555,14 @@ module DescribeConnectionAliases = struct
 
   let request context (request : describe_connection_aliases_request) =
     let input = Json_serializers.describe_connection_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeConnectionAliases"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeConnectionAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_aliases_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connection_aliases_request) =
     let input = Json_serializers.describe_connection_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeConnectionAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_aliases_result_of_yojson
       ~error_deserializer
@@ -1594,14 +1597,14 @@ module DescribeConnectionAliasPermissions = struct
 
   let request context (request : describe_connection_alias_permissions_request) =
     let input = Json_serializers.describe_connection_alias_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeConnectionAliasPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_alias_permissions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connection_alias_permissions_request) =
     let input = Json_serializers.describe_connection_alias_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeConnectionAliasPermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_alias_permissions_result_of_yojson
       ~error_deserializer
@@ -1627,7 +1630,7 @@ module DescribeCustomWorkspaceImageImport = struct
 
   let request context (request : describe_custom_workspace_image_import_request) =
     let input = Json_serializers.describe_custom_workspace_image_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeCustomWorkspaceImageImport" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_custom_workspace_image_import_result_of_yojson
@@ -1635,7 +1638,7 @@ module DescribeCustomWorkspaceImageImport = struct
 
   let request_with_metadata context (request : describe_custom_workspace_image_import_request) =
     let input = Json_serializers.describe_custom_workspace_image_import_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeCustomWorkspaceImageImport" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_custom_workspace_image_import_result_of_yojson
@@ -1671,14 +1674,14 @@ module DescribeImageAssociations = struct
 
   let request context (request : describe_image_associations_request) =
     let input = Json_serializers.describe_image_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeImageAssociations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeImageAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_associations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_image_associations_request) =
     let input = Json_serializers.describe_image_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeImageAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_image_associations_result_of_yojson
       ~error_deserializer
@@ -1705,13 +1708,14 @@ module DescribeIpGroups = struct
 
   let request context (request : describe_ip_groups_request) =
     let input = Json_serializers.describe_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeIpGroups" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_ip_groups_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeIpGroups" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_ip_groups_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_ip_groups_request) =
     let input = Json_serializers.describe_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeIpGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_ip_groups_result_of_yojson
       ~error_deserializer
@@ -1734,14 +1738,14 @@ module DescribeTags = struct
 
   let request context (request : describe_tags_request) =
     let input = Json_serializers.describe_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_tags_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_tags_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_tags_request) =
     let input = Json_serializers.describe_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.DescribeTags"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeTags" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_tags_result_of_yojson ~error_deserializer
 end
 
@@ -1774,14 +1778,14 @@ module DescribeWorkspaceAssociations = struct
 
   let request context (request : describe_workspace_associations_request) =
     let input = Json_serializers.describe_workspace_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_associations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_associations_request) =
     let input = Json_serializers.describe_workspace_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_associations_result_of_yojson
       ~error_deserializer
@@ -1805,14 +1809,14 @@ module DescribeWorkspaceBundles = struct
 
   let request context (request : describe_workspace_bundles_request) =
     let input = Json_serializers.describe_workspace_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspaceBundles"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspaceBundles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_bundles_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_bundles_request) =
     let input = Json_serializers.describe_workspace_bundles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceBundles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_bundles_result_of_yojson
       ~error_deserializer
@@ -1836,14 +1840,14 @@ module DescribeWorkspaceDirectories = struct
 
   let request context (request : describe_workspace_directories_request) =
     let input = Json_serializers.describe_workspace_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspaceDirectories"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspaceDirectories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_directories_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_directories_request) =
     let input = Json_serializers.describe_workspace_directories_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceDirectories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_directories_result_of_yojson
       ~error_deserializer
@@ -1874,14 +1878,14 @@ module DescribeWorkspaceImagePermissions = struct
 
   let request context (request : describe_workspace_image_permissions_request) =
     let input = Json_serializers.describe_workspace_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceImagePermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_image_permissions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_image_permissions_request) =
     let input = Json_serializers.describe_workspace_image_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceImagePermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_image_permissions_result_of_yojson
       ~error_deserializer
@@ -1903,14 +1907,14 @@ module DescribeWorkspaceImages = struct
 
   let request context (request : describe_workspace_images_request) =
     let input = Json_serializers.describe_workspace_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspaceImages"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspaceImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_images_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_images_request) =
     let input = Json_serializers.describe_workspace_images_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceImages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_images_result_of_yojson
       ~error_deserializer
@@ -1938,13 +1942,14 @@ module DescribeWorkspaces = struct
 
   let request context (request : describe_workspaces_request) =
     let input = Json_serializers.describe_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_workspaces_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_workspaces_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspaces_request) =
     let input = Json_serializers.describe_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_result_of_yojson
       ~error_deserializer
@@ -1968,14 +1973,14 @@ module DescribeWorkspacesConnectionStatus = struct
 
   let request context (request : describe_workspaces_connection_status_request) =
     let input = Json_serializers.describe_workspaces_connection_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspacesConnectionStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_connection_status_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspaces_connection_status_request) =
     let input = Json_serializers.describe_workspaces_connection_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspacesConnectionStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_connection_status_result_of_yojson
       ~error_deserializer
@@ -2006,14 +2011,14 @@ module DescribeWorkspaceSnapshots = struct
 
   let request context (request : describe_workspace_snapshots_request) =
     let input = Json_serializers.describe_workspace_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspaceSnapshots"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspaceSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_snapshots_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspace_snapshots_request) =
     let input = Json_serializers.describe_workspace_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspaceSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspace_snapshots_result_of_yojson
       ~error_deserializer
@@ -2044,14 +2049,14 @@ module DescribeWorkspacesPools = struct
 
   let request context (request : describe_workspaces_pools_request) =
     let input = Json_serializers.describe_workspaces_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DescribeWorkspacesPools"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DescribeWorkspacesPools" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_pools_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspaces_pools_request) =
     let input = Json_serializers.describe_workspaces_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspacesPools" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_pools_result_of_yojson
       ~error_deserializer
@@ -2082,14 +2087,14 @@ module DescribeWorkspacesPoolSessions = struct
 
   let request context (request : describe_workspaces_pool_sessions_request) =
     let input = Json_serializers.describe_workspaces_pool_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspacesPoolSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_pool_sessions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_workspaces_pool_sessions_request) =
     let input = Json_serializers.describe_workspaces_pool_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DescribeWorkspacesPoolSessions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_workspaces_pool_sessions_result_of_yojson
       ~error_deserializer
@@ -2128,14 +2133,14 @@ module DisassociateConnectionAlias = struct
 
   let request context (request : disassociate_connection_alias_request) =
     let input = Json_serializers.disassociate_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DisassociateConnectionAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DisassociateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_connection_alias_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_connection_alias_request) =
     let input = Json_serializers.disassociate_connection_alias_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DisassociateConnectionAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_connection_alias_result_of_yojson
       ~error_deserializer
@@ -2174,14 +2179,14 @@ module DisassociateIpGroups = struct
 
   let request context (request : disassociate_ip_groups_request) =
     let input = Json_serializers.disassociate_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.DisassociateIpGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.DisassociateIpGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_ip_groups_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_ip_groups_request) =
     let input = Json_serializers.disassociate_ip_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DisassociateIpGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_ip_groups_result_of_yojson
       ~error_deserializer
@@ -2219,14 +2224,14 @@ module DisassociateWorkspaceApplication = struct
 
   let request context (request : disassociate_workspace_application_request) =
     let input = Json_serializers.disassociate_workspace_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DisassociateWorkspaceApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_workspace_application_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_workspace_application_request) =
     let input = Json_serializers.disassociate_workspace_application_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.DisassociateWorkspaceApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_workspace_application_result_of_yojson
       ~error_deserializer
@@ -2259,14 +2264,14 @@ module GetAccountLink = struct
 
   let request context (request : get_account_link_request) =
     let input = Json_serializers.get_account_link_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.GetAccountLink" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_account_link_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.GetAccountLink" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_account_link_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_account_link_request) =
     let input = Json_serializers.get_account_link_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.GetAccountLink"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.GetAccountLink" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_account_link_result_of_yojson ~error_deserializer
 end
 
@@ -2299,14 +2304,14 @@ module ImportClientBranding = struct
 
   let request context (request : import_client_branding_request) =
     let input = Json_serializers.import_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ImportClientBranding"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ImportClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_client_branding_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_client_branding_request) =
     let input = Json_serializers.import_client_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ImportClientBranding" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_client_branding_result_of_yojson
       ~error_deserializer
@@ -2349,14 +2354,14 @@ module ImportCustomWorkspaceImage = struct
 
   let request context (request : import_custom_workspace_image_request) =
     let input = Json_serializers.import_custom_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ImportCustomWorkspaceImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ImportCustomWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_custom_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_custom_workspace_image_request) =
     let input = Json_serializers.import_custom_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ImportCustomWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_custom_workspace_image_result_of_yojson
       ~error_deserializer
@@ -2399,14 +2404,14 @@ module ImportWorkspaceImage = struct
 
   let request context (request : import_workspace_image_request) =
     let input = Json_serializers.import_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ImportWorkspaceImage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ImportWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_workspace_image_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_workspace_image_request) =
     let input = Json_serializers.import_workspace_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ImportWorkspaceImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_workspace_image_result_of_yojson
       ~error_deserializer
@@ -2435,13 +2440,14 @@ module ListAccountLinks = struct
 
   let request context (request : list_account_links_request) =
     let input = Json_serializers.list_account_links_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ListAccountLinks" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_account_links_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ListAccountLinks" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_account_links_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_account_links_request) =
     let input = Json_serializers.list_account_links_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ListAccountLinks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_account_links_result_of_yojson
       ~error_deserializer
@@ -2468,14 +2474,14 @@ module ListAvailableManagementCidrRanges = struct
 
   let request context (request : list_available_management_cidr_ranges_request) =
     let input = Json_serializers.list_available_management_cidr_ranges_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ListAvailableManagementCidrRanges" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_available_management_cidr_ranges_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_available_management_cidr_ranges_request) =
     let input = Json_serializers.list_available_management_cidr_ranges_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ListAvailableManagementCidrRanges" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_available_management_cidr_ranges_result_of_yojson
       ~error_deserializer
@@ -2518,13 +2524,13 @@ module MigrateWorkspace = struct
 
   let request context (request : migrate_workspace_request) =
     let input = Json_serializers.migrate_workspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.MigrateWorkspace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.migrate_workspace_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.MigrateWorkspace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.migrate_workspace_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : migrate_workspace_request) =
     let input = Json_serializers.migrate_workspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.MigrateWorkspace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.migrate_workspace_result_of_yojson ~error_deserializer
 end
@@ -2562,14 +2568,14 @@ module ModifyAccount = struct
 
   let request context (request : modify_account_request) =
     let input = Json_serializers.modify_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyAccount" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.modify_account_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyAccount" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.modify_account_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : modify_account_request) =
     let input = Json_serializers.modify_account_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.ModifyAccount"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyAccount" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_account_result_of_yojson ~error_deserializer
 end
 
@@ -2604,7 +2610,7 @@ module ModifyCertificateBasedAuthProperties = struct
     let input =
       Json_serializers.modify_certificate_based_auth_properties_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyCertificateBasedAuthProperties" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.modify_certificate_based_auth_properties_result_of_yojson
@@ -2614,7 +2620,7 @@ module ModifyCertificateBasedAuthProperties = struct
     let input =
       Json_serializers.modify_certificate_based_auth_properties_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyCertificateBasedAuthProperties" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.modify_certificate_based_auth_properties_result_of_yojson
@@ -2650,14 +2656,14 @@ module ModifyClientProperties = struct
 
   let request context (request : modify_client_properties_request) =
     let input = Json_serializers.modify_client_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyClientProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyClientProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_client_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_client_properties_request) =
     let input = Json_serializers.modify_client_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyClientProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_client_properties_result_of_yojson
       ~error_deserializer
@@ -2687,14 +2693,14 @@ module ModifyEndpointEncryptionMode = struct
 
   let request context (request : modify_endpoint_encryption_mode_request) =
     let input = Json_serializers.modify_endpoint_encryption_mode_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyEndpointEncryptionMode"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyEndpointEncryptionMode" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_endpoint_encryption_mode_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_endpoint_encryption_mode_request) =
     let input = Json_serializers.modify_endpoint_encryption_mode_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyEndpointEncryptionMode" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_endpoint_encryption_mode_response_of_yojson
       ~error_deserializer
@@ -2729,14 +2735,14 @@ module ModifySamlProperties = struct
 
   let request context (request : modify_saml_properties_request) =
     let input = Json_serializers.modify_saml_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifySamlProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifySamlProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_saml_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_saml_properties_request) =
     let input = Json_serializers.modify_saml_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifySamlProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_saml_properties_result_of_yojson
       ~error_deserializer
@@ -2771,14 +2777,14 @@ module ModifySelfservicePermissions = struct
 
   let request context (request : modify_selfservice_permissions_request) =
     let input = Json_serializers.modify_selfservice_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifySelfservicePermissions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifySelfservicePermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_selfservice_permissions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_selfservice_permissions_request) =
     let input = Json_serializers.modify_selfservice_permissions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifySelfservicePermissions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_selfservice_permissions_result_of_yojson
       ~error_deserializer
@@ -2813,14 +2819,14 @@ module ModifyStreamingProperties = struct
 
   let request context (request : modify_streaming_properties_request) =
     let input = Json_serializers.modify_streaming_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyStreamingProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyStreamingProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_streaming_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_streaming_properties_request) =
     let input = Json_serializers.modify_streaming_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyStreamingProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_streaming_properties_result_of_yojson
       ~error_deserializer
@@ -2860,14 +2866,14 @@ module ModifyWorkspaceAccessProperties = struct
 
   let request context (request : modify_workspace_access_properties_request) =
     let input = Json_serializers.modify_workspace_access_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceAccessProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_access_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_workspace_access_properties_request) =
     let input = Json_serializers.modify_workspace_access_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceAccessProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_access_properties_result_of_yojson
       ~error_deserializer
@@ -2902,14 +2908,14 @@ module ModifyWorkspaceCreationProperties = struct
 
   let request context (request : modify_workspace_creation_properties_request) =
     let input = Json_serializers.modify_workspace_creation_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceCreationProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_creation_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_workspace_creation_properties_request) =
     let input = Json_serializers.modify_workspace_creation_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceCreationProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_creation_properties_result_of_yojson
       ~error_deserializer
@@ -2957,14 +2963,14 @@ module ModifyWorkspaceProperties = struct
 
   let request context (request : modify_workspace_properties_request) =
     let input = Json_serializers.modify_workspace_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyWorkspaceProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyWorkspaceProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_properties_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_workspace_properties_request) =
     let input = Json_serializers.modify_workspace_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_properties_result_of_yojson
       ~error_deserializer
@@ -3000,14 +3006,14 @@ module ModifyWorkspaceState = struct
 
   let request context (request : modify_workspace_state_request) =
     let input = Json_serializers.modify_workspace_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.ModifyWorkspaceState"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.ModifyWorkspaceState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_state_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_workspace_state_request) =
     let input = Json_serializers.modify_workspace_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.ModifyWorkspaceState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_workspace_state_result_of_yojson
       ~error_deserializer
@@ -3030,13 +3036,13 @@ module RebootWorkspaces = struct
 
   let request context (request : reboot_workspaces_request) =
     let input = Json_serializers.reboot_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RebootWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.reboot_workspaces_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RebootWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.reboot_workspaces_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : reboot_workspaces_request) =
     let input = Json_serializers.reboot_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.RebootWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reboot_workspaces_result_of_yojson ~error_deserializer
 end
@@ -3058,13 +3064,14 @@ module RebuildWorkspaces = struct
 
   let request context (request : rebuild_workspaces_request) =
     let input = Json_serializers.rebuild_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RebuildWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.rebuild_workspaces_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RebuildWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.rebuild_workspaces_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : rebuild_workspaces_request) =
     let input = Json_serializers.rebuild_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.RebuildWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.rebuild_workspaces_result_of_yojson
       ~error_deserializer
@@ -3121,14 +3128,14 @@ module RegisterWorkspaceDirectory = struct
 
   let request context (request : register_workspace_directory_request) =
     let input = Json_serializers.register_workspace_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RegisterWorkspaceDirectory"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RegisterWorkspaceDirectory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_workspace_directory_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_workspace_directory_request) =
     let input = Json_serializers.register_workspace_directory_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.RegisterWorkspaceDirectory" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_workspace_directory_result_of_yojson
       ~error_deserializer
@@ -3164,14 +3171,14 @@ module RejectAccountLinkInvitation = struct
 
   let request context (request : reject_account_link_invitation_request) =
     let input = Json_serializers.reject_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RejectAccountLinkInvitation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RejectAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_account_link_invitation_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reject_account_link_invitation_request) =
     let input = Json_serializers.reject_account_link_invitation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.RejectAccountLinkInvitation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reject_account_link_invitation_result_of_yojson
       ~error_deserializer
@@ -3206,13 +3213,13 @@ module RestoreWorkspace = struct
 
   let request context (request : restore_workspace_request) =
     let input = Json_serializers.restore_workspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RestoreWorkspace" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.restore_workspace_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RestoreWorkspace" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.restore_workspace_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : restore_workspace_request) =
     let input = Json_serializers.restore_workspace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.RestoreWorkspace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_workspace_result_of_yojson ~error_deserializer
 end
@@ -3246,14 +3253,14 @@ module RevokeIpRules = struct
 
   let request context (request : revoke_ip_rules_request) =
     let input = Json_serializers.revoke_ip_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.RevokeIpRules" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.revoke_ip_rules_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RevokeIpRules" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.revoke_ip_rules_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : revoke_ip_rules_request) =
     let input = Json_serializers.revoke_ip_rules_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.RevokeIpRules"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.RevokeIpRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.revoke_ip_rules_result_of_yojson ~error_deserializer
 end
 
@@ -3267,13 +3274,13 @@ module StartWorkspaces = struct
 
   let request context (request : start_workspaces_request) =
     let input = Json_serializers.start_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.StartWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_workspaces_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.StartWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_workspaces_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_workspaces_request) =
     let input = Json_serializers.start_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.StartWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_workspaces_result_of_yojson ~error_deserializer
 end
@@ -3319,13 +3326,14 @@ module StartWorkspacesPool = struct
 
   let request context (request : start_workspaces_pool_request) =
     let input = Json_serializers.start_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.StartWorkspacesPool" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_workspaces_pool_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.StartWorkspacesPool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_workspaces_pool_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_workspaces_pool_request) =
     let input = Json_serializers.start_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.StartWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_workspaces_pool_result_of_yojson
       ~error_deserializer
@@ -3341,14 +3349,14 @@ module StopWorkspaces = struct
 
   let request context (request : stop_workspaces_request) =
     let input = Json_serializers.stop_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.StopWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_workspaces_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.StopWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_workspaces_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_workspaces_request) =
     let input = Json_serializers.stop_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"WorkspacesService.StopWorkspaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.StopWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_workspaces_result_of_yojson ~error_deserializer
 end
 
@@ -3385,13 +3393,14 @@ module StopWorkspacesPool = struct
 
   let request context (request : stop_workspaces_pool_request) =
     let input = Json_serializers.stop_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.StopWorkspacesPool" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_workspaces_pool_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.StopWorkspacesPool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_workspaces_pool_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_workspaces_pool_request) =
     let input = Json_serializers.stop_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.StopWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_workspaces_pool_result_of_yojson
       ~error_deserializer
@@ -3407,13 +3416,14 @@ module TerminateWorkspaces = struct
 
   let request context (request : terminate_workspaces_request) =
     let input = Json_serializers.terminate_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.TerminateWorkspaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.terminate_workspaces_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.TerminateWorkspaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.terminate_workspaces_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : terminate_workspaces_request) =
     let input = Json_serializers.terminate_workspaces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.TerminateWorkspaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_workspaces_result_of_yojson
       ~error_deserializer
@@ -3452,14 +3462,14 @@ module TerminateWorkspacesPool = struct
 
   let request context (request : terminate_workspaces_pool_request) =
     let input = Json_serializers.terminate_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.TerminateWorkspacesPool"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.TerminateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_workspaces_pool_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : terminate_workspaces_pool_request) =
     let input = Json_serializers.terminate_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.TerminateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_workspaces_pool_result_of_yojson
       ~error_deserializer
@@ -3498,14 +3508,14 @@ module TerminateWorkspacesPoolSession = struct
 
   let request context (request : terminate_workspaces_pool_session_request) =
     let input = Json_serializers.terminate_workspaces_pool_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.TerminateWorkspacesPoolSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_workspaces_pool_session_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : terminate_workspaces_pool_session_request) =
     let input = Json_serializers.terminate_workspaces_pool_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.TerminateWorkspacesPoolSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.terminate_workspaces_pool_session_result_of_yojson
       ~error_deserializer
@@ -3536,14 +3546,14 @@ module UpdateConnectClientAddIn = struct
 
   let request context (request : update_connect_client_add_in_request) =
     let input = Json_serializers.update_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.UpdateConnectClientAddIn"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.UpdateConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_connect_client_add_in_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_connect_client_add_in_request) =
     let input = Json_serializers.update_connect_client_add_in_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateConnectClientAddIn" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_connect_client_add_in_result_of_yojson
       ~error_deserializer
@@ -3590,14 +3600,14 @@ module UpdateConnectionAliasPermission = struct
 
   let request context (request : update_connection_alias_permission_request) =
     let input = Json_serializers.update_connection_alias_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateConnectionAliasPermission" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_connection_alias_permission_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_connection_alias_permission_request) =
     let input = Json_serializers.update_connection_alias_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateConnectionAliasPermission" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_connection_alias_permission_result_of_yojson
       ~error_deserializer
@@ -3636,14 +3646,14 @@ module UpdateRulesOfIpGroup = struct
 
   let request context (request : update_rules_of_ip_group_request) =
     let input = Json_serializers.update_rules_of_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.UpdateRulesOfIpGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.UpdateRulesOfIpGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_rules_of_ip_group_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_rules_of_ip_group_request) =
     let input = Json_serializers.update_rules_of_ip_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateRulesOfIpGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_rules_of_ip_group_result_of_yojson
       ~error_deserializer
@@ -3682,14 +3692,14 @@ module UpdateWorkspaceBundle = struct
 
   let request context (request : update_workspace_bundle_request) =
     let input = Json_serializers.update_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.UpdateWorkspaceBundle"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.UpdateWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspace_bundle_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_workspace_bundle_request) =
     let input = Json_serializers.update_workspace_bundle_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateWorkspaceBundle" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspace_bundle_result_of_yojson
       ~error_deserializer
@@ -3728,14 +3738,14 @@ module UpdateWorkspaceImagePermission = struct
 
   let request context (request : update_workspace_image_permission_request) =
     let input = Json_serializers.update_workspace_image_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateWorkspaceImagePermission" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspace_image_permission_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_workspace_image_permission_request) =
     let input = Json_serializers.update_workspace_image_permission_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateWorkspaceImagePermission" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspace_image_permission_result_of_yojson
       ~error_deserializer
@@ -3782,14 +3792,14 @@ module UpdateWorkspacesPool = struct
 
   let request context (request : update_workspaces_pool_request) =
     let input = Json_serializers.update_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"WorkspacesService.UpdateWorkspacesPool"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"WorkspacesService.UpdateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspaces_pool_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_workspaces_pool_request) =
     let input = Json_serializers.update_workspaces_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"WorkspacesService.UpdateWorkspacesPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workspaces_pool_result_of_yojson
       ~error_deserializer

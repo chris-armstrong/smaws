@@ -35,14 +35,14 @@ module AmendBenefitApplication = struct
 
   let request context (request : amend_benefit_application_input) =
     let input = Json_serializers.amend_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.AmendBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.amend_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : amend_benefit_application_input) =
     let input = Json_serializers.amend_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.AmendBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.amend_benefit_application_output_of_yojson
       ~error_deserializer
@@ -82,7 +82,7 @@ module AssociateBenefitApplicationResource = struct
 
   let request context (request : associate_benefit_application_resource_input) =
     let input = Json_serializers.associate_benefit_application_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.AssociateBenefitApplicationResource" ~service
       ~context ~input
       ~output_deserializer:
@@ -91,7 +91,7 @@ module AssociateBenefitApplicationResource = struct
 
   let request_with_metadata context (request : associate_benefit_application_resource_input) =
     let input = Json_serializers.associate_benefit_application_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.AssociateBenefitApplicationResource" ~service
       ~context ~input
       ~output_deserializer:
@@ -133,14 +133,14 @@ module CancelBenefitApplication = struct
 
   let request context (request : cancel_benefit_application_input) =
     let input = Json_serializers.cancel_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.CancelBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_benefit_application_input) =
     let input = Json_serializers.cancel_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.CancelBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_benefit_application_output_of_yojson
       ~error_deserializer
@@ -180,14 +180,14 @@ module CreateBenefitApplication = struct
 
   let request context (request : create_benefit_application_input) =
     let input = Json_serializers.create_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.CreateBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_benefit_application_input) =
     let input = Json_serializers.create_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.CreateBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_benefit_application_output_of_yojson
       ~error_deserializer
@@ -229,7 +229,7 @@ module DisassociateBenefitApplicationResource = struct
     let input =
       Json_serializers.disassociate_benefit_application_resource_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.DisassociateBenefitApplicationResource" ~service
       ~context ~input
       ~output_deserializer:
@@ -240,7 +240,7 @@ module DisassociateBenefitApplicationResource = struct
     let input =
       Json_serializers.disassociate_benefit_application_resource_input_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.DisassociateBenefitApplicationResource" ~service
       ~context ~input
       ~output_deserializer:
@@ -279,13 +279,13 @@ module GetBenefit = struct
 
   let request context (request : get_benefit_input) =
     let input = Json_serializers.get_benefit_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralBenefitsService.GetBenefit"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_benefit_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralBenefitsService.GetBenefit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_benefit_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_benefit_input) =
     let input = Json_serializers.get_benefit_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.GetBenefit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_benefit_output_of_yojson ~error_deserializer
 end
@@ -321,14 +321,14 @@ module GetBenefitAllocation = struct
 
   let request context (request : get_benefit_allocation_input) =
     let input = Json_serializers.get_benefit_allocation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.GetBenefitAllocation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_benefit_allocation_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_benefit_allocation_input) =
     let input = Json_serializers.get_benefit_allocation_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.GetBenefitAllocation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_benefit_allocation_output_of_yojson
       ~error_deserializer
@@ -368,14 +368,14 @@ module GetBenefitApplication = struct
 
   let request context (request : get_benefit_application_input) =
     let input = Json_serializers.get_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.GetBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_benefit_application_input) =
     let input = Json_serializers.get_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.GetBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_benefit_application_output_of_yojson
       ~error_deserializer
@@ -412,14 +412,14 @@ module ListBenefitAllocations = struct
 
   let request context (request : list_benefit_allocations_input) =
     let input = Json_serializers.list_benefit_allocations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListBenefitAllocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefit_allocations_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_benefit_allocations_input) =
     let input = Json_serializers.list_benefit_allocations_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListBenefitAllocations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefit_allocations_output_of_yojson
       ~error_deserializer
@@ -456,14 +456,14 @@ module ListBenefitApplications = struct
 
   let request context (request : list_benefit_applications_input) =
     let input = Json_serializers.list_benefit_applications_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListBenefitApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefit_applications_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_benefit_applications_input) =
     let input = Json_serializers.list_benefit_applications_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListBenefitApplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefit_applications_output_of_yojson
       ~error_deserializer
@@ -500,13 +500,13 @@ module ListBenefits = struct
 
   let request context (request : list_benefits_input) =
     let input = Json_serializers.list_benefits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralBenefitsService.ListBenefits"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralBenefitsService.ListBenefits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefits_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_benefits_input) =
     let input = Json_serializers.list_benefits_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListBenefits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_benefits_output_of_yojson ~error_deserializer
 end
@@ -542,14 +542,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -589,14 +589,14 @@ module RecallBenefitApplication = struct
 
   let request context (request : recall_benefit_application_input) =
     let input = Json_serializers.recall_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.RecallBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.recall_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : recall_benefit_application_input) =
     let input = Json_serializers.recall_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.RecallBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.recall_benefit_application_output_of_yojson
       ~error_deserializer
@@ -636,14 +636,14 @@ module SubmitBenefitApplication = struct
 
   let request context (request : submit_benefit_application_input) =
     let input = Json_serializers.submit_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.SubmitBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.submit_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : submit_benefit_application_input) =
     let input = Json_serializers.submit_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.SubmitBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.submit_benefit_application_output_of_yojson
       ~error_deserializer
@@ -688,13 +688,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralBenefitsService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralBenefitsService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -738,13 +738,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PartnerCentralBenefitsService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PartnerCentralBenefitsService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -783,14 +783,14 @@ module UpdateBenefitApplication = struct
 
   let request context (request : update_benefit_application_input) =
     let input = Json_serializers.update_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.UpdateBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_benefit_application_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_benefit_application_input) =
     let input = Json_serializers.update_benefit_application_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PartnerCentralBenefitsService.UpdateBenefitApplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_benefit_application_output_of_yojson
       ~error_deserializer

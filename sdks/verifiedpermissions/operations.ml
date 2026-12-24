@@ -11,13 +11,13 @@ module BatchGetPolicy = struct
 
   let request context (request : batch_get_policy_input) =
     let input = Json_serializers.batch_get_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.BatchGetPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.batch_get_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.BatchGetPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : batch_get_policy_input) =
     let input = Json_serializers.batch_get_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.BatchGetPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_policy_output_of_yojson ~error_deserializer
 end
@@ -39,13 +39,14 @@ module BatchIsAuthorized = struct
 
   let request context (request : batch_is_authorized_input) =
     let input = Json_serializers.batch_is_authorized_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.BatchIsAuthorized" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.batch_is_authorized_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.BatchIsAuthorized" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_is_authorized_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_is_authorized_input) =
     let input = Json_serializers.batch_is_authorized_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.BatchIsAuthorized" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_is_authorized_output_of_yojson
       ~error_deserializer
@@ -68,14 +69,14 @@ module BatchIsAuthorizedWithToken = struct
 
   let request context (request : batch_is_authorized_with_token_input) =
     let input = Json_serializers.batch_is_authorized_with_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.BatchIsAuthorizedWithToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.BatchIsAuthorizedWithToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_is_authorized_with_token_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_is_authorized_with_token_input) =
     let input = Json_serializers.batch_is_authorized_with_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.BatchIsAuthorizedWithToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_is_authorized_with_token_output_of_yojson
       ~error_deserializer
@@ -106,14 +107,14 @@ module CreateIdentitySource = struct
 
   let request context (request : create_identity_source_input) =
     let input = Json_serializers.create_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.CreateIdentitySource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreateIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_identity_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_identity_source_input) =
     let input = Json_serializers.create_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.CreateIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_identity_source_output_of_yojson
       ~error_deserializer
@@ -144,14 +145,14 @@ module CreatePolicy = struct
 
   let request context (request : create_policy_input) =
     let input = Json_serializers.create_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.CreatePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreatePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_policy_input) =
     let input = Json_serializers.create_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.CreatePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreatePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_output_of_yojson ~error_deserializer
 end
 
@@ -176,13 +177,14 @@ module CreatePolicyStore = struct
 
   let request context (request : create_policy_store_input) =
     let input = Json_serializers.create_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.CreatePolicyStore" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_policy_store_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreatePolicyStore" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_policy_store_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_policy_store_input) =
     let input = Json_serializers.create_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.CreatePolicyStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_store_output_of_yojson
       ~error_deserializer
@@ -213,14 +215,14 @@ module CreatePolicyStoreAlias = struct
 
   let request context (request : create_policy_store_alias_input) =
     let input = Json_serializers.create_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.CreatePolicyStoreAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreatePolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_store_alias_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_policy_store_alias_input) =
     let input = Json_serializers.create_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.CreatePolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_store_alias_output_of_yojson
       ~error_deserializer
@@ -251,14 +253,14 @@ module CreatePolicyTemplate = struct
 
   let request context (request : create_policy_template_input) =
     let input = Json_serializers.create_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.CreatePolicyTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.CreatePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_template_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_policy_template_input) =
     let input = Json_serializers.create_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.CreatePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_policy_template_output_of_yojson
       ~error_deserializer
@@ -284,14 +286,14 @@ module DeleteIdentitySource = struct
 
   let request context (request : delete_identity_source_input) =
     let input = Json_serializers.delete_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.DeleteIdentitySource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeleteIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_identity_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_identity_source_input) =
     let input = Json_serializers.delete_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.DeleteIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_identity_source_output_of_yojson
       ~error_deserializer
@@ -317,14 +319,14 @@ module DeletePolicy = struct
 
   let request context (request : delete_policy_input) =
     let input = Json_serializers.delete_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.DeletePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeletePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_policy_input) =
     let input = Json_serializers.delete_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.DeletePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeletePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_output_of_yojson ~error_deserializer
 end
 
@@ -344,13 +346,14 @@ module DeletePolicyStore = struct
 
   let request context (request : delete_policy_store_input) =
     let input = Json_serializers.delete_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.DeletePolicyStore" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_policy_store_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeletePolicyStore" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_policy_store_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_policy_store_input) =
     let input = Json_serializers.delete_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.DeletePolicyStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_store_output_of_yojson
       ~error_deserializer
@@ -372,14 +375,14 @@ module DeletePolicyStoreAlias = struct
 
   let request context (request : delete_policy_store_alias_input) =
     let input = Json_serializers.delete_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.DeletePolicyStoreAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeletePolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_store_alias_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_policy_store_alias_input) =
     let input = Json_serializers.delete_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.DeletePolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_store_alias_output_of_yojson
       ~error_deserializer
@@ -405,14 +408,14 @@ module DeletePolicyTemplate = struct
 
   let request context (request : delete_policy_template_input) =
     let input = Json_serializers.delete_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.DeletePolicyTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.DeletePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_template_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_policy_template_input) =
     let input = Json_serializers.delete_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.DeletePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_policy_template_output_of_yojson
       ~error_deserializer
@@ -435,13 +438,14 @@ module GetIdentitySource = struct
 
   let request context (request : get_identity_source_input) =
     let input = Json_serializers.get_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetIdentitySource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_identity_source_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetIdentitySource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_identity_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_identity_source_input) =
     let input = Json_serializers.get_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.GetIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_identity_source_output_of_yojson
       ~error_deserializer
@@ -464,15 +468,15 @@ module GetPolicy = struct
 
   let request context (request : get_policy_input) =
     let input = Json_serializers.get_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_policy_input) =
     let input = Json_serializers.get_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.GetPolicy"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_policy_output_of_yojson ~error_deserializer
 end
 
 module GetPolicyStore = struct
@@ -492,13 +496,13 @@ module GetPolicyStore = struct
 
   let request context (request : get_policy_store_input) =
     let input = Json_serializers.get_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetPolicyStore" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_policy_store_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetPolicyStore" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_policy_store_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_policy_store_input) =
     let input = Json_serializers.get_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.GetPolicyStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_policy_store_output_of_yojson ~error_deserializer
 end
@@ -520,14 +524,14 @@ module GetPolicyStoreAlias = struct
 
   let request context (request : get_policy_store_alias_input) =
     let input = Json_serializers.get_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetPolicyStoreAlias"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetPolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_policy_store_alias_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_policy_store_alias_input) =
     let input = Json_serializers.get_policy_store_alias_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.GetPolicyStoreAlias" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_policy_store_alias_output_of_yojson
       ~error_deserializer
@@ -550,13 +554,14 @@ module GetPolicyTemplate = struct
 
   let request context (request : get_policy_template_input) =
     let input = Json_serializers.get_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetPolicyTemplate" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_policy_template_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetPolicyTemplate" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_policy_template_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_policy_template_input) =
     let input = Json_serializers.get_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.GetPolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_policy_template_output_of_yojson
       ~error_deserializer
@@ -579,15 +584,15 @@ module GetSchema = struct
 
   let request context (request : get_schema_input) =
     let input = Json_serializers.get_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.GetSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_schema_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_schema_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_schema_input) =
     let input = Json_serializers.get_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.GetSchema"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_schema_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.GetSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_schema_output_of_yojson ~error_deserializer
 end
 
 module IsAuthorized = struct
@@ -607,14 +612,14 @@ module IsAuthorized = struct
 
   let request context (request : is_authorized_input) =
     let input = Json_serializers.is_authorized_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.IsAuthorized" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.is_authorized_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.IsAuthorized" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.is_authorized_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : is_authorized_input) =
     let input = Json_serializers.is_authorized_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.IsAuthorized"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.IsAuthorized" ~service ~context ~input
       ~output_deserializer:Json_deserializers.is_authorized_output_of_yojson ~error_deserializer
 end
 
@@ -635,14 +640,14 @@ module IsAuthorizedWithToken = struct
 
   let request context (request : is_authorized_with_token_input) =
     let input = Json_serializers.is_authorized_with_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.IsAuthorizedWithToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.IsAuthorizedWithToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.is_authorized_with_token_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : is_authorized_with_token_input) =
     let input = Json_serializers.is_authorized_with_token_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.IsAuthorizedWithToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.is_authorized_with_token_output_of_yojson
       ~error_deserializer
@@ -665,14 +670,14 @@ module ListIdentitySources = struct
 
   let request context (request : list_identity_sources_input) =
     let input = Json_serializers.list_identity_sources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListIdentitySources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListIdentitySources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_identity_sources_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_identity_sources_input) =
     let input = Json_serializers.list_identity_sources_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.ListIdentitySources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_identity_sources_output_of_yojson
       ~error_deserializer
@@ -695,14 +700,14 @@ module ListPolicies = struct
 
   let request context (request : list_policies_input) =
     let input = Json_serializers.list_policies_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListPolicies" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_policies_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListPolicies" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_policies_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_policies_input) =
     let input = Json_serializers.list_policies_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.ListPolicies"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policies_output_of_yojson ~error_deserializer
 end
 
@@ -716,14 +721,14 @@ module ListPolicyStoreAliases = struct
 
   let request context (request : list_policy_store_aliases_input) =
     let input = Json_serializers.list_policy_store_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListPolicyStoreAliases"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListPolicyStoreAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policy_store_aliases_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_policy_store_aliases_input) =
     let input = Json_serializers.list_policy_store_aliases_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.ListPolicyStoreAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policy_store_aliases_output_of_yojson
       ~error_deserializer
@@ -739,13 +744,14 @@ module ListPolicyStores = struct
 
   let request context (request : list_policy_stores_input) =
     let input = Json_serializers.list_policy_stores_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListPolicyStores" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_policy_stores_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListPolicyStores" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_policy_stores_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_policy_stores_input) =
     let input = Json_serializers.list_policy_stores_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.ListPolicyStores" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policy_stores_output_of_yojson
       ~error_deserializer
@@ -768,14 +774,14 @@ module ListPolicyTemplates = struct
 
   let request context (request : list_policy_templates_input) =
     let input = Json_serializers.list_policy_templates_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListPolicyTemplates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListPolicyTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policy_templates_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_policy_templates_input) =
     let input = Json_serializers.list_policy_templates_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.ListPolicyTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_policy_templates_output_of_yojson
       ~error_deserializer
@@ -806,15 +812,15 @@ module PutSchema = struct
 
   let request context (request : put_schema_input) =
     let input = Json_serializers.put_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.PutSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_schema_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.PutSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_schema_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_schema_input) =
     let input = Json_serializers.put_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.PutSchema"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_schema_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.PutSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_schema_output_of_yojson ~error_deserializer
 end
 
 module UpdateIdentitySource = struct
@@ -837,14 +843,14 @@ module UpdateIdentitySource = struct
 
   let request context (request : update_identity_source_input) =
     let input = Json_serializers.update_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.UpdateIdentitySource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UpdateIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_identity_source_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_identity_source_input) =
     let input = Json_serializers.update_identity_source_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.UpdateIdentitySource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_identity_source_output_of_yojson
       ~error_deserializer
@@ -875,14 +881,14 @@ module UpdatePolicy = struct
 
   let request context (request : update_policy_input) =
     let input = Json_serializers.update_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.UpdatePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_policy_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UpdatePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_policy_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_policy_input) =
     let input = Json_serializers.update_policy_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.UpdatePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UpdatePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_policy_output_of_yojson ~error_deserializer
 end
 
@@ -906,13 +912,14 @@ module UpdatePolicyStore = struct
 
   let request context (request : update_policy_store_input) =
     let input = Json_serializers.update_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.UpdatePolicyStore" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_policy_store_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UpdatePolicyStore" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_policy_store_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_policy_store_input) =
     let input = Json_serializers.update_policy_store_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.UpdatePolicyStore" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_policy_store_output_of_yojson
       ~error_deserializer
@@ -938,14 +945,14 @@ module UpdatePolicyTemplate = struct
 
   let request context (request : update_policy_template_input) =
     let input = Json_serializers.update_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.UpdatePolicyTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UpdatePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_policy_template_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_policy_template_input) =
     let input = Json_serializers.update_policy_template_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.UpdatePolicyTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_policy_template_output_of_yojson
       ~error_deserializer
@@ -978,14 +985,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     let input = Json_serializers.list_tags_for_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_output_of_yojson
       ~error_deserializer
@@ -1021,15 +1028,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_input) =
     let input = Json_serializers.tag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"VerifiedPermissions.TagResource"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_output_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -1059,13 +1066,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"VerifiedPermissions.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"VerifiedPermissions.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_input) =
     let input = Json_serializers.untag_resource_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"VerifiedPermissions.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_output_of_yojson ~error_deserializer
 end

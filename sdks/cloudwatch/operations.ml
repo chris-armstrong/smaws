@@ -53,13 +53,14 @@ module AssociateDatasetKmsKey = struct
 
   let request context (request : associate_dataset_kms_key_input) =
     let fields = associate_dataset_kms_key_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AssociateDatasetKmsKey"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AssociateDatasetKmsKey"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:associate_dataset_kms_key_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : associate_dataset_kms_key_input) =
     let fields = associate_dataset_kms_key_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AssociateDatasetKmsKey"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AssociateDatasetKmsKey"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:associate_dataset_kms_key_output_of_xml ~error_deserializer
 end
@@ -72,14 +73,15 @@ module DeleteAlarmMuteRule = struct
 
   let request context (request : delete_alarm_mute_rule_input) =
     let fields = delete_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteAlarmMuteRule"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteAlarmMuteRule"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_alarm_mute_rule_input) =
     let fields = delete_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteAlarmMuteRule"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteAlarmMuteRule" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -109,13 +111,13 @@ module DeleteAlarms = struct
 
   let request context (request : delete_alarms_input) =
     let fields = delete_alarms_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteAlarms"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteAlarms"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_alarms_input) =
     let fields = delete_alarms_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteAlarms"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteAlarms"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -172,13 +174,14 @@ module DeleteAnomalyDetector = struct
 
   let request context (request : delete_anomaly_detector_input) =
     let fields = delete_anomaly_detector_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteAnomalyDetector"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteAnomalyDetector"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:delete_anomaly_detector_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_anomaly_detector_input) =
     let fields = delete_anomaly_detector_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteAnomalyDetector"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteAnomalyDetector"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:delete_anomaly_detector_output_of_xml ~error_deserializer
 end
@@ -217,15 +220,16 @@ module DeleteDashboards = struct
 
   let request context (request : delete_dashboards_input) =
     let fields = delete_dashboards_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteDashboards"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteDashboards"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:delete_dashboards_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_dashboards_input) =
     let fields = delete_dashboards_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteDashboards"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:delete_dashboards_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteDashboards" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:delete_dashboards_output_of_xml
+      ~error_deserializer
 end
 
 module DeleteInsightRules = struct
@@ -255,15 +259,16 @@ module DeleteInsightRules = struct
 
   let request context (request : delete_insight_rules_input) =
     let fields = delete_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:delete_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_insight_rules_input) =
     let fields = delete_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteInsightRules"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:delete_insight_rules_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteInsightRules" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:delete_insight_rules_output_of_xml
+      ~error_deserializer
 end
 
 module DeleteMetricStream = struct
@@ -301,15 +306,16 @@ module DeleteMetricStream = struct
 
   let request context (request : delete_metric_stream_input) =
     let fields = delete_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteMetricStream"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteMetricStream"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:delete_metric_stream_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_metric_stream_input) =
     let fields = delete_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteMetricStream"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:delete_metric_stream_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteMetricStream" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:delete_metric_stream_output_of_xml
+      ~error_deserializer
 end
 
 module DescribeAlarmContributors = struct
@@ -338,13 +344,14 @@ module DescribeAlarmContributors = struct
 
   let request context (request : describe_alarm_contributors_input) =
     let fields = describe_alarm_contributors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAlarmContributors"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAlarmContributors"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarm_contributors_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_alarm_contributors_input) =
     let fields = describe_alarm_contributors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAlarmContributors"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAlarmContributors"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarm_contributors_output_of_xml ~error_deserializer
 end
@@ -367,15 +374,16 @@ module DescribeAlarmHistory = struct
 
   let request context (request : describe_alarm_history_input) =
     let fields = describe_alarm_history_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAlarmHistory"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAlarmHistory"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarm_history_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_alarm_history_input) =
     let fields = describe_alarm_history_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAlarmHistory"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:describe_alarm_history_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAlarmHistory" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:describe_alarm_history_output_of_xml
+      ~error_deserializer
 end
 
 module DescribeAlarms = struct
@@ -396,13 +404,13 @@ module DescribeAlarms = struct
 
   let request context (request : describe_alarms_input) =
     let fields = describe_alarms_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAlarms"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAlarms"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarms_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_alarms_input) =
     let fields = describe_alarms_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAlarms"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeAlarms"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarms_output_of_xml ~error_deserializer
 end
@@ -415,13 +423,14 @@ module DescribeAlarmsForMetric = struct
 
   let request context (request : describe_alarms_for_metric_input) =
     let fields = describe_alarms_for_metric_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAlarmsForMetric"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAlarmsForMetric"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarms_for_metric_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_alarms_for_metric_input) =
     let fields = describe_alarms_for_metric_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAlarmsForMetric"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAlarmsForMetric"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_alarms_for_metric_output_of_xml ~error_deserializer
 end
@@ -469,13 +478,14 @@ module DescribeAnomalyDetectors = struct
 
   let request context (request : describe_anomaly_detectors_input) =
     let fields = describe_anomaly_detectors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAnomalyDetectors"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAnomalyDetectors"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_anomaly_detectors_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_anomaly_detectors_input) =
     let fields = describe_anomaly_detectors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAnomalyDetectors"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAnomalyDetectors"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_anomaly_detectors_output_of_xml ~error_deserializer
 end
@@ -498,15 +508,16 @@ module DescribeInsightRules = struct
 
   let request context (request : describe_insight_rules_input) =
     let fields = describe_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:describe_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_insight_rules_input) =
     let fields = describe_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeInsightRules"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:describe_insight_rules_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeInsightRules" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:describe_insight_rules_output_of_xml
+      ~error_deserializer
 end
 
 module DisableAlarmActions = struct
@@ -517,14 +528,15 @@ module DisableAlarmActions = struct
 
   let request context (request : disable_alarm_actions_input) =
     let fields = disable_alarm_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisableAlarmActions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DisableAlarmActions"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : disable_alarm_actions_input) =
     let fields = disable_alarm_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DisableAlarmActions"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DisableAlarmActions" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -555,15 +567,16 @@ module DisableInsightRules = struct
 
   let request context (request : disable_insight_rules_input) =
     let fields = disable_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisableInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DisableInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:disable_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : disable_insight_rules_input) =
     let fields = disable_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DisableInsightRules"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:disable_insight_rules_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DisableInsightRules" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:disable_insight_rules_output_of_xml
+      ~error_deserializer
 end
 
 module DisassociateDatasetKmsKey = struct
@@ -592,13 +605,14 @@ module DisassociateDatasetKmsKey = struct
 
   let request context (request : disassociate_dataset_kms_key_input) =
     let fields = disassociate_dataset_kms_key_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisassociateDatasetKmsKey"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DisassociateDatasetKmsKey"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:disassociate_dataset_kms_key_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : disassociate_dataset_kms_key_input) =
     let fields = disassociate_dataset_kms_key_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DisassociateDatasetKmsKey"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DisassociateDatasetKmsKey"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:disassociate_dataset_kms_key_output_of_xml ~error_deserializer
 end
@@ -611,14 +625,15 @@ module EnableAlarmActions = struct
 
   let request context (request : enable_alarm_actions_input) =
     let fields = enable_alarm_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EnableAlarmActions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"EnableAlarmActions"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : enable_alarm_actions_input) =
     let fields = enable_alarm_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EnableAlarmActions"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EnableAlarmActions" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -657,15 +672,16 @@ module EnableInsightRules = struct
 
   let request context (request : enable_insight_rules_input) =
     let fields = enable_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EnableInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"EnableInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:enable_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : enable_insight_rules_input) =
     let fields = enable_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EnableInsightRules"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:enable_insight_rules_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EnableInsightRules" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:enable_insight_rules_output_of_xml
+      ~error_deserializer
 end
 
 module GetAlarmMuteRule = struct
@@ -686,15 +702,16 @@ module GetAlarmMuteRule = struct
 
   let request context (request : get_alarm_mute_rule_input) =
     let fields = get_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetAlarmMuteRule"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetAlarmMuteRule"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_alarm_mute_rule_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_alarm_mute_rule_input) =
     let fields = get_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetAlarmMuteRule"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:get_alarm_mute_rule_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetAlarmMuteRule" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:get_alarm_mute_rule_output_of_xml
+      ~error_deserializer
 end
 
 module GetDashboard = struct
@@ -731,13 +748,13 @@ module GetDashboard = struct
 
   let request context (request : get_dashboard_input) =
     let fields = get_dashboard_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetDashboard"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetDashboard"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_dashboard_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_dashboard_input) =
     let fields = get_dashboard_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetDashboard"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetDashboard"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_dashboard_output_of_xml ~error_deserializer
 end
@@ -760,13 +777,13 @@ module GetDataset = struct
 
   let request context (request : get_dataset_input) =
     let fields = get_dataset_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetDataset"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetDataset"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_dataset_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_dataset_input) =
     let fields = get_dataset_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetDataset"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetDataset"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_dataset_output_of_xml ~error_deserializer
 end
@@ -806,15 +823,16 @@ module GetInsightRuleReport = struct
 
   let request context (request : get_insight_rule_report_input) =
     let fields = get_insight_rule_report_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetInsightRuleReport"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetInsightRuleReport"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_insight_rule_report_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_insight_rule_report_input) =
     let fields = get_insight_rule_report_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetInsightRuleReport"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:get_insight_rule_report_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetInsightRuleReport" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:get_insight_rule_report_output_of_xml
+      ~error_deserializer
 end
 
 module GetMetricData = struct
@@ -835,13 +853,13 @@ module GetMetricData = struct
 
   let request context (request : get_metric_data_input) =
     let fields = get_metric_data_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetMetricData"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetMetricData"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_data_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_metric_data_input) =
     let fields = get_metric_data_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetMetricData"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetMetricData"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_data_output_of_xml ~error_deserializer
 end
@@ -890,15 +908,16 @@ module GetMetricStatistics = struct
 
   let request context (request : get_metric_statistics_input) =
     let fields = get_metric_statistics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetMetricStatistics"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetMetricStatistics"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_statistics_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_metric_statistics_input) =
     let fields = get_metric_statistics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetMetricStatistics"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:get_metric_statistics_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetMetricStatistics" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:get_metric_statistics_output_of_xml
+      ~error_deserializer
 end
 
 module GetMetricStream = struct
@@ -953,13 +972,13 @@ module GetMetricStream = struct
 
   let request context (request : get_metric_stream_input) =
     let fields = get_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetMetricStream"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetMetricStream"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_stream_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_metric_stream_input) =
     let fields = get_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetMetricStream"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetMetricStream"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_stream_output_of_xml ~error_deserializer
 end
@@ -972,15 +991,16 @@ module GetMetricWidgetImage = struct
 
   let request context (request : get_metric_widget_image_input) =
     let fields = get_metric_widget_image_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetMetricWidgetImage"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetMetricWidgetImage"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_metric_widget_image_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_metric_widget_image_input) =
     let fields = get_metric_widget_image_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetMetricWidgetImage"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:get_metric_widget_image_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetMetricWidgetImage" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:get_metric_widget_image_output_of_xml
+      ~error_deserializer
 end
 
 module GetOTelEnrichment = struct
@@ -991,15 +1011,16 @@ module GetOTelEnrichment = struct
 
   let request context (request : get_o_tel_enrichment_input) =
     let fields = get_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetOTelEnrichment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetOTelEnrichment"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:get_o_tel_enrichment_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_o_tel_enrichment_input) =
     let fields = get_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetOTelEnrichment"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:get_o_tel_enrichment_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetOTelEnrichment" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:get_o_tel_enrichment_output_of_xml
+      ~error_deserializer
 end
 
 module ListAlarmMuteRules = struct
@@ -1028,15 +1049,16 @@ module ListAlarmMuteRules = struct
 
   let request context (request : list_alarm_mute_rules_input) =
     let fields = list_alarm_mute_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListAlarmMuteRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListAlarmMuteRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_alarm_mute_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_alarm_mute_rules_input) =
     let fields = list_alarm_mute_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListAlarmMuteRules"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:list_alarm_mute_rules_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListAlarmMuteRules" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:list_alarm_mute_rules_output_of_xml
+      ~error_deserializer
 end
 
 module ListDashboards = struct
@@ -1065,13 +1087,13 @@ module ListDashboards = struct
 
   let request context (request : list_dashboards_input) =
     let fields = list_dashboards_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListDashboards"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListDashboards"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_dashboards_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_dashboards_input) =
     let fields = list_dashboards_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListDashboards"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListDashboards"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_dashboards_output_of_xml ~error_deserializer
 end
@@ -1111,13 +1133,14 @@ module ListManagedInsightRules = struct
 
   let request context (request : list_managed_insight_rules_input) =
     let fields = list_managed_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListManagedInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListManagedInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_managed_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_managed_insight_rules_input) =
     let fields = list_managed_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListManagedInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListManagedInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_managed_insight_rules_output_of_xml ~error_deserializer
 end
@@ -1165,15 +1188,16 @@ module ListMetricStreams = struct
 
   let request context (request : list_metric_streams_input) =
     let fields = list_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListMetricStreams"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListMetricStreams"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_metric_streams_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_metric_streams_input) =
     let fields = list_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListMetricStreams"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:list_metric_streams_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListMetricStreams" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:list_metric_streams_output_of_xml
+      ~error_deserializer
 end
 
 module ListMetrics = struct
@@ -1202,13 +1226,13 @@ module ListMetrics = struct
 
   let request context (request : list_metrics_input) =
     let fields = list_metrics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListMetrics"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListMetrics"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_metrics_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_metrics_input) =
     let fields = list_metrics_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListMetrics"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListMetrics"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_metrics_output_of_xml ~error_deserializer
 end
@@ -1247,15 +1271,16 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_input) =
     let fields = list_tags_for_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:list_tags_for_resource_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_input) =
     let fields = list_tags_for_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTagsForResource"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:list_tags_for_resource_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListTagsForResource" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:list_tags_for_resource_output_of_xml
+      ~error_deserializer
 end
 
 module PutAlarmMuteRule = struct
@@ -1276,14 +1301,15 @@ module PutAlarmMuteRule = struct
 
   let request context (request : put_alarm_mute_rule_input) =
     let fields = put_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutAlarmMuteRule"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutAlarmMuteRule"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_alarm_mute_rule_input) =
     let fields = put_alarm_mute_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutAlarmMuteRule"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PutAlarmMuteRule" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -1339,15 +1365,16 @@ module PutAnomalyDetector = struct
 
   let request context (request : put_anomaly_detector_input) =
     let fields = put_anomaly_detector_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutAnomalyDetector"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutAnomalyDetector"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_anomaly_detector_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_anomaly_detector_input) =
     let fields = put_anomaly_detector_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutAnomalyDetector"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:put_anomaly_detector_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PutAnomalyDetector" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:put_anomaly_detector_output_of_xml
+      ~error_deserializer
 end
 
 module PutCompositeAlarm = struct
@@ -1368,14 +1395,15 @@ module PutCompositeAlarm = struct
 
   let request context (request : put_composite_alarm_input) =
     let fields = put_composite_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutCompositeAlarm"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutCompositeAlarm"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_composite_alarm_input) =
     let fields = put_composite_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutCompositeAlarm"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PutCompositeAlarm" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -1413,13 +1441,13 @@ module PutDashboard = struct
 
   let request context (request : put_dashboard_input) =
     let fields = put_dashboard_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutDashboard"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutDashboard"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_dashboard_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_dashboard_input) =
     let fields = put_dashboard_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutDashboard"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutDashboard"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_dashboard_output_of_xml ~error_deserializer
 end
@@ -1459,13 +1487,13 @@ module PutInsightRule = struct
 
   let request context (request : put_insight_rule_input) =
     let fields = put_insight_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutInsightRule"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutInsightRule"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_insight_rule_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_insight_rule_input) =
     let fields = put_insight_rule_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutInsightRule"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutInsightRule"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_insight_rule_output_of_xml ~error_deserializer
 end
@@ -1496,13 +1524,13 @@ module PutLogAlarm = struct
 
   let request context (request : put_log_alarm_input) =
     let fields = put_log_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutLogAlarm"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutLogAlarm"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_log_alarm_input) =
     let fields = put_log_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutLogAlarm"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutLogAlarm"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1534,13 +1562,14 @@ module PutManagedInsightRules = struct
 
   let request context (request : put_managed_insight_rules_input) =
     let fields = put_managed_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutManagedInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutManagedInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_managed_insight_rules_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_managed_insight_rules_input) =
     let fields = put_managed_insight_rules_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutManagedInsightRules"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PutManagedInsightRules"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_managed_insight_rules_output_of_xml ~error_deserializer
 end
@@ -1563,13 +1592,13 @@ module PutMetricAlarm = struct
 
   let request context (request : put_metric_alarm_input) =
     let fields = put_metric_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutMetricAlarm"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutMetricAlarm"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_metric_alarm_input) =
     let fields = put_metric_alarm_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutMetricAlarm"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutMetricAlarm"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1618,13 +1647,13 @@ module PutMetricData = struct
 
   let request context (request : put_metric_data_input) =
     let fields = put_metric_data_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutMetricData"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutMetricData"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_metric_data_input) =
     let fields = put_metric_data_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutMetricData"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutMetricData"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1682,13 +1711,13 @@ module PutMetricStream = struct
 
   let request context (request : put_metric_stream_input) =
     let fields = put_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutMetricStream"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutMetricStream"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_metric_stream_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_metric_stream_input) =
     let fields = put_metric_stream_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutMetricStream"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PutMetricStream"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:put_metric_stream_output_of_xml ~error_deserializer
 end
@@ -1719,13 +1748,13 @@ module SetAlarmState = struct
 
   let request context (request : set_alarm_state_input) =
     let fields = set_alarm_state_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetAlarmState"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetAlarmState"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : set_alarm_state_input) =
     let fields = set_alarm_state_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SetAlarmState"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SetAlarmState"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1765,15 +1794,16 @@ module StartMetricStreams = struct
 
   let request context (request : start_metric_streams_input) =
     let fields = start_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StartMetricStreams"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartMetricStreams"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:start_metric_streams_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : start_metric_streams_input) =
     let fields = start_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StartMetricStreams"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:start_metric_streams_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StartMetricStreams" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:start_metric_streams_output_of_xml
+      ~error_deserializer
 end
 
 module StartOTelEnrichment = struct
@@ -1784,15 +1814,16 @@ module StartOTelEnrichment = struct
 
   let request context (request : start_o_tel_enrichment_input) =
     let fields = start_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StartOTelEnrichment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartOTelEnrichment"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:start_o_tel_enrichment_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : start_o_tel_enrichment_input) =
     let fields = start_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StartOTelEnrichment"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:start_o_tel_enrichment_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StartOTelEnrichment" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:start_o_tel_enrichment_output_of_xml
+      ~error_deserializer
 end
 
 module StopMetricStreams = struct
@@ -1830,15 +1861,16 @@ module StopMetricStreams = struct
 
   let request context (request : stop_metric_streams_input) =
     let fields = stop_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StopMetricStreams"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StopMetricStreams"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:stop_metric_streams_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : stop_metric_streams_input) =
     let fields = stop_metric_streams_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StopMetricStreams"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:stop_metric_streams_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StopMetricStreams" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:stop_metric_streams_output_of_xml
+      ~error_deserializer
 end
 
 module StopOTelEnrichment = struct
@@ -1849,15 +1881,16 @@ module StopOTelEnrichment = struct
 
   let request context (request : stop_o_tel_enrichment_input) =
     let fields = stop_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StopOTelEnrichment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StopOTelEnrichment"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:stop_o_tel_enrichment_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : stop_o_tel_enrichment_input) =
     let fields = stop_o_tel_enrichment_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StopOTelEnrichment"
-      ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
-      ~output_deserializer:stop_o_tel_enrichment_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StopOTelEnrichment" ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/"
+      ~service ~context ~fields ~output_deserializer:stop_o_tel_enrichment_output_of_xml
+      ~error_deserializer
 end
 
 module TagResource = struct
@@ -1911,13 +1944,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_input) =
     let fields = tag_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"TagResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TagResource"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:tag_resource_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_input) =
     let fields = tag_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"TagResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TagResource"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:tag_resource_output_of_xml ~error_deserializer
 end
@@ -1973,13 +2006,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_input) =
     let fields = untag_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UntagResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UntagResource"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:untag_resource_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_input) =
     let fields = untag_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UntagResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"UntagResource"
       ~xmlNamespace:"http://monitoring.amazonaws.com/doc/2010-08-01/" ~service ~context ~fields
       ~output_deserializer:untag_resource_output_of_xml ~error_deserializer
 end

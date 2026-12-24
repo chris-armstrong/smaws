@@ -39,14 +39,14 @@ module AssociateOriginationIdentity = struct
 
   let request context (request : associate_origination_identity_request) =
     let input = Json_serializers.associate_origination_identity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.AssociateOriginationIdentity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_origination_identity_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_origination_identity_request) =
     let input = Json_serializers.associate_origination_identity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.AssociateOriginationIdentity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_origination_identity_result_of_yojson
       ~error_deserializer
@@ -85,14 +85,14 @@ module AssociateProtectConfiguration = struct
 
   let request context (request : associate_protect_configuration_request) =
     let input = Json_serializers.associate_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.AssociateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_protect_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_protect_configuration_request) =
     let input = Json_serializers.associate_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.AssociateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_protect_configuration_result_of_yojson
       ~error_deserializer
@@ -129,14 +129,14 @@ module CarrierLookup = struct
 
   let request context (request : carrier_lookup_request) =
     let input = Json_serializers.carrier_lookup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CarrierLookup" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.carrier_lookup_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CarrierLookup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.carrier_lookup_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : carrier_lookup_request) =
     let input = Json_serializers.carrier_lookup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.CarrierLookup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CarrierLookup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.carrier_lookup_result_of_yojson ~error_deserializer
 end
 
@@ -174,14 +174,14 @@ module CreateConfigurationSet = struct
 
   let request context (request : create_configuration_set_request) =
     let input = Json_serializers.create_configuration_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateConfigurationSet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateConfigurationSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_configuration_set_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_configuration_set_request) =
     let input = Json_serializers.create_configuration_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateConfigurationSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_configuration_set_result_of_yojson
       ~error_deserializer
@@ -225,14 +225,14 @@ module CreateEventDestination = struct
 
   let request context (request : create_event_destination_request) =
     let input = Json_serializers.create_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateEventDestination"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_destination_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_event_destination_request) =
     let input = Json_serializers.create_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_destination_result_of_yojson
       ~error_deserializer
@@ -276,14 +276,14 @@ module CreateNotifyConfiguration = struct
 
   let request context (request : create_notify_configuration_request) =
     let input = Json_serializers.create_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateNotifyConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_notify_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_notify_configuration_request) =
     let input = Json_serializers.create_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_notify_configuration_result_of_yojson
       ~error_deserializer
@@ -323,13 +323,14 @@ module CreateOptOutList = struct
 
   let request context (request : create_opt_out_list_request) =
     let input = Json_serializers.create_opt_out_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateOptOutList" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_opt_out_list_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateOptOutList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_opt_out_list_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_opt_out_list_request) =
     let input = Json_serializers.create_opt_out_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateOptOutList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_opt_out_list_result_of_yojson
       ~error_deserializer
@@ -373,15 +374,15 @@ module CreatePool = struct
 
   let request context (request : create_pool_request) =
     let input = Json_serializers.create_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreatePool" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreatePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_pool_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_pool_request) =
     let input = Json_serializers.create_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.CreatePool"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.create_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreatePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_pool_result_of_yojson ~error_deserializer
 end
 
 module CreateProtectConfiguration = struct
@@ -418,14 +419,14 @@ module CreateProtectConfiguration = struct
 
   let request context (request : create_protect_configuration_request) =
     let input = Json_serializers.create_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateProtectConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_protect_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_protect_configuration_request) =
     let input = Json_serializers.create_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_protect_configuration_result_of_yojson
       ~error_deserializer
@@ -469,13 +470,13 @@ module CreateRcsAgent = struct
 
   let request context (request : create_rcs_agent_request) =
     let input = Json_serializers.create_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateRcsAgent" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_rcs_agent_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateRcsAgent" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_rcs_agent_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_rcs_agent_request) =
     let input = Json_serializers.create_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRcsAgent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_rcs_agent_result_of_yojson ~error_deserializer
 end
@@ -514,13 +515,14 @@ module CreateRegistration = struct
 
   let request context (request : create_registration_request) =
     let input = Json_serializers.create_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateRegistration" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_registration_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateRegistration" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_registration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_registration_request) =
     let input = Json_serializers.create_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_result_of_yojson
       ~error_deserializer
@@ -564,14 +566,14 @@ module CreateRegistrationAssociation = struct
 
   let request context (request : create_registration_association_request) =
     let input = Json_serializers.create_registration_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_association_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_registration_association_request) =
     let input = Json_serializers.create_registration_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_association_result_of_yojson
       ~error_deserializer
@@ -611,14 +613,14 @@ module CreateRegistrationAttachment = struct
 
   let request context (request : create_registration_attachment_request) =
     let input = Json_serializers.create_registration_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_attachment_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_registration_attachment_request) =
     let input = Json_serializers.create_registration_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_attachment_result_of_yojson
       ~error_deserializer
@@ -662,14 +664,14 @@ module CreateRegistrationVersion = struct
 
   let request context (request : create_registration_version_request) =
     let input = Json_serializers.create_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_version_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_registration_version_request) =
     let input = Json_serializers.create_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_registration_version_result_of_yojson
       ~error_deserializer
@@ -713,14 +715,14 @@ module CreateVerifiedDestinationNumber = struct
 
   let request context (request : create_verified_destination_number_request) =
     let input = Json_serializers.create_verified_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateVerifiedDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_verified_destination_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_verified_destination_number_request) =
     let input = Json_serializers.create_verified_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.CreateVerifiedDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_verified_destination_number_result_of_yojson
       ~error_deserializer
@@ -758,7 +760,7 @@ module DeleteAccountDefaultProtectConfiguration = struct
     let input =
       Json_serializers.delete_account_default_protect_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteAccountDefaultProtectConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -770,7 +772,7 @@ module DeleteAccountDefaultProtectConfiguration = struct
     let input =
       Json_serializers.delete_account_default_protect_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteAccountDefaultProtectConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -808,14 +810,14 @@ module DeleteConfigurationSet = struct
 
   let request context (request : delete_configuration_set_request) =
     let input = Json_serializers.delete_configuration_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteConfigurationSet"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteConfigurationSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_configuration_set_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_configuration_set_request) =
     let input = Json_serializers.delete_configuration_set_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteConfigurationSet" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_configuration_set_result_of_yojson
       ~error_deserializer
@@ -851,14 +853,14 @@ module DeleteDefaultMessageType = struct
 
   let request context (request : delete_default_message_type_request) =
     let input = Json_serializers.delete_default_message_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultMessageType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultMessageType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_default_message_type_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_default_message_type_request) =
     let input = Json_serializers.delete_default_message_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultMessageType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_default_message_type_result_of_yojson
       ~error_deserializer
@@ -894,14 +896,14 @@ module DeleteDefaultSenderId = struct
 
   let request context (request : delete_default_sender_id_request) =
     let input = Json_serializers.delete_default_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultSenderId"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_default_sender_id_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_default_sender_id_request) =
     let input = Json_serializers.delete_default_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteDefaultSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_default_sender_id_result_of_yojson
       ~error_deserializer
@@ -937,14 +939,14 @@ module DeleteEventDestination = struct
 
   let request context (request : delete_event_destination_request) =
     let input = Json_serializers.delete_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteEventDestination"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_destination_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_event_destination_request) =
     let input = Json_serializers.delete_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_destination_result_of_yojson
       ~error_deserializer
@@ -983,14 +985,14 @@ module DeleteKeyword = struct
 
   let request context (request : delete_keyword_request) =
     let input = Json_serializers.delete_keyword_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_keyword_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_keyword_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_keyword_request) =
     let input = Json_serializers.delete_keyword_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteKeyword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_keyword_result_of_yojson ~error_deserializer
 end
 
@@ -1022,7 +1024,7 @@ module DeleteMediaMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_media_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteMediaMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_media_message_spend_limit_override_result_of_yojson
@@ -1032,7 +1034,7 @@ module DeleteMediaMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_media_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteMediaMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_media_message_spend_limit_override_result_of_yojson
@@ -1072,14 +1074,14 @@ module DeleteNotifyConfiguration = struct
 
   let request context (request : delete_notify_configuration_request) =
     let input = Json_serializers.delete_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_notify_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_notify_configuration_request) =
     let input = Json_serializers.delete_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_notify_configuration_result_of_yojson
       ~error_deserializer
@@ -1113,7 +1115,7 @@ module DeleteNotifyMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_notify_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyMessageSpendLimitOverride" ~service ~context
       ~input
       ~output_deserializer:
@@ -1124,7 +1126,7 @@ module DeleteNotifyMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_notify_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteNotifyMessageSpendLimitOverride" ~service ~context
       ~input
       ~output_deserializer:
@@ -1165,14 +1167,14 @@ module DeleteOptedOutNumber = struct
 
   let request context (request : delete_opted_out_number_request) =
     let input = Json_serializers.delete_opted_out_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteOptedOutNumber"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteOptedOutNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_opted_out_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_opted_out_number_request) =
     let input = Json_serializers.delete_opted_out_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteOptedOutNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_opted_out_number_result_of_yojson
       ~error_deserializer
@@ -1211,13 +1213,14 @@ module DeleteOptOutList = struct
 
   let request context (request : delete_opt_out_list_request) =
     let input = Json_serializers.delete_opt_out_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteOptOutList" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_opt_out_list_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteOptOutList" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_opt_out_list_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_opt_out_list_request) =
     let input = Json_serializers.delete_opt_out_list_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteOptOutList" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_opt_out_list_result_of_yojson
       ~error_deserializer
@@ -1256,15 +1259,15 @@ module DeletePool = struct
 
   let request context (request : delete_pool_request) =
     let input = Json_serializers.delete_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeletePool" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeletePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_pool_request) =
     let input = Json_serializers.delete_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.DeletePool"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeletePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_pool_result_of_yojson ~error_deserializer
 end
 
 module DeleteProtectConfiguration = struct
@@ -1300,14 +1303,14 @@ module DeleteProtectConfiguration = struct
 
   let request context (request : delete_protect_configuration_request) =
     let input = Json_serializers.delete_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_protect_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_protect_configuration_request) =
     let input = Json_serializers.delete_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_protect_configuration_result_of_yojson
       ~error_deserializer
@@ -1346,7 +1349,7 @@ module DeleteProtectConfigurationRuleSetNumberOverride = struct
       Json_serializers.delete_protect_configuration_rule_set_number_override_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfigurationRuleSetNumberOverride" ~service
       ~context ~input
       ~output_deserializer:
@@ -1359,7 +1362,7 @@ module DeleteProtectConfigurationRuleSetNumberOverride = struct
       Json_serializers.delete_protect_configuration_rule_set_number_override_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteProtectConfigurationRuleSetNumberOverride" ~service
       ~context ~input
       ~output_deserializer:
@@ -1400,13 +1403,13 @@ module DeleteRcsAgent = struct
 
   let request context (request : delete_rcs_agent_request) =
     let input = Json_serializers.delete_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteRcsAgent" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_rcs_agent_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteRcsAgent" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_rcs_agent_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_rcs_agent_request) =
     let input = Json_serializers.delete_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRcsAgent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_rcs_agent_result_of_yojson ~error_deserializer
 end
@@ -1439,7 +1442,7 @@ module DeleteRcsMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_rcs_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRcsMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_rcs_message_spend_limit_override_result_of_yojson
@@ -1449,7 +1452,7 @@ module DeleteRcsMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_rcs_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRcsMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_rcs_message_spend_limit_override_result_of_yojson
@@ -1489,13 +1492,14 @@ module DeleteRegistration = struct
 
   let request context (request : delete_registration_request) =
     let input = Json_serializers.delete_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteRegistration" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_registration_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteRegistration" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_registration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_registration_request) =
     let input = Json_serializers.delete_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRegistration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_registration_result_of_yojson
       ~error_deserializer
@@ -1534,14 +1538,14 @@ module DeleteRegistrationAttachment = struct
 
   let request context (request : delete_registration_attachment_request) =
     let input = Json_serializers.delete_registration_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_registration_attachment_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_registration_attachment_request) =
     let input = Json_serializers.delete_registration_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_registration_attachment_result_of_yojson
       ~error_deserializer
@@ -1580,14 +1584,14 @@ module DeleteRegistrationFieldValue = struct
 
   let request context (request : delete_registration_field_value_request) =
     let input = Json_serializers.delete_registration_field_value_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationFieldValue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_registration_field_value_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_registration_field_value_request) =
     let input = Json_serializers.delete_registration_field_value_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteRegistrationFieldValue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_registration_field_value_result_of_yojson
       ~error_deserializer
@@ -1623,14 +1627,14 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DeleteResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_result_of_yojson
       ~error_deserializer
@@ -1664,7 +1668,7 @@ module DeleteTextMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_text_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteTextMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_text_message_spend_limit_override_result_of_yojson
@@ -1674,7 +1678,7 @@ module DeleteTextMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_text_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteTextMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_text_message_spend_limit_override_result_of_yojson
@@ -1714,14 +1718,14 @@ module DeleteVerifiedDestinationNumber = struct
 
   let request context (request : delete_verified_destination_number_request) =
     let input = Json_serializers.delete_verified_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteVerifiedDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_verified_destination_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_verified_destination_number_request) =
     let input = Json_serializers.delete_verified_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteVerifiedDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_verified_destination_number_result_of_yojson
       ~error_deserializer
@@ -1755,7 +1759,7 @@ module DeleteVoiceMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_voice_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteVoiceMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_voice_message_spend_limit_override_result_of_yojson
@@ -1765,7 +1769,7 @@ module DeleteVoiceMessageSpendLimitOverride = struct
     let input =
       Json_serializers.delete_voice_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DeleteVoiceMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_voice_message_spend_limit_override_result_of_yojson
@@ -1798,14 +1802,14 @@ module DescribeAccountAttributes = struct
 
   let request context (request : describe_account_attributes_request) =
     let input = Json_serializers.describe_account_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeAccountAttributes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeAccountAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_attributes_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_account_attributes_request) =
     let input = Json_serializers.describe_account_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeAccountAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_attributes_result_of_yojson
       ~error_deserializer
@@ -1837,14 +1841,14 @@ module DescribeAccountLimits = struct
 
   let request context (request : describe_account_limits_request) =
     let input = Json_serializers.describe_account_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeAccountLimits"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeAccountLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_limits_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_account_limits_request) =
     let input = Json_serializers.describe_account_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeAccountLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_limits_result_of_yojson
       ~error_deserializer
@@ -1880,14 +1884,14 @@ module DescribeConfigurationSets = struct
 
   let request context (request : describe_configuration_sets_request) =
     let input = Json_serializers.describe_configuration_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeConfigurationSets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeConfigurationSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_sets_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_configuration_sets_request) =
     let input = Json_serializers.describe_configuration_sets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeConfigurationSets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_configuration_sets_result_of_yojson
       ~error_deserializer
@@ -1923,13 +1927,13 @@ module DescribeKeywords = struct
 
   let request context (request : describe_keywords_request) =
     let input = Json_serializers.describe_keywords_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeKeywords" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_keywords_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeKeywords" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_keywords_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_keywords_request) =
     let input = Json_serializers.describe_keywords_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeKeywords" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_keywords_result_of_yojson ~error_deserializer
 end
@@ -1964,14 +1968,14 @@ module DescribeNotifyConfigurations = struct
 
   let request context (request : describe_notify_configurations_request) =
     let input = Json_serializers.describe_notify_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notify_configurations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_notify_configurations_request) =
     let input = Json_serializers.describe_notify_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notify_configurations_result_of_yojson
       ~error_deserializer
@@ -2007,14 +2011,14 @@ module DescribeNotifyTemplates = struct
 
   let request context (request : describe_notify_templates_request) =
     let input = Json_serializers.describe_notify_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyTemplates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notify_templates_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_notify_templates_request) =
     let input = Json_serializers.describe_notify_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeNotifyTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_notify_templates_result_of_yojson
       ~error_deserializer
@@ -2050,14 +2054,14 @@ module DescribeOptedOutNumbers = struct
 
   let request context (request : describe_opted_out_numbers_request) =
     let input = Json_serializers.describe_opted_out_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeOptedOutNumbers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeOptedOutNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_opted_out_numbers_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_opted_out_numbers_request) =
     let input = Json_serializers.describe_opted_out_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeOptedOutNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_opted_out_numbers_result_of_yojson
       ~error_deserializer
@@ -2093,14 +2097,14 @@ module DescribeOptOutLists = struct
 
   let request context (request : describe_opt_out_lists_request) =
     let input = Json_serializers.describe_opt_out_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeOptOutLists"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeOptOutLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_opt_out_lists_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_opt_out_lists_request) =
     let input = Json_serializers.describe_opt_out_lists_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeOptOutLists" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_opt_out_lists_result_of_yojson
       ~error_deserializer
@@ -2136,14 +2140,14 @@ module DescribePhoneNumbers = struct
 
   let request context (request : describe_phone_numbers_request) =
     let input = Json_serializers.describe_phone_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribePhoneNumbers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribePhoneNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_phone_numbers_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_phone_numbers_request) =
     let input = Json_serializers.describe_phone_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribePhoneNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_phone_numbers_result_of_yojson
       ~error_deserializer
@@ -2179,14 +2183,14 @@ module DescribePools = struct
 
   let request context (request : describe_pools_request) =
     let input = Json_serializers.describe_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribePools" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_pools_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribePools" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_pools_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_pools_request) =
     let input = Json_serializers.describe_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.DescribePools"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribePools" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_pools_result_of_yojson ~error_deserializer
 end
 
@@ -2220,14 +2224,14 @@ module DescribeProtectConfigurations = struct
 
   let request context (request : describe_protect_configurations_request) =
     let input = Json_serializers.describe_protect_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeProtectConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_protect_configurations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_protect_configurations_request) =
     let input = Json_serializers.describe_protect_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeProtectConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_protect_configurations_result_of_yojson
       ~error_deserializer
@@ -2265,7 +2269,7 @@ module DescribeRcsAgentCountryLaunchStatus = struct
     let input =
       Json_serializers.describe_rcs_agent_country_launch_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgentCountryLaunchStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_rcs_agent_country_launch_status_result_of_yojson
@@ -2275,7 +2279,7 @@ module DescribeRcsAgentCountryLaunchStatus = struct
     let input =
       Json_serializers.describe_rcs_agent_country_launch_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgentCountryLaunchStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_rcs_agent_country_launch_status_result_of_yojson
@@ -2312,13 +2316,14 @@ module DescribeRcsAgents = struct
 
   let request context (request : describe_rcs_agents_request) =
     let input = Json_serializers.describe_rcs_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_rcs_agents_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_rcs_agents_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_rcs_agents_request) =
     let input = Json_serializers.describe_rcs_agents_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRcsAgents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_rcs_agents_result_of_yojson
       ~error_deserializer
@@ -2354,14 +2359,14 @@ module DescribeRegistrationAttachments = struct
 
   let request context (request : describe_registration_attachments_request) =
     let input = Json_serializers.describe_registration_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationAttachments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_attachments_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registration_attachments_request) =
     let input = Json_serializers.describe_registration_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationAttachments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_attachments_result_of_yojson
       ~error_deserializer
@@ -2395,7 +2400,7 @@ module DescribeRegistrationFieldDefinitions = struct
     let input =
       Json_serializers.describe_registration_field_definitions_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldDefinitions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_registration_field_definitions_result_of_yojson
@@ -2405,7 +2410,7 @@ module DescribeRegistrationFieldDefinitions = struct
     let input =
       Json_serializers.describe_registration_field_definitions_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldDefinitions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_registration_field_definitions_result_of_yojson
@@ -2442,14 +2447,14 @@ module DescribeRegistrationFieldValues = struct
 
   let request context (request : describe_registration_field_values_request) =
     let input = Json_serializers.describe_registration_field_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldValues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_field_values_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registration_field_values_request) =
     let input = Json_serializers.describe_registration_field_values_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationFieldValues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_field_values_result_of_yojson
       ~error_deserializer
@@ -2485,14 +2490,14 @@ module DescribeRegistrations = struct
 
   let request context (request : describe_registrations_request) =
     let input = Json_serializers.describe_registrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registrations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registrations_request) =
     let input = Json_serializers.describe_registrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registrations_result_of_yojson
       ~error_deserializer
@@ -2526,7 +2531,7 @@ module DescribeRegistrationSectionDefinitions = struct
     let input =
       Json_serializers.describe_registration_section_definitions_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationSectionDefinitions" ~service ~context
       ~input
       ~output_deserializer:
@@ -2537,7 +2542,7 @@ module DescribeRegistrationSectionDefinitions = struct
     let input =
       Json_serializers.describe_registration_section_definitions_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationSectionDefinitions" ~service ~context
       ~input
       ~output_deserializer:
@@ -2571,7 +2576,7 @@ module DescribeRegistrationTypeDefinitions = struct
 
   let request context (request : describe_registration_type_definitions_request) =
     let input = Json_serializers.describe_registration_type_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationTypeDefinitions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_registration_type_definitions_result_of_yojson
@@ -2579,7 +2584,7 @@ module DescribeRegistrationTypeDefinitions = struct
 
   let request_with_metadata context (request : describe_registration_type_definitions_request) =
     let input = Json_serializers.describe_registration_type_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationTypeDefinitions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_registration_type_definitions_result_of_yojson
@@ -2616,14 +2621,14 @@ module DescribeRegistrationVersions = struct
 
   let request context (request : describe_registration_versions_request) =
     let input = Json_serializers.describe_registration_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_versions_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_registration_versions_request) =
     let input = Json_serializers.describe_registration_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeRegistrationVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_registration_versions_result_of_yojson
       ~error_deserializer
@@ -2659,13 +2664,14 @@ module DescribeSenderIds = struct
 
   let request context (request : describe_sender_ids_request) =
     let input = Json_serializers.describe_sender_ids_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeSenderIds" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_sender_ids_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeSenderIds" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_sender_ids_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_sender_ids_request) =
     let input = Json_serializers.describe_sender_ids_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeSenderIds" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_sender_ids_result_of_yojson
       ~error_deserializer
@@ -2697,14 +2703,14 @@ module DescribeSpendLimits = struct
 
   let request context (request : describe_spend_limits_request) =
     let input = Json_serializers.describe_spend_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DescribeSpendLimits"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DescribeSpendLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_spend_limits_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_spend_limits_request) =
     let input = Json_serializers.describe_spend_limits_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeSpendLimits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_spend_limits_result_of_yojson
       ~error_deserializer
@@ -2740,14 +2746,14 @@ module DescribeVerifiedDestinationNumbers = struct
 
   let request context (request : describe_verified_destination_numbers_request) =
     let input = Json_serializers.describe_verified_destination_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeVerifiedDestinationNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_verified_destination_numbers_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_verified_destination_numbers_request) =
     let input = Json_serializers.describe_verified_destination_numbers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DescribeVerifiedDestinationNumbers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_verified_destination_numbers_result_of_yojson
       ~error_deserializer
@@ -2786,14 +2792,14 @@ module DisassociateOriginationIdentity = struct
 
   let request context (request : disassociate_origination_identity_request) =
     let input = Json_serializers.disassociate_origination_identity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DisassociateOriginationIdentity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_origination_identity_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_origination_identity_request) =
     let input = Json_serializers.disassociate_origination_identity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DisassociateOriginationIdentity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_origination_identity_result_of_yojson
       ~error_deserializer
@@ -2832,14 +2838,14 @@ module DisassociateProtectConfiguration = struct
 
   let request context (request : disassociate_protect_configuration_request) =
     let input = Json_serializers.disassociate_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DisassociateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_protect_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_protect_configuration_request) =
     let input = Json_serializers.disassociate_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DisassociateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_protect_configuration_result_of_yojson
       ~error_deserializer
@@ -2878,14 +2884,14 @@ module DiscardRegistrationVersion = struct
 
   let request context (request : discard_registration_version_request) =
     let input = Json_serializers.discard_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.DiscardRegistrationVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.DiscardRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.discard_registration_version_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : discard_registration_version_request) =
     let input = Json_serializers.discard_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.DiscardRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.discard_registration_version_result_of_yojson
       ~error_deserializer
@@ -2923,7 +2929,7 @@ module GetProtectConfigurationCountryRuleSet = struct
     let input =
       Json_serializers.get_protect_configuration_country_rule_set_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.GetProtectConfigurationCountryRuleSet" ~service ~context
       ~input
       ~output_deserializer:
@@ -2934,7 +2940,7 @@ module GetProtectConfigurationCountryRuleSet = struct
     let input =
       Json_serializers.get_protect_configuration_country_rule_set_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.GetProtectConfigurationCountryRuleSet" ~service ~context
       ~input
       ~output_deserializer:
@@ -2972,13 +2978,14 @@ module GetResourcePolicy = struct
 
   let request context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.GetResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_resource_policy_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.GetResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_policy_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.GetResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_policy_result_of_yojson
       ~error_deserializer
@@ -3010,14 +3017,14 @@ module ListNotifyCountries = struct
 
   let request context (request : list_notify_countries_request) =
     let input = Json_serializers.list_notify_countries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.ListNotifyCountries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.ListNotifyCountries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_notify_countries_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_notify_countries_request) =
     let input = Json_serializers.list_notify_countries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListNotifyCountries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_notify_countries_result_of_yojson
       ~error_deserializer
@@ -3053,14 +3060,14 @@ module ListPoolOriginationIdentities = struct
 
   let request context (request : list_pool_origination_identities_request) =
     let input = Json_serializers.list_pool_origination_identities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListPoolOriginationIdentities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pool_origination_identities_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_pool_origination_identities_request) =
     let input = Json_serializers.list_pool_origination_identities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListPoolOriginationIdentities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_pool_origination_identities_result_of_yojson
       ~error_deserializer
@@ -3099,7 +3106,7 @@ module ListProtectConfigurationRuleSetNumberOverrides = struct
       Json_serializers.list_protect_configuration_rule_set_number_overrides_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListProtectConfigurationRuleSetNumberOverrides" ~service
       ~context ~input
       ~output_deserializer:
@@ -3112,7 +3119,7 @@ module ListProtectConfigurationRuleSetNumberOverrides = struct
       Json_serializers.list_protect_configuration_rule_set_number_overrides_request_to_yojson
         request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListProtectConfigurationRuleSetNumberOverrides" ~service
       ~context ~input
       ~output_deserializer:
@@ -3150,14 +3157,14 @@ module ListRegistrationAssociations = struct
 
   let request context (request : list_registration_associations_request) =
     let input = Json_serializers.list_registration_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListRegistrationAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_registration_associations_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_registration_associations_request) =
     let input = Json_serializers.list_registration_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListRegistrationAssociations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_registration_associations_result_of_yojson
       ~error_deserializer
@@ -3193,14 +3200,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_result_of_yojson
       ~error_deserializer
@@ -3244,15 +3251,15 @@ module PutKeyword = struct
 
   let request context (request : put_keyword_request) =
     let input = Json_serializers.put_keyword_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.PutKeyword" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutKeyword" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_keyword_request) =
     let input = Json_serializers.put_keyword_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.PutKeyword"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutKeyword" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_keyword_result_of_yojson ~error_deserializer
 end
 
 module PutMessageFeedback = struct
@@ -3285,13 +3292,14 @@ module PutMessageFeedback = struct
 
   let request context (request : put_message_feedback_request) =
     let input = Json_serializers.put_message_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.PutMessageFeedback" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_message_feedback_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutMessageFeedback" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_message_feedback_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_message_feedback_request) =
     let input = Json_serializers.put_message_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutMessageFeedback" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_message_feedback_result_of_yojson
       ~error_deserializer
@@ -3327,13 +3335,14 @@ module PutOptedOutNumber = struct
 
   let request context (request : put_opted_out_number_request) =
     let input = Json_serializers.put_opted_out_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.PutOptedOutNumber" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_opted_out_number_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutOptedOutNumber" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_opted_out_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_opted_out_number_request) =
     let input = Json_serializers.put_opted_out_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutOptedOutNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_opted_out_number_result_of_yojson
       ~error_deserializer
@@ -3379,7 +3388,7 @@ module PutProtectConfigurationRuleSetNumberOverride = struct
     let input =
       Json_serializers.put_protect_configuration_rule_set_number_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutProtectConfigurationRuleSetNumberOverride" ~service
       ~context ~input
       ~output_deserializer:
@@ -3391,7 +3400,7 @@ module PutProtectConfigurationRuleSetNumberOverride = struct
     let input =
       Json_serializers.put_protect_configuration_rule_set_number_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutProtectConfigurationRuleSetNumberOverride" ~service
       ~context ~input
       ~output_deserializer:
@@ -3432,14 +3441,14 @@ module PutRegistrationFieldValue = struct
 
   let request context (request : put_registration_field_value_request) =
     let input = Json_serializers.put_registration_field_value_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.PutRegistrationFieldValue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutRegistrationFieldValue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registration_field_value_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_registration_field_value_request) =
     let input = Json_serializers.put_registration_field_value_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutRegistrationFieldValue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_registration_field_value_result_of_yojson
       ~error_deserializer
@@ -3475,13 +3484,14 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.PutResourcePolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_resource_policy_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.PutResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_policy_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_result_of_yojson
       ~error_deserializer
@@ -3520,13 +3530,14 @@ module ReleasePhoneNumber = struct
 
   let request context (request : release_phone_number_request) =
     let input = Json_serializers.release_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.ReleasePhoneNumber" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.release_phone_number_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.ReleasePhoneNumber" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.release_phone_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : release_phone_number_request) =
     let input = Json_serializers.release_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ReleasePhoneNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.release_phone_number_result_of_yojson
       ~error_deserializer
@@ -3565,13 +3576,13 @@ module ReleaseSenderId = struct
 
   let request context (request : release_sender_id_request) =
     let input = Json_serializers.release_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.ReleaseSenderId" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.release_sender_id_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.ReleaseSenderId" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.release_sender_id_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : release_sender_id_request) =
     let input = Json_serializers.release_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.ReleaseSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.release_sender_id_result_of_yojson ~error_deserializer
 end
@@ -3614,13 +3625,14 @@ module RequestPhoneNumber = struct
 
   let request context (request : request_phone_number_request) =
     let input = Json_serializers.request_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.RequestPhoneNumber" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.request_phone_number_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.RequestPhoneNumber" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.request_phone_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : request_phone_number_request) =
     let input = Json_serializers.request_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.RequestPhoneNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.request_phone_number_result_of_yojson
       ~error_deserializer
@@ -3660,13 +3672,13 @@ module RequestSenderId = struct
 
   let request context (request : request_sender_id_request) =
     let input = Json_serializers.request_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.RequestSenderId" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.request_sender_id_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.RequestSenderId" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.request_sender_id_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : request_sender_id_request) =
     let input = Json_serializers.request_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.RequestSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.request_sender_id_result_of_yojson ~error_deserializer
 end
@@ -3711,7 +3723,7 @@ module SendDestinationNumberVerificationCode = struct
     let input =
       Json_serializers.send_destination_number_verification_code_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendDestinationNumberVerificationCode" ~service ~context
       ~input
       ~output_deserializer:
@@ -3722,7 +3734,7 @@ module SendDestinationNumberVerificationCode = struct
     let input =
       Json_serializers.send_destination_number_verification_code_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendDestinationNumberVerificationCode" ~service ~context
       ~input
       ~output_deserializer:
@@ -3768,13 +3780,14 @@ module SendMediaMessage = struct
 
   let request context (request : send_media_message_request) =
     let input = Json_serializers.send_media_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendMediaMessage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.send_media_message_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendMediaMessage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.send_media_message_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_media_message_request) =
     let input = Json_serializers.send_media_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendMediaMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_media_message_result_of_yojson
       ~error_deserializer
@@ -3818,14 +3831,14 @@ module SendNotifyTextMessage = struct
 
   let request context (request : send_notify_text_message_request) =
     let input = Json_serializers.send_notify_text_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendNotifyTextMessage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendNotifyTextMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_notify_text_message_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_notify_text_message_request) =
     let input = Json_serializers.send_notify_text_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendNotifyTextMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_notify_text_message_result_of_yojson
       ~error_deserializer
@@ -3869,14 +3882,14 @@ module SendNotifyVoiceMessage = struct
 
   let request context (request : send_notify_voice_message_request) =
     let input = Json_serializers.send_notify_voice_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendNotifyVoiceMessage"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendNotifyVoiceMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_notify_voice_message_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_notify_voice_message_request) =
     let input = Json_serializers.send_notify_voice_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendNotifyVoiceMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_notify_voice_message_result_of_yojson
       ~error_deserializer
@@ -3920,13 +3933,13 @@ module SendRcsMessage = struct
 
   let request context (request : send_rcs_message_request) =
     let input = Json_serializers.send_rcs_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendRcsMessage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.send_rcs_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendRcsMessage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.send_rcs_message_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : send_rcs_message_request) =
     let input = Json_serializers.send_rcs_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendRcsMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_rcs_message_result_of_yojson ~error_deserializer
 end
@@ -3969,13 +3982,13 @@ module SendTextMessage = struct
 
   let request context (request : send_text_message_request) =
     let input = Json_serializers.send_text_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendTextMessage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.send_text_message_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendTextMessage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.send_text_message_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : send_text_message_request) =
     let input = Json_serializers.send_text_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendTextMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_text_message_result_of_yojson ~error_deserializer
 end
@@ -4018,13 +4031,14 @@ module SendVoiceMessage = struct
 
   let request context (request : send_voice_message_request) =
     let input = Json_serializers.send_voice_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SendVoiceMessage" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.send_voice_message_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SendVoiceMessage" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.send_voice_message_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : send_voice_message_request) =
     let input = Json_serializers.send_voice_message_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SendVoiceMessage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.send_voice_message_result_of_yojson
       ~error_deserializer
@@ -4062,7 +4076,7 @@ module SetAccountDefaultProtectConfiguration = struct
     let input =
       Json_serializers.set_account_default_protect_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetAccountDefaultProtectConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -4073,7 +4087,7 @@ module SetAccountDefaultProtectConfiguration = struct
     let input =
       Json_serializers.set_account_default_protect_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetAccountDefaultProtectConfiguration" ~service ~context
       ~input
       ~output_deserializer:
@@ -4111,14 +4125,14 @@ module SetDefaultMessageFeedbackEnabled = struct
 
   let request context (request : set_default_message_feedback_enabled_request) =
     let input = Json_serializers.set_default_message_feedback_enabled_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageFeedbackEnabled" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_default_message_feedback_enabled_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_default_message_feedback_enabled_request) =
     let input = Json_serializers.set_default_message_feedback_enabled_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageFeedbackEnabled" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_default_message_feedback_enabled_result_of_yojson
       ~error_deserializer
@@ -4154,14 +4168,14 @@ module SetDefaultMessageType = struct
 
   let request context (request : set_default_message_type_request) =
     let input = Json_serializers.set_default_message_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_default_message_type_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_default_message_type_request) =
     let input = Json_serializers.set_default_message_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetDefaultMessageType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_default_message_type_result_of_yojson
       ~error_deserializer
@@ -4197,13 +4211,14 @@ module SetDefaultSenderId = struct
 
   let request context (request : set_default_sender_id_request) =
     let input = Json_serializers.set_default_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SetDefaultSenderId" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.set_default_sender_id_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SetDefaultSenderId" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.set_default_sender_id_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_default_sender_id_request) =
     let input = Json_serializers.set_default_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetDefaultSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_default_sender_id_result_of_yojson
       ~error_deserializer
@@ -4235,7 +4250,7 @@ module SetMediaMessageSpendLimitOverride = struct
 
   let request context (request : set_media_message_spend_limit_override_request) =
     let input = Json_serializers.set_media_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetMediaMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_media_message_spend_limit_override_result_of_yojson
@@ -4243,7 +4258,7 @@ module SetMediaMessageSpendLimitOverride = struct
 
   let request_with_metadata context (request : set_media_message_spend_limit_override_request) =
     let input = Json_serializers.set_media_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetMediaMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_media_message_spend_limit_override_result_of_yojson
@@ -4278,7 +4293,7 @@ module SetNotifyMessageSpendLimitOverride = struct
     let input =
       Json_serializers.set_notify_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetNotifyMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_notify_message_spend_limit_override_result_of_yojson
@@ -4288,7 +4303,7 @@ module SetNotifyMessageSpendLimitOverride = struct
     let input =
       Json_serializers.set_notify_message_spend_limit_override_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetNotifyMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_notify_message_spend_limit_override_result_of_yojson
@@ -4321,14 +4336,14 @@ module SetRcsMessageSpendLimitOverride = struct
 
   let request context (request : set_rcs_message_spend_limit_override_request) =
     let input = Json_serializers.set_rcs_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetRcsMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_rcs_message_spend_limit_override_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_rcs_message_spend_limit_override_request) =
     let input = Json_serializers.set_rcs_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetRcsMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_rcs_message_spend_limit_override_result_of_yojson
       ~error_deserializer
@@ -4360,14 +4375,14 @@ module SetTextMessageSpendLimitOverride = struct
 
   let request context (request : set_text_message_spend_limit_override_request) =
     let input = Json_serializers.set_text_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetTextMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_text_message_spend_limit_override_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_text_message_spend_limit_override_request) =
     let input = Json_serializers.set_text_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetTextMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_text_message_spend_limit_override_result_of_yojson
       ~error_deserializer
@@ -4399,7 +4414,7 @@ module SetVoiceMessageSpendLimitOverride = struct
 
   let request context (request : set_voice_message_spend_limit_override_request) =
     let input = Json_serializers.set_voice_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetVoiceMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_voice_message_spend_limit_override_result_of_yojson
@@ -4407,7 +4422,7 @@ module SetVoiceMessageSpendLimitOverride = struct
 
   let request_with_metadata context (request : set_voice_message_spend_limit_override_request) =
     let input = Json_serializers.set_voice_message_spend_limit_override_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SetVoiceMessageSpendLimitOverride" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.set_voice_message_spend_limit_override_result_of_yojson
@@ -4447,14 +4462,14 @@ module SubmitRegistrationVersion = struct
 
   let request context (request : submit_registration_version_request) =
     let input = Json_serializers.submit_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.SubmitRegistrationVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.SubmitRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.submit_registration_version_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : submit_registration_version_request) =
     let input = Json_serializers.submit_registration_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.SubmitRegistrationVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.submit_registration_version_result_of_yojson
       ~error_deserializer
@@ -4495,15 +4510,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.TagResource"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_result_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -4536,14 +4551,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_result_of_yojson ~error_deserializer
 end
 
@@ -4580,14 +4595,14 @@ module UpdateEventDestination = struct
 
   let request context (request : update_event_destination_request) =
     let input = Json_serializers.update_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdateEventDestination"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdateEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_event_destination_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_event_destination_request) =
     let input = Json_serializers.update_event_destination_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateEventDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_event_destination_result_of_yojson
       ~error_deserializer
@@ -4626,14 +4641,14 @@ module UpdateNotifyConfiguration = struct
 
   let request context (request : update_notify_configuration_request) =
     let input = Json_serializers.update_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdateNotifyConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdateNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_notify_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_notify_configuration_request) =
     let input = Json_serializers.update_notify_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateNotifyConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_notify_configuration_result_of_yojson
       ~error_deserializer
@@ -4672,13 +4687,14 @@ module UpdatePhoneNumber = struct
 
   let request context (request : update_phone_number_request) =
     let input = Json_serializers.update_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdatePhoneNumber" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_phone_number_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdatePhoneNumber" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_phone_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_phone_number_request) =
     let input = Json_serializers.update_phone_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdatePhoneNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_phone_number_result_of_yojson
       ~error_deserializer
@@ -4717,15 +4733,15 @@ module UpdatePool = struct
 
   let request context (request : update_pool_request) =
     let input = Json_serializers.update_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdatePool" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdatePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_pool_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_pool_request) =
     let input = Json_serializers.update_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"PinpointSMSVoiceV2.UpdatePool"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.update_pool_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdatePool" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_pool_result_of_yojson ~error_deserializer
 end
 
 module UpdateProtectConfiguration = struct
@@ -4758,14 +4774,14 @@ module UpdateProtectConfiguration = struct
 
   let request context (request : update_protect_configuration_request) =
     let input = Json_serializers.update_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_protect_configuration_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_protect_configuration_request) =
     let input = Json_serializers.update_protect_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_protect_configuration_result_of_yojson
       ~error_deserializer
@@ -4803,7 +4819,7 @@ module UpdateProtectConfigurationCountryRuleSet = struct
     let input =
       Json_serializers.update_protect_configuration_country_rule_set_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfigurationCountryRuleSet" ~service ~context
       ~input
       ~output_deserializer:
@@ -4815,7 +4831,7 @@ module UpdateProtectConfigurationCountryRuleSet = struct
     let input =
       Json_serializers.update_protect_configuration_country_rule_set_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateProtectConfigurationCountryRuleSet" ~service ~context
       ~input
       ~output_deserializer:
@@ -4856,13 +4872,13 @@ module UpdateRcsAgent = struct
 
   let request context (request : update_rcs_agent_request) =
     let input = Json_serializers.update_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdateRcsAgent" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_rcs_agent_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdateRcsAgent" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_rcs_agent_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_rcs_agent_request) =
     let input = Json_serializers.update_rcs_agent_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateRcsAgent" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_rcs_agent_result_of_yojson ~error_deserializer
 end
@@ -4897,13 +4913,13 @@ module UpdateSenderId = struct
 
   let request context (request : update_sender_id_request) =
     let input = Json_serializers.update_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.UpdateSenderId" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_sender_id_result_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.UpdateSenderId" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_sender_id_result_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_sender_id_request) =
     let input = Json_serializers.update_sender_id_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.UpdateSenderId" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_sender_id_result_of_yojson ~error_deserializer
 end
@@ -4941,14 +4957,14 @@ module VerifyDestinationNumber = struct
 
   let request context (request : verify_destination_number_request) =
     let input = Json_serializers.verify_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PinpointSMSVoiceV2.VerifyDestinationNumber"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PinpointSMSVoiceV2.VerifyDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_destination_number_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : verify_destination_number_request) =
     let input = Json_serializers.verify_destination_number_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PinpointSMSVoiceV2.VerifyDestinationNumber" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_destination_number_result_of_yojson
       ~error_deserializer

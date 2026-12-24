@@ -21699,7 +21699,7 @@ end
   \             \n\
   \              "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkteam : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error | `ResourceLimitExceeded of resource_limit_exceeded ] ->
@@ -21721,6 +21721,10 @@ module UpdateWorkteam : sig
     result
 end
 [@@ocaml.doc "Updates an existing work team with new member definitions or description.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

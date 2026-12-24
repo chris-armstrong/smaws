@@ -5967,7 +5967,7 @@ end
    tags are specified, however, then their values will be updated. When a resource is deleted, the \
    tags associated with that resource are deleted as well.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -5995,6 +5995,10 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc "Deletes specified tags from a resource.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

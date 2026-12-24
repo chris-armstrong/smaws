@@ -28,14 +28,14 @@ module CreateDeliveryStream = struct
 
   let request context (request : create_delivery_stream_input) =
     let input = Json_serializers.create_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.CreateDeliveryStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.CreateDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_delivery_stream_input) =
     let input = Json_serializers.create_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.CreateDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -61,14 +61,14 @@ module DeleteDeliveryStream = struct
 
   let request context (request : delete_delivery_stream_input) =
     let input = Json_serializers.delete_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.DeleteDeliveryStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.DeleteDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_delivery_stream_input) =
     let input = Json_serializers.delete_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.DeleteDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -91,14 +91,14 @@ module DescribeDeliveryStream = struct
 
   let request context (request : describe_delivery_stream_input) =
     let input = Json_serializers.describe_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.DescribeDeliveryStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.DescribeDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_delivery_stream_input) =
     let input = Json_serializers.describe_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.DescribeDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -114,13 +114,14 @@ module ListDeliveryStreams = struct
 
   let request context (request : list_delivery_streams_input) =
     let input = Json_serializers.list_delivery_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.ListDeliveryStreams" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_delivery_streams_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.ListDeliveryStreams" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_delivery_streams_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_delivery_streams_input) =
     let input = Json_serializers.list_delivery_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.ListDeliveryStreams" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_delivery_streams_output_of_yojson
       ~error_deserializer
@@ -150,14 +151,14 @@ module ListTagsForDeliveryStream = struct
 
   let request context (request : list_tags_for_delivery_stream_input) =
     let input = Json_serializers.list_tags_for_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.ListTagsForDeliveryStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.ListTagsForDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_delivery_stream_input) =
     let input = Json_serializers.list_tags_for_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.ListTagsForDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -195,14 +196,15 @@ module PutRecord = struct
 
   let request context (request : put_record_input) =
     let input = Json_serializers.put_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.PutRecord" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_record_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.PutRecord" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_record_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_record_input) =
     let input = Json_serializers.put_record_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Firehose_20150804.PutRecord"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.put_record_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.PutRecord" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_record_output_of_yojson ~error_deserializer
 end
 
 module PutRecordBatch = struct
@@ -237,14 +239,14 @@ module PutRecordBatch = struct
 
   let request context (request : put_record_batch_input) =
     let input = Json_serializers.put_record_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.PutRecordBatch" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_record_batch_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.PutRecordBatch" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_record_batch_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_record_batch_input) =
     let input = Json_serializers.put_record_batch_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Firehose_20150804.PutRecordBatch"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.PutRecordBatch" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_record_batch_output_of_yojson ~error_deserializer
 end
 
@@ -279,14 +281,14 @@ module StartDeliveryStreamEncryption = struct
 
   let request context (request : start_delivery_stream_encryption_input) =
     let input = Json_serializers.start_delivery_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.StartDeliveryStreamEncryption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_delivery_stream_encryption_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_delivery_stream_encryption_input) =
     let input = Json_serializers.start_delivery_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.StartDeliveryStreamEncryption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_delivery_stream_encryption_output_of_yojson
       ~error_deserializer
@@ -319,14 +321,14 @@ module StopDeliveryStreamEncryption = struct
 
   let request context (request : stop_delivery_stream_encryption_input) =
     let input = Json_serializers.stop_delivery_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.StopDeliveryStreamEncryption"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.StopDeliveryStreamEncryption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_delivery_stream_encryption_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_delivery_stream_encryption_input) =
     let input = Json_serializers.stop_delivery_stream_encryption_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.StopDeliveryStreamEncryption" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_delivery_stream_encryption_output_of_yojson
       ~error_deserializer
@@ -359,13 +361,14 @@ module TagDeliveryStream = struct
 
   let request context (request : tag_delivery_stream_input) =
     let input = Json_serializers.tag_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.TagDeliveryStream" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_delivery_stream_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.TagDeliveryStream" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : tag_delivery_stream_input) =
     let input = Json_serializers.tag_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.TagDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -398,13 +401,14 @@ module UntagDeliveryStream = struct
 
   let request context (request : untag_delivery_stream_input) =
     let input = Json_serializers.untag_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.UntagDeliveryStream" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_delivery_stream_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.UntagDeliveryStream" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_delivery_stream_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : untag_delivery_stream_input) =
     let input = Json_serializers.untag_delivery_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.UntagDeliveryStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_delivery_stream_output_of_yojson
       ~error_deserializer
@@ -438,13 +442,14 @@ module UpdateDestination = struct
 
   let request context (request : update_destination_input) =
     let input = Json_serializers.update_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Firehose_20150804.UpdateDestination" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_destination_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Firehose_20150804.UpdateDestination" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_destination_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_destination_input) =
     let input = Json_serializers.update_destination_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Firehose_20150804.UpdateDestination" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_destination_output_of_yojson
       ~error_deserializer

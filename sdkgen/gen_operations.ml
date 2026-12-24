@@ -35,7 +35,7 @@ let generate ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~str
     try
       let structure =
         Codegen.AwsProtocolJson.Operations.generate ~name ~operation_shapes ~alias_context
-          ~namespace_resolver ()
+          ~namespace_resolver ~shape_resolver ()
       in
       Ppxlib.Pprintast.structure oc (opens @ structure)
     with _ as a ->

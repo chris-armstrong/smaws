@@ -1563,7 +1563,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Removes specified tags from a specified Amazon Connect Voice ID resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWatchlist : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1604,6 +1604,10 @@ module UpdateWatchlist : sig
 end
 [@@ocaml.doc
   "Updates the specified watchlist. Every domain has a default watchlist which cannot be updated. \n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

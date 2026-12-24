@@ -1970,7 +1970,7 @@ end
   \  \n\
   \   "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePurchaseOrders : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2012,6 +2012,10 @@ end
 [@@ocaml.doc
   "Allows acceptors to associate purchase orders with agreement charges after an agreement is \
    created.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

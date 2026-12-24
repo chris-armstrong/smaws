@@ -31,15 +31,15 @@ module BatchGetInvoiceProfile = struct
 
   let request context (request : batch_get_invoice_profile_request) =
     let input = Json_serializers.batch_get_invoice_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.BatchGetInvoiceProfile" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.BatchGetInvoiceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_invoice_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_invoice_profile_request) =
     let input = Json_serializers.batch_get_invoice_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.BatchGetInvoiceProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.BatchGetInvoiceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_invoice_profile_response_of_yojson
       ~error_deserializer
 end
@@ -70,14 +70,15 @@ module CreateInvoiceUnit = struct
 
   let request context (request : create_invoice_unit_request) =
     let input = Json_serializers.create_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.CreateInvoiceUnit" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_invoice_unit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.CreateInvoiceUnit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_invoice_unit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_invoice_unit_request) =
     let input = Json_serializers.create_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.CreateInvoiceUnit"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.CreateInvoiceUnit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_invoice_unit_response_of_yojson
       ~error_deserializer
 end
@@ -115,15 +116,15 @@ module CreateProcurementPortalPreference = struct
 
   let request context (request : create_procurement_portal_preference_request) =
     let input = Json_serializers.create_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.CreateProcurementPortalPreference"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.CreateProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_procurement_portal_preference_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_procurement_portal_preference_request) =
     let input = Json_serializers.create_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.CreateProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_procurement_portal_preference_response_of_yojson
@@ -160,14 +161,15 @@ module DeleteInvoiceUnit = struct
 
   let request context (request : delete_invoice_unit_request) =
     let input = Json_serializers.delete_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.DeleteInvoiceUnit" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_invoice_unit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.DeleteInvoiceUnit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_invoice_unit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_invoice_unit_request) =
     let input = Json_serializers.delete_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.DeleteInvoiceUnit"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.DeleteInvoiceUnit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_invoice_unit_response_of_yojson
       ~error_deserializer
 end
@@ -206,15 +208,15 @@ module DeleteProcurementPortalPreference = struct
 
   let request context (request : delete_procurement_portal_preference_request) =
     let input = Json_serializers.delete_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.DeleteProcurementPortalPreference"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.DeleteProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_procurement_portal_preference_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_procurement_portal_preference_request) =
     let input = Json_serializers.delete_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.DeleteProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_procurement_portal_preference_response_of_yojson
@@ -251,15 +253,15 @@ module GetInvoicePDF = struct
 
   let request context (request : get_invoice_pdf_request) =
     let input = Json_serializers.get_invoice_pdf_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.GetInvoicePDF" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_invoice_pdf_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Invoicing.GetInvoicePDF"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_invoice_pdf_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_invoice_pdf_request) =
     let input = Json_serializers.get_invoice_pdf_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.GetInvoicePDF" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_invoice_pdf_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.GetInvoicePDF" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_invoice_pdf_response_of_yojson ~error_deserializer
 end
 
 module GetInvoiceUnit = struct
@@ -292,14 +294,15 @@ module GetInvoiceUnit = struct
 
   let request context (request : get_invoice_unit_request) =
     let input = Json_serializers.get_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.GetInvoiceUnit" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_invoice_unit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Invoicing.GetInvoiceUnit"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_invoice_unit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_invoice_unit_request) =
     let input = Json_serializers.get_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.GetInvoiceUnit"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.GetInvoiceUnit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_invoice_unit_response_of_yojson
       ~error_deserializer
 end
@@ -341,14 +344,14 @@ module GetProcurementPortalPreference = struct
 
   let request context (request : get_procurement_portal_preference_request) =
     let input = Json_serializers.get_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.GetProcurementPortalPreference"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.GetProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_procurement_portal_preference_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_procurement_portal_preference_request) =
     let input = Json_serializers.get_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.GetProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_procurement_portal_preference_response_of_yojson
       ~error_deserializer
@@ -384,15 +387,15 @@ module ListInvoiceSummaries = struct
 
   let request context (request : list_invoice_summaries_request) =
     let input = Json_serializers.list_invoice_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.ListInvoiceSummaries" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListInvoiceSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_invoice_summaries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_invoice_summaries_request) =
     let input = Json_serializers.list_invoice_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.ListInvoiceSummaries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListInvoiceSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_invoice_summaries_response_of_yojson
       ~error_deserializer
 end
@@ -423,14 +426,15 @@ module ListInvoiceUnits = struct
 
   let request context (request : list_invoice_units_request) =
     let input = Json_serializers.list_invoice_units_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.ListInvoiceUnits" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_invoice_units_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Invoicing.ListInvoiceUnits"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_invoice_units_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_invoice_units_request) =
     let input = Json_serializers.list_invoice_units_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.ListInvoiceUnits"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListInvoiceUnits" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_invoice_units_response_of_yojson
       ~error_deserializer
 end
@@ -468,14 +472,14 @@ module ListProcurementPortalPreferences = struct
 
   let request context (request : list_procurement_portal_preferences_request) =
     let input = Json_serializers.list_procurement_portal_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.ListProcurementPortalPreferences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListProcurementPortalPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_procurement_portal_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_procurement_portal_preferences_request) =
     let input = Json_serializers.list_procurement_portal_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.ListProcurementPortalPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_procurement_portal_preferences_response_of_yojson
       ~error_deserializer
@@ -511,15 +515,15 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.ListTagsForResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 end
@@ -561,14 +565,14 @@ module PutProcurementPortalPreference = struct
 
   let request context (request : put_procurement_portal_preference_request) =
     let input = Json_serializers.put_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.PutProcurementPortalPreference"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.PutProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_procurement_portal_preference_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_procurement_portal_preference_request) =
     let input = Json_serializers.put_procurement_portal_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.PutProcurementPortalPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_procurement_portal_preference_response_of_yojson
       ~error_deserializer
@@ -608,14 +612,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.TagResource" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Invoicing.TagResource"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -648,15 +653,15 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.UntagResource" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"Invoicing.UntagResource"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
 module UpdateInvoiceUnit = struct
@@ -689,14 +694,15 @@ module UpdateInvoiceUnit = struct
 
   let request context (request : update_invoice_unit_request) =
     let input = Json_serializers.update_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"Invoicing.UpdateInvoiceUnit" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_invoice_unit_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"Invoicing.UpdateInvoiceUnit" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_invoice_unit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_invoice_unit_request) =
     let input = Json_serializers.update_invoice_unit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"Invoicing.UpdateInvoiceUnit"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"Invoicing.UpdateInvoiceUnit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_invoice_unit_response_of_yojson
       ~error_deserializer
 end
@@ -740,7 +746,7 @@ module UpdateProcurementPortalPreferenceStatus = struct
     let input =
       Json_serializers.update_procurement_portal_preference_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"Invoicing.UpdateProcurementPortalPreferenceStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_procurement_portal_preference_status_response_of_yojson
@@ -751,7 +757,7 @@ module UpdateProcurementPortalPreferenceStatus = struct
     let input =
       Json_serializers.update_procurement_portal_preference_status_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"Invoicing.UpdateProcurementPortalPreferenceStatus" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_procurement_portal_preference_status_response_of_yojson
