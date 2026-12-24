@@ -1105,7 +1105,7 @@ end
    Credentials for Users in Untrusted Environments} in the {i IAM User Guide}. \n\
   \       "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module GetWebIdentityToken : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1143,6 +1143,10 @@ end
    The returned JWT can be used to authenticate with external services that support OIDC \
    discovery. The token is signed by Amazon Web Services STS and can be publicly verified using \
    the verification keys published at the issuer's JWKS endpoint.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

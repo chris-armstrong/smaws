@@ -44,14 +44,14 @@ module DeleteRecommendationPreferences = struct
 
   let request context (request : delete_recommendation_preferences_request) =
     let input = Json_serializers.delete_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.DeleteRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_recommendation_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_recommendation_preferences_request) =
     let input = Json_serializers.delete_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.DeleteRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_recommendation_preferences_response_of_yojson
       ~error_deserializer
@@ -100,7 +100,7 @@ module DescribeRecommendationExportJobs = struct
 
   let request context (request : describe_recommendation_export_jobs_request) =
     let input = Json_serializers.describe_recommendation_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.DescribeRecommendationExportJobs" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_recommendation_export_jobs_response_of_yojson
@@ -108,7 +108,7 @@ module DescribeRecommendationExportJobs = struct
 
   let request_with_metadata context (request : describe_recommendation_export_jobs_request) =
     let input = Json_serializers.describe_recommendation_export_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.DescribeRecommendationExportJobs" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_recommendation_export_jobs_response_of_yojson
@@ -159,7 +159,7 @@ module ExportAutoScalingGroupRecommendations = struct
     let input =
       Json_serializers.export_auto_scaling_group_recommendations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportAutoScalingGroupRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -170,7 +170,7 @@ module ExportAutoScalingGroupRecommendations = struct
     let input =
       Json_serializers.export_auto_scaling_group_recommendations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportAutoScalingGroupRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -220,14 +220,14 @@ module ExportEBSVolumeRecommendations = struct
 
   let request context (request : export_ebs_volume_recommendations_request) =
     let input = Json_serializers.export_ebs_volume_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportEBSVolumeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_ebs_volume_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : export_ebs_volume_recommendations_request) =
     let input = Json_serializers.export_ebs_volume_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportEBSVolumeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_ebs_volume_recommendations_response_of_yojson
       ~error_deserializer
@@ -275,7 +275,7 @@ module ExportEC2InstanceRecommendations = struct
 
   let request context (request : export_ec2_instance_recommendations_request) =
     let input = Json_serializers.export_ec2_instance_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportEC2InstanceRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.export_ec2_instance_recommendations_response_of_yojson
@@ -283,7 +283,7 @@ module ExportEC2InstanceRecommendations = struct
 
   let request_with_metadata context (request : export_ec2_instance_recommendations_request) =
     let input = Json_serializers.export_ec2_instance_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportEC2InstanceRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.export_ec2_instance_recommendations_response_of_yojson
@@ -332,14 +332,14 @@ module ExportECSServiceRecommendations = struct
 
   let request context (request : export_ecs_service_recommendations_request) =
     let input = Json_serializers.export_ecs_service_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportECSServiceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_ecs_service_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : export_ecs_service_recommendations_request) =
     let input = Json_serializers.export_ecs_service_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportECSServiceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_ecs_service_recommendations_response_of_yojson
       ~error_deserializer
@@ -387,14 +387,14 @@ module ExportIdleRecommendations = struct
 
   let request context (request : export_idle_recommendations_request) =
     let input = Json_serializers.export_idle_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportIdleRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_idle_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : export_idle_recommendations_request) =
     let input = Json_serializers.export_idle_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportIdleRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_idle_recommendations_response_of_yojson
       ~error_deserializer
@@ -442,7 +442,7 @@ module ExportLambdaFunctionRecommendations = struct
 
   let request context (request : export_lambda_function_recommendations_request) =
     let input = Json_serializers.export_lambda_function_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportLambdaFunctionRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -451,7 +451,7 @@ module ExportLambdaFunctionRecommendations = struct
 
   let request_with_metadata context (request : export_lambda_function_recommendations_request) =
     let input = Json_serializers.export_lambda_function_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportLambdaFunctionRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -501,14 +501,14 @@ module ExportLicenseRecommendations = struct
 
   let request context (request : export_license_recommendations_request) =
     let input = Json_serializers.export_license_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportLicenseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_license_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : export_license_recommendations_request) =
     let input = Json_serializers.export_license_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportLicenseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_license_recommendations_response_of_yojson
       ~error_deserializer
@@ -556,7 +556,7 @@ module ExportRDSDatabaseRecommendations = struct
 
   let request context (request : export_rds_database_recommendations_request) =
     let input = Json_serializers.export_rds_database_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportRDSDatabaseRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.export_rds_database_recommendations_response_of_yojson
@@ -564,7 +564,7 @@ module ExportRDSDatabaseRecommendations = struct
 
   let request_with_metadata context (request : export_rds_database_recommendations_request) =
     let input = Json_serializers.export_rds_database_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.ExportRDSDatabaseRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.export_rds_database_recommendations_response_of_yojson
@@ -614,7 +614,7 @@ module GetAutoScalingGroupRecommendations = struct
 
   let request context (request : get_auto_scaling_group_recommendations_request) =
     let input = Json_serializers.get_auto_scaling_group_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetAutoScalingGroupRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -623,7 +623,7 @@ module GetAutoScalingGroupRecommendations = struct
 
   let request_with_metadata context (request : get_auto_scaling_group_recommendations_request) =
     let input = Json_serializers.get_auto_scaling_group_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetAutoScalingGroupRecommendations" ~service ~context
       ~input
       ~output_deserializer:
@@ -674,14 +674,14 @@ module GetEBSVolumeRecommendations = struct
 
   let request context (request : get_ebs_volume_recommendations_request) =
     let input = Json_serializers.get_ebs_volume_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEBSVolumeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ebs_volume_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ebs_volume_recommendations_request) =
     let input = Json_serializers.get_ebs_volume_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEBSVolumeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ebs_volume_recommendations_response_of_yojson
       ~error_deserializer
@@ -730,14 +730,14 @@ module GetEC2InstanceRecommendations = struct
 
   let request context (request : get_ec2_instance_recommendations_request) =
     let input = Json_serializers.get_ec2_instance_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEC2InstanceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ec2_instance_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ec2_instance_recommendations_request) =
     let input = Json_serializers.get_ec2_instance_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEC2InstanceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ec2_instance_recommendations_response_of_yojson
       ~error_deserializer
@@ -788,7 +788,7 @@ module GetEC2RecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_ec2_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEC2RecommendationProjectedMetrics" ~service ~context
       ~input
       ~output_deserializer:
@@ -799,7 +799,7 @@ module GetEC2RecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_ec2_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEC2RecommendationProjectedMetrics" ~service ~context
       ~input
       ~output_deserializer:
@@ -852,7 +852,7 @@ module GetECSServiceRecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_ecs_service_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetECSServiceRecommendationProjectedMetrics" ~service
       ~context ~input
       ~output_deserializer:
@@ -864,7 +864,7 @@ module GetECSServiceRecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_ecs_service_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetECSServiceRecommendationProjectedMetrics" ~service
       ~context ~input
       ~output_deserializer:
@@ -915,14 +915,14 @@ module GetECSServiceRecommendations = struct
 
   let request context (request : get_ecs_service_recommendations_request) =
     let input = Json_serializers.get_ecs_service_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetECSServiceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ecs_service_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ecs_service_recommendations_request) =
     let input = Json_serializers.get_ecs_service_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetECSServiceRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ecs_service_recommendations_response_of_yojson
       ~error_deserializer
@@ -973,7 +973,7 @@ module GetEffectiveRecommendationPreferences = struct
     let input =
       Json_serializers.get_effective_recommendation_preferences_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEffectiveRecommendationPreferences" ~service ~context
       ~input
       ~output_deserializer:
@@ -984,7 +984,7 @@ module GetEffectiveRecommendationPreferences = struct
     let input =
       Json_serializers.get_effective_recommendation_preferences_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEffectiveRecommendationPreferences" ~service ~context
       ~input
       ~output_deserializer:
@@ -1028,14 +1028,14 @@ module GetEnrollmentStatus = struct
 
   let request context (request : get_enrollment_status_request) =
     let input = Json_serializers.get_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComputeOptimizerService.GetEnrollmentStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComputeOptimizerService.GetEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_enrollment_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_enrollment_status_request) =
     let input = Json_serializers.get_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_enrollment_status_response_of_yojson
       ~error_deserializer
@@ -1079,7 +1079,7 @@ module GetEnrollmentStatusesForOrganization = struct
     let input =
       Json_serializers.get_enrollment_statuses_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEnrollmentStatusesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -1090,7 +1090,7 @@ module GetEnrollmentStatusesForOrganization = struct
     let input =
       Json_serializers.get_enrollment_statuses_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetEnrollmentStatusesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -1141,14 +1141,14 @@ module GetIdleRecommendations = struct
 
   let request context (request : get_idle_recommendations_request) =
     let input = Json_serializers.get_idle_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComputeOptimizerService.GetIdleRecommendations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComputeOptimizerService.GetIdleRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_idle_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_idle_recommendations_request) =
     let input = Json_serializers.get_idle_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetIdleRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_idle_recommendations_response_of_yojson
       ~error_deserializer
@@ -1196,7 +1196,7 @@ module GetLambdaFunctionRecommendations = struct
 
   let request context (request : get_lambda_function_recommendations_request) =
     let input = Json_serializers.get_lambda_function_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetLambdaFunctionRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_lambda_function_recommendations_response_of_yojson
@@ -1204,7 +1204,7 @@ module GetLambdaFunctionRecommendations = struct
 
   let request_with_metadata context (request : get_lambda_function_recommendations_request) =
     let input = Json_serializers.get_lambda_function_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetLambdaFunctionRecommendations" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_lambda_function_recommendations_response_of_yojson
@@ -1254,14 +1254,14 @@ module GetLicenseRecommendations = struct
 
   let request context (request : get_license_recommendations_request) =
     let input = Json_serializers.get_license_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetLicenseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_license_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_license_recommendations_request) =
     let input = Json_serializers.get_license_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetLicenseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_license_recommendations_response_of_yojson
       ~error_deserializer
@@ -1312,7 +1312,7 @@ module GetRDSDatabaseRecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_rds_database_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRDSDatabaseRecommendationProjectedMetrics" ~service
       ~context ~input
       ~output_deserializer:
@@ -1324,7 +1324,7 @@ module GetRDSDatabaseRecommendationProjectedMetrics = struct
     let input =
       Json_serializers.get_rds_database_recommendation_projected_metrics_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRDSDatabaseRecommendationProjectedMetrics" ~service
       ~context ~input
       ~output_deserializer:
@@ -1375,14 +1375,14 @@ module GetRDSDatabaseRecommendations = struct
 
   let request context (request : get_rds_database_recommendations_request) =
     let input = Json_serializers.get_rds_database_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRDSDatabaseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_rds_database_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_rds_database_recommendations_request) =
     let input = Json_serializers.get_rds_database_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRDSDatabaseRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_rds_database_recommendations_response_of_yojson
       ~error_deserializer
@@ -1431,14 +1431,14 @@ module GetRecommendationPreferences = struct
 
   let request context (request : get_recommendation_preferences_request) =
     let input = Json_serializers.get_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_recommendation_preferences_request) =
     let input = Json_serializers.get_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_preferences_response_of_yojson
       ~error_deserializer
@@ -1483,14 +1483,14 @@ module GetRecommendationSummaries = struct
 
   let request context (request : get_recommendation_summaries_request) =
     let input = Json_serializers.get_recommendation_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRecommendationSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_summaries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_recommendation_summaries_request) =
     let input = Json_serializers.get_recommendation_summaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.GetRecommendationSummaries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_recommendation_summaries_response_of_yojson
       ~error_deserializer
@@ -1539,14 +1539,14 @@ module PutRecommendationPreferences = struct
 
   let request context (request : put_recommendation_preferences_request) =
     let input = Json_serializers.put_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.PutRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_recommendation_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_recommendation_preferences_request) =
     let input = Json_serializers.put_recommendation_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.PutRecommendationPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_recommendation_preferences_response_of_yojson
       ~error_deserializer
@@ -1588,14 +1588,14 @@ module UpdateEnrollmentStatus = struct
 
   let request context (request : update_enrollment_status_request) =
     let input = Json_serializers.update_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"ComputeOptimizerService.UpdateEnrollmentStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"ComputeOptimizerService.UpdateEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_enrollment_status_request) =
     let input = Json_serializers.update_enrollment_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"ComputeOptimizerService.UpdateEnrollmentStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_enrollment_status_response_of_yojson
       ~error_deserializer

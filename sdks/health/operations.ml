@@ -19,7 +19,7 @@ module DescribeAffectedAccountsForOrganization = struct
     let input =
       Json_serializers.describe_affected_accounts_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeAffectedAccountsForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -31,7 +31,7 @@ module DescribeAffectedAccountsForOrganization = struct
     let input =
       Json_serializers.describe_affected_accounts_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeAffectedAccountsForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -58,14 +58,14 @@ module DescribeAffectedEntities = struct
 
   let request context (request : describe_affected_entities_request) =
     let input = Json_serializers.describe_affected_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeAffectedEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeAffectedEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_affected_entities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_affected_entities_request) =
     let input = Json_serializers.describe_affected_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeAffectedEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_affected_entities_response_of_yojson
       ~error_deserializer
@@ -92,7 +92,7 @@ module DescribeAffectedEntitiesForOrganization = struct
     let input =
       Json_serializers.describe_affected_entities_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeAffectedEntitiesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -104,7 +104,7 @@ module DescribeAffectedEntitiesForOrganization = struct
     let input =
       Json_serializers.describe_affected_entities_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeAffectedEntitiesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -122,14 +122,14 @@ module DescribeEntityAggregates = struct
 
   let request context (request : describe_entity_aggregates_request) =
     let input = Json_serializers.describe_entity_aggregates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeEntityAggregates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeEntityAggregates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entity_aggregates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_entity_aggregates_request) =
     let input = Json_serializers.describe_entity_aggregates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEntityAggregates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_entity_aggregates_response_of_yojson
       ~error_deserializer
@@ -147,7 +147,7 @@ module DescribeEntityAggregatesForOrganization = struct
     let input =
       Json_serializers.describe_entity_aggregates_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEntityAggregatesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -159,7 +159,7 @@ module DescribeEntityAggregatesForOrganization = struct
     let input =
       Json_serializers.describe_entity_aggregates_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEntityAggregatesForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -183,14 +183,14 @@ module DescribeEventAggregates = struct
 
   let request context (request : describe_event_aggregates_request) =
     let input = Json_serializers.describe_event_aggregates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeEventAggregates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeEventAggregates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_aggregates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_event_aggregates_request) =
     let input = Json_serializers.describe_event_aggregates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventAggregates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_aggregates_response_of_yojson
       ~error_deserializer
@@ -212,14 +212,14 @@ module DescribeEventDetails = struct
 
   let request context (request : describe_event_details_request) =
     let input = Json_serializers.describe_event_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeEventDetails"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeEventDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_details_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_event_details_request) =
     let input = Json_serializers.describe_event_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_details_response_of_yojson
       ~error_deserializer
@@ -243,7 +243,7 @@ module DescribeEventDetailsForOrganization = struct
     let input =
       Json_serializers.describe_event_details_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventDetailsForOrganization" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_event_details_for_organization_response_of_yojson
@@ -253,7 +253,7 @@ module DescribeEventDetailsForOrganization = struct
     let input =
       Json_serializers.describe_event_details_for_organization_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventDetailsForOrganization" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_event_details_for_organization_response_of_yojson
@@ -279,14 +279,14 @@ module DescribeEventTypes = struct
 
   let request context (request : describe_event_types_request) =
     let input = Json_serializers.describe_event_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeEventTypes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeEventTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_event_types_request) =
     let input = Json_serializers.describe_event_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_types_response_of_yojson
       ~error_deserializer
@@ -311,13 +311,13 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_request) =
     let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSHealth_20160804.DescribeEvents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSHealth_20160804.DescribeEvents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_events_request) =
     let input = Json_serializers.describe_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 end
@@ -341,14 +341,14 @@ module DescribeEventsForOrganization = struct
 
   let request context (request : describe_events_for_organization_request) =
     let input = Json_serializers.describe_events_for_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventsForOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_for_organization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_events_for_organization_request) =
     let input = Json_serializers.describe_events_for_organization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeEventsForOrganization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_for_organization_response_of_yojson
       ~error_deserializer
@@ -364,7 +364,7 @@ module DescribeHealthServiceStatusForOrganization = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeHealthServiceStatusForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -373,7 +373,7 @@ module DescribeHealthServiceStatusForOrganization = struct
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DescribeHealthServiceStatusForOrganization" ~service ~context
       ~input
       ~output_deserializer:
@@ -398,14 +398,14 @@ module DisableHealthServiceAccessForOrganization = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DisableHealthServiceAccessForOrganization" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.DisableHealthServiceAccessForOrganization" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -428,14 +428,14 @@ module EnableHealthServiceAccessForOrganization = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.EnableHealthServiceAccessForOrganization" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSHealth_20160804.EnableHealthServiceAccessForOrganization" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer

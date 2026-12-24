@@ -2639,7 +2639,7 @@ end
    {{:https://docs.aws.amazon.com/MemoryDB/latest/devguide/ubnetGroups.Modifying.html}Updating a \
    subnet group} \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateUser : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2673,6 +2673,10 @@ module UpdateUser : sig
     result
 end
 [@@ocaml.doc "Changes user password(s) and/or access string.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

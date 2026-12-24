@@ -1433,7 +1433,7 @@ end
   "Removes one or more tags from a Kinesis Analytics application. For more information, see \
    {{:https://docs.aws.amazon.com/kinesisanalytics/latest/dev/how-tagging.html}Using Tagging}.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateApplication : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1486,6 +1486,10 @@ end
   \    \n\
   \     This operation requires permission for the [kinesisanalytics:UpdateApplication] action.\n\
   \     "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -17,18 +17,19 @@ Pipeline: Smithy JSON → parse → typed AST → code generation → OCaml sour
 | Directory | Purpose | Key files |
 |-----------|---------|-----------|
 | `api-models-aws/` | Smithy model inputs (git submodule, read-only) | `models/<svc>/service/<ver>/<svc>-<ver>.json` |
-| `smithy_ast/` | Typed Smithy AST | `Shape.ml` (shape types), `Trait.ml` (trait types), `Dependencies.ml` (topological sort), `Organize.ml` (partition ops/structures) |
-| `smaws_parse/` | Parsing layer | `Smithy.ml` (JSON→AST), `Json.ml`, `Html.ml` |
-| `codegen/` | Low-level code generation primitives | `Types.ml`, `Builders.ml`, `Modules.ml`, `Shape_resolver.ml`, `Namespace_resolver.ml`, `SafeNames.ml` |
+| `smithy_ast/` | Typed Smithy AST | `Shape.ml` (shape types), `Trait.ml` (trait types), `Endpoint_rules.ml` (endpoint rule set and tests), `Dependencies.ml` (topological sort), `Organize.ml` (partition ops/structures) |
+| `smaws_parse/` | Parsing layer | `Smithy.ml` (JSON→AST), `Endpoint_rules_parse.ml` (`smithy.rules#*` traits), `Json.ml`, `Html.ml` |
+| `codegen/` | Low-level code generation primitives | `Types.ml`, `Builders.ml`, `Modules.ml`, `Shape_resolver.ml`, `Namespace_resolver.ml`, `SafeNames.ml`, `Endpoint_resolver.ml` (rule set → resolver), `Endpoint_params.ml` (operation context params) |
 | `sdkgen/` | Orchestrates generation for one service | `sdkgen.ml` (context type `t`, entry points), `gen_types.ml`, `gen_operations.ml`, `gen_builders.ml`, `gen_serialisers.ml`, `gen_deserialisers.ml`, `gen_module.ml` |
 | `bin/` | Generator executable | `AwsGenerator.ml` → `AwsGenerator.exe` |
-| `smaws_lib/` | Runtime support library used by all SDKs | `Protocols.ml`, `Sign.ml`, `Auth.ml`, `Config.ml`, `CoreTypes.ml` |
+| `smaws_lib/` | Runtime support library used by all SDKs | `Protocols.ml`, `Sign.ml`, `Auth.ml`, `Config.ml`, `CoreTypes.ml`, `Service.ml` (endpoint selection), `Endpoints.ml` (rule functions), `partitions.json` (vendored) |
 | `smaws_lib/http/` | HTTP client stack (eio + httpun) | `http.ml`, `http_eio_client.ml`, `connection_pool.ml` |
 | `smaws_lib/protocols_impl/` | Protocol wire implementations | `AwsJson.ml`, `AwsQuery.ml` |
 | `sdks/` | Generated SDK libraries (one dir per service) | `Smaws_Clients.ml` (aggregates all), `<svc>/types.ml`, `operations.ml`, `builders.ml`, `serializers.ml`, `deserializers.ml` |
 | `codegen_test/` | Codegen unit tests | `SafeNames_test.ml`, `docs_test.ml`, `parselib_tests.ml` |
-| `smaws_lib_test/` | Runtime library tests | `request_test_example.ml` |
+| `smaws_lib_test/` | Runtime library tests | `request_test_example.ml`, `endpoints_test.ml`, `endpoint_wiring_test.ml` |
 | `model_tests/` | Protocol conformance tests | `gen.ml`, `protocols/` |
+| `endpoint_tests/` | Runs every SDK model's `smithy.rules#endpointTests` | `endpoint_tests.ml`, `gen_registry.ml` |
 | `refactorings/` | In-progress design documents | `*.md` (read before touching named subsystems) |
 
 ---
@@ -52,6 +53,7 @@ dune runtest                        # run all tests
 dune runtest codegen_test           # codegen unit tests only
 dune runtest smaws_lib_test         # runtime library tests only
 dune runtest model_tests            # protocol conformance tests only
+dune runtest endpoint_tests         # endpoint rule-set tests of all SDKs
 ```
 
 ---
@@ -70,7 +72,7 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 | Protocol | Generation | Runtime impl | Covers |
 |----------|-----------|--------------|--------|
-| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated |
+| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. `awsQueryCompatible` (SQS): sends `x-amzn-query-mode: true`; the `x-amzn-query-error` code/fault go to `Response.metadata.error_code`/`error_type` |
 | AwsJson 1.1 | Done | same | All modelled services using AwsJson 1.0/1.1 are generated (168 total) |
 | AwsQuery | Done (core) | `smaws_lib/protocols_impl/AwsQuery.ml` | All modelled services using this protocol are generated (CloudFormation, IAM, SNS, …). Passes smithy `aws.protocoltests.query` suite. Pending: idempotency-token auto-fill, request compression |
 | restJson 1 | Not started | — | ~224 services |
@@ -78,6 +80,18 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 | EC2 Query | Not started | — | EC2 |
 
 ---
+
+## Endpoint resolution
+
+Each SDK's `smithy.rules#endpointRuleSet` is compiled (`codegen/Endpoint_resolver.ml`) into
+`Service_metadata.resolve_endpoint`, referenced by the service descriptor's `endpoint_resolver`.
+At request time `Service.request_endpoint` binds the built-ins from `Config.t` (region,
+`use_fips`, `use_dual_stack`, custom `endpoint`) plus the operation's `staticContextParams` and
+`contextParam` members, then signs with the `signingName`/`signingRegion` of the endpoint's sigv4
+auth scheme. Services without a rule set (the protocol-test models) keep the
+`https://<endpointPrefix>.<region>.amazonaws.com/` template. `operationContextParams` (JMESPath)
+and `clientContextParams` are not bound. The partition table is `smaws_lib/partitions.json`,
+vendored from smithy (source commit in `smaws_lib/dune`).
 
 ## Adding a new SDK
 
@@ -99,6 +113,8 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
    module ServiceName = Smaws_Client_ServiceName
    ```
 7. Run `dune build` then `dune fmt` to verify.
+8. Refresh the endpoint tests' model list: `dune runtest endpoint_tests` reports a diff on
+   `endpoint_tests/dune.inc`; accept it with `dune promote`.
 
 The service's protocol must be implemented before generation will produce working code — check the table above.
 

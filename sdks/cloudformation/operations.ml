@@ -29,13 +29,14 @@ module ActivateOrganizationsAccess = struct
 
   let request context (request : activate_organizations_access_input) =
     let fields = activate_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ActivateOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ActivateOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:activate_organizations_access_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : activate_organizations_access_input) =
     let fields = activate_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ActivateOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ActivateOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:activate_organizations_access_output_of_xml ~error_deserializer
 end
@@ -66,13 +67,13 @@ module ActivateType = struct
 
   let request context (request : activate_type_input) =
     let fields = activate_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ActivateType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ActivateType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:activate_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : activate_type_input) =
     let fields = activate_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ActivateType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ActivateType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:activate_type_output_of_xml ~error_deserializer
 end
@@ -104,13 +105,15 @@ module BatchDescribeTypeConfigurations = struct
 
   let request context (request : batch_describe_type_configurations_input) =
     let fields = batch_describe_type_configurations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"BatchDescribeTypeConfigurations"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"BatchDescribeTypeConfigurations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:batch_describe_type_configurations_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : batch_describe_type_configurations_input) =
     let fields = batch_describe_type_configurations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"BatchDescribeTypeConfigurations"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"BatchDescribeTypeConfigurations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:batch_describe_type_configurations_output_of_xml ~error_deserializer
 end
@@ -133,13 +136,14 @@ module CancelUpdateStack = struct
 
   let request context (request : cancel_update_stack_input) =
     let fields = cancel_update_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CancelUpdateStack"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CancelUpdateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : cancel_update_stack_input) =
     let fields = cancel_update_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CancelUpdateStack"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CancelUpdateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -162,13 +166,14 @@ module ContinueUpdateRollback = struct
 
   let request context (request : continue_update_rollback_input) =
     let fields = continue_update_rollback_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ContinueUpdateRollback"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ContinueUpdateRollback"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:continue_update_rollback_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : continue_update_rollback_input) =
     let fields = continue_update_rollback_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ContinueUpdateRollback"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ContinueUpdateRollback"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:continue_update_rollback_output_of_xml ~error_deserializer
 end
@@ -208,13 +213,13 @@ module CreateChangeSet = struct
 
   let request context (request : create_change_set_input) =
     let fields = create_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_change_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_change_set_input) =
     let fields = create_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_change_set_output_of_xml ~error_deserializer
 end
@@ -254,13 +259,14 @@ module CreateGeneratedTemplate = struct
 
   let request context (request : create_generated_template_input) =
     let fields = create_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_generated_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_generated_template_input) =
     let fields = create_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_generated_template_output_of_xml ~error_deserializer
 end
@@ -308,13 +314,13 @@ module CreateStack = struct
 
   let request context (request : create_stack_input) =
     let fields = create_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateStack"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_stack_input) =
     let fields = create_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateStack"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_output_of_xml ~error_deserializer
 end
@@ -378,13 +384,14 @@ module CreateStackInstances = struct
 
   let request context (request : create_stack_instances_input) =
     let fields = create_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_instances_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_stack_instances_input) =
     let fields = create_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_instances_output_of_xml ~error_deserializer
 end
@@ -397,13 +404,14 @@ module CreateStackRefactor = struct
 
   let request context (request : create_stack_refactor_input) =
     let fields = create_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_refactor_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_stack_refactor_input) =
     let fields = create_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_refactor_output_of_xml ~error_deserializer
 end
@@ -442,13 +450,13 @@ module CreateStackSet = struct
 
   let request context (request : create_stack_set_input) =
     let fields = create_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_stack_set_input) =
     let fields = create_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"CreateStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:create_stack_set_output_of_xml ~error_deserializer
 end
@@ -479,13 +487,14 @@ module DeactivateOrganizationsAccess = struct
 
   let request context (request : deactivate_organizations_access_input) =
     let fields = deactivate_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeactivateOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeactivateOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deactivate_organizations_access_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : deactivate_organizations_access_input) =
     let fields = deactivate_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeactivateOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeactivateOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deactivate_organizations_access_output_of_xml ~error_deserializer
 end
@@ -516,13 +525,13 @@ module DeactivateType = struct
 
   let request context (request : deactivate_type_input) =
     let fields = deactivate_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeactivateType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeactivateType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deactivate_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : deactivate_type_input) =
     let fields = deactivate_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeactivateType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeactivateType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deactivate_type_output_of_xml ~error_deserializer
 end
@@ -546,13 +555,13 @@ module DeleteChangeSet = struct
 
   let request context (request : delete_change_set_input) =
     let fields = delete_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_change_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_change_set_input) =
     let fields = delete_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_change_set_output_of_xml ~error_deserializer
 end
@@ -585,13 +594,14 @@ module DeleteGeneratedTemplate = struct
 
   let request context (request : delete_generated_template_input) =
     let fields = delete_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_generated_template_input) =
     let fields = delete_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -614,13 +624,13 @@ module DeleteStack = struct
 
   let request context (request : delete_stack_input) =
     let fields = delete_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteStack"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_stack_input) =
     let fields = delete_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteStack"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -676,13 +686,14 @@ module DeleteStackInstances = struct
 
   let request context (request : delete_stack_instances_input) =
     let fields = delete_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_stack_instances_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_stack_instances_input) =
     let fields = delete_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_stack_instances_output_of_xml ~error_deserializer
 end
@@ -713,13 +724,13 @@ module DeleteStackSet = struct
 
   let request context (request : delete_stack_set_input) =
     let fields = delete_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_stack_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_stack_set_input) =
     let fields = delete_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeleteStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:delete_stack_set_output_of_xml ~error_deserializer
 end
@@ -750,13 +761,13 @@ module DeregisterType = struct
 
   let request context (request : deregister_type_input) =
     let fields = deregister_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeregisterType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeregisterType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deregister_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : deregister_type_input) =
     let fields = deregister_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeregisterType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DeregisterType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:deregister_type_output_of_xml ~error_deserializer
 end
@@ -769,13 +780,14 @@ module DescribeAccountLimits = struct
 
   let request context (request : describe_account_limits_input) =
     let fields = describe_account_limits_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAccountLimits"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAccountLimits"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_account_limits_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_account_limits_input) =
     let fields = describe_account_limits_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAccountLimits"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAccountLimits"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_account_limits_output_of_xml ~error_deserializer
 end
@@ -798,13 +810,14 @@ module DescribeChangeSet = struct
 
   let request context (request : describe_change_set_input) =
     let fields = describe_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_change_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_change_set_input) =
     let fields = describe_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_change_set_output_of_xml ~error_deserializer
 end
@@ -827,13 +840,14 @@ module DescribeChangeSetHooks = struct
 
   let request context (request : describe_change_set_hooks_input) =
     let fields = describe_change_set_hooks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeChangeSetHooks"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeChangeSetHooks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_change_set_hooks_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_change_set_hooks_input) =
     let fields = describe_change_set_hooks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeChangeSetHooks"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeChangeSetHooks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_change_set_hooks_output_of_xml ~error_deserializer
 end
@@ -846,13 +860,13 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_input) =
     let fields = describe_events_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_events_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_events_input) =
     let fields = describe_events_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_events_output_of_xml ~error_deserializer
 end
@@ -876,13 +890,14 @@ module DescribeGeneratedTemplate = struct
 
   let request context (request : describe_generated_template_input) =
     let fields = describe_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_generated_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_generated_template_input) =
     let fields = describe_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_generated_template_output_of_xml ~error_deserializer
 end
@@ -913,13 +928,14 @@ module DescribeOrganizationsAccess = struct
 
   let request context (request : describe_organizations_access_input) =
     let fields = describe_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_organizations_access_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_organizations_access_input) =
     let fields = describe_organizations_access_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeOrganizationsAccess"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeOrganizationsAccess"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_organizations_access_output_of_xml ~error_deserializer
 end
@@ -942,13 +958,14 @@ module DescribePublisher = struct
 
   let request context (request : describe_publisher_input) =
     let fields = describe_publisher_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribePublisher"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribePublisher"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_publisher_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_publisher_input) =
     let fields = describe_publisher_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribePublisher"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribePublisher"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_publisher_output_of_xml ~error_deserializer
 end
@@ -972,13 +989,14 @@ module DescribeResourceScan = struct
 
   let request context (request : describe_resource_scan_input) =
     let fields = describe_resource_scan_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeResourceScan"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeResourceScan"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_resource_scan_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_scan_input) =
     let fields = describe_resource_scan_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeResourceScan"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeResourceScan"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_resource_scan_output_of_xml ~error_deserializer
 end
@@ -991,13 +1009,15 @@ module DescribeStackDriftDetectionStatus = struct
 
   let request context (request : describe_stack_drift_detection_status_input) =
     let fields = describe_stack_drift_detection_status_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackDriftDetectionStatus"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeStackDriftDetectionStatus"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_drift_detection_status_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_drift_detection_status_input) =
     let fields = describe_stack_drift_detection_status_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackDriftDetectionStatus"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackDriftDetectionStatus"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_drift_detection_status_output_of_xml ~error_deserializer
 end
@@ -1010,13 +1030,14 @@ module DescribeStackEvents = struct
 
   let request context (request : describe_stack_events_input) =
     let fields = describe_stack_events_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackEvents"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackEvents"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_events_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_events_input) =
     let fields = describe_stack_events_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackEvents"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackEvents"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_events_output_of_xml ~error_deserializer
 end
@@ -1048,13 +1069,14 @@ module DescribeStackInstance = struct
 
   let request context (request : describe_stack_instance_input) =
     let fields = describe_stack_instance_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackInstance"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackInstance"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_instance_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_instance_input) =
     let fields = describe_stack_instance_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackInstance"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackInstance"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_instance_output_of_xml ~error_deserializer
 end
@@ -1078,13 +1100,14 @@ module DescribeStackRefactor = struct
 
   let request context (request : describe_stack_refactor_input) =
     let fields = describe_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_refactor_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_refactor_input) =
     let fields = describe_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_refactor_output_of_xml ~error_deserializer
 end
@@ -1097,13 +1120,14 @@ module DescribeStackResource = struct
 
   let request context (request : describe_stack_resource_input) =
     let fields = describe_stack_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackResource"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resource_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_resource_input) =
     let fields = describe_stack_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackResource"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resource_output_of_xml ~error_deserializer
 end
@@ -1116,13 +1140,14 @@ module DescribeStackResourceDrifts = struct
 
   let request context (request : describe_stack_resource_drifts_input) =
     let fields = describe_stack_resource_drifts_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackResourceDrifts"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackResourceDrifts"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resource_drifts_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_resource_drifts_input) =
     let fields = describe_stack_resource_drifts_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackResourceDrifts"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackResourceDrifts"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resource_drifts_output_of_xml ~error_deserializer
 end
@@ -1135,13 +1160,14 @@ module DescribeStackResources = struct
 
   let request context (request : describe_stack_resources_input) =
     let fields = describe_stack_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackResources"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resources_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_resources_input) =
     let fields = describe_stack_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackResources"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_resources_output_of_xml ~error_deserializer
 end
@@ -1164,15 +1190,16 @@ module DescribeStackSet = struct
 
   let request context (request : describe_stack_set_input) =
     let fields = describe_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_set_input) =
     let fields = describe_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackSet"
-      ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
-      ~output_deserializer:describe_stack_set_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackSet" ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/"
+      ~service ~context ~fields ~output_deserializer:describe_stack_set_output_of_xml
+      ~error_deserializer
 end
 
 module DescribeStackSetOperation = struct
@@ -1201,13 +1228,14 @@ module DescribeStackSetOperation = struct
 
   let request context (request : describe_stack_set_operation_input) =
     let fields = describe_stack_set_operation_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStackSetOperation"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStackSetOperation"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_set_operation_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stack_set_operation_input) =
     let fields = describe_stack_set_operation_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStackSetOperation"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeStackSetOperation"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stack_set_operation_output_of_xml ~error_deserializer
 end
@@ -1220,13 +1248,13 @@ module DescribeStacks = struct
 
   let request context (request : describe_stacks_input) =
     let fields = describe_stacks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeStacks"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeStacks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stacks_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_stacks_input) =
     let fields = describe_stacks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeStacks"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeStacks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_stacks_output_of_xml ~error_deserializer
 end
@@ -1257,13 +1285,13 @@ module DescribeType = struct
 
   let request context (request : describe_type_input) =
     let fields = describe_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_type_input) =
     let fields = describe_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_type_output_of_xml ~error_deserializer
 end
@@ -1286,13 +1314,14 @@ module DescribeTypeRegistration = struct
 
   let request context (request : describe_type_registration_input) =
     let fields = describe_type_registration_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeTypeRegistration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeTypeRegistration"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_type_registration_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_type_registration_input) =
     let fields = describe_type_registration_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeTypeRegistration"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeTypeRegistration"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:describe_type_registration_output_of_xml ~error_deserializer
 end
@@ -1305,15 +1334,16 @@ module DetectStackDrift = struct
 
   let request context (request : detect_stack_drift_input) =
     let fields = detect_stack_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DetectStackDrift"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DetectStackDrift"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:detect_stack_drift_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : detect_stack_drift_input) =
     let fields = detect_stack_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DetectStackDrift"
-      ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
-      ~output_deserializer:detect_stack_drift_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DetectStackDrift" ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/"
+      ~service ~context ~fields ~output_deserializer:detect_stack_drift_output_of_xml
+      ~error_deserializer
 end
 
 module DetectStackResourceDrift = struct
@@ -1324,13 +1354,14 @@ module DetectStackResourceDrift = struct
 
   let request context (request : detect_stack_resource_drift_input) =
     let fields = detect_stack_resource_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DetectStackResourceDrift"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DetectStackResourceDrift"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:detect_stack_resource_drift_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : detect_stack_resource_drift_input) =
     let fields = detect_stack_resource_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DetectStackResourceDrift"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DetectStackResourceDrift"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:detect_stack_resource_drift_output_of_xml ~error_deserializer
 end
@@ -1369,13 +1400,14 @@ module DetectStackSetDrift = struct
 
   let request context (request : detect_stack_set_drift_input) =
     let fields = detect_stack_set_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DetectStackSetDrift"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DetectStackSetDrift"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:detect_stack_set_drift_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : detect_stack_set_drift_input) =
     let fields = detect_stack_set_drift_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DetectStackSetDrift"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DetectStackSetDrift"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:detect_stack_set_drift_output_of_xml ~error_deserializer
 end
@@ -1388,13 +1420,14 @@ module EstimateTemplateCost = struct
 
   let request context (request : estimate_template_cost_input) =
     let fields = estimate_template_cost_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EstimateTemplateCost"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"EstimateTemplateCost"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:estimate_template_cost_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : estimate_template_cost_input) =
     let fields = estimate_template_cost_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EstimateTemplateCost"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EstimateTemplateCost"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:estimate_template_cost_output_of_xml ~error_deserializer
 end
@@ -1443,15 +1476,16 @@ module ExecuteChangeSet = struct
 
   let request context (request : execute_change_set_input) =
     let fields = execute_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ExecuteChangeSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ExecuteChangeSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:execute_change_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : execute_change_set_input) =
     let fields = execute_change_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ExecuteChangeSet"
-      ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
-      ~output_deserializer:execute_change_set_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ExecuteChangeSet" ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/"
+      ~service ~context ~fields ~output_deserializer:execute_change_set_output_of_xml
+      ~error_deserializer
 end
 
 module ExecuteStackRefactor = struct
@@ -1462,13 +1496,14 @@ module ExecuteStackRefactor = struct
 
   let request context (request : execute_stack_refactor_input) =
     let fields = execute_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ExecuteStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ExecuteStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : execute_stack_refactor_input) =
     let fields = execute_stack_refactor_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ExecuteStackRefactor"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ExecuteStackRefactor"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -1492,13 +1527,14 @@ module GetGeneratedTemplate = struct
 
   let request context (request : get_generated_template_input) =
     let fields = get_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_generated_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_generated_template_input) =
     let fields = get_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_generated_template_output_of_xml ~error_deserializer
 end
@@ -1521,13 +1557,13 @@ module GetHookResult = struct
 
   let request context (request : get_hook_result_input) =
     let fields = get_hook_result_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetHookResult"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetHookResult"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_hook_result_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_hook_result_input) =
     let fields = get_hook_result_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetHookResult"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetHookResult"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_hook_result_output_of_xml ~error_deserializer
 end
@@ -1540,13 +1576,13 @@ module GetStackPolicy = struct
 
   let request context (request : get_stack_policy_input) =
     let fields = get_stack_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetStackPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetStackPolicy"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_stack_policy_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_stack_policy_input) =
     let fields = get_stack_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetStackPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetStackPolicy"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_stack_policy_output_of_xml ~error_deserializer
 end
@@ -1569,13 +1605,13 @@ module GetTemplate = struct
 
   let request context (request : get_template_input) =
     let fields = get_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_template_input) =
     let fields = get_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"GetTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_template_output_of_xml ~error_deserializer
 end
@@ -1598,13 +1634,14 @@ module GetTemplateSummary = struct
 
   let request context (request : get_template_summary_input) =
     let fields = get_template_summary_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GetTemplateSummary"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GetTemplateSummary"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_template_summary_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : get_template_summary_input) =
     let fields = get_template_summary_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GetTemplateSummary"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GetTemplateSummary"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:get_template_summary_output_of_xml ~error_deserializer
 end
@@ -1676,13 +1713,14 @@ module ImportStacksToStackSet = struct
 
   let request context (request : import_stacks_to_stack_set_input) =
     let fields = import_stacks_to_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ImportStacksToStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ImportStacksToStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:import_stacks_to_stack_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : import_stacks_to_stack_set_input) =
     let fields = import_stacks_to_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ImportStacksToStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ImportStacksToStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:import_stacks_to_stack_set_output_of_xml ~error_deserializer
 end
@@ -1695,13 +1733,13 @@ module ListChangeSets = struct
 
   let request context (request : list_change_sets_input) =
     let fields = list_change_sets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListChangeSets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListChangeSets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_change_sets_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_change_sets_input) =
     let fields = list_change_sets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListChangeSets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListChangeSets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_change_sets_output_of_xml ~error_deserializer
 end
@@ -1714,13 +1752,13 @@ module ListExports = struct
 
   let request context (request : list_exports_input) =
     let fields = list_exports_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListExports"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListExports"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_exports_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_exports_input) =
     let fields = list_exports_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListExports"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListExports"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_exports_output_of_xml ~error_deserializer
 end
@@ -1733,13 +1771,14 @@ module ListGeneratedTemplates = struct
 
   let request context (request : list_generated_templates_input) =
     let fields = list_generated_templates_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListGeneratedTemplates"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListGeneratedTemplates"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_generated_templates_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_generated_templates_input) =
     let fields = list_generated_templates_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListGeneratedTemplates"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListGeneratedTemplates"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_generated_templates_output_of_xml ~error_deserializer
 end
@@ -1762,13 +1801,13 @@ module ListHookResults = struct
 
   let request context (request : list_hook_results_input) =
     let fields = list_hook_results_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListHookResults"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListHookResults"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_hook_results_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_hook_results_input) =
     let fields = list_hook_results_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListHookResults"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListHookResults"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_hook_results_output_of_xml ~error_deserializer
 end
@@ -1781,13 +1820,13 @@ module ListImports = struct
 
   let request context (request : list_imports_input) =
     let fields = list_imports_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListImports"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListImports"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_imports_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_imports_input) =
     let fields = list_imports_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListImports"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListImports"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_imports_output_of_xml ~error_deserializer
 end
@@ -1820,13 +1859,15 @@ module ListResourceScanRelatedResources = struct
 
   let request context (request : list_resource_scan_related_resources_input) =
     let fields = list_resource_scan_related_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListResourceScanRelatedResources"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ListResourceScanRelatedResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scan_related_resources_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_resource_scan_related_resources_input) =
     let fields = list_resource_scan_related_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListResourceScanRelatedResources"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListResourceScanRelatedResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scan_related_resources_output_of_xml ~error_deserializer
 end
@@ -1859,13 +1900,14 @@ module ListResourceScanResources = struct
 
   let request context (request : list_resource_scan_resources_input) =
     let fields = list_resource_scan_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListResourceScanResources"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListResourceScanResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scan_resources_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_resource_scan_resources_input) =
     let fields = list_resource_scan_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListResourceScanResources"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListResourceScanResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scan_resources_output_of_xml ~error_deserializer
 end
@@ -1878,13 +1920,14 @@ module ListResourceScans = struct
 
   let request context (request : list_resource_scans_input) =
     let fields = list_resource_scans_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListResourceScans"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListResourceScans"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scans_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_resource_scans_input) =
     let fields = list_resource_scans_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListResourceScans"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListResourceScans"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_resource_scans_output_of_xml ~error_deserializer
 end
@@ -1924,13 +1967,15 @@ module ListStackInstanceResourceDrifts = struct
 
   let request context (request : list_stack_instance_resource_drifts_input) =
     let fields = list_stack_instance_resource_drifts_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackInstanceResourceDrifts"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ListStackInstanceResourceDrifts"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_instance_resource_drifts_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_instance_resource_drifts_input) =
     let fields = list_stack_instance_resource_drifts_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackInstanceResourceDrifts"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackInstanceResourceDrifts"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_instance_resource_drifts_output_of_xml ~error_deserializer
 end
@@ -1953,13 +1998,14 @@ module ListStackInstances = struct
 
   let request context (request : list_stack_instances_input) =
     let fields = list_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_instances_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_instances_input) =
     let fields = list_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_instances_output_of_xml ~error_deserializer
 end
@@ -1972,13 +2018,14 @@ module ListStackRefactorActions = struct
 
   let request context (request : list_stack_refactor_actions_input) =
     let fields = list_stack_refactor_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackRefactorActions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackRefactorActions"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_refactor_actions_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_refactor_actions_input) =
     let fields = list_stack_refactor_actions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackRefactorActions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackRefactorActions"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_refactor_actions_output_of_xml ~error_deserializer
 end
@@ -1991,13 +2038,14 @@ module ListStackRefactors = struct
 
   let request context (request : list_stack_refactors_input) =
     let fields = list_stack_refactors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackRefactors"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackRefactors"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_refactors_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_refactors_input) =
     let fields = list_stack_refactors_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackRefactors"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackRefactors"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_refactors_output_of_xml ~error_deserializer
 end
@@ -2010,13 +2058,14 @@ module ListStackResources = struct
 
   let request context (request : list_stack_resources_input) =
     let fields = list_stack_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackResources"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_resources_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_resources_input) =
     let fields = list_stack_resources_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackResources"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackResources"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_resources_output_of_xml ~error_deserializer
 end
@@ -2039,13 +2088,15 @@ module ListStackSetAutoDeploymentTargets = struct
 
   let request context (request : list_stack_set_auto_deployment_targets_input) =
     let fields = list_stack_set_auto_deployment_targets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackSetAutoDeploymentTargets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"ListStackSetAutoDeploymentTargets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_auto_deployment_targets_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_set_auto_deployment_targets_input) =
     let fields = list_stack_set_auto_deployment_targets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackSetAutoDeploymentTargets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackSetAutoDeploymentTargets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_auto_deployment_targets_output_of_xml ~error_deserializer
 end
@@ -2076,13 +2127,14 @@ module ListStackSetOperationResults = struct
 
   let request context (request : list_stack_set_operation_results_input) =
     let fields = list_stack_set_operation_results_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackSetOperationResults"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackSetOperationResults"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_operation_results_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_set_operation_results_input) =
     let fields = list_stack_set_operation_results_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackSetOperationResults"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackSetOperationResults"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_operation_results_output_of_xml ~error_deserializer
 end
@@ -2105,13 +2157,14 @@ module ListStackSetOperations = struct
 
   let request context (request : list_stack_set_operations_input) =
     let fields = list_stack_set_operations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackSetOperations"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackSetOperations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_operations_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_set_operations_input) =
     let fields = list_stack_set_operations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackSetOperations"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListStackSetOperations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_set_operations_output_of_xml ~error_deserializer
 end
@@ -2124,13 +2177,13 @@ module ListStackSets = struct
 
   let request context (request : list_stack_sets_input) =
     let fields = list_stack_sets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStackSets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStackSets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_sets_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stack_sets_input) =
     let fields = list_stack_sets_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStackSets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListStackSets"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stack_sets_output_of_xml ~error_deserializer
 end
@@ -2143,13 +2196,13 @@ module ListStacks = struct
 
   let request context (request : list_stacks_input) =
     let fields = list_stacks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListStacks"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListStacks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stacks_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_stacks_input) =
     let fields = list_stacks_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListStacks"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListStacks"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_stacks_output_of_xml ~error_deserializer
 end
@@ -2172,13 +2225,14 @@ module ListTypeRegistrations = struct
 
   let request context (request : list_type_registrations_input) =
     let fields = list_type_registrations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTypeRegistrations"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTypeRegistrations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_type_registrations_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_type_registrations_input) =
     let fields = list_type_registrations_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTypeRegistrations"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListTypeRegistrations"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_type_registrations_output_of_xml ~error_deserializer
 end
@@ -2201,15 +2255,16 @@ module ListTypeVersions = struct
 
   let request context (request : list_type_versions_input) =
     let fields = list_type_versions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTypeVersions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTypeVersions"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_type_versions_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_type_versions_input) =
     let fields = list_type_versions_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTypeVersions"
-      ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
-      ~output_deserializer:list_type_versions_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListTypeVersions" ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/"
+      ~service ~context ~fields ~output_deserializer:list_type_versions_output_of_xml
+      ~error_deserializer
 end
 
 module ListTypes = struct
@@ -2230,13 +2285,13 @@ module ListTypes = struct
 
   let request context (request : list_types_input) =
     let fields = list_types_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTypes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTypes"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_types_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_types_input) =
     let fields = list_types_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTypes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"ListTypes"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:list_types_output_of_xml ~error_deserializer
 end
@@ -2267,13 +2322,13 @@ module PublishType = struct
 
   let request context (request : publish_type_input) =
     let fields = publish_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PublishType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PublishType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:publish_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : publish_type_input) =
     let fields = publish_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PublishType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"PublishType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:publish_type_output_of_xml ~error_deserializer
 end
@@ -2306,13 +2361,14 @@ module RecordHandlerProgress = struct
 
   let request context (request : record_handler_progress_input) =
     let fields = record_handler_progress_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RecordHandlerProgress"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RecordHandlerProgress"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:record_handler_progress_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : record_handler_progress_input) =
     let fields = record_handler_progress_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RecordHandlerProgress"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RecordHandlerProgress"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:record_handler_progress_output_of_xml ~error_deserializer
 end
@@ -2335,13 +2391,14 @@ module RegisterPublisher = struct
 
   let request context (request : register_publisher_input) =
     let fields = register_publisher_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RegisterPublisher"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RegisterPublisher"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:register_publisher_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : register_publisher_input) =
     let fields = register_publisher_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RegisterPublisher"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RegisterPublisher"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:register_publisher_output_of_xml ~error_deserializer
 end
@@ -2364,13 +2421,13 @@ module RegisterType = struct
 
   let request context (request : register_type_input) =
     let fields = register_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RegisterType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RegisterType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:register_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : register_type_input) =
     let fields = register_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RegisterType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"RegisterType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:register_type_output_of_xml ~error_deserializer
 end
@@ -2393,13 +2450,13 @@ module RollbackStack = struct
 
   let request context (request : rollback_stack_input) =
     let fields = rollback_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RollbackStack"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RollbackStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:rollback_stack_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : rollback_stack_input) =
     let fields = rollback_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RollbackStack"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"RollbackStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:rollback_stack_output_of_xml ~error_deserializer
 end
@@ -2412,13 +2469,13 @@ module SetStackPolicy = struct
 
   let request context (request : set_stack_policy_input) =
     let fields = set_stack_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetStackPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetStackPolicy"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : set_stack_policy_input) =
     let fields = set_stack_policy_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SetStackPolicy"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SetStackPolicy"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -2449,13 +2506,14 @@ module SetTypeConfiguration = struct
 
   let request context (request : set_type_configuration_input) =
     let fields = set_type_configuration_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetTypeConfiguration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetTypeConfiguration"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:set_type_configuration_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : set_type_configuration_input) =
     let fields = set_type_configuration_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SetTypeConfiguration"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SetTypeConfiguration"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:set_type_configuration_output_of_xml ~error_deserializer
 end
@@ -2486,13 +2544,14 @@ module SetTypeDefaultVersion = struct
 
   let request context (request : set_type_default_version_input) =
     let fields = set_type_default_version_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SetTypeDefaultVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SetTypeDefaultVersion"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:set_type_default_version_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : set_type_default_version_input) =
     let fields = set_type_default_version_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SetTypeDefaultVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SetTypeDefaultVersion"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:set_type_default_version_output_of_xml ~error_deserializer
 end
@@ -2505,13 +2564,13 @@ module SignalResource = struct
 
   let request context (request : signal_resource_input) =
     let fields = signal_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SignalResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SignalResource"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : signal_resource_input) =
     let fields = signal_resource_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SignalResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"SignalResource"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -2544,13 +2603,14 @@ module StartResourceScan = struct
 
   let request context (request : start_resource_scan_input) =
     let fields = start_resource_scan_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StartResourceScan"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StartResourceScan"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:start_resource_scan_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : start_resource_scan_input) =
     let fields = start_resource_scan_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StartResourceScan"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StartResourceScan"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:start_resource_scan_output_of_xml ~error_deserializer
 end
@@ -2589,13 +2649,14 @@ module StopStackSetOperation = struct
 
   let request context (request : stop_stack_set_operation_input) =
     let fields = stop_stack_set_operation_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"StopStackSetOperation"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"StopStackSetOperation"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:stop_stack_set_operation_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : stop_stack_set_operation_input) =
     let fields = stop_stack_set_operation_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"StopStackSetOperation"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"StopStackSetOperation"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:stop_stack_set_operation_output_of_xml ~error_deserializer
 end
@@ -2626,13 +2687,13 @@ module TestType = struct
 
   let request context (request : test_type_input) =
     let fields = test_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"TestType"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TestType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:test_type_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : test_type_input) =
     let fields = test_type_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"TestType"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"TestType"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:test_type_output_of_xml ~error_deserializer
 end
@@ -2672,13 +2733,14 @@ module UpdateGeneratedTemplate = struct
 
   let request context (request : update_generated_template_input) =
     let fields = update_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_generated_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_generated_template_input) =
     let fields = update_generated_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateGeneratedTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateGeneratedTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_generated_template_output_of_xml ~error_deserializer
 end
@@ -2710,13 +2772,13 @@ module UpdateStack = struct
 
   let request context (request : update_stack_input) =
     let fields = update_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateStack"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_stack_input) =
     let fields = update_stack_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateStack"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"UpdateStack"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_output_of_xml ~error_deserializer
 end
@@ -2781,13 +2843,14 @@ module UpdateStackInstances = struct
 
   let request context (request : update_stack_instances_input) =
     let fields = update_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_instances_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_stack_instances_input) =
     let fields = update_stack_instances_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateStackInstances"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateStackInstances"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_instances_output_of_xml ~error_deserializer
 end
@@ -2852,13 +2915,13 @@ module UpdateStackSet = struct
 
   let request context (request : update_stack_set_input) =
     let fields = update_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_set_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_stack_set_input) =
     let fields = update_stack_set_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateStackSet"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"UpdateStackSet"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_stack_set_output_of_xml ~error_deserializer
 end
@@ -2871,13 +2934,14 @@ module UpdateTerminationProtection = struct
 
   let request context (request : update_termination_protection_input) =
     let fields = update_termination_protection_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateTerminationProtection"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateTerminationProtection"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_termination_protection_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_termination_protection_input) =
     let fields = update_termination_protection_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateTerminationProtection"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateTerminationProtection"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:update_termination_protection_output_of_xml ~error_deserializer
 end
@@ -2890,13 +2954,14 @@ module ValidateTemplate = struct
 
   let request context (request : validate_template_input) =
     let fields = validate_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ValidateTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ValidateTemplate"
       ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
       ~output_deserializer:validate_template_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : validate_template_input) =
     let fields = validate_template_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ValidateTemplate"
-      ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/" ~service ~context ~fields
-      ~output_deserializer:validate_template_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ValidateTemplate" ~xmlNamespace:"http://cloudformation.amazonaws.com/doc/2010-05-15/"
+      ~service ~context ~fields ~output_deserializer:validate_template_output_of_xml
+      ~error_deserializer
 end

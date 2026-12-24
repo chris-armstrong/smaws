@@ -2884,7 +2884,7 @@ end
    {{:https://docs.aws.amazon.com/documentdb/latest/developerguide/db-cluster-stop-start.html}Stopping \
    and Starting an Amazon DocumentDB Cluster}.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module SwitchoverGlobalCluster : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2920,6 +2920,10 @@ end
 [@@ocaml.doc
   "Switches over the specified secondary Amazon DocumentDB cluster to be the new primary Amazon \
    DocumentDB cluster in the global database cluster.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

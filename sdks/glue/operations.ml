@@ -35,15 +35,15 @@ module AssociateGlossaryTerms = struct
 
   let request context (request : associate_glossary_terms_request) =
     let input = Json_serializers.associate_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.AssociateGlossaryTerms" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.AssociateGlossaryTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_glossary_terms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_glossary_terms_request) =
     let input = Json_serializers.associate_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.AssociateGlossaryTerms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.AssociateGlossaryTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_glossary_terms_response_of_yojson
       ~error_deserializer
 end
@@ -88,14 +88,15 @@ module BatchCreatePartition = struct
 
   let request context (request : batch_create_partition_request) =
     let input = Json_serializers.batch_create_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchCreatePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_create_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchCreatePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_create_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_create_partition_request) =
     let input = Json_serializers.batch_create_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchCreatePartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchCreatePartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_create_partition_response_of_yojson
       ~error_deserializer
 end
@@ -121,15 +122,15 @@ module BatchDeleteConnection = struct
 
   let request context (request : batch_delete_connection_request) =
     let input = Json_serializers.batch_delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchDeleteConnection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_connection_request) =
     let input = Json_serializers.batch_delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchDeleteConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_connection_response_of_yojson
       ~error_deserializer
 end
@@ -162,14 +163,15 @@ module BatchDeletePartition = struct
 
   let request context (request : batch_delete_partition_request) =
     let input = Json_serializers.batch_delete_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchDeletePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_delete_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeletePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_delete_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_partition_request) =
     let input = Json_serializers.batch_delete_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchDeletePartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeletePartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_partition_response_of_yojson
       ~error_deserializer
 end
@@ -210,14 +212,15 @@ module BatchDeleteTable = struct
 
   let request context (request : batch_delete_table_request) =
     let input = Json_serializers.batch_delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchDeleteTable" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_delete_table_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchDeleteTable"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_delete_table_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_table_request) =
     let input = Json_serializers.batch_delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchDeleteTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeleteTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_table_response_of_yojson
       ~error_deserializer
 end
@@ -250,15 +253,15 @@ module BatchDeleteTableVersion = struct
 
   let request context (request : batch_delete_table_version_request) =
     let input = Json_serializers.batch_delete_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchDeleteTableVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeleteTableVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_table_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_delete_table_version_request) =
     let input = Json_serializers.batch_delete_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchDeleteTableVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchDeleteTableVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_delete_table_version_response_of_yojson
       ~error_deserializer
 end
@@ -287,14 +290,15 @@ module BatchGetBlueprints = struct
 
   let request context (request : batch_get_blueprints_request) =
     let input = Json_serializers.batch_get_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetBlueprints" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_blueprints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetBlueprints"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_blueprints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_blueprints_request) =
     let input = Json_serializers.batch_get_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetBlueprints"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetBlueprints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_blueprints_response_of_yojson
       ~error_deserializer
 end
@@ -319,14 +323,15 @@ module BatchGetCrawlers = struct
 
   let request context (request : batch_get_crawlers_request) =
     let input = Json_serializers.batch_get_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetCrawlers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_crawlers_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetCrawlers"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_crawlers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_crawlers_request) =
     let input = Json_serializers.batch_get_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetCrawlers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetCrawlers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_crawlers_response_of_yojson
       ~error_deserializer
 end
@@ -355,14 +360,14 @@ module BatchGetCustomEntityTypes = struct
 
   let request context (request : batch_get_custom_entity_types_request) =
     let input = Json_serializers.batch_get_custom_entity_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetCustomEntityTypes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetCustomEntityTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_custom_entity_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_custom_entity_types_request) =
     let input = Json_serializers.batch_get_custom_entity_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.BatchGetCustomEntityTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_custom_entity_types_response_of_yojson
       ~error_deserializer
@@ -392,14 +397,14 @@ module BatchGetDataQualityResult = struct
 
   let request context (request : batch_get_data_quality_result_request) =
     let input = Json_serializers.batch_get_data_quality_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetDataQualityResult" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetDataQualityResult" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_data_quality_result_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_data_quality_result_request) =
     let input = Json_serializers.batch_get_data_quality_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.BatchGetDataQualityResult" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_data_quality_result_response_of_yojson
       ~error_deserializer
@@ -432,14 +437,15 @@ module BatchGetDevEndpoints = struct
 
   let request context (request : batch_get_dev_endpoints_request) =
     let input = Json_serializers.batch_get_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetDevEndpoints" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_dev_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetDevEndpoints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_dev_endpoints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_dev_endpoints_request) =
     let input = Json_serializers.batch_get_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetDevEndpoints"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetDevEndpoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_dev_endpoints_response_of_yojson
       ~error_deserializer
 end
@@ -474,15 +480,15 @@ module BatchGetIterableForms = struct
 
   let request context (request : batch_get_iterable_forms_request) =
     let input = Json_serializers.batch_get_iterable_forms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetIterableForms" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetIterableForms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_iterable_forms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_iterable_forms_request) =
     let input = Json_serializers.batch_get_iterable_forms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetIterableForms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetIterableForms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_iterable_forms_response_of_yojson
       ~error_deserializer
 end
@@ -511,14 +517,15 @@ module BatchGetJobs = struct
 
   let request context (request : batch_get_jobs_request) =
     let input = Json_serializers.batch_get_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetJobs" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetJobs"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_jobs_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : batch_get_jobs_request) =
     let input = Json_serializers.batch_get_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetJobs" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.batch_get_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetJobs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_jobs_response_of_yojson ~error_deserializer
 end
 
 module BatchGetPartition = struct
@@ -565,14 +572,15 @@ module BatchGetPartition = struct
 
   let request context (request : batch_get_partition_request) =
     let input = Json_serializers.batch_get_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetPartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetPartition"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_partition_request) =
     let input = Json_serializers.batch_get_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetPartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetPartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_partition_response_of_yojson
       ~error_deserializer
 end
@@ -607,15 +615,15 @@ module BatchGetTableOptimizer = struct
 
   let request context (request : batch_get_table_optimizer_request) =
     let input = Json_serializers.batch_get_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetTableOptimizer" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_table_optimizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_table_optimizer_request) =
     let input = Json_serializers.batch_get_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetTableOptimizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_table_optimizer_response_of_yojson
       ~error_deserializer
 end
@@ -644,14 +652,15 @@ module BatchGetTriggers = struct
 
   let request context (request : batch_get_triggers_request) =
     let input = Json_serializers.batch_get_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetTriggers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_triggers_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetTriggers"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_triggers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_triggers_request) =
     let input = Json_serializers.batch_get_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetTriggers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetTriggers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_triggers_response_of_yojson
       ~error_deserializer
 end
@@ -680,14 +689,15 @@ module BatchGetWorkflows = struct
 
   let request context (request : batch_get_workflows_request) =
     let input = Json_serializers.batch_get_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchGetWorkflows" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_get_workflows_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchGetWorkflows"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_get_workflows_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_get_workflows_request) =
     let input = Json_serializers.batch_get_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchGetWorkflows"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchGetWorkflows" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_get_workflows_response_of_yojson
       ~error_deserializer
 end
@@ -723,8 +733,8 @@ module BatchPutDataQualityStatisticAnnotation = struct
     let input =
       Json_serializers.batch_put_data_quality_statistic_annotation_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchPutDataQualityStatisticAnnotation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchPutDataQualityStatisticAnnotation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.batch_put_data_quality_statistic_annotation_response_of_yojson
       ~error_deserializer
@@ -734,7 +744,7 @@ module BatchPutDataQualityStatisticAnnotation = struct
     let input =
       Json_serializers.batch_put_data_quality_statistic_annotation_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.BatchPutDataQualityStatisticAnnotation" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.batch_put_data_quality_statistic_annotation_response_of_yojson
@@ -765,14 +775,16 @@ module BatchStopJobRun = struct
 
   let request context (request : batch_stop_job_run_request) =
     let input = Json_serializers.batch_stop_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchStopJobRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_stop_job_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.BatchStopJobRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_stop_job_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_stop_job_run_request) =
     let input = Json_serializers.batch_stop_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchStopJobRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.batch_stop_job_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchStopJobRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_stop_job_run_response_of_yojson
       ~error_deserializer
 end
 
@@ -808,14 +820,15 @@ module BatchUpdatePartition = struct
 
   let request context (request : batch_update_partition_request) =
     let input = Json_serializers.batch_update_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.BatchUpdatePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.batch_update_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchUpdatePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.batch_update_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_update_partition_request) =
     let input = Json_serializers.batch_update_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.BatchUpdatePartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.BatchUpdatePartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_update_partition_response_of_yojson
       ~error_deserializer
 end
@@ -850,8 +863,8 @@ module CancelDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.cancel_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CancelDataQualityRuleRecommendationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CancelDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_data_quality_rule_recommendation_run_response_of_yojson
       ~error_deserializer
@@ -861,7 +874,7 @@ module CancelDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.cancel_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CancelDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_data_quality_rule_recommendation_run_response_of_yojson
@@ -898,8 +911,8 @@ module CancelDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.cancel_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CancelDataQualityRulesetEvaluationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CancelDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_data_quality_ruleset_evaluation_run_response_of_yojson
       ~error_deserializer
@@ -908,7 +921,7 @@ module CancelDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.cancel_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CancelDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_data_quality_ruleset_evaluation_run_response_of_yojson
@@ -943,14 +956,16 @@ module CancelMLTaskRun = struct
 
   let request context (request : cancel_ml_task_run_request) =
     let input = Json_serializers.cancel_ml_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CancelMLTaskRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.cancel_ml_task_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CancelMLTaskRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.cancel_ml_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_ml_task_run_request) =
     let input = Json_serializers.cancel_ml_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CancelMLTaskRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.cancel_ml_task_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CancelMLTaskRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.cancel_ml_task_run_response_of_yojson
       ~error_deserializer
 end
 
@@ -989,14 +1004,16 @@ module CancelStatement = struct
 
   let request context (request : cancel_statement_request) =
     let input = Json_serializers.cancel_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CancelStatement" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CancelStatement"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_statement_request) =
     let input = Json_serializers.cancel_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CancelStatement" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CancelStatement" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.cancel_statement_response_of_yojson
       ~error_deserializer
 end
 
@@ -1023,14 +1040,14 @@ module CheckSchemaVersionValidity = struct
 
   let request context (request : check_schema_version_validity_input) =
     let input = Json_serializers.check_schema_version_validity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CheckSchemaVersionValidity" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CheckSchemaVersionValidity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_schema_version_validity_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : check_schema_version_validity_input) =
     let input = Json_serializers.check_schema_version_validity_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CheckSchemaVersionValidity" ~service ~context ~input
       ~output_deserializer:Json_deserializers.check_schema_version_validity_response_of_yojson
       ~error_deserializer
@@ -1068,14 +1085,16 @@ module CreateBlueprint = struct
 
   let request context (request : create_blueprint_request) =
     let input = Json_serializers.create_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateBlueprint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateBlueprint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_blueprint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_blueprint_request) =
     let input = Json_serializers.create_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateBlueprint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateBlueprint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_blueprint_response_of_yojson
       ~error_deserializer
 end
 
@@ -1135,14 +1154,15 @@ module CreateCatalog = struct
 
   let request context (request : create_catalog_request) =
     let input = Json_serializers.create_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateCatalog" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateCatalog"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_catalog_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_catalog_request) =
     let input = Json_serializers.create_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateCatalog" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_catalog_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateCatalog" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_catalog_response_of_yojson ~error_deserializer
 end
 
 module CreateClassifier = struct
@@ -1168,14 +1188,15 @@ module CreateClassifier = struct
 
   let request context (request : create_classifier_request) =
     let input = Json_serializers.create_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateClassifier" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_classifier_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateClassifier"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_classifier_request) =
     let input = Json_serializers.create_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_classifier_response_of_yojson
       ~error_deserializer
 end
@@ -1220,15 +1241,15 @@ module CreateColumnStatisticsTaskSettings = struct
 
   let request context (request : create_column_statistics_task_settings_request) =
     let input = Json_serializers.create_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateColumnStatisticsTaskSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_column_statistics_task_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_column_statistics_task_settings_request) =
     let input = Json_serializers.create_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_column_statistics_task_settings_response_of_yojson
@@ -1267,14 +1288,15 @@ module CreateConnection = struct
 
   let request context (request : create_connection_request) =
     let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateConnection" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateConnection"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_connection_request) =
     let input = Json_serializers.create_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_connection_response_of_yojson
       ~error_deserializer
 end
@@ -1307,14 +1329,15 @@ module CreateCrawler = struct
 
   let request context (request : create_crawler_request) =
     let input = Json_serializers.create_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_crawler_request) =
     let input = Json_serializers.create_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_crawler_response_of_yojson ~error_deserializer
 end
 
 module CreateCustomEntityType = struct
@@ -1357,15 +1380,15 @@ module CreateCustomEntityType = struct
 
   let request context (request : create_custom_entity_type_request) =
     let input = Json_serializers.create_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateCustomEntityType" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateCustomEntityType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_custom_entity_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_custom_entity_type_request) =
     let input = Json_serializers.create_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateCustomEntityType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateCustomEntityType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_custom_entity_type_response_of_yojson
       ~error_deserializer
 end
@@ -1402,15 +1425,15 @@ module CreateDataQualityRuleset = struct
 
   let request context (request : create_data_quality_ruleset_request) =
     let input = Json_serializers.create_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateDataQualityRuleset" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_quality_ruleset_request) =
     let input = Json_serializers.create_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateDataQualityRuleset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 end
@@ -1469,15 +1492,15 @@ module CreateDatabase = struct
 
   let request context (request : create_database_request) =
     let input = Json_serializers.create_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateDatabase" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateDatabase"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_database_request) =
     let input = Json_serializers.create_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_database_response_of_yojson ~error_deserializer
 end
 
 module CreateDevEndpoint = struct
@@ -1523,14 +1546,15 @@ module CreateDevEndpoint = struct
 
   let request context (request : create_dev_endpoint_request) =
     let input = Json_serializers.create_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateDevEndpoint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_dev_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateDevEndpoint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_dev_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_dev_endpoint_request) =
     let input = Json_serializers.create_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateDevEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateDevEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dev_endpoint_response_of_yojson
       ~error_deserializer
 end
@@ -1568,15 +1592,15 @@ module CreateGlossary = struct
 
   let request context (request : create_glossary_request) =
     let input = Json_serializers.create_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateGlossary" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateGlossary"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_glossary_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_glossary_request) =
     let input = Json_serializers.create_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateGlossary" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateGlossary" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_glossary_response_of_yojson ~error_deserializer
 end
 
 module CreateGlossaryTerm = struct
@@ -1616,14 +1640,15 @@ module CreateGlossaryTerm = struct
 
   let request context (request : create_glossary_term_request) =
     let input = Json_serializers.create_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateGlossaryTerm" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_glossary_term_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateGlossaryTerm"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_glossary_term_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_glossary_term_request) =
     let input = Json_serializers.create_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateGlossaryTerm"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateGlossaryTerm" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_glossary_term_response_of_yojson
       ~error_deserializer
 end
@@ -1664,8 +1689,8 @@ module CreateGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.create_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateGlueIdentityCenterConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_glue_identity_center_configuration_response_of_yojson
       ~error_deserializer
@@ -1674,7 +1699,7 @@ module CreateGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.create_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_glue_identity_center_configuration_response_of_yojson
@@ -1739,14 +1764,15 @@ module CreateIntegration = struct
 
   let request context (request : create_integration_request) =
     let input = Json_serializers.create_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateIntegration" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_integration_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateIntegration"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_integration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_integration_request) =
     let input = Json_serializers.create_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateIntegration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateIntegration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_integration_response_of_yojson
       ~error_deserializer
 end
@@ -1792,15 +1818,15 @@ module CreateIntegrationResourceProperty = struct
 
   let request context (request : create_integration_resource_property_request) =
     let input = Json_serializers.create_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateIntegrationResourceProperty"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_integration_resource_property_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_integration_resource_property_request) =
     let input = Json_serializers.create_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.create_integration_resource_property_response_of_yojson
@@ -1845,14 +1871,14 @@ module CreateIntegrationTableProperties = struct
 
   let request context (request : create_integration_table_properties_request) =
     let input = Json_serializers.create_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateIntegrationTableProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_integration_table_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_integration_table_properties_request) =
     let input = Json_serializers.create_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_integration_table_properties_response_of_yojson
       ~error_deserializer
@@ -1899,14 +1925,15 @@ module CreateJob = struct
 
   let request context (request : create_job_request) =
     let input = Json_serializers.create_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.create_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateJob" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.create_job_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : create_job_request) =
     let input = Json_serializers.create_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateJob" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateJob" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_job_response_of_yojson ~error_deserializer
 end
 
 module CreateMLTransform = struct
@@ -1949,14 +1976,15 @@ module CreateMLTransform = struct
 
   let request context (request : create_ml_transform_request) =
     let input = Json_serializers.create_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateMLTransform" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_ml_transform_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateMLTransform"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_ml_transform_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_ml_transform_request) =
     let input = Json_serializers.create_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateMLTransform"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateMLTransform" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_ml_transform_response_of_yojson
       ~error_deserializer
 end
@@ -2001,14 +2029,16 @@ module CreatePartition = struct
 
   let request context (request : create_partition_request) =
     let input = Json_serializers.create_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreatePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreatePartition"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_partition_request) =
     let input = Json_serializers.create_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreatePartition" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreatePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_partition_response_of_yojson
       ~error_deserializer
 end
 
@@ -2052,14 +2082,15 @@ module CreatePartitionIndex = struct
 
   let request context (request : create_partition_index_request) =
     let input = Json_serializers.create_partition_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreatePartitionIndex" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_partition_index_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreatePartitionIndex" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_partition_index_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_partition_index_request) =
     let input = Json_serializers.create_partition_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreatePartitionIndex"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreatePartitionIndex" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_partition_index_response_of_yojson
       ~error_deserializer
 end
@@ -2099,15 +2130,15 @@ module CreateRegistry = struct
 
   let request context (request : create_registry_input) =
     let input = Json_serializers.create_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateRegistry" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateRegistry"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_registry_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_registry_input) =
     let input = Json_serializers.create_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateRegistry" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateRegistry" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_registry_response_of_yojson ~error_deserializer
 end
 
 module CreateSchema = struct
@@ -2149,14 +2180,15 @@ module CreateSchema = struct
 
   let request context (request : create_schema_input) =
     let input = Json_serializers.create_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateSchema" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateSchema"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_schema_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_schema_input) =
     let input = Json_serializers.create_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_schema_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_schema_response_of_yojson ~error_deserializer
 end
 
 module CreateScript = struct
@@ -2183,14 +2215,15 @@ module CreateScript = struct
 
   let request context (request : create_script_request) =
     let input = Json_serializers.create_script_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateScript" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateScript"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_script_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_script_request) =
     let input = Json_serializers.create_script_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateScript" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_script_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateScript" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_script_response_of_yojson ~error_deserializer
 end
 
 module CreateSecurityConfiguration = struct
@@ -2225,14 +2258,14 @@ module CreateSecurityConfiguration = struct
 
   let request context (request : create_security_configuration_request) =
     let input = Json_serializers.create_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateSecurityConfiguration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_security_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_security_configuration_request) =
     let input = Json_serializers.create_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_security_configuration_response_of_yojson
       ~error_deserializer
@@ -2285,14 +2318,15 @@ module CreateSession = struct
 
   let request context (request : create_session_request) =
     let input = Json_serializers.create_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateSession" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateSession"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_session_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_session_request) =
     let input = Json_serializers.create_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateSession" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_session_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateSession" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_session_response_of_yojson ~error_deserializer
 end
 
 module CreateTable = struct
@@ -2352,14 +2386,15 @@ module CreateTable = struct
 
   let request context (request : create_table_request) =
     let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateTable" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateTable"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_table_request) =
     let input = Json_serializers.create_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_table_response_of_yojson ~error_deserializer
 end
 
 module CreateTableOptimizer = struct
@@ -2398,14 +2433,15 @@ module CreateTableOptimizer = struct
 
   let request context (request : create_table_optimizer_request) =
     let input = Json_serializers.create_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateTableOptimizer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_table_optimizer_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateTableOptimizer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_table_optimizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_table_optimizer_request) =
     let input = Json_serializers.create_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateTableOptimizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_table_optimizer_response_of_yojson
       ~error_deserializer
 end
@@ -2455,14 +2491,15 @@ module CreateTrigger = struct
 
   let request context (request : create_trigger_request) =
     let input = Json_serializers.create_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_trigger_request) =
     let input = Json_serializers.create_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_trigger_response_of_yojson ~error_deserializer
 end
 
 module CreateUsageProfile = struct
@@ -2501,14 +2538,15 @@ module CreateUsageProfile = struct
 
   let request context (request : create_usage_profile_request) =
     let input = Json_serializers.create_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateUsageProfile" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_usage_profile_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateUsageProfile"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_usage_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_usage_profile_request) =
     let input = Json_serializers.create_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateUsageProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateUsageProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_usage_profile_response_of_yojson
       ~error_deserializer
 end
@@ -2553,14 +2591,14 @@ module CreateUserDefinedFunction = struct
 
   let request context (request : create_user_defined_function_request) =
     let input = Json_serializers.create_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateUserDefinedFunction" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_defined_function_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_defined_function_request) =
     let input = Json_serializers.create_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.CreateUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_defined_function_response_of_yojson
       ~error_deserializer
@@ -2602,15 +2640,15 @@ module CreateWorkflow = struct
 
   let request context (request : create_workflow_request) =
     let input = Json_serializers.create_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.CreateWorkflow" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.CreateWorkflow"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_workflow_request) =
     let input = Json_serializers.create_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.CreateWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.CreateWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_workflow_response_of_yojson ~error_deserializer
 end
 
 module DeleteAsset = struct
@@ -2643,14 +2681,15 @@ module DeleteAsset = struct
 
   let request context (request : delete_asset_request) =
     let input = Json_serializers.delete_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteAsset" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteAsset"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_asset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_asset_request) =
     let input = Json_serializers.delete_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteAsset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_asset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteAsset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_asset_response_of_yojson ~error_deserializer
 end
 
 module DeleteAssetType = struct
@@ -2683,14 +2722,16 @@ module DeleteAssetType = struct
 
   let request context (request : delete_asset_type_request) =
     let input = Json_serializers.delete_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteAssetType" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_asset_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteAssetType"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_asset_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_asset_type_request) =
     let input = Json_serializers.delete_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteAssetType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_asset_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteAssetType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_asset_type_response_of_yojson
       ~error_deserializer
 end
 
@@ -2728,14 +2769,15 @@ module DeleteAttachment = struct
 
   let request context (request : delete_attachment_request) =
     let input = Json_serializers.delete_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteAttachment" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_attachment_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteAttachment"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_attachment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_attachment_request) =
     let input = Json_serializers.delete_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteAttachment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteAttachment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_attachment_response_of_yojson
       ~error_deserializer
 end
@@ -2764,14 +2806,16 @@ module DeleteBlueprint = struct
 
   let request context (request : delete_blueprint_request) =
     let input = Json_serializers.delete_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteBlueprint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteBlueprint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_blueprint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_blueprint_request) =
     let input = Json_serializers.delete_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteBlueprint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteBlueprint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_blueprint_response_of_yojson
       ~error_deserializer
 end
 
@@ -2818,14 +2862,15 @@ module DeleteCatalog = struct
 
   let request context (request : delete_catalog_request) =
     let input = Json_serializers.delete_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteCatalog" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteCatalog"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_catalog_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_catalog_request) =
     let input = Json_serializers.delete_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteCatalog" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_catalog_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteCatalog" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_catalog_response_of_yojson ~error_deserializer
 end
 
 module DeleteClassifier = struct
@@ -2849,14 +2894,15 @@ module DeleteClassifier = struct
 
   let request context (request : delete_classifier_request) =
     let input = Json_serializers.delete_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteClassifier" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_classifier_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteClassifier"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_classifier_request) =
     let input = Json_serializers.delete_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_classifier_response_of_yojson
       ~error_deserializer
 end
@@ -2893,15 +2939,15 @@ module DeleteColumnStatisticsForPartition = struct
 
   let request context (request : delete_column_statistics_for_partition_request) =
     let input = Json_serializers.delete_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteColumnStatisticsForPartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_column_statistics_for_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_column_statistics_for_partition_request) =
     let input = Json_serializers.delete_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_column_statistics_for_partition_response_of_yojson
@@ -2940,14 +2986,14 @@ module DeleteColumnStatisticsForTable = struct
 
   let request context (request : delete_column_statistics_for_table_request) =
     let input = Json_serializers.delete_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteColumnStatisticsForTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_column_statistics_for_table_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_column_statistics_for_table_request) =
     let input = Json_serializers.delete_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_column_statistics_for_table_response_of_yojson
       ~error_deserializer
@@ -2977,15 +3023,15 @@ module DeleteColumnStatisticsTaskSettings = struct
 
   let request context (request : delete_column_statistics_task_settings_request) =
     let input = Json_serializers.delete_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteColumnStatisticsTaskSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_column_statistics_task_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_column_statistics_task_settings_request) =
     let input = Json_serializers.delete_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_column_statistics_task_settings_response_of_yojson
@@ -3013,14 +3059,15 @@ module DeleteConnection = struct
 
   let request context (request : delete_connection_request) =
     let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteConnection" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteConnection"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_request) =
     let input = Json_serializers.delete_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
 end
@@ -3059,14 +3106,15 @@ module DeleteConnectionType = struct
 
   let request context (request : delete_connection_type_request) =
     let input = Json_serializers.delete_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteConnectionType" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_connection_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteConnectionType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_connection_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_type_request) =
     let input = Json_serializers.delete_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteConnectionType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteConnectionType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_type_response_of_yojson
       ~error_deserializer
 end
@@ -3100,14 +3148,15 @@ module DeleteCrawler = struct
 
   let request context (request : delete_crawler_request) =
     let input = Json_serializers.delete_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_crawler_request) =
     let input = Json_serializers.delete_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_crawler_response_of_yojson ~error_deserializer
 end
 
 module DeleteCustomEntityType = struct
@@ -3141,15 +3190,15 @@ module DeleteCustomEntityType = struct
 
   let request context (request : delete_custom_entity_type_request) =
     let input = Json_serializers.delete_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteCustomEntityType" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteCustomEntityType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_custom_entity_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_custom_entity_type_request) =
     let input = Json_serializers.delete_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteCustomEntityType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteCustomEntityType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_custom_entity_type_response_of_yojson
       ~error_deserializer
 end
@@ -3182,15 +3231,15 @@ module DeleteDataQualityRuleset = struct
 
   let request context (request : delete_data_quality_ruleset_request) =
     let input = Json_serializers.delete_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteDataQualityRuleset" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_data_quality_ruleset_request) =
     let input = Json_serializers.delete_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteDataQualityRuleset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 end
@@ -3236,15 +3285,15 @@ module DeleteDatabase = struct
 
   let request context (request : delete_database_request) =
     let input = Json_serializers.delete_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteDatabase" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteDatabase"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_database_request) =
     let input = Json_serializers.delete_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_database_response_of_yojson ~error_deserializer
 end
 
 module DeleteDevEndpoint = struct
@@ -3275,14 +3324,15 @@ module DeleteDevEndpoint = struct
 
   let request context (request : delete_dev_endpoint_request) =
     let input = Json_serializers.delete_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteDevEndpoint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_dev_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteDevEndpoint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_dev_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_dev_endpoint_request) =
     let input = Json_serializers.delete_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteDevEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteDevEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_dev_endpoint_response_of_yojson
       ~error_deserializer
 end
@@ -3320,14 +3370,16 @@ module DeleteFormType = struct
 
   let request context (request : delete_form_type_request) =
     let input = Json_serializers.delete_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteFormType" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_form_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteFormType"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_form_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_form_type_request) =
     let input = Json_serializers.delete_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteFormType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_form_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteFormType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_form_type_response_of_yojson
       ~error_deserializer
 end
 
@@ -3364,15 +3416,15 @@ module DeleteGlossary = struct
 
   let request context (request : delete_glossary_request) =
     let input = Json_serializers.delete_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteGlossary" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteGlossary"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_glossary_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_glossary_request) =
     let input = Json_serializers.delete_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteGlossary" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteGlossary" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_glossary_response_of_yojson ~error_deserializer
 end
 
 module DeleteGlossaryTerm = struct
@@ -3405,14 +3457,15 @@ module DeleteGlossaryTerm = struct
 
   let request context (request : delete_glossary_term_request) =
     let input = Json_serializers.delete_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteGlossaryTerm" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_glossary_term_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteGlossaryTerm"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_glossary_term_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_glossary_term_request) =
     let input = Json_serializers.delete_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteGlossaryTerm"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteGlossaryTerm" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_glossary_term_response_of_yojson
       ~error_deserializer
 end
@@ -3454,8 +3507,8 @@ module DeleteGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.delete_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteGlueIdentityCenterConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_glue_identity_center_configuration_response_of_yojson
       ~error_deserializer
@@ -3464,7 +3517,7 @@ module DeleteGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.delete_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_glue_identity_center_configuration_response_of_yojson
@@ -3523,14 +3576,15 @@ module DeleteIntegration = struct
 
   let request context (request : delete_integration_request) =
     let input = Json_serializers.delete_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteIntegration" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_integration_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteIntegration"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_integration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_integration_request) =
     let input = Json_serializers.delete_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteIntegration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteIntegration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_integration_response_of_yojson
       ~error_deserializer
 end
@@ -3573,15 +3627,15 @@ module DeleteIntegrationResourceProperty = struct
 
   let request context (request : delete_integration_resource_property_request) =
     let input = Json_serializers.delete_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteIntegrationResourceProperty"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_integration_resource_property_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_integration_resource_property_request) =
     let input = Json_serializers.delete_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_integration_resource_property_response_of_yojson
@@ -3626,14 +3680,14 @@ module DeleteIntegrationTableProperties = struct
 
   let request context (request : delete_integration_table_properties_request) =
     let input = Json_serializers.delete_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteIntegrationTableProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_integration_table_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_integration_table_properties_request) =
     let input = Json_serializers.delete_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_integration_table_properties_response_of_yojson
       ~error_deserializer
@@ -3663,14 +3717,15 @@ module DeleteJob = struct
 
   let request context (request : delete_job_request) =
     let input = Json_serializers.delete_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.delete_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteJob" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.delete_job_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : delete_job_request) =
     let input = Json_serializers.delete_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteJob" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteJob" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_job_response_of_yojson ~error_deserializer
 end
 
 module DeleteMLTransform = struct
@@ -3701,14 +3756,15 @@ module DeleteMLTransform = struct
 
   let request context (request : delete_ml_transform_request) =
     let input = Json_serializers.delete_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteMLTransform" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_ml_transform_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteMLTransform"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_ml_transform_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_ml_transform_request) =
     let input = Json_serializers.delete_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteMLTransform"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteMLTransform" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_ml_transform_response_of_yojson
       ~error_deserializer
 end
@@ -3741,14 +3797,16 @@ module DeletePartition = struct
 
   let request context (request : delete_partition_request) =
     let input = Json_serializers.delete_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeletePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeletePartition"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_partition_request) =
     let input = Json_serializers.delete_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeletePartition" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeletePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_partition_response_of_yojson
       ~error_deserializer
 end
 
@@ -3787,14 +3845,15 @@ module DeletePartitionIndex = struct
 
   let request context (request : delete_partition_index_request) =
     let input = Json_serializers.delete_partition_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeletePartitionIndex" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_partition_index_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeletePartitionIndex" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_partition_index_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_partition_index_request) =
     let input = Json_serializers.delete_partition_index_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeletePartitionIndex"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeletePartitionIndex" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_partition_index_response_of_yojson
       ~error_deserializer
 end
@@ -3826,15 +3885,15 @@ module DeleteRegistry = struct
 
   let request context (request : delete_registry_input) =
     let input = Json_serializers.delete_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteRegistry" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteRegistry"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_registry_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_registry_input) =
     let input = Json_serializers.delete_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteRegistry" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteRegistry" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_registry_response_of_yojson ~error_deserializer
 end
 
 module DeleteResourcePolicy = struct
@@ -3869,14 +3928,15 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteResourcePolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteResourcePolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_resource_policy_response_of_yojson
       ~error_deserializer
 end
@@ -3908,14 +3968,15 @@ module DeleteSchema = struct
 
   let request context (request : delete_schema_input) =
     let input = Json_serializers.delete_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteSchema" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteSchema"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_schema_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_schema_input) =
     let input = Json_serializers.delete_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_schema_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_schema_response_of_yojson ~error_deserializer
 end
 
 module DeleteSchemaVersions = struct
@@ -3945,14 +4006,15 @@ module DeleteSchemaVersions = struct
 
   let request context (request : delete_schema_versions_input) =
     let input = Json_serializers.delete_schema_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteSchemaVersions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_schema_versions_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteSchemaVersions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_schema_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_schema_versions_input) =
     let input = Json_serializers.delete_schema_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteSchemaVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteSchemaVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_schema_versions_response_of_yojson
       ~error_deserializer
 end
@@ -3985,14 +4047,14 @@ module DeleteSecurityConfiguration = struct
 
   let request context (request : delete_security_configuration_request) =
     let input = Json_serializers.delete_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteSecurityConfiguration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_security_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_security_configuration_request) =
     let input = Json_serializers.delete_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_security_configuration_response_of_yojson
       ~error_deserializer
@@ -4033,14 +4095,15 @@ module DeleteSession = struct
 
   let request context (request : delete_session_request) =
     let input = Json_serializers.delete_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteSession" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteSession"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_session_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_session_request) =
     let input = Json_serializers.delete_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteSession" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_session_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteSession" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_session_response_of_yojson ~error_deserializer
 end
 
 module DeleteTable = struct
@@ -4088,14 +4151,15 @@ module DeleteTable = struct
 
   let request context (request : delete_table_request) =
     let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteTable" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteTable"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_table_request) =
     let input = Json_serializers.delete_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_table_response_of_yojson ~error_deserializer
 end
 
 module DeleteTableOptimizer = struct
@@ -4128,14 +4192,15 @@ module DeleteTableOptimizer = struct
 
   let request context (request : delete_table_optimizer_request) =
     let input = Json_serializers.delete_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteTableOptimizer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_table_optimizer_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteTableOptimizer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_table_optimizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_table_optimizer_request) =
     let input = Json_serializers.delete_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteTableOptimizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_table_optimizer_response_of_yojson
       ~error_deserializer
 end
@@ -4168,14 +4233,15 @@ module DeleteTableVersion = struct
 
   let request context (request : delete_table_version_request) =
     let input = Json_serializers.delete_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteTableVersion" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_table_version_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteTableVersion"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_table_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_table_version_request) =
     let input = Json_serializers.delete_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteTableVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteTableVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_table_version_response_of_yojson
       ~error_deserializer
 end
@@ -4208,14 +4274,15 @@ module DeleteTrigger = struct
 
   let request context (request : delete_trigger_request) =
     let input = Json_serializers.delete_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_trigger_request) =
     let input = Json_serializers.delete_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_trigger_response_of_yojson ~error_deserializer
 end
 
 module DeleteUsageProfile = struct
@@ -4246,14 +4313,15 @@ module DeleteUsageProfile = struct
 
   let request context (request : delete_usage_profile_request) =
     let input = Json_serializers.delete_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteUsageProfile" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_usage_profile_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteUsageProfile"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_usage_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_usage_profile_request) =
     let input = Json_serializers.delete_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteUsageProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteUsageProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_usage_profile_response_of_yojson
       ~error_deserializer
 end
@@ -4286,14 +4354,14 @@ module DeleteUserDefinedFunction = struct
 
   let request context (request : delete_user_defined_function_request) =
     let input = Json_serializers.delete_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteUserDefinedFunction" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_defined_function_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_defined_function_request) =
     let input = Json_serializers.delete_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DeleteUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_defined_function_response_of_yojson
       ~error_deserializer
@@ -4327,15 +4395,15 @@ module DeleteWorkflow = struct
 
   let request context (request : delete_workflow_request) =
     let input = Json_serializers.delete_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DeleteWorkflow" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DeleteWorkflow"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_workflow_request) =
     let input = Json_serializers.delete_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DeleteWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DeleteWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_workflow_response_of_yojson ~error_deserializer
 end
 
 module DescribeConnectionType = struct
@@ -4364,15 +4432,15 @@ module DescribeConnectionType = struct
 
   let request context (request : describe_connection_type_request) =
     let input = Json_serializers.describe_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DescribeConnectionType" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeConnectionType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connection_type_request) =
     let input = Json_serializers.describe_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DescribeConnectionType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeConnectionType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connection_type_response_of_yojson
       ~error_deserializer
 end
@@ -4415,15 +4483,15 @@ module DescribeEntity = struct
 
   let request context (request : describe_entity_request) =
     let input = Json_serializers.describe_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DescribeEntity" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.DescribeEntity"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_entity_request) =
     let input = Json_serializers.describe_entity_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DescribeEntity" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeEntity" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_entity_response_of_yojson ~error_deserializer
 end
 
 module DescribeInboundIntegrations = struct
@@ -4471,14 +4539,14 @@ module DescribeInboundIntegrations = struct
 
   let request context (request : describe_inbound_integrations_request) =
     let input = Json_serializers.describe_inbound_integrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DescribeInboundIntegrations" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeInboundIntegrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_inbound_integrations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_inbound_integrations_request) =
     let input = Json_serializers.describe_inbound_integrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DescribeInboundIntegrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_inbound_integrations_response_of_yojson
       ~error_deserializer
@@ -4522,14 +4590,15 @@ module DescribeIntegrations = struct
 
   let request context (request : describe_integrations_request) =
     let input = Json_serializers.describe_integrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DescribeIntegrations" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.describe_integrations_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeIntegrations" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_integrations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_integrations_request) =
     let input = Json_serializers.describe_integrations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.DescribeIntegrations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DescribeIntegrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_integrations_response_of_yojson
       ~error_deserializer
 end
@@ -4568,14 +4637,14 @@ module DisassociateGlossaryTerms = struct
 
   let request context (request : disassociate_glossary_terms_request) =
     let input = Json_serializers.disassociate_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.DisassociateGlossaryTerms" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.DisassociateGlossaryTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_glossary_terms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_glossary_terms_request) =
     let input = Json_serializers.disassociate_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.DisassociateGlossaryTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_glossary_terms_response_of_yojson
       ~error_deserializer
@@ -4611,14 +4680,15 @@ module GetAsset = struct
 
   let request context (request : get_asset_input) =
     let input = Json_serializers.get_asset_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetAsset" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_asset_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetAsset" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_asset_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_asset_input) =
     let input = Json_serializers.get_asset_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetAsset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_asset_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetAsset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_asset_output_of_yojson ~error_deserializer
 end
 
 module GetAssetType = struct
@@ -4651,14 +4721,15 @@ module GetAssetType = struct
 
   let request context (request : get_asset_type_request) =
     let input = Json_serializers.get_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetAssetType" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetAssetType"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_asset_type_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_asset_type_request) =
     let input = Json_serializers.get_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetAssetType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_asset_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetAssetType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_asset_type_response_of_yojson ~error_deserializer
 end
 
 module GetBlueprint = struct
@@ -4689,14 +4760,15 @@ module GetBlueprint = struct
 
   let request context (request : get_blueprint_request) =
     let input = Json_serializers.get_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetBlueprint" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetBlueprint"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_blueprint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_blueprint_request) =
     let input = Json_serializers.get_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetBlueprint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_blueprint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetBlueprint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_blueprint_response_of_yojson ~error_deserializer
 end
 
 module GetBlueprintRun = struct
@@ -4724,14 +4796,16 @@ module GetBlueprintRun = struct
 
   let request context (request : get_blueprint_run_request) =
     let input = Json_serializers.get_blueprint_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetBlueprintRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_blueprint_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetBlueprintRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_blueprint_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_blueprint_run_request) =
     let input = Json_serializers.get_blueprint_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetBlueprintRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_blueprint_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetBlueprintRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_blueprint_run_response_of_yojson
       ~error_deserializer
 end
 
@@ -4763,14 +4837,15 @@ module GetBlueprintRuns = struct
 
   let request context (request : get_blueprint_runs_request) =
     let input = Json_serializers.get_blueprint_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetBlueprintRuns" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_blueprint_runs_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetBlueprintRuns"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_blueprint_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_blueprint_runs_request) =
     let input = Json_serializers.get_blueprint_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetBlueprintRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetBlueprintRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_blueprint_runs_response_of_yojson
       ~error_deserializer
 end
@@ -4819,14 +4894,15 @@ module GetCatalog = struct
 
   let request context (request : get_catalog_request) =
     let input = Json_serializers.get_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCatalog" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetCatalog"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_catalog_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_catalog_request) =
     let input = Json_serializers.get_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCatalog" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_catalog_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCatalog" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_catalog_response_of_yojson ~error_deserializer
 end
 
 module GetCatalogImportStatus = struct
@@ -4850,15 +4926,15 @@ module GetCatalogImportStatus = struct
 
   let request context (request : get_catalog_import_status_request) =
     let input = Json_serializers.get_catalog_import_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCatalogImportStatus" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCatalogImportStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_catalog_import_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_catalog_import_status_request) =
     let input = Json_serializers.get_catalog_import_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCatalogImportStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCatalogImportStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_catalog_import_status_response_of_yojson
       ~error_deserializer
 end
@@ -4907,14 +4983,15 @@ module GetCatalogs = struct
 
   let request context (request : get_catalogs_request) =
     let input = Json_serializers.get_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCatalogs" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetCatalogs"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_catalogs_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_catalogs_request) =
     let input = Json_serializers.get_catalogs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCatalogs" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_catalogs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCatalogs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_catalogs_response_of_yojson ~error_deserializer
 end
 
 module GetClassifier = struct
@@ -4938,14 +5015,15 @@ module GetClassifier = struct
 
   let request context (request : get_classifier_request) =
     let input = Json_serializers.get_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetClassifier" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetClassifier"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_classifier_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_classifier_request) =
     let input = Json_serializers.get_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetClassifier" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_classifier_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetClassifier" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_classifier_response_of_yojson ~error_deserializer
 end
 
 module GetClassifiers = struct
@@ -4965,15 +5043,15 @@ module GetClassifiers = struct
 
   let request context (request : get_classifiers_request) =
     let input = Json_serializers.get_classifiers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetClassifiers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_classifiers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetClassifiers"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_classifiers_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_classifiers_request) =
     let input = Json_serializers.get_classifiers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetClassifiers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_classifiers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetClassifiers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_classifiers_response_of_yojson ~error_deserializer
 end
 
 module GetColumnStatisticsForPartition = struct
@@ -5008,14 +5086,14 @@ module GetColumnStatisticsForPartition = struct
 
   let request context (request : get_column_statistics_for_partition_request) =
     let input = Json_serializers.get_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetColumnStatisticsForPartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_for_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_column_statistics_for_partition_request) =
     let input = Json_serializers.get_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_for_partition_response_of_yojson
       ~error_deserializer
@@ -5053,14 +5131,14 @@ module GetColumnStatisticsForTable = struct
 
   let request context (request : get_column_statistics_for_table_request) =
     let input = Json_serializers.get_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetColumnStatisticsForTable" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_for_table_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_column_statistics_for_table_request) =
     let input = Json_serializers.get_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_for_table_response_of_yojson
       ~error_deserializer
@@ -5090,14 +5168,14 @@ module GetColumnStatisticsTaskRun = struct
 
   let request context (request : get_column_statistics_task_run_request) =
     let input = Json_serializers.get_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetColumnStatisticsTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_column_statistics_task_run_request) =
     let input = Json_serializers.get_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_run_response_of_yojson
       ~error_deserializer
@@ -5120,14 +5198,14 @@ module GetColumnStatisticsTaskRuns = struct
 
   let request context (request : get_column_statistics_task_runs_request) =
     let input = Json_serializers.get_column_statistics_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetColumnStatisticsTaskRuns" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetColumnStatisticsTaskRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_column_statistics_task_runs_request) =
     let input = Json_serializers.get_column_statistics_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetColumnStatisticsTaskRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_runs_response_of_yojson
       ~error_deserializer
@@ -5157,14 +5235,14 @@ module GetColumnStatisticsTaskSettings = struct
 
   let request context (request : get_column_statistics_task_settings_request) =
     let input = Json_serializers.get_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetColumnStatisticsTaskSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_column_statistics_task_settings_request) =
     let input = Json_serializers.get_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_column_statistics_task_settings_response_of_yojson
       ~error_deserializer
@@ -5198,14 +5276,15 @@ module GetConnection = struct
 
   let request context (request : get_connection_request) =
     let input = Json_serializers.get_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetConnection" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetConnection"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_connection_request) =
     let input = Json_serializers.get_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_connection_response_of_yojson ~error_deserializer
 end
 
 module GetConnections = struct
@@ -5236,15 +5315,15 @@ module GetConnections = struct
 
   let request context (request : get_connections_request) =
     let input = Json_serializers.get_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetConnections" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetConnections"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_connections_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_connections_request) =
     let input = Json_serializers.get_connections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetConnections" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_connections_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetConnections" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_connections_response_of_yojson ~error_deserializer
 end
 
 module GetCrawler = struct
@@ -5268,14 +5347,15 @@ module GetCrawler = struct
 
   let request context (request : get_crawler_request) =
     let input = Json_serializers.get_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_crawler_request) =
     let input = Json_serializers.get_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_crawler_response_of_yojson ~error_deserializer
 end
 
 module GetCrawlerMetrics = struct
@@ -5295,14 +5375,15 @@ module GetCrawlerMetrics = struct
 
   let request context (request : get_crawler_metrics_request) =
     let input = Json_serializers.get_crawler_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCrawlerMetrics" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_crawler_metrics_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetCrawlerMetrics"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_crawler_metrics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_crawler_metrics_request) =
     let input = Json_serializers.get_crawler_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCrawlerMetrics"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCrawlerMetrics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_crawler_metrics_response_of_yojson
       ~error_deserializer
 end
@@ -5324,14 +5405,15 @@ module GetCrawlers = struct
 
   let request context (request : get_crawlers_request) =
     let input = Json_serializers.get_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCrawlers" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetCrawlers"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_crawlers_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_crawlers_request) =
     let input = Json_serializers.get_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCrawlers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_crawlers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCrawlers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_crawlers_response_of_yojson ~error_deserializer
 end
 
 module GetCustomEntityType = struct
@@ -5365,14 +5447,15 @@ module GetCustomEntityType = struct
 
   let request context (request : get_custom_entity_type_request) =
     let input = Json_serializers.get_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetCustomEntityType" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_custom_entity_type_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCustomEntityType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_custom_entity_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_custom_entity_type_request) =
     let input = Json_serializers.get_custom_entity_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetCustomEntityType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetCustomEntityType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_custom_entity_type_response_of_yojson
       ~error_deserializer
 end
@@ -5408,14 +5491,16 @@ module GetDashboardUrl = struct
 
   let request context (request : get_dashboard_url_request) =
     let input = Json_serializers.get_dashboard_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDashboardUrl" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_dashboard_url_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDashboardUrl"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dashboard_url_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_dashboard_url_request) =
     let input = Json_serializers.get_dashboard_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDashboardUrl" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_dashboard_url_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDashboardUrl" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dashboard_url_response_of_yojson
       ~error_deserializer
 end
 
@@ -5443,15 +5528,15 @@ module GetDataCatalogEncryptionSettings = struct
 
   let request context (request : get_data_catalog_encryption_settings_request) =
     let input = Json_serializers.get_data_catalog_encryption_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataCatalogEncryptionSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataCatalogEncryptionSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_catalog_encryption_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_catalog_encryption_settings_request) =
     let input = Json_serializers.get_data_catalog_encryption_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetDataCatalogEncryptionSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_catalog_encryption_settings_response_of_yojson
@@ -5486,14 +5571,15 @@ module GetDataQualityModel = struct
 
   let request context (request : get_data_quality_model_request) =
     let input = Json_serializers.get_data_quality_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityModel" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_data_quality_model_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityModel" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_data_quality_model_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_quality_model_request) =
     let input = Json_serializers.get_data_quality_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDataQualityModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_model_response_of_yojson
       ~error_deserializer
 end
@@ -5526,14 +5612,14 @@ module GetDataQualityModelResult = struct
 
   let request context (request : get_data_quality_model_result_request) =
     let input = Json_serializers.get_data_quality_model_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityModelResult" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityModelResult" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_model_result_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_quality_model_result_request) =
     let input = Json_serializers.get_data_quality_model_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetDataQualityModelResult" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_model_result_response_of_yojson
       ~error_deserializer
@@ -5567,14 +5653,15 @@ module GetDataQualityResult = struct
 
   let request context (request : get_data_quality_result_request) =
     let input = Json_serializers.get_data_quality_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityResult" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_data_quality_result_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityResult" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_data_quality_result_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_quality_result_request) =
     let input = Json_serializers.get_data_quality_result_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDataQualityResult"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityResult" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_result_response_of_yojson
       ~error_deserializer
 end
@@ -5609,8 +5696,8 @@ module GetDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.get_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityRuleRecommendationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_quality_rule_recommendation_run_response_of_yojson
       ~error_deserializer
@@ -5619,7 +5706,7 @@ module GetDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.get_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_quality_rule_recommendation_run_response_of_yojson
@@ -5654,15 +5741,15 @@ module GetDataQualityRuleset = struct
 
   let request context (request : get_data_quality_ruleset_request) =
     let input = Json_serializers.get_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityRuleset" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_quality_ruleset_request) =
     let input = Json_serializers.get_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDataQualityRuleset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 end
@@ -5697,8 +5784,8 @@ module GetDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.get_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataQualityRulesetEvaluationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_quality_ruleset_evaluation_run_response_of_yojson
       ~error_deserializer
@@ -5707,7 +5794,7 @@ module GetDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.get_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_data_quality_ruleset_evaluation_run_response_of_yojson
@@ -5755,14 +5842,15 @@ module GetDatabase = struct
 
   let request context (request : get_database_request) =
     let input = Json_serializers.get_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDatabase" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDatabase"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_database_request) =
     let input = Json_serializers.get_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_database_response_of_yojson ~error_deserializer
 end
 
 module GetDatabases = struct
@@ -5806,14 +5894,15 @@ module GetDatabases = struct
 
   let request context (request : get_databases_request) =
     let input = Json_serializers.get_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDatabases" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDatabases"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_databases_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_databases_request) =
     let input = Json_serializers.get_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDatabases" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_databases_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDatabases" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_databases_response_of_yojson ~error_deserializer
 end
 
 module GetDataflowGraph = struct
@@ -5840,14 +5929,15 @@ module GetDataflowGraph = struct
 
   let request context (request : get_dataflow_graph_request) =
     let input = Json_serializers.get_dataflow_graph_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDataflowGraph" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_dataflow_graph_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDataflowGraph"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dataflow_graph_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_dataflow_graph_request) =
     let input = Json_serializers.get_dataflow_graph_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDataflowGraph"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDataflowGraph" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_dataflow_graph_response_of_yojson
       ~error_deserializer
 end
@@ -5880,14 +5970,16 @@ module GetDevEndpoint = struct
 
   let request context (request : get_dev_endpoint_request) =
     let input = Json_serializers.get_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDevEndpoint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_dev_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDevEndpoint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dev_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_dev_endpoint_request) =
     let input = Json_serializers.get_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDevEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_dev_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDevEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dev_endpoint_response_of_yojson
       ~error_deserializer
 end
 
@@ -5919,14 +6011,16 @@ module GetDevEndpoints = struct
 
   let request context (request : get_dev_endpoints_request) =
     let input = Json_serializers.get_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetDevEndpoints" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_dev_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetDevEndpoints"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dev_endpoints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_dev_endpoints_request) =
     let input = Json_serializers.get_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetDevEndpoints" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_dev_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetDevEndpoints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_dev_endpoints_response_of_yojson
       ~error_deserializer
 end
 
@@ -5968,14 +6062,15 @@ module GetEntityRecords = struct
 
   let request context (request : get_entity_records_request) =
     let input = Json_serializers.get_entity_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetEntityRecords" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_entity_records_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetEntityRecords"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_entity_records_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_entity_records_request) =
     let input = Json_serializers.get_entity_records_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetEntityRecords"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetEntityRecords" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_entity_records_response_of_yojson
       ~error_deserializer
 end
@@ -6010,14 +6105,15 @@ module GetFormType = struct
 
   let request context (request : get_form_type_request) =
     let input = Json_serializers.get_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetFormType" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetFormType"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_form_type_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_form_type_request) =
     let input = Json_serializers.get_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetFormType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_form_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetFormType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_form_type_response_of_yojson ~error_deserializer
 end
 
 module GetGlossary = struct
@@ -6047,14 +6143,15 @@ module GetGlossary = struct
 
   let request context (request : get_glossary_request) =
     let input = Json_serializers.get_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetGlossary" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetGlossary"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_glossary_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_glossary_request) =
     let input = Json_serializers.get_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetGlossary" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetGlossary" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_glossary_response_of_yojson ~error_deserializer
 end
 
 module GetGlossaryTerm = struct
@@ -6084,14 +6181,16 @@ module GetGlossaryTerm = struct
 
   let request context (request : get_glossary_term_request) =
     let input = Json_serializers.get_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetGlossaryTerm" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_glossary_term_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetGlossaryTerm"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_glossary_term_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_glossary_term_request) =
     let input = Json_serializers.get_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetGlossaryTerm" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_glossary_term_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetGlossaryTerm" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_glossary_term_response_of_yojson
       ~error_deserializer
 end
 
@@ -6130,15 +6229,15 @@ module GetGlueIdentityCenterConfiguration = struct
 
   let request context (request : get_glue_identity_center_configuration_request) =
     let input = Json_serializers.get_glue_identity_center_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetGlueIdentityCenterConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_glue_identity_center_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_glue_identity_center_configuration_request) =
     let input = Json_serializers.get_glue_identity_center_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_glue_identity_center_configuration_response_of_yojson
@@ -6183,14 +6282,14 @@ module GetIntegrationResourceProperty = struct
 
   let request context (request : get_integration_resource_property_request) =
     let input = Json_serializers.get_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetIntegrationResourceProperty"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_integration_resource_property_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_integration_resource_property_request) =
     let input = Json_serializers.get_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_integration_resource_property_response_of_yojson
       ~error_deserializer
@@ -6234,14 +6333,14 @@ module GetIntegrationTableProperties = struct
 
   let request context (request : get_integration_table_properties_request) =
     let input = Json_serializers.get_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetIntegrationTableProperties" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_integration_table_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_integration_table_properties_request) =
     let input = Json_serializers.get_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_integration_table_properties_response_of_yojson
       ~error_deserializer
@@ -6275,13 +6374,15 @@ module GetJob = struct
 
   let request context (request : get_job_request) =
     let input = Json_serializers.get_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetJob" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_job_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_job_request) =
     let input = Json_serializers.get_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetJob" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetJob" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_job_response_of_yojson ~error_deserializer
 end
 
 module GetJobBookmark = struct
@@ -6315,14 +6416,16 @@ module GetJobBookmark = struct
 
   let request context (request : get_job_bookmark_request) =
     let input = Json_serializers.get_job_bookmark_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetJobBookmark" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_job_bookmark_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetJobBookmark"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_job_bookmark_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_job_bookmark_request) =
     let input = Json_serializers.get_job_bookmark_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetJobBookmark" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_job_bookmark_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetJobBookmark" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_job_bookmark_response_of_yojson
       ~error_deserializer
 end
 
@@ -6354,14 +6457,15 @@ module GetJobRun = struct
 
   let request context (request : get_job_run_request) =
     let input = Json_serializers.get_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetJobRun" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_job_run_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetJobRun" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_job_run_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_job_run_request) =
     let input = Json_serializers.get_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetJobRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_job_run_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetJobRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_job_run_response_of_yojson ~error_deserializer
 end
 
 module GetJobRuns = struct
@@ -6392,14 +6496,15 @@ module GetJobRuns = struct
 
   let request context (request : get_job_runs_request) =
     let input = Json_serializers.get_job_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetJobRuns" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetJobRuns"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_job_runs_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_job_runs_request) =
     let input = Json_serializers.get_job_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetJobRuns" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_job_runs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetJobRuns" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_job_runs_response_of_yojson ~error_deserializer
 end
 
 module GetJobs = struct
@@ -6430,14 +6535,15 @@ module GetJobs = struct
 
   let request context (request : get_jobs_request) =
     let input = Json_serializers.get_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_jobs_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetJobs" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_jobs_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_jobs_request) =
     let input = Json_serializers.get_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetJobs" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetJobs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_jobs_response_of_yojson ~error_deserializer
 end
 
 module GetMLTaskRun = struct
@@ -6468,14 +6574,15 @@ module GetMLTaskRun = struct
 
   let request context (request : get_ml_task_run_request) =
     let input = Json_serializers.get_ml_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMLTaskRun" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetMLTaskRun"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ml_task_run_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_ml_task_run_request) =
     let input = Json_serializers.get_ml_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetMLTaskRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_ml_task_run_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMLTaskRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_task_run_response_of_yojson ~error_deserializer
 end
 
 module GetMLTaskRuns = struct
@@ -6506,14 +6613,16 @@ module GetMLTaskRuns = struct
 
   let request context (request : get_ml_task_runs_request) =
     let input = Json_serializers.get_ml_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMLTaskRuns" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetMLTaskRuns"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ml_task_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ml_task_runs_request) =
     let input = Json_serializers.get_ml_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetMLTaskRuns" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_ml_task_runs_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMLTaskRuns" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_task_runs_response_of_yojson
       ~error_deserializer
 end
 
@@ -6545,14 +6654,16 @@ module GetMLTransform = struct
 
   let request context (request : get_ml_transform_request) =
     let input = Json_serializers.get_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMLTransform" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_ml_transform_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetMLTransform"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_transform_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ml_transform_request) =
     let input = Json_serializers.get_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetMLTransform" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_ml_transform_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMLTransform" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_transform_response_of_yojson
       ~error_deserializer
 end
 
@@ -6584,14 +6695,16 @@ module GetMLTransforms = struct
 
   let request context (request : get_ml_transforms_request) =
     let input = Json_serializers.get_ml_transforms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMLTransforms" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_ml_transforms_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetMLTransforms"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_transforms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ml_transforms_request) =
     let input = Json_serializers.get_ml_transforms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetMLTransforms" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_ml_transforms_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMLTransforms" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_ml_transforms_response_of_yojson
       ~error_deserializer
 end
 
@@ -6623,14 +6736,15 @@ module GetMapping = struct
 
   let request context (request : get_mapping_request) =
     let input = Json_serializers.get_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMapping" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetMapping"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_mapping_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_mapping_request) =
     let input = Json_serializers.get_mapping_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetMapping" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_mapping_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMapping" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_mapping_response_of_yojson ~error_deserializer
 end
 
 module GetMaterializedViewRefreshTaskRun = struct
@@ -6660,15 +6774,15 @@ module GetMaterializedViewRefreshTaskRun = struct
 
   let request context (request : get_materialized_view_refresh_task_run_request) =
     let input = Json_serializers.get_materialized_view_refresh_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetMaterializedViewRefreshTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_materialized_view_refresh_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_materialized_view_refresh_task_run_request) =
     let input = Json_serializers.get_materialized_view_refresh_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.get_materialized_view_refresh_task_run_response_of_yojson
@@ -6716,14 +6830,15 @@ module GetPartition = struct
 
   let request context (request : get_partition_request) =
     let input = Json_serializers.get_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetPartition" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetPartition"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_partition_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_partition_request) =
     let input = Json_serializers.get_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetPartition" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_partition_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetPartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_partition_response_of_yojson ~error_deserializer
 end
 
 module GetPartitionIndexes = struct
@@ -6757,14 +6872,15 @@ module GetPartitionIndexes = struct
 
   let request context (request : get_partition_indexes_request) =
     let input = Json_serializers.get_partition_indexes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetPartitionIndexes" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_partition_indexes_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetPartitionIndexes" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_partition_indexes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_partition_indexes_request) =
     let input = Json_serializers.get_partition_indexes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetPartitionIndexes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetPartitionIndexes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_partition_indexes_response_of_yojson
       ~error_deserializer
 end
@@ -6817,14 +6933,15 @@ module GetPartitions = struct
 
   let request context (request : get_partitions_request) =
     let input = Json_serializers.get_partitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetPartitions" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetPartitions"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_partitions_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_partitions_request) =
     let input = Json_serializers.get_partitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetPartitions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_partitions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetPartitions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_partitions_response_of_yojson ~error_deserializer
 end
 
 module GetPlan = struct
@@ -6851,14 +6968,15 @@ module GetPlan = struct
 
   let request context (request : get_plan_request) =
     let input = Json_serializers.get_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetPlan" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_plan_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetPlan" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_plan_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_plan_request) =
     let input = Json_serializers.get_plan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetPlan" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_plan_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetPlan" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_plan_response_of_yojson ~error_deserializer
 end
 
 module GetRegistry = struct
@@ -6888,14 +7006,15 @@ module GetRegistry = struct
 
   let request context (request : get_registry_input) =
     let input = Json_serializers.get_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetRegistry" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetRegistry"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_registry_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_registry_input) =
     let input = Json_serializers.get_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetRegistry" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetRegistry" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_registry_response_of_yojson ~error_deserializer
 end
 
 module GetResourcePolicies = struct
@@ -6926,14 +7045,15 @@ module GetResourcePolicies = struct
 
   let request context (request : get_resource_policies_request) =
     let input = Json_serializers.get_resource_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetResourcePolicies" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_resource_policies_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetResourcePolicies" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_policies_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_policies_request) =
     let input = Json_serializers.get_resource_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetResourcePolicies"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetResourcePolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_policies_response_of_yojson
       ~error_deserializer
 end
@@ -6966,14 +7086,15 @@ module GetResourcePolicy = struct
 
   let request context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetResourcePolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetResourcePolicy"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_policy_request) =
     let input = Json_serializers.get_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_policy_response_of_yojson
       ~error_deserializer
 end
@@ -7005,14 +7126,15 @@ module GetSchema = struct
 
   let request context (request : get_schema_input) =
     let input = Json_serializers.get_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSchema" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_schema_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetSchema" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_schema_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_schema_input) =
     let input = Json_serializers.get_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_schema_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_schema_response_of_yojson ~error_deserializer
 end
 
 module GetSchemaByDefinition = struct
@@ -7042,15 +7164,15 @@ module GetSchemaByDefinition = struct
 
   let request context (request : get_schema_by_definition_input) =
     let input = Json_serializers.get_schema_by_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSchemaByDefinition" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchemaByDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_schema_by_definition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_schema_by_definition_input) =
     let input = Json_serializers.get_schema_by_definition_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSchemaByDefinition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchemaByDefinition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_schema_by_definition_response_of_yojson
       ~error_deserializer
 end
@@ -7082,14 +7204,15 @@ module GetSchemaVersion = struct
 
   let request context (request : get_schema_version_input) =
     let input = Json_serializers.get_schema_version_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSchemaVersion" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_schema_version_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetSchemaVersion"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_schema_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_schema_version_input) =
     let input = Json_serializers.get_schema_version_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSchemaVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchemaVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_schema_version_response_of_yojson
       ~error_deserializer
 end
@@ -7121,15 +7244,15 @@ module GetSchemaVersionsDiff = struct
 
   let request context (request : get_schema_versions_diff_input) =
     let input = Json_serializers.get_schema_versions_diff_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSchemaVersionsDiff" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchemaVersionsDiff" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_schema_versions_diff_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_schema_versions_diff_input) =
     let input = Json_serializers.get_schema_versions_diff_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSchemaVersionsDiff"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSchemaVersionsDiff" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_schema_versions_diff_response_of_yojson
       ~error_deserializer
 end
@@ -7162,15 +7285,15 @@ module GetSecurityConfiguration = struct
 
   let request context (request : get_security_configuration_request) =
     let input = Json_serializers.get_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSecurityConfiguration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_security_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_security_configuration_request) =
     let input = Json_serializers.get_security_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSecurityConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSecurityConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_security_configuration_response_of_yojson
       ~error_deserializer
 end
@@ -7203,14 +7326,14 @@ module GetSecurityConfigurations = struct
 
   let request context (request : get_security_configurations_request) =
     let input = Json_serializers.get_security_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSecurityConfigurations" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSecurityConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_security_configurations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_security_configurations_request) =
     let input = Json_serializers.get_security_configurations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetSecurityConfigurations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_security_configurations_response_of_yojson
       ~error_deserializer
@@ -7247,14 +7370,15 @@ module GetSession = struct
 
   let request context (request : get_session_request) =
     let input = Json_serializers.get_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSession" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetSession"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_session_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_session_request) =
     let input = Json_serializers.get_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSession" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_session_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSession" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_session_response_of_yojson ~error_deserializer
 end
 
 module GetSessionEndpoint = struct
@@ -7296,14 +7420,15 @@ module GetSessionEndpoint = struct
 
   let request context (request : get_session_endpoint_request) =
     let input = Json_serializers.get_session_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetSessionEndpoint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_session_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetSessionEndpoint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_session_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_session_endpoint_request) =
     let input = Json_serializers.get_session_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetSessionEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetSessionEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_session_endpoint_response_of_yojson
       ~error_deserializer
 end
@@ -7343,14 +7468,15 @@ module GetStatement = struct
 
   let request context (request : get_statement_request) =
     let input = Json_serializers.get_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetStatement" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetStatement"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_statement_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_statement_request) =
     let input = Json_serializers.get_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetStatement" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_statement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetStatement" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_statement_response_of_yojson ~error_deserializer
 end
 
 module GetTable = struct
@@ -7398,14 +7524,15 @@ module GetTable = struct
 
   let request context (request : get_table_request) =
     let input = Json_serializers.get_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTable" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_table_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTable" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_table_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_table_request) =
     let input = Json_serializers.get_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_table_response_of_yojson ~error_deserializer
 end
 
 module GetTableOptimizer = struct
@@ -7438,14 +7565,15 @@ module GetTableOptimizer = struct
 
   let request context (request : get_table_optimizer_request) =
     let input = Json_serializers.get_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTableOptimizer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_table_optimizer_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTableOptimizer"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_table_optimizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_table_optimizer_request) =
     let input = Json_serializers.get_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTableOptimizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_table_optimizer_response_of_yojson
       ~error_deserializer
 end
@@ -7482,14 +7610,16 @@ module GetTableVersion = struct
 
   let request context (request : get_table_version_request) =
     let input = Json_serializers.get_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTableVersion" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_table_version_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTableVersion"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_table_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_table_version_request) =
     let input = Json_serializers.get_table_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTableVersion" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_table_version_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTableVersion" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_table_version_response_of_yojson
       ~error_deserializer
 end
 
@@ -7525,14 +7655,15 @@ module GetTableVersions = struct
 
   let request context (request : get_table_versions_request) =
     let input = Json_serializers.get_table_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTableVersions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_table_versions_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTableVersions"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_table_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_table_versions_request) =
     let input = Json_serializers.get_table_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTableVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTableVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_table_versions_response_of_yojson
       ~error_deserializer
 end
@@ -7578,14 +7709,15 @@ module GetTables = struct
 
   let request context (request : get_tables_request) =
     let input = Json_serializers.get_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTables" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_tables_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTables" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_tables_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_tables_request) =
     let input = Json_serializers.get_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTables" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_tables_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTables" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_tables_response_of_yojson ~error_deserializer
 end
 
 module GetTags = struct
@@ -7616,14 +7748,15 @@ module GetTags = struct
 
   let request context (request : get_tags_request) =
     let input = Json_serializers.get_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTags" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.get_tags_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTags" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.get_tags_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_tags_request) =
     let input = Json_serializers.get_tags_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTags" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_tags_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTags" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_tags_response_of_yojson ~error_deserializer
 end
 
 module GetTrigger = struct
@@ -7654,14 +7787,15 @@ module GetTrigger = struct
 
   let request context (request : get_trigger_request) =
     let input = Json_serializers.get_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_trigger_request) =
     let input = Json_serializers.get_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_trigger_response_of_yojson ~error_deserializer
 end
 
 module GetTriggers = struct
@@ -7692,14 +7826,15 @@ module GetTriggers = struct
 
   let request context (request : get_triggers_request) =
     let input = Json_serializers.get_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetTriggers" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetTriggers"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_triggers_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_triggers_request) =
     let input = Json_serializers.get_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetTriggers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_triggers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetTriggers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_triggers_response_of_yojson ~error_deserializer
 end
 
 module GetUnfilteredPartitionMetadata = struct
@@ -7747,14 +7882,14 @@ module GetUnfilteredPartitionMetadata = struct
 
   let request context (request : get_unfiltered_partition_metadata_request) =
     let input = Json_serializers.get_unfiltered_partition_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUnfilteredPartitionMetadata"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUnfilteredPartitionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_partition_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_unfiltered_partition_metadata_request) =
     let input = Json_serializers.get_unfiltered_partition_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetUnfilteredPartitionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_partition_metadata_response_of_yojson
       ~error_deserializer
@@ -7805,14 +7940,14 @@ module GetUnfilteredPartitionsMetadata = struct
 
   let request context (request : get_unfiltered_partitions_metadata_request) =
     let input = Json_serializers.get_unfiltered_partitions_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUnfilteredPartitionsMetadata"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUnfilteredPartitionsMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_partitions_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_unfiltered_partitions_metadata_request) =
     let input = Json_serializers.get_unfiltered_partitions_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetUnfilteredPartitionsMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_partitions_metadata_response_of_yojson
       ~error_deserializer
@@ -7863,14 +7998,14 @@ module GetUnfilteredTableMetadata = struct
 
   let request context (request : get_unfiltered_table_metadata_request) =
     let input = Json_serializers.get_unfiltered_table_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUnfilteredTableMetadata" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUnfilteredTableMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_table_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_unfiltered_table_metadata_request) =
     let input = Json_serializers.get_unfiltered_table_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.GetUnfilteredTableMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_unfiltered_table_metadata_response_of_yojson
       ~error_deserializer
@@ -7908,14 +8043,16 @@ module GetUsageProfile = struct
 
   let request context (request : get_usage_profile_request) =
     let input = Json_serializers.get_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUsageProfile" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_usage_profile_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetUsageProfile"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_usage_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_usage_profile_request) =
     let input = Json_serializers.get_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetUsageProfile" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_usage_profile_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUsageProfile" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_usage_profile_response_of_yojson
       ~error_deserializer
 end
 
@@ -7951,15 +8088,15 @@ module GetUserDefinedFunction = struct
 
   let request context (request : get_user_defined_function_request) =
     let input = Json_serializers.get_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUserDefinedFunction" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_defined_function_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_user_defined_function_request) =
     let input = Json_serializers.get_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetUserDefinedFunction"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_defined_function_response_of_yojson
       ~error_deserializer
 end
@@ -7996,15 +8133,15 @@ module GetUserDefinedFunctions = struct
 
   let request context (request : get_user_defined_functions_request) =
     let input = Json_serializers.get_user_defined_functions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetUserDefinedFunctions" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUserDefinedFunctions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_defined_functions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_user_defined_functions_request) =
     let input = Json_serializers.get_user_defined_functions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetUserDefinedFunctions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetUserDefinedFunctions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_defined_functions_response_of_yojson
       ~error_deserializer
 end
@@ -8037,14 +8174,15 @@ module GetWorkflow = struct
 
   let request context (request : get_workflow_request) =
     let input = Json_serializers.get_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetWorkflow" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetWorkflow"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_request) =
     let input = Json_serializers.get_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_response_of_yojson ~error_deserializer
 end
 
 module GetWorkflowRun = struct
@@ -8075,14 +8213,16 @@ module GetWorkflowRun = struct
 
   let request context (request : get_workflow_run_request) =
     let input = Json_serializers.get_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetWorkflowRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetWorkflowRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_run_request) =
     let input = Json_serializers.get_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetWorkflowRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetWorkflowRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_run_response_of_yojson
       ~error_deserializer
 end
 
@@ -8114,15 +8254,15 @@ module GetWorkflowRunProperties = struct
 
   let request context (request : get_workflow_run_properties_request) =
     let input = Json_serializers.get_workflow_run_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetWorkflowRunProperties" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetWorkflowRunProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workflow_run_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_run_properties_request) =
     let input = Json_serializers.get_workflow_run_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetWorkflowRunProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetWorkflowRunProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workflow_run_properties_response_of_yojson
       ~error_deserializer
 end
@@ -8155,14 +8295,16 @@ module GetWorkflowRuns = struct
 
   let request context (request : get_workflow_runs_request) =
     let input = Json_serializers.get_workflow_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.GetWorkflowRuns" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_workflow_runs_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.GetWorkflowRuns"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_workflow_runs_request) =
     let input = Json_serializers.get_workflow_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.GetWorkflowRuns" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_workflow_runs_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.GetWorkflowRuns" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_workflow_runs_response_of_yojson
       ~error_deserializer
 end
 
@@ -8187,14 +8329,15 @@ module ImportCatalogToGlue = struct
 
   let request context (request : import_catalog_to_glue_request) =
     let input = Json_serializers.import_catalog_to_glue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ImportCatalogToGlue" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.import_catalog_to_glue_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ImportCatalogToGlue" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.import_catalog_to_glue_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_catalog_to_glue_request) =
     let input = Json_serializers.import_catalog_to_glue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ImportCatalogToGlue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ImportCatalogToGlue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_catalog_to_glue_response_of_yojson
       ~error_deserializer
 end
@@ -8225,14 +8368,16 @@ module ListAssetTypes = struct
 
   let request context (request : list_asset_types_request) =
     let input = Json_serializers.list_asset_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListAssetTypes" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_asset_types_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListAssetTypes"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_asset_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_asset_types_request) =
     let input = Json_serializers.list_asset_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListAssetTypes" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_asset_types_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListAssetTypes" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_asset_types_response_of_yojson
       ~error_deserializer
 end
 
@@ -8260,15 +8405,15 @@ module ListBlueprints = struct
 
   let request context (request : list_blueprints_request) =
     let input = Json_serializers.list_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListBlueprints" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_blueprints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListBlueprints"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_blueprints_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_blueprints_request) =
     let input = Json_serializers.list_blueprints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListBlueprints" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_blueprints_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListBlueprints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_blueprints_response_of_yojson ~error_deserializer
 end
 
 module ListColumnStatisticsTaskRuns = struct
@@ -8288,14 +8433,14 @@ module ListColumnStatisticsTaskRuns = struct
 
   let request context (request : list_column_statistics_task_runs_request) =
     let input = Json_serializers.list_column_statistics_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListColumnStatisticsTaskRuns" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListColumnStatisticsTaskRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_column_statistics_task_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_column_statistics_task_runs_request) =
     let input = Json_serializers.list_column_statistics_task_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListColumnStatisticsTaskRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_column_statistics_task_runs_response_of_yojson
       ~error_deserializer
@@ -8321,14 +8466,15 @@ module ListConnectionTypes = struct
 
   let request context (request : list_connection_types_request) =
     let input = Json_serializers.list_connection_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListConnectionTypes" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_connection_types_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListConnectionTypes" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_connection_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_connection_types_request) =
     let input = Json_serializers.list_connection_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListConnectionTypes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListConnectionTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_connection_types_response_of_yojson
       ~error_deserializer
 end
@@ -8350,14 +8496,15 @@ module ListCrawlers = struct
 
   let request context (request : list_crawlers_request) =
     let input = Json_serializers.list_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListCrawlers" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListCrawlers"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_crawlers_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_crawlers_request) =
     let input = Json_serializers.list_crawlers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListCrawlers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_crawlers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListCrawlers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_crawlers_response_of_yojson ~error_deserializer
 end
 
 module ListCrawls = struct
@@ -8384,14 +8531,15 @@ module ListCrawls = struct
 
   let request context (request : list_crawls_request) =
     let input = Json_serializers.list_crawls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListCrawls" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListCrawls"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_crawls_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_crawls_request) =
     let input = Json_serializers.list_crawls_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListCrawls" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_crawls_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListCrawls" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_crawls_response_of_yojson ~error_deserializer
 end
 
 module ListCustomEntityTypes = struct
@@ -8418,15 +8566,15 @@ module ListCustomEntityTypes = struct
 
   let request context (request : list_custom_entity_types_request) =
     let input = Json_serializers.list_custom_entity_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListCustomEntityTypes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListCustomEntityTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_custom_entity_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_custom_entity_types_request) =
     let input = Json_serializers.list_custom_entity_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListCustomEntityTypes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListCustomEntityTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_custom_entity_types_response_of_yojson
       ~error_deserializer
 end
@@ -8455,15 +8603,15 @@ module ListDataQualityResults = struct
 
   let request context (request : list_data_quality_results_request) =
     let input = Json_serializers.list_data_quality_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityResults" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_results_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_quality_results_request) =
     let input = Json_serializers.list_data_quality_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListDataQualityResults"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_results_response_of_yojson
       ~error_deserializer
 end
@@ -8494,8 +8642,8 @@ module ListDataQualityRuleRecommendationRuns = struct
     let input =
       Json_serializers.list_data_quality_rule_recommendation_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityRuleRecommendationRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityRuleRecommendationRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_rule_recommendation_runs_response_of_yojson
       ~error_deserializer
@@ -8504,7 +8652,7 @@ module ListDataQualityRuleRecommendationRuns = struct
     let input =
       Json_serializers.list_data_quality_rule_recommendation_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListDataQualityRuleRecommendationRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_rule_recommendation_runs_response_of_yojson
@@ -8537,8 +8685,8 @@ module ListDataQualityRulesetEvaluationRuns = struct
     let input =
       Json_serializers.list_data_quality_ruleset_evaluation_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityRulesetEvaluationRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityRulesetEvaluationRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_ruleset_evaluation_runs_response_of_yojson
       ~error_deserializer
@@ -8547,7 +8695,7 @@ module ListDataQualityRulesetEvaluationRuns = struct
     let input =
       Json_serializers.list_data_quality_ruleset_evaluation_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListDataQualityRulesetEvaluationRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_ruleset_evaluation_runs_response_of_yojson
@@ -8582,15 +8730,15 @@ module ListDataQualityRulesets = struct
 
   let request context (request : list_data_quality_rulesets_request) =
     let input = Json_serializers.list_data_quality_rulesets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityRulesets" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityRulesets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_rulesets_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_quality_rulesets_request) =
     let input = Json_serializers.list_data_quality_rulesets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListDataQualityRulesets"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityRulesets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_rulesets_response_of_yojson
       ~error_deserializer
 end
@@ -8617,8 +8765,8 @@ module ListDataQualityStatisticAnnotations = struct
     let input =
       Json_serializers.list_data_quality_statistic_annotations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityStatisticAnnotations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityStatisticAnnotations" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_statistic_annotations_response_of_yojson
       ~error_deserializer
@@ -8627,7 +8775,7 @@ module ListDataQualityStatisticAnnotations = struct
     let input =
       Json_serializers.list_data_quality_statistic_annotations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListDataQualityStatisticAnnotations" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_data_quality_statistic_annotations_response_of_yojson
@@ -8658,14 +8806,14 @@ module ListDataQualityStatistics = struct
 
   let request context (request : list_data_quality_statistics_request) =
     let input = Json_serializers.list_data_quality_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDataQualityStatistics" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDataQualityStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_statistics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_quality_statistics_request) =
     let input = Json_serializers.list_data_quality_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListDataQualityStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_data_quality_statistics_response_of_yojson
       ~error_deserializer
@@ -8699,14 +8847,15 @@ module ListDevEndpoints = struct
 
   let request context (request : list_dev_endpoints_request) =
     let input = Json_serializers.list_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListDevEndpoints" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_dev_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListDevEndpoints"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_dev_endpoints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_dev_endpoints_request) =
     let input = Json_serializers.list_dev_endpoints_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListDevEndpoints"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListDevEndpoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_dev_endpoints_response_of_yojson
       ~error_deserializer
 end
@@ -8749,14 +8898,15 @@ module ListEntities = struct
 
   let request context (request : list_entities_request) =
     let input = Json_serializers.list_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListEntities" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListEntities"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_entities_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_entities_request) =
     let input = Json_serializers.list_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListEntities" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_entities_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListEntities" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_entities_response_of_yojson ~error_deserializer
 end
 
 module ListFormTypes = struct
@@ -8785,14 +8935,15 @@ module ListFormTypes = struct
 
   let request context (request : list_form_types_request) =
     let input = Json_serializers.list_form_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListFormTypes" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListFormTypes"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_form_types_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_form_types_request) =
     let input = Json_serializers.list_form_types_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListFormTypes" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_form_types_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListFormTypes" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_form_types_response_of_yojson ~error_deserializer
 end
 
 module ListGlossaries = struct
@@ -8821,15 +8972,15 @@ module ListGlossaries = struct
 
   let request context (request : list_glossaries_request) =
     let input = Json_serializers.list_glossaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListGlossaries" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_glossaries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListGlossaries"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_glossaries_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_glossaries_request) =
     let input = Json_serializers.list_glossaries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListGlossaries" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_glossaries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListGlossaries" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_glossaries_response_of_yojson ~error_deserializer
 end
 
 module ListGlossaryTerms = struct
@@ -8858,14 +9009,15 @@ module ListGlossaryTerms = struct
 
   let request context (request : list_glossary_terms_request) =
     let input = Json_serializers.list_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListGlossaryTerms" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_glossary_terms_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListGlossaryTerms"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_glossary_terms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_glossary_terms_request) =
     let input = Json_serializers.list_glossary_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListGlossaryTerms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListGlossaryTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_glossary_terms_response_of_yojson
       ~error_deserializer
 end
@@ -8908,15 +9060,15 @@ module ListIntegrationResourceProperties = struct
 
   let request context (request : list_integration_resource_properties_request) =
     let input = Json_serializers.list_integration_resource_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListIntegrationResourceProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListIntegrationResourceProperties" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_integration_resource_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_integration_resource_properties_request) =
     let input = Json_serializers.list_integration_resource_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListIntegrationResourceProperties" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_integration_resource_properties_response_of_yojson
@@ -8953,14 +9105,15 @@ module ListIterableForms = struct
 
   let request context (request : list_iterable_forms_request) =
     let input = Json_serializers.list_iterable_forms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListIterableForms" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_iterable_forms_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListIterableForms"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_iterable_forms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_iterable_forms_request) =
     let input = Json_serializers.list_iterable_forms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListIterableForms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListIterableForms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_iterable_forms_response_of_yojson
       ~error_deserializer
 end
@@ -8993,14 +9146,15 @@ module ListJobs = struct
 
   let request context (request : list_jobs_request) =
     let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListJobs" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListJobs" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : list_jobs_request) =
     let input = Json_serializers.list_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListJobs" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListJobs" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_jobs_response_of_yojson ~error_deserializer
 end
 
 module ListMLTransforms = struct
@@ -9031,14 +9185,15 @@ module ListMLTransforms = struct
 
   let request context (request : list_ml_transforms_request) =
     let input = Json_serializers.list_ml_transforms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListMLTransforms" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_ml_transforms_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListMLTransforms"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_ml_transforms_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_ml_transforms_request) =
     let input = Json_serializers.list_ml_transforms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListMLTransforms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListMLTransforms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_ml_transforms_response_of_yojson
       ~error_deserializer
 end
@@ -9068,8 +9223,8 @@ module ListMaterializedViewRefreshTaskRuns = struct
     let input =
       Json_serializers.list_materialized_view_refresh_task_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListMaterializedViewRefreshTaskRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListMaterializedViewRefreshTaskRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_materialized_view_refresh_task_runs_response_of_yojson
       ~error_deserializer
@@ -9078,7 +9233,7 @@ module ListMaterializedViewRefreshTaskRuns = struct
     let input =
       Json_serializers.list_materialized_view_refresh_task_runs_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.ListMaterializedViewRefreshTaskRuns" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.list_materialized_view_refresh_task_runs_response_of_yojson
@@ -9108,15 +9263,15 @@ module ListRegistries = struct
 
   let request context (request : list_registries_input) =
     let input = Json_serializers.list_registries_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListRegistries" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_registries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListRegistries"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_registries_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_registries_input) =
     let input = Json_serializers.list_registries_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListRegistries" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_registries_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListRegistries" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_registries_response_of_yojson ~error_deserializer
 end
 
 module ListSchemaVersions = struct
@@ -9146,14 +9301,15 @@ module ListSchemaVersions = struct
 
   let request context (request : list_schema_versions_input) =
     let input = Json_serializers.list_schema_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListSchemaVersions" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_schema_versions_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListSchemaVersions"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_schema_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_schema_versions_input) =
     let input = Json_serializers.list_schema_versions_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListSchemaVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListSchemaVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_schema_versions_response_of_yojson
       ~error_deserializer
 end
@@ -9185,14 +9341,15 @@ module ListSchemas = struct
 
   let request context (request : list_schemas_input) =
     let input = Json_serializers.list_schemas_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListSchemas" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListSchemas"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_schemas_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_schemas_input) =
     let input = Json_serializers.list_schemas_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListSchemas" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_schemas_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListSchemas" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_schemas_response_of_yojson ~error_deserializer
 end
 
 module ListSessions = struct
@@ -9222,14 +9379,15 @@ module ListSessions = struct
 
   let request context (request : list_sessions_request) =
     let input = Json_serializers.list_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListSessions" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListSessions"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sessions_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_sessions_request) =
     let input = Json_serializers.list_sessions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListSessions" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_sessions_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListSessions" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_sessions_response_of_yojson ~error_deserializer
 end
 
 module ListStatements = struct
@@ -9267,15 +9425,15 @@ module ListStatements = struct
 
   let request context (request : list_statements_request) =
     let input = Json_serializers.list_statements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListStatements" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_statements_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListStatements"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_statements_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_statements_request) =
     let input = Json_serializers.list_statements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListStatements" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_statements_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListStatements" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_statements_response_of_yojson ~error_deserializer
 end
 
 module ListTableOptimizerRuns = struct
@@ -9311,15 +9469,15 @@ module ListTableOptimizerRuns = struct
 
   let request context (request : list_table_optimizer_runs_request) =
     let input = Json_serializers.list_table_optimizer_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListTableOptimizerRuns" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListTableOptimizerRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_table_optimizer_runs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_table_optimizer_runs_request) =
     let input = Json_serializers.list_table_optimizer_runs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListTableOptimizerRuns"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListTableOptimizerRuns" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_table_optimizer_runs_response_of_yojson
       ~error_deserializer
 end
@@ -9352,14 +9510,15 @@ module ListTriggers = struct
 
   let request context (request : list_triggers_request) =
     let input = Json_serializers.list_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListTriggers" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListTriggers"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_triggers_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_triggers_request) =
     let input = Json_serializers.list_triggers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListTriggers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_triggers_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListTriggers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_triggers_response_of_yojson ~error_deserializer
 end
 
 module ListUsageProfiles = struct
@@ -9390,14 +9549,15 @@ module ListUsageProfiles = struct
 
   let request context (request : list_usage_profiles_request) =
     let input = Json_serializers.list_usage_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListUsageProfiles" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_usage_profiles_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListUsageProfiles"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_usage_profiles_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_usage_profiles_request) =
     let input = Json_serializers.list_usage_profiles_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListUsageProfiles"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListUsageProfiles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_usage_profiles_response_of_yojson
       ~error_deserializer
 end
@@ -9426,14 +9586,15 @@ module ListWorkflows = struct
 
   let request context (request : list_workflows_request) =
     let input = Json_serializers.list_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ListWorkflows" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ListWorkflows"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_workflows_request) =
     let input = Json_serializers.list_workflows_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ListWorkflows" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ListWorkflows" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_workflows_response_of_yojson ~error_deserializer
 end
 
 module ModifyIntegration = struct
@@ -9488,14 +9649,15 @@ module ModifyIntegration = struct
 
   let request context (request : modify_integration_request) =
     let input = Json_serializers.modify_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ModifyIntegration" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.modify_integration_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ModifyIntegration"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.modify_integration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_integration_request) =
     let input = Json_serializers.modify_integration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ModifyIntegration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ModifyIntegration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_integration_response_of_yojson
       ~error_deserializer
 end
@@ -9534,14 +9696,15 @@ module PutAsset = struct
 
   let request context (request : put_asset_request) =
     let input = Json_serializers.put_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutAsset" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.put_asset_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.PutAsset" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.put_asset_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : put_asset_request) =
     let input = Json_serializers.put_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutAsset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_asset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutAsset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_asset_response_of_yojson ~error_deserializer
 end
 
 module PutAssetType = struct
@@ -9574,14 +9737,15 @@ module PutAssetType = struct
 
   let request context (request : put_asset_type_request) =
     let input = Json_serializers.put_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutAssetType" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.PutAssetType"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_asset_type_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_asset_type_request) =
     let input = Json_serializers.put_asset_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutAssetType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_asset_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutAssetType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_asset_type_response_of_yojson ~error_deserializer
 end
 
 module PutAttachment = struct
@@ -9618,14 +9782,15 @@ module PutAttachment = struct
 
   let request context (request : put_attachment_request) =
     let input = Json_serializers.put_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutAttachment" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.PutAttachment"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_attachment_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_attachment_request) =
     let input = Json_serializers.put_attachment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutAttachment" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_attachment_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutAttachment" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_attachment_response_of_yojson ~error_deserializer
 end
 
 module PutDataCatalogEncryptionSettings = struct
@@ -9652,15 +9817,15 @@ module PutDataCatalogEncryptionSettings = struct
 
   let request context (request : put_data_catalog_encryption_settings_request) =
     let input = Json_serializers.put_data_catalog_encryption_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutDataCatalogEncryptionSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutDataCatalogEncryptionSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.put_data_catalog_encryption_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_data_catalog_encryption_settings_request) =
     let input = Json_serializers.put_data_catalog_encryption_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.PutDataCatalogEncryptionSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.put_data_catalog_encryption_settings_response_of_yojson
@@ -9691,14 +9856,14 @@ module PutDataQualityProfileAnnotation = struct
 
   let request context (request : put_data_quality_profile_annotation_request) =
     let input = Json_serializers.put_data_quality_profile_annotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutDataQualityProfileAnnotation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutDataQualityProfileAnnotation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_data_quality_profile_annotation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_data_quality_profile_annotation_request) =
     let input = Json_serializers.put_data_quality_profile_annotation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.PutDataQualityProfileAnnotation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_data_quality_profile_annotation_response_of_yojson
       ~error_deserializer
@@ -9734,14 +9899,15 @@ module PutFormType = struct
 
   let request context (request : put_form_type_request) =
     let input = Json_serializers.put_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutFormType" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.PutFormType"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_form_type_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : put_form_type_request) =
     let input = Json_serializers.put_form_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutFormType" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_form_type_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutFormType" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_form_type_response_of_yojson ~error_deserializer
 end
 
 module PutResourcePolicy = struct
@@ -9776,14 +9942,15 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutResourcePolicy" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.PutResourcePolicy"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutResourcePolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 end
@@ -9819,15 +9986,15 @@ module PutSchemaVersionMetadata = struct
 
   let request context (request : put_schema_version_metadata_input) =
     let input = Json_serializers.put_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutSchemaVersionMetadata" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutSchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_schema_version_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_schema_version_metadata_input) =
     let input = Json_serializers.put_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutSchemaVersionMetadata"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutSchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_schema_version_metadata_response_of_yojson
       ~error_deserializer
 end
@@ -9872,15 +10039,15 @@ module PutWorkflowRunProperties = struct
 
   let request context (request : put_workflow_run_properties_request) =
     let input = Json_serializers.put_workflow_run_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.PutWorkflowRunProperties" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutWorkflowRunProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_workflow_run_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_workflow_run_properties_request) =
     let input = Json_serializers.put_workflow_run_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.PutWorkflowRunProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.PutWorkflowRunProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_workflow_run_properties_response_of_yojson
       ~error_deserializer
 end
@@ -9908,14 +10075,14 @@ module QuerySchemaVersionMetadata = struct
 
   let request context (request : query_schema_version_metadata_input) =
     let input = Json_serializers.query_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.QuerySchemaVersionMetadata" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.QuerySchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_schema_version_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : query_schema_version_metadata_input) =
     let input = Json_serializers.query_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.QuerySchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.query_schema_version_metadata_response_of_yojson
       ~error_deserializer
@@ -9956,15 +10123,15 @@ module RegisterConnectionType = struct
 
   let request context (request : register_connection_type_request) =
     let input = Json_serializers.register_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.RegisterConnectionType" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RegisterConnectionType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_connection_type_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_connection_type_request) =
     let input = Json_serializers.register_connection_type_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.RegisterConnectionType"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RegisterConnectionType" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_connection_type_response_of_yojson
       ~error_deserializer
 end
@@ -10005,15 +10172,15 @@ module RegisterSchemaVersion = struct
 
   let request context (request : register_schema_version_input) =
     let input = Json_serializers.register_schema_version_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.RegisterSchemaVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RegisterSchemaVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_schema_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : register_schema_version_input) =
     let input = Json_serializers.register_schema_version_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.RegisterSchemaVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RegisterSchemaVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.register_schema_version_response_of_yojson
       ~error_deserializer
 end
@@ -10041,14 +10208,14 @@ module RemoveSchemaVersionMetadata = struct
 
   let request context (request : remove_schema_version_metadata_input) =
     let input = Json_serializers.remove_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.RemoveSchemaVersionMetadata" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RemoveSchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_schema_version_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : remove_schema_version_metadata_input) =
     let input = Json_serializers.remove_schema_version_metadata_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.RemoveSchemaVersionMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_schema_version_metadata_response_of_yojson
       ~error_deserializer
@@ -10082,14 +10249,15 @@ module ResetJobBookmark = struct
 
   let request context (request : reset_job_bookmark_request) =
     let input = Json_serializers.reset_job_bookmark_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ResetJobBookmark" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.reset_job_bookmark_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ResetJobBookmark"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.reset_job_bookmark_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reset_job_bookmark_request) =
     let input = Json_serializers.reset_job_bookmark_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ResetJobBookmark"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ResetJobBookmark" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reset_job_bookmark_response_of_yojson
       ~error_deserializer
 end
@@ -10130,14 +10298,15 @@ module ResumeWorkflowRun = struct
 
   let request context (request : resume_workflow_run_request) =
     let input = Json_serializers.resume_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.ResumeWorkflowRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.resume_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.ResumeWorkflowRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.resume_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resume_workflow_run_request) =
     let input = Json_serializers.resume_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.ResumeWorkflowRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.ResumeWorkflowRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.resume_workflow_run_response_of_yojson
       ~error_deserializer
 end
@@ -10192,14 +10361,15 @@ module RunStatement = struct
 
   let request context (request : run_statement_request) =
     let input = Json_serializers.run_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.RunStatement" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.RunStatement"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.run_statement_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : run_statement_request) =
     let input = Json_serializers.run_statement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.RunStatement" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.run_statement_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.RunStatement" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.run_statement_response_of_yojson ~error_deserializer
 end
 
 module SearchAssets = struct
@@ -10228,14 +10398,15 @@ module SearchAssets = struct
 
   let request context (request : search_assets_input) =
     let input = Json_serializers.search_assets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.SearchAssets" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.SearchAssets"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_assets_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_assets_input) =
     let input = Json_serializers.search_assets_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.SearchAssets" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.search_assets_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.SearchAssets" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.search_assets_output_of_yojson ~error_deserializer
 end
 
 module SearchTables = struct
@@ -10262,14 +10433,15 @@ module SearchTables = struct
 
   let request context (request : search_tables_request) =
     let input = Json_serializers.search_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.SearchTables" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.SearchTables"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_tables_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_tables_request) =
     let input = Json_serializers.search_tables_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.SearchTables" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.search_tables_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.SearchTables" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.search_tables_response_of_yojson ~error_deserializer
 end
 
 module StartBlueprintRun = struct
@@ -10309,14 +10481,15 @@ module StartBlueprintRun = struct
 
   let request context (request : start_blueprint_run_request) =
     let input = Json_serializers.start_blueprint_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartBlueprintRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_blueprint_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StartBlueprintRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_blueprint_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_blueprint_run_request) =
     let input = Json_serializers.start_blueprint_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartBlueprintRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartBlueprintRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_blueprint_run_response_of_yojson
       ~error_deserializer
 end
@@ -10358,14 +10531,14 @@ module StartColumnStatisticsTaskRun = struct
 
   let request context (request : start_column_statistics_task_run_request) =
     let input = Json_serializers.start_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartColumnStatisticsTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_column_statistics_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_column_statistics_task_run_request) =
     let input = Json_serializers.start_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_column_statistics_task_run_response_of_yojson
       ~error_deserializer
@@ -10400,8 +10573,8 @@ module StartColumnStatisticsTaskRunSchedule = struct
     let input =
       Json_serializers.start_column_statistics_task_run_schedule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartColumnStatisticsTaskRunSchedule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartColumnStatisticsTaskRunSchedule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_column_statistics_task_run_schedule_response_of_yojson
       ~error_deserializer
@@ -10410,7 +10583,7 @@ module StartColumnStatisticsTaskRunSchedule = struct
     let input =
       Json_serializers.start_column_statistics_task_run_schedule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartColumnStatisticsTaskRunSchedule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_column_statistics_task_run_schedule_response_of_yojson
@@ -10442,14 +10615,15 @@ module StartCrawler = struct
 
   let request context (request : start_crawler_request) =
     let input = Json_serializers.start_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StartCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_crawler_request) =
     let input = Json_serializers.start_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_crawler_response_of_yojson ~error_deserializer
 end
 
 module StartCrawlerSchedule = struct
@@ -10484,14 +10658,15 @@ module StartCrawlerSchedule = struct
 
   let request context (request : start_crawler_schedule_request) =
     let input = Json_serializers.start_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartCrawlerSchedule" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_crawler_schedule_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartCrawlerSchedule" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_crawler_schedule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_crawler_schedule_request) =
     let input = Json_serializers.start_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartCrawlerSchedule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartCrawlerSchedule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_crawler_schedule_response_of_yojson
       ~error_deserializer
 end
@@ -10525,8 +10700,8 @@ module StartDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.start_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartDataQualityRuleRecommendationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_data_quality_rule_recommendation_run_response_of_yojson
       ~error_deserializer
@@ -10535,7 +10710,7 @@ module StartDataQualityRuleRecommendationRun = struct
     let input =
       Json_serializers.start_data_quality_rule_recommendation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartDataQualityRuleRecommendationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_data_quality_rule_recommendation_run_response_of_yojson
@@ -10575,8 +10750,8 @@ module StartDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.start_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartDataQualityRulesetEvaluationRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_data_quality_ruleset_evaluation_run_response_of_yojson
       ~error_deserializer
@@ -10585,7 +10760,7 @@ module StartDataQualityRulesetEvaluationRun = struct
     let input =
       Json_serializers.start_data_quality_ruleset_evaluation_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartDataQualityRulesetEvaluationRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_data_quality_ruleset_evaluation_run_response_of_yojson
@@ -10620,15 +10795,15 @@ module StartExportLabelsTaskRun = struct
 
   let request context (request : start_export_labels_task_run_request) =
     let input = Json_serializers.start_export_labels_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartExportLabelsTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartExportLabelsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_export_labels_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_export_labels_task_run_request) =
     let input = Json_serializers.start_export_labels_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartExportLabelsTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartExportLabelsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_export_labels_task_run_response_of_yojson
       ~error_deserializer
 end
@@ -10666,15 +10841,15 @@ module StartImportLabelsTaskRun = struct
 
   let request context (request : start_import_labels_task_run_request) =
     let input = Json_serializers.start_import_labels_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartImportLabelsTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartImportLabelsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_import_labels_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_import_labels_task_run_request) =
     let input = Json_serializers.start_import_labels_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartImportLabelsTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartImportLabelsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_import_labels_task_run_response_of_yojson
       ~error_deserializer
 end
@@ -10716,14 +10891,15 @@ module StartJobRun = struct
 
   let request context (request : start_job_run_request) =
     let input = Json_serializers.start_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartJobRun" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StartJobRun"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_job_run_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_job_run_request) =
     let input = Json_serializers.start_job_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartJobRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_job_run_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartJobRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_job_run_response_of_yojson ~error_deserializer
 end
 
 module StartMLEvaluationTaskRun = struct
@@ -10762,15 +10938,15 @@ module StartMLEvaluationTaskRun = struct
 
   let request context (request : start_ml_evaluation_task_run_request) =
     let input = Json_serializers.start_ml_evaluation_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartMLEvaluationTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartMLEvaluationTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_ml_evaluation_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_ml_evaluation_task_run_request) =
     let input = Json_serializers.start_ml_evaluation_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartMLEvaluationTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartMLEvaluationTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_ml_evaluation_task_run_response_of_yojson
       ~error_deserializer
 end
@@ -10809,8 +10985,8 @@ module StartMLLabelingSetGenerationTaskRun = struct
     let input =
       Json_serializers.start_ml_labeling_set_generation_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartMLLabelingSetGenerationTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartMLLabelingSetGenerationTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_ml_labeling_set_generation_task_run_response_of_yojson
       ~error_deserializer
@@ -10819,7 +10995,7 @@ module StartMLLabelingSetGenerationTaskRun = struct
     let input =
       Json_serializers.start_ml_labeling_set_generation_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartMLLabelingSetGenerationTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_ml_labeling_set_generation_task_run_response_of_yojson
@@ -10865,8 +11041,8 @@ module StartMaterializedViewRefreshTaskRun = struct
     let input =
       Json_serializers.start_materialized_view_refresh_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartMaterializedViewRefreshTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_materialized_view_refresh_task_run_response_of_yojson
       ~error_deserializer
@@ -10875,7 +11051,7 @@ module StartMaterializedViewRefreshTaskRun = struct
     let input =
       Json_serializers.start_materialized_view_refresh_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StartMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_materialized_view_refresh_task_run_response_of_yojson
@@ -10919,14 +11095,15 @@ module StartTrigger = struct
 
   let request context (request : start_trigger_request) =
     let input = Json_serializers.start_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StartTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : start_trigger_request) =
     let input = Json_serializers.start_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_trigger_response_of_yojson ~error_deserializer
 end
 
 module StartWorkflowRun = struct
@@ -10966,14 +11143,15 @@ module StartWorkflowRun = struct
 
   let request context (request : start_workflow_run_request) =
     let input = Json_serializers.start_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StartWorkflowRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StartWorkflowRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_workflow_run_request) =
     let input = Json_serializers.start_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StartWorkflowRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StartWorkflowRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_workflow_run_response_of_yojson
       ~error_deserializer
 end
@@ -11009,14 +11187,14 @@ module StopColumnStatisticsTaskRun = struct
 
   let request context (request : stop_column_statistics_task_run_request) =
     let input = Json_serializers.stop_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopColumnStatisticsTaskRun" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_column_statistics_task_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_column_statistics_task_run_request) =
     let input = Json_serializers.stop_column_statistics_task_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StopColumnStatisticsTaskRun" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_column_statistics_task_run_response_of_yojson
       ~error_deserializer
@@ -11048,8 +11226,8 @@ module StopColumnStatisticsTaskRunSchedule = struct
     let input =
       Json_serializers.stop_column_statistics_task_run_schedule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopColumnStatisticsTaskRunSchedule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopColumnStatisticsTaskRunSchedule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_column_statistics_task_run_schedule_response_of_yojson
       ~error_deserializer
@@ -11058,7 +11236,7 @@ module StopColumnStatisticsTaskRunSchedule = struct
     let input =
       Json_serializers.stop_column_statistics_task_run_schedule_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StopColumnStatisticsTaskRunSchedule" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_column_statistics_task_run_schedule_response_of_yojson
@@ -11094,14 +11272,15 @@ module StopCrawler = struct
 
   let request context (request : stop_crawler_request) =
     let input = Json_serializers.stop_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StopCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_crawler_request) =
     let input = Json_serializers.stop_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StopCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_crawler_response_of_yojson ~error_deserializer
 end
 
 module StopCrawlerSchedule = struct
@@ -11133,14 +11312,15 @@ module StopCrawlerSchedule = struct
 
   let request context (request : stop_crawler_schedule_request) =
     let input = Json_serializers.stop_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopCrawlerSchedule" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.stop_crawler_schedule_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopCrawlerSchedule" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_crawler_schedule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_crawler_schedule_request) =
     let input = Json_serializers.stop_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StopCrawlerSchedule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopCrawlerSchedule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_crawler_schedule_response_of_yojson
       ~error_deserializer
 end
@@ -11182,8 +11362,8 @@ module StopMaterializedViewRefreshTaskRun = struct
     let input =
       Json_serializers.stop_materialized_view_refresh_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopMaterializedViewRefreshTaskRun"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_materialized_view_refresh_task_run_response_of_yojson
       ~error_deserializer
@@ -11192,7 +11372,7 @@ module StopMaterializedViewRefreshTaskRun = struct
     let input =
       Json_serializers.stop_materialized_view_refresh_task_run_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.StopMaterializedViewRefreshTaskRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.stop_materialized_view_refresh_task_run_response_of_yojson
@@ -11234,14 +11414,15 @@ module StopSession = struct
 
   let request context (request : stop_session_request) =
     let input = Json_serializers.stop_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopSession" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StopSession"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_session_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_session_request) =
     let input = Json_serializers.stop_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StopSession" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_session_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopSession" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_session_response_of_yojson ~error_deserializer
 end
 
 module StopTrigger = struct
@@ -11276,14 +11457,15 @@ module StopTrigger = struct
 
   let request context (request : stop_trigger_request) =
     let input = Json_serializers.stop_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StopTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : stop_trigger_request) =
     let input = Json_serializers.stop_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StopTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_trigger_response_of_yojson ~error_deserializer
 end
 
 module StopWorkflowRun = struct
@@ -11318,14 +11500,16 @@ module StopWorkflowRun = struct
 
   let request context (request : stop_workflow_run_request) =
     let input = Json_serializers.stop_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.StopWorkflowRun" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.StopWorkflowRun"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_workflow_run_request) =
     let input = Json_serializers.stop_workflow_run_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.StopWorkflowRun" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.StopWorkflowRun" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_workflow_run_response_of_yojson
       ~error_deserializer
 end
 
@@ -11357,14 +11541,15 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.TagResource" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.TagResource"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
 module TestConnection = struct
@@ -11414,15 +11599,15 @@ module TestConnection = struct
 
   let request context (request : test_connection_request) =
     let input = Json_serializers.test_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.TestConnection" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.test_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.TestConnection"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.test_connection_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : test_connection_request) =
     let input = Json_serializers.test_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.TestConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.test_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.TestConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.test_connection_response_of_yojson ~error_deserializer
 end
 
 module UntagResource = struct
@@ -11453,14 +11638,15 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UntagResource" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UntagResource"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
 module UpdateAsset = struct
@@ -11497,14 +11683,15 @@ module UpdateAsset = struct
 
   let request context (request : update_asset_request) =
     let input = Json_serializers.update_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateAsset" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateAsset"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_asset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_asset_request) =
     let input = Json_serializers.update_asset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateAsset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_asset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateAsset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_asset_response_of_yojson ~error_deserializer
 end
 
 module UpdateBlueprint = struct
@@ -11543,14 +11730,16 @@ module UpdateBlueprint = struct
 
   let request context (request : update_blueprint_request) =
     let input = Json_serializers.update_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateBlueprint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateBlueprint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_blueprint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_blueprint_request) =
     let input = Json_serializers.update_blueprint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateBlueprint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_blueprint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateBlueprint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_blueprint_response_of_yojson
       ~error_deserializer
 end
 
@@ -11597,14 +11786,15 @@ module UpdateCatalog = struct
 
   let request context (request : update_catalog_request) =
     let input = Json_serializers.update_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateCatalog" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateCatalog"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_catalog_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_catalog_request) =
     let input = Json_serializers.update_catalog_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateCatalog" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_catalog_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateCatalog" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_catalog_response_of_yojson ~error_deserializer
 end
 
 module UpdateClassifier = struct
@@ -11635,14 +11825,15 @@ module UpdateClassifier = struct
 
   let request context (request : update_classifier_request) =
     let input = Json_serializers.update_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateClassifier" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_classifier_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateClassifier"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_classifier_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_classifier_request) =
     let input = Json_serializers.update_classifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateClassifier"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateClassifier" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_classifier_response_of_yojson
       ~error_deserializer
 end
@@ -11679,15 +11870,15 @@ module UpdateColumnStatisticsForPartition = struct
 
   let request context (request : update_column_statistics_for_partition_request) =
     let input = Json_serializers.update_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateColumnStatisticsForPartition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_column_statistics_for_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_column_statistics_for_partition_request) =
     let input = Json_serializers.update_column_statistics_for_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateColumnStatisticsForPartition" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_column_statistics_for_partition_response_of_yojson
@@ -11726,14 +11917,14 @@ module UpdateColumnStatisticsForTable = struct
 
   let request context (request : update_column_statistics_for_table_request) =
     let input = Json_serializers.update_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateColumnStatisticsForTable"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_column_statistics_for_table_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_column_statistics_for_table_request) =
     let input = Json_serializers.update_column_statistics_for_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateColumnStatisticsForTable" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_column_statistics_for_table_response_of_yojson
       ~error_deserializer
@@ -11770,15 +11961,15 @@ module UpdateColumnStatisticsTaskSettings = struct
 
   let request context (request : update_column_statistics_task_settings_request) =
     let input = Json_serializers.update_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateColumnStatisticsTaskSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_column_statistics_task_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_column_statistics_task_settings_request) =
     let input = Json_serializers.update_column_statistics_task_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateColumnStatisticsTaskSettings" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_column_statistics_task_settings_response_of_yojson
@@ -11813,14 +12004,15 @@ module UpdateConnection = struct
 
   let request context (request : update_connection_request) =
     let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateConnection" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_connection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateConnection"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_connection_request) =
     let input = Json_serializers.update_connection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateConnection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_connection_response_of_yojson
       ~error_deserializer
 end
@@ -11857,14 +12049,15 @@ module UpdateCrawler = struct
 
   let request context (request : update_crawler_request) =
     let input = Json_serializers.update_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateCrawler" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateCrawler"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_crawler_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_crawler_request) =
     let input = Json_serializers.update_crawler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateCrawler" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_crawler_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateCrawler" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_crawler_response_of_yojson ~error_deserializer
 end
 
 module UpdateCrawlerSchedule = struct
@@ -11899,15 +12092,15 @@ module UpdateCrawlerSchedule = struct
 
   let request context (request : update_crawler_schedule_request) =
     let input = Json_serializers.update_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateCrawlerSchedule" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateCrawlerSchedule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_crawler_schedule_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_crawler_schedule_request) =
     let input = Json_serializers.update_crawler_schedule_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateCrawlerSchedule"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateCrawlerSchedule" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_crawler_schedule_response_of_yojson
       ~error_deserializer
 end
@@ -11953,15 +12146,15 @@ module UpdateDataQualityRuleset = struct
 
   let request context (request : update_data_quality_ruleset_request) =
     let input = Json_serializers.update_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateDataQualityRuleset" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_data_quality_ruleset_request) =
     let input = Json_serializers.update_data_quality_ruleset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateDataQualityRuleset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateDataQualityRuleset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_data_quality_ruleset_response_of_yojson
       ~error_deserializer
 end
@@ -12014,15 +12207,15 @@ module UpdateDatabase = struct
 
   let request context (request : update_database_request) =
     let input = Json_serializers.update_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateDatabase" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateDatabase"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_database_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_database_request) =
     let input = Json_serializers.update_database_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateDatabase" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_database_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateDatabase" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_database_response_of_yojson ~error_deserializer
 end
 
 module UpdateDevEndpoint = struct
@@ -12056,14 +12249,15 @@ module UpdateDevEndpoint = struct
 
   let request context (request : update_dev_endpoint_request) =
     let input = Json_serializers.update_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateDevEndpoint" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_dev_endpoint_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateDevEndpoint"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_dev_endpoint_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_dev_endpoint_request) =
     let input = Json_serializers.update_dev_endpoint_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateDevEndpoint"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateDevEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_dev_endpoint_response_of_yojson
       ~error_deserializer
 end
@@ -12105,15 +12299,15 @@ module UpdateGlossary = struct
 
   let request context (request : update_glossary_request) =
     let input = Json_serializers.update_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateGlossary" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateGlossary"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_glossary_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_glossary_request) =
     let input = Json_serializers.update_glossary_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateGlossary" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_glossary_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateGlossary" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_glossary_response_of_yojson ~error_deserializer
 end
 
 module UpdateGlossaryTerm = struct
@@ -12153,14 +12347,15 @@ module UpdateGlossaryTerm = struct
 
   let request context (request : update_glossary_term_request) =
     let input = Json_serializers.update_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateGlossaryTerm" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_glossary_term_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateGlossaryTerm"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_glossary_term_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_glossary_term_request) =
     let input = Json_serializers.update_glossary_term_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateGlossaryTerm"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateGlossaryTerm" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_glossary_term_response_of_yojson
       ~error_deserializer
 end
@@ -12202,8 +12397,8 @@ module UpdateGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.update_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateGlueIdentityCenterConfiguration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_glue_identity_center_configuration_response_of_yojson
       ~error_deserializer
@@ -12212,7 +12407,7 @@ module UpdateGlueIdentityCenterConfiguration = struct
     let input =
       Json_serializers.update_glue_identity_center_configuration_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateGlueIdentityCenterConfiguration" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_glue_identity_center_configuration_response_of_yojson
@@ -12257,15 +12452,15 @@ module UpdateIntegrationResourceProperty = struct
 
   let request context (request : update_integration_resource_property_request) =
     let input = Json_serializers.update_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateIntegrationResourceProperty"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_integration_resource_property_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_integration_resource_property_request) =
     let input = Json_serializers.update_integration_resource_property_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateIntegrationResourceProperty" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_integration_resource_property_response_of_yojson
@@ -12310,14 +12505,14 @@ module UpdateIntegrationTableProperties = struct
 
   let request context (request : update_integration_table_properties_request) =
     let input = Json_serializers.update_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateIntegrationTableProperties"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_integration_table_properties_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_integration_table_properties_request) =
     let input = Json_serializers.update_integration_table_properties_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateIntegrationTableProperties" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_integration_table_properties_response_of_yojson
       ~error_deserializer
@@ -12355,14 +12550,15 @@ module UpdateJob = struct
 
   let request context (request : update_job_request) =
     let input = Json_serializers.update_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateJob" ~service ~context ~input
-      ~output_deserializer:Json_deserializers.update_job_response_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateJob" ~service
+      ~context ~input ~output_deserializer:Json_deserializers.update_job_response_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : update_job_request) =
     let input = Json_serializers.update_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateJob" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_job_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateJob" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_job_response_of_yojson ~error_deserializer
 end
 
 module UpdateJobFromSourceControl = struct
@@ -12402,14 +12598,14 @@ module UpdateJobFromSourceControl = struct
 
   let request context (request : update_job_from_source_control_request) =
     let input = Json_serializers.update_job_from_source_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateJobFromSourceControl" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateJobFromSourceControl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_job_from_source_control_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_job_from_source_control_request) =
     let input = Json_serializers.update_job_from_source_control_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateJobFromSourceControl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_job_from_source_control_response_of_yojson
       ~error_deserializer
@@ -12446,14 +12642,15 @@ module UpdateMLTransform = struct
 
   let request context (request : update_ml_transform_request) =
     let input = Json_serializers.update_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateMLTransform" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_ml_transform_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateMLTransform"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_ml_transform_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_ml_transform_request) =
     let input = Json_serializers.update_ml_transform_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateMLTransform"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateMLTransform" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_ml_transform_response_of_yojson
       ~error_deserializer
 end
@@ -12490,14 +12687,16 @@ module UpdatePartition = struct
 
   let request context (request : update_partition_request) =
     let input = Json_serializers.update_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdatePartition" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdatePartition"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_partition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_partition_request) =
     let input = Json_serializers.update_partition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdatePartition" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_partition_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdatePartition" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_partition_response_of_yojson
       ~error_deserializer
 end
 
@@ -12532,15 +12731,15 @@ module UpdateRegistry = struct
 
   let request context (request : update_registry_input) =
     let input = Json_serializers.update_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateRegistry" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateRegistry"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_registry_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_registry_input) =
     let input = Json_serializers.update_registry_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateRegistry" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_registry_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateRegistry" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_registry_response_of_yojson ~error_deserializer
 end
 
 module UpdateSchema = struct
@@ -12574,14 +12773,15 @@ module UpdateSchema = struct
 
   let request context (request : update_schema_input) =
     let input = Json_serializers.update_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateSchema" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateSchema"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_schema_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_schema_input) =
     let input = Json_serializers.update_schema_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateSchema" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_schema_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateSchema" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_schema_response_of_yojson ~error_deserializer
 end
 
 module UpdateSourceControlFromJob = struct
@@ -12621,14 +12821,14 @@ module UpdateSourceControlFromJob = struct
 
   let request context (request : update_source_control_from_job_request) =
     let input = Json_serializers.update_source_control_from_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateSourceControlFromJob" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateSourceControlFromJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_source_control_from_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_source_control_from_job_request) =
     let input = Json_serializers.update_source_control_from_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateSourceControlFromJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_source_control_from_job_response_of_yojson
       ~error_deserializer
@@ -12691,14 +12891,15 @@ module UpdateTable = struct
 
   let request context (request : update_table_request) =
     let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateTable" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateTable"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_table_request) =
     let input = Json_serializers.update_table_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateTable" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_table_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateTable" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_table_response_of_yojson ~error_deserializer
 end
 
 module UpdateTableOptimizer = struct
@@ -12738,14 +12939,15 @@ module UpdateTableOptimizer = struct
 
   let request context (request : update_table_optimizer_request) =
     let input = Json_serializers.update_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateTableOptimizer" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_table_optimizer_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateTableOptimizer" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_table_optimizer_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_table_optimizer_request) =
     let input = Json_serializers.update_table_optimizer_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateTableOptimizer"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateTableOptimizer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_table_optimizer_response_of_yojson
       ~error_deserializer
 end
@@ -12782,14 +12984,15 @@ module UpdateTrigger = struct
 
   let request context (request : update_trigger_request) =
     let input = Json_serializers.update_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateTrigger" ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateTrigger"
+      ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_trigger_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_trigger_request) =
     let input = Json_serializers.update_trigger_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateTrigger" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_trigger_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateTrigger" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_trigger_response_of_yojson ~error_deserializer
 end
 
 module UpdateUsageProfile = struct
@@ -12828,14 +13031,15 @@ module UpdateUsageProfile = struct
 
   let request context (request : update_usage_profile_request) =
     let input = Json_serializers.update_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateUsageProfile" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_usage_profile_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateUsageProfile"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_usage_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_usage_profile_request) =
     let input = Json_serializers.update_usage_profile_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateUsageProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateUsageProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_usage_profile_response_of_yojson
       ~error_deserializer
 end
@@ -12872,14 +13076,14 @@ module UpdateUserDefinedFunction = struct
 
   let request context (request : update_user_defined_function_request) =
     let input = Json_serializers.update_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateUserDefinedFunction" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_defined_function_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_defined_function_request) =
     let input = Json_serializers.update_user_defined_function_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSGlue.UpdateUserDefinedFunction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_defined_function_response_of_yojson
       ~error_deserializer
@@ -12917,13 +13121,13 @@ module UpdateWorkflow = struct
 
   let request context (request : update_workflow_request) =
     let input = Json_serializers.update_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSGlue.UpdateWorkflow" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"AWSGlue.UpdateWorkflow"
+      ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_workflow_request) =
     let input = Json_serializers.update_workflow_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AWSGlue.UpdateWorkflow" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AWSGlue.UpdateWorkflow" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.update_workflow_response_of_yojson ~error_deserializer
 end

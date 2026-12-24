@@ -48,13 +48,13 @@ module AssociateFaces = struct
 
   let request context (request : associate_faces_request) =
     let input = Json_serializers.associate_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.AssociateFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.associate_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.AssociateFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.associate_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : associate_faces_request) =
     let input = Json_serializers.associate_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.AssociateFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_faces_response_of_yojson ~error_deserializer
 end
@@ -101,14 +101,14 @@ module CompareFaces = struct
 
   let request context (request : compare_faces_request) =
     let input = Json_serializers.compare_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CompareFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.compare_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CompareFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.compare_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : compare_faces_request) =
     let input = Json_serializers.compare_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.CompareFaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CompareFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.compare_faces_response_of_yojson ~error_deserializer
 end
 
@@ -157,14 +157,14 @@ module CopyProjectVersion = struct
 
   let request context (request : copy_project_version_request) =
     let input = Json_serializers.copy_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CopyProjectVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CopyProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_project_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : copy_project_version_request) =
     let input = Json_serializers.copy_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.CopyProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_project_version_response_of_yojson
       ~error_deserializer
@@ -210,13 +210,14 @@ module CreateCollection = struct
 
   let request context (request : create_collection_request) =
     let input = Json_serializers.create_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateCollection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_collection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateCollection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_collection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_collection_request) =
     let input = Json_serializers.create_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.CreateCollection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_collection_response_of_yojson
       ~error_deserializer
@@ -269,14 +270,14 @@ module CreateDataset = struct
 
   let request context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateDataset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateDataset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.CreateDataset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 end
 
@@ -311,14 +312,14 @@ module CreateFaceLivenessSession = struct
 
   let request context (request : create_face_liveness_session_request) =
     let input = Json_serializers.create_face_liveness_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateFaceLivenessSession"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateFaceLivenessSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_face_liveness_session_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_face_liveness_session_request) =
     let input = Json_serializers.create_face_liveness_session_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.CreateFaceLivenessSession" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_face_liveness_session_response_of_yojson
       ~error_deserializer
@@ -361,14 +362,14 @@ module CreateProject = struct
 
   let request context (request : create_project_request) =
     let input = Json_serializers.create_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateProject" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_project_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateProject" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_project_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_project_request) =
     let input = Json_serializers.create_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.CreateProject"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_project_response_of_yojson ~error_deserializer
 end
 
@@ -417,14 +418,14 @@ module CreateProjectVersion = struct
 
   let request context (request : create_project_version_request) =
     let input = Json_serializers.create_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateProjectVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_project_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_project_version_request) =
     let input = Json_serializers.create_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.CreateProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_project_version_response_of_yojson
       ~error_deserializer
@@ -471,14 +472,14 @@ module CreateStreamProcessor = struct
 
   let request context (request : create_stream_processor_request) =
     let input = Json_serializers.create_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_stream_processor_request) =
     let input = Json_serializers.create_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.CreateStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_stream_processor_response_of_yojson
       ~error_deserializer
@@ -531,14 +532,14 @@ module CreateUser = struct
 
   let request context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.CreateUser" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_user_request) =
     let input = Json_serializers.create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.CreateUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.CreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_response_of_yojson ~error_deserializer
 end
 
@@ -577,13 +578,14 @@ module DeleteCollection = struct
 
   let request context (request : delete_collection_request) =
     let input = Json_serializers.delete_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteCollection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_collection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteCollection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_collection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_collection_request) =
     let input = Json_serializers.delete_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DeleteCollection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_collection_response_of_yojson
       ~error_deserializer
@@ -630,14 +632,14 @@ module DeleteDataset = struct
 
   let request context (request : delete_dataset_request) =
     let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteDataset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_dataset_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteDataset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_dataset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_dataset_request) =
     let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DeleteDataset"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_dataset_response_of_yojson ~error_deserializer
 end
 
@@ -676,14 +678,14 @@ module DeleteFaces = struct
 
   let request context (request : delete_faces_request) =
     let input = Json_serializers.delete_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_faces_request) =
     let input = Json_serializers.delete_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DeleteFaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_faces_response_of_yojson ~error_deserializer
 end
 
@@ -725,14 +727,14 @@ module DeleteProject = struct
 
   let request context (request : delete_project_request) =
     let input = Json_serializers.delete_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteProject" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_project_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteProject" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_project_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_project_request) =
     let input = Json_serializers.delete_project_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DeleteProject"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_project_response_of_yojson ~error_deserializer
 end
 
@@ -776,14 +778,14 @@ module DeleteProjectPolicy = struct
 
   let request context (request : delete_project_policy_request) =
     let input = Json_serializers.delete_project_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteProjectPolicy"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteProjectPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_project_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_project_policy_request) =
     let input = Json_serializers.delete_project_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DeleteProjectPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_project_policy_response_of_yojson
       ~error_deserializer
@@ -827,14 +829,14 @@ module DeleteProjectVersion = struct
 
   let request context (request : delete_project_version_request) =
     let input = Json_serializers.delete_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteProjectVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_project_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_project_version_request) =
     let input = Json_serializers.delete_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DeleteProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_project_version_response_of_yojson
       ~error_deserializer
@@ -878,14 +880,14 @@ module DeleteStreamProcessor = struct
 
   let request context (request : delete_stream_processor_request) =
     let input = Json_serializers.delete_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_stream_processor_request) =
     let input = Json_serializers.delete_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DeleteStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_stream_processor_response_of_yojson
       ~error_deserializer
@@ -934,14 +936,14 @@ module DeleteUser = struct
 
   let request context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DeleteUser" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DeleteUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DeleteUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_response_of_yojson ~error_deserializer
 end
 
@@ -980,13 +982,14 @@ module DescribeCollection = struct
 
   let request context (request : describe_collection_request) =
     let input = Json_serializers.describe_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DescribeCollection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_collection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DescribeCollection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_collection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_collection_request) =
     let input = Json_serializers.describe_collection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DescribeCollection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_collection_response_of_yojson
       ~error_deserializer
@@ -1027,13 +1030,14 @@ module DescribeDataset = struct
 
   let request context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DescribeDataset" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DescribeDataset" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DescribeDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
@@ -1075,13 +1079,14 @@ module DescribeProjects = struct
 
   let request context (request : describe_projects_request) =
     let input = Json_serializers.describe_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DescribeProjects" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_projects_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DescribeProjects" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_projects_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_projects_request) =
     let input = Json_serializers.describe_projects_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DescribeProjects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_projects_response_of_yojson
       ~error_deserializer
@@ -1127,14 +1132,14 @@ module DescribeProjectVersions = struct
 
   let request context (request : describe_project_versions_request) =
     let input = Json_serializers.describe_project_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DescribeProjectVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DescribeProjectVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_project_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_project_versions_request) =
     let input = Json_serializers.describe_project_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DescribeProjectVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_project_versions_response_of_yojson
       ~error_deserializer
@@ -1175,14 +1180,14 @@ module DescribeStreamProcessor = struct
 
   let request context (request : describe_stream_processor_request) =
     let input = Json_serializers.describe_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DescribeStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DescribeStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_stream_processor_request) =
     let input = Json_serializers.describe_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DescribeStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_stream_processor_response_of_yojson
       ~error_deserializer
@@ -1241,14 +1246,14 @@ module DetectCustomLabels = struct
 
   let request context (request : detect_custom_labels_request) =
     let input = Json_serializers.detect_custom_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectCustomLabels" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectCustomLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_custom_labels_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_custom_labels_request) =
     let input = Json_serializers.detect_custom_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DetectCustomLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_custom_labels_response_of_yojson
       ~error_deserializer
@@ -1296,14 +1301,14 @@ module DetectFaces = struct
 
   let request context (request : detect_faces_request) =
     let input = Json_serializers.detect_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_faces_request) =
     let input = Json_serializers.detect_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DetectFaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_faces_response_of_yojson ~error_deserializer
 end
 
@@ -1349,14 +1354,14 @@ module DetectLabels = struct
 
   let request context (request : detect_labels_request) =
     let input = Json_serializers.detect_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectLabels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_labels_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectLabels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_labels_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_labels_request) =
     let input = Json_serializers.detect_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DetectLabels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_labels_response_of_yojson ~error_deserializer
 end
 
@@ -1415,14 +1420,14 @@ module DetectModerationLabels = struct
 
   let request context (request : detect_moderation_labels_request) =
     let input = Json_serializers.detect_moderation_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectModerationLabels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectModerationLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_moderation_labels_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_moderation_labels_request) =
     let input = Json_serializers.detect_moderation_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DetectModerationLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_moderation_labels_response_of_yojson
       ~error_deserializer
@@ -1470,14 +1475,14 @@ module DetectProtectiveEquipment = struct
 
   let request context (request : detect_protective_equipment_request) =
     let input = Json_serializers.detect_protective_equipment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectProtectiveEquipment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectProtectiveEquipment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_protective_equipment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : detect_protective_equipment_request) =
     let input = Json_serializers.detect_protective_equipment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DetectProtectiveEquipment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_protective_equipment_response_of_yojson
       ~error_deserializer
@@ -1525,14 +1530,14 @@ module DetectText = struct
 
   let request context (request : detect_text_request) =
     let input = Json_serializers.detect_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DetectText" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.detect_text_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectText" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.detect_text_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : detect_text_request) =
     let input = Json_serializers.detect_text_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.DetectText"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DetectText" ~service ~context ~input
       ~output_deserializer:Json_deserializers.detect_text_response_of_yojson ~error_deserializer
 end
 
@@ -1579,13 +1584,14 @@ module DisassociateFaces = struct
 
   let request context (request : disassociate_faces_request) =
     let input = Json_serializers.disassociate_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DisassociateFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.disassociate_faces_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DisassociateFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.disassociate_faces_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_faces_request) =
     let input = Json_serializers.disassociate_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DisassociateFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_faces_response_of_yojson
       ~error_deserializer
@@ -1630,14 +1636,14 @@ module DistributeDatasetEntries = struct
 
   let request context (request : distribute_dataset_entries_request) =
     let input = Json_serializers.distribute_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.DistributeDatasetEntries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.DistributeDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.distribute_dataset_entries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : distribute_dataset_entries_request) =
     let input = Json_serializers.distribute_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.DistributeDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.distribute_dataset_entries_response_of_yojson
       ~error_deserializer
@@ -1678,13 +1684,14 @@ module GetCelebrityInfo = struct
 
   let request context (request : get_celebrity_info_request) =
     let input = Json_serializers.get_celebrity_info_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetCelebrityInfo" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_celebrity_info_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetCelebrityInfo" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_celebrity_info_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_celebrity_info_request) =
     let input = Json_serializers.get_celebrity_info_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetCelebrityInfo" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_celebrity_info_response_of_yojson
       ~error_deserializer
@@ -1730,14 +1737,14 @@ module GetCelebrityRecognition = struct
 
   let request context (request : get_celebrity_recognition_request) =
     let input = Json_serializers.get_celebrity_recognition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetCelebrityRecognition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetCelebrityRecognition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_celebrity_recognition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_celebrity_recognition_request) =
     let input = Json_serializers.get_celebrity_recognition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetCelebrityRecognition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_celebrity_recognition_response_of_yojson
       ~error_deserializer
@@ -1783,14 +1790,14 @@ module GetContentModeration = struct
 
   let request context (request : get_content_moderation_request) =
     let input = Json_serializers.get_content_moderation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetContentModeration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetContentModeration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_content_moderation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_content_moderation_request) =
     let input = Json_serializers.get_content_moderation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetContentModeration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_content_moderation_response_of_yojson
       ~error_deserializer
@@ -1836,13 +1843,14 @@ module GetFaceDetection = struct
 
   let request context (request : get_face_detection_request) =
     let input = Json_serializers.get_face_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetFaceDetection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_face_detection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetFaceDetection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_face_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_face_detection_request) =
     let input = Json_serializers.get_face_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetFaceDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_face_detection_response_of_yojson
       ~error_deserializer
@@ -1883,14 +1891,14 @@ module GetFaceLivenessSessionResults = struct
 
   let request context (request : get_face_liveness_session_results_request) =
     let input = Json_serializers.get_face_liveness_session_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetFaceLivenessSessionResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_face_liveness_session_results_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_face_liveness_session_results_request) =
     let input = Json_serializers.get_face_liveness_session_results_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetFaceLivenessSessionResults" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_face_liveness_session_results_response_of_yojson
       ~error_deserializer
@@ -1936,14 +1944,14 @@ module GetFaceSearch = struct
 
   let request context (request : get_face_search_request) =
     let input = Json_serializers.get_face_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetFaceSearch" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_face_search_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetFaceSearch" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_face_search_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_face_search_request) =
     let input = Json_serializers.get_face_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.GetFaceSearch"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetFaceSearch" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_face_search_response_of_yojson ~error_deserializer
 end
 
@@ -1987,13 +1995,14 @@ module GetLabelDetection = struct
 
   let request context (request : get_label_detection_request) =
     let input = Json_serializers.get_label_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetLabelDetection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_label_detection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetLabelDetection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_label_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_label_detection_request) =
     let input = Json_serializers.get_label_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetLabelDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_label_detection_response_of_yojson
       ~error_deserializer
@@ -2034,14 +2043,14 @@ module GetMediaAnalysisJob = struct
 
   let request context (request : get_media_analysis_job_request) =
     let input = Json_serializers.get_media_analysis_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetMediaAnalysisJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetMediaAnalysisJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_media_analysis_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_media_analysis_job_request) =
     let input = Json_serializers.get_media_analysis_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetMediaAnalysisJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_media_analysis_job_response_of_yojson
       ~error_deserializer
@@ -2087,13 +2096,14 @@ module GetPersonTracking = struct
 
   let request context (request : get_person_tracking_request) =
     let input = Json_serializers.get_person_tracking_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetPersonTracking" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_person_tracking_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetPersonTracking" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_person_tracking_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_person_tracking_request) =
     let input = Json_serializers.get_person_tracking_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetPersonTracking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_person_tracking_response_of_yojson
       ~error_deserializer
@@ -2139,14 +2149,14 @@ module GetSegmentDetection = struct
 
   let request context (request : get_segment_detection_request) =
     let input = Json_serializers.get_segment_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetSegmentDetection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetSegmentDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_segment_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_segment_detection_request) =
     let input = Json_serializers.get_segment_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetSegmentDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_segment_detection_response_of_yojson
       ~error_deserializer
@@ -2192,13 +2202,14 @@ module GetTextDetection = struct
 
   let request context (request : get_text_detection_request) =
     let input = Json_serializers.get_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.GetTextDetection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_text_detection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.GetTextDetection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_text_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_text_detection_request) =
     let input = Json_serializers.get_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.GetTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_text_detection_response_of_yojson
       ~error_deserializer
@@ -2254,14 +2265,14 @@ module IndexFaces = struct
 
   let request context (request : index_faces_request) =
     let input = Json_serializers.index_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.IndexFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.index_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.IndexFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.index_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : index_faces_request) =
     let input = Json_serializers.index_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.IndexFaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.IndexFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.index_faces_response_of_yojson ~error_deserializer
 end
 
@@ -2305,13 +2316,14 @@ module ListCollections = struct
 
   let request context (request : list_collections_request) =
     let input = Json_serializers.list_collections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListCollections" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_collections_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListCollections" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_collections_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_collections_request) =
     let input = Json_serializers.list_collections_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListCollections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_collections_response_of_yojson
       ~error_deserializer
@@ -2364,14 +2376,14 @@ module ListDatasetEntries = struct
 
   let request context (request : list_dataset_entries_request) =
     let input = Json_serializers.list_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListDatasetEntries" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_dataset_entries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_dataset_entries_request) =
     let input = Json_serializers.list_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_dataset_entries_response_of_yojson
       ~error_deserializer
@@ -2424,13 +2436,14 @@ module ListDatasetLabels = struct
 
   let request context (request : list_dataset_labels_request) =
     let input = Json_serializers.list_dataset_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListDatasetLabels" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_dataset_labels_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListDatasetLabels" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_dataset_labels_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_dataset_labels_request) =
     let input = Json_serializers.list_dataset_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListDatasetLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_dataset_labels_response_of_yojson
       ~error_deserializer
@@ -2476,15 +2489,15 @@ module ListFaces = struct
 
   let request context (request : list_faces_request) =
     let input = Json_serializers.list_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListFaces" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_faces_request) =
     let input = Json_serializers.list_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.ListFaces"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_faces_response_of_yojson ~error_deserializer
 end
 
 module ListMediaAnalysisJobs = struct
@@ -2523,14 +2536,14 @@ module ListMediaAnalysisJobs = struct
 
   let request context (request : list_media_analysis_jobs_request) =
     let input = Json_serializers.list_media_analysis_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListMediaAnalysisJobs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListMediaAnalysisJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_media_analysis_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_media_analysis_jobs_request) =
     let input = Json_serializers.list_media_analysis_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListMediaAnalysisJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_media_analysis_jobs_response_of_yojson
       ~error_deserializer
@@ -2576,14 +2589,14 @@ module ListProjectPolicies = struct
 
   let request context (request : list_project_policies_request) =
     let input = Json_serializers.list_project_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListProjectPolicies"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListProjectPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_project_policies_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_project_policies_request) =
     let input = Json_serializers.list_project_policies_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListProjectPolicies" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_project_policies_response_of_yojson
       ~error_deserializer
@@ -2625,14 +2638,14 @@ module ListStreamProcessors = struct
 
   let request context (request : list_stream_processors_request) =
     let input = Json_serializers.list_stream_processors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListStreamProcessors"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListStreamProcessors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_stream_processors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_stream_processors_request) =
     let input = Json_serializers.list_stream_processors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListStreamProcessors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_stream_processors_response_of_yojson
       ~error_deserializer
@@ -2673,14 +2686,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2726,15 +2739,15 @@ module ListUsers = struct
 
   let request context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.ListUsers" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.ListUsers"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.ListUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 end
 
 module PutProjectPolicy = struct
@@ -2794,13 +2807,14 @@ module PutProjectPolicy = struct
 
   let request context (request : put_project_policy_request) =
     let input = Json_serializers.put_project_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.PutProjectPolicy" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.put_project_policy_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.PutProjectPolicy" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.put_project_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_project_policy_request) =
     let input = Json_serializers.put_project_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.PutProjectPolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_project_policy_response_of_yojson
       ~error_deserializer
@@ -2848,14 +2862,14 @@ module RecognizeCelebrities = struct
 
   let request context (request : recognize_celebrities_request) =
     let input = Json_serializers.recognize_celebrities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.RecognizeCelebrities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.RecognizeCelebrities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.recognize_celebrities_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : recognize_celebrities_request) =
     let input = Json_serializers.recognize_celebrities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.RecognizeCelebrities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.recognize_celebrities_response_of_yojson
       ~error_deserializer
@@ -2896,14 +2910,14 @@ module SearchFaces = struct
 
   let request context (request : search_faces_request) =
     let input = Json_serializers.search_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.SearchFaces" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.search_faces_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchFaces" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.search_faces_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_faces_request) =
     let input = Json_serializers.search_faces_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.SearchFaces"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchFaces" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_faces_response_of_yojson ~error_deserializer
 end
 
@@ -2953,14 +2967,14 @@ module SearchFacesByImage = struct
 
   let request context (request : search_faces_by_image_request) =
     let input = Json_serializers.search_faces_by_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.SearchFacesByImage" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchFacesByImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_faces_by_image_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_faces_by_image_request) =
     let input = Json_serializers.search_faces_by_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.SearchFacesByImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_faces_by_image_response_of_yojson
       ~error_deserializer
@@ -3001,14 +3015,14 @@ module SearchUsers = struct
 
   let request context (request : search_users_request) =
     let input = Json_serializers.search_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.SearchUsers" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.search_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.search_users_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_users_request) =
     let input = Json_serializers.search_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.SearchUsers"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchUsers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_users_response_of_yojson ~error_deserializer
 end
 
@@ -3058,14 +3072,14 @@ module SearchUsersByImage = struct
 
   let request context (request : search_users_by_image_request) =
     let input = Json_serializers.search_users_by_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.SearchUsersByImage" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.SearchUsersByImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_users_by_image_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_users_by_image_request) =
     let input = Json_serializers.search_users_by_image_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.SearchUsersByImage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_users_by_image_response_of_yojson
       ~error_deserializer
@@ -3117,14 +3131,14 @@ module StartCelebrityRecognition = struct
 
   let request context (request : start_celebrity_recognition_request) =
     let input = Json_serializers.start_celebrity_recognition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartCelebrityRecognition"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartCelebrityRecognition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_celebrity_recognition_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_celebrity_recognition_request) =
     let input = Json_serializers.start_celebrity_recognition_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartCelebrityRecognition" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_celebrity_recognition_response_of_yojson
       ~error_deserializer
@@ -3176,14 +3190,14 @@ module StartContentModeration = struct
 
   let request context (request : start_content_moderation_request) =
     let input = Json_serializers.start_content_moderation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartContentModeration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartContentModeration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_content_moderation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_content_moderation_request) =
     let input = Json_serializers.start_content_moderation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartContentModeration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_content_moderation_response_of_yojson
       ~error_deserializer
@@ -3235,14 +3249,14 @@ module StartFaceDetection = struct
 
   let request context (request : start_face_detection_request) =
     let input = Json_serializers.start_face_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartFaceDetection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartFaceDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_face_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_face_detection_request) =
     let input = Json_serializers.start_face_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartFaceDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_face_detection_response_of_yojson
       ~error_deserializer
@@ -3298,13 +3312,14 @@ module StartFaceSearch = struct
 
   let request context (request : start_face_search_request) =
     let input = Json_serializers.start_face_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartFaceSearch" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_face_search_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartFaceSearch" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_face_search_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_face_search_request) =
     let input = Json_serializers.start_face_search_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartFaceSearch" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_face_search_response_of_yojson
       ~error_deserializer
@@ -3356,14 +3371,14 @@ module StartLabelDetection = struct
 
   let request context (request : start_label_detection_request) =
     let input = Json_serializers.start_label_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartLabelDetection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartLabelDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_label_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_label_detection_request) =
     let input = Json_serializers.start_label_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartLabelDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_label_detection_response_of_yojson
       ~error_deserializer
@@ -3424,14 +3439,14 @@ module StartMediaAnalysisJob = struct
 
   let request context (request : start_media_analysis_job_request) =
     let input = Json_serializers.start_media_analysis_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartMediaAnalysisJob"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartMediaAnalysisJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_media_analysis_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_media_analysis_job_request) =
     let input = Json_serializers.start_media_analysis_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartMediaAnalysisJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_media_analysis_job_response_of_yojson
       ~error_deserializer
@@ -3483,14 +3498,14 @@ module StartPersonTracking = struct
 
   let request context (request : start_person_tracking_request) =
     let input = Json_serializers.start_person_tracking_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartPersonTracking"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartPersonTracking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_person_tracking_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_person_tracking_request) =
     let input = Json_serializers.start_person_tracking_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartPersonTracking" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_person_tracking_response_of_yojson
       ~error_deserializer
@@ -3537,14 +3552,14 @@ module StartProjectVersion = struct
 
   let request context (request : start_project_version_request) =
     let input = Json_serializers.start_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartProjectVersion"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_project_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_project_version_request) =
     let input = Json_serializers.start_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_project_version_response_of_yojson
       ~error_deserializer
@@ -3596,14 +3611,14 @@ module StartSegmentDetection = struct
 
   let request context (request : start_segment_detection_request) =
     let input = Json_serializers.start_segment_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartSegmentDetection"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartSegmentDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_segment_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_segment_detection_request) =
     let input = Json_serializers.start_segment_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartSegmentDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_segment_detection_response_of_yojson
       ~error_deserializer
@@ -3647,14 +3662,14 @@ module StartStreamProcessor = struct
 
   let request context (request : start_stream_processor_request) =
     let input = Json_serializers.start_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_stream_processor_request) =
     let input = Json_serializers.start_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_stream_processor_response_of_yojson
       ~error_deserializer
@@ -3706,14 +3721,14 @@ module StartTextDetection = struct
 
   let request context (request : start_text_detection_request) =
     let input = Json_serializers.start_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StartTextDetection" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StartTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_text_detection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_text_detection_request) =
     let input = Json_serializers.start_text_detection_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StartTextDetection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_text_detection_response_of_yojson
       ~error_deserializer
@@ -3757,14 +3772,14 @@ module StopProjectVersion = struct
 
   let request context (request : stop_project_version_request) =
     let input = Json_serializers.stop_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StopProjectVersion" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StopProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_project_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_project_version_request) =
     let input = Json_serializers.stop_project_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StopProjectVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_project_version_response_of_yojson
       ~error_deserializer
@@ -3808,14 +3823,14 @@ module StopStreamProcessor = struct
 
   let request context (request : stop_stream_processor_request) =
     let input = Json_serializers.stop_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.StopStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.StopStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_stream_processor_request) =
     let input = Json_serializers.stop_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.StopStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_stream_processor_response_of_yojson
       ~error_deserializer
@@ -3860,14 +3875,14 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -3906,14 +3921,14 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"RekognitionService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"RekognitionService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
 
@@ -3958,14 +3973,14 @@ module UpdateDatasetEntries = struct
 
   let request context (request : update_dataset_entries_request) =
     let input = Json_serializers.update_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.UpdateDatasetEntries"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.UpdateDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_dataset_entries_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_dataset_entries_request) =
     let input = Json_serializers.update_dataset_entries_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.UpdateDatasetEntries" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_dataset_entries_response_of_yojson
       ~error_deserializer
@@ -4009,14 +4024,14 @@ module UpdateStreamProcessor = struct
 
   let request context (request : update_stream_processor_request) =
     let input = Json_serializers.update_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"RekognitionService.UpdateStreamProcessor"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"RekognitionService.UpdateStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_stream_processor_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_stream_processor_request) =
     let input = Json_serializers.update_stream_processor_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"RekognitionService.UpdateStreamProcessor" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_stream_processor_response_of_yojson
       ~error_deserializer

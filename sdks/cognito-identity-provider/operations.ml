@@ -45,14 +45,14 @@ module AddCustomAttributes = struct
 
   let request context (request : add_custom_attributes_request) =
     let input = Json_serializers.add_custom_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AddCustomAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_custom_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_custom_attributes_request) =
     let input = Json_serializers.add_custom_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AddCustomAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_custom_attributes_response_of_yojson
       ~error_deserializer
@@ -96,14 +96,14 @@ module AddUserPoolClientSecret = struct
 
   let request context (request : add_user_pool_client_secret_request) =
     let input = Json_serializers.add_user_pool_client_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AddUserPoolClientSecret" ~service ~context
       ~input ~output_deserializer:Json_deserializers.add_user_pool_client_secret_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_user_pool_client_secret_request) =
     let input = Json_serializers.add_user_pool_client_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AddUserPoolClientSecret" ~service ~context
       ~input ~output_deserializer:Json_deserializers.add_user_pool_client_secret_response_of_yojson
       ~error_deserializer
@@ -151,14 +151,14 @@ module AdminAddUserToGroup = struct
 
   let request context (request : admin_add_user_to_group_request) =
     let input = Json_serializers.admin_add_user_to_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminAddUserToGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_add_user_to_group_request) =
     let input = Json_serializers.admin_add_user_to_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminAddUserToGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -229,14 +229,14 @@ module AdminConfirmSignUp = struct
 
   let request context (request : admin_confirm_sign_up_request) =
     let input = Json_serializers.admin_confirm_sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminConfirmSignUp" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_confirm_sign_up_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_confirm_sign_up_request) =
     let input = Json_serializers.admin_confirm_sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminConfirmSignUp" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_confirm_sign_up_response_of_yojson
       ~error_deserializer
@@ -333,14 +333,14 @@ module AdminCreateUser = struct
 
   let request context (request : admin_create_user_request) =
     let input = Json_serializers.admin_create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminCreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_create_user_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_create_user_request) =
     let input = Json_serializers.admin_create_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminCreateUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_create_user_response_of_yojson
       ~error_deserializer
@@ -388,14 +388,14 @@ module AdminDeleteUser = struct
 
   let request context (request : admin_delete_user_request) =
     let input = Json_serializers.admin_delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDeleteUser" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_delete_user_request) =
     let input = Json_serializers.admin_delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDeleteUser" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -443,14 +443,14 @@ module AdminDeleteUserAttributes = struct
 
   let request context (request : admin_delete_user_attributes_request) =
     let input = Json_serializers.admin_delete_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDeleteUserAttributes" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_delete_user_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_delete_user_attributes_request) =
     let input = Json_serializers.admin_delete_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDeleteUserAttributes" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_delete_user_attributes_response_of_yojson
       ~error_deserializer
@@ -501,7 +501,7 @@ module AdminDisableProviderForUser = struct
 
   let request context (request : admin_disable_provider_for_user_request) =
     let input = Json_serializers.admin_disable_provider_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDisableProviderForUser" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_disable_provider_for_user_response_of_yojson
@@ -509,7 +509,7 @@ module AdminDisableProviderForUser = struct
 
   let request_with_metadata context (request : admin_disable_provider_for_user_request) =
     let input = Json_serializers.admin_disable_provider_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDisableProviderForUser" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_disable_provider_for_user_response_of_yojson
@@ -558,14 +558,14 @@ module AdminDisableUser = struct
 
   let request context (request : admin_disable_user_request) =
     let input = Json_serializers.admin_disable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDisableUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_disable_user_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_disable_user_request) =
     let input = Json_serializers.admin_disable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminDisableUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_disable_user_response_of_yojson
       ~error_deserializer
@@ -613,14 +613,14 @@ module AdminEnableUser = struct
 
   let request context (request : admin_enable_user_request) =
     let input = Json_serializers.admin_enable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminEnableUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_enable_user_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_enable_user_request) =
     let input = Json_serializers.admin_enable_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminEnableUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_enable_user_response_of_yojson
       ~error_deserializer
@@ -673,14 +673,14 @@ module AdminForgetDevice = struct
 
   let request context (request : admin_forget_device_request) =
     let input = Json_serializers.admin_forget_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminForgetDevice" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_forget_device_request) =
     let input = Json_serializers.admin_forget_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminForgetDevice" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -730,14 +730,14 @@ module AdminGetDevice = struct
 
   let request context (request : admin_get_device_request) =
     let input = Json_serializers.admin_get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminGetDevice" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_get_device_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_get_device_request) =
     let input = Json_serializers.admin_get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminGetDevice" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_get_device_response_of_yojson
       ~error_deserializer
@@ -785,13 +785,13 @@ module AdminGetUser = struct
 
   let request context (request : admin_get_user_request) =
     let input = Json_serializers.admin_get_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.AdminGetUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.AdminGetUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_get_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : admin_get_user_request) =
     let input = Json_serializers.admin_get_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminGetUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_get_user_response_of_yojson ~error_deserializer
 end
@@ -893,14 +893,14 @@ module AdminInitiateAuth = struct
 
   let request context (request : admin_initiate_auth_request) =
     let input = Json_serializers.admin_initiate_auth_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminInitiateAuth" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_initiate_auth_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_initiate_auth_request) =
     let input = Json_serializers.admin_initiate_auth_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminInitiateAuth" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_initiate_auth_response_of_yojson
       ~error_deserializer
@@ -954,14 +954,14 @@ module AdminLinkProviderForUser = struct
 
   let request context (request : admin_link_provider_for_user_request) =
     let input = Json_serializers.admin_link_provider_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminLinkProviderForUser" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_link_provider_for_user_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_link_provider_for_user_request) =
     let input = Json_serializers.admin_link_provider_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminLinkProviderForUser" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_link_provider_for_user_response_of_yojson
       ~error_deserializer
@@ -1011,14 +1011,14 @@ module AdminListDevices = struct
 
   let request context (request : admin_list_devices_request) =
     let input = Json_serializers.admin_list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListDevices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_list_devices_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_list_devices_request) =
     let input = Json_serializers.admin_list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListDevices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_list_devices_response_of_yojson
       ~error_deserializer
@@ -1066,14 +1066,14 @@ module AdminListGroupsForUser = struct
 
   let request context (request : admin_list_groups_for_user_request) =
     let input = Json_serializers.admin_list_groups_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListGroupsForUser" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_list_groups_for_user_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_list_groups_for_user_request) =
     let input = Json_serializers.admin_list_groups_for_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListGroupsForUser" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_list_groups_for_user_response_of_yojson
       ~error_deserializer
@@ -1126,14 +1126,14 @@ module AdminListUserAuthEvents = struct
 
   let request context (request : admin_list_user_auth_events_request) =
     let input = Json_serializers.admin_list_user_auth_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListUserAuthEvents" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_list_user_auth_events_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_list_user_auth_events_request) =
     let input = Json_serializers.admin_list_user_auth_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminListUserAuthEvents" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_list_user_auth_events_response_of_yojson
       ~error_deserializer
@@ -1181,14 +1181,14 @@ module AdminRemoveUserFromGroup = struct
 
   let request context (request : admin_remove_user_from_group_request) =
     let input = Json_serializers.admin_remove_user_from_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminRemoveUserFromGroup" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_remove_user_from_group_request) =
     let input = Json_serializers.admin_remove_user_from_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminRemoveUserFromGroup" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1269,14 +1269,14 @@ module AdminResetUserPassword = struct
 
   let request context (request : admin_reset_user_password_request) =
     let input = Json_serializers.admin_reset_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminResetUserPassword" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_reset_user_password_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_reset_user_password_request) =
     let input = Json_serializers.admin_reset_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminResetUserPassword" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_reset_user_password_response_of_yojson
       ~error_deserializer
@@ -1398,7 +1398,7 @@ module AdminRespondToAuthChallenge = struct
 
   let request context (request : admin_respond_to_auth_challenge_request) =
     let input = Json_serializers.admin_respond_to_auth_challenge_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminRespondToAuthChallenge" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_respond_to_auth_challenge_response_of_yojson
@@ -1406,7 +1406,7 @@ module AdminRespondToAuthChallenge = struct
 
   let request_with_metadata context (request : admin_respond_to_auth_challenge_request) =
     let input = Json_serializers.admin_respond_to_auth_challenge_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminRespondToAuthChallenge" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_respond_to_auth_challenge_response_of_yojson
@@ -1460,7 +1460,7 @@ module AdminSetUserMFAPreference = struct
 
   let request context (request : admin_set_user_mfa_preference_request) =
     let input = Json_serializers.admin_set_user_mfa_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserMFAPreference" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_set_user_mfa_preference_response_of_yojson
@@ -1468,7 +1468,7 @@ module AdminSetUserMFAPreference = struct
 
   let request_with_metadata context (request : admin_set_user_mfa_preference_request) =
     let input = Json_serializers.admin_set_user_mfa_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserMFAPreference" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_set_user_mfa_preference_response_of_yojson
@@ -1527,14 +1527,14 @@ module AdminSetUserPassword = struct
 
   let request context (request : admin_set_user_password_request) =
     let input = Json_serializers.admin_set_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_set_user_password_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_set_user_password_request) =
     let input = Json_serializers.admin_set_user_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_set_user_password_response_of_yojson
       ~error_deserializer
@@ -1577,14 +1577,14 @@ module AdminSetUserSettings = struct
 
   let request context (request : admin_set_user_settings_request) =
     let input = Json_serializers.admin_set_user_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_set_user_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_set_user_settings_request) =
     let input = Json_serializers.admin_set_user_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminSetUserSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.admin_set_user_settings_response_of_yojson
       ~error_deserializer
@@ -1637,7 +1637,7 @@ module AdminUpdateAuthEventFeedback = struct
 
   let request context (request : admin_update_auth_event_feedback_request) =
     let input = Json_serializers.admin_update_auth_event_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateAuthEventFeedback" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_update_auth_event_feedback_response_of_yojson
@@ -1645,7 +1645,7 @@ module AdminUpdateAuthEventFeedback = struct
 
   let request_with_metadata context (request : admin_update_auth_event_feedback_request) =
     let input = Json_serializers.admin_update_auth_event_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateAuthEventFeedback" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.admin_update_auth_event_feedback_response_of_yojson
@@ -1699,14 +1699,14 @@ module AdminUpdateDeviceStatus = struct
 
   let request context (request : admin_update_device_status_request) =
     let input = Json_serializers.admin_update_device_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateDeviceStatus" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_update_device_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_update_device_status_request) =
     let input = Json_serializers.admin_update_device_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateDeviceStatus" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_update_device_status_response_of_yojson
       ~error_deserializer
@@ -1787,14 +1787,14 @@ module AdminUpdateUserAttributes = struct
 
   let request context (request : admin_update_user_attributes_request) =
     let input = Json_serializers.admin_update_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateUserAttributes" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_update_user_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_update_user_attributes_request) =
     let input = Json_serializers.admin_update_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUpdateUserAttributes" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_update_user_attributes_response_of_yojson
       ~error_deserializer
@@ -1842,14 +1842,14 @@ module AdminUserGlobalSignOut = struct
 
   let request context (request : admin_user_global_sign_out_request) =
     let input = Json_serializers.admin_user_global_sign_out_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUserGlobalSignOut" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_user_global_sign_out_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : admin_user_global_sign_out_request) =
     let input = Json_serializers.admin_user_global_sign_out_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AdminUserGlobalSignOut" ~service ~context
       ~input ~output_deserializer:Json_deserializers.admin_user_global_sign_out_response_of_yojson
       ~error_deserializer
@@ -1902,14 +1902,14 @@ module AssociateSoftwareToken = struct
 
   let request context (request : associate_software_token_request) =
     let input = Json_serializers.associate_software_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AssociateSoftwareToken" ~service ~context
       ~input ~output_deserializer:Json_deserializers.associate_software_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_software_token_request) =
     let input = Json_serializers.associate_software_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.AssociateSoftwareToken" ~service ~context
       ~input ~output_deserializer:Json_deserializers.associate_software_token_response_of_yojson
       ~error_deserializer
@@ -1983,13 +1983,13 @@ module ChangePassword = struct
 
   let request context (request : change_password_request) =
     let input = Json_serializers.change_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ChangePassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.change_password_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : change_password_request) =
     let input = Json_serializers.change_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ChangePassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.change_password_response_of_yojson ~error_deserializer
 end
@@ -2069,7 +2069,7 @@ module CompleteWebAuthnRegistration = struct
 
   let request context (request : complete_web_authn_registration_request) =
     let input = Json_serializers.complete_web_authn_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CompleteWebAuthnRegistration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.complete_web_authn_registration_response_of_yojson
@@ -2077,7 +2077,7 @@ module CompleteWebAuthnRegistration = struct
 
   let request_with_metadata context (request : complete_web_authn_registration_request) =
     let input = Json_serializers.complete_web_authn_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CompleteWebAuthnRegistration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.complete_web_authn_registration_response_of_yojson
@@ -2163,13 +2163,13 @@ module ConfirmDevice = struct
 
   let request context (request : confirm_device_request) =
     let input = Json_serializers.confirm_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmDevice" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_device_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : confirm_device_request) =
     let input = Json_serializers.confirm_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmDevice" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_device_response_of_yojson ~error_deserializer
 end
@@ -2263,14 +2263,14 @@ module ConfirmForgotPassword = struct
 
   let request context (request : confirm_forgot_password_request) =
     let input = Json_serializers.confirm_forgot_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmForgotPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_forgot_password_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : confirm_forgot_password_request) =
     let input = Json_serializers.confirm_forgot_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmForgotPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_forgot_password_response_of_yojson
       ~error_deserializer
@@ -2353,13 +2353,13 @@ module ConfirmSignUp = struct
 
   let request context (request : confirm_sign_up_request) =
     let input = Json_serializers.confirm_sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmSignUp" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_sign_up_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : confirm_sign_up_request) =
     let input = Json_serializers.confirm_sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ConfirmSignUp" ~service ~context ~input
       ~output_deserializer:Json_deserializers.confirm_sign_up_response_of_yojson ~error_deserializer
 end
@@ -2409,13 +2409,13 @@ module CreateGroup = struct
 
   let request context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.CreateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.CreateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_group_request) =
     let input = Json_serializers.create_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_group_response_of_yojson ~error_deserializer
 end
@@ -2462,14 +2462,14 @@ module CreateIdentityProvider = struct
 
   let request context (request : create_identity_provider_request) =
     let input = Json_serializers.create_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_identity_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_identity_provider_request) =
     let input = Json_serializers.create_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_identity_provider_response_of_yojson
       ~error_deserializer
@@ -2527,7 +2527,7 @@ module CreateManagedLoginBranding = struct
 
   let request context (request : create_managed_login_branding_request) =
     let input = Json_serializers.create_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_managed_login_branding_response_of_yojson
@@ -2535,7 +2535,7 @@ module CreateManagedLoginBranding = struct
 
   let request_with_metadata context (request : create_managed_login_branding_request) =
     let input = Json_serializers.create_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_managed_login_branding_response_of_yojson
@@ -2584,14 +2584,14 @@ module CreateResourceServer = struct
 
   let request context (request : create_resource_server_request) =
     let input = Json_serializers.create_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateResourceServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_resource_server_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_resource_server_request) =
     let input = Json_serializers.create_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateResourceServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_resource_server_response_of_yojson
       ~error_deserializer
@@ -2647,13 +2647,13 @@ module CreateTerms = struct
 
   let request context (request : create_terms_request) =
     let input = Json_serializers.create_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.CreateTerms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.CreateTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_terms_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_terms_request) =
     let input = Json_serializers.create_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_terms_response_of_yojson ~error_deserializer
 end
@@ -2705,14 +2705,14 @@ module CreateUserImportJob = struct
 
   let request context (request : create_user_import_job_request) =
     let input = Json_serializers.create_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_import_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_import_job_request) =
     let input = Json_serializers.create_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_import_job_response_of_yojson
       ~error_deserializer
@@ -2780,14 +2780,14 @@ module CreateUserPool = struct
 
   let request context (request : create_user_pool_request) =
     let input = Json_serializers.create_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_pool_request) =
     let input = Json_serializers.create_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_response_of_yojson
       ~error_deserializer
@@ -2850,14 +2850,14 @@ module CreateUserPoolClient = struct
 
   let request context (request : create_user_pool_client_request) =
     let input = Json_serializers.create_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolClient" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_client_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_pool_client_request) =
     let input = Json_serializers.create_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolClient" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_client_response_of_yojson
       ~error_deserializer
@@ -2910,14 +2910,14 @@ module CreateUserPoolDomain = struct
 
   let request context (request : create_user_pool_domain_request) =
     let input = Json_serializers.create_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_pool_domain_request) =
     let input = Json_serializers.create_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_domain_response_of_yojson
       ~error_deserializer
@@ -2975,14 +2975,14 @@ module CreateUserPoolReplica = struct
 
   let request context (request : create_user_pool_replica_request) =
     let input = Json_serializers.create_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_replica_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_user_pool_replica_request) =
     let input = Json_serializers.create_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.CreateUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_user_pool_replica_response_of_yojson
       ~error_deserializer
@@ -3027,14 +3027,14 @@ module DeleteGroup = struct
 
   let request context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.DeleteGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.DeleteGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_group_request) =
     let input = Json_serializers.delete_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3084,14 +3084,14 @@ module DeleteIdentityProvider = struct
 
   let request context (request : delete_identity_provider_request) =
     let input = Json_serializers.delete_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteIdentityProvider" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_identity_provider_request) =
     let input = Json_serializers.delete_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteIdentityProvider" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3141,14 +3141,14 @@ module DeleteManagedLoginBranding = struct
 
   let request context (request : delete_managed_login_branding_request) =
     let input = Json_serializers.delete_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteManagedLoginBranding" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_managed_login_branding_request) =
     let input = Json_serializers.delete_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteManagedLoginBranding" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3193,14 +3193,14 @@ module DeleteResourceServer = struct
 
   let request context (request : delete_resource_server_request) =
     let input = Json_serializers.delete_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteResourceServer" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_server_request) =
     let input = Json_serializers.delete_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteResourceServer" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3250,14 +3250,14 @@ module DeleteTerms = struct
 
   let request context (request : delete_terms_request) =
     let input = Json_serializers.delete_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.DeleteTerms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.DeleteTerms" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_terms_request) =
     let input = Json_serializers.delete_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteTerms" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3318,14 +3318,14 @@ module DeleteUser = struct
 
   let request context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.DeleteUser"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.DeleteUser" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_request) =
     let input = Json_serializers.delete_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUser" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3386,14 +3386,14 @@ module DeleteUserAttributes = struct
 
   let request context (request : delete_user_attributes_request) =
     let input = Json_serializers.delete_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_attributes_request) =
     let input = Json_serializers.delete_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_attributes_response_of_yojson
       ~error_deserializer
@@ -3443,14 +3443,14 @@ module DeleteUserPool = struct
 
   let request context (request : delete_user_pool_request) =
     let input = Json_serializers.delete_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPool" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_pool_request) =
     let input = Json_serializers.delete_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPool" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3500,14 +3500,14 @@ module DeleteUserPoolClient = struct
 
   let request context (request : delete_user_pool_client_request) =
     let input = Json_serializers.delete_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolClient" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_pool_client_request) =
     let input = Json_serializers.delete_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolClient" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -3548,7 +3548,7 @@ module DeleteUserPoolClientSecret = struct
 
   let request context (request : delete_user_pool_client_secret_request) =
     let input = Json_serializers.delete_user_pool_client_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolClientSecret" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_client_secret_response_of_yojson
@@ -3556,7 +3556,7 @@ module DeleteUserPoolClientSecret = struct
 
   let request_with_metadata context (request : delete_user_pool_client_secret_request) =
     let input = Json_serializers.delete_user_pool_client_secret_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolClientSecret" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_client_secret_response_of_yojson
@@ -3602,14 +3602,14 @@ module DeleteUserPoolDomain = struct
 
   let request context (request : delete_user_pool_domain_request) =
     let input = Json_serializers.delete_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_pool_domain_request) =
     let input = Json_serializers.delete_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_domain_response_of_yojson
       ~error_deserializer
@@ -3654,14 +3654,14 @@ module DeleteUserPoolReplica = struct
 
   let request context (request : delete_user_pool_replica_request) =
     let input = Json_serializers.delete_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_replica_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_user_pool_replica_request) =
     let input = Json_serializers.delete_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_user_pool_replica_response_of_yojson
       ~error_deserializer
@@ -3717,14 +3717,14 @@ module DeleteWebAuthnCredential = struct
 
   let request context (request : delete_web_authn_credential_request) =
     let input = Json_serializers.delete_web_authn_credential_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteWebAuthnCredential" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_web_authn_credential_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_web_authn_credential_request) =
     let input = Json_serializers.delete_web_authn_credential_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DeleteWebAuthnCredential" ~service ~context
       ~input ~output_deserializer:Json_deserializers.delete_web_authn_credential_response_of_yojson
       ~error_deserializer
@@ -3764,14 +3764,14 @@ module DescribeIdentityProvider = struct
 
   let request context (request : describe_identity_provider_request) =
     let input = Json_serializers.describe_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_identity_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_identity_provider_request) =
     let input = Json_serializers.describe_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_identity_provider_response_of_yojson
       ~error_deserializer
@@ -3816,7 +3816,7 @@ module DescribeManagedLoginBranding = struct
 
   let request context (request : describe_managed_login_branding_request) =
     let input = Json_serializers.describe_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_managed_login_branding_response_of_yojson
@@ -3824,7 +3824,7 @@ module DescribeManagedLoginBranding = struct
 
   let request_with_metadata context (request : describe_managed_login_branding_request) =
     let input = Json_serializers.describe_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_managed_login_branding_response_of_yojson
@@ -3872,7 +3872,7 @@ module DescribeManagedLoginBrandingByClient = struct
     let input =
       Json_serializers.describe_managed_login_branding_by_client_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeManagedLoginBrandingByClient" ~service
       ~context ~input
       ~output_deserializer:
@@ -3883,7 +3883,7 @@ module DescribeManagedLoginBrandingByClient = struct
     let input =
       Json_serializers.describe_managed_login_branding_by_client_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeManagedLoginBrandingByClient" ~service
       ~context ~input
       ~output_deserializer:
@@ -3930,14 +3930,14 @@ module DescribeResourceServer = struct
 
   let request context (request : describe_resource_server_request) =
     let input = Json_serializers.describe_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeResourceServer" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_resource_server_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_server_request) =
     let input = Json_serializers.describe_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeResourceServer" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_resource_server_response_of_yojson
       ~error_deserializer
@@ -3987,14 +3987,14 @@ module DescribeRiskConfiguration = struct
 
   let request context (request : describe_risk_configuration_request) =
     let input = Json_serializers.describe_risk_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeRiskConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_risk_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_risk_configuration_request) =
     let input = Json_serializers.describe_risk_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeRiskConfiguration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_risk_configuration_response_of_yojson
       ~error_deserializer
@@ -4039,13 +4039,13 @@ module DescribeTerms = struct
 
   let request context (request : describe_terms_request) =
     let input = Json_serializers.describe_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_terms_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_terms_request) =
     let input = Json_serializers.describe_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_terms_response_of_yojson ~error_deserializer
 end
@@ -4089,14 +4089,14 @@ module DescribeUserImportJob = struct
 
   let request context (request : describe_user_import_job_request) =
     let input = Json_serializers.describe_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_import_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_user_import_job_request) =
     let input = Json_serializers.describe_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_import_job_response_of_yojson
       ~error_deserializer
@@ -4146,14 +4146,14 @@ module DescribeUserPool = struct
 
   let request context (request : describe_user_pool_request) =
     let input = Json_serializers.describe_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_pool_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_user_pool_request) =
     let input = Json_serializers.describe_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_user_pool_response_of_yojson
       ~error_deserializer
@@ -4198,14 +4198,14 @@ module DescribeUserPoolClient = struct
 
   let request context (request : describe_user_pool_client_request) =
     let input = Json_serializers.describe_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPoolClient" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_user_pool_client_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_user_pool_client_request) =
     let input = Json_serializers.describe_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPoolClient" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_user_pool_client_response_of_yojson
       ~error_deserializer
@@ -4245,14 +4245,14 @@ module DescribeUserPoolDomain = struct
 
   let request context (request : describe_user_pool_domain_request) =
     let input = Json_serializers.describe_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPoolDomain" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_user_pool_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_user_pool_domain_request) =
     let input = Json_serializers.describe_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.DescribeUserPoolDomain" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_user_pool_domain_response_of_yojson
       ~error_deserializer
@@ -4318,14 +4318,14 @@ module ForgetDevice = struct
 
   let request context (request : forget_device_request) =
     let input = Json_serializers.forget_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.ForgetDevice"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.ForgetDevice" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : forget_device_request) =
     let input = Json_serializers.forget_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ForgetDevice" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -4414,13 +4414,13 @@ module ForgotPassword = struct
 
   let request context (request : forgot_password_request) =
     let input = Json_serializers.forgot_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ForgotPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.forgot_password_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : forgot_password_request) =
     let input = Json_serializers.forgot_password_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ForgotPassword" ~service ~context ~input
       ~output_deserializer:Json_deserializers.forgot_password_response_of_yojson ~error_deserializer
 end
@@ -4464,13 +4464,13 @@ module GetCSVHeader = struct
 
   let request context (request : get_csv_header_request) =
     let input = Json_serializers.get_csv_header_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.GetCSVHeader"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.GetCSVHeader" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_csv_header_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_csv_header_request) =
     let input = Json_serializers.get_csv_header_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetCSVHeader" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_csv_header_response_of_yojson ~error_deserializer
 end
@@ -4535,13 +4535,13 @@ module GetDevice = struct
 
   let request context (request : get_device_request) =
     let input = Json_serializers.get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.GetDevice"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_device_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.GetDevice" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_device_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_device_request) =
     let input = Json_serializers.get_device_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetDevice" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_device_response_of_yojson ~error_deserializer
 end
@@ -4585,13 +4585,13 @@ module GetGroup = struct
 
   let request context (request : get_group_request) =
     let input = Json_serializers.get_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.GetGroup"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_group_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.GetGroup" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_group_request) =
     let input = Json_serializers.get_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_group_response_of_yojson ~error_deserializer
 end
@@ -4630,7 +4630,7 @@ module GetIdentityProviderByIdentifier = struct
 
   let request context (request : get_identity_provider_by_identifier_request) =
     let input = Json_serializers.get_identity_provider_by_identifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetIdentityProviderByIdentifier" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.get_identity_provider_by_identifier_response_of_yojson
@@ -4638,7 +4638,7 @@ module GetIdentityProviderByIdentifier = struct
 
   let request_with_metadata context (request : get_identity_provider_by_identifier_request) =
     let input = Json_serializers.get_identity_provider_by_identifier_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetIdentityProviderByIdentifier" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.get_identity_provider_by_identifier_response_of_yojson
@@ -4679,7 +4679,7 @@ module GetLogDeliveryConfiguration = struct
 
   let request context (request : get_log_delivery_configuration_request) =
     let input = Json_serializers.get_log_delivery_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetLogDeliveryConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_log_delivery_configuration_response_of_yojson
@@ -4687,7 +4687,7 @@ module GetLogDeliveryConfiguration = struct
 
   let request_with_metadata context (request : get_log_delivery_configuration_request) =
     let input = Json_serializers.get_log_delivery_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetLogDeliveryConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_log_delivery_configuration_response_of_yojson
@@ -4728,14 +4728,14 @@ module GetProvisionedLimit = struct
 
   let request context (request : get_provisioned_limit_request) =
     let input = Json_serializers.get_provisioned_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetProvisionedLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_provisioned_limit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_provisioned_limit_request) =
     let input = Json_serializers.get_provisioned_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetProvisionedLimit" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_provisioned_limit_response_of_yojson
       ~error_deserializer
@@ -4772,14 +4772,14 @@ module GetSigningCertificate = struct
 
   let request context (request : get_signing_certificate_request) =
     let input = Json_serializers.get_signing_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetSigningCertificate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_signing_certificate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_signing_certificate_request) =
     let input = Json_serializers.get_signing_certificate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetSigningCertificate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_signing_certificate_response_of_yojson
       ~error_deserializer
@@ -4850,7 +4850,7 @@ module GetTokensFromRefreshToken = struct
 
   let request context (request : get_tokens_from_refresh_token_request) =
     let input = Json_serializers.get_tokens_from_refresh_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetTokensFromRefreshToken" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_tokens_from_refresh_token_response_of_yojson
@@ -4858,7 +4858,7 @@ module GetTokensFromRefreshToken = struct
 
   let request_with_metadata context (request : get_tokens_from_refresh_token_request) =
     let input = Json_serializers.get_tokens_from_refresh_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetTokensFromRefreshToken" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_tokens_from_refresh_token_response_of_yojson
@@ -4904,14 +4904,14 @@ module GetUICustomization = struct
 
   let request context (request : get_ui_customization_request) =
     let input = Json_serializers.get_ui_customization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUICustomization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ui_customization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_ui_customization_request) =
     let input = Json_serializers.get_ui_customization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUICustomization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_ui_customization_response_of_yojson
       ~error_deserializer
@@ -4972,13 +4972,13 @@ module GetUser = struct
 
   let request context (request : get_user_request) =
     let input = Json_serializers.get_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.GetUser"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_user_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.GetUser" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_user_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_user_request) =
     let input = Json_serializers.get_user_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUser" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_response_of_yojson ~error_deserializer
 end
@@ -5076,7 +5076,7 @@ module GetUserAttributeVerificationCode = struct
 
   let request context (request : get_user_attribute_verification_code_request) =
     let input = Json_serializers.get_user_attribute_verification_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserAttributeVerificationCode" ~service
       ~context ~input
       ~output_deserializer:
@@ -5085,7 +5085,7 @@ module GetUserAttributeVerificationCode = struct
 
   let request_with_metadata context (request : get_user_attribute_verification_code_request) =
     let input = Json_serializers.get_user_attribute_verification_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserAttributeVerificationCode" ~service
       ~context ~input
       ~output_deserializer:
@@ -5148,14 +5148,14 @@ module GetUserAuthFactors = struct
 
   let request context (request : get_user_auth_factors_request) =
     let input = Json_serializers.get_user_auth_factors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserAuthFactors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_auth_factors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_user_auth_factors_request) =
     let input = Json_serializers.get_user_auth_factors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserAuthFactors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_auth_factors_response_of_yojson
       ~error_deserializer
@@ -5195,14 +5195,14 @@ module GetUserPoolMfaConfig = struct
 
   let request context (request : get_user_pool_mfa_config_request) =
     let input = Json_serializers.get_user_pool_mfa_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserPoolMfaConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_pool_mfa_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_user_pool_mfa_config_request) =
     let input = Json_serializers.get_user_pool_mfa_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GetUserPoolMfaConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_user_pool_mfa_config_response_of_yojson
       ~error_deserializer
@@ -5260,13 +5260,13 @@ module GlobalSignOut = struct
 
   let request context (request : global_sign_out_request) =
     let input = Json_serializers.global_sign_out_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GlobalSignOut" ~service ~context ~input
       ~output_deserializer:Json_deserializers.global_sign_out_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : global_sign_out_request) =
     let input = Json_serializers.global_sign_out_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.GlobalSignOut" ~service ~context ~input
       ~output_deserializer:Json_deserializers.global_sign_out_response_of_yojson ~error_deserializer
 end
@@ -5366,13 +5366,13 @@ module InitiateAuth = struct
 
   let request context (request : initiate_auth_request) =
     let input = Json_serializers.initiate_auth_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.InitiateAuth"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.InitiateAuth" ~service ~context ~input
       ~output_deserializer:Json_deserializers.initiate_auth_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : initiate_auth_request) =
     let input = Json_serializers.initiate_auth_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.InitiateAuth" ~service ~context ~input
       ~output_deserializer:Json_deserializers.initiate_auth_response_of_yojson ~error_deserializer
 end
@@ -5437,13 +5437,13 @@ module ListDevices = struct
 
   let request context (request : list_devices_request) =
     let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.ListDevices"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.ListDevices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_devices_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_devices_request) =
     let input = Json_serializers.list_devices_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListDevices" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_devices_response_of_yojson ~error_deserializer
 end
@@ -5487,13 +5487,13 @@ module ListGroups = struct
 
   let request context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.ListGroups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.ListGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_groups_request) =
     let input = Json_serializers.list_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_groups_response_of_yojson ~error_deserializer
 end
@@ -5532,14 +5532,14 @@ module ListIdentityProviders = struct
 
   let request context (request : list_identity_providers_request) =
     let input = Json_serializers.list_identity_providers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListIdentityProviders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_identity_providers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_identity_providers_request) =
     let input = Json_serializers.list_identity_providers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListIdentityProviders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_identity_providers_response_of_yojson
       ~error_deserializer
@@ -5584,14 +5584,14 @@ module ListResourceServers = struct
 
   let request context (request : list_resource_servers_request) =
     let input = Json_serializers.list_resource_servers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListResourceServers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_servers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_resource_servers_request) =
     let input = Json_serializers.list_resource_servers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListResourceServers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_resource_servers_response_of_yojson
       ~error_deserializer
@@ -5636,14 +5636,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -5688,13 +5688,13 @@ module ListTerms = struct
 
   let request context (request : list_terms_request) =
     let input = Json_serializers.list_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.ListTerms"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_terms_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.ListTerms" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_terms_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_terms_request) =
     let input = Json_serializers.list_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_terms_response_of_yojson ~error_deserializer
 end
@@ -5738,14 +5738,14 @@ module ListUserImportJobs = struct
 
   let request context (request : list_user_import_jobs_request) =
     let input = Json_serializers.list_user_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserImportJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_import_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_user_import_jobs_request) =
     let input = Json_serializers.list_user_import_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserImportJobs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_import_jobs_response_of_yojson
       ~error_deserializer
@@ -5786,7 +5786,7 @@ module ListUserPoolClientSecrets = struct
 
   let request context (request : list_user_pool_client_secrets_request) =
     let input = Json_serializers.list_user_pool_client_secrets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolClientSecrets" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_user_pool_client_secrets_response_of_yojson
@@ -5794,7 +5794,7 @@ module ListUserPoolClientSecrets = struct
 
   let request_with_metadata context (request : list_user_pool_client_secrets_request) =
     let input = Json_serializers.list_user_pool_client_secrets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolClientSecrets" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_user_pool_client_secrets_response_of_yojson
@@ -5840,14 +5840,14 @@ module ListUserPoolClients = struct
 
   let request context (request : list_user_pool_clients_request) =
     let input = Json_serializers.list_user_pool_clients_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolClients" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pool_clients_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_user_pool_clients_request) =
     let input = Json_serializers.list_user_pool_clients_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolClients" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pool_clients_response_of_yojson
       ~error_deserializer
@@ -5892,14 +5892,14 @@ module ListUserPoolReplicas = struct
 
   let request context (request : list_user_pool_replicas_request) =
     let input = Json_serializers.list_user_pool_replicas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolReplicas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pool_replicas_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_user_pool_replicas_request) =
     let input = Json_serializers.list_user_pool_replicas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPoolReplicas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pool_replicas_response_of_yojson
       ~error_deserializer
@@ -5934,13 +5934,13 @@ module ListUserPools = struct
 
   let request context (request : list_user_pools_request) =
     let input = Json_serializers.list_user_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPools" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pools_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_user_pools_request) =
     let input = Json_serializers.list_user_pools_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUserPools" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_user_pools_response_of_yojson ~error_deserializer
 end
@@ -5984,13 +5984,13 @@ module ListUsers = struct
 
   let request context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.ListUsers"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_users_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.ListUsers" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_users_request) =
     let input = Json_serializers.list_users_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUsers" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_users_response_of_yojson ~error_deserializer
 end
@@ -6034,14 +6034,14 @@ module ListUsersInGroup = struct
 
   let request context (request : list_users_in_group_request) =
     let input = Json_serializers.list_users_in_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUsersInGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_users_in_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_users_in_group_request) =
     let input = Json_serializers.list_users_in_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListUsersInGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_users_in_group_response_of_yojson
       ~error_deserializer
@@ -6092,14 +6092,14 @@ module ListWebAuthnCredentials = struct
 
   let request context (request : list_web_authn_credentials_request) =
     let input = Json_serializers.list_web_authn_credentials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListWebAuthnCredentials" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_web_authn_credentials_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_web_authn_credentials_request) =
     let input = Json_serializers.list_web_authn_credentials_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ListWebAuthnCredentials" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_web_authn_credentials_response_of_yojson
       ~error_deserializer
@@ -6188,14 +6188,14 @@ module ResendConfirmationCode = struct
 
   let request context (request : resend_confirmation_code_request) =
     let input = Json_serializers.resend_confirmation_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ResendConfirmationCode" ~service ~context
       ~input ~output_deserializer:Json_deserializers.resend_confirmation_code_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : resend_confirmation_code_request) =
     let input = Json_serializers.resend_confirmation_code_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.ResendConfirmationCode" ~service ~context
       ~input ~output_deserializer:Json_deserializers.resend_confirmation_code_response_of_yojson
       ~error_deserializer
@@ -6320,14 +6320,14 @@ module RespondToAuthChallenge = struct
 
   let request context (request : respond_to_auth_challenge_request) =
     let input = Json_serializers.respond_to_auth_challenge_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.RespondToAuthChallenge" ~service ~context
       ~input ~output_deserializer:Json_deserializers.respond_to_auth_challenge_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : respond_to_auth_challenge_request) =
     let input = Json_serializers.respond_to_auth_challenge_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.RespondToAuthChallenge" ~service ~context
       ~input ~output_deserializer:Json_deserializers.respond_to_auth_challenge_response_of_yojson
       ~error_deserializer
@@ -6380,13 +6380,13 @@ module RevokeToken = struct
 
   let request context (request : revoke_token_request) =
     let input = Json_serializers.revoke_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.RevokeToken"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.RevokeToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.revoke_token_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : revoke_token_request) =
     let input = Json_serializers.revoke_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.RevokeToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.revoke_token_response_of_yojson ~error_deserializer
 end
@@ -6430,7 +6430,7 @@ module SetLogDeliveryConfiguration = struct
 
   let request context (request : set_log_delivery_configuration_request) =
     let input = Json_serializers.set_log_delivery_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetLogDeliveryConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.set_log_delivery_configuration_response_of_yojson
@@ -6438,7 +6438,7 @@ module SetLogDeliveryConfiguration = struct
 
   let request_with_metadata context (request : set_log_delivery_configuration_request) =
     let input = Json_serializers.set_log_delivery_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetLogDeliveryConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.set_log_delivery_configuration_response_of_yojson
@@ -6499,14 +6499,14 @@ module SetRiskConfiguration = struct
 
   let request context (request : set_risk_configuration_request) =
     let input = Json_serializers.set_risk_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetRiskConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_risk_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_risk_configuration_request) =
     let input = Json_serializers.set_risk_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetRiskConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_risk_configuration_response_of_yojson
       ~error_deserializer
@@ -6551,14 +6551,14 @@ module SetUICustomization = struct
 
   let request context (request : set_ui_customization_request) =
     let input = Json_serializers.set_ui_customization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUICustomization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_ui_customization_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_ui_customization_request) =
     let input = Json_serializers.set_ui_customization_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUICustomization" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_ui_customization_response_of_yojson
       ~error_deserializer
@@ -6614,14 +6614,14 @@ module SetUserMFAPreference = struct
 
   let request context (request : set_user_mfa_preference_request) =
     let input = Json_serializers.set_user_mfa_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserMFAPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_mfa_preference_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_user_mfa_preference_request) =
     let input = Json_serializers.set_user_mfa_preference_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserMFAPreference" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_mfa_preference_response_of_yojson
       ~error_deserializer
@@ -6686,14 +6686,14 @@ module SetUserPoolMfaConfig = struct
 
   let request context (request : set_user_pool_mfa_config_request) =
     let input = Json_serializers.set_user_pool_mfa_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserPoolMfaConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_pool_mfa_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_user_pool_mfa_config_request) =
     let input = Json_serializers.set_user_pool_mfa_config_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserPoolMfaConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_pool_mfa_config_response_of_yojson
       ~error_deserializer
@@ -6749,14 +6749,14 @@ module SetUserSettings = struct
 
   let request context (request : set_user_settings_request) =
     let input = Json_serializers.set_user_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : set_user_settings_request) =
     let input = Json_serializers.set_user_settings_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SetUserSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.set_user_settings_response_of_yojson
       ~error_deserializer
@@ -6851,13 +6851,13 @@ module SignUp = struct
 
   let request context (request : sign_up_request) =
     let input = Json_serializers.sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.SignUp"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.sign_up_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.SignUp" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.sign_up_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : sign_up_request) =
     let input = Json_serializers.sign_up_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.SignUp" ~service ~context ~input
       ~output_deserializer:Json_deserializers.sign_up_response_of_yojson ~error_deserializer
 end
@@ -6906,14 +6906,14 @@ module StartUserImportJob = struct
 
   let request context (request : start_user_import_job_request) =
     let input = Json_serializers.start_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StartUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_user_import_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_user_import_job_request) =
     let input = Json_serializers.start_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StartUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_user_import_job_response_of_yojson
       ~error_deserializer
@@ -6974,14 +6974,14 @@ module StartWebAuthnRegistration = struct
 
   let request context (request : start_web_authn_registration_request) =
     let input = Json_serializers.start_web_authn_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StartWebAuthnRegistration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_web_authn_registration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_web_authn_registration_request) =
     let input = Json_serializers.start_web_authn_registration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StartWebAuthnRegistration" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_web_authn_registration_response_of_yojson
       ~error_deserializer
@@ -7031,14 +7031,14 @@ module StopUserImportJob = struct
 
   let request context (request : stop_user_import_job_request) =
     let input = Json_serializers.stop_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StopUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_user_import_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_user_import_job_request) =
     let input = Json_serializers.stop_user_import_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.StopUserImportJob" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_user_import_job_response_of_yojson
       ~error_deserializer
@@ -7083,13 +7083,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -7133,13 +7133,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -7191,14 +7191,14 @@ module UpdateAuthEventFeedback = struct
 
   let request context (request : update_auth_event_feedback_request) =
     let input = Json_serializers.update_auth_event_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateAuthEventFeedback" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_auth_event_feedback_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_auth_event_feedback_request) =
     let input = Json_serializers.update_auth_event_feedback_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateAuthEventFeedback" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_auth_event_feedback_response_of_yojson
       ~error_deserializer
@@ -7264,14 +7264,14 @@ module UpdateDeviceStatus = struct
 
   let request context (request : update_device_status_request) =
     let input = Json_serializers.update_device_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateDeviceStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_device_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_device_status_request) =
     let input = Json_serializers.update_device_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateDeviceStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_device_status_response_of_yojson
       ~error_deserializer
@@ -7316,13 +7316,13 @@ module UpdateGroup = struct
 
   let request context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.UpdateGroup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.UpdateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_group_request) =
     let input = Json_serializers.update_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_group_response_of_yojson ~error_deserializer
 end
@@ -7371,14 +7371,14 @@ module UpdateIdentityProvider = struct
 
   let request context (request : update_identity_provider_request) =
     let input = Json_serializers.update_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_identity_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_identity_provider_request) =
     let input = Json_serializers.update_identity_provider_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateIdentityProvider" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_identity_provider_response_of_yojson
       ~error_deserializer
@@ -7428,7 +7428,7 @@ module UpdateManagedLoginBranding = struct
 
   let request context (request : update_managed_login_branding_request) =
     let input = Json_serializers.update_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_managed_login_branding_response_of_yojson
@@ -7436,7 +7436,7 @@ module UpdateManagedLoginBranding = struct
 
   let request_with_metadata context (request : update_managed_login_branding_request) =
     let input = Json_serializers.update_managed_login_branding_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateManagedLoginBranding" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_managed_login_branding_response_of_yojson
@@ -7482,14 +7482,14 @@ module UpdateProvisionedLimit = struct
 
   let request context (request : update_provisioned_limit_request) =
     let input = Json_serializers.update_provisioned_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateProvisionedLimit" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_provisioned_limit_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_provisioned_limit_request) =
     let input = Json_serializers.update_provisioned_limit_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateProvisionedLimit" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_provisioned_limit_response_of_yojson
       ~error_deserializer
@@ -7534,14 +7534,14 @@ module UpdateResourceServer = struct
 
   let request context (request : update_resource_server_request) =
     let input = Json_serializers.update_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateResourceServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_resource_server_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_resource_server_request) =
     let input = Json_serializers.update_resource_server_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateResourceServer" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_resource_server_response_of_yojson
       ~error_deserializer
@@ -7594,13 +7594,13 @@ module UpdateTerms = struct
 
   let request context (request : update_terms_request) =
     let input = Json_serializers.update_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSCognitoIdentityProviderService.UpdateTerms"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSCognitoIdentityProviderService.UpdateTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_terms_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_terms_request) =
     let input = Json_serializers.update_terms_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateTerms" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_terms_response_of_yojson ~error_deserializer
 end
@@ -7704,14 +7704,14 @@ module UpdateUserAttributes = struct
 
   let request context (request : update_user_attributes_request) =
     let input = Json_serializers.update_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_attributes_request) =
     let input = Json_serializers.update_user_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_attributes_response_of_yojson
       ~error_deserializer
@@ -7796,14 +7796,14 @@ module UpdateUserPool = struct
 
   let request context (request : update_user_pool_request) =
     let input = Json_serializers.update_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_pool_request) =
     let input = Json_serializers.update_user_pool_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPool" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_response_of_yojson
       ~error_deserializer
@@ -7868,14 +7868,14 @@ module UpdateUserPoolClient = struct
 
   let request context (request : update_user_pool_client_request) =
     let input = Json_serializers.update_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolClient" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_client_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_pool_client_request) =
     let input = Json_serializers.update_user_pool_client_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolClient" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_client_response_of_yojson
       ~error_deserializer
@@ -7930,14 +7930,14 @@ module UpdateUserPoolDomain = struct
 
   let request context (request : update_user_pool_domain_request) =
     let input = Json_serializers.update_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_domain_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_pool_domain_request) =
     let input = Json_serializers.update_user_pool_domain_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolDomain" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_domain_response_of_yojson
       ~error_deserializer
@@ -7982,14 +7982,14 @@ module UpdateUserPoolReplica = struct
 
   let request context (request : update_user_pool_replica_request) =
     let input = Json_serializers.update_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_replica_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_user_pool_replica_request) =
     let input = Json_serializers.update_user_pool_replica_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.UpdateUserPoolReplica" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_user_pool_replica_response_of_yojson
       ~error_deserializer
@@ -8068,14 +8068,14 @@ module VerifySoftwareToken = struct
 
   let request context (request : verify_software_token_request) =
     let input = Json_serializers.verify_software_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.VerifySoftwareToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_software_token_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : verify_software_token_request) =
     let input = Json_serializers.verify_software_token_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.VerifySoftwareToken" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_software_token_response_of_yojson
       ~error_deserializer
@@ -8148,14 +8148,14 @@ module VerifyUserAttribute = struct
 
   let request context (request : verify_user_attribute_request) =
     let input = Json_serializers.verify_user_attribute_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.VerifyUserAttribute" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_user_attribute_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : verify_user_attribute_request) =
     let input = Json_serializers.verify_user_attribute_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSCognitoIdentityProviderService.VerifyUserAttribute" ~service ~context ~input
       ~output_deserializer:Json_deserializers.verify_user_attribute_response_of_yojson
       ~error_deserializer

@@ -9979,7 +9979,7 @@ end
    APIs by task} \n\
   \        "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ValidateMatchmakingRuleSet : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -10025,6 +10025,10 @@ end
   \              }\n\
   \         }\n\
   \  "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

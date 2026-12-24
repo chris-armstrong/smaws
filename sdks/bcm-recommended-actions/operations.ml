@@ -27,7 +27,7 @@ module ListRecommendedActions = struct
 
   let request context (request : list_recommended_actions_request) =
     let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBillingAndCostManagementRecommendedActions.ListRecommendedActions" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson
@@ -35,7 +35,7 @@ module ListRecommendedActions = struct
 
   let request_with_metadata context (request : list_recommended_actions_request) =
     let input = Json_serializers.list_recommended_actions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBillingAndCostManagementRecommendedActions.ListRecommendedActions" ~service
       ~context ~input
       ~output_deserializer:Json_deserializers.list_recommended_actions_response_of_yojson

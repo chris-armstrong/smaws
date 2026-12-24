@@ -353,7 +353,7 @@ end
    for up to 56 days. \n\
   \ "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateScalingPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -390,6 +390,10 @@ end
   "Updates the specified scaling plan.\n\n\
   \ You cannot update a scaling plan if it is in the process of being created, updated, or deleted.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

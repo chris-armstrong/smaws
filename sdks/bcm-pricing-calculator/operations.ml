@@ -27,7 +27,7 @@ module BatchCreateBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_create_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -39,7 +39,7 @@ module BatchCreateBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_create_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -78,7 +78,7 @@ module BatchCreateBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_create_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -90,7 +90,7 @@ module BatchCreateBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_create_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -127,7 +127,7 @@ module BatchCreateWorkloadEstimateUsage = struct
 
   let request context (request : batch_create_workload_estimate_usage_request) =
     let input = Json_serializers.batch_create_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -136,7 +136,7 @@ module BatchCreateWorkloadEstimateUsage = struct
 
   let request_with_metadata context (request : batch_create_workload_estimate_usage_request) =
     let input = Json_serializers.batch_create_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchCreateWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -170,7 +170,7 @@ module BatchDeleteBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_delete_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -182,7 +182,7 @@ module BatchDeleteBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_delete_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -221,7 +221,7 @@ module BatchDeleteBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_delete_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -233,7 +233,7 @@ module BatchDeleteBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_delete_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -267,7 +267,7 @@ module BatchDeleteWorkloadEstimateUsage = struct
 
   let request context (request : batch_delete_workload_estimate_usage_request) =
     let input = Json_serializers.batch_delete_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -276,7 +276,7 @@ module BatchDeleteWorkloadEstimateUsage = struct
 
   let request_with_metadata context (request : batch_delete_workload_estimate_usage_request) =
     let input = Json_serializers.batch_delete_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchDeleteWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -310,7 +310,7 @@ module BatchUpdateBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_update_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -322,7 +322,7 @@ module BatchUpdateBillScenarioCommitmentModification = struct
     let input =
       Json_serializers.batch_update_bill_scenario_commitment_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateBillScenarioCommitmentModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -361,7 +361,7 @@ module BatchUpdateBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_update_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -373,7 +373,7 @@ module BatchUpdateBillScenarioUsageModification = struct
     let input =
       Json_serializers.batch_update_bill_scenario_usage_modification_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateBillScenarioUsageModification" ~service
       ~context ~input
       ~output_deserializer:
@@ -407,7 +407,7 @@ module BatchUpdateWorkloadEstimateUsage = struct
 
   let request context (request : batch_update_workload_estimate_usage_request) =
     let input = Json_serializers.batch_update_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -416,7 +416,7 @@ module BatchUpdateWorkloadEstimateUsage = struct
 
   let request_with_metadata context (request : batch_update_workload_estimate_usage_request) =
     let input = Json_serializers.batch_update_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.BatchUpdateWorkloadEstimateUsage" ~service ~context
       ~input
       ~output_deserializer:
@@ -448,14 +448,14 @@ module CreateBillEstimate = struct
 
   let request context (request : create_bill_estimate_request) =
     let input = Json_serializers.create_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.CreateBillEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.CreateBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_bill_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_bill_estimate_request) =
     let input = Json_serializers.create_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.CreateBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_bill_estimate_response_of_yojson
       ~error_deserializer
@@ -486,14 +486,14 @@ module CreateBillScenario = struct
 
   let request context (request : create_bill_scenario_request) =
     let input = Json_serializers.create_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.CreateBillScenario"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.CreateBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_bill_scenario_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_bill_scenario_request) =
     let input = Json_serializers.create_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.CreateBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_bill_scenario_response_of_yojson
       ~error_deserializer
@@ -524,14 +524,14 @@ module CreateWorkloadEstimate = struct
 
   let request context (request : create_workload_estimate_request) =
     let input = Json_serializers.create_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.CreateWorkloadEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.CreateWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workload_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_workload_estimate_request) =
     let input = Json_serializers.create_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.CreateWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_workload_estimate_response_of_yojson
       ~error_deserializer
@@ -557,14 +557,14 @@ module DeleteBillEstimate = struct
 
   let request context (request : delete_bill_estimate_request) =
     let input = Json_serializers.delete_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.DeleteBillEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.DeleteBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_bill_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_bill_estimate_request) =
     let input = Json_serializers.delete_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.DeleteBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_bill_estimate_response_of_yojson
       ~error_deserializer
@@ -590,14 +590,14 @@ module DeleteBillScenario = struct
 
   let request context (request : delete_bill_scenario_request) =
     let input = Json_serializers.delete_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.DeleteBillScenario"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.DeleteBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_bill_scenario_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_bill_scenario_request) =
     let input = Json_serializers.delete_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.DeleteBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_bill_scenario_response_of_yojson
       ~error_deserializer
@@ -620,14 +620,14 @@ module DeleteWorkloadEstimate = struct
 
   let request context (request : delete_workload_estimate_request) =
     let input = Json_serializers.delete_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.DeleteWorkloadEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.DeleteWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workload_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_workload_estimate_request) =
     let input = Json_serializers.delete_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.DeleteWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_workload_estimate_response_of_yojson
       ~error_deserializer
@@ -654,14 +654,14 @@ module GetBillEstimate = struct
 
   let request context (request : get_bill_estimate_request) =
     let input = Json_serializers.get_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.GetBillEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.GetBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_bill_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_bill_estimate_request) =
     let input = Json_serializers.get_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.GetBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_bill_estimate_response_of_yojson
       ~error_deserializer
@@ -688,14 +688,14 @@ module GetBillScenario = struct
 
   let request context (request : get_bill_scenario_request) =
     let input = Json_serializers.get_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.GetBillScenario"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.GetBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_bill_scenario_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_bill_scenario_request) =
     let input = Json_serializers.get_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.GetBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_bill_scenario_response_of_yojson
       ~error_deserializer
@@ -718,13 +718,13 @@ module GetPreferences = struct
 
   let request context (request : get_preferences_request) =
     let input = Json_serializers.get_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.GetPreferences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.GetPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_preferences_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_preferences_request) =
     let input = Json_serializers.get_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.GetPreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_preferences_response_of_yojson ~error_deserializer
 end
@@ -750,14 +750,14 @@ module GetWorkloadEstimate = struct
 
   let request context (request : get_workload_estimate_request) =
     let input = Json_serializers.get_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.GetWorkloadEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.GetWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workload_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_workload_estimate_request) =
     let input = Json_serializers.get_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.GetWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_workload_estimate_response_of_yojson
       ~error_deserializer
@@ -784,14 +784,14 @@ module ListBillEstimateCommitments = struct
 
   let request context (request : list_bill_estimate_commitments_request) =
     let input = Json_serializers.list_bill_estimate_commitments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateCommitments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimate_commitments_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_bill_estimate_commitments_request) =
     let input = Json_serializers.list_bill_estimate_commitments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateCommitments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimate_commitments_response_of_yojson
       ~error_deserializer
@@ -820,7 +820,7 @@ module ListBillEstimateInputCommitmentModifications = struct
     let input =
       Json_serializers.list_bill_estimate_input_commitment_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateInputCommitmentModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -832,7 +832,7 @@ module ListBillEstimateInputCommitmentModifications = struct
     let input =
       Json_serializers.list_bill_estimate_input_commitment_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateInputCommitmentModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -863,7 +863,7 @@ module ListBillEstimateInputUsageModifications = struct
     let input =
       Json_serializers.list_bill_estimate_input_usage_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateInputUsageModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -875,7 +875,7 @@ module ListBillEstimateInputUsageModifications = struct
     let input =
       Json_serializers.list_bill_estimate_input_usage_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateInputUsageModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -904,14 +904,14 @@ module ListBillEstimateLineItems = struct
 
   let request context (request : list_bill_estimate_line_items_request) =
     let input = Json_serializers.list_bill_estimate_line_items_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateLineItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimate_line_items_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_bill_estimate_line_items_request) =
     let input = Json_serializers.list_bill_estimate_line_items_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimateLineItems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimate_line_items_response_of_yojson
       ~error_deserializer
@@ -934,14 +934,14 @@ module ListBillEstimates = struct
 
   let request context (request : list_bill_estimates_request) =
     let input = Json_serializers.list_bill_estimates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.ListBillEstimates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.ListBillEstimates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_bill_estimates_request) =
     let input = Json_serializers.list_bill_estimates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillEstimates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_estimates_response_of_yojson
       ~error_deserializer
@@ -970,7 +970,7 @@ module ListBillScenarioCommitmentModifications = struct
     let input =
       Json_serializers.list_bill_scenario_commitment_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillScenarioCommitmentModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -982,7 +982,7 @@ module ListBillScenarioCommitmentModifications = struct
     let input =
       Json_serializers.list_bill_scenario_commitment_modifications_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillScenarioCommitmentModifications" ~service
       ~context ~input
       ~output_deserializer:
@@ -1011,7 +1011,7 @@ module ListBillScenarioUsageModifications = struct
 
   let request context (request : list_bill_scenario_usage_modifications_request) =
     let input = Json_serializers.list_bill_scenario_usage_modifications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillScenarioUsageModifications" ~service ~context
       ~input
       ~output_deserializer:
@@ -1020,7 +1020,7 @@ module ListBillScenarioUsageModifications = struct
 
   let request_with_metadata context (request : list_bill_scenario_usage_modifications_request) =
     let input = Json_serializers.list_bill_scenario_usage_modifications_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillScenarioUsageModifications" ~service ~context
       ~input
       ~output_deserializer:
@@ -1045,14 +1045,14 @@ module ListBillScenarios = struct
 
   let request context (request : list_bill_scenarios_request) =
     let input = Json_serializers.list_bill_scenarios_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.ListBillScenarios"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.ListBillScenarios" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_scenarios_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_bill_scenarios_request) =
     let input = Json_serializers.list_bill_scenarios_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListBillScenarios" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_bill_scenarios_response_of_yojson
       ~error_deserializer
@@ -1075,14 +1075,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1109,14 +1109,14 @@ module ListWorkloadEstimateUsage = struct
 
   let request context (request : list_workload_estimate_usage_request) =
     let input = Json_serializers.list_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimateUsage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workload_estimate_usage_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_workload_estimate_usage_request) =
     let input = Json_serializers.list_workload_estimate_usage_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimateUsage" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workload_estimate_usage_response_of_yojson
       ~error_deserializer
@@ -1139,14 +1139,14 @@ module ListWorkloadEstimates = struct
 
   let request context (request : list_workload_estimates_request) =
     let input = Json_serializers.list_workload_estimates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workload_estimates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_workload_estimates_request) =
     let input = Json_serializers.list_workload_estimates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.ListWorkloadEstimates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_workload_estimates_response_of_yojson
       ~error_deserializer
@@ -1174,13 +1174,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.TagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.TagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1202,13 +1202,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.UntagResource" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.UntagResource" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1237,14 +1237,14 @@ module UpdateBillEstimate = struct
 
   let request context (request : update_bill_estimate_request) =
     let input = Json_serializers.update_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.UpdateBillEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.UpdateBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_bill_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_bill_estimate_request) =
     let input = Json_serializers.update_bill_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.UpdateBillEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_bill_estimate_response_of_yojson
       ~error_deserializer
@@ -1274,14 +1274,14 @@ module UpdateBillScenario = struct
 
   let request context (request : update_bill_scenario_request) =
     let input = Json_serializers.update_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.UpdateBillScenario"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.UpdateBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_bill_scenario_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_bill_scenario_request) =
     let input = Json_serializers.update_bill_scenario_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.UpdateBillScenario" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_bill_scenario_response_of_yojson
       ~error_deserializer
@@ -1309,14 +1309,14 @@ module UpdatePreferences = struct
 
   let request context (request : update_preferences_request) =
     let input = Json_serializers.update_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.UpdatePreferences"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.UpdatePreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_preferences_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_preferences_request) =
     let input = Json_serializers.update_preferences_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.UpdatePreferences" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_preferences_response_of_yojson
       ~error_deserializer
@@ -1346,14 +1346,14 @@ module UpdateWorkloadEstimate = struct
 
   let request context (request : update_workload_estimate_request) =
     let input = Json_serializers.update_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSBCMPricingCalculator.UpdateWorkloadEstimate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSBCMPricingCalculator.UpdateWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workload_estimate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_workload_estimate_request) =
     let input = Json_serializers.update_workload_estimate_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSBCMPricingCalculator.UpdateWorkloadEstimate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_workload_estimate_response_of_yojson
       ~error_deserializer

@@ -633,7 +633,7 @@ end
   " Removes one or more tags from a resource. Specify only tag keys in your request. Don't specify \
    the value. \n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateBillingView : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -679,6 +679,10 @@ module UpdateBillingView : sig
     result
 end
 [@@ocaml.doc "An API to update the attributes of the billing view. \n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

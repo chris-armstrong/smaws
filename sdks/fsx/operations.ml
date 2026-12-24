@@ -22,14 +22,14 @@ module AssociateFileSystemAliases = struct
 
   let request context (request : associate_file_system_aliases_request) =
     let input = Json_serializers.associate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.AssociateFileSystemAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_file_system_aliases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_file_system_aliases_request) =
     let input = Json_serializers.associate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.AssociateFileSystemAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_file_system_aliases_response_of_yojson
       ~error_deserializer
@@ -64,14 +64,14 @@ module CancelDataRepositoryTask = struct
 
   let request context (request : cancel_data_repository_task_request) =
     let input = Json_serializers.cancel_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CancelDataRepositoryTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_data_repository_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_data_repository_task_request) =
     let input = Json_serializers.cancel_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CancelDataRepositoryTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_data_repository_task_response_of_yojson
       ~error_deserializer
@@ -125,13 +125,13 @@ module CopyBackup = struct
 
   let request context (request : copy_backup_request) =
     let input = Json_serializers.copy_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_backup_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : copy_backup_request) =
     let input = Json_serializers.copy_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CopyBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.copy_backup_response_of_yojson ~error_deserializer
 end
@@ -161,7 +161,7 @@ module CopySnapshotAndUpdateVolume = struct
 
   let request context (request : copy_snapshot_and_update_volume_request) =
     let input = Json_serializers.copy_snapshot_and_update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CopySnapshotAndUpdateVolume" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.copy_snapshot_and_update_volume_response_of_yojson
@@ -169,7 +169,7 @@ module CopySnapshotAndUpdateVolume = struct
 
   let request_with_metadata context (request : copy_snapshot_and_update_volume_request) =
     let input = Json_serializers.copy_snapshot_and_update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CopySnapshotAndUpdateVolume" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.copy_snapshot_and_update_volume_response_of_yojson
@@ -217,7 +217,7 @@ module CreateAndAttachS3AccessPoint = struct
 
   let request context (request : create_and_attach_s3_access_point_request) =
     let input = Json_serializers.create_and_attach_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateAndAttachS3AccessPoint" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_and_attach_s3_access_point_response_of_yojson
@@ -225,7 +225,7 @@ module CreateAndAttachS3AccessPoint = struct
 
   let request_with_metadata context (request : create_and_attach_s3_access_point_request) =
     let input = Json_serializers.create_and_attach_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateAndAttachS3AccessPoint" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_and_attach_s3_access_point_response_of_yojson
@@ -269,13 +269,13 @@ module CreateBackup = struct
 
   let request context (request : create_backup_request) =
     let input = Json_serializers.create_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_backup_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_backup_request) =
     let input = Json_serializers.create_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_backup_response_of_yojson ~error_deserializer
 end
@@ -311,7 +311,7 @@ module CreateDataRepositoryAssociation = struct
 
   let request context (request : create_data_repository_association_request) =
     let input = Json_serializers.create_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_data_repository_association_response_of_yojson
@@ -319,7 +319,7 @@ module CreateDataRepositoryAssociation = struct
 
   let request_with_metadata context (request : create_data_repository_association_request) =
     let input = Json_serializers.create_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_data_repository_association_response_of_yojson
@@ -361,14 +361,14 @@ module CreateDataRepositoryTask = struct
 
   let request context (request : create_data_repository_task_request) =
     let input = Json_serializers.create_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_repository_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_repository_task_request) =
     let input = Json_serializers.create_data_repository_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateDataRepositoryTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_repository_task_response_of_yojson
       ~error_deserializer
@@ -410,14 +410,14 @@ module CreateFileCache = struct
 
   let request context (request : create_file_cache_request) =
     let input = Json_serializers.create_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_cache_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_file_cache_request) =
     let input = Json_serializers.create_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_cache_response_of_yojson
       ~error_deserializer
@@ -468,14 +468,14 @@ module CreateFileSystem = struct
 
   let request context (request : create_file_system_request) =
     let input = Json_serializers.create_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_system_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_file_system_request) =
     let input = Json_serializers.create_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_system_response_of_yojson
       ~error_deserializer
@@ -523,14 +523,14 @@ module CreateFileSystemFromBackup = struct
 
   let request context (request : create_file_system_from_backup_request) =
     let input = Json_serializers.create_file_system_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_system_from_backup_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_file_system_from_backup_request) =
     let input = Json_serializers.create_file_system_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateFileSystemFromBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_file_system_from_backup_response_of_yojson
       ~error_deserializer
@@ -560,13 +560,13 @@ module CreateSnapshot = struct
 
   let request context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_snapshot_request) =
     let input = Json_serializers.create_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_snapshot_response_of_yojson ~error_deserializer
 end
@@ -605,7 +605,7 @@ module CreateStorageVirtualMachine = struct
 
   let request context (request : create_storage_virtual_machine_request) =
     let input = Json_serializers.create_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_storage_virtual_machine_response_of_yojson
@@ -613,7 +613,7 @@ module CreateStorageVirtualMachine = struct
 
   let request_with_metadata context (request : create_storage_virtual_machine_request) =
     let input = Json_serializers.create_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_storage_virtual_machine_response_of_yojson
@@ -659,13 +659,13 @@ module CreateVolume = struct
 
   let request context (request : create_volume_request) =
     let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_volume_request) =
     let input = Json_serializers.create_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_volume_response_of_yojson ~error_deserializer
 end
@@ -709,14 +709,14 @@ module CreateVolumeFromBackup = struct
 
   let request context (request : create_volume_from_backup_request) =
     let input = Json_serializers.create_volume_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolumeFromBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_volume_from_backup_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_volume_from_backup_request) =
     let input = Json_serializers.create_volume_from_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.CreateVolumeFromBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_volume_from_backup_response_of_yojson
       ~error_deserializer
@@ -756,13 +756,13 @@ module DeleteBackup = struct
 
   let request context (request : delete_backup_request) =
     let input = Json_serializers.delete_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_backup_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_backup_request) =
     let input = Json_serializers.delete_backup_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteBackup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_backup_response_of_yojson ~error_deserializer
 end
@@ -796,7 +796,7 @@ module DeleteDataRepositoryAssociation = struct
 
   let request context (request : delete_data_repository_association_request) =
     let input = Json_serializers.delete_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_data_repository_association_response_of_yojson
@@ -804,7 +804,7 @@ module DeleteDataRepositoryAssociation = struct
 
   let request_with_metadata context (request : delete_data_repository_association_request) =
     let input = Json_serializers.delete_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_data_repository_association_response_of_yojson
@@ -839,14 +839,14 @@ module DeleteFileCache = struct
 
   let request context (request : delete_file_cache_request) =
     let input = Json_serializers.delete_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_file_cache_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_file_cache_request) =
     let input = Json_serializers.delete_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_file_cache_response_of_yojson
       ~error_deserializer
@@ -880,14 +880,14 @@ module DeleteFileSystem = struct
 
   let request context (request : delete_file_system_request) =
     let input = Json_serializers.delete_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_file_system_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_file_system_request) =
     let input = Json_serializers.delete_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_file_system_response_of_yojson
       ~error_deserializer
@@ -914,13 +914,13 @@ module DeleteSnapshot = struct
 
   let request context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_snapshot_request) =
     let input = Json_serializers.delete_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_snapshot_response_of_yojson ~error_deserializer
 end
@@ -951,7 +951,7 @@ module DeleteStorageVirtualMachine = struct
 
   let request context (request : delete_storage_virtual_machine_request) =
     let input = Json_serializers.delete_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_storage_virtual_machine_response_of_yojson
@@ -959,7 +959,7 @@ module DeleteStorageVirtualMachine = struct
 
   let request_with_metadata context (request : delete_storage_virtual_machine_request) =
     let input = Json_serializers.delete_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_storage_virtual_machine_response_of_yojson
@@ -994,13 +994,13 @@ module DeleteVolume = struct
 
   let request context (request : delete_volume_request) =
     let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_volume_request) =
     let input = Json_serializers.delete_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DeleteVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_volume_response_of_yojson ~error_deserializer
 end
@@ -1032,14 +1032,14 @@ module DescribeBackups = struct
 
   let request context (request : describe_backups_request) =
     let input = Json_serializers.describe_backups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_backups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_backups_request) =
     let input = Json_serializers.describe_backups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeBackups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_backups_response_of_yojson
       ~error_deserializer
@@ -1074,7 +1074,7 @@ module DescribeDataRepositoryAssociations = struct
 
   let request context (request : describe_data_repository_associations_request) =
     let input = Json_serializers.describe_data_repository_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryAssociations" ~service
       ~context ~input
       ~output_deserializer:
@@ -1083,7 +1083,7 @@ module DescribeDataRepositoryAssociations = struct
 
   let request_with_metadata context (request : describe_data_repository_associations_request) =
     let input = Json_serializers.describe_data_repository_associations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryAssociations" ~service
       ~context ~input
       ~output_deserializer:
@@ -1116,7 +1116,7 @@ module DescribeDataRepositoryTasks = struct
 
   let request context (request : describe_data_repository_tasks_request) =
     let input = Json_serializers.describe_data_repository_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryTasks" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_data_repository_tasks_response_of_yojson
@@ -1124,7 +1124,7 @@ module DescribeDataRepositoryTasks = struct
 
   let request_with_metadata context (request : describe_data_repository_tasks_request) =
     let input = Json_serializers.describe_data_repository_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeDataRepositoryTasks" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_data_repository_tasks_response_of_yojson
@@ -1152,14 +1152,14 @@ module DescribeFileCaches = struct
 
   let request context (request : describe_file_caches_request) =
     let input = Json_serializers.describe_file_caches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileCaches" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_caches_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_file_caches_request) =
     let input = Json_serializers.describe_file_caches_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileCaches" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_caches_response_of_yojson
       ~error_deserializer
@@ -1186,14 +1186,14 @@ module DescribeFileSystemAliases = struct
 
   let request context (request : describe_file_system_aliases_request) =
     let input = Json_serializers.describe_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystemAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_system_aliases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_file_system_aliases_request) =
     let input = Json_serializers.describe_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystemAliases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_system_aliases_response_of_yojson
       ~error_deserializer
@@ -1220,14 +1220,14 @@ module DescribeFileSystems = struct
 
   let request context (request : describe_file_systems_request) =
     let input = Json_serializers.describe_file_systems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_systems_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_file_systems_request) =
     let input = Json_serializers.describe_file_systems_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeFileSystems" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_file_systems_response_of_yojson
       ~error_deserializer
@@ -1258,7 +1258,7 @@ module DescribeS3AccessPointAttachments = struct
 
   let request context (request : describe_s3_access_point_attachments_request) =
     let input = Json_serializers.describe_s3_access_point_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeS3AccessPointAttachments" ~service ~context
       ~input
       ~output_deserializer:
@@ -1267,7 +1267,7 @@ module DescribeS3AccessPointAttachments = struct
 
   let request_with_metadata context (request : describe_s3_access_point_attachments_request) =
     let input = Json_serializers.describe_s3_access_point_attachments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeS3AccessPointAttachments" ~service ~context
       ~input
       ~output_deserializer:
@@ -1293,7 +1293,7 @@ module DescribeSharedVpcConfiguration = struct
 
   let request context (request : describe_shared_vpc_configuration_request) =
     let input = Json_serializers.describe_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSharedVpcConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_shared_vpc_configuration_response_of_yojson
@@ -1301,7 +1301,7 @@ module DescribeSharedVpcConfiguration = struct
 
   let request_with_metadata context (request : describe_shared_vpc_configuration_request) =
     let input = Json_serializers.describe_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSharedVpcConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_shared_vpc_configuration_response_of_yojson
@@ -1329,14 +1329,14 @@ module DescribeSnapshots = struct
 
   let request context (request : describe_snapshots_request) =
     let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_snapshots_request) =
     let input = Json_serializers.describe_snapshots_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeSnapshots" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_snapshots_response_of_yojson
       ~error_deserializer
@@ -1364,7 +1364,7 @@ module DescribeStorageVirtualMachines = struct
 
   let request context (request : describe_storage_virtual_machines_request) =
     let input = Json_serializers.describe_storage_virtual_machines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeStorageVirtualMachines" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_storage_virtual_machines_response_of_yojson
@@ -1372,7 +1372,7 @@ module DescribeStorageVirtualMachines = struct
 
   let request_with_metadata context (request : describe_storage_virtual_machines_request) =
     let input = Json_serializers.describe_storage_virtual_machines_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeStorageVirtualMachines" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_storage_virtual_machines_response_of_yojson
@@ -1400,14 +1400,14 @@ module DescribeVolumes = struct
 
   let request context (request : describe_volumes_request) =
     let input = Json_serializers.describe_volumes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_volumes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_volumes_request) =
     let input = Json_serializers.describe_volumes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DescribeVolumes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_volumes_response_of_yojson
       ~error_deserializer
@@ -1442,7 +1442,7 @@ module DetachAndDeleteS3AccessPoint = struct
 
   let request context (request : detach_and_delete_s3_access_point_request) =
     let input = Json_serializers.detach_and_delete_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DetachAndDeleteS3AccessPoint" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.detach_and_delete_s3_access_point_response_of_yojson
@@ -1450,7 +1450,7 @@ module DetachAndDeleteS3AccessPoint = struct
 
   let request_with_metadata context (request : detach_and_delete_s3_access_point_request) =
     let input = Json_serializers.detach_and_delete_s3_access_point_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DetachAndDeleteS3AccessPoint" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.detach_and_delete_s3_access_point_response_of_yojson
@@ -1478,7 +1478,7 @@ module DisassociateFileSystemAliases = struct
 
   let request context (request : disassociate_file_system_aliases_request) =
     let input = Json_serializers.disassociate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DisassociateFileSystemAliases" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_file_system_aliases_response_of_yojson
@@ -1486,7 +1486,7 @@ module DisassociateFileSystemAliases = struct
 
   let request_with_metadata context (request : disassociate_file_system_aliases_request) =
     let input = Json_serializers.disassociate_file_system_aliases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.DisassociateFileSystemAliases" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.disassociate_file_system_aliases_response_of_yojson
@@ -1522,14 +1522,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1563,7 +1563,7 @@ module ReleaseFileSystemNfsV3Locks = struct
 
   let request context (request : release_file_system_nfs_v3_locks_request) =
     let input = Json_serializers.release_file_system_nfs_v3_locks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.ReleaseFileSystemNfsV3Locks" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.release_file_system_nfs_v3_locks_response_of_yojson
@@ -1571,7 +1571,7 @@ module ReleaseFileSystemNfsV3Locks = struct
 
   let request_with_metadata context (request : release_file_system_nfs_v3_locks_request) =
     let input = Json_serializers.release_file_system_nfs_v3_locks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.ReleaseFileSystemNfsV3Locks" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.release_file_system_nfs_v3_locks_response_of_yojson
@@ -1599,14 +1599,14 @@ module RestoreVolumeFromSnapshot = struct
 
   let request context (request : restore_volume_from_snapshot_request) =
     let input = Json_serializers.restore_volume_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_volume_from_snapshot_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : restore_volume_from_snapshot_request) =
     let input = Json_serializers.restore_volume_from_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.RestoreVolumeFromSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.restore_volume_from_snapshot_response_of_yojson
       ~error_deserializer
@@ -1633,7 +1633,7 @@ module StartMisconfiguredStateRecovery = struct
 
   let request context (request : start_misconfigured_state_recovery_request) =
     let input = Json_serializers.start_misconfigured_state_recovery_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.StartMisconfiguredStateRecovery" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.start_misconfigured_state_recovery_response_of_yojson
@@ -1641,7 +1641,7 @@ module StartMisconfiguredStateRecovery = struct
 
   let request_with_metadata context (request : start_misconfigured_state_recovery_request) =
     let input = Json_serializers.start_misconfigured_state_recovery_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.StartMisconfiguredStateRecovery" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.start_misconfigured_state_recovery_response_of_yojson
@@ -1677,13 +1677,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1717,13 +1717,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1757,7 +1757,7 @@ module UpdateDataRepositoryAssociation = struct
 
   let request context (request : update_data_repository_association_request) =
     let input = Json_serializers.update_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_data_repository_association_response_of_yojson
@@ -1765,7 +1765,7 @@ module UpdateDataRepositoryAssociation = struct
 
   let request_with_metadata context (request : update_data_repository_association_request) =
     let input = Json_serializers.update_data_repository_association_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateDataRepositoryAssociation" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_data_repository_association_response_of_yojson
@@ -1807,14 +1807,14 @@ module UpdateFileCache = struct
 
   let request context (request : update_file_cache_request) =
     let input = Json_serializers.update_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_file_cache_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_file_cache_request) =
     let input = Json_serializers.update_file_cache_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileCache" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_file_cache_response_of_yojson
       ~error_deserializer
@@ -1858,14 +1858,14 @@ module UpdateFileSystem = struct
 
   let request context (request : update_file_system_request) =
     let input = Json_serializers.update_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_file_system_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_file_system_request) =
     let input = Json_serializers.update_file_system_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateFileSystem" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_file_system_response_of_yojson
       ~error_deserializer
@@ -1893,7 +1893,7 @@ module UpdateSharedVpcConfiguration = struct
 
   let request context (request : update_shared_vpc_configuration_request) =
     let input = Json_serializers.update_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSharedVpcConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_shared_vpc_configuration_response_of_yojson
@@ -1901,7 +1901,7 @@ module UpdateSharedVpcConfiguration = struct
 
   let request_with_metadata context (request : update_shared_vpc_configuration_request) =
     let input = Json_serializers.update_shared_vpc_configuration_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSharedVpcConfiguration" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_shared_vpc_configuration_response_of_yojson
@@ -1929,13 +1929,13 @@ module UpdateSnapshot = struct
 
   let request context (request : update_snapshot_request) =
     let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_snapshot_request) =
     let input = Json_serializers.update_snapshot_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateSnapshot" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_snapshot_response_of_yojson ~error_deserializer
 end
@@ -1969,7 +1969,7 @@ module UpdateStorageVirtualMachine = struct
 
   let request context (request : update_storage_virtual_machine_request) =
     let input = Json_serializers.update_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_storage_virtual_machine_response_of_yojson
@@ -1977,7 +1977,7 @@ module UpdateStorageVirtualMachine = struct
 
   let request_with_metadata context (request : update_storage_virtual_machine_request) =
     let input = Json_serializers.update_storage_virtual_machine_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateStorageVirtualMachine" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.update_storage_virtual_machine_response_of_yojson
@@ -2013,13 +2013,13 @@ module UpdateVolume = struct
 
   let request context (request : update_volume_request) =
     let input = Json_serializers.update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_volume_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_volume_request) =
     let input = Json_serializers.update_volume_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSSimbaAPIService_v20180301.UpdateVolume" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_volume_response_of_yojson ~error_deserializer
 end

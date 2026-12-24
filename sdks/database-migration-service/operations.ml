@@ -22,14 +22,14 @@ module AddTagsToResource = struct
 
   let request context (request : add_tags_to_resource_message) =
     let input = Json_serializers.add_tags_to_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.AddTagsToResource" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.AddTagsToResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_tags_to_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : add_tags_to_resource_message) =
     let input = Json_serializers.add_tags_to_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.AddTagsToResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.add_tags_to_resource_response_of_yojson
       ~error_deserializer
@@ -51,14 +51,14 @@ module ApplyPendingMaintenanceAction = struct
 
   let request context (request : apply_pending_maintenance_action_message) =
     let input = Json_serializers.apply_pending_maintenance_action_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ApplyPendingMaintenanceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.apply_pending_maintenance_action_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : apply_pending_maintenance_action_message) =
     let input = Json_serializers.apply_pending_maintenance_action_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ApplyPendingMaintenanceAction" ~service ~context ~input
       ~output_deserializer:Json_deserializers.apply_pending_maintenance_action_response_of_yojson
       ~error_deserializer
@@ -88,14 +88,14 @@ module BatchStartRecommendations = struct
 
   let request context (request : batch_start_recommendations_request) =
     let input = Json_serializers.batch_start_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.BatchStartRecommendations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.BatchStartRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_start_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : batch_start_recommendations_request) =
     let input = Json_serializers.batch_start_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.BatchStartRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.batch_start_recommendations_response_of_yojson
       ~error_deserializer
@@ -125,14 +125,14 @@ module CancelMetadataModelConversion = struct
 
   let request context (request : cancel_metadata_model_conversion_message) =
     let input = Json_serializers.cancel_metadata_model_conversion_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CancelMetadataModelConversion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_metadata_model_conversion_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_metadata_model_conversion_message) =
     let input = Json_serializers.cancel_metadata_model_conversion_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CancelMetadataModelConversion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_metadata_model_conversion_response_of_yojson
       ~error_deserializer
@@ -162,14 +162,14 @@ module CancelMetadataModelCreation = struct
 
   let request context (request : cancel_metadata_model_creation_message) =
     let input = Json_serializers.cancel_metadata_model_creation_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CancelMetadataModelCreation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CancelMetadataModelCreation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_metadata_model_creation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : cancel_metadata_model_creation_message) =
     let input = Json_serializers.cancel_metadata_model_creation_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CancelMetadataModelCreation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.cancel_metadata_model_creation_response_of_yojson
       ~error_deserializer
@@ -199,7 +199,7 @@ module CancelReplicationTaskAssessmentRun = struct
 
   let request context (request : cancel_replication_task_assessment_run_message) =
     let input = Json_serializers.cancel_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CancelReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_replication_task_assessment_run_response_of_yojson
@@ -207,7 +207,7 @@ module CancelReplicationTaskAssessmentRun = struct
 
   let request_with_metadata context (request : cancel_replication_task_assessment_run_message) =
     let input = Json_serializers.cancel_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CancelReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.cancel_replication_task_assessment_run_response_of_yojson
@@ -246,14 +246,14 @@ module CreateDataMigration = struct
 
   let request context (request : create_data_migration_message) =
     let input = Json_serializers.create_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateDataMigration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_migration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_migration_message) =
     let input = Json_serializers.create_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_migration_response_of_yojson
       ~error_deserializer
@@ -288,14 +288,14 @@ module CreateDataProvider = struct
 
   let request context (request : create_data_provider_message) =
     let input = Json_serializers.create_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateDataProvider" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_data_provider_message) =
     let input = Json_serializers.create_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_data_provider_response_of_yojson
       ~error_deserializer
@@ -343,13 +343,13 @@ module CreateEndpoint = struct
 
   let request context (request : create_endpoint_message) =
     let input = Json_serializers.create_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_endpoint_message) =
     let input = Json_serializers.create_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_endpoint_response_of_yojson ~error_deserializer
 end
@@ -402,14 +402,14 @@ module CreateEventSubscription = struct
 
   let request context (request : create_event_subscription_message) =
     let input = Json_serializers.create_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateEventSubscription"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_subscription_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_event_subscription_message) =
     let input = Json_serializers.create_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_event_subscription_response_of_yojson
       ~error_deserializer
@@ -448,14 +448,14 @@ module CreateFleetAdvisorCollector = struct
 
   let request context (request : create_fleet_advisor_collector_request) =
     let input = Json_serializers.create_fleet_advisor_collector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateFleetAdvisorCollector"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateFleetAdvisorCollector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_fleet_advisor_collector_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_fleet_advisor_collector_request) =
     let input = Json_serializers.create_fleet_advisor_collector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateFleetAdvisorCollector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_fleet_advisor_collector_response_of_yojson
       ~error_deserializer
@@ -510,14 +510,14 @@ module CreateInstanceProfile = struct
 
   let request context (request : create_instance_profile_message) =
     let input = Json_serializers.create_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateInstanceProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_instance_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_instance_profile_message) =
     let input = Json_serializers.create_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_instance_profile_response_of_yojson
       ~error_deserializer
@@ -562,14 +562,14 @@ module CreateMigrationProject = struct
 
   let request context (request : create_migration_project_message) =
     let input = Json_serializers.create_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateMigrationProject"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_migration_project_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_migration_project_message) =
     let input = Json_serializers.create_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_migration_project_response_of_yojson
       ~error_deserializer
@@ -622,14 +622,14 @@ module CreateReplicationConfig = struct
 
   let request context (request : create_replication_config_message) =
     let input = Json_serializers.create_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateReplicationConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_replication_config_message) =
     let input = Json_serializers.create_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_config_response_of_yojson
       ~error_deserializer
@@ -692,14 +692,14 @@ module CreateReplicationInstance = struct
 
   let request context (request : create_replication_instance_message) =
     let input = Json_serializers.create_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateReplicationInstance"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_replication_instance_message) =
     let input = Json_serializers.create_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_instance_response_of_yojson
       ~error_deserializer
@@ -742,14 +742,14 @@ module CreateReplicationSubnetGroup = struct
 
   let request context (request : create_replication_subnet_group_message) =
     let input = Json_serializers.create_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_replication_subnet_group_message) =
     let input = Json_serializers.create_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_subnet_group_response_of_yojson
       ~error_deserializer
@@ -794,14 +794,14 @@ module CreateReplicationTask = struct
 
   let request context (request : create_replication_task_message) =
     let input = Json_serializers.create_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.CreateReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.CreateReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_replication_task_message) =
     let input = Json_serializers.create_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.CreateReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_replication_task_response_of_yojson
       ~error_deserializer
@@ -828,13 +828,14 @@ module DeleteCertificate = struct
 
   let request context (request : delete_certificate_message) =
     let input = Json_serializers.delete_certificate_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteCertificate" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_certificate_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteCertificate" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_certificate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_certificate_message) =
     let input = Json_serializers.delete_certificate_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteCertificate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_certificate_response_of_yojson
       ~error_deserializer
@@ -864,13 +865,14 @@ module DeleteConnection = struct
 
   let request context (request : delete_connection_message) =
     let input = Json_serializers.delete_connection_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_connection_message) =
     let input = Json_serializers.delete_connection_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_connection_response_of_yojson
       ~error_deserializer
@@ -900,14 +902,14 @@ module DeleteDataMigration = struct
 
   let request context (request : delete_data_migration_message) =
     let input = Json_serializers.delete_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteDataMigration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_migration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_data_migration_message) =
     let input = Json_serializers.delete_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_migration_response_of_yojson
       ~error_deserializer
@@ -940,14 +942,14 @@ module DeleteDataProvider = struct
 
   let request context (request : delete_data_provider_message) =
     let input = Json_serializers.delete_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteDataProvider" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_data_provider_message) =
     let input = Json_serializers.delete_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_data_provider_response_of_yojson
       ~error_deserializer
@@ -974,13 +976,13 @@ module DeleteEndpoint = struct
 
   let request context (request : delete_endpoint_message) =
     let input = Json_serializers.delete_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_endpoint_message) =
     let input = Json_serializers.delete_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_endpoint_response_of_yojson ~error_deserializer
 end
@@ -1009,14 +1011,14 @@ module DeleteEventSubscription = struct
 
   let request context (request : delete_event_subscription_message) =
     let input = Json_serializers.delete_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteEventSubscription"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_subscription_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_event_subscription_message) =
     let input = Json_serializers.delete_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_event_subscription_response_of_yojson
       ~error_deserializer
@@ -1046,14 +1048,14 @@ module DeleteFleetAdvisorCollector = struct
 
   let request context (request : delete_collector_request) =
     let input = Json_serializers.delete_collector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorCollector"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorCollector" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_collector_request) =
     let input = Json_serializers.delete_collector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorCollector" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -1081,14 +1083,14 @@ module DeleteFleetAdvisorDatabases = struct
 
   let request context (request : delete_fleet_advisor_databases_request) =
     let input = Json_serializers.delete_fleet_advisor_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorDatabases"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorDatabases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_fleet_advisor_databases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_fleet_advisor_databases_request) =
     let input = Json_serializers.delete_fleet_advisor_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteFleetAdvisorDatabases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_fleet_advisor_databases_response_of_yojson
       ~error_deserializer
@@ -1121,14 +1123,14 @@ module DeleteInstanceProfile = struct
 
   let request context (request : delete_instance_profile_message) =
     let input = Json_serializers.delete_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteInstanceProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_instance_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_instance_profile_message) =
     let input = Json_serializers.delete_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_instance_profile_response_of_yojson
       ~error_deserializer
@@ -1161,14 +1163,14 @@ module DeleteMigrationProject = struct
 
   let request context (request : delete_migration_project_message) =
     let input = Json_serializers.delete_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteMigrationProject"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_migration_project_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_migration_project_message) =
     let input = Json_serializers.delete_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_migration_project_response_of_yojson
       ~error_deserializer
@@ -1198,14 +1200,14 @@ module DeleteReplicationConfig = struct
 
   let request context (request : delete_replication_config_message) =
     let input = Json_serializers.delete_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteReplicationConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_replication_config_message) =
     let input = Json_serializers.delete_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_config_response_of_yojson
       ~error_deserializer
@@ -1232,14 +1234,14 @@ module DeleteReplicationInstance = struct
 
   let request context (request : delete_replication_instance_message) =
     let input = Json_serializers.delete_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteReplicationInstance"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_replication_instance_message) =
     let input = Json_serializers.delete_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_instance_response_of_yojson
       ~error_deserializer
@@ -1269,14 +1271,14 @@ module DeleteReplicationSubnetGroup = struct
 
   let request context (request : delete_replication_subnet_group_message) =
     let input = Json_serializers.delete_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_replication_subnet_group_message) =
     let input = Json_serializers.delete_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_subnet_group_response_of_yojson
       ~error_deserializer
@@ -1303,14 +1305,14 @@ module DeleteReplicationTask = struct
 
   let request context (request : delete_replication_task_message) =
     let input = Json_serializers.delete_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DeleteReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DeleteReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_replication_task_message) =
     let input = Json_serializers.delete_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_replication_task_response_of_yojson
       ~error_deserializer
@@ -1340,7 +1342,7 @@ module DeleteReplicationTaskAssessmentRun = struct
 
   let request context (request : delete_replication_task_assessment_run_message) =
     let input = Json_serializers.delete_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_replication_task_assessment_run_response_of_yojson
@@ -1348,7 +1350,7 @@ module DeleteReplicationTaskAssessmentRun = struct
 
   let request_with_metadata context (request : delete_replication_task_assessment_run_message) =
     let input = Json_serializers.delete_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DeleteReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.delete_replication_task_assessment_run_response_of_yojson
@@ -1365,14 +1367,14 @@ module DescribeAccountAttributes = struct
 
   let request context (request : describe_account_attributes_message) =
     let input = Json_serializers.describe_account_attributes_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeAccountAttributes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeAccountAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_attributes_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_account_attributes_message) =
     let input = Json_serializers.describe_account_attributes_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeAccountAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_account_attributes_response_of_yojson
       ~error_deserializer
@@ -1404,7 +1406,7 @@ module DescribeApplicableIndividualAssessments = struct
     let input =
       Json_serializers.describe_applicable_individual_assessments_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeApplicableIndividualAssessments" ~service ~context
       ~input
       ~output_deserializer:
@@ -1415,7 +1417,7 @@ module DescribeApplicableIndividualAssessments = struct
     let input =
       Json_serializers.describe_applicable_individual_assessments_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeApplicableIndividualAssessments" ~service ~context
       ~input
       ~output_deserializer:
@@ -1439,14 +1441,14 @@ module DescribeCertificates = struct
 
   let request context (request : describe_certificates_message) =
     let input = Json_serializers.describe_certificates_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeCertificates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeCertificates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_certificates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_certificates_message) =
     let input = Json_serializers.describe_certificates_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeCertificates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_certificates_response_of_yojson
       ~error_deserializer
@@ -1468,14 +1470,14 @@ module DescribeConnections = struct
 
   let request context (request : describe_connections_message) =
     let input = Json_serializers.describe_connections_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeConnections"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connections_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_connections_message) =
     let input = Json_serializers.describe_connections_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeConnections" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_connections_response_of_yojson
       ~error_deserializer
@@ -1497,14 +1499,14 @@ module DescribeConversionConfiguration = struct
 
   let request context (request : describe_conversion_configuration_message) =
     let input = Json_serializers.describe_conversion_configuration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeConversionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conversion_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_conversion_configuration_message) =
     let input = Json_serializers.describe_conversion_configuration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeConversionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_conversion_configuration_response_of_yojson
       ~error_deserializer
@@ -1534,14 +1536,14 @@ module DescribeDataMigrations = struct
 
   let request context (request : describe_data_migrations_message) =
     let input = Json_serializers.describe_data_migrations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeDataMigrations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeDataMigrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_migrations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_data_migrations_message) =
     let input = Json_serializers.describe_data_migrations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeDataMigrations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_migrations_response_of_yojson
       ~error_deserializer
@@ -1569,14 +1571,14 @@ module DescribeDataProviders = struct
 
   let request context (request : describe_data_providers_message) =
     let input = Json_serializers.describe_data_providers_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeDataProviders"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeDataProviders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_providers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_data_providers_message) =
     let input = Json_serializers.describe_data_providers_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeDataProviders" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_data_providers_response_of_yojson
       ~error_deserializer
@@ -1592,14 +1594,14 @@ module DescribeEndpointSettings = struct
 
   let request context (request : describe_endpoint_settings_message) =
     let input = Json_serializers.describe_endpoint_settings_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEndpointSettings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEndpointSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoint_settings_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_endpoint_settings_message) =
     let input = Json_serializers.describe_endpoint_settings_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEndpointSettings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoint_settings_response_of_yojson
       ~error_deserializer
@@ -1615,14 +1617,14 @@ module DescribeEndpointTypes = struct
 
   let request context (request : describe_endpoint_types_message) =
     let input = Json_serializers.describe_endpoint_types_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEndpointTypes"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEndpointTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoint_types_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_endpoint_types_message) =
     let input = Json_serializers.describe_endpoint_types_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEndpointTypes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoint_types_response_of_yojson
       ~error_deserializer
@@ -1644,13 +1646,14 @@ module DescribeEndpoints = struct
 
   let request context (request : describe_endpoints_message) =
     let input = Json_serializers.describe_endpoints_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEndpoints" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEndpoints" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_endpoints_message) =
     let input = Json_serializers.describe_endpoints_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEndpoints" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_endpoints_response_of_yojson
       ~error_deserializer
@@ -1666,14 +1669,14 @@ module DescribeEngineVersions = struct
 
   let request context (request : describe_engine_versions_message) =
     let input = Json_serializers.describe_engine_versions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEngineVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEngineVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_engine_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_engine_versions_message) =
     let input = Json_serializers.describe_engine_versions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEngineVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_engine_versions_response_of_yojson
       ~error_deserializer
@@ -1689,14 +1692,14 @@ module DescribeEventCategories = struct
 
   let request context (request : describe_event_categories_message) =
     let input = Json_serializers.describe_event_categories_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEventCategories"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEventCategories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_categories_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_event_categories_message) =
     let input = Json_serializers.describe_event_categories_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEventCategories" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_categories_response_of_yojson
       ~error_deserializer
@@ -1718,14 +1721,14 @@ module DescribeEventSubscriptions = struct
 
   let request context (request : describe_event_subscriptions_message) =
     let input = Json_serializers.describe_event_subscriptions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEventSubscriptions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEventSubscriptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_subscriptions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_event_subscriptions_message) =
     let input = Json_serializers.describe_event_subscriptions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEventSubscriptions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_event_subscriptions_response_of_yojson
       ~error_deserializer
@@ -1741,13 +1744,13 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_message) =
     let input = Json_serializers.describe_events_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeEvents" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_events_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeEvents" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_events_message) =
     let input = Json_serializers.describe_events_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_events_response_of_yojson ~error_deserializer
 end
@@ -1762,7 +1765,7 @@ module DescribeExtensionPackAssociations = struct
 
   let request context (request : describe_extension_pack_associations_message) =
     let input = Json_serializers.describe_extension_pack_associations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeExtensionPackAssociations" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_extension_pack_associations_response_of_yojson
@@ -1770,7 +1773,7 @@ module DescribeExtensionPackAssociations = struct
 
   let request_with_metadata context (request : describe_extension_pack_associations_message) =
     let input = Json_serializers.describe_extension_pack_associations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeExtensionPackAssociations" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_extension_pack_associations_response_of_yojson
@@ -1795,14 +1798,14 @@ module DescribeFleetAdvisorCollectors = struct
 
   let request context (request : describe_fleet_advisor_collectors_request) =
     let input = Json_serializers.describe_fleet_advisor_collectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorCollectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_collectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_advisor_collectors_request) =
     let input = Json_serializers.describe_fleet_advisor_collectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorCollectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_collectors_response_of_yojson
       ~error_deserializer
@@ -1826,14 +1829,14 @@ module DescribeFleetAdvisorDatabases = struct
 
   let request context (request : describe_fleet_advisor_databases_request) =
     let input = Json_serializers.describe_fleet_advisor_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorDatabases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_databases_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_advisor_databases_request) =
     let input = Json_serializers.describe_fleet_advisor_databases_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorDatabases" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_databases_response_of_yojson
       ~error_deserializer
@@ -1857,14 +1860,14 @@ module DescribeFleetAdvisorLsaAnalysis = struct
 
   let request context (request : describe_fleet_advisor_lsa_analysis_request) =
     let input = Json_serializers.describe_fleet_advisor_lsa_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorLsaAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_lsa_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_advisor_lsa_analysis_request) =
     let input = Json_serializers.describe_fleet_advisor_lsa_analysis_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorLsaAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_lsa_analysis_response_of_yojson
       ~error_deserializer
@@ -1890,7 +1893,7 @@ module DescribeFleetAdvisorSchemaObjectSummary = struct
     let input =
       Json_serializers.describe_fleet_advisor_schema_object_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorSchemaObjectSummary" ~service ~context
       ~input
       ~output_deserializer:
@@ -1902,7 +1905,7 @@ module DescribeFleetAdvisorSchemaObjectSummary = struct
     let input =
       Json_serializers.describe_fleet_advisor_schema_object_summary_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorSchemaObjectSummary" ~service ~context
       ~input
       ~output_deserializer:
@@ -1928,14 +1931,14 @@ module DescribeFleetAdvisorSchemas = struct
 
   let request context (request : describe_fleet_advisor_schemas_request) =
     let input = Json_serializers.describe_fleet_advisor_schemas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorSchemas"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorSchemas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_schemas_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_fleet_advisor_schemas_request) =
     let input = Json_serializers.describe_fleet_advisor_schemas_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeFleetAdvisorSchemas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_fleet_advisor_schemas_response_of_yojson
       ~error_deserializer
@@ -1963,14 +1966,14 @@ module DescribeInstanceProfiles = struct
 
   let request context (request : describe_instance_profiles_message) =
     let input = Json_serializers.describe_instance_profiles_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeInstanceProfiles"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeInstanceProfiles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_instance_profiles_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_instance_profiles_message) =
     let input = Json_serializers.describe_instance_profiles_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeInstanceProfiles" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_instance_profiles_response_of_yojson
       ~error_deserializer
@@ -1995,14 +1998,14 @@ module DescribeMetadataModel = struct
 
   let request context (request : describe_metadata_model_message) =
     let input = Json_serializers.describe_metadata_model_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeMetadataModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeMetadataModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_message) =
     let input = Json_serializers.describe_metadata_model_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_response_of_yojson
       ~error_deserializer
@@ -2024,14 +2027,14 @@ module DescribeMetadataModelAssessments = struct
 
   let request context (request : describe_metadata_model_assessments_message) =
     let input = Json_serializers.describe_metadata_model_assessments_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelAssessments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_assessments_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_assessments_message) =
     let input = Json_serializers.describe_metadata_model_assessments_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelAssessments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_assessments_response_of_yojson
       ~error_deserializer
@@ -2056,14 +2059,14 @@ module DescribeMetadataModelChildren = struct
 
   let request context (request : describe_metadata_model_children_message) =
     let input = Json_serializers.describe_metadata_model_children_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelChildren" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_children_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_children_message) =
     let input = Json_serializers.describe_metadata_model_children_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelChildren" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_children_response_of_yojson
       ~error_deserializer
@@ -2085,14 +2088,14 @@ module DescribeMetadataModelConversions = struct
 
   let request context (request : describe_metadata_model_conversions_message) =
     let input = Json_serializers.describe_metadata_model_conversions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelConversions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_conversions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_conversions_message) =
     let input = Json_serializers.describe_metadata_model_conversions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelConversions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_conversions_response_of_yojson
       ~error_deserializer
@@ -2117,14 +2120,14 @@ module DescribeMetadataModelCreations = struct
 
   let request context (request : describe_metadata_model_creations_message) =
     let input = Json_serializers.describe_metadata_model_creations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelCreations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_creations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_creations_message) =
     let input = Json_serializers.describe_metadata_model_creations_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelCreations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_creations_response_of_yojson
       ~error_deserializer
@@ -2148,7 +2151,7 @@ module DescribeMetadataModelExportsAsScript = struct
     let input =
       Json_serializers.describe_metadata_model_exports_as_script_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelExportsAsScript" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_metadata_model_exports_as_script_response_of_yojson
@@ -2158,7 +2161,7 @@ module DescribeMetadataModelExportsAsScript = struct
     let input =
       Json_serializers.describe_metadata_model_exports_as_script_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelExportsAsScript" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_metadata_model_exports_as_script_response_of_yojson
@@ -2183,7 +2186,7 @@ module DescribeMetadataModelExportsToTarget = struct
     let input =
       Json_serializers.describe_metadata_model_exports_to_target_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelExportsToTarget" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_metadata_model_exports_to_target_response_of_yojson
@@ -2193,7 +2196,7 @@ module DescribeMetadataModelExportsToTarget = struct
     let input =
       Json_serializers.describe_metadata_model_exports_to_target_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelExportsToTarget" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_metadata_model_exports_to_target_response_of_yojson
@@ -2216,14 +2219,14 @@ module DescribeMetadataModelImports = struct
 
   let request context (request : describe_metadata_model_imports_message) =
     let input = Json_serializers.describe_metadata_model_imports_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelImports" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_imports_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_metadata_model_imports_message) =
     let input = Json_serializers.describe_metadata_model_imports_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMetadataModelImports" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_metadata_model_imports_response_of_yojson
       ~error_deserializer
@@ -2251,14 +2254,14 @@ module DescribeMigrationProjects = struct
 
   let request context (request : describe_migration_projects_message) =
     let input = Json_serializers.describe_migration_projects_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeMigrationProjects"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeMigrationProjects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_migration_projects_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_migration_projects_message) =
     let input = Json_serializers.describe_migration_projects_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeMigrationProjects" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_migration_projects_response_of_yojson
       ~error_deserializer
@@ -2276,7 +2279,7 @@ module DescribeOrderableReplicationInstances = struct
     let input =
       Json_serializers.describe_orderable_replication_instances_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeOrderableReplicationInstances" ~service ~context
       ~input
       ~output_deserializer:
@@ -2287,7 +2290,7 @@ module DescribeOrderableReplicationInstances = struct
     let input =
       Json_serializers.describe_orderable_replication_instances_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeOrderableReplicationInstances" ~service ~context
       ~input
       ~output_deserializer:
@@ -2311,7 +2314,7 @@ module DescribePendingMaintenanceActions = struct
 
   let request context (request : describe_pending_maintenance_actions_message) =
     let input = Json_serializers.describe_pending_maintenance_actions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribePendingMaintenanceActions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_pending_maintenance_actions_response_of_yojson
@@ -2319,7 +2322,7 @@ module DescribePendingMaintenanceActions = struct
 
   let request_with_metadata context (request : describe_pending_maintenance_actions_message) =
     let input = Json_serializers.describe_pending_maintenance_actions_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribePendingMaintenanceActions" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_pending_maintenance_actions_response_of_yojson
@@ -2347,14 +2350,14 @@ module DescribeRecommendationLimitations = struct
 
   let request context (request : describe_recommendation_limitations_request) =
     let input = Json_serializers.describe_recommendation_limitations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeRecommendationLimitations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_recommendation_limitations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_recommendation_limitations_request) =
     let input = Json_serializers.describe_recommendation_limitations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeRecommendationLimitations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_recommendation_limitations_response_of_yojson
       ~error_deserializer
@@ -2381,14 +2384,14 @@ module DescribeRecommendations = struct
 
   let request context (request : describe_recommendations_request) =
     let input = Json_serializers.describe_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeRecommendations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_recommendations_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_recommendations_request) =
     let input = Json_serializers.describe_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeRecommendations" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_recommendations_response_of_yojson
       ~error_deserializer
@@ -2415,14 +2418,14 @@ module DescribeRefreshSchemasStatus = struct
 
   let request context (request : describe_refresh_schemas_status_message) =
     let input = Json_serializers.describe_refresh_schemas_status_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeRefreshSchemasStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_refresh_schemas_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_refresh_schemas_status_message) =
     let input = Json_serializers.describe_refresh_schemas_status_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeRefreshSchemasStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_refresh_schemas_status_response_of_yojson
       ~error_deserializer
@@ -2444,14 +2447,14 @@ module DescribeReplicationConfigs = struct
 
   let request context (request : describe_replication_configs_message) =
     let input = Json_serializers.describe_replication_configs_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeReplicationConfigs"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeReplicationConfigs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_configs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_replication_configs_message) =
     let input = Json_serializers.describe_replication_configs_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationConfigs" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_configs_response_of_yojson
       ~error_deserializer
@@ -2480,7 +2483,7 @@ module DescribeReplicationInstanceTaskLogs = struct
     let input =
       Json_serializers.describe_replication_instance_task_logs_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationInstanceTaskLogs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_replication_instance_task_logs_response_of_yojson
@@ -2490,7 +2493,7 @@ module DescribeReplicationInstanceTaskLogs = struct
     let input =
       Json_serializers.describe_replication_instance_task_logs_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationInstanceTaskLogs" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_replication_instance_task_logs_response_of_yojson
@@ -2513,14 +2516,14 @@ module DescribeReplicationInstances = struct
 
   let request context (request : describe_replication_instances_message) =
     let input = Json_serializers.describe_replication_instances_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_instances_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_replication_instances_message) =
     let input = Json_serializers.describe_replication_instances_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_instances_response_of_yojson
       ~error_deserializer
@@ -2542,14 +2545,14 @@ module DescribeReplicationSubnetGroups = struct
 
   let request context (request : describe_replication_subnet_groups_message) =
     let input = Json_serializers.describe_replication_subnet_groups_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationSubnetGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_subnet_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_replication_subnet_groups_message) =
     let input = Json_serializers.describe_replication_subnet_groups_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationSubnetGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_subnet_groups_response_of_yojson
       ~error_deserializer
@@ -2576,7 +2579,7 @@ module DescribeReplicationTableStatistics = struct
 
   let request context (request : describe_replication_table_statistics_message) =
     let input = Json_serializers.describe_replication_table_statistics_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTableStatistics" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_replication_table_statistics_response_of_yojson
@@ -2584,7 +2587,7 @@ module DescribeReplicationTableStatistics = struct
 
   let request_with_metadata context (request : describe_replication_table_statistics_message) =
     let input = Json_serializers.describe_replication_table_statistics_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTableStatistics" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.describe_replication_table_statistics_response_of_yojson
@@ -2609,7 +2612,7 @@ module DescribeReplicationTaskAssessmentResults = struct
     let input =
       Json_serializers.describe_replication_task_assessment_results_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskAssessmentResults" ~service ~context
       ~input
       ~output_deserializer:
@@ -2621,7 +2624,7 @@ module DescribeReplicationTaskAssessmentResults = struct
     let input =
       Json_serializers.describe_replication_task_assessment_results_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskAssessmentResults" ~service ~context
       ~input
       ~output_deserializer:
@@ -2647,7 +2650,7 @@ module DescribeReplicationTaskAssessmentRuns = struct
     let input =
       Json_serializers.describe_replication_task_assessment_runs_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskAssessmentRuns" ~service ~context
       ~input
       ~output_deserializer:
@@ -2658,7 +2661,7 @@ module DescribeReplicationTaskAssessmentRuns = struct
     let input =
       Json_serializers.describe_replication_task_assessment_runs_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskAssessmentRuns" ~service ~context
       ~input
       ~output_deserializer:
@@ -2684,7 +2687,7 @@ module DescribeReplicationTaskIndividualAssessments = struct
     let input =
       Json_serializers.describe_replication_task_individual_assessments_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskIndividualAssessments" ~service
       ~context ~input
       ~output_deserializer:
@@ -2696,7 +2699,7 @@ module DescribeReplicationTaskIndividualAssessments = struct
     let input =
       Json_serializers.describe_replication_task_individual_assessments_message_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTaskIndividualAssessments" ~service
       ~context ~input
       ~output_deserializer:
@@ -2720,14 +2723,14 @@ module DescribeReplicationTasks = struct
 
   let request context (request : describe_replication_tasks_message) =
     let input = Json_serializers.describe_replication_tasks_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeReplicationTasks"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeReplicationTasks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_tasks_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_replication_tasks_message) =
     let input = Json_serializers.describe_replication_tasks_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplicationTasks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replication_tasks_response_of_yojson
       ~error_deserializer
@@ -2749,14 +2752,14 @@ module DescribeReplications = struct
 
   let request context (request : describe_replications_message) =
     let input = Json_serializers.describe_replications_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeReplications"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeReplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replications_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_replications_message) =
     let input = Json_serializers.describe_replications_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeReplications" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_replications_response_of_yojson
       ~error_deserializer
@@ -2783,13 +2786,14 @@ module DescribeSchemas = struct
 
   let request context (request : describe_schemas_message) =
     let input = Json_serializers.describe_schemas_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeSchemas" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.describe_schemas_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeSchemas" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.describe_schemas_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_schemas_message) =
     let input = Json_serializers.describe_schemas_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeSchemas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_schemas_response_of_yojson
       ~error_deserializer
@@ -2819,14 +2823,14 @@ module DescribeTableStatistics = struct
 
   let request context (request : describe_table_statistics_message) =
     let input = Json_serializers.describe_table_statistics_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.DescribeTableStatistics"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.DescribeTableStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_table_statistics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_table_statistics_message) =
     let input = Json_serializers.describe_table_statistics_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.DescribeTableStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_table_statistics_response_of_yojson
       ~error_deserializer
@@ -2848,14 +2852,14 @@ module ExportMetadataModelAssessment = struct
 
   let request context (request : export_metadata_model_assessment_message) =
     let input = Json_serializers.export_metadata_model_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ExportMetadataModelAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_metadata_model_assessment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : export_metadata_model_assessment_message) =
     let input = Json_serializers.export_metadata_model_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ExportMetadataModelAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.export_metadata_model_assessment_response_of_yojson
       ~error_deserializer
@@ -2885,14 +2889,14 @@ module GetTargetSelectionRules = struct
 
   let request context (request : get_target_selection_rules_message) =
     let input = Json_serializers.get_target_selection_rules_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.GetTargetSelectionRules"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.GetTargetSelectionRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_target_selection_rules_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_target_selection_rules_message) =
     let input = Json_serializers.get_target_selection_rules_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.GetTargetSelectionRules" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_target_selection_rules_response_of_yojson
       ~error_deserializer
@@ -2930,13 +2934,14 @@ module ImportCertificate = struct
 
   let request context (request : import_certificate_message) =
     let input = Json_serializers.import_certificate_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ImportCertificate" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ImportCertificate" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_certificate_message) =
     let input = Json_serializers.import_certificate_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ImportCertificate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_certificate_response_of_yojson
       ~error_deserializer
@@ -2963,14 +2968,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_message) =
     let input = Json_serializers.list_tags_for_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_message) =
     let input = Json_serializers.list_tags_for_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -2997,14 +3002,14 @@ module ModifyConversionConfiguration = struct
 
   let request context (request : modify_conversion_configuration_message) =
     let input = Json_serializers.modify_conversion_configuration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyConversionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_conversion_configuration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_conversion_configuration_message) =
     let input = Json_serializers.modify_conversion_configuration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyConversionConfiguration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_conversion_configuration_response_of_yojson
       ~error_deserializer
@@ -3034,14 +3039,14 @@ module ModifyDataMigration = struct
 
   let request context (request : modify_data_migration_message) =
     let input = Json_serializers.modify_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyDataMigration"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_data_migration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_data_migration_message) =
     let input = Json_serializers.modify_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_data_migration_response_of_yojson
       ~error_deserializer
@@ -3074,14 +3079,14 @@ module ModifyDataProvider = struct
 
   let request context (request : modify_data_provider_message) =
     let input = Json_serializers.modify_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyDataProvider" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_data_provider_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_data_provider_message) =
     let input = Json_serializers.modify_data_provider_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyDataProvider" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_data_provider_response_of_yojson
       ~error_deserializer
@@ -3121,13 +3126,13 @@ module ModifyEndpoint = struct
 
   let request context (request : modify_endpoint_message) =
     let input = Json_serializers.modify_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyEndpoint" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.modify_endpoint_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyEndpoint" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.modify_endpoint_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : modify_endpoint_message) =
     let input = Json_serializers.modify_endpoint_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyEndpoint" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_endpoint_response_of_yojson ~error_deserializer
 end
@@ -3178,14 +3183,14 @@ module ModifyEventSubscription = struct
 
   let request context (request : modify_event_subscription_message) =
     let input = Json_serializers.modify_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyEventSubscription"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_event_subscription_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_event_subscription_message) =
     let input = Json_serializers.modify_event_subscription_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyEventSubscription" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_event_subscription_response_of_yojson
       ~error_deserializer
@@ -3230,14 +3235,14 @@ module ModifyInstanceProfile = struct
 
   let request context (request : modify_instance_profile_message) =
     let input = Json_serializers.modify_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyInstanceProfile"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_instance_profile_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_instance_profile_message) =
     let input = Json_serializers.modify_instance_profile_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyInstanceProfile" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_instance_profile_response_of_yojson
       ~error_deserializer
@@ -3277,14 +3282,14 @@ module ModifyMigrationProject = struct
 
   let request context (request : modify_migration_project_message) =
     let input = Json_serializers.modify_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyMigrationProject"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_migration_project_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_migration_project_message) =
     let input = Json_serializers.modify_migration_project_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyMigrationProject" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_migration_project_response_of_yojson
       ~error_deserializer
@@ -3327,14 +3332,14 @@ module ModifyReplicationConfig = struct
 
   let request context (request : modify_replication_config_message) =
     let input = Json_serializers.modify_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyReplicationConfig"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_config_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_replication_config_message) =
     let input = Json_serializers.modify_replication_config_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyReplicationConfig" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_config_response_of_yojson
       ~error_deserializer
@@ -3384,14 +3389,14 @@ module ModifyReplicationInstance = struct
 
   let request context (request : modify_replication_instance_message) =
     let input = Json_serializers.modify_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyReplicationInstance"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_replication_instance_message) =
     let input = Json_serializers.modify_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_instance_response_of_yojson
       ~error_deserializer
@@ -3432,14 +3437,14 @@ module ModifyReplicationSubnetGroup = struct
 
   let request context (request : modify_replication_subnet_group_message) =
     let input = Json_serializers.modify_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_subnet_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_replication_subnet_group_message) =
     let input = Json_serializers.modify_replication_subnet_group_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyReplicationSubnetGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_subnet_group_response_of_yojson
       ~error_deserializer
@@ -3476,14 +3481,14 @@ module ModifyReplicationTask = struct
 
   let request context (request : modify_replication_task_message) =
     let input = Json_serializers.modify_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ModifyReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ModifyReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : modify_replication_task_message) =
     let input = Json_serializers.modify_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ModifyReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.modify_replication_task_response_of_yojson
       ~error_deserializer
@@ -3523,14 +3528,14 @@ module MoveReplicationTask = struct
 
   let request context (request : move_replication_task_message) =
     let input = Json_serializers.move_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.MoveReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.MoveReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.move_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : move_replication_task_message) =
     let input = Json_serializers.move_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.MoveReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.move_replication_task_response_of_yojson
       ~error_deserializer
@@ -3557,14 +3562,14 @@ module RebootReplicationInstance = struct
 
   let request context (request : reboot_replication_instance_message) =
     let input = Json_serializers.reboot_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.RebootReplicationInstance"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.RebootReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reboot_replication_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reboot_replication_instance_message) =
     let input = Json_serializers.reboot_replication_instance_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.RebootReplicationInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reboot_replication_instance_response_of_yojson
       ~error_deserializer
@@ -3601,13 +3606,13 @@ module RefreshSchemas = struct
 
   let request context (request : refresh_schemas_message) =
     let input = Json_serializers.refresh_schemas_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.RefreshSchemas" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.refresh_schemas_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.RefreshSchemas" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.refresh_schemas_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : refresh_schemas_message) =
     let input = Json_serializers.refresh_schemas_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.RefreshSchemas" ~service ~context ~input
       ~output_deserializer:Json_deserializers.refresh_schemas_response_of_yojson ~error_deserializer
 end
@@ -3633,14 +3638,14 @@ module ReloadReplicationTables = struct
 
   let request context (request : reload_replication_tables_message) =
     let input = Json_serializers.reload_replication_tables_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ReloadReplicationTables"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ReloadReplicationTables" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reload_replication_tables_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : reload_replication_tables_message) =
     let input = Json_serializers.reload_replication_tables_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.ReloadReplicationTables" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reload_replication_tables_response_of_yojson
       ~error_deserializer
@@ -3667,14 +3672,14 @@ module ReloadTables = struct
 
   let request context (request : reload_tables_message) =
     let input = Json_serializers.reload_tables_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.ReloadTables" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.reload_tables_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ReloadTables" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.reload_tables_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : reload_tables_message) =
     let input = Json_serializers.reload_tables_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"AmazonDMSv20160101.ReloadTables"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.ReloadTables" ~service ~context ~input
       ~output_deserializer:Json_deserializers.reload_tables_response_of_yojson ~error_deserializer
 end
 
@@ -3699,14 +3704,14 @@ module RemoveTagsFromResource = struct
 
   let request context (request : remove_tags_from_resource_message) =
     let input = Json_serializers.remove_tags_from_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.RemoveTagsFromResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.RemoveTagsFromResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_tags_from_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : remove_tags_from_resource_message) =
     let input = Json_serializers.remove_tags_from_resource_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.RemoveTagsFromResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.remove_tags_from_resource_response_of_yojson
       ~error_deserializer
@@ -3733,14 +3738,14 @@ module RunFleetAdvisorLsaAnalysis = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.RunFleetAdvisorLsaAnalysis"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.RunFleetAdvisorLsaAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.run_fleet_advisor_lsa_analysis_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let input = Smaws_Lib.Smithy_api.Json_serializers.unit__to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.RunFleetAdvisorLsaAnalysis" ~service ~context ~input
       ~output_deserializer:Json_deserializers.run_fleet_advisor_lsa_analysis_response_of_yojson
       ~error_deserializer
@@ -3778,14 +3783,14 @@ module StartDataMigration = struct
 
   let request context (request : start_data_migration_message) =
     let input = Json_serializers.start_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartDataMigration" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_data_migration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_data_migration_message) =
     let input = Json_serializers.start_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_data_migration_response_of_yojson
       ~error_deserializer
@@ -3837,14 +3842,14 @@ module StartExtensionPackAssociation = struct
 
   let request context (request : start_extension_pack_association_message) =
     let input = Json_serializers.start_extension_pack_association_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartExtensionPackAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_extension_pack_association_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_extension_pack_association_message) =
     let input = Json_serializers.start_extension_pack_association_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartExtensionPackAssociation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_extension_pack_association_response_of_yojson
       ~error_deserializer
@@ -3896,14 +3901,14 @@ module StartMetadataModelAssessment = struct
 
   let request context (request : start_metadata_model_assessment_message) =
     let input = Json_serializers.start_metadata_model_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_assessment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_metadata_model_assessment_message) =
     let input = Json_serializers.start_metadata_model_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_assessment_response_of_yojson
       ~error_deserializer
@@ -3955,14 +3960,14 @@ module StartMetadataModelConversion = struct
 
   let request context (request : start_metadata_model_conversion_message) =
     let input = Json_serializers.start_metadata_model_conversion_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelConversion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_conversion_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_metadata_model_conversion_message) =
     let input = Json_serializers.start_metadata_model_conversion_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelConversion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_conversion_response_of_yojson
       ~error_deserializer
@@ -3997,14 +4002,14 @@ module StartMetadataModelCreation = struct
 
   let request context (request : start_metadata_model_creation_message) =
     let input = Json_serializers.start_metadata_model_creation_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartMetadataModelCreation"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartMetadataModelCreation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_creation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_metadata_model_creation_message) =
     let input = Json_serializers.start_metadata_model_creation_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelCreation" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_creation_response_of_yojson
       ~error_deserializer
@@ -4056,7 +4061,7 @@ module StartMetadataModelExportAsScript = struct
 
   let request context (request : start_metadata_model_export_as_script_message) =
     let input = Json_serializers.start_metadata_model_export_as_script_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelExportAsScript" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_metadata_model_export_as_script_response_of_yojson
@@ -4064,7 +4069,7 @@ module StartMetadataModelExportAsScript = struct
 
   let request_with_metadata context (request : start_metadata_model_export_as_script_message) =
     let input = Json_serializers.start_metadata_model_export_as_script_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelExportAsScript" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_metadata_model_export_as_script_response_of_yojson
@@ -4117,7 +4122,7 @@ module StartMetadataModelExportToTarget = struct
 
   let request context (request : start_metadata_model_export_to_target_message) =
     let input = Json_serializers.start_metadata_model_export_to_target_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelExportToTarget" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_metadata_model_export_to_target_response_of_yojson
@@ -4125,7 +4130,7 @@ module StartMetadataModelExportToTarget = struct
 
   let request_with_metadata context (request : start_metadata_model_export_to_target_message) =
     let input = Json_serializers.start_metadata_model_export_to_target_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelExportToTarget" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_metadata_model_export_to_target_response_of_yojson
@@ -4178,14 +4183,14 @@ module StartMetadataModelImport = struct
 
   let request context (request : start_metadata_model_import_message) =
     let input = Json_serializers.start_metadata_model_import_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartMetadataModelImport"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartMetadataModelImport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_import_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_metadata_model_import_message) =
     let input = Json_serializers.start_metadata_model_import_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartMetadataModelImport" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_metadata_model_import_response_of_yojson
       ~error_deserializer
@@ -4215,14 +4220,14 @@ module StartRecommendations = struct
 
   let request context (request : start_recommendations_request) =
     let input = Json_serializers.start_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartRecommendations"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartRecommendations" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_recommendations_request) =
     let input = Json_serializers.start_recommendations_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartRecommendations" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -4252,13 +4257,14 @@ module StartReplication = struct
 
   let request context (request : start_replication_message) =
     let input = Json_serializers.start_replication_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartReplication" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.start_replication_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartReplication" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.start_replication_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_replication_message) =
     let input = Json_serializers.start_replication_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_replication_response_of_yojson
       ~error_deserializer
@@ -4288,14 +4294,14 @@ module StartReplicationTask = struct
 
   let request context (request : start_replication_task_message) =
     let input = Json_serializers.start_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StartReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StartReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_replication_task_message) =
     let input = Json_serializers.start_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_replication_task_response_of_yojson
       ~error_deserializer
@@ -4322,14 +4328,14 @@ module StartReplicationTaskAssessment = struct
 
   let request context (request : start_replication_task_assessment_message) =
     let input = Json_serializers.start_replication_task_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplicationTaskAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_replication_task_assessment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_replication_task_assessment_message) =
     let input = Json_serializers.start_replication_task_assessment_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplicationTaskAssessment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.start_replication_task_assessment_response_of_yojson
       ~error_deserializer
@@ -4390,7 +4396,7 @@ module StartReplicationTaskAssessmentRun = struct
 
   let request context (request : start_replication_task_assessment_run_message) =
     let input = Json_serializers.start_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_replication_task_assessment_run_response_of_yojson
@@ -4398,7 +4404,7 @@ module StartReplicationTaskAssessmentRun = struct
 
   let request_with_metadata context (request : start_replication_task_assessment_run_message) =
     let input = Json_serializers.start_replication_task_assessment_run_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StartReplicationTaskAssessmentRun" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.start_replication_task_assessment_run_response_of_yojson
@@ -4429,13 +4435,14 @@ module StopDataMigration = struct
 
   let request context (request : stop_data_migration_message) =
     let input = Json_serializers.stop_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StopDataMigration" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_data_migration_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StopDataMigration" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_data_migration_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_data_migration_message) =
     let input = Json_serializers.stop_data_migration_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StopDataMigration" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_data_migration_response_of_yojson
       ~error_deserializer
@@ -4465,13 +4472,14 @@ module StopReplication = struct
 
   let request context (request : stop_replication_message) =
     let input = Json_serializers.stop_replication_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StopReplication" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.stop_replication_response_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StopReplication" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.stop_replication_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_replication_message) =
     let input = Json_serializers.stop_replication_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StopReplication" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_replication_response_of_yojson
       ~error_deserializer
@@ -4498,14 +4506,14 @@ module StopReplicationTask = struct
 
   let request context (request : stop_replication_task_message) =
     let input = Json_serializers.stop_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.StopReplicationTask"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.StopReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_replication_task_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_replication_task_message) =
     let input = Json_serializers.stop_replication_task_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.StopReplicationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.stop_replication_task_response_of_yojson
       ~error_deserializer
@@ -4545,13 +4553,13 @@ module TestConnection = struct
 
   let request context (request : test_connection_message) =
     let input = Json_serializers.test_connection_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonDMSv20160101.TestConnection" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.test_connection_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonDMSv20160101.TestConnection" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.test_connection_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : test_connection_message) =
     let input = Json_serializers.test_connection_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.TestConnection" ~service ~context ~input
       ~output_deserializer:Json_deserializers.test_connection_response_of_yojson ~error_deserializer
 end
@@ -4577,7 +4585,7 @@ module UpdateSubscriptionsToEventBridge = struct
 
   let request context (request : update_subscriptions_to_event_bridge_message) =
     let input = Json_serializers.update_subscriptions_to_event_bridge_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.UpdateSubscriptionsToEventBridge" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_subscriptions_to_event_bridge_response_of_yojson
@@ -4585,7 +4593,7 @@ module UpdateSubscriptionsToEventBridge = struct
 
   let request_with_metadata context (request : update_subscriptions_to_event_bridge_message) =
     let input = Json_serializers.update_subscriptions_to_event_bridge_message_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonDMSv20160101.UpdateSubscriptionsToEventBridge" ~service ~context ~input
       ~output_deserializer:
         Json_deserializers.update_subscriptions_to_event_bridge_response_of_yojson

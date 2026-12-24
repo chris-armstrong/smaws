@@ -45,7 +45,7 @@ val make_list_recommended_actions_request :
   list_recommended_actions_request
 (** {1:operations Operations} *)
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module ListRecommendedActions : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -79,6 +79,10 @@ module ListRecommendedActions : sig
     result
 end
 [@@ocaml.doc "Returns a list of recommended actions that match the filter criteria.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
