@@ -126,7 +126,7 @@ let request_with_metadata (type http_t) ~(shape_name : string) ~(service : Servi
   let headers = [ ("Content-Type", service_version); ("X-Amz-Target", shape_name) ] in
   let auth = config.resolveAuth () in
   let region = config.resolveRegion () in
-  let headers = Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body in
+  let headers = Sign.sign_request_v4 ~config ~service ~uri ~method_:`POST ~headers ~body () in
   let module Http = (val Context.http_type context : Http.Client with type t = http_t) in
   let http = Context.http context in
   match Http.request ~method_:`POST ~headers ~body:(`String body) ~uri http with

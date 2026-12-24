@@ -36,3 +36,8 @@
  (name uint64_test)
  (modules uint64_test)
  (libraries Smaws_Lib alcotest))
+
+(test
+ (name sign_test)
+ (modules sign_test)
+ (libraries Smaws_Lib alcotest str uri))
