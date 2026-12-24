@@ -14,21 +14,21 @@ type nonrec vpc_configuration = {
   tls_certificate : tls_certificate option;
       [@ocaml.doc
         "The value of the Transport Layer Security (TLS) certificate associated with the \
-         infrastructure where your provider type is installed.\n"]
+         infrastructure where your provider type is installed."]
   security_group_ids : security_group_ids;
       [@ocaml.doc
         "The ID of the security group or security groups associated with the Amazon VPC connected \
-         to the infrastructure where your provider type is installed.\n"]
+         to the infrastructure where your provider type is installed."]
   subnet_ids : subnet_ids;
       [@ocaml.doc
         "The ID of the subnet or subnets associated with the Amazon VPC connected to the \
-         infrastructure where your provider type is installed.\n"]
+         infrastructure where your provider type is installed."]
   vpc_id : vpc_id;
       [@ocaml.doc
         "The ID of the Amazon VPC connected to the infrastructure where your provider type is \
-         installed.\n"]
+         installed."]
 }
-[@@ocaml.doc "The VPC configuration provisioned for the host.\n"]
+[@@ocaml.doc "The VPC configuration provisioned for the host."]
 
 type nonrec url = string [@@ocaml.doc ""]
 
@@ -64,91 +64,92 @@ type nonrec trigger_resource_update_on = FILE_CHANGE [@ocaml.doc ""] | ANY_CHANG
 
 type nonrec sync_configuration = {
   trigger_resource_update_on : trigger_resource_update_on option;
-      [@ocaml.doc "When to trigger Git sync to begin the stack update.\n"]
+      [@ocaml.doc "When to trigger Git sync to begin the stack update."]
   publish_deployment_status : publish_deployment_status option;
       [@ocaml.doc
-        "Whether to enable or disable publishing of deployment status to source providers.\n"]
+        "Whether to enable or disable publishing of deployment status to source providers."]
   sync_type : sync_configuration_type;
-      [@ocaml.doc "The type of sync for a specific sync configuration.\n"]
+      [@ocaml.doc "The type of sync for a specific sync configuration."]
   role_arn : iam_role_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the IAM role associated with a specific sync \
-         configuration.\n"]
+         configuration."]
   resource_name : resource_name;
       [@ocaml.doc
-        "The name of the connection resource associated with a specific sync configuration.\n"]
+        "The name of the connection resource associated with a specific sync configuration."]
   repository_name : repository_name;
-      [@ocaml.doc "The name of the repository associated with a specific sync configuration.\n"]
+      [@ocaml.doc "The name of the repository associated with a specific sync configuration."]
   repository_link_id : repository_link_id;
-      [@ocaml.doc "The ID of the repository link associated with a specific sync configuration.\n"]
+      [@ocaml.doc "The ID of the repository link associated with a specific sync configuration."]
   provider_type : provider_type;
       [@ocaml.doc
-        "The connection provider type associated with a specific sync configuration, such as GitHub.\n"]
+        "The connection provider type associated with a specific sync configuration, such as \
+         GitHub."]
   owner_id : owner_id;
       [@ocaml.doc
         "The owner ID for the repository associated with a specific sync configuration, such as \
-         the owner ID in GitHub.\n"]
+         the owner ID in GitHub."]
   config_file : deployment_file_path option;
       [@ocaml.doc
         "The file path to the configuration file associated with a specific sync configuration. \
-         The path should point to an actual file in the sync configurations linked repository.\n"]
-  branch : branch_name; [@ocaml.doc "The branch associated with a specific sync configuration.\n"]
+         The path should point to an actual file in the sync configurations linked repository."]
+  branch : branch_name; [@ocaml.doc "The branch associated with a specific sync configuration."]
 }
 [@@ocaml.doc
   "Information, such as repository, branch, provider, and resource names for a specific sync \
-   configuration.\n"]
+   configuration."]
 
 type nonrec update_sync_configuration_output = {
   sync_configuration : sync_configuration;
-      [@ocaml.doc "The information returned for the sync configuration to be updated.\n"]
+      [@ocaml.doc "The information returned for the sync configuration to be updated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec update_sync_configuration_input = {
   trigger_resource_update_on : trigger_resource_update_on option;
-      [@ocaml.doc "When to trigger Git sync to begin the stack update.\n"]
+      [@ocaml.doc "When to trigger Git sync to begin the stack update."]
   publish_deployment_status : publish_deployment_status option;
       [@ocaml.doc
-        "Whether to enable or disable publishing of deployment status to source providers.\n"]
+        "Whether to enable or disable publishing of deployment status to source providers."]
   sync_type : sync_configuration_type;
-      [@ocaml.doc "The sync type for the sync configuration to be updated.\n"]
+      [@ocaml.doc "The sync type for the sync configuration to be updated."]
   role_arn : iam_role_arn option;
-      [@ocaml.doc "The ARN of the IAM role for the sync configuration to be updated.\n"]
+      [@ocaml.doc "The ARN of the IAM role for the sync configuration to be updated."]
   resource_name : resource_name;
       [@ocaml.doc
-        "The name of the Amazon Web Services resource for the sync configuration to be updated.\n"]
+        "The name of the Amazon Web Services resource for the sync configuration to be updated."]
   repository_link_id : repository_link_id option;
-      [@ocaml.doc "The ID of the repository link for the sync configuration to be updated.\n"]
+      [@ocaml.doc "The ID of the repository link for the sync configuration to be updated."]
   config_file : deployment_file_path option;
-      [@ocaml.doc "The configuration file for the sync configuration to be updated.\n"]
-  branch : branch_name option; [@ocaml.doc "The branch for the sync configuration to be updated.\n"]
+      [@ocaml.doc "The configuration file for the sync configuration to be updated."]
+  branch : branch_name option; [@ocaml.doc "The branch for the sync configuration to be updated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec error_message = string [@@ocaml.doc ""]
 
 type nonrec update_out_of_sync_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The update is out of sync. Try syncing again.\n"]
+[@@ocaml.doc "The update is out of sync. Try syncing again."]
 
 type nonrec throttling_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The request was denied due to request throttling.\n"]
+[@@ocaml.doc "The request was denied due to request throttling."]
 
 type nonrec resource_not_found_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Resource not found. Verify the connection resource ARN and try again.\n"]
+[@@ocaml.doc "Resource not found. Verify the connection resource ARN and try again."]
 
 type nonrec invalid_input_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The input is not valid. Verify that the action is typed correctly.\n"]
+[@@ocaml.doc "The input is not valid. Verify that the action is typed correctly."]
 
 type nonrec internal_server_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Received an internal server exception. Try again later.\n"]
+[@@ocaml.doc "Received an internal server exception. Try again later."]
 
 type nonrec concurrent_modification_exception = { message : error_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "Exception thrown as a result of concurrent modification to an application. For example, two \
-   individuals attempting to edit the same application at the same time. \n"]
+   individuals attempting to edit the same application at the same time."]
 
 type nonrec access_denied_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "You do not have sufficient access to perform this action.\n"]
+[@@ocaml.doc "You do not have sufficient access to perform this action."]
 
 type nonrec id = string [@@ocaml.doc ""]
 
@@ -166,58 +167,57 @@ type nonrec sync_blocker_context_value = string [@@ocaml.doc ""]
 
 type nonrec sync_blocker_context = {
   value : sync_blocker_context_value;
-      [@ocaml.doc "The value provided for a context key-value pair for a specific sync blocker.\n"]
+      [@ocaml.doc "The value provided for a context key-value pair for a specific sync blocker."]
   key : sync_blocker_context_key;
-      [@ocaml.doc "The key provided for a context key-value pair for a specific sync blocker.\n"]
+      [@ocaml.doc "The key provided for a context key-value pair for a specific sync blocker."]
 }
-[@@ocaml.doc "The context for a specific sync blocker.\n"]
+[@@ocaml.doc "The context for a specific sync blocker."]
 
 type nonrec sync_blocker_context_list = sync_blocker_context list [@@ocaml.doc ""]
 
 type nonrec resolved_reason = string [@@ocaml.doc ""]
 
 type nonrec sync_blocker = {
-  resolved_at : timestamp option;
-      [@ocaml.doc "The time that a specific sync blocker was resolved.\n"]
+  resolved_at : timestamp option; [@ocaml.doc "The time that a specific sync blocker was resolved."]
   resolved_reason : resolved_reason option;
-      [@ocaml.doc "The resolved reason for a specific sync blocker.\n"]
+      [@ocaml.doc "The resolved reason for a specific sync blocker."]
   contexts : sync_blocker_context_list option;
-      [@ocaml.doc "The contexts for a specific sync blocker.\n"]
-  created_at : timestamp; [@ocaml.doc "The creation time for a specific sync blocker.\n"]
-  created_reason : created_reason; [@ocaml.doc "The provided reason for a specific sync blocker.\n"]
-  status : blocker_status; [@ocaml.doc "The status for a specific sync blocker.\n"]
-  type_ : blocker_type; [@ocaml.doc "The sync blocker type.\n"]
-  id : id; [@ocaml.doc "The ID for a specific sync blocker.\n"]
+      [@ocaml.doc "The contexts for a specific sync blocker."]
+  created_at : timestamp; [@ocaml.doc "The creation time for a specific sync blocker."]
+  created_reason : created_reason; [@ocaml.doc "The provided reason for a specific sync blocker."]
+  status : blocker_status; [@ocaml.doc "The status for a specific sync blocker."]
+  type_ : blocker_type; [@ocaml.doc "The sync blocker type."]
+  id : id; [@ocaml.doc "The ID for a specific sync blocker."]
 }
-[@@ocaml.doc "Information about a blocker for a sync event.\n"]
+[@@ocaml.doc "Information about a blocker for a sync event."]
 
 type nonrec update_sync_blocker_output = {
-  sync_blocker : sync_blocker; [@ocaml.doc "Information about the sync blocker to be updated.\n"]
+  sync_blocker : sync_blocker; [@ocaml.doc "Information about the sync blocker to be updated."]
   parent_resource_name : resource_name option;
-      [@ocaml.doc "The parent resource name for the sync blocker.\n"]
-  resource_name : resource_name; [@ocaml.doc "The resource name for the sync blocker.\n"]
+      [@ocaml.doc "The parent resource name for the sync blocker."]
+  resource_name : resource_name; [@ocaml.doc "The resource name for the sync blocker."]
 }
 [@@ocaml.doc ""]
 
 type nonrec update_sync_blocker_input = {
-  resolved_reason : resolved_reason; [@ocaml.doc "The reason for resolving the sync blocker.\n"]
+  resolved_reason : resolved_reason; [@ocaml.doc "The reason for resolving the sync blocker."]
   resource_name : resource_name;
-      [@ocaml.doc "The name of the resource for the sync blocker to be updated.\n"]
+      [@ocaml.doc "The name of the resource for the sync blocker to be updated."]
   sync_type : sync_configuration_type;
-      [@ocaml.doc "The sync type of the sync blocker to be updated.\n"]
-  id : id; [@ocaml.doc "The ID of the sync blocker to be updated.\n"]
+      [@ocaml.doc "The sync type of the sync blocker to be updated."]
+  id : id; [@ocaml.doc "The ID of the sync blocker to be updated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec sync_blocker_does_not_exist_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "Unable to continue. The sync blocker does not exist.\n"]
+[@@ocaml.doc "Unable to continue. The sync blocker does not exist."]
 
 type nonrec retry_latest_commit_failed_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "Retrying the latest commit failed. Try again later.\n"]
+[@@ocaml.doc "Retrying the latest commit failed. Try again later."]
 
 type nonrec connection_arn = string [@@ocaml.doc ""]
 
@@ -227,51 +227,52 @@ type nonrec repository_link_arn = string [@@ocaml.doc ""]
 
 type nonrec repository_link_info = {
   repository_name : repository_name;
-      [@ocaml.doc "The name of the repository associated with the repository link.\n"]
-  repository_link_id : repository_link_id; [@ocaml.doc "The ID of the repository link.\n"]
+      [@ocaml.doc "The name of the repository associated with the repository link."]
+  repository_link_id : repository_link_id; [@ocaml.doc "The ID of the repository link."]
   repository_link_arn : repository_link_arn;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the repository link.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the repository link."]
   provider_type : provider_type;
       [@ocaml.doc
-        "The provider type for the connection, such as GitHub, associated with the repository link.\n"]
+        "The provider type for the connection, such as GitHub, associated with the repository link."]
   owner_id : owner_id;
       [@ocaml.doc
         "The owner ID for the repository associated with the repository link, such as the owner ID \
-         in GitHub.\n"]
+         in GitHub."]
   encryption_key_arn : kms_key_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the encryption key for the repository associated with \
-         the repository link.\n"]
+         the repository link."]
   connection_arn : connection_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the connection associated with the repository link.\n"]
+        "The Amazon Resource Name (ARN) of the connection associated with the repository link."]
 }
 [@@ocaml.doc
   "Information about the repository link resource, such as the repository link ARN, the associated \
-   connection ARN, encryption key ARN, and owner ID.\n"]
+   connection ARN, encryption key ARN, and owner ID."]
 
 type nonrec update_repository_link_output = {
   repository_link_info : repository_link_info;
-      [@ocaml.doc "Information about the repository link to be updated.\n"]
+      [@ocaml.doc "Information about the repository link to be updated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec update_repository_link_input = {
   repository_link_id : repository_link_id;
-      [@ocaml.doc "The ID of the repository link to be updated.\n"]
+      [@ocaml.doc "The ID of the repository link to be updated."]
   encryption_key_arn : kms_key_arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the encryption key for the repository link to be updated.\n"]
+        "The Amazon Resource Name (ARN) of the encryption key for the repository link to be \
+         updated."]
   connection_arn : connection_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the connection for the repository link to be updated. \
          The updated connection ARN must have the same providerType (such as GitHub) as the \
-         original connection ARN for the repo link.\n"]
+         original connection ARN for the repo link."]
 }
 [@@ocaml.doc ""]
 
 type nonrec conditional_check_failed_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The conditional check failed. Try again later.\n"]
+[@@ocaml.doc "The conditional check failed. Try again later."]
 
 type nonrec update_host_output = unit [@@ocaml.doc ""]
 
@@ -281,20 +282,20 @@ type nonrec update_host_input = {
   vpc_configuration : vpc_configuration option;
       [@ocaml.doc
         "The VPC configuration of the host to be updated. A VPC must be configured and the \
-         infrastructure to be represented by the host must already be connected to the VPC.\n"]
-  provider_endpoint : url option; [@ocaml.doc "The URL or endpoint of the host to be updated.\n"]
-  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be updated.\n"]
+         infrastructure to be represented by the host must already be connected to the VPC."]
+  provider_endpoint : url option; [@ocaml.doc "The URL or endpoint of the host to be updated."]
+  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be updated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec unsupported_operation_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The operation is not supported. Check the connection status and try again.\n"]
+[@@ocaml.doc "The operation is not supported. Check the connection status and try again."]
 
 type nonrec resource_unavailable_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Resource not found. Verify the ARN for the host resource and try again.\n"]
+[@@ocaml.doc "Resource not found. Verify the ARN for the host resource and try again."]
 
 type nonrec conflict_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Two conflicting operations have been made on the same resource.\n"]
+[@@ocaml.doc "Two conflicting operations have been made on the same resource."]
 
 type nonrec untag_resource_output = unit [@@ocaml.doc ""]
 
@@ -306,14 +307,14 @@ type nonrec tag_key_list = tag_key list [@@ocaml.doc ""]
 
 type nonrec untag_resource_input = {
   tag_keys : tag_key_list;
-      [@ocaml.doc "The list of keys for the tags to be removed from the resource.\n"]
+      [@ocaml.doc "The list of keys for the tags to be removed from the resource."]
   resource_arn : amazon_resource_name;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to remove tags from.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the resource to remove tags from."]
 }
 [@@ocaml.doc ""]
 
 type nonrec unsupported_provider_type_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The specified provider type is not supported for connections.\n"]
+[@@ocaml.doc "The specified provider type is not supported for connections."]
 
 type nonrec type_ = string [@@ocaml.doc ""]
 
@@ -324,31 +325,30 @@ type nonrec tag_value = string [@@ocaml.doc ""]
 type nonrec tag_resource_output = unit [@@ocaml.doc ""]
 
 type nonrec tag = {
-  value : tag_value; [@ocaml.doc "The tag's value.\n"]
-  key : tag_key; [@ocaml.doc "The tag's key.\n"]
+  value : tag_value; [@ocaml.doc "The tag's value."]
+  key : tag_key; [@ocaml.doc "The tag's key."]
 }
 [@@ocaml.doc
   "A tag is a key-value pair that is used to manage the resource.\n\n\
-  \ This tag is available for use by Amazon Web Services services that support tags.\n\
-  \ "]
+  \ This tag is available for use by Amazon Web Services services that support tags."]
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
 type nonrec tag_resource_input = {
-  tags : tag_list; [@ocaml.doc "The tags you want to modify or add to the resource.\n"]
+  tags : tag_list; [@ocaml.doc "The tags you want to modify or add to the resource."]
   resource_arn : amazon_resource_name;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the resource to which you want to add or update tags.\n"]
+        "The Amazon Resource Name (ARN) of the resource to which you want to add or update tags."]
 }
 [@@ocaml.doc ""]
 
 type nonrec limit_exceeded_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Exceeded the maximum limit for connections.\n"]
+[@@ocaml.doc "Exceeded the maximum limit for connections."]
 
 type nonrec sync_configuration_still_exists_exception = {
   message : error_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "Unable to continue. The sync blocker still exists.\n"]
+[@@ocaml.doc "Unable to continue. The sync blocker still exists."]
 
 type nonrec sync_configuration_list = sync_configuration list [@@ocaml.doc ""]
 
@@ -356,12 +356,12 @@ type nonrec latest_sync_blocker_list = sync_blocker list [@@ocaml.doc ""]
 
 type nonrec sync_blocker_summary = {
   latest_blockers : latest_sync_blocker_list option;
-      [@ocaml.doc "The latest events for a sync blocker summary.\n"]
+      [@ocaml.doc "The latest events for a sync blocker summary."]
   parent_resource_name : resource_name option;
-      [@ocaml.doc "The parent resource name for a sync blocker summary.\n"]
-  resource_name : resource_name; [@ocaml.doc "The resource name for sync blocker summary.\n"]
+      [@ocaml.doc "The parent resource name for a sync blocker summary."]
+  resource_name : resource_name; [@ocaml.doc "The resource name for sync blocker summary."]
 }
-[@@ocaml.doc "A summary for sync blockers.\n"]
+[@@ocaml.doc "A summary for sync blockers."]
 
 type nonrec sharp_next_token = string [@@ocaml.doc ""]
 
@@ -370,18 +370,18 @@ type nonrec sh_a = string [@@ocaml.doc ""]
 type nonrec directory = string [@@ocaml.doc ""]
 
 type nonrec revision = {
-  sha : sh_a; [@ocaml.doc "The SHA, such as the commit ID, for a specific revision.\n"]
-  provider_type : provider_type; [@ocaml.doc "The provider type for a revision, such as GitHub.\n"]
-  repository_name : repository_name; [@ocaml.doc "The repository name for a specific revision.\n"]
+  sha : sh_a; [@ocaml.doc "The SHA, such as the commit ID, for a specific revision."]
+  provider_type : provider_type; [@ocaml.doc "The provider type for a revision, such as GitHub."]
+  repository_name : repository_name; [@ocaml.doc "The repository name for a specific revision."]
   owner_id : owner_id;
       [@ocaml.doc
-        "The owner ID for a specific revision, such as the GitHub owner ID for a GitHub repository.\n"]
-  directory : directory; [@ocaml.doc "The directory, if any, for a specific revision.\n"]
-  branch : branch_name; [@ocaml.doc "The branch name for a specific revision.\n"]
+        "The owner ID for a specific revision, such as the GitHub owner ID for a GitHub repository."]
+  directory : directory; [@ocaml.doc "The directory, if any, for a specific revision."]
+  branch : branch_name; [@ocaml.doc "The branch name for a specific revision."]
 }
 [@@ocaml.doc
   "Information about the revision for a specific sync event, such as the branch, owner ID, and \
-   name of the repository.\n"]
+   name of the repository."]
 
 type nonrec resource_sync_status =
   | SUCCEEDED [@ocaml.doc ""]
@@ -395,53 +395,43 @@ type nonrec event = string [@@ocaml.doc ""]
 type nonrec external_id = string [@@ocaml.doc ""]
 
 type nonrec resource_sync_event = {
-  type_ : type_; [@ocaml.doc "The type of resource sync event.\n"]
-  time : timestamp; [@ocaml.doc "The time that a resource sync event occurred.\n"]
-  external_id : external_id option; [@ocaml.doc "The ID for a resource sync event.\n"]
-  event : event; [@ocaml.doc "The event for a resource sync event.\n"]
+  type_ : type_; [@ocaml.doc "The type of resource sync event."]
+  time : timestamp; [@ocaml.doc "The time that a resource sync event occurred."]
+  external_id : external_id option; [@ocaml.doc "The ID for a resource sync event."]
+  event : event; [@ocaml.doc "The event for a resource sync event."]
 }
 [@@ocaml.doc
-  "Information about a resource sync event for the resource associated with a sync configuration.\n"]
+  "Information about a resource sync event for the resource associated with a sync configuration."]
 
 type nonrec resource_sync_event_list = resource_sync_event list [@@ocaml.doc ""]
 
 type nonrec resource_sync_attempt = {
   target : target;
       [@ocaml.doc
-        "The name of the Amazon Web Services resource that is attempted to be synchronized.\n"]
+        "The name of the Amazon Web Services resource that is attempted to be synchronized."]
   target_revision : revision;
       [@ocaml.doc
         "The desired state of the resource as defined in the resource's [config-file] in the \
-         linked repository. Git sync attempts to update the resource to this state.\n"]
+         linked repository. Git sync attempts to update the resource to this state."]
   status : resource_sync_status;
       [@ocaml.doc
         "The status for a resource sync attempt. The follow are valid statuses:\n\n\
-        \ {ul\n\
-        \       {-  SYNC-INITIATED - A resource sync attempt has been created and will begin soon.\n\
-        \           \n\
-        \            }\n\
-        \       {-  SYNCING - Syncing has started and work is being done to reconcile state.\n\
-        \           \n\
-        \            }\n\
-        \       {-  SYNCED - Syncing has completed successfully.\n\
-        \           \n\
-        \            }\n\
-        \       {-  SYNC_FAILED - A resource sync attempt has failed.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  started_at : timestamp; [@ocaml.doc "The start time for a resource sync attempt.\n"]
+        \ \n\
+         {ul {- SYNC-INITIATED - A resource sync attempt has been created and will begin soon.} {- \
+         SYNCING - Syncing has started and work is being done to reconcile state.} {- SYNCED - \
+         Syncing has completed successfully.} {- SYNC_FAILED - A resource sync attempt has \
+         failed.}}"]
+  started_at : timestamp; [@ocaml.doc "The start time for a resource sync attempt."]
   initial_revision : revision;
       [@ocaml.doc
         "The current state of the resource as defined in the resource's [config-file] in the \
-         linked repository.\n"]
-  events : resource_sync_event_list; [@ocaml.doc "The events related to a resource sync attempt.\n"]
+         linked repository."]
+  events : resource_sync_event_list; [@ocaml.doc "The events related to a resource sync attempt."]
 }
-[@@ocaml.doc "Information about a resource sync attempt.\n"]
+[@@ocaml.doc "Information about a resource sync attempt."]
 
 type nonrec resource_already_exists_exception = { message : error_message option [@ocaml.doc ""] }
-[@@ocaml.doc "Unable to create resource. Resource already exists.\n"]
+[@@ocaml.doc "Unable to create resource. Resource already exists."]
 
 type nonrec repository_sync_status =
   | QUEUED [@ocaml.doc ""]
@@ -452,12 +442,12 @@ type nonrec repository_sync_status =
 [@@ocaml.doc ""]
 
 type nonrec repository_sync_event = {
-  type_ : type_; [@ocaml.doc "The event type for a repository sync event.\n"]
-  time : timestamp; [@ocaml.doc "The time that a repository sync event occurred.\n"]
-  external_id : external_id option; [@ocaml.doc "The ID for a repository sync event.\n"]
-  event : event; [@ocaml.doc "A description of a repository sync event.\n"]
+  type_ : type_; [@ocaml.doc "The event type for a repository sync event."]
+  time : timestamp; [@ocaml.doc "The time that a repository sync event occurred."]
+  external_id : external_id option; [@ocaml.doc "The ID for a repository sync event."]
+  event : event; [@ocaml.doc "A description of a repository sync event."]
 }
-[@@ocaml.doc "Information about a repository sync event.\n"]
+[@@ocaml.doc "Information about a repository sync event."]
 
 type nonrec repository_sync_event_list = repository_sync_event list [@@ocaml.doc ""]
 
@@ -467,47 +457,34 @@ type nonrec repository_sync_definition = {
   target : target;
       [@ocaml.doc
         "The target resource specified for a repository sync definition. In some cases, such as \
-         CFN_STACK_SYNC, the parent and target resource are the same.\n"]
-  parent : parent; [@ocaml.doc "The parent resource specified for a repository sync definition.\n"]
+         CFN_STACK_SYNC, the parent and target resource are the same."]
+  parent : parent; [@ocaml.doc "The parent resource specified for a repository sync definition."]
   directory : directory;
       [@ocaml.doc
         "The configuration file for a repository sync definition. This value comes from creating \
-         or updating the [config-file] field of a [sync-configuration].\n"]
-  branch : branch_name; [@ocaml.doc "The branch specified for a repository sync definition.\n"]
+         or updating the [config-file] field of a [sync-configuration]."]
+  branch : branch_name; [@ocaml.doc "The branch specified for a repository sync definition."]
 }
-[@@ocaml.doc "The definition for a repository with a sync configuration.\n"]
+[@@ocaml.doc "The definition for a repository with a sync configuration."]
 
 type nonrec repository_sync_definition_list = repository_sync_definition list [@@ocaml.doc ""]
 
 type nonrec repository_sync_attempt = {
   events : repository_sync_event_list;
-      [@ocaml.doc "The events associated with a specific sync attempt.\n"]
+      [@ocaml.doc "The events associated with a specific sync attempt."]
   status : repository_sync_status;
       [@ocaml.doc
         "The status of a specific sync attempt. The following are valid statuses:\n\n\
-        \ {ul\n\
-        \       {-  INITIATED - A repository sync attempt has been created and will begin soon.\n\
-        \           \n\
-        \            }\n\
-        \       {-  IN_PROGRESS - A repository sync attempt has started and work is being done to \
-         reconcile the branch.\n\
-        \           \n\
-        \            }\n\
-        \       {-  SUCCEEDED - The repository sync attempt has completed successfully.\n\
-        \           \n\
-        \            }\n\
-        \       {-  FAILED - The repository sync attempt has failed.\n\
-        \           \n\
-        \            }\n\
-        \       {-  QUEUED - The repository sync attempt didn't execute and was queued.\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \  "]
-  started_at : timestamp; [@ocaml.doc "The start time of a specific sync attempt.\n"]
+        \ \n\
+         {ul {- INITIATED - A repository sync attempt has been created and will begin soon.} {- \
+         IN_PROGRESS - A repository sync attempt has started and work is being done to reconcile \
+         the branch.} {- SUCCEEDED - The repository sync attempt has completed successfully.} {- \
+         FAILED - The repository sync attempt has failed.} {- QUEUED - The repository sync attempt \
+         didn't execute and was queued.}}"]
+  started_at : timestamp; [@ocaml.doc "The start time of a specific sync attempt."]
 }
 [@@ocaml.doc
-  "Information about a repository sync attempt for a repository with a sync configuration.\n"]
+  "Information about a repository sync attempt for a repository with a sync configuration."]
 
 type nonrec repository_link_list = repository_link_info list [@@ocaml.doc ""]
 
@@ -517,7 +494,7 @@ type nonrec max_results = int [@@ocaml.doc ""]
 
 type nonrec list_tags_for_resource_output = {
   tags : tag_list option;
-      [@ocaml.doc "A list of tag key and value pairs associated with the specified resource.\n"]
+      [@ocaml.doc "A list of tag key and value pairs associated with the specified resource."]
 }
 [@@ocaml.doc ""]
 
@@ -525,30 +502,29 @@ type nonrec list_tags_for_resource_input = {
   resource_arn : amazon_resource_name;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource for which you want to get information \
-         about tags, if any.\n"]
+         about tags, if any."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_sync_configurations_output = {
   next_token : sharp_next_token option;
       [@ocaml.doc
-        "An enumeration token that allows the operation to batch the next results of the operation.\n"]
+        "An enumeration token that allows the operation to batch the next results of the operation."]
   sync_configurations : sync_configuration_list;
-      [@ocaml.doc "The list of repository sync definitions returned by the request.\n"]
+      [@ocaml.doc "The list of repository sync definitions returned by the request."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_sync_configurations_input = {
   sync_type : sync_configuration_type;
-      [@ocaml.doc "The sync type for the requested list of sync configurations.\n"]
+      [@ocaml.doc "The sync type for the requested list of sync configurations."]
   repository_link_id : repository_link_id;
-      [@ocaml.doc "The ID of the repository link for the requested list of sync configurations.\n"]
+      [@ocaml.doc "The ID of the repository link for the requested list of sync configurations."]
   next_token : sharp_next_token option;
       [@ocaml.doc
-        "An enumeration token that allows the operation to batch the results of the operation.\n"]
+        "An enumeration token that allows the operation to batch the results of the operation."]
   max_results : max_results option;
-      [@ocaml.doc
-        "A non-zero, non-negative integer used to limit the number of returned results.\n"]
+      [@ocaml.doc "A non-zero, non-negative integer used to limit the number of returned results."]
 }
 [@@ocaml.doc ""]
 
@@ -556,12 +532,12 @@ type nonrec list_repository_sync_definitions_output = {
   next_token : sharp_next_token option;
       [@ocaml.doc
         "An enumeration token that, when provided in a request, returns the next batch of the \
-         results.\n"]
+         results."]
   repository_sync_definitions : repository_sync_definition_list;
       [@ocaml.doc
         "The list of repository sync definitions returned by the request. A \
-         [RepositorySyncDefinition] is a mapping from a repository branch to all the Amazon Web \
-         Services resources that are being synced from that branch.\n"]
+         {!type-repository_sync_definition} is a mapping from a repository branch to all the \
+         Amazon Web Services resources that are being synced from that branch."]
 }
 [@@ocaml.doc ""]
 
@@ -569,31 +545,30 @@ type nonrec list_repository_sync_definitions_input = {
   sync_type : sync_configuration_type;
       [@ocaml.doc
         "The sync type of the repository link for the the sync definition for which you want to \
-         retrieve information.\n"]
+         retrieve information."]
   repository_link_id : repository_link_id;
       [@ocaml.doc
         "The ID of the repository link for the sync definition for which you want to retrieve \
-         information.\n"]
+         information."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_repository_links_output = {
   next_token : sharp_next_token option;
       [@ocaml.doc
-        "An enumeration token that allows the operation to batch the results of the operation. \n"]
+        "An enumeration token that allows the operation to batch the results of the operation."]
   repository_links : repository_link_list;
-      [@ocaml.doc "Lists the repository links called by the list repository links operation.\n"]
+      [@ocaml.doc "Lists the repository links called by the list repository links operation."]
 }
 [@@ocaml.doc ""]
 
 type nonrec list_repository_links_input = {
   next_token : sharp_next_token option;
       [@ocaml.doc
-        " An enumeration token that, when provided in a request, returns the next batch of the \
-         results.\n"]
+        "An enumeration token that, when provided in a request, returns the next batch of the \
+         results."]
   max_results : max_results option;
-      [@ocaml.doc
-        " A non-zero, non-negative integer used to limit the number of returned results.\n"]
+      [@ocaml.doc "A non-zero, non-negative integer used to limit the number of returned results."]
 }
 [@@ocaml.doc ""]
 
@@ -604,31 +579,29 @@ type nonrec host_status = string [@@ocaml.doc ""]
 type nonrec host_status_message = string [@@ocaml.doc ""]
 
 type nonrec host = {
-  status_message : host_status_message option; [@ocaml.doc "The status description for the host.\n"]
+  status_message : host_status_message option; [@ocaml.doc "The status description for the host."]
   status : host_status option;
       [@ocaml.doc
         "The status of the host, such as PENDING, AVAILABLE, VPC_CONFIG_DELETING, \
-         VPC_CONFIG_INITIALIZING, and VPC_CONFIG_FAILED_INITIALIZATION.\n"]
+         VPC_CONFIG_INITIALIZING, and VPC_CONFIG_FAILED_INITIALIZATION."]
   vpc_configuration : vpc_configuration option;
-      [@ocaml.doc "The VPC configuration provisioned for the host.\n"]
+      [@ocaml.doc "The VPC configuration provisioned for the host."]
   provider_endpoint : url option;
-      [@ocaml.doc "The endpoint of the infrastructure where your provider type is installed.\n"]
+      [@ocaml.doc "The endpoint of the infrastructure where your provider type is installed."]
   provider_type : provider_type option;
       [@ocaml.doc
         "The name of the installed provider to be associated with your connection. The host \
          resource represents the infrastructure where your provider type is installed. The valid \
-         provider type is GitHub Enterprise Server.\n"]
-  host_arn : host_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the host.\n"]
-  name : host_name option; [@ocaml.doc "The name of the host.\n"]
+         provider type is GitHub Enterprise Server."]
+  host_arn : host_arn option; [@ocaml.doc "The Amazon Resource Name (ARN) of the host."]
+  name : host_name option; [@ocaml.doc "The name of the host."]
 }
 [@@ocaml.doc
   "A resource that represents the infrastructure where a third-party provider is installed. The \
    host is used when you create connections to an installed third-party provider type, such as \
    GitHub Enterprise Server. You create one host for all connections to that provider.\n\n\
   \  A host created through the CLI or the SDK is in `PENDING` status by default. You can make its \
-   status `AVAILABLE` by setting up the host in the console.\n\
-  \  \n\
-  \   "]
+   status `AVAILABLE` by setting up the host in the console."]
 
 type nonrec host_list = host list [@@ocaml.doc ""]
 
@@ -637,10 +610,11 @@ type nonrec list_hosts_output = {
       [@ocaml.doc
         "A token that can be used in the next [ListHosts] call. To view all items in the list, \
          continue to call this operation with each subsequent token until no more [nextToken] \
-         values are returned.\n"]
+         values are returned."]
   hosts : host_list option;
       [@ocaml.doc
-        "A list of hosts and the details for each host, such as status, endpoint, and provider type.\n"]
+        "A list of hosts and the details for each host, such as status, endpoint, and provider \
+         type."]
 }
 [@@ocaml.doc ""]
 
@@ -648,11 +622,11 @@ type nonrec list_hosts_input = {
   next_token : next_token option;
       [@ocaml.doc
         "The token that was returned from the previous [ListHosts] call, which can be used to \
-         return the next set of hosts in the list.\n"]
+         return the next set of hosts in the list."]
   max_results : max_results option;
       [@ocaml.doc
         "The maximum number of results to return in a single call. To retrieve the remaining \
-         results, make another call with the returned [nextToken] value.\n"]
+         results, make another call with the returned [nextToken] value."]
 }
 [@@ocaml.doc ""]
 
@@ -668,35 +642,31 @@ type nonrec connection_status =
 
 type nonrec connection = {
   host_arn : host_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the host associated with the connection.\n"]
-  connection_status : connection_status option;
-      [@ocaml.doc "The current status of the connection. \n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the host associated with the connection."]
+  connection_status : connection_status option; [@ocaml.doc "The current status of the connection."]
   owner_account_id : account_id option;
       [@ocaml.doc
         "The identifier of the external provider where your third-party code repository is \
          configured. For Bitbucket, this is the account ID of the owner of the Bitbucket \
-         repository.\n"]
+         repository."]
   provider_type : provider_type option;
       [@ocaml.doc
-        "The name of the external provider where your third-party code repository is configured.\n"]
+        "The name of the external provider where your third-party code repository is configured."]
   connection_arn : connection_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the connection. The ARN is used as the connection \
          reference when the connection is shared between Amazon Web Services services.\n\n\
-        \  The ARN is never reused if the connection is deleted.\n\
-        \  \n\
-        \   "]
+        \  The ARN is never reused if the connection is deleted."]
   connection_name : connection_name option;
       [@ocaml.doc
         "The name of the connection. Connection names must be unique in an Amazon Web Services \
-         account.\n"]
+         account."]
 }
 [@@ocaml.doc
   "A resource that is used to connect third-party source providers with services like \
    CodePipeline.\n\n\
   \ Note: A connection created through CloudFormation, the CLI, or the SDK is in `PENDING` status \
-   by default. You can make its status `AVAILABLE` by updating the connection in the console.\n\
-  \ "]
+   by default. You can make its status `AVAILABLE` by updating the connection in the console."]
 
 type nonrec connection_list = connection list [@@ocaml.doc ""]
 
@@ -705,11 +675,11 @@ type nonrec list_connections_output = {
       [@ocaml.doc
         "A token that can be used in the next [ListConnections] call. To view all items in the \
          list, continue to call this operation with each subsequent token until no more \
-         [nextToken] values are returned.\n"]
+         [nextToken] values are returned."]
   connections : connection_list option;
       [@ocaml.doc
         "A list of connections and the details for each connection, such as status, owner, and \
-         provider type.\n"]
+         provider type."]
 }
 [@@ocaml.doc ""]
 
@@ -717,24 +687,24 @@ type nonrec list_connections_input = {
   next_token : next_token option;
       [@ocaml.doc
         "The token that was returned from the previous [ListConnections] call, which can be used \
-         to return the next set of connections in the list.\n"]
+         to return the next set of connections in the list."]
   max_results : max_results option;
       [@ocaml.doc
         "The maximum number of results to return in a single call. To retrieve the remaining \
-         results, make another call with the returned [nextToken] value.\n"]
+         results, make another call with the returned [nextToken] value."]
   host_arn_filter : host_arn option;
-      [@ocaml.doc "Filters the list of connections to those associated with a specified host.\n"]
+      [@ocaml.doc "Filters the list of connections to those associated with a specified host."]
   provider_type_filter : provider_type option;
       [@ocaml.doc
         "Filters the list of connections to those associated with a specified provider, such as \
-         Bitbucket.\n"]
+         Bitbucket."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_sync_configuration_output = {
   sync_configuration : sync_configuration;
       [@ocaml.doc
-        "The details about the sync configuration for which you want to retrieve information.\n"]
+        "The details about the sync configuration for which you want to retrieve information."]
 }
 [@@ocaml.doc ""]
 
@@ -742,16 +712,16 @@ type nonrec get_sync_configuration_input = {
   resource_name : resource_name;
       [@ocaml.doc
         "The name of the Amazon Web Services resource for the sync configuration for which you \
-         want to retrieve information.\n"]
+         want to retrieve information."]
   sync_type : sync_configuration_type;
       [@ocaml.doc
-        "The sync type for the sync configuration for which you want to retrieve information.\n"]
+        "The sync type for the sync configuration for which you want to retrieve information."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_sync_blocker_summary_output = {
   sync_blocker_summary : sync_blocker_summary;
-      [@ocaml.doc "The list of sync blockers for a specified resource.\n"]
+      [@ocaml.doc "The list of sync blockers for a specified resource."]
 }
 [@@ocaml.doc ""]
 
@@ -759,84 +729,84 @@ type nonrec get_sync_blocker_summary_input = {
   resource_name : resource_name;
       [@ocaml.doc
         "The name of the Amazon Web Services resource currently blocked from automatically being \
-         synced from a Git repository.\n"]
-  sync_type : sync_configuration_type; [@ocaml.doc "The sync type for the sync blocker summary.\n"]
+         synced from a Git repository."]
+  sync_type : sync_configuration_type; [@ocaml.doc "The sync type for the sync blocker summary."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_resource_sync_status_output = {
   latest_sync : resource_sync_attempt;
       [@ocaml.doc
-        "The latest sync for the sync status with the Git repository, whether successful or not.\n"]
+        "The latest sync for the sync status with the Git repository, whether successful or not."]
   latest_successful_sync : resource_sync_attempt option;
-      [@ocaml.doc "The latest successful sync for the sync status with the Git repository.\n"]
+      [@ocaml.doc "The latest successful sync for the sync status with the Git repository."]
   desired_state : revision option;
       [@ocaml.doc
         "The desired state of the Amazon Web Services resource for the sync status with the Git \
-         repository.\n"]
+         repository."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_resource_sync_status_input = {
   sync_type : sync_configuration_type;
-      [@ocaml.doc "The sync type for the sync status with the Git repository.\n"]
+      [@ocaml.doc "The sync type for the sync status with the Git repository."]
   resource_name : resource_name;
       [@ocaml.doc
-        "The name of the Amazon Web Services resource for the sync status with the Git repository.\n"]
+        "The name of the Amazon Web Services resource for the sync status with the Git repository."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_repository_sync_status_output = {
   latest_sync : repository_sync_attempt;
-      [@ocaml.doc "The status of the latest sync returned for a specified repository and branch.\n"]
+      [@ocaml.doc "The status of the latest sync returned for a specified repository and branch."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_repository_sync_status_input = {
-  sync_type : sync_configuration_type; [@ocaml.doc "The sync type of the requested sync status.\n"]
+  sync_type : sync_configuration_type; [@ocaml.doc "The sync type of the requested sync status."]
   repository_link_id : repository_link_id;
-      [@ocaml.doc "The repository link ID for the requested repository sync status.\n"]
+      [@ocaml.doc "The repository link ID for the requested repository sync status."]
   branch : branch_name;
-      [@ocaml.doc "The branch of the repository link for the requested repository sync status.\n"]
+      [@ocaml.doc "The branch of the repository link for the requested repository sync status."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_repository_link_output = {
   repository_link_info : repository_link_info;
-      [@ocaml.doc "The information returned for a specified repository link.\n"]
+      [@ocaml.doc "The information returned for a specified repository link."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_repository_link_input = {
-  repository_link_id : repository_link_id; [@ocaml.doc "The ID of the repository link to get.\n"]
+  repository_link_id : repository_link_id; [@ocaml.doc "The ID of the repository link to get."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_host_output = {
   vpc_configuration : vpc_configuration option;
-      [@ocaml.doc "The VPC configuration of the requested host.\n"]
+      [@ocaml.doc "The VPC configuration of the requested host."]
   provider_endpoint : url option;
-      [@ocaml.doc "The endpoint of the infrastructure represented by the requested host.\n"]
+      [@ocaml.doc "The endpoint of the infrastructure represented by the requested host."]
   provider_type : provider_type option;
-      [@ocaml.doc "The provider type of the requested host, such as GitHub Enterprise Server.\n"]
-  status : host_status option; [@ocaml.doc "The status of the requested host.\n"]
-  name : host_name option; [@ocaml.doc "The name of the requested host.\n"]
+      [@ocaml.doc "The provider type of the requested host, such as GitHub Enterprise Server."]
+  status : host_status option; [@ocaml.doc "The status of the requested host."]
+  name : host_name option; [@ocaml.doc "The name of the requested host."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_host_input = {
-  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the requested host.\n"]
+  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the requested host."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_connection_output = {
   connection : connection option;
-      [@ocaml.doc "The connection details, such as status, owner, and provider type.\n"]
+      [@ocaml.doc "The connection details, such as status, owner, and provider type."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_connection_input = {
-  connection_arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a connection.\n"]
+  connection_arn : connection_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of a connection."]
 }
 [@@ocaml.doc ""]
 
@@ -846,8 +816,8 @@ type nonrec delete_sync_configuration_input = {
   resource_name : resource_name;
       [@ocaml.doc
         "The name of the Amazon Web Services resource associated with the sync configuration to be \
-         deleted.\n"]
-  sync_type : sync_configuration_type; [@ocaml.doc "The type of sync configuration to be deleted.\n"]
+         deleted."]
+  sync_type : sync_configuration_type; [@ocaml.doc "The type of sync configuration to be deleted."]
 }
 [@@ocaml.doc ""]
 
@@ -855,14 +825,14 @@ type nonrec delete_repository_link_output = unit [@@ocaml.doc ""]
 
 type nonrec delete_repository_link_input = {
   repository_link_id : repository_link_id;
-      [@ocaml.doc "The ID of the repository link to be deleted.\n"]
+      [@ocaml.doc "The ID of the repository link to be deleted."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_host_output = unit [@@ocaml.doc ""]
 
 type nonrec delete_host_input = {
-  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be deleted.\n"]
+  host_arn : host_arn; [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be deleted."]
 }
 [@@ocaml.doc ""]
 
@@ -872,9 +842,7 @@ type nonrec delete_connection_input = {
   connection_arn : connection_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the connection to be deleted.\n\n\
-        \  The ARN is never reused if the connection is deleted.\n\
-        \  \n\
-        \   "]
+        \  The ARN is never reused if the connection is deleted."]
 }
 [@@ocaml.doc ""]
 
@@ -883,108 +851,107 @@ type nonrec create_sync_configuration_output = {
       [@ocaml.doc
         "The created sync configuration for the connection. A sync configuration allows Amazon Web \
          Services to sync content from a Git repository to update a specified Amazon Web Services \
-         resource. \n"]
+         resource."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_sync_configuration_input = {
   trigger_resource_update_on : trigger_resource_update_on option;
-      [@ocaml.doc "When to trigger Git sync to begin the stack update.\n"]
+      [@ocaml.doc "When to trigger Git sync to begin the stack update."]
   publish_deployment_status : publish_deployment_status option;
       [@ocaml.doc
-        "Whether to enable or disable publishing of deployment status to source providers.\n"]
-  sync_type : sync_configuration_type; [@ocaml.doc "The type of sync configuration.\n"]
+        "Whether to enable or disable publishing of deployment status to source providers."]
+  sync_type : sync_configuration_type; [@ocaml.doc "The type of sync configuration."]
   role_arn : iam_role_arn;
       [@ocaml.doc
         "The ARN of the IAM role that grants permission for Amazon Web Services to use Git sync to \
-         update a given Amazon Web Services resource on your behalf.\n"]
+         update a given Amazon Web Services resource on your behalf."]
   resource_name : resource_name;
       [@ocaml.doc
         "The name of the Amazon Web Services resource (for example, a CloudFormation stack in the \
-         case of CFN_STACK_SYNC) that will be synchronized from the linked repository.\n"]
+         case of CFN_STACK_SYNC) that will be synchronized from the linked repository."]
   repository_link_id : repository_link_id;
       [@ocaml.doc
         "The ID of the repository link created for the connection. A repository link allows Git \
-         sync to monitor and sync changes to files in a specified Git repository.\n"]
+         sync to monitor and sync changes to files in a specified Git repository."]
   config_file : deployment_file_path;
       [@ocaml.doc
         "The file name of the configuration file that manages syncing between the connection and \
-         the repository. This configuration file is stored in the repository.\n"]
+         the repository. This configuration file is stored in the repository."]
   branch : branch_name;
-      [@ocaml.doc "The branch in the repository from which changes will be synced.\n"]
+      [@ocaml.doc "The branch in the repository from which changes will be synced."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_repository_link_output = {
   repository_link_info : repository_link_info;
-      [@ocaml.doc "The returned information about the created repository link.\n"]
+      [@ocaml.doc "The returned information about the created repository link."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_repository_link_input = {
   tags : tag_list option;
-      [@ocaml.doc "The tags for the repository to be associated with the repository link.\n"]
+      [@ocaml.doc "The tags for the repository to be associated with the repository link."]
   encryption_key_arn : kms_key_arn option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) encryption key for the repository to be associated with \
-         the repository link.\n"]
+         the repository link."]
   repository_name : repository_name;
-      [@ocaml.doc "The name of the repository to be associated with the repository link.\n"]
+      [@ocaml.doc "The name of the repository to be associated with the repository link."]
   owner_id : owner_id;
       [@ocaml.doc
         "The owner ID for the repository associated with a specific sync configuration, such as \
-         the owner ID in GitHub.\n"]
+         the owner ID in GitHub."]
   connection_arn : connection_arn;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the connection to be associated with the repository link.\n"]
+        "The Amazon Resource Name (ARN) of the connection to be associated with the repository \
+         link."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_host_output = {
-  tags : tag_list option; [@ocaml.doc "Tags for the created host.\n"]
+  tags : tag_list option; [@ocaml.doc "Tags for the created host."]
   host_arn : host_arn option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be created.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) of the host to be created."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_host_input = {
-  tags : tag_list option; [@ocaml.doc "Tags for the host to be created.\n"]
+  tags : tag_list option; [@ocaml.doc "Tags for the host to be created."]
   vpc_configuration : vpc_configuration option;
       [@ocaml.doc
         "The VPC configuration to be provisioned for the host. A VPC must be configured and the \
-         infrastructure to be represented by the host must already be connected to the VPC.\n"]
+         infrastructure to be represented by the host must already be connected to the VPC."]
   provider_endpoint : url;
       [@ocaml.doc
-        "The endpoint of the infrastructure to be represented by the host after it is created.\n"]
+        "The endpoint of the infrastructure to be represented by the host after it is created."]
   provider_type : provider_type;
       [@ocaml.doc
         "The name of the installed provider to be associated with your connection. The host \
          resource represents the infrastructure where your provider type is installed. The valid \
-         provider type is GitHub Enterprise Server.\n"]
-  name : host_name; [@ocaml.doc "The name of the host to be created.\n"]
+         provider type is GitHub Enterprise Server."]
+  name : host_name; [@ocaml.doc "The name of the host to be created."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_connection_output = {
-  tags : tag_list option; [@ocaml.doc "Specifies the tags applied to the resource.\n"]
+  tags : tag_list option; [@ocaml.doc "Specifies the tags applied to the resource."]
   connection_arn : connection_arn;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the connection to be created. The ARN is used as the \
          connection reference when the connection is shared between Amazon Web Services services.\n\n\
-        \  The ARN is never reused if the connection is deleted.\n\
-        \  \n\
-        \   "]
+        \  The ARN is never reused if the connection is deleted."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_connection_input = {
   host_arn : host_arn option;
       [@ocaml.doc
-        "The Amazon Resource Name (ARN) of the host associated with the connection to be created.\n"]
-  tags : tag_list option; [@ocaml.doc "The key-value pair to use when tagging the resource.\n"]
-  connection_name : connection_name; [@ocaml.doc "The name of the connection to be created.\n"]
+        "The Amazon Resource Name (ARN) of the host associated with the connection to be created."]
+  tags : tag_list option; [@ocaml.doc "The key-value pair to use when tagging the resource."]
+  connection_name : connection_name; [@ocaml.doc "The name of the connection to be created."]
   provider_type : provider_type option;
       [@ocaml.doc
-        "The name of the external provider where your third-party code repository is configured.\n"]
+        "The name of the external provider where your third-party code repository is configured."]
 }
 [@@ocaml.doc ""]

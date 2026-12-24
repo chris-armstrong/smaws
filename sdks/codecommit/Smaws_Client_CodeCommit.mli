@@ -1,4 +1,146 @@
-(** CodeCommit client library built on EIO. *)
+[@@@ocaml.text
+"This is the {i CodeCommit API Reference}. This reference provides descriptions of the operations \
+ and data types for CodeCommit API along with usage examples.\n\n\
+\ You can use the CodeCommit API to work with the following objects:\n\n\
+\ Repositories, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-BatchGetRepositories}, which returns information about one or more repositories \
+ associated with your Amazon Web Services account.} {- {!module-CreateRepository}, which creates \
+ an CodeCommit repository.} {- {!module-DeleteRepository}, which deletes an CodeCommit \
+ repository.} {- {!module-GetRepository}, which returns information about a specified repository.} \
+ {- {!module-ListRepositories}, which lists all CodeCommit repositories associated with your \
+ Amazon Web Services account.} {- {!module-UpdateRepositoryDescription}, which sets or updates the \
+ description of the repository.} {- {!module-UpdateRepositoryEncryptionKey}, which updates the Key \
+ Management Service encryption key used to encrypt and decrypt a repository.} {- \
+ {!module-UpdateRepositoryName}, which changes the name of the repository. If you change the name \
+ of a repository, no other users of that repository can access it until you send them the new \
+ HTTPS or SSH URL to use.}}\n\
+\ Branches, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-CreateBranch}, which creates a branch in a specified repository.} {- \
+ {!module-DeleteBranch}, which deletes the specified branch in a repository unless it is the \
+ default branch.} {- {!module-GetBranch}, which returns information about a specified branch.} {- \
+ {!module-ListBranches}, which lists all branches for a specified repository.} {- \
+ {!module-UpdateDefaultBranch}, which changes the default branch for a repository.}}\n\
+\ Files, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-DeleteFile}, which deletes the content of a specified file from a specified \
+ branch.} {- {!module-GetBlob}, which returns the base-64 encoded content of an individual Git \
+ blob object in a repository.} {- {!module-GetFile}, which returns the base-64 encoded content of \
+ a specified file.} {- {!module-GetFolder}, which returns the contents of a specified folder or \
+ directory.} {- {!module-ListFileCommitHistory}, which retrieves a list of commits and changes to \
+ a specified file.} {- {!module-PutFile}, which adds or modifies a single file in a specified \
+ repository and branch.}}\n\
+\ Commits, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-BatchGetCommits}, which returns information about one or more commits in a \
+ repository.} {- {!module-CreateCommit}, which creates a commit for changes to a repository.} {- \
+ {!module-GetCommit}, which returns information about a commit, including commit messages and \
+ author and committer information.} {- {!module-GetDifferences}, which returns information about \
+ the differences in a valid commit specifier (such as a branch, tag, HEAD, commit ID, or other \
+ fully qualified reference).}}\n\
+\ Merges, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-BatchDescribeMergeConflicts}, which returns information about conflicts in a \
+ merge between commits in a repository.} {- {!module-CreateUnreferencedMergeCommit}, which creates \
+ an unreferenced commit between two branches or commits for the purpose of comparing them and \
+ identifying any potential conflicts.} {- {!module-DescribeMergeConflicts}, which returns \
+ information about merge conflicts between the base, source, and destination versions of a file in \
+ a potential merge.} {- {!module-GetMergeCommit}, which returns information about the merge \
+ between a source and destination commit.} {- {!module-GetMergeConflicts}, which returns \
+ information about merge conflicts between the source and destination branch in a pull request.} \
+ {- {!module-GetMergeOptions}, which returns information about the available merge options between \
+ two branches or commit specifiers.} {- {!module-MergeBranchesByFastForward}, which merges two \
+ branches using the fast-forward merge option.} {- {!module-MergeBranchesBySquash}, which merges \
+ two branches using the squash merge option.} {- {!module-MergeBranchesByThreeWay}, which merges \
+ two branches using the three-way merge option.}}\n\
+\ Pull requests, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-CreatePullRequest}, which creates a pull request in a specified repository.} {- \
+ {!module-CreatePullRequestApprovalRule}, which creates an approval rule for a specified pull \
+ request.} {- {!module-DeletePullRequestApprovalRule}, which deletes an approval rule for a \
+ specified pull request.} {- {!module-DescribePullRequestEvents}, which returns information about \
+ one or more pull request events.} {- {!module-EvaluatePullRequestApprovalRules}, which evaluates \
+ whether a pull request has met all the conditions specified in its associated approval rules.} {- \
+ {!module-GetCommentsForPullRequest}, which returns information about comments on a specified pull \
+ request.} {- {!module-GetPullRequest}, which returns information about a specified pull request.} \
+ {- {!module-GetPullRequestApprovalStates}, which returns information about the approval states \
+ for a specified pull request.} {- {!module-GetPullRequestOverrideState}, which returns \
+ information about whether approval rules have been set aside (overriden) for a pull request, and \
+ if so, the Amazon Resource Name (ARN) of the user or identity that overrode the rules and their \
+ requirements for the pull request.} {- {!module-ListPullRequests}, which lists all pull requests \
+ for a repository.} {- {!module-MergePullRequestByFastForward}, which merges the source \
+ destination branch of a pull request into the specified destination branch for that pull request \
+ using the fast-forward merge option.} {- {!module-MergePullRequestBySquash}, which merges the \
+ source destination branch of a pull request into the specified destination branch for that pull \
+ request using the squash merge option.} {- {!module-MergePullRequestByThreeWay}, which merges the \
+ source destination branch of a pull request into the specified destination branch for that pull \
+ request using the three-way merge option.} {- {!module-OverridePullRequestApprovalRules}, which \
+ sets aside all approval rule requirements for a pull request.} {- \
+ {!module-PostCommentForPullRequest}, which posts a comment to a pull request at the specified \
+ line, file, or request.} {- {!module-UpdatePullRequestApprovalRuleContent}, which updates the \
+ structure of an approval rule for a pull request.} {- {!module-UpdatePullRequestApprovalState}, \
+ which updates the state of an approval on a pull request.} {- \
+ {!module-UpdatePullRequestDescription}, which updates the description of a pull request.} {- \
+ {!module-UpdatePullRequestStatus}, which updates the status of a pull request.} {- \
+ {!module-UpdatePullRequestTitle}, which updates the title of a pull request.}}\n\
+\ Approval rule templates, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-AssociateApprovalRuleTemplateWithRepository}, which associates a template with a \
+ specified repository. After the template is associated with a repository, CodeCommit creates \
+ approval rules that match the template conditions on every pull request created in the specified \
+ repository.} {- {!module-BatchAssociateApprovalRuleTemplateWithRepositories}, which associates a \
+ template with one or more specified repositories. After the template is associated with a \
+ repository, CodeCommit creates approval rules that match the template conditions on every pull \
+ request created in the specified repositories.} {- \
+ {!module-BatchDisassociateApprovalRuleTemplateFromRepositories}, which removes the association \
+ between a template and specified repositories so that approval rules based on the template are \
+ not automatically created when pull requests are created in those repositories.} {- \
+ {!module-CreateApprovalRuleTemplate}, which creates a template for approval rules that can then \
+ be associated with one or more repositories in your Amazon Web Services account.} {- \
+ {!module-DeleteApprovalRuleTemplate}, which deletes the specified template. It does not remove \
+ approval rules on pull requests already created with the template.} {- \
+ {!module-DisassociateApprovalRuleTemplateFromRepository}, which removes the association between a \
+ template and a repository so that approval rules based on the template are not automatically \
+ created when pull requests are created in the specified repository.} {- \
+ {!module-GetApprovalRuleTemplate}, which returns information about an approval rule template.} {- \
+ {!module-ListApprovalRuleTemplates}, which lists all approval rule templates in the Amazon Web \
+ Services Region in your Amazon Web Services account.} {- \
+ {!module-ListAssociatedApprovalRuleTemplatesForRepository}, which lists all approval rule \
+ templates that are associated with a specified repository.} {- \
+ {!module-ListRepositoriesForApprovalRuleTemplate}, which lists all repositories associated with \
+ the specified approval rule template.} {- {!module-UpdateApprovalRuleTemplateDescription}, which \
+ updates the description of an approval rule template.} {- \
+ {!module-UpdateApprovalRuleTemplateName}, which updates the name of an approval rule template.} \
+ {- {!module-UpdateApprovalRuleTemplateContent}, which updates the content of an approval rule \
+ template.}}\n\
+\ Comments in a repository, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-DeleteCommentContent}, which deletes the content of a comment on a commit in a \
+ repository.} {- {!module-GetComment}, which returns information about a comment on a commit.} {- \
+ {!module-GetCommentReactions}, which returns information about emoji reactions to comments.} {- \
+ {!module-GetCommentsForComparedCommit}, which returns information about comments on the \
+ comparison between two commit specifiers in a repository.} {- \
+ {!module-PostCommentForComparedCommit}, which creates a comment on the comparison between two \
+ commit specifiers in a repository.} {- {!module-PostCommentReply}, which creates a reply to a \
+ comment.} {- {!module-PutCommentReaction}, which creates or updates an emoji reaction to a \
+ comment.} {- {!module-UpdateComment}, which updates the content of a comment on a commit in a \
+ repository.}}\n\
+\ Tags used to tag resources in CodeCommit (not Git tags), by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-ListTagsForResource}, which gets information about Amazon Web Servicestags for a \
+ specified Amazon Resource Name (ARN) in CodeCommit.} {- {!module-TagResource}, which adds or \
+ updates tags for a resource in CodeCommit.} {- {!module-UntagResource}, which removes tags for a \
+ resource in CodeCommit.}}\n\
+\ Triggers, by calling the following:\n\n\
+\ \n\
+ {ul {- {!module-GetRepositoryTriggers}, which returns information about triggers configured for a \
+ repository.} {- {!module-PutRepositoryTriggers}, which replaces all triggers for a repository and \
+ can be used to create or delete triggers.} {- {!module-TestRepositoryTriggers}, which tests the \
+ functionality of a repository trigger by sending data to the trigger target.}}\n\
+\ For information about how to use CodeCommit, see the {{: \
+ https://docs.aws.amazon.com/codecommit/latest/userguide/welcome.html }CodeCommit User Guide}.\n\n\
+ CodeCommit client library built on EIO."]
 
 open Types
 
@@ -1371,7 +1513,7 @@ end
    specified) matches the destination reference (branch) for the pull request, an approval rule \
    that matches the template conditions is automatically created for that pull request. If no \
    destination references are specified in the template, an approval rule that matches the \
-   template contents is created for all pull requests in that repository.\n"]
+   template contents is created for all pull requests in that repository."]
 
 module BatchAssociateApprovalRuleTemplateWithRepositories : sig
   val error_to_string :
@@ -1426,7 +1568,7 @@ module BatchAssociateApprovalRuleTemplateWithRepositories : sig
     result
 end
 [@@ocaml.doc
-  "Creates an association between an approval rule template and one or more specified repositories. \n"]
+  "Creates an association between an approval rule template and one or more specified repositories."]
 
 module BatchDescribeMergeConflicts : sig
   val error_to_string :
@@ -1517,7 +1659,7 @@ module BatchDescribeMergeConflicts : sig
 end
 [@@ocaml.doc
   "Returns information about one or more merge conflicts in the attempted merge of two commit \
-   specifiers using the squash or three-way merge strategy.\n"]
+   specifiers using the squash or three-way merge strategy."]
 
 module BatchDisassociateApprovalRuleTemplateFromRepositories : sig
   val error_to_string :
@@ -1573,7 +1715,7 @@ module BatchDisassociateApprovalRuleTemplateFromRepositories : sig
 end
 [@@ocaml.doc
   "Removes the association between an approval rule template and one or more specified \
-   repositories. \n"]
+   repositories."]
 
 module BatchGetCommits : sig
   val error_to_string :
@@ -1625,7 +1767,7 @@ module BatchGetCommits : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the contents of one or more commits in a repository.\n"]
+[@@ocaml.doc "Returns information about the contents of one or more commits in a repository."]
 
 module BatchGetRepositories : sig
   val error_to_string :
@@ -1676,9 +1818,7 @@ end
   \  The description field for a repository accepts all HTML characters and all valid Unicode \
    characters. Applications that do not HTML-encode the description and display it in a webpage \
    can expose users to potentially malicious code. Make sure that you HTML-encode the description \
-   field in any application that uses this API to display the repository description on a webpage.\n\
-  \  \n\
-  \   "]
+   field in any application that uses this API to display the repository description on a webpage."]
 
 module CreateApprovalRuleTemplate : sig
   val error_to_string :
@@ -1738,7 +1878,7 @@ end
    in your Amazon Web Services account. When you associate a template with a repository, \
    CodeCommit creates an approval rule that matches the conditions of the template for all pull \
    requests that meet the conditions of the template. For more information, see \
-   [AssociateApprovalRuleTemplateWithRepository].\n"]
+   {!module-AssociateApprovalRuleTemplateWithRepository}."]
 
 module CreateBranch : sig
   val error_to_string :
@@ -1805,9 +1945,7 @@ end
 [@@ocaml.doc
   "Creates a branch in a repository and points the branch to a commit.\n\n\
   \  Calling the create branch operation does not set a repository's default branch. To do this, \
-   call the update default branch operation.\n\
-  \  \n\
-  \   "]
+   call the update default branch operation."]
 
 module CreateCommit : sig
   val error_to_string :
@@ -1955,7 +2093,7 @@ module CreateCommit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a commit for a repository on the tip of a specified branch.\n"]
+[@@ocaml.doc "Creates a commit for a repository on the tip of a specified branch."]
 
 module CreatePullRequest : sig
   val error_to_string :
@@ -2054,7 +2192,7 @@ module CreatePullRequest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a pull request in the specified repository.\n"]
+[@@ocaml.doc "Creates a pull request in the specified repository."]
 
 module CreatePullRequestApprovalRule : sig
   val error_to_string :
@@ -2121,7 +2259,7 @@ module CreatePullRequestApprovalRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an approval rule for a pull request.\n"]
+[@@ocaml.doc "Creates an approval rule for a pull request."]
 
 module CreateRepository : sig
   val error_to_string :
@@ -2194,7 +2332,7 @@ module CreateRepository : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new, empty repository.\n"]
+[@@ocaml.doc "Creates a new, empty repository."]
 
 module CreateUnreferencedMergeCommit : sig
   val error_to_string :
@@ -2340,9 +2478,7 @@ end
    merge commit.\n\n\
   \  This unreferenced merge commit can only be accessed using the GetCommit API or through git \
    commands such as git fetch. To retrieve this commit, you must specify its commit ID or \
-   otherwise reference it.\n\
-  \  \n\
-  \   "]
+   otherwise reference it."]
 
 module DeleteApprovalRuleTemplate : sig
   val error_to_string :
@@ -2377,7 +2513,7 @@ module DeleteApprovalRuleTemplate : sig
 end
 [@@ocaml.doc
   "Deletes a specified approval rule template. Deleting a template does not remove approval rules \
-   on pull requests already created with the template.\n"]
+   on pull requests already created with the template."]
 
 module DeleteBranch : sig
   val error_to_string :
@@ -2433,7 +2569,7 @@ module DeleteBranch : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a branch from a repository, unless that branch is the default branch for the repository. \n"]
+  "Deletes a branch from a repository, unless that branch is the default branch for the repository."]
 
 module DeleteCommentContent : sig
   val error_to_string :
@@ -2467,8 +2603,7 @@ module DeleteCommentContent : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Deletes the content of a comment made on a change, file, or commit in a repository.\n"]
+[@@ocaml.doc "Deletes the content of a comment made on a change, file, or commit in a repository."]
 
 module DeleteFile : sig
   val error_to_string :
@@ -2559,7 +2694,7 @@ end
 [@@ocaml.doc
   "Deletes a specified file from a specified branch. A commit is created on the branch that \
    contains the revision. The file still exists in the commits earlier to the commit that contains \
-   the deletion.\n"]
+   the deletion."]
 
 module DeletePullRequestApprovalRule : sig
   val error_to_string :
@@ -2625,7 +2760,7 @@ end
    pull request only if the pull request is open, and if the approval rule was created \
    specifically for a pull request and not generated from an approval rule template associated \
    with the repository where the pull request was created. You cannot delete an approval rule from \
-   a merged or closed pull request.\n"]
+   a merged or closed pull request."]
 
 module DeleteRepository : sig
   val error_to_string :
@@ -2672,9 +2807,7 @@ end
   "Deletes a repository. If a specified repository was already deleted, a null repository ID is \
    returned.\n\n\
   \  Deleting a repository also deletes all associated objects and metadata. After a repository is \
-   deleted, all future push calls to the deleted repository fail.\n\
-  \  \n\
-  \   "]
+   deleted, all future push calls to the deleted repository fail."]
 
 module DescribeMergeConflicts : sig
   val error_to_string :
@@ -2772,7 +2905,7 @@ end
 [@@ocaml.doc
   "Returns information about one or more merge conflicts in the attempted merge of two commit \
    specifiers using the squash or three-way merge strategy. If the merge option for the attempted \
-   merge is specified as FAST_FORWARD_MERGE, an exception is thrown.\n"]
+   merge is specified as FAST_FORWARD_MERGE, an exception is thrown."]
 
 module DescribePullRequestEvents : sig
   val error_to_string :
@@ -2833,7 +2966,7 @@ module DescribePullRequestEvents : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about one or more pull request events.\n"]
+[@@ocaml.doc "Returns information about one or more pull request events."]
 
 module DisassociateApprovalRuleTemplateFromRepository : sig
   val error_to_string :
@@ -2894,7 +3027,7 @@ end
   "Removes the association between a template and a repository so that approval rules based on the \
    template are not automatically created when pull requests are created in the specified \
    repository. This does not delete any approval rules previously created for pull requests \
-   through the template association.\n"]
+   through the template association."]
 
 module EvaluatePullRequestApprovalRules : sig
   val error_to_string :
@@ -2951,7 +3084,7 @@ module EvaluatePullRequestApprovalRules : sig
 end
 [@@ocaml.doc
   "Evaluates whether a pull request has met all the conditions specified in its associated \
-   approval rules.\n"]
+   approval rules."]
 
 module GetApprovalRuleTemplate : sig
   val error_to_string :
@@ -2986,7 +3119,7 @@ module GetApprovalRuleTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a specified approval rule template.\n"]
+[@@ocaml.doc "Returns information about a specified approval rule template."]
 
 module GetBlob : sig
   val error_to_string :
@@ -3044,7 +3177,7 @@ module GetBlob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the base-64 encoded content of an individual blob in a repository.\n"]
+[@@ocaml.doc "Returns the base-64 encoded content of an individual blob in a repository."]
 
 module GetBranch : sig
   val error_to_string :
@@ -3100,7 +3233,7 @@ module GetBranch : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about a repository branch, including its name and the last commit ID.\n"]
+  "Returns information about a repository branch, including its name and the last commit ID."]
 
 module GetComment : sig
   val error_to_string :
@@ -3152,9 +3285,7 @@ end
 [@@ocaml.doc
   "Returns the content of a comment made on a change, file, or commit in a repository. \n\n\
   \  Reaction counts might include numbers from user identities who were deleted after the \
-   reaction was made. For a count of reactions from active identities, use GetCommentReactions.\n\
-  \  \n\
-  \   "]
+   reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommentReactions : sig
   val error_to_string :
@@ -3199,7 +3330,7 @@ module GetCommentReactions : sig
 end
 [@@ocaml.doc
   "Returns information about reactions to a specified comment ID. Reactions from users who have \
-   been deleted will not be included in the count.\n"]
+   been deleted will not be included in the count."]
 
 module GetCommentsForComparedCommit : sig
   val error_to_string :
@@ -3263,9 +3394,7 @@ end
 [@@ocaml.doc
   "Returns information about comments made on the comparison between two commits.\n\n\
   \  Reaction counts might include numbers from user identities who were deleted after the \
-   reaction was made. For a count of reactions from active identities, use GetCommentReactions.\n\
-  \  \n\
-  \   "]
+   reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommentsForPullRequest : sig
   val error_to_string :
@@ -3344,9 +3473,7 @@ end
 [@@ocaml.doc
   "Returns comments made on a pull request.\n\n\
   \  Reaction counts might include numbers from user identities who were deleted after the \
-   reaction was made. For a count of reactions from active identities, use GetCommentReactions.\n\
-  \  \n\
-  \   "]
+   reaction was made. For a count of reactions from active identities, use GetCommentReactions."]
 
 module GetCommit : sig
   val error_to_string :
@@ -3402,7 +3529,7 @@ module GetCommit : sig
     result
 end
 [@@ocaml.doc
-  "Returns information about a commit, including commit message and committer information.\n"]
+  "Returns information about a commit, including commit message and committer information."]
 
 module GetDifferences : sig
   val error_to_string :
@@ -3475,7 +3602,7 @@ end
 [@@ocaml.doc
   "Returns information about the differences in a valid commit specifier (such as a branch, tag, \
    HEAD, commit ID, or other fully qualified reference). Results can be limited to a specified \
-   path.\n"]
+   path."]
 
 module GetFile : sig
   val error_to_string :
@@ -3539,7 +3666,7 @@ module GetFile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the base-64 encoded contents of a specified file and its metadata.\n"]
+[@@ocaml.doc "Returns the base-64 encoded contents of a specified file and its metadata."]
 
 module GetFolder : sig
   val error_to_string :
@@ -3600,7 +3727,7 @@ module GetFolder : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the contents of a specified folder in a repository.\n"]
+[@@ocaml.doc "Returns the contents of a specified folder in a repository."]
 
 module GetMergeCommit : sig
   val error_to_string :
@@ -3663,7 +3790,7 @@ module GetMergeCommit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about a specified merge commit.\n"]
+[@@ocaml.doc "Returns information about a specified merge commit."]
 
 module GetMergeConflicts : sig
   val error_to_string :
@@ -3759,7 +3886,7 @@ module GetMergeConflicts : sig
 end
 [@@ocaml.doc
   "Returns information about merge conflicts between the before and after commit IDs for a pull \
-   request in a repository.\n"]
+   request in a repository."]
 
 module GetMergeOptions : sig
   val error_to_string :
@@ -3836,7 +3963,7 @@ end
 [@@ocaml.doc
   "Returns information about the merge options available for merging two specified branches. For \
    details about why a merge option is not available, use GetMergeConflicts or \
-   DescribeMergeConflicts.\n"]
+   DescribeMergeConflicts."]
 
 module GetPullRequest : sig
   val error_to_string :
@@ -3882,7 +4009,7 @@ module GetPullRequest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a pull request in a specified repository.\n"]
+[@@ocaml.doc "Gets information about a pull request in a specified repository."]
 
 module GetPullRequestApprovalStates : sig
   val error_to_string :
@@ -3936,7 +4063,7 @@ module GetPullRequestApprovalStates : sig
 end
 [@@ocaml.doc
   "Gets information about the approval states for a specified pull request. Approval states only \
-   apply to pull requests that have one or more approval rules applied to them.\n"]
+   apply to pull requests that have one or more approval rules applied to them."]
 
 module GetPullRequestOverrideState : sig
   val error_to_string :
@@ -3991,7 +4118,7 @@ end
 [@@ocaml.doc
   "Returns information about whether approval rules have been set aside (overridden) for a pull \
    request, and if so, the Amazon Resource Name (ARN) of the user or identity that overrode the \
-   rules and their requirements for the pull request.\n"]
+   rules and their requirements for the pull request."]
 
 module GetRepository : sig
   val error_to_string :
@@ -4042,9 +4169,7 @@ end
   \  The description field for a repository accepts all HTML characters and all valid Unicode \
    characters. Applications that do not HTML-encode the description and display it in a webpage \
    can expose users to potentially malicious code. Make sure that you HTML-encode the description \
-   field in any application that uses this API to display the repository description on a webpage.\n\
-  \  \n\
-  \   "]
+   field in any application that uses this API to display the repository description on a webpage."]
 
 module GetRepositoryTriggers : sig
   val error_to_string :
@@ -4090,7 +4215,7 @@ module GetRepositoryTriggers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about triggers configured for a repository.\n"]
+[@@ocaml.doc "Gets information about triggers configured for a repository."]
 
 module ListApprovalRuleTemplates : sig
   val error_to_string :
@@ -4121,7 +4246,7 @@ end
 [@@ocaml.doc
   "Lists all approval rule templates in the specified Amazon Web Services Region in your Amazon \
    Web Services account. If an Amazon Web Services Region is not specified, the Amazon Web \
-   Services Region where you are signed in is used.\n"]
+   Services Region where you are signed in is used."]
 
 module ListAssociatedApprovalRuleTemplatesForRepository : sig
   val error_to_string :
@@ -4173,7 +4298,7 @@ module ListAssociatedApprovalRuleTemplatesForRepository : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all approval rule templates that are associated with a specified repository.\n"]
+[@@ocaml.doc "Lists all approval rule templates that are associated with a specified repository."]
 
 module ListBranches : sig
   val error_to_string :
@@ -4222,7 +4347,7 @@ module ListBranches : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more branches in a repository.\n"]
+[@@ocaml.doc "Gets information about one or more branches in a repository."]
 
 module ListFileCommitHistory : sig
   val error_to_string :
@@ -4286,7 +4411,7 @@ module ListFileCommitHistory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of commits and changes to a specified file.\n"]
+[@@ocaml.doc "Retrieves a list of commits and changes to a specified file."]
 
 module ListPullRequests : sig
   val error_to_string :
@@ -4349,7 +4474,7 @@ module ListPullRequests : sig
 end
 [@@ocaml.doc
   "Returns a list of pull requests for a specified repository. The return list can be refined by \
-   pull request status or pull request author ARN.\n"]
+   pull request status or pull request author ARN."]
 
 module ListRepositories : sig
   val error_to_string :
@@ -4380,7 +4505,7 @@ module ListRepositories : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more repositories.\n"]
+[@@ocaml.doc "Gets information about one or more repositories."]
 
 module ListRepositoriesForApprovalRuleTemplate : sig
   val error_to_string :
@@ -4434,7 +4559,7 @@ module ListRepositoriesForApprovalRuleTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all repositories associated with the specified approval rule template.\n"]
+[@@ocaml.doc "Lists all repositories associated with the specified approval rule template."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -4470,9 +4595,9 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Gets information about Amazon Web Servicestags for a specified Amazon Resource Name (ARN) in \
-   CodeCommit. For a list of valid resources in CodeCommit, see \
-   {{:https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats}CodeCommit \
-   Resources and Operations} in the{i  CodeCommit User Guide}.\n"]
+   CodeCommit. For a list of valid resources in CodeCommit, see {{: \
+   https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats \
+   }CodeCommit Resources and Operations} in the{i  CodeCommit User Guide}."]
 
 module MergeBranchesByFastForward : sig
   val error_to_string :
@@ -4551,7 +4676,7 @@ module MergeBranchesByFastForward : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Merges two branches using the fast-forward merge strategy.\n"]
+[@@ocaml.doc "Merges two branches using the fast-forward merge strategy."]
 
 module MergeBranchesBySquash : sig
   val error_to_string :
@@ -4699,7 +4824,7 @@ module MergeBranchesBySquash : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Merges two branches using the squash merge strategy.\n"]
+[@@ocaml.doc "Merges two branches using the squash merge strategy."]
 
 module MergeBranchesByThreeWay : sig
   val error_to_string :
@@ -4847,7 +4972,7 @@ module MergeBranchesByThreeWay : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Merges two specified branches using the three-way merge strategy.\n"]
+[@@ocaml.doc "Merges two specified branches using the three-way merge strategy."]
 
 module MergePullRequestByFastForward : sig
   val error_to_string :
@@ -4938,7 +5063,7 @@ end
 [@@ocaml.doc
   "Attempts to merge the source commit of a pull request into the specified destination branch for \
    that pull request at the specified commit using the fast-forward merge strategy. If the merge \
-   is successful, it closes the pull request.\n"]
+   is successful, it closes the pull request."]
 
 module MergePullRequestBySquash : sig
   val error_to_string :
@@ -5092,7 +5217,7 @@ end
 [@@ocaml.doc
   "Attempts to merge the source commit of a pull request into the specified destination branch for \
    that pull request at the specified commit using the squash merge strategy. If the merge is \
-   successful, it closes the pull request.\n"]
+   successful, it closes the pull request."]
 
 module MergePullRequestByThreeWay : sig
   val error_to_string :
@@ -5246,7 +5371,7 @@ end
 [@@ocaml.doc
   "Attempts to merge the source commit of a pull request into the specified destination branch for \
    that pull request at the specified commit using the three-way merge strategy. If the merge is \
-   successful, it closes the pull request.\n"]
+   successful, it closes the pull request."]
 
 module OverridePullRequestApprovalRules : sig
   val error_to_string :
@@ -5313,8 +5438,7 @@ module OverridePullRequestApprovalRules : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Sets aside (overrides) all approval rule requirements for a specified pull request.\n"]
+[@@ocaml.doc "Sets aside (overrides) all approval rule requirements for a specified pull request."]
 
 module PostCommentForComparedCommit : sig
   val error_to_string :
@@ -5408,7 +5532,7 @@ module PostCommentForComparedCommit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Posts a comment on the comparison between two commits.\n"]
+[@@ocaml.doc "Posts a comment on the comparison between two commits."]
 
 module PostCommentForPullRequest : sig
   val error_to_string :
@@ -5517,7 +5641,7 @@ module PostCommentForPullRequest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Posts a comment on a pull request.\n"]
+[@@ocaml.doc "Posts a comment on a pull request."]
 
 module PostCommentReply : sig
   val error_to_string :
@@ -5565,7 +5689,7 @@ module PostCommentReply : sig
 end
 [@@ocaml.doc
   "Posts a comment in reply to an existing comment on a comparison between commits or a pull \
-   request.\n"]
+   request."]
 
 module PutCommentReaction : sig
   val error_to_string :
@@ -5611,7 +5735,7 @@ end
 [@@ocaml.doc
   "Adds or updates a reaction to a specified comment for the user whose identity is used to make \
    the request. You can only add or update a reaction for yourself. You cannot add, modify, or \
-   delete a reaction for another user.\n"]
+   delete a reaction for another user."]
 
 module PutFile : sig
   val error_to_string :
@@ -5734,7 +5858,7 @@ module PutFile : sig
 end
 [@@ocaml.doc
   "Adds or updates a file in a branch in an CodeCommit repository, and generates a commit for the \
-   addition in the specified branch.\n"]
+   addition in the specified branch."]
 
 module PutRepositoryTriggers : sig
   val error_to_string :
@@ -5840,7 +5964,7 @@ module PutRepositoryTriggers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Replaces all triggers for a repository. Used to create or delete triggers.\n"]
+[@@ocaml.doc "Replaces all triggers for a repository. Used to create or delete triggers."]
 
 module TagResource : sig
   val error_to_string :
@@ -5891,9 +6015,9 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds or updates tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, \
-   see \
-   {{:https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats}CodeCommit \
-   Resources and Operations} in the {i CodeCommit User Guide}.\n"]
+   see {{: \
+   https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats \
+   }CodeCommit Resources and Operations} in the {i CodeCommit User Guide}."]
 
 module TestRepositoryTriggers : sig
   val error_to_string :
@@ -6002,7 +6126,7 @@ end
 [@@ocaml.doc
   "Tests the functionality of repository triggers by sending information to the trigger target. If \
    real data is available in the repository, the test sends data from the last commit. If no data \
-   is available, sample data is generated.\n"]
+   is available, sample data is generated."]
 
 module UntagResource : sig
   val error_to_string :
@@ -6052,9 +6176,9 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  "Removes tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see \
-   {{:https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats}CodeCommit \
-   Resources and Operations} in the {i CodeCommit User Guide}.\n"]
+  "Removes tags for a resource in CodeCommit. For a list of valid resources in CodeCommit, see {{: \
+   https://docs.aws.amazon.com/codecommit/latest/userguide/auth-and-access-control-iam-access-control-identity-based.html#arn-formats \
+   }CodeCommit Resources and Operations} in the {i CodeCommit User Guide}."]
 
 module UpdateApprovalRuleTemplateContent : sig
   val error_to_string :
@@ -6104,7 +6228,7 @@ module UpdateApprovalRuleTemplateContent : sig
 end
 [@@ocaml.doc
   "Updates the content of an approval rule template. You can change the number of required \
-   approvals, the membership of the approval rule, and whether an approval pool is defined.\n"]
+   approvals, the membership of the approval rule, and whether an approval pool is defined."]
 
 module UpdateApprovalRuleTemplateDescription : sig
   val error_to_string :
@@ -6145,7 +6269,7 @@ module UpdateApprovalRuleTemplateDescription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the description for a specified approval rule template.\n"]
+[@@ocaml.doc "Updates the description for a specified approval rule template."]
 
 module UpdateApprovalRuleTemplateName : sig
   val error_to_string :
@@ -6186,7 +6310,7 @@ module UpdateApprovalRuleTemplateName : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the name of a specified approval rule template.\n"]
+[@@ocaml.doc "Updates the name of a specified approval rule template."]
 
 module UpdateComment : sig
   val error_to_string :
@@ -6229,7 +6353,7 @@ module UpdateComment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Replaces the contents of a comment.\n"]
+[@@ocaml.doc "Replaces the contents of a comment."]
 
 module UpdateDefaultBranch : sig
   val error_to_string :
@@ -6287,9 +6411,7 @@ end
 [@@ocaml.doc
   "Sets or changes the default branch name for the specified repository.\n\n\
   \  If you use this operation to change the default branch name to the current default branch \
-   name, a success message is returned even though the default branch did not change.\n\
-  \  \n\
-  \   "]
+   name, a success message is returned even though the default branch did not change."]
 
 module UpdatePullRequestApprovalRuleContent : sig
   val error_to_string :
@@ -6364,7 +6486,7 @@ module UpdatePullRequestApprovalRuleContent : sig
 end
 [@@ocaml.doc
   "Updates the structure of an approval rule created specifically for a pull request. For example, \
-   you can change the number of required approvers and the approval pool for approvers. \n"]
+   you can change the number of required approvers and the approval pool for approvers."]
 
 module UpdatePullRequestApprovalState : sig
   val error_to_string :
@@ -6439,7 +6561,7 @@ module UpdatePullRequestApprovalState : sig
 end
 [@@ocaml.doc
   "Updates the state of a user's approval on a pull request. The user is derived from the \
-   signed-in account when the request is made.\n"]
+   signed-in account when the request is made."]
 
 module UpdatePullRequestDescription : sig
   val error_to_string :
@@ -6476,7 +6598,7 @@ module UpdatePullRequestDescription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Replaces the contents of the description of a pull request.\n"]
+[@@ocaml.doc "Replaces the contents of the description of a pull request."]
 
 module UpdatePullRequestStatus : sig
   val error_to_string :
@@ -6531,7 +6653,7 @@ module UpdatePullRequestStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the status of a pull request. \n"]
+[@@ocaml.doc "Updates the status of a pull request."]
 
 module UpdatePullRequestTitle : sig
   val error_to_string :
@@ -6571,7 +6693,7 @@ module UpdatePullRequestTitle : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Replaces the title of a pull request.\n"]
+[@@ocaml.doc "Replaces the title of a pull request."]
 
 module UpdateRepositoryDescription : sig
   val error_to_string :
@@ -6625,9 +6747,7 @@ end
   \  The description field for a repository accepts all HTML characters and all valid Unicode \
    characters. Applications that do not HTML-encode the description and display it in a webpage \
    can expose users to potentially malicious code. Make sure that you HTML-encode the description \
-   field in any application that uses this API to display the repository description on a webpage.\n\
-  \  \n\
-  \   "]
+   field in any application that uses this API to display the repository description on a webpage."]
 
 module UpdateRepositoryEncryptionKey : sig
   val error_to_string :
@@ -6684,9 +6804,9 @@ module UpdateRepositoryEncryptionKey : sig
 end
 [@@ocaml.doc
   "Updates the Key Management Service encryption key used to encrypt and decrypt a CodeCommit \
-   repository.\n"]
+   repository."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateRepositoryName : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -6723,9 +6843,9 @@ end
   "Renames a repository. The repository name must be unique across the calling Amazon Web Services \
    account. Repository names are limited to 100 alphanumeric, dash, and underscore characters, and \
    cannot include certain characters. The suffix .git is prohibited. For more information about \
-   the limits on repository names, see \
-   {{:https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html}Quotas} in the \
-   CodeCommit User Guide.\n"]
+   the limits on repository names, see {{: \
+   https://docs.aws.amazon.com/codecommit/latest/userguide/limits.html }Quotas} in the CodeCommit \
+   User Guide."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -35,7 +35,7 @@ module AcceptPage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Used to acknowledge an engagement to a contact channel during an incident.\n"]
+[@@ocaml.doc "Used to acknowledge an engagement to a contact channel during an incident."]
 
 module ActivateContactChannel : sig
   val error_to_string :
@@ -74,7 +74,7 @@ module ActivateContactChannel : sig
 end
 [@@ocaml.doc
   "Activates a contact's contact channel. Incident Manager can't engage a contact until the \
-   contact channel has been activated.\n"]
+   contact channel has been activated."]
 
 module CreateContact : sig
   val error_to_string :
@@ -119,7 +119,7 @@ module CreateContact : sig
 end
 [@@ocaml.doc
   "Contacts are either the contacts that Incident Manager engages during an incident or the \
-   escalation plans that Incident Manager uses to engage contacts in phases during an incident.\n"]
+   escalation plans that Incident Manager uses to engage contacts in phases during an incident."]
 
 module CreateContactChannel : sig
   val error_to_string :
@@ -159,7 +159,7 @@ module CreateContactChannel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "A contact channel is the method that Incident Manager uses to engage your contact.\n"]
+[@@ocaml.doc "A contact channel is the method that Incident Manager uses to engage your contact."]
 
 module CreateRotation : sig
   val error_to_string :
@@ -199,7 +199,7 @@ module CreateRotation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a rotation in an on-call schedule.\n"]
+[@@ocaml.doc "Creates a rotation in an on-call schedule."]
 
 module CreateRotationOverride : sig
   val error_to_string :
@@ -239,7 +239,7 @@ module CreateRotationOverride : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an override for a rotation in an on-call schedule.\n"]
+[@@ocaml.doc "Creates an override for a rotation in an on-call schedule."]
 
 module DeactivateContactChannel : sig
   val error_to_string :
@@ -278,7 +278,7 @@ module DeactivateContactChannel : sig
 end
 [@@ocaml.doc
   "To no longer receive Incident Manager engagements to a contact channel, you can deactivate the \
-   channel.\n"]
+   channel."]
 
 module DeleteContact : sig
   val error_to_string :
@@ -322,8 +322,8 @@ end
   "To remove a contact from Incident Manager, you can delete the contact. However, deleting a \
    contact does not remove it from escalation plans and related response plans. Deleting an \
    escalation plan also does not remove it from all related response plans. To modify an \
-   escalation plan, we recommend using the [UpdateContact] action to specify a different existing \
-   contact.\n"]
+   escalation plan, we recommend using the {!module-UpdateContact} action to specify a different \
+   existing contact."]
 
 module DeleteContactChannel : sig
   val error_to_string :
@@ -364,7 +364,7 @@ end
   "To stop receiving engagements on a contact channel, you can delete the channel from a contact. \
    Deleting the contact channel does not remove it from the contact's engagement plan, but the \
    stage that includes the channel will be ignored. If you delete the only contact channel for a \
-   contact, you'll no longer be able to engage that contact during an incident.\n"]
+   contact, you'll no longer be able to engage that contact during an incident."]
 
 module DeleteRotation : sig
   val error_to_string :
@@ -406,7 +406,7 @@ module DeleteRotation : sig
 end
 [@@ocaml.doc
   "Deletes a rotation from the system. If a rotation belongs to more than one on-call schedule, \
-   this operation deletes it from all of them.\n"]
+   this operation deletes it from all of them."]
 
 module DeleteRotationOverride : sig
   val error_to_string :
@@ -443,7 +443,7 @@ module DeleteRotationOverride : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an existing override for an on-call rotation.\n"]
+[@@ocaml.doc "Deletes an existing override for an on-call rotation."]
 
 module DescribeEngagement : sig
   val error_to_string :
@@ -485,7 +485,7 @@ module DescribeEngagement : sig
 end
 [@@ocaml.doc
   "Incident Manager uses engagements to engage contacts and escalation plans during an incident. \
-   Use this command to describe the engagement that occurred during an incident.\n"]
+   Use this command to describe the engagement that occurred during an incident."]
 
 module DescribePage : sig
   val error_to_string :
@@ -525,7 +525,7 @@ module DescribePage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists details of the engagement to a contact channel.\n"]
+[@@ocaml.doc "Lists details of the engagement to a contact channel."]
 
 module GetContact : sig
   val error_to_string :
@@ -565,7 +565,7 @@ module GetContact : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about the specified contact or escalation plan.\n"]
+[@@ocaml.doc "Retrieves information about the specified contact or escalation plan."]
 
 module GetContactChannel : sig
   val error_to_string :
@@ -605,7 +605,7 @@ module GetContactChannel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List details about a specific contact channel.\n"]
+[@@ocaml.doc "List details about a specific contact channel."]
 
 module GetContactPolicy : sig
   val error_to_string :
@@ -643,7 +643,7 @@ module GetContactPolicy : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the resource policies attached to the specified contact or escalation plan.\n"]
+  "Retrieves the resource policies attached to the specified contact or escalation plan."]
 
 module GetRotation : sig
   val error_to_string :
@@ -680,7 +680,7 @@ module GetRotation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about an on-call rotation.\n"]
+[@@ocaml.doc "Retrieves information about an on-call rotation."]
 
 module GetRotationOverride : sig
   val error_to_string :
@@ -717,7 +717,7 @@ module GetRotationOverride : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about an override to an on-call rotation.\n"]
+[@@ocaml.doc "Retrieves information about an override to an on-call rotation."]
 
 module ListContactChannels : sig
   val error_to_string :
@@ -757,7 +757,7 @@ module ListContactChannels : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all contact channels for the specified contact.\n"]
+[@@ocaml.doc "Lists all contact channels for the specified contact."]
 
 module ListContacts : sig
   val error_to_string :
@@ -791,7 +791,7 @@ module ListContacts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all contacts and escalation plans in Incident Manager.\n"]
+[@@ocaml.doc "Lists all contacts and escalation plans in Incident Manager."]
 
 module ListEngagements : sig
   val error_to_string :
@@ -825,7 +825,7 @@ module ListEngagements : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all engagements that have happened in an incident.\n"]
+[@@ocaml.doc "Lists all engagements that have happened in an incident."]
 
 module ListPageReceipts : sig
   val error_to_string :
@@ -862,7 +862,7 @@ module ListPageReceipts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all of the engagements to contact channels that have been acknowledged.\n"]
+[@@ocaml.doc "Lists all of the engagements to contact channels that have been acknowledged."]
 
 module ListPageResolutions : sig
   val error_to_string :
@@ -903,7 +903,7 @@ end
   "Returns the resolution path of an engagement. For example, the escalation plan engaged in an \
    incident might target an on-call schedule that includes several contacts in a rotation, but \
    just one contact on-call when the incident starts. The resolution path indicates the hierarchy \
-   of {i escalation plan > on-call schedule > contact}.\n"]
+   of {i escalation plan > on-call schedule > contact}."]
 
 module ListPagesByContact : sig
   val error_to_string :
@@ -940,7 +940,7 @@ module ListPagesByContact : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the engagements to a contact's contact channels.\n"]
+[@@ocaml.doc "Lists the engagements to a contact's contact channels."]
 
 module ListPagesByEngagement : sig
   val error_to_string :
@@ -977,7 +977,7 @@ module ListPagesByEngagement : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the engagements to contact channels that occurred by engaging a contact.\n"]
+[@@ocaml.doc "Lists the engagements to contact channels that occurred by engaging a contact."]
 
 module ListPreviewRotationShifts : sig
   val error_to_string :
@@ -1014,9 +1014,7 @@ end
 [@@ocaml.doc
   "Returns a list of shifts based on rotation configuration parameters.\n\n\
   \  The Incident Manager primarily uses this operation to populate the {b Preview} calendar. It \
-   is not typically run by end users.\n\
-  \  \n\
-  \   "]
+   is not typically run by end users."]
 
 module ListRotationOverrides : sig
   val error_to_string :
@@ -1053,7 +1051,7 @@ module ListRotationOverrides : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of overrides currently specified for an on-call rotation.\n"]
+[@@ocaml.doc "Retrieves a list of overrides currently specified for an on-call rotation."]
 
 module ListRotations : sig
   val error_to_string :
@@ -1090,7 +1088,7 @@ module ListRotations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of on-call rotations.\n"]
+[@@ocaml.doc "Retrieves a list of on-call rotations."]
 
 module ListRotationShifts : sig
   val error_to_string :
@@ -1130,7 +1128,7 @@ module ListRotationShifts : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of shifts generated by an existing rotation in the system.\n"]
+[@@ocaml.doc "Returns a list of shifts generated by an existing rotation in the system."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1167,7 +1165,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the tags of a contact, escalation plan, rotation, or on-call schedule.\n"]
+[@@ocaml.doc "Lists the tags of a contact, escalation plan, rotation, or on-call schedule."]
 
 module PutContactPolicy : sig
   val error_to_string :
@@ -1210,9 +1208,9 @@ end
 [@@ocaml.doc
   "Adds a resource policy to the specified contact or escalation plan. The resource policy is used \
    to share the contact or escalation plan using Resource Access Manager (RAM). For more \
-   information about cross-account sharing, see \
-   {{:https://docs.aws.amazon.com/incident-manager/latest/userguide/xa.html}Setting up \
-   cross-account functionality}.\n"]
+   information about cross-account sharing, see {{: \
+   https://docs.aws.amazon.com/incident-manager/latest/userguide/xa.html }Setting up cross-account \
+   functionality}."]
 
 module SendActivationCode : sig
   val error_to_string :
@@ -1258,7 +1256,7 @@ end
 [@@ocaml.doc
   "Sends an activation code to a contact channel. The contact can use this code to activate the \
    contact channel in the console or with the [ActivateChannel] operation. Incident Manager can't \
-   engage a contact channel until it has been activated.\n"]
+   engage a contact channel until it has been activated."]
 
 module StartEngagement : sig
   val error_to_string :
@@ -1300,7 +1298,7 @@ module StartEngagement : sig
 end
 [@@ocaml.doc
   "Starts an engagement to a contact or escalation plan. The engagement engages each contact \
-   specified in the incident.\n"]
+   specified in the incident."]
 
 module StopEngagement : sig
   val error_to_string :
@@ -1339,7 +1337,7 @@ module StopEngagement : sig
 end
 [@@ocaml.doc
   "Stops an engagement before it finishes the final stage of the escalation plan or engagement \
-   plan. Further contacts aren't engaged.\n"]
+   plan. Further contacts aren't engaged."]
 
 module TagResource : sig
   val error_to_string :
@@ -1381,7 +1379,7 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Tags a contact or escalation plan. You can tag only contacts and escalation plans in the first \
-   region of your replication set.\n"]
+   region of your replication set."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1418,7 +1416,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from the specified resource.\n"]
+[@@ocaml.doc "Removes tags from the specified resource."]
 
 module UpdateContact : sig
   val error_to_string :
@@ -1461,7 +1459,7 @@ module UpdateContact : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the contact or escalation plan specified.\n"]
+[@@ocaml.doc "Updates the contact or escalation plan specified."]
 
 module UpdateContactChannel : sig
   val error_to_string :
@@ -1504,7 +1502,7 @@ module UpdateContactChannel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a contact's contact channel.\n"]
+[@@ocaml.doc "Updates a contact's contact channel."]
 
 module UpdateRotation : sig
   val error_to_string :
@@ -1544,4 +1542,4 @@ module UpdateRotation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the information specified for an on-call rotation.\n"]
+[@@ocaml.doc "Updates the information specified for an on-call rotation."]

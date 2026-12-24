@@ -1,4 +1,13 @@
-(** CodeBuild client library built on EIO. *)
+[@@@ocaml.text
+"CodeBuild is a fully managed build service in the cloud. CodeBuild compiles your source code, \
+ runs unit tests, and produces artifacts that are ready to deploy. CodeBuild eliminates the need \
+ to provision, manage, and scale your own build servers. It provides prepackaged build \
+ environments for the most popular programming languages and build tools, such as Apache Maven, \
+ Gradle, and more. You can also fully customize build environments in CodeBuild to use your own \
+ build tools. CodeBuild scales automatically to meet peak build requests. You pay only for the \
+ build time you consume. For more information about CodeBuild, see the {i  {{: \
+ https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html }CodeBuild User Guide}.}\n\n\
+ CodeBuild client library built on EIO."]
 
 open Types
 
@@ -1247,7 +1256,7 @@ module BatchDeleteBuilds : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes one or more builds.\n"]
+[@@ocaml.doc "Deletes one or more builds."]
 
 module BatchGetBuildBatches : sig
   val error_to_string :
@@ -1269,7 +1278,7 @@ module BatchGetBuildBatches : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves information about one or more batch builds.\n"]
+[@@ocaml.doc "Retrieves information about one or more batch builds."]
 
 module BatchGetBuilds : sig
   val error_to_string :
@@ -1291,7 +1300,7 @@ module BatchGetBuilds : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more builds.\n"]
+[@@ocaml.doc "Gets information about one or more builds."]
 
 module BatchGetCommandExecutions : sig
   val error_to_string :
@@ -1313,7 +1322,7 @@ module BatchGetCommandExecutions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the command executions.\n"]
+[@@ocaml.doc "Gets information about the command executions."]
 
 module BatchGetFleets : sig
   val error_to_string :
@@ -1335,7 +1344,7 @@ module BatchGetFleets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more compute fleets.\n"]
+[@@ocaml.doc "Gets information about one or more compute fleets."]
 
 module BatchGetProjects : sig
   val error_to_string :
@@ -1357,7 +1366,7 @@ module BatchGetProjects : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more build projects.\n"]
+[@@ocaml.doc "Gets information about one or more build projects."]
 
 module BatchGetReportGroups : sig
   val error_to_string :
@@ -1379,7 +1388,7 @@ module BatchGetReportGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns an array of report groups. \n"]
+[@@ocaml.doc "Returns an array of report groups."]
 
 module BatchGetReports : sig
   val error_to_string :
@@ -1401,7 +1410,7 @@ module BatchGetReports : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns an array of reports. \n"]
+[@@ocaml.doc "Returns an array of reports."]
 
 module BatchGetSandboxes : sig
   val error_to_string :
@@ -1423,7 +1432,7 @@ module BatchGetSandboxes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the sandbox status.\n"]
+[@@ocaml.doc "Gets information about the sandbox status."]
 
 module CreateFleet : sig
   val error_to_string :
@@ -1454,7 +1463,7 @@ module CreateFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a compute fleet.\n"]
+[@@ocaml.doc "Creates a compute fleet."]
 
 module CreateProject : sig
   val error_to_string :
@@ -1485,7 +1494,7 @@ module CreateProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a build project.\n"]
+[@@ocaml.doc "Creates a build project."]
 
 module CreateReportGroup : sig
   val error_to_string :
@@ -1516,7 +1525,7 @@ module CreateReportGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Creates a report group. A report group contains a collection of reports. \n"]
+[@@ocaml.doc "Creates a report group. A report group contains a collection of reports."]
 
 module CreateWebhook : sig
   val error_to_string :
@@ -1559,11 +1568,9 @@ end
    through webhooks, and one through CodePipeline. Because billing is on a per-build basis, you \
    are billed for both builds. Therefore, if you are using CodePipeline, we recommend that you \
    disable webhooks in CodeBuild. In the CodeBuild console, clear the Webhook box. For more \
-   information, see step 5 in \
-   {{:https://docs.aws.amazon.com/codebuild/latest/userguide/change-project.html#change-project-console}Change \
-   a Build Project's Settings}.\n\
-  \  \n\
-  \   "]
+   information, see step 5 in {{: \
+   https://docs.aws.amazon.com/codebuild/latest/userguide/change-project.html#change-project-console \
+   }Change a Build Project's Settings}."]
 
 module DeleteBuildBatch : sig
   val error_to_string :
@@ -1585,7 +1592,7 @@ module DeleteBuildBatch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a batch build.\n"]
+[@@ocaml.doc "Deletes a batch build."]
 
 module DeleteFleet : sig
   val error_to_string :
@@ -1608,7 +1615,7 @@ module DeleteFleet : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted.\n"]
+  "Deletes a compute fleet. When you delete a compute fleet, its builds are not deleted."]
 
 module DeleteProject : sig
   val error_to_string :
@@ -1630,7 +1637,7 @@ module DeleteProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a build project. When you delete a project, its builds are not deleted. \n"]
+[@@ocaml.doc "Deletes a build project. When you delete a project, its builds are not deleted."]
 
 module DeleteReport : sig
   val error_to_string :
@@ -1652,7 +1659,7 @@ module DeleteReport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a report. \n"]
+[@@ocaml.doc "Deletes a report."]
 
 module DeleteReportGroup : sig
   val error_to_string :
@@ -1675,7 +1682,7 @@ module DeleteReportGroup : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a report group. Before you delete a report group, you must delete its reports. \n"]
+  "Deletes a report group. Before you delete a report group, you must delete its reports."]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -1697,7 +1704,7 @@ module DeleteResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a resource policy that is identified by its resource ARN. \n"]
+[@@ocaml.doc "Deletes a resource policy that is identified by its resource ARN."]
 
 module DeleteSourceCredentials : sig
   val error_to_string :
@@ -1725,7 +1732,7 @@ module DeleteSourceCredentials : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials. \n"]
+[@@ocaml.doc "Deletes a set of GitHub, GitHub Enterprise, or Bitbucket source credentials."]
 
 module DeleteWebhook : sig
   val error_to_string :
@@ -1759,7 +1766,7 @@ end
 [@@ocaml.doc
   "For an existing CodeBuild build project that has its source code stored in a GitHub or \
    Bitbucket repository, stops CodeBuild from rebuilding the source code every time a code change \
-   is pushed to the repository.\n"]
+   is pushed to the repository."]
 
 module DescribeCodeCoverages : sig
   val error_to_string :
@@ -1781,7 +1788,7 @@ module DescribeCodeCoverages : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves one or more code coverage reports.\n"]
+[@@ocaml.doc "Retrieves one or more code coverage reports."]
 
 module DescribeTestCases : sig
   val error_to_string :
@@ -1809,7 +1816,7 @@ module DescribeTestCases : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a list of details about test cases for a report. \n"]
+[@@ocaml.doc "Returns a list of details about test cases for a report."]
 
 module GetReportGroupTrend : sig
   val error_to_string :
@@ -1837,7 +1844,7 @@ module GetReportGroupTrend : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Analyzes and accumulates test report values for the specified test reports.\n"]
+[@@ocaml.doc "Analyzes and accumulates test report values for the specified test reports."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -1865,7 +1872,7 @@ module GetResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Gets a resource policy that is identified by its resource ARN. \n"]
+[@@ocaml.doc "Gets a resource policy that is identified by its resource ARN."]
 
 module ImportSourceCredentials : sig
   val error_to_string :
@@ -1897,8 +1904,8 @@ module ImportSourceCredentials : sig
     result
 end
 [@@ocaml.doc
-  " Imports the source repository credentials for an CodeBuild project that has its source code \
-   stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository. \n"]
+  "Imports the source repository credentials for an CodeBuild project that has its source code \
+   stored in a GitHub, GitHub Enterprise, GitLab, GitLab Self Managed, or Bitbucket repository."]
 
 module InvalidateProjectCache : sig
   val error_to_string :
@@ -1926,7 +1933,7 @@ module InvalidateProjectCache : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Resets the cache for a project.\n"]
+[@@ocaml.doc "Resets the cache for a project."]
 
 module ListBuildBatches : sig
   val error_to_string :
@@ -1948,7 +1955,7 @@ module ListBuildBatches : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the identifiers of your build batches in the current region.\n"]
+[@@ocaml.doc "Retrieves the identifiers of your build batches in the current region."]
 
 module ListBuildBatchesForProject : sig
   val error_to_string :
@@ -1976,7 +1983,7 @@ module ListBuildBatchesForProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the identifiers of the build batches for a specific project.\n"]
+[@@ocaml.doc "Retrieves the identifiers of the build batches for a specific project."]
 
 module ListBuilds : sig
   val error_to_string :
@@ -1998,7 +2005,7 @@ module ListBuilds : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of build IDs, with each build ID representing a single build.\n"]
+[@@ocaml.doc "Gets a list of build IDs, with each build ID representing a single build."]
 
 module ListBuildsForProject : sig
   val error_to_string :
@@ -2028,7 +2035,7 @@ module ListBuildsForProject : sig
 end
 [@@ocaml.doc
   "Gets a list of build identifiers for the specified build project, with each build identifier \
-   representing a single build.\n"]
+   representing a single build."]
 
 module ListCommandExecutionsForSandbox : sig
   val error_to_string :
@@ -2056,7 +2063,7 @@ module ListCommandExecutionsForSandbox : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of command executions for a sandbox.\n"]
+[@@ocaml.doc "Gets a list of command executions for a sandbox."]
 
 module ListCuratedEnvironmentImages : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -2073,7 +2080,7 @@ module ListCuratedEnvironmentImages : sig
       [> Smaws_Lib.Protocols.AwsJson.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about Docker images that are managed by CodeBuild.\n"]
+[@@ocaml.doc "Gets information about Docker images that are managed by CodeBuild."]
 
 module ListFleets : sig
   val error_to_string :
@@ -2097,7 +2104,7 @@ module ListFleets : sig
 end
 [@@ocaml.doc
   "Gets a list of compute fleet names with each compute fleet name representing a single compute \
-   fleet.\n"]
+   fleet."]
 
 module ListProjects : sig
   val error_to_string :
@@ -2121,7 +2128,7 @@ module ListProjects : sig
 end
 [@@ocaml.doc
   "Gets a list of build project names, with each build project name representing a single build \
-   project.\n"]
+   project."]
 
 module ListReportGroups : sig
   val error_to_string :
@@ -2143,8 +2150,7 @@ module ListReportGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  " Gets a list ARNs for the report groups in the current Amazon Web Services account. \n"]
+[@@ocaml.doc "Gets a list ARNs for the report groups in the current Amazon Web Services account."]
 
 module ListReports : sig
   val error_to_string :
@@ -2166,8 +2172,7 @@ module ListReports : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  " Returns a list of ARNs for the reports in the current Amazon Web Services account. \n"]
+[@@ocaml.doc "Returns a list of ARNs for the reports in the current Amazon Web Services account."]
 
 module ListReportsForReportGroup : sig
   val error_to_string :
@@ -2195,7 +2200,7 @@ module ListReportsForReportGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a list of ARNs for the reports that belong to a [ReportGroup]. \n"]
+[@@ocaml.doc "Returns a list of ARNs for the reports that belong to a {!Types.type-report_group}."]
 
 module ListSandboxes : sig
   val error_to_string :
@@ -2217,7 +2222,7 @@ module ListSandboxes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of sandboxes.\n"]
+[@@ocaml.doc "Gets a list of sandboxes."]
 
 module ListSandboxesForProject : sig
   val error_to_string :
@@ -2245,7 +2250,7 @@ module ListSandboxesForProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a list of sandboxes for a given project.\n"]
+[@@ocaml.doc "Gets a list of sandboxes for a given project."]
 
 module ListSharedProjects : sig
   val error_to_string :
@@ -2268,7 +2273,7 @@ module ListSharedProjects : sig
     result
 end
 [@@ocaml.doc
-  " Gets a list of projects that are shared with other Amazon Web Services accounts or users. \n"]
+  "Gets a list of projects that are shared with other Amazon Web Services accounts or users."]
 
 module ListSharedReportGroups : sig
   val error_to_string :
@@ -2291,7 +2296,7 @@ module ListSharedReportGroups : sig
     result
 end
 [@@ocaml.doc
-  " Gets a list of report groups that are shared with other Amazon Web Services accounts or users. \n"]
+  "Gets a list of report groups that are shared with other Amazon Web Services accounts or users."]
 
 module ListSourceCredentials : sig
   val error_to_string :
@@ -2313,7 +2318,7 @@ module ListSourceCredentials : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a list of [SourceCredentialsInfo] objects. \n"]
+[@@ocaml.doc "Returns a list of {!Types.type-source_credentials_info} objects."]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -2341,7 +2346,9 @@ module PutResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Stores a resource policy for the ARN of a [Project] or [ReportGroup] object. \n"]
+[@@ocaml.doc
+  "Stores a resource policy for the ARN of a {!Types.type-project} or {!Types.type-report_group} \
+   object."]
 
 module RetryBuild : sig
   val error_to_string :
@@ -2372,7 +2379,7 @@ module RetryBuild : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Restarts a build.\n"]
+[@@ocaml.doc "Restarts a build."]
 
 module RetryBuildBatch : sig
   val error_to_string :
@@ -2400,7 +2407,7 @@ module RetryBuildBatch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Restarts a failed batch build. Only batch builds that have failed can be retried.\n"]
+[@@ocaml.doc "Restarts a failed batch build. Only batch builds that have failed can be retried."]
 
 module StartBuild : sig
   val error_to_string :
@@ -2437,8 +2444,7 @@ end
    to run, and where to store the build output.\n\n\
   \ You can also start a build run by overriding some of the build settings in the project. The \
    overrides only apply for that specific start build request. The settings in the project are \
-   unaltered.\n\
-  \ "]
+   unaltered."]
 
 module StartBuildBatch : sig
   val error_to_string :
@@ -2466,7 +2472,7 @@ module StartBuildBatch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a batch build for a project.\n"]
+[@@ocaml.doc "Starts a batch build for a project."]
 
 module StartCommandExecution : sig
   val error_to_string :
@@ -2494,7 +2500,7 @@ module StartCommandExecution : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a command execution.\n"]
+[@@ocaml.doc "Starts a command execution."]
 
 module StartSandbox : sig
   val error_to_string :
@@ -2525,7 +2531,7 @@ module StartSandbox : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a sandbox.\n"]
+[@@ocaml.doc "Starts a sandbox."]
 
 module StartSandboxConnection : sig
   val error_to_string :
@@ -2553,7 +2559,7 @@ module StartSandboxConnection : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Starts a sandbox connection.\n"]
+[@@ocaml.doc "Starts a sandbox connection."]
 
 module StopBuild : sig
   val error_to_string :
@@ -2581,7 +2587,7 @@ module StopBuild : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Attempts to stop running a build.\n"]
+[@@ocaml.doc "Attempts to stop running a build."]
 
 module StopBuildBatch : sig
   val error_to_string :
@@ -2609,7 +2615,7 @@ module StopBuildBatch : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops a running batch build.\n"]
+[@@ocaml.doc "Stops a running batch build."]
 
 module StopSandbox : sig
   val error_to_string :
@@ -2637,7 +2643,7 @@ module StopSandbox : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops a sandbox.\n"]
+[@@ocaml.doc "Stops a sandbox."]
 
 module UpdateFleet : sig
   val error_to_string :
@@ -2668,7 +2674,7 @@ module UpdateFleet : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a compute fleet.\n"]
+[@@ocaml.doc "Updates a compute fleet."]
 
 module UpdateProject : sig
   val error_to_string :
@@ -2696,7 +2702,7 @@ module UpdateProject : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes the settings of a build project.\n"]
+[@@ocaml.doc "Changes the settings of a build project."]
 
 module UpdateProjectVisibility : sig
   val error_to_string :
@@ -2726,45 +2732,27 @@ module UpdateProjectVisibility : sig
 end
 [@@ocaml.doc
   "Changes the public visibility for a project. The project's build results, logs, and artifacts \
-   are available to the general public. For more information, see \
-   {{:https://docs.aws.amazon.com/codebuild/latest/userguide/public-builds.html}Public build \
+   are available to the general public. For more information, see {{: \
+   https://docs.aws.amazon.com/codebuild/latest/userguide/public-builds.html }Public build \
    projects} in the {i CodeBuild User Guide}.\n\n\
-  \  The following should be kept in mind when making your projects public:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  All of a project's build results, logs, and artifacts, including builds that were \
-   run when the project was private, are available to the general public.\n\
-  \             \n\
-  \              }\n\
-  \         {-  All build logs and artifacts are available to the public. Environment variables, \
-   source code, and other sensitive information may have been output to the build logs and \
-   artifacts. You must be careful about what information is output to the build logs. Some best \
-   practice are:\n\
-  \             \n\
-  \              {ul\n\
-  \                    {-  Do not store sensitive values in environment variables. We recommend \
-   that you use an Amazon EC2 Systems Manager Parameter Store or Secrets Manager to store \
-   sensitive values.\n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  Follow \
-   {{:https://docs.aws.amazon.com/codebuild/latest/userguide/webhooks.html#webhook-best-practices}Best \
-   practices for using webhooks} in the {i CodeBuild User Guide} to limit which entities can \
+  \  The following should be kept in mind when making your projects public:\n\n\
+  \ \n\
+   {ul {- All of a project's build results, logs, and artifacts, including builds that were run \
+   when the project was private, are available to the general public.} {- All build logs and \
+   artifacts are available to the public. Environment variables, source code, and other sensitive \
+   information may have been output to the build logs and artifacts. You must be careful about \
+   what information is output to the build logs. Some best practice are:\n\n\
+  \ \n\
+   {ul {- Do not store sensitive values in environment variables. We recommend that you use an \
+   Amazon EC2 Systems Manager Parameter Store or Secrets Manager to store sensitive values.} {- \
+   Follow {{: \
+   https://docs.aws.amazon.com/codebuild/latest/userguide/webhooks.html#webhook-best-practices \
+   }Best practices for using webhooks} in the {i CodeBuild User Guide} to limit which entities can \
    trigger a build, and do not store the buildspec in the project itself, to ensure that your \
-   webhooks are as secure as possible.\n\
-  \                        \n\
-  \                         }\n\
-  \                    \n\
-  \          }\n\
-  \           }\n\
-  \         {-  A malicious user can use public builds to distribute malicious artifacts. We \
-   recommend that you review all pull requests to verify that the pull request is a legitimate \
-   change. We also recommend that you validate any artifacts with their checksums to make sure \
-   that the correct artifacts are being downloaded.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   "]
+   webhooks are as secure as possible.}}} {- A malicious user can use public builds to distribute \
+   malicious artifacts. We recommend that you review all pull requests to verify that the pull \
+   request is a legitimate change. We also recommend that you validate any artifacts with their \
+   checksums to make sure that the correct artifacts are being downloaded.}}"]
 
 module UpdateReportGroup : sig
   val error_to_string :
@@ -2792,9 +2780,9 @@ module UpdateReportGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates a report group. \n"]
+[@@ocaml.doc "Updates a report group."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateWebhook : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2825,10 +2813,9 @@ module UpdateWebhook : sig
     result
 end
 [@@ocaml.doc
-  " Updates the webhook associated with an CodeBuild build project. \n\n\
-  \   If you use Bitbucket for your repository, [rotateSecret] is ignored. \n\
-  \  \n\
-  \   "]
+  "Updates the webhook associated with an CodeBuild build project. \n\n\
+  \   If you use Bitbucket for your repository, {!Types.type-update_webhook_input.rotate_secret} \
+   is ignored."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

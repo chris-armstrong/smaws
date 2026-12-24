@@ -36,7 +36,7 @@ end
   "Returns a set of preferences for an account in order to add account-specific preferences into \
    the service. These preferences impact how the savings associated with recommendations are \
    presented\226\128\148estimated savings after discounts or estimated savings before discounts, \
-   for example.\n"]
+   for example."]
 
 module GetRecommendation : sig
   val error_to_string :
@@ -76,9 +76,10 @@ end
 [@@ocaml.doc
   "Returns both the current and recommended resource configuration and the estimated cost impact \
    for a recommendation.\n\n\
-  \ The [recommendationId] is only valid for up to a maximum of 24 hours as recommendations are \
-   refreshed daily. To retrieve the [recommendationId], use the [ListRecommendations] API.\n\
-  \ "]
+  \ The {!Types.type-get_recommendation_request.recommendation_id} is only valid for up to a \
+   maximum of 24 hours as recommendations are refreshed daily. To retrieve the \
+   {!Types.type-get_recommendation_request.recommendation_id}, use the \
+   {!module-ListRecommendations} API."]
 
 module ListEfficiencyMetrics : sig
   val error_to_string :
@@ -119,8 +120,7 @@ end
    resources.\n\n\
   \ The operation supports both daily and monthly time granularities and allows grouping results \
    by account ID, Amazon Web Services Region. Results are returned as time-series data, enabling \
-   you to analyze trends in your cost optimization performance over the specified time period.\n\
-  \ "]
+   you to analyze trends in your cost optimization performance over the specified time period."]
 
 module ListEnrollmentStatuses : sig
   val error_to_string :
@@ -156,7 +156,7 @@ module ListEnrollmentStatuses : sig
 end
 [@@ocaml.doc
   "Retrieves the enrollment status for an account. It can also return the list of accounts that \
-   are enrolled under the organization.\n"]
+   are enrolled under the organization."]
 
 module ListRecommendationSummaries : sig
   val error_to_string :
@@ -194,9 +194,7 @@ end
   "Returns a concise representation of savings estimates for resources. Also returns de-duped \
    savings across different types of recommendations.\n\n\
   \  The following filters are not supported for this API: [recommendationIds], [resourceArns], \
-   and [resourceIds].\n\
-  \  \n\
-  \   "]
+   and [resourceIds]."]
 
 module ListRecommendations : sig
   val error_to_string :
@@ -230,7 +228,7 @@ module ListRecommendations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of recommendations.\n"]
+[@@ocaml.doc "Returns a list of recommendations."]
 
 module UpdateEnrollmentStatus : sig
   val error_to_string :
@@ -268,12 +266,10 @@ end
   "Updates the enrollment (opt in and opt out) status of an account to the Cost Optimization Hub \
    service.\n\n\
   \ If the account is a management account of an organization, this action can also be used to \
-   enroll member accounts of the organization.\n\
-  \ \n\
-  \  You must have the appropriate permissions to opt in to Cost Optimization Hub and to view its \
+   enroll member accounts of the organization.\n\n\
+  \ You must have the appropriate permissions to opt in to Cost Optimization Hub and to view its \
    recommendations. When you opt in, Cost Optimization Hub automatically creates a service-linked \
-   role in your account to access its data.\n\
-  \  "]
+   role in your account to access its data."]
 
 module UpdatePreferences : sig
   val error_to_string :
@@ -310,4 +306,4 @@ end
 [@@ocaml.doc
   "Updates a set of preferences for an account in order to add account-specific preferences into \
    the service. These preferences impact how the savings associated with recommendations are \
-   presented.\n"]
+   presented."]

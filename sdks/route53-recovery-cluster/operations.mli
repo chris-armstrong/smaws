@@ -43,36 +43,24 @@ end
    use to route traffic to cells. When a routing control state is set to ON, traffic flows to a \
    cell. When the state is set to OFF, traffic does not flow. \n\n\
   \ Before you can create a routing control, you must first create a cluster, and then host the \
-   control in a control panel on the cluster. For more information, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.create.html} Create \
-   routing control structures} in the Amazon Route 53 Application Recovery Controller Developer \
-   Guide. You access one of the endpoints for the cluster to get or update the routing control \
-   state to redirect traffic for your application. \n\
+   control in a control panel on the cluster. For more information, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.create.html } Create routing \
+   control structures} in the Amazon Route 53 Application Recovery Controller Developer Guide. You \
+   access one of the endpoints for the cluster to get or update the routing control state to \
+   redirect traffic for your application. \n\n\
+  \  {i You must specify Regional endpoints when you work with API cluster operations to get or \
+   update routing control states in Route 53 ARC.} \n\n\
+  \ To see a code example for getting a routing control state, including accessing Regional \
+   cluster endpoints in sequence, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html }API \
+   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\n\
+  \ Learn more about working with routing controls in the following topics in the Amazon Route 53 \
+   Application Recovery Controller Developer Guide:\n\n\
   \ \n\
-  \   {i You must specify Regional endpoints when you work with API cluster operations to get or \
-   update routing control states in Route 53 ARC.} \n\
-  \  \n\
-  \   To see a code example for getting a routing control state, including accessing Regional \
-   cluster endpoints in sequence, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html}API \
-   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\
-  \   \n\
-  \    Learn more about working with routing controls in the following topics in the Amazon Route \
-   53 Application Recovery Controller Developer Guide:\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html} Viewing and \
-   updating routing control states} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html}Working with routing \
-   controls in Route 53 ARC} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html } \
+   Viewing and updating routing control states}} {- {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html }Working with routing \
+   controls in Route 53 ARC}}}"]
 
 module ListRoutingControls : sig
   val error_to_string :
@@ -119,34 +107,22 @@ end
    the control panel. Otherwise, it lists all the routing controls in the cluster.\n\n\
   \ A routing control is a simple on/off switch in Route 53 ARC that you can use to route traffic \
    to cells. When a routing control state is set to ON, traffic flows to a cell. When the state is \
-   set to OFF, traffic does not flow.\n\
+   set to OFF, traffic does not flow.\n\n\
+  \ Before you can create a routing control, you must first create a cluster, and then host the \
+   control in a control panel on the cluster. For more information, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.create.html } Create routing \
+   control structures} in the Amazon Route 53 Application Recovery Controller Developer Guide. You \
+   access one of the endpoints for the cluster to get or update the routing control state to \
+   redirect traffic for your application. \n\n\
+  \  {i You must specify Regional endpoints when you work with API cluster operations to use this \
+   API operation to list routing controls in Route 53 ARC.} \n\n\
+  \ Learn more about working with routing controls in the following topics in the Amazon Route 53 \
+   Application Recovery Controller Developer Guide:\n\n\
   \ \n\
-  \  Before you can create a routing control, you must first create a cluster, and then host the \
-   control in a control panel on the cluster. For more information, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.create.html} Create \
-   routing control structures} in the Amazon Route 53 Application Recovery Controller Developer \
-   Guide. You access one of the endpoints for the cluster to get or update the routing control \
-   state to redirect traffic for your application. \n\
-  \  \n\
-  \    {i You must specify Regional endpoints when you work with API cluster operations to use \
-   this API operation to list routing controls in Route 53 ARC.} \n\
-  \   \n\
-  \    Learn more about working with routing controls in the following topics in the Amazon Route \
-   53 Application Recovery Controller Developer Guide:\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html} Viewing and \
-   updating routing control states} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html}Working with routing \
-   controls in Route 53 ARC} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- {{: https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html } \
+   Viewing and updating routing control states}} {- {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html }Working with routing \
+   controls in Route 53 ARC}}}"]
 
 module UpdateRoutingControlState : sig
   val error_to_string :
@@ -199,35 +175,24 @@ end
    want to fail over quickly for disaster recovery, and one or more safety rules might be \
    unexpectedly preventing you from updating a routing control state to reroute traffic. In a \
    \"break glass\" scenario like this, you can override one or more safety rules to change a \
-   routing control state and fail over your application.\n\
-  \ \n\
-  \  The [SafetyRulesToOverride] property enables you override one or more safety rules and update \
-   routing control states. For more information, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.override-safety-rule.html} \
+   routing control state and fail over your application.\n\n\
+  \ The {!Types.type-update_routing_control_state_request.safety_rules_to_override} property \
+   enables you override one or more safety rules and update routing control states. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.override-safety-rule.html } \
    Override safety rules to reroute traffic} in the Amazon Route 53 Application Recovery \
-   Controller Developer Guide.\n\
-  \  \n\
-  \    {i You must specify Regional endpoints when you work with API cluster operations to get or \
-   update routing control states in Route 53 ARC.} \n\
-  \   \n\
-  \    To see a code example for getting a routing control state, including accessing Regional \
-   cluster endpoints in sequence, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html}API \
-   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html} Viewing and \
-   updating routing control states} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html}Working with routing \
-   controls overall} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   Controller Developer Guide.\n\n\
+  \  {i You must specify Regional endpoints when you work with API cluster operations to get or \
+   update routing control states in Route 53 ARC.} \n\n\
+  \ To see a code example for getting a routing control state, including accessing Regional \
+   cluster endpoints in sequence, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html }API \
+   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\n\
+  \ \n\
+   {ul {- {{: https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html } \
+   Viewing and updating routing control states}} {- {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html }Working with routing \
+   controls overall}}}"]
 
 module UpdateRoutingControlStates : sig
   val error_to_string :
@@ -283,32 +248,21 @@ end
    want to fail over quickly for disaster recovery, and one or more safety rules might be \
    unexpectedly preventing you from updating a routing control state to reroute traffic. In a \
    \"break glass\" scenario like this, you can override one or more safety rules to change a \
-   routing control state and fail over your application.\n\
-  \ \n\
-  \  The [SafetyRulesToOverride] property enables you override one or more safety rules and update \
-   routing control states. For more information, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.override-safety-rule.html} \
+   routing control state and fail over your application.\n\n\
+  \ The {!Types.type-update_routing_control_states_request.safety_rules_to_override} property \
+   enables you override one or more safety rules and update routing control states. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.override-safety-rule.html } \
    Override safety rules to reroute traffic} in the Amazon Route 53 Application Recovery \
-   Controller Developer Guide.\n\
-  \  \n\
-  \    {i You must specify Regional endpoints when you work with API cluster operations to get or \
-   update routing control states in Route 53 ARC.} \n\
-  \   \n\
-  \    To see a code example for getting a routing control state, including accessing Regional \
-   cluster endpoints in sequence, see \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html}API \
-   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html} Viewing and \
-   updating routing control states} \n\
-  \               \n\
-  \                }\n\
-  \           {-   \
-   {{:https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html}Working with routing \
-   controls overall} \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   Controller Developer Guide.\n\n\
+  \  {i You must specify Regional endpoints when you work with API cluster operations to get or \
+   update routing control states in Route 53 ARC.} \n\n\
+  \ To see a code example for getting a routing control state, including accessing Regional \
+   cluster endpoints in sequence, see {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/service_code_examples_actions.html }API \
+   examples} in the Amazon Route 53 Application Recovery Controller Developer Guide.\n\n\
+  \ \n\
+   {ul {- {{: https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.update.html } \
+   Viewing and updating routing control states}} {- {{: \
+   https://docs.aws.amazon.com/r53recovery/latest/dg/routing-control.html }Working with routing \
+   controls overall}}}"]

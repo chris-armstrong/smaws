@@ -35,7 +35,7 @@ module AssociateConfigurationItemsToApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Associates one or more configuration items with an application.\n"]
+[@@ocaml.doc "Associates one or more configuration items with an application."]
 
 module BatchDeleteAgents : sig
   val error_to_string :
@@ -70,9 +70,9 @@ module BatchDeleteAgents : sig
     result
 end
 [@@ocaml.doc
-  " Deletes one or more agents or collectors as specified by ID. Deleting an agent or collector \
+  "Deletes one or more agents or collectors as specified by ID. Deleting an agent or collector \
    does not delete the previously discovered data. To delete the data collected, use \
-   [StartBatchDeleteConfigurationTask]. \n"]
+   {!module-StartBatchDeleteConfigurationTask}."]
 
 module BatchDeleteImportData : sig
   val error_to_string :
@@ -116,8 +116,7 @@ end
    identify when discovered servers match existing entries that you've previously discovered, the \
    information for the already-existing discovered server is updated. When you delete an import \
    task that contains records that were used to match, the information in those matched records \
-   that comes from the deleted records will also be deleted.\n\
-  \ "]
+   that comes from the deleted records will also be deleted."]
 
 module CreateApplication : sig
   val error_to_string :
@@ -154,7 +153,7 @@ module CreateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an application with the given name and description.\n"]
+[@@ocaml.doc "Creates an application with the given name and description."]
 
 module CreateTags : sig
   val error_to_string :
@@ -197,9 +196,7 @@ end
 [@@ocaml.doc
   "Creates one or more tags for configuration items. Tags are metadata that help you categorize IT \
    assets. This API accepts a list of multiple configuration items.\n\n\
-  \  Do not store sensitive information (like personal data) in tags.\n\
-  \  \n\
-  \   "]
+  \  Do not store sensitive information (like personal data) in tags."]
 
 module DeleteApplications : sig
   val error_to_string :
@@ -236,7 +233,7 @@ module DeleteApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a list of applications and their associations with configuration items.\n"]
+[@@ocaml.doc "Deletes a list of applications and their associations with configuration items."]
 
 module DeleteTags : sig
   val error_to_string :
@@ -278,7 +275,7 @@ module DeleteTags : sig
 end
 [@@ocaml.doc
   "Deletes the association between configuration items and one or more tags. This API accepts a \
-   list of multiple configuration items.\n"]
+   list of multiple configuration items."]
 
 module DescribeAgents : sig
   val error_to_string :
@@ -317,8 +314,8 @@ module DescribeAgents : sig
 end
 [@@ocaml.doc
   "Lists agents or collectors as specified by ID or other filters. All agents/collectors \
-   associated with your user can be listed if you call [DescribeAgents] as is without passing any \
-   parameters.\n"]
+   associated with your user can be listed if you call {!module-DescribeAgents} as is without \
+   passing any parameters."]
 
 module DescribeBatchDeleteConfigurationTask : sig
   val error_to_string :
@@ -353,8 +350,8 @@ module DescribeBatchDeleteConfigurationTask : sig
     result
 end
 [@@ocaml.doc
-  " Takes a unique deletion task identifier as input and returns metadata about a configuration \
-   deletion task.\n"]
+  "Takes a unique deletion task identifier as input and returns metadata about a configuration \
+   deletion task."]
 
 module DescribeConfigurations : sig
   val error_to_string :
@@ -393,32 +390,16 @@ module DescribeConfigurations : sig
 end
 [@@ocaml.doc
   "Retrieves attributes for a list of configuration item IDs.\n\n\
-  \  All of the supplied IDs must be for the same asset type from one of the following:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  server\n\
-  \             \n\
-  \              }\n\
-  \         {-  application\n\
-  \             \n\
-  \              }\n\
-  \         {-  process\n\
-  \             \n\
-  \              }\n\
-  \         {-  connection\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   Output fields are specific to the asset type specified. For example, the output for a {i \
+  \  All of the supplied IDs must be for the same asset type from one of the following:\n\n\
+  \ \n\
+   {ul {- server} {- application} {- process} {- connection}}\n\
+  \ Output fields are specific to the asset type specified. For example, the output for a {i \
    server} configuration item includes a list of attributes about the server, such as host name, \
-   operating system, number of network cards, etc.\n\
-  \   \n\
-  \    For a complete list of outputs for each asset type, see \
-   {{:https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-api-queries.html#DescribeConfigurations}Using \
-   the DescribeConfigurations Action} in the {i Amazon Web Services Application Discovery Service \
-   User Guide}.\n\
-  \    \n\
-  \     "]
+   operating system, number of network cards, etc.\n\n\
+  \ For a complete list of outputs for each asset type, see {{: \
+   https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-api-queries.html#DescribeConfigurations \
+   }Using the DescribeConfigurations Action} in the {i Amazon Web Services Application Discovery \
+   Service User Guide}."]
 
 module DescribeContinuousExports : sig
   val error_to_string :
@@ -463,7 +444,7 @@ module DescribeContinuousExports : sig
 end
 [@@ocaml.doc
   "Lists exports as specified by ID. All continuous exports associated with your user can be \
-   listed if you call [DescribeContinuousExports] as is without passing any parameters.\n"]
+   listed if you call {!module-DescribeContinuousExports} as is without passing any parameters."]
 
 module DescribeExportConfigurations : sig
   val error_to_string :
@@ -504,9 +485,9 @@ module DescribeExportConfigurations : sig
     result
 end
 [@@ocaml.doc
-  " [DescribeExportConfigurations] is deprecated. Use \
-   {{:https://docs.aws.amazon.com/application-discovery/latest/APIReference/API_DescribeExportTasks.html}DescribeExportTasks}, \
-   instead.\n"]
+  "{!module-DescribeExportConfigurations} is deprecated. Use {{: \
+   https://docs.aws.amazon.com/application-discovery/latest/APIReference/API_DescribeExportTasks.html \
+   }DescribeExportTasks}, instead."]
 
 module DescribeExportTasks : sig
   val error_to_string :
@@ -545,7 +526,7 @@ module DescribeExportTasks : sig
 end
 [@@ocaml.doc
   "Retrieve status of one or more export tasks. You can retrieve the status of up to 100 export \
-   tasks.\n"]
+   tasks."]
 
 module DescribeImportTasks : sig
   val error_to_string :
@@ -584,7 +565,7 @@ module DescribeImportTasks : sig
 end
 [@@ocaml.doc
   "Returns an array of import tasks for your account, including status information, times, IDs, \
-   the Amazon S3 Object URL for the import file, and more.\n"]
+   the Amazon S3 Object URL for the import file, and more."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -626,23 +607,12 @@ module DescribeTags : sig
 end
 [@@ocaml.doc
   "Retrieves a list of configuration items that have tags as specified by the key-value pairs, \
-   name and value, passed to the optional parameter [filters].\n\n\
-  \ There are three valid tag filter names:\n\
+   name and value, passed to the optional parameter {!Types.type-describe_tags_request.filters}.\n\n\
+  \ There are three valid tag filter names:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  tagKey\n\
-  \            \n\
-  \             }\n\
-  \        {-  tagValue\n\
-  \            \n\
-  \             }\n\
-  \        {-  configurationId\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   Also, all configuration items associated with your user that have tags can be listed if you \
-   call [DescribeTags] as is without passing any parameters.\n\
-  \   "]
+   {ul {- tagKey} {- tagValue} {- configurationId}}\n\
+  \ Also, all configuration items associated with your user that have tags can be listed if you \
+   call {!module-DescribeTags} as is without passing any parameters."]
 
 module DisassociateConfigurationItemsFromApplication : sig
   val error_to_string :
@@ -679,7 +649,7 @@ module DisassociateConfigurationItemsFromApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Disassociates one or more configuration items from an application.\n"]
+[@@ocaml.doc "Disassociates one or more configuration items from an application."]
 
 module ExportConfigurations : sig
   val error_to_string :
@@ -720,13 +690,12 @@ module ExportConfigurations : sig
     result
 end
 [@@ocaml.doc
-  "Deprecated. Use [StartExportTask] instead.\n\n\
+  "Deprecated. Use {!module-StartExportTask} instead.\n\n\
   \ Exports all discovered configuration data to an Amazon S3 bucket or an application that \
    enables you to view and evaluate the data. Data includes tags and tag associations, processes, \
    connections, servers, and system performance. This API returns an export ID that you can query \
    using the {i DescribeExportConfigurations} API. The system imposes a limit of two configuration \
-   exports in six hours.\n\
-  \ "]
+   exports in six hours."]
 
 module GetDiscoverySummary : sig
   val error_to_string :
@@ -766,8 +735,7 @@ end
 [@@ocaml.doc
   "Retrieves a short summary of discovered assets.\n\n\
   \ This API operation takes no request parameters and is called as is at the command prompt as \
-   shown in the example.\n\
-  \ "]
+   shown in the example."]
 
 module ListConfigurations : sig
   val error_to_string :
@@ -809,7 +777,8 @@ module ListConfigurations : sig
 end
 [@@ocaml.doc
   "Retrieves a list of configuration items as specified by the value passed to the required \
-   parameter [configurationType]. Optional filtering may be applied to refine search results.\n"]
+   parameter {!Types.type-list_configurations_request.configuration_type}. Optional filtering may \
+   be applied to refine search results."]
 
 module ListServerNeighbors : sig
   val error_to_string :
@@ -846,7 +815,7 @@ module ListServerNeighbors : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves a list of servers that are one network hop away from a specified server.\n"]
+[@@ocaml.doc "Retrieves a list of servers that are one network hop away from a specified server."]
 
 module StartBatchDeleteConfigurationTask : sig
   val error_to_string :
@@ -890,8 +859,8 @@ module StartBatchDeleteConfigurationTask : sig
     result
 end
 [@@ocaml.doc
-  " Takes a list of configurationId as input and starts an asynchronous deletion task to remove \
-   the configurationItems. Returns a unique deletion task identifier. \n"]
+  "Takes a list of configurationId as input and starts an asynchronous deletion task to remove the \
+   configurationItems. Returns a unique deletion task identifier."]
 
 module StartContinuousExport : sig
   val error_to_string :
@@ -937,7 +906,7 @@ module StartContinuousExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Start the continuous flow of agent's discovered data into Amazon Athena.\n"]
+[@@ocaml.doc "Start the continuous flow of agent's discovered data into Amazon Athena."]
 
 module StartDataCollectionByAgentIds : sig
   val error_to_string :
@@ -974,7 +943,7 @@ module StartDataCollectionByAgentIds : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Instructs the specified agents to start collecting data.\n"]
+[@@ocaml.doc "Instructs the specified agents to start collecting data."]
 
 module StartExportTask : sig
   val error_to_string :
@@ -1020,23 +989,22 @@ end
   \  Exports might provide an estimate of fees and savings based on certain information that you \
    provide. Fee estimates do not include any taxes that might apply. Your actual fees and savings \
    depend on a variety of factors, including your actual usage of Amazon Web Services services, \
-   which might vary from the estimates provided in this report.\n\
-  \  \n\
-  \    If you do not specify [preferences] or [agentIds] in the filter, a summary of all servers, \
-   applications, tags, and performance is generated. This data is an aggregation of all server \
-   data collected through on-premises tooling, file import, application grouping and applying tags.\n\
-  \    \n\
-  \     If you specify [agentIds] in a filter, the task exports up to 72 hours of detailed data \
+   which might vary from the estimates provided in this report.\n\n\
+  \  If you do not specify {!Types.type-start_export_task_request.preferences} or [agentIds] in \
+   the filter, a summary of all servers, applications, tags, and performance is generated. This \
+   data is an aggregation of all server data collected through on-premises tooling, file import, \
+   application grouping and applying tags.\n\n\
+  \ If you specify [agentIds] in a filter, the task exports up to 72 hours of detailed data \
    collected by the identified Application Discovery Agent, including network, process, and \
-   performance details. A time range for exported agent data may be set by using [startTime] and \
-   [endTime]. Export of detailed agent data is limited to five concurrently running exports. \
-   Export of detailed agent data is limited to two exports per day.\n\
-  \     \n\
-  \      If you enable [ec2RecommendationsPreferences] in [preferences] , an Amazon EC2 instance \
-   matching the characteristics of each server in Application Discovery Service is generated. \
-   Changing the attributes of the [ec2RecommendationsPreferences] changes the criteria of the \
-   recommendation.\n\
-  \      "]
+   performance details. A time range for exported agent data may be set by using \
+   {!Types.type-start_export_task_request.start_time} and \
+   {!Types.type-start_export_task_request.end_time}. Export of detailed agent data is limited to \
+   five concurrently running exports. Export of detailed agent data is limited to two exports per \
+   day.\n\n\
+  \ If you enable [ec2RecommendationsPreferences] in \
+   {!Types.type-start_export_task_request.preferences} , an Amazon EC2 instance matching the \
+   characteristics of each server in Application Discovery Service is generated. Changing the \
+   attributes of the [ec2RecommendationsPreferences] changes the criteria of the recommendation."]
 
 module StartImportTask : sig
   val error_to_string :
@@ -1084,37 +1052,25 @@ end
    gives you the option to perform migration assessment and planning directly from your imported \
    data, including the ability to group your devices as applications and track their migration \
    status.\n\n\
-  \ To start an import request, do this:\n\
+  \ To start an import request, do this:\n\n\
   \ \n\
-  \  {ol\n\
-  \        {-  Download the specially formatted comma separated value (CSV) import template, which \
-   you can find here: \
-   {{:https://s3.us-west-2.amazonaws.com/templates-7cffcf56-bd96-4b1c-b45b-a5b42f282e46/import_template.csv}https://s3.us-west-2.amazonaws.com/templates-7cffcf56-bd96-4b1c-b45b-a5b42f282e46/import_template.csv}.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Fill out the template with your server and application data.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Upload your import file to an Amazon S3 bucket, and make a note of it's Object URL. \
-   Your import file must be in the CSV format.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Use the console or the [StartImportTask] command with the Amazon Web Services CLI \
-   or one of the Amazon Web Services SDKs to import the records from your file.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information, including step-by-step procedures, see \
-   {{:https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-import.html}Migration \
-   Hub Import} in the {i Amazon Web Services Application Discovery Service User Guide}.\n\
-  \   \n\
-  \     There are limits to the number of import tasks you can create (and delete) in an Amazon \
-   Web Services account. For more information, see \
-   {{:https://docs.aws.amazon.com/application-discovery/latest/userguide/ads_service_limits.html}Amazon \
-   Web Services Application Discovery Service Limits} in the {i Amazon Web Services Application \
-   Discovery Service User Guide}.\n\
-  \     \n\
-  \      "]
+   {ol {- Download the specially formatted comma separated value (CSV) import template, which you \
+   can find here: {{: \
+   https://s3.us-west-2.amazonaws.com/templates-7cffcf56-bd96-4b1c-b45b-a5b42f282e46/import_template.csv \
+   }https://s3.us-west-2.amazonaws.com/templates-7cffcf56-bd96-4b1c-b45b-a5b42f282e46/import_template.csv}.} \
+   {- Fill out the template with your server and application data.} {- Upload your import file to \
+   an Amazon S3 bucket, and make a note of it's Object URL. Your import file must be in the CSV \
+   format.} {- Use the console or the {!module-StartImportTask} command with the Amazon Web \
+   Services CLI or one of the Amazon Web Services SDKs to import the records from your file.}}\n\
+  \ For more information, including step-by-step procedures, see {{: \
+   https://docs.aws.amazon.com/application-discovery/latest/userguide/discovery-import.html \
+   }Migration Hub Import} in the {i Amazon Web Services Application Discovery Service User \
+   Guide}.\n\n\
+  \  There are limits to the number of import tasks you can create (and delete) in an Amazon Web \
+   Services account. For more information, see {{: \
+   https://docs.aws.amazon.com/application-discovery/latest/userguide/ads_service_limits.html \
+   }Amazon Web Services Application Discovery Service Limits} in the {i Amazon Web Services \
+   Application Discovery Service User Guide}."]
 
 module StopContinuousExport : sig
   val error_to_string :
@@ -1160,7 +1116,7 @@ module StopContinuousExport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stop the continuous flow of agent's discovered data into Amazon Athena.\n"]
+[@@ocaml.doc "Stop the continuous flow of agent's discovered data into Amazon Athena."]
 
 module StopDataCollectionByAgentIds : sig
   val error_to_string :
@@ -1197,7 +1153,7 @@ module StopDataCollectionByAgentIds : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Instructs the specified agents to stop collecting data.\n"]
+[@@ocaml.doc "Instructs the specified agents to stop collecting data."]
 
 module UpdateApplication : sig
   val error_to_string :
@@ -1234,4 +1190,4 @@ module UpdateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates metadata about an application.\n"]
+[@@ocaml.doc "Updates metadata about an application."]

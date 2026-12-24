@@ -1,4 +1,19 @@
-(** SNS client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Simple Notification Service (Amazon SNS) is a web service that enables you to build \
+ distributed web-enabled applications. Applications can use Amazon SNS to easily push real-time \
+ notification messages to interested subscribers over multiple delivery protocols. For more \
+ information about this product see the {{: http://aws.amazon.com/sns/ }Amazon SNS product page}. \
+ For detailed information about Amazon SNS features and their associated API calls, see the {{: \
+ https://docs.aws.amazon.com/sns/latest/dg/ }Amazon SNS Developer Guide}. \n\n\
+\ For information on the permissions you need to use this API, see {{: \
+ https://docs.aws.amazon.com/sns/latest/dg/sns-authentication-and-access-control.html }Identity \
+ and access management in Amazon SNS} in the {i Amazon SNS Developer Guide.} \n\n\
+\ We also provide SDKs that enable you to access Amazon SNS from your preferred programming \
+ language. The SDKs contain functionality that automatically takes care of tasks such as: \
+ cryptographically signing your service requests, retrying requests, and handling error responses. \
+ For a list of available SDKs, go to {{: http://aws.amazon.com/tools/ }Tools for Amazon Web \
+ Services}.\n\n\
+ SNS client library built on EIO."]
 
 open Types
 
@@ -376,9 +391,8 @@ end
   "Adds a statement to a topic's access control policy, granting access for the specified Amazon \
    Web Services accounts to the specified actions.\n\n\
   \  To remove the ability to change topic permissions, you must deny permissions to the \
-   [AddPermission], [RemovePermission], and [SetTopicAttributes] actions in your IAM policy.\n\
-  \  \n\
-  \   "]
+   {!module-AddPermission}, {!module-RemovePermission}, and {!module-SetTopicAttributes} actions \
+   in your IAM policy."]
 
 module CheckIfPhoneNumberIsOptedOut : sig
   val error_to_string :
@@ -416,8 +430,8 @@ end
   "Accepts a phone number and indicates whether the phone holder has opted out of receiving SMS \
    messages from your Amazon Web Services account. You cannot send SMS messages to a number that \
    is opted out.\n\n\
-  \ To resume sending messages, you can opt in the number by using the [OptInPhoneNumber] action.\n\
-  \ "]
+  \ To resume sending messages, you can opt in the number by using the {!module-OptInPhoneNumber} \
+   action."]
 
 module ConfirmSubscription : sig
   val error_to_string :
@@ -462,9 +476,10 @@ module ConfirmSubscription : sig
 end
 [@@ocaml.doc
   "Verifies an endpoint owner's intent to receive messages by validating the token sent to the \
-   endpoint by an earlier [Subscribe] action. If the token is valid, the action creates a new \
-   subscription and returns its Amazon Resource Name (ARN). This call requires an AWS signature \
-   only when the [AuthenticateOnUnsubscribe] flag is set to \"true\".\n"]
+   endpoint by an earlier {!module-Subscribe} action. If the token is valid, the action creates a \
+   new subscription and returns its Amazon Resource Name (ARN). This call requires an AWS \
+   signature only when the {!Types.type-confirm_subscription_input.authenticate_on_unsubscribe} \
+   flag is set to \"true\"."]
 
 module CreatePlatformApplication : sig
   val error_to_string :
@@ -499,49 +514,26 @@ end
   "Creates a platform application object for one of the supported push notification services, such \
    as APNS and GCM (Firebase Cloud Messaging), to which devices and mobile apps may register. You \
    must specify [PlatformPrincipal] and [PlatformCredential] attributes when using the \
-   [CreatePlatformApplication] action.\n\n\
-  \  [PlatformPrincipal] and [PlatformCredential] are received from the notification service.\n\
+   {!module-CreatePlatformApplication} action.\n\n\
+  \  [PlatformPrincipal] and [PlatformCredential] are received from the notification service.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  For ADM, [PlatformPrincipal] is [client id] and [PlatformCredential] is [client \
-   secret].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For APNS and [APNS_SANDBOX] using certificate credentials, [PlatformPrincipal] is \
-   [SSL certificate] and [PlatformCredential] is [private key].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For APNS and [APNS_SANDBOX] using token credentials, [PlatformPrincipal] is \
-   [signing key ID] and [PlatformCredential] is [signing key].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For Baidu, [PlatformPrincipal] is [API key] and [PlatformCredential] is [secret key].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For GCM (Firebase Cloud Messaging) using key credentials, there is no \
-   [PlatformPrincipal]. The [PlatformCredential] is [API key].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For GCM (Firebase Cloud Messaging) using token credentials, there is no \
-   [PlatformPrincipal]. The [PlatformCredential] is a JSON formatted private key file. When using \
-   the Amazon Web Services CLI or Amazon Web Services SDKs, the file must be in string format and \
-   special characters must be ignored. To format the file correctly, Amazon SNS recommends using \
-   the following command: [SERVICE_JSON=$(jq @json < service.json)].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For MPNS, [PlatformPrincipal] is [TLS certificate] and [PlatformCredential] is \
-   [private key].\n\
-  \            \n\
-  \             }\n\
-  \        {-  For WNS, [PlatformPrincipal] is [Package Security\n\
-  \                        Identifier] and [PlatformCredential] is [secret\n\
-  \                        key].\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   You can use the returned [PlatformApplicationArn] as an attribute for the \
-   [CreatePlatformEndpoint] action.\n\
-  \   "]
+   {ul {- For ADM, [PlatformPrincipal] is [client id] and [PlatformCredential] is [client \
+   secret].} {- For APNS and [APNS_SANDBOX] using certificate credentials, [PlatformPrincipal] is \
+   [SSL certificate] and [PlatformCredential] is [private key].} {- For APNS and [APNS_SANDBOX] \
+   using token credentials, [PlatformPrincipal] is [signing key ID] and [PlatformCredential] is \
+   [signing key].} {- For Baidu, [PlatformPrincipal] is [API key] and [PlatformCredential] is \
+   [secret key].} {- For GCM (Firebase Cloud Messaging) using key credentials, there is no \
+   [PlatformPrincipal]. The [PlatformCredential] is [API key].} {- For GCM (Firebase Cloud \
+   Messaging) using token credentials, there is no [PlatformPrincipal]. The [PlatformCredential] \
+   is a JSON formatted private key file. When using the Amazon Web Services CLI or Amazon Web \
+   Services SDKs, the file must be in string format and special characters must be ignored. To \
+   format the file correctly, Amazon SNS recommends using the following command: \
+   [SERVICE_JSON=$(jq @json < service.json)].} {- For MPNS, [PlatformPrincipal] is [TLS \
+   certificate] and [PlatformCredential] is [private key].} {- For WNS, [PlatformPrincipal] is \
+   [Package Security Identifier] and [PlatformCredential] is [secret key].}}\n\
+  \ You can use the returned \
+   {!Types.type-create_platform_application_response.platform_application_arn} as an attribute for \
+   the {!module-CreatePlatformEndpoint} action."]
 
 module CreatePlatformEndpoint : sig
   val error_to_string :
@@ -577,19 +569,19 @@ module CreatePlatformEndpoint : sig
 end
 [@@ocaml.doc
   "Creates an endpoint for a device and mobile app on one of the supported push notification \
-   services, such as GCM (Firebase Cloud Messaging) and APNS. [CreatePlatformEndpoint] requires \
-   the [PlatformApplicationArn] that is returned from [CreatePlatformApplication]. You can use the \
-   returned [EndpointArn] to send a message to a mobile app or by the [Subscribe] action for \
-   subscription to a topic. The [CreatePlatformEndpoint] action is idempotent, so if the requester \
-   already owns an endpoint with the same device token and attributes, that endpoint's ARN is \
-   returned without creating a new endpoint. For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. \n\n\
-  \ When using [CreatePlatformEndpoint] with Baidu, two attributes must be provided: ChannelId and \
-   UserId. The token field must also contain the ChannelId. For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePushBaiduEndpoint.html}Creating an Amazon \
-   SNS Endpoint for Baidu}. \n\
-  \ "]
+   services, such as GCM (Firebase Cloud Messaging) and APNS. {!module-CreatePlatformEndpoint} \
+   requires the {!Types.type-create_platform_endpoint_input.platform_application_arn} that is \
+   returned from {!module-CreatePlatformApplication}. You can use the returned \
+   {!Types.type-create_endpoint_response.endpoint_arn} to send a message to a mobile app or by the \
+   {!module-Subscribe} action for subscription to a topic. The {!module-CreatePlatformEndpoint} \
+   action is idempotent, so if the requester already owns an endpoint with the same device token \
+   and attributes, that endpoint's ARN is returned without creating a new endpoint. For more \
+   information, see {{: https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon \
+   SNS Mobile Push Notifications}. \n\n\
+  \ When using {!module-CreatePlatformEndpoint} with Baidu, two attributes must be provided: \
+   ChannelId and UserId. The token field must also contain the ChannelId. For more information, \
+   see {{: https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePushBaiduEndpoint.html }Creating an \
+   Amazon SNS Endpoint for Baidu}."]
 
 module CreateSMSSandboxPhoneNumber : sig
   val error_to_string :
@@ -637,10 +629,9 @@ end
    features without risking your reputation as an SMS sender. While your Amazon Web Services \
    account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can \
    send SMS messages only to verified destination phone numbers. For more information, including \
-   how to move out of the sandbox to send messages without restrictions, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
-   SNS Developer Guide}.\n\
-  \ "]
+   how to move out of the sandbox to send messages without restrictions, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
+   SNS Developer Guide}."]
 
 module CreateTopic : sig
   val error_to_string :
@@ -691,11 +682,11 @@ module CreateTopic : sig
 end
 [@@ocaml.doc
   "Creates a topic to which notifications can be published. Users can create at most 100,000 \
-   standard topics (at most 1,000 FIFO topics). For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html}Creating an Amazon SNS \
-   topic} in the {i Amazon SNS Developer Guide}. This action is idempotent, so if the requester \
-   already owns a topic with the specified name, that topic's ARN is returned without creating a \
-   new topic.\n"]
+   standard topics (at most 1,000 FIFO topics). For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-create-topic.html }Creating an Amazon SNS topic} \
+   in the {i Amazon SNS Developer Guide}. This action is idempotent, so if the requester already \
+   owns a topic with the specified name, that topic's ARN is returned without creating a new \
+   topic."]
 
 module DeleteEndpoint : sig
   val error_to_string :
@@ -728,11 +719,10 @@ module DeleteEndpoint : sig
 end
 [@@ocaml.doc
   "Deletes the endpoint for a device and mobile app from Amazon SNS. This action is idempotent. \
-   For more information, see {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using \
-   Amazon SNS Mobile Push Notifications}. \n\n\
+   For more information, see {{: https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html \
+   }Using Amazon SNS Mobile Push Notifications}. \n\n\
   \ When you delete an endpoint that is also subscribed to a topic, then you must also unsubscribe \
-   the endpoint from the topic.\n\
-  \ "]
+   the endpoint from the topic."]
 
 module DeletePlatformApplication : sig
   val error_to_string :
@@ -765,9 +755,9 @@ module DeletePlatformApplication : sig
 end
 [@@ocaml.doc
   "Deletes a platform application object for one of the supported push notification services, such \
-   as APNS and GCM (Firebase Cloud Messaging). For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. \n"]
+   as APNS and GCM (Firebase Cloud Messaging). For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile Push \
+   Notifications}."]
 
 module DeleteSMSSandboxPhoneNumber : sig
   val error_to_string :
@@ -814,10 +804,9 @@ end
    features without risking your reputation as an SMS sender. While your Amazon Web Services \
    account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can \
    send SMS messages only to verified destination phone numbers. For more information, including \
-   how to move out of the sandbox to send messages without restrictions, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
-   SNS Developer Guide}.\n\
-  \ "]
+   how to move out of the sandbox to send messages without restrictions, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
+   SNS Developer Guide}."]
 
 module DeleteTopic : sig
   val error_to_string :
@@ -866,7 +855,7 @@ end
 [@@ocaml.doc
   "Deletes a topic and all its subscriptions. Deleting a topic might prevent some messages \
    previously sent to the topic from being delivered to subscribers. This action is idempotent, so \
-   deleting a topic that does not exist does not result in an error.\n"]
+   deleting a topic that does not exist does not result in an error."]
 
 module GetDataProtectionPolicy : sig
   val error_to_string :
@@ -904,8 +893,9 @@ module GetDataProtectionPolicy : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the specified inline [DataProtectionPolicy] document that is stored in the specified \
-   Amazon SNS topic. \n"]
+  "Retrieves the specified inline \
+   {!Types.type-get_data_protection_policy_response.data_protection_policy} document that is \
+   stored in the specified Amazon SNS topic."]
 
 module GetEndpointAttributes : sig
   val error_to_string :
@@ -941,9 +931,9 @@ module GetEndpointAttributes : sig
 end
 [@@ocaml.doc
   "Retrieves the endpoint attributes for a device on one of the supported push notification \
-   services, such as GCM (Firebase Cloud Messaging) and APNS. For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. \n"]
+   services, such as GCM (Firebase Cloud Messaging) and APNS. For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile Push \
+   Notifications}."]
 
 module GetPlatformApplicationAttributes : sig
   val error_to_string :
@@ -979,9 +969,9 @@ module GetPlatformApplicationAttributes : sig
 end
 [@@ocaml.doc
   "Retrieves the attributes of the platform application object for the supported push notification \
-   services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. \n"]
+   services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile Push \
+   Notifications}."]
 
 module GetSMSAttributes : sig
   val error_to_string :
@@ -1017,8 +1007,7 @@ module GetSMSAttributes : sig
 end
 [@@ocaml.doc
   "Returns the settings for sending SMS messages from your Amazon Web Services account.\n\n\
-  \ These settings are set with the [SetSMSAttributes] action.\n\
-  \ "]
+  \ These settings are set with the {!module-SetSMSAttributes} action."]
 
 module GetSMSSandboxAccountStatus : sig
   val error_to_string :
@@ -1057,10 +1046,9 @@ end
    features without risking your reputation as an SMS sender. While your Amazon Web Services \
    account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can \
    send SMS messages only to verified destination phone numbers. For more information, including \
-   how to move out of the sandbox to send messages without restrictions, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
-   SNS Developer Guide}.\n\
-  \ "]
+   how to move out of the sandbox to send messages without restrictions, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
+   SNS Developer Guide}."]
 
 module GetSubscriptionAttributes : sig
   val error_to_string :
@@ -1094,7 +1082,7 @@ module GetSubscriptionAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns all of the properties of a subscription.\n"]
+[@@ocaml.doc "Returns all of the properties of a subscription."]
 
 module GetTopicAttributes : sig
   val error_to_string :
@@ -1133,7 +1121,7 @@ module GetTopicAttributes : sig
 end
 [@@ocaml.doc
   "Returns all of the properties of a topic. Topic properties returned might differ based on the \
-   authorization of the user.\n"]
+   authorization of the user."]
 
 module ListEndpointsByPlatformApplication : sig
   val error_to_string :
@@ -1170,15 +1158,14 @@ end
 [@@ocaml.doc
   "Lists the endpoints and endpoint attributes for devices in a supported push notification \
    service, such as GCM (Firebase Cloud Messaging) and APNS. The results for \
-   [ListEndpointsByPlatformApplication] are paginated and return a limited list of endpoints, up \
-   to 100. If additional records are available after the first page results, then a NextToken \
-   string will be returned. To receive the next page, you call \
-   [ListEndpointsByPlatformApplication] again using the NextToken string received from the \
+   {!module-ListEndpointsByPlatformApplication} are paginated and return a limited list of \
+   endpoints, up to 100. If additional records are available after the first page results, then a \
+   NextToken string will be returned. To receive the next page, you call \
+   {!module-ListEndpointsByPlatformApplication} again using the NextToken string received from the \
    previous call. When there are no more records to return, NextToken will be null. For more \
-   information, see {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon \
+   information, see {{: https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon \
    SNS Mobile Push Notifications}. \n\n\
-  \ This action is throttled at 30 transactions per second (TPS).\n\
-  \ "]
+  \ This action is throttled at 30 transactions per second (TPS)."]
 
 module ListOriginationNumbers : sig
   val error_to_string :
@@ -1217,9 +1204,9 @@ module ListOriginationNumbers : sig
 end
 [@@ocaml.doc
   "Lists the calling Amazon Web Services account's dedicated origination numbers and their \
-   metadata. For more information about origination numbers, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/channels-sms-originating-identities-origination-numbers.html}Origination \
-   numbers} in the {i Amazon SNS Developer Guide}.\n"]
+   metadata. For more information about origination numbers, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/channels-sms-originating-identities-origination-numbers.html \
+   }Origination numbers} in the {i Amazon SNS Developer Guide}."]
 
 module ListPhoneNumbersOptedOut : sig
   val error_to_string :
@@ -1256,12 +1243,11 @@ end
 [@@ocaml.doc
   "Returns a list of phone numbers that are opted out, meaning you cannot send SMS messages to \
    them.\n\n\
-  \ The results for [ListPhoneNumbersOptedOut] are paginated, and each page returns up to 100 \
-   phone numbers. If additional phone numbers are available after the first page of results, then \
-   a [NextToken] string will be returned. To receive the next page, you call \
-   [ListPhoneNumbersOptedOut] again using the [NextToken] string received from the previous call. \
-   When there are no more records to return, [NextToken] will be null.\n\
-  \ "]
+  \ The results for {!module-ListPhoneNumbersOptedOut} are paginated, and each page returns up to \
+   100 phone numbers. If additional phone numbers are available after the first page of results, \
+   then a [NextToken] string will be returned. To receive the next page, you call \
+   {!module-ListPhoneNumbersOptedOut} again using the [NextToken] string received from the \
+   previous call. When there are no more records to return, [NextToken] will be null."]
 
 module ListPlatformApplications : sig
   val error_to_string :
@@ -1294,15 +1280,15 @@ module ListPlatformApplications : sig
 end
 [@@ocaml.doc
   "Lists the platform application objects for the supported push notification services, such as \
-   APNS and GCM (Firebase Cloud Messaging). The results for [ListPlatformApplications] are \
+   APNS and GCM (Firebase Cloud Messaging). The results for {!module-ListPlatformApplications} are \
    paginated and return a limited list of applications, up to 100. If additional records are \
    available after the first page results, then a NextToken string will be returned. To receive \
-   the next page, you call [ListPlatformApplications] using the NextToken string received from the \
-   previous call. When there are no more records to return, [NextToken] will be null. For more \
-   information, see {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon \
-   SNS Mobile Push Notifications}. \n\n\
-  \ This action is throttled at 15 transactions per second (TPS).\n\
-  \ "]
+   the next page, you call {!module-ListPlatformApplications} using the NextToken string received \
+   from the previous call. When there are no more records to return, \
+   {!Types.type-list_platform_applications_input.next_token} will be null. For more information, \
+   see {{: https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile \
+   Push Notifications}. \n\n\
+  \ This action is throttled at 15 transactions per second (TPS)."]
 
 module ListSMSSandboxPhoneNumbers : sig
   val error_to_string :
@@ -1347,10 +1333,9 @@ end
    features without risking your reputation as an SMS sender. While your Amazon Web Services \
    account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can \
    send SMS messages only to verified destination phone numbers. For more information, including \
-   how to move out of the sandbox to send messages without restrictions, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
-   SNS Developer Guide}.\n\
-  \ "]
+   how to move out of the sandbox to send messages without restrictions, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
+   SNS Developer Guide}."]
 
 module ListSubscriptions : sig
   val error_to_string :
@@ -1383,10 +1368,11 @@ module ListSubscriptions : sig
 end
 [@@ocaml.doc
   "Returns a list of the requester's subscriptions. Each call returns a limited list of \
-   subscriptions, up to 100. If there are more subscriptions, a [NextToken] is also returned. Use \
-   the [NextToken] parameter in a new [ListSubscriptions] call to get further results.\n\n\
-  \ This action is throttled at 30 transactions per second (TPS).\n\
-  \ "]
+   subscriptions, up to 100. If there are more subscriptions, a \
+   {!Types.type-list_subscriptions_input.next_token} is also returned. Use the \
+   {!Types.type-list_subscriptions_input.next_token} parameter in a new \
+   {!module-ListSubscriptions} call to get further results.\n\n\
+  \ This action is throttled at 30 transactions per second (TPS)."]
 
 module ListSubscriptionsByTopic : sig
   val error_to_string :
@@ -1422,10 +1408,11 @@ module ListSubscriptionsByTopic : sig
 end
 [@@ocaml.doc
   "Returns a list of the subscriptions to a specific topic. Each call returns a limited list of \
-   subscriptions, up to 100. If there are more subscriptions, a [NextToken] is also returned. Use \
-   the [NextToken] parameter in a new [ListSubscriptionsByTopic] call to get further results.\n\n\
-  \ This action is throttled at 30 transactions per second (TPS).\n\
-  \ "]
+   subscriptions, up to 100. If there are more subscriptions, a \
+   {!Types.type-list_subscriptions_by_topic_input.next_token} is also returned. Use the \
+   {!Types.type-list_subscriptions_by_topic_input.next_token} parameter in a new \
+   {!module-ListSubscriptionsByTopic} call to get further results.\n\n\
+  \ This action is throttled at 30 transactions per second (TPS)."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1463,9 +1450,9 @@ module ListTagsForResource : sig
     result
 end
 [@@ocaml.doc
-  "List all tags added to the specified Amazon SNS topic. For an overview, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html}Amazon SNS Tags} in the {i Amazon \
-   Simple Notification Service Developer Guide}.\n"]
+  "List all tags added to the specified Amazon SNS topic. For an overview, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html }Amazon SNS Tags} in the {i Amazon \
+   Simple Notification Service Developer Guide}."]
 
 module ListTopics : sig
   val error_to_string :
@@ -1498,10 +1485,10 @@ module ListTopics : sig
 end
 [@@ocaml.doc
   "Returns a list of the requester's topics. Each call returns a limited list of topics, up to \
-   100. If there are more topics, a [NextToken] is also returned. Use the [NextToken] parameter in \
-   a new [ListTopics] call to get further results.\n\n\
-  \ This action is throttled at 30 transactions per second (TPS).\n\
-  \ "]
+   100. If there are more topics, a {!Types.type-list_topics_input.next_token} is also returned. \
+   Use the {!Types.type-list_topics_input.next_token} parameter in a new {!module-ListTopics} call \
+   to get further results.\n\n\
+  \ This action is throttled at 30 transactions per second (TPS)."]
 
 module OptInPhoneNumber : sig
   val error_to_string :
@@ -1538,8 +1525,7 @@ end
 [@@ocaml.doc
   "Use this request to opt in a phone number that is opted out, which enables you to resume \
    sending SMS messages to the number.\n\n\
-  \ You can opt in a phone number only once every 30 days.\n\
-  \ "]
+  \ You can opt in a phone number only once every 30 days."]
 
 module Publish : sig
   val error_to_string :
@@ -1608,26 +1594,21 @@ module Publish : sig
 end
 [@@ocaml.doc
   "Sends a message to an Amazon SNS topic, a text message (SMS message) directly to a phone \
-   number, or a message to a mobile platform endpoint (when you specify the [TargetArn]).\n\n\
+   number, or a message to a mobile platform endpoint (when you specify the \
+   {!Types.type-publish_input.target_arn}).\n\n\
   \ If you send a message to a topic, Amazon SNS delivers the message to each endpoint that is \
    subscribed to the topic. The format of the message depends on the notification protocol for \
-   each subscribed endpoint.\n\
-  \ \n\
-  \  When a [messageId] is returned, the message is saved and Amazon SNS immediately delivers it \
-   to subscribers.\n\
-  \  \n\
-  \   To use the [Publish] action for publishing a message to a mobile endpoint, such as an app on \
-   a Kindle device or mobile phone, you must specify the EndpointArn for the TargetArn parameter. \
-   The EndpointArn is returned when making a call with the [CreatePlatformEndpoint] action. \n\
-  \   \n\
-  \    For more information about formatting messages, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-custommessage.html}Send Custom \
-   Platform-Specific Payloads in Messages to Mobile Devices}. \n\
-  \    \n\
-  \      You can publish messages only to topics and endpoints in the same Amazon Web Services \
-   Region.\n\
-  \      \n\
-  \       "]
+   each subscribed endpoint.\n\n\
+  \ When a {!Types.type-message_id} is returned, the message is saved and Amazon SNS immediately \
+   delivers it to subscribers.\n\n\
+  \ To use the {!module-Publish} action for publishing a message to a mobile endpoint, such as an \
+   app on a Kindle device or mobile phone, you must specify the EndpointArn for the TargetArn \
+   parameter. The EndpointArn is returned when making a call with the \
+   {!module-CreatePlatformEndpoint} action. \n\n\
+  \ For more information about formatting messages, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/mobile-push-send-custommessage.html }Send Custom \
+   Platform-Specific Payloads in Messages to Mobile Devices}. \n\n\
+  \  You can publish messages only to topics and endpoints in the same Amazon Web Services Region."]
 
 module PublishBatch : sig
   val error_to_string :
@@ -1711,38 +1692,29 @@ module PublishBatch : sig
 end
 [@@ocaml.doc
   "Publishes up to 10 messages to the specified topic in a single batch. This is a batch version \
-   of the [Publish] API. If you try to send more than 10 messages in a single batch request, you \
-   will receive a [TooManyEntriesInBatchRequest] exception.\n\n\
+   of the {!module-Publish} API. If you try to send more than 10 messages in a single batch \
+   request, you will receive a [TooManyEntriesInBatchRequest] exception.\n\n\
   \ For FIFO topics, multiple messages within a single batch are published in the order they are \
-   sent, and messages are deduplicated within the batch and across batches for five minutes.\n\
-  \ \n\
-  \  The result of publishing each message is reported individually in the response. Because the \
+   sent, and messages are deduplicated within the batch and across batches for five minutes.\n\n\
+  \ The result of publishing each message is reported individually in the response. Because the \
    batch request can result in a combination of successful and unsuccessful actions, you should \
-   check for batch errors even when the call returns an HTTP status code of 200.\n\
-  \  \n\
-  \   The maximum allowed individual message size and the maximum total payload size (the sum of \
-   the individual lengths of all of the batched messages) are both 256 KB (262,144 bytes).\n\
-  \   \n\
-  \     The [PublishBatch] API can send up to 10 messages at a time. If you attempt to send more \
-   than 10 messages in one request, you will encounter a [TooManyEntriesInBatchRequest] exception. \
-   In such cases, split your messages into multiple requests, each containing no more than 10 \
-   messages.\n\
-  \     \n\
-  \       Some actions take lists of parameters. These lists are specified using the [param.n] \
+   check for batch errors even when the call returns an HTTP status code of 200.\n\n\
+  \ The maximum allowed individual message size and the maximum total payload size (the sum of the \
+   individual lengths of all of the batched messages) are both 256 KB (262,144 bytes).\n\n\
+  \  The {!module-PublishBatch} API can send up to 10 messages at a time. If you attempt to send \
+   more than 10 messages in one request, you will encounter a [TooManyEntriesInBatchRequest] \
+   exception. In such cases, split your messages into multiple requests, each containing no more \
+   than 10 messages.\n\n\
+  \  Some actions take lists of parameters. These lists are specified using the [param.n] \
    notation. Values of [n] are integers starting from {b 1}. For example, a parameter list with \
-   two elements looks like this:\n\
-  \       \n\
-  \         [&AttributeName.1=first] \n\
-  \        \n\
-  \          [&AttributeName.2=second] \n\
-  \         \n\
-  \          If you send a batch message to a topic, Amazon SNS publishes the batch message to \
-   each endpoint that is subscribed to the topic. The format of the batch message depends on the \
-   notification protocol for each subscribed endpoint.\n\
-  \          \n\
-  \           When a [messageId] is returned, the batch message is saved, and Amazon SNS \
-   immediately delivers the message to subscribers.\n\
-  \           "]
+   two elements looks like this:\n\n\
+  \  [&AttributeName.1=first] \n\n\
+  \  [&AttributeName.2=second] \n\n\
+  \ If you send a batch message to a topic, Amazon SNS publishes the batch message to each \
+   endpoint that is subscribed to the topic. The format of the batch message depends on the \
+   notification protocol for each subscribed endpoint.\n\n\
+  \ When a {!Types.type-message_id} is returned, the batch message is saved, and Amazon SNS \
+   immediately delivers the message to subscribers."]
 
 module PutDataProtectionPolicy : sig
   val error_to_string :
@@ -1780,7 +1752,7 @@ module PutDataProtectionPolicy : sig
     result
 end
 [@@ocaml.doc
-  "Adds or updates an inline policy document that is stored in the specified Amazon SNS topic.\n"]
+  "Adds or updates an inline policy document that is stored in the specified Amazon SNS topic."]
 
 module RemovePermission : sig
   val error_to_string :
@@ -1817,9 +1789,8 @@ end
 [@@ocaml.doc
   "Removes a statement from a topic's access control policy.\n\n\
   \  To remove the ability to change topic permissions, you must deny permissions to the \
-   [AddPermission], [RemovePermission], and [SetTopicAttributes] actions in your IAM policy.\n\
-  \  \n\
-  \   "]
+   {!module-AddPermission}, {!module-RemovePermission}, and {!module-SetTopicAttributes} actions \
+   in your IAM policy."]
 
 module SetEndpointAttributes : sig
   val error_to_string :
@@ -1855,9 +1826,9 @@ module SetEndpointAttributes : sig
 end
 [@@ocaml.doc
   "Sets the attributes for an endpoint for a device on one of the supported push notification \
-   services, such as GCM (Firebase Cloud Messaging) and APNS. For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. \n"]
+   services, such as GCM (Firebase Cloud Messaging) and APNS. For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile Push \
+   Notifications}."]
 
 module SetPlatformApplicationAttributes : sig
   val error_to_string :
@@ -1893,11 +1864,11 @@ module SetPlatformApplicationAttributes : sig
 end
 [@@ocaml.doc
   "Sets the attributes of the platform application object for the supported push notification \
-   services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html}Using Amazon SNS Mobile Push \
-   Notifications}. For information on configuring attributes for message delivery status, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html}Using Amazon SNS Application \
-   Attributes for Message Delivery Status}. \n"]
+   services, such as APNS and GCM (Firebase Cloud Messaging). For more information, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/SNSMobilePush.html }Using Amazon SNS Mobile Push \
+   Notifications}. For information on configuring attributes for message delivery status, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-msg-status.html }Using Amazon SNS Application \
+   Attributes for Message Delivery Status}."]
 
 module SetSMSAttributes : sig
   val error_to_string :
@@ -1934,15 +1905,12 @@ end
 [@@ocaml.doc
   "Use this request to set the default settings for sending SMS messages and receiving daily SMS \
    usage reports.\n\n\
-  \ You can override some of these settings for a single message when you use the [Publish] action \
-   with the [MessageAttributes.entry.N] parameter. For more information, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sms_publish-to-phone.html}Publishing to a mobile \
-   phone} in the {i Amazon SNS Developer Guide}.\n\
-  \ \n\
-  \   To use this operation, you must grant the Amazon SNS service principal ([sns.amazonaws.com]) \
-   permission to perform the [s3:ListBucket] action. \n\
-  \   \n\
-  \    "]
+  \ You can override some of these settings for a single message when you use the \
+   {!module-Publish} action with the [MessageAttributes.entry.N] parameter. For more information, \
+   see {{: https://docs.aws.amazon.com/sns/latest/dg/sms_publish-to-phone.html }Publishing to a \
+   mobile phone} in the {i Amazon SNS Developer Guide}.\n\n\
+  \  To use this operation, you must grant the Amazon SNS service principal ([sns.amazonaws.com]) \
+   permission to perform the [s3:ListBucket] action."]
 
 module SetSubscriptionAttributes : sig
   val error_to_string :
@@ -1982,8 +1950,7 @@ module SetSubscriptionAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Allows a subscription owner to set an attribute of the subscription to a new value.\n"]
+[@@ocaml.doc "Allows a subscription owner to set an attribute of the subscription to a new value."]
 
 module SetTopicAttributes : sig
   val error_to_string :
@@ -2023,9 +1990,8 @@ end
 [@@ocaml.doc
   "Allows a topic owner to set an attribute of the topic to a new value.\n\n\
   \  To remove the ability to change topic permissions, you must deny permissions to the \
-   [AddPermission], [RemovePermission], and [SetTopicAttributes] actions in your IAM policy.\n\
-  \  \n\
-  \   "]
+   {!module-AddPermission}, {!module-RemovePermission}, and {!module-SetTopicAttributes} actions \
+   in your IAM policy."]
 
 module Subscribe : sig
   val error_to_string :
@@ -2074,12 +2040,10 @@ end
 [@@ocaml.doc
   "Subscribes an endpoint to an Amazon SNS topic. If the endpoint type is HTTP/S or email, or if \
    the endpoint and the topic are not in the same Amazon Web Services account, the endpoint owner \
-   must run the [ConfirmSubscription] action to confirm the subscription.\n\n\
-  \ You call the [ConfirmSubscription] action with the token from the subscription response. \
-   Confirmation tokens are valid for two days.\n\
-  \ \n\
-  \  This action is throttled at 100 transactions per second (TPS).\n\
-  \  "]
+   must run the {!module-ConfirmSubscription} action to confirm the subscription.\n\n\
+  \ You call the {!module-ConfirmSubscription} action with the token from the subscription \
+   response. Confirmation tokens are valid for two days.\n\n\
+  \ This action is throttled at 100 transactions per second (TPS)."]
 
 module TagResource : sig
   val error_to_string :
@@ -2123,34 +2087,18 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  "Add tags to the specified Amazon SNS topic. For an overview, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html}Amazon SNS Tags} in the {i Amazon \
-   SNS Developer Guide}.\n\n\
-  \ When you use topic tags, keep the following guidelines in mind:\n\
+  "Add tags to the specified Amazon SNS topic. For an overview, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html }Amazon SNS Tags} in the {i Amazon SNS \
+   Developer Guide}.\n\n\
+  \ When you use topic tags, keep the following guidelines in mind:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Adding more than 50 tags to a topic isn't recommended.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Tags don't have any semantic meaning. Amazon SNS interprets tags as character \
-   strings.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Tags are case-sensitive.\n\
-  \            \n\
-  \             }\n\
-  \        {-  A new tag with a key identical to that of an existing tag overwrites the existing \
-   tag.\n\
-  \            \n\
-  \             }\n\
-  \        {-  Tagging actions are limited to 10 TPS per Amazon Web Services account, per Amazon \
-   Web Services Region. If your application requires a higher throughput, file a \
-   {{:https://console.aws.amazon.com/support/home#/case/create?issueType=technical}technical \
-   support request}.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Adding more than 50 tags to a topic isn't recommended.} {- Tags don't have any semantic \
+   meaning. Amazon SNS interprets tags as character strings.} {- Tags are case-sensitive.} {- A \
+   new tag with a key identical to that of an existing tag overwrites the existing tag.} {- \
+   Tagging actions are limited to 10 TPS per Amazon Web Services account, per Amazon Web Services \
+   Region. If your application requires a higher throughput, file a {{: \
+   https://console.aws.amazon.com/support/home#/case/create?issueType=technical }technical support \
+   request}.}}"]
 
 module Unsubscribe : sig
   val error_to_string :
@@ -2190,12 +2138,11 @@ end
 [@@ocaml.doc
   "Deletes a subscription. If the subscription requires authentication for deletion, only the \
    owner of the subscription or the topic's owner can unsubscribe, and an Amazon Web Services \
-   signature is required. If the [Unsubscribe] call does not require authentication and the \
-   requester is not the subscription owner, a final cancellation message is delivered to the \
-   endpoint, so that the endpoint owner can easily resubscribe to the topic if the [Unsubscribe] \
-   request was unintended.\n\n\
-  \ This action is throttled at 100 transactions per second (TPS).\n\
-  \ "]
+   signature is required. If the {!module-Unsubscribe} call does not require authentication and \
+   the requester is not the subscription owner, a final cancellation message is delivered to the \
+   endpoint, so that the endpoint owner can easily resubscribe to the topic if the \
+   {!module-Unsubscribe} request was unintended.\n\n\
+  \ This action is throttled at 100 transactions per second (TPS)."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2239,11 +2186,11 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  "Remove tags from the specified Amazon SNS topic. For an overview, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html}Amazon SNS Tags} in the {i Amazon \
-   SNS Developer Guide}.\n"]
+  "Remove tags from the specified Amazon SNS topic. For an overview, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html }Amazon SNS Tags} in the {i Amazon SNS \
+   Developer Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module VerifySMSSandboxPhoneNumber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2290,10 +2237,9 @@ end
    features without risking your reputation as an SMS sender. While your Amazon Web Services \
    account is in the SMS sandbox, you can use all of the features of Amazon SNS. However, you can \
    send SMS messages only to verified destination phone numbers. For more information, including \
-   how to move out of the sandbox to send messages without restrictions, see \
-   {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
-   SNS Developer Guide}.\n\
-  \ "]
+   how to move out of the sandbox to send messages without restrictions, see {{: \
+   https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html }SMS sandbox} in the {i Amazon \
+   SNS Developer Guide}."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

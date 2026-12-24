@@ -112,9 +112,9 @@ let getTargets descriptor =
   | StructureShape { members; _ } -> List.map members ~f:(fun member -> member.target)
   | ServiceShape { operations; _ } -> Option.value operations ~default:[]
   | MapShape { mapKey; mapValue; _ } -> [ mapKey.target; mapValue.target ]
-  | BlobShape _ | BooleanShape _ | IntegerShape _ | StringShape _ | ResourceShape | TimestampShape _
-  | ByteShape _ | BigIntegerShape _ | BigDecimalShape _ | ShortShape _ | FloatShape _ | UnitShape
-  | LongShape _ | DoubleShape _ ->
+  | BlobShape _ | BooleanShape _ | IntegerShape _ | StringShape _ | ResourceShape _
+  | TimestampShape _ | ByteShape _ | BigIntegerShape _ | BigDecimalShape _ | ShortShape _
+  | FloatShape _ | UnitShape | LongShape _ | DoubleShape _ ->
       []
   | UnionShape { members; _ } -> List.map members ~f:(fun member -> member.target)
   | SetShape { target; _ } -> [ target ]
@@ -147,7 +147,7 @@ let getTraits shape =
   | BooleanShape { traits; _ } -> traits
   | DocumentShape -> None
   | UnitShape -> None
-  | ResourceShape -> None )
+  | ResourceShape _ -> None )
   |> Option.value ~default:[]
 
 let getShapeTargets shapes =

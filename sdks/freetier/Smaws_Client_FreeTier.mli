@@ -1,4 +1,16 @@
-(** FreeTier client library built on EIO. *)
+[@@@ocaml.text
+"You can use the Amazon Web Services Free Tier API to query programmatically your Free Tier usage \
+ data.\n\n\
+\ Free Tier tracks your monthly usage data for all free tier offers that are associated with your \
+ Amazon Web Services account. You can use the Free Tier API to filter and show only the data that \
+ you want.\n\n\
+\ Service endpoint\n\n\
+\ The Free Tier API provides the following endpoint:\n\n\
+\ \n\
+ {ul {- For more information, see {{: \
+ https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-free-tier.html }Using the \
+ Amazon Web Services Free Tier} in the {i Billing User Guide}.}}\n\n\
+ FreeTier client library built on EIO."]
 
 open Types
 
@@ -138,7 +150,7 @@ module GetAccountActivity : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a specific activity record that is available to the customer. \n"]
+[@@ocaml.doc "Returns a specific activity record that is available to the customer."]
 
 module GetAccountPlanState : sig
   val error_to_string :
@@ -176,8 +188,8 @@ module GetAccountPlanState : sig
     result
 end
 [@@ocaml.doc
-  " This returns all of the information related to the state of the account plan related to Free \
-   Tier. \n"]
+  "This returns all of the information related to the state of the account plan related to Free \
+   Tier."]
 
 module GetFreeTierUsage : sig
   val error_to_string :
@@ -208,7 +220,7 @@ module GetFreeTierUsage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all Free Tier usage objects that match your filters.\n"]
+[@@ocaml.doc "Returns a list of all Free Tier usage objects that match your filters."]
 
 module ListAccountActivities : sig
   val error_to_string :
@@ -240,10 +252,10 @@ module ListAccountActivities : sig
     result
 end
 [@@ocaml.doc
-  " Returns a list of activities that are available. This operation supports pagination and \
-   filtering by status. \n"]
+  "Returns a list of activities that are available. This operation supports pagination and \
+   filtering by status."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpgradeAccountPlan : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -279,7 +291,7 @@ module UpgradeAccountPlan : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " The account plan type for the Amazon Web Services account. \n"]
+[@@ocaml.doc "The account plan type for the Amazon Web Services account."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

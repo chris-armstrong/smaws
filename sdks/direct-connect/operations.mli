@@ -28,7 +28,7 @@ module AcceptDirectConnectGatewayAssociationProposal : sig
 end
 [@@ocaml.doc
   "Accepts a proposal request to attach a virtual private gateway or transit gateway to a Direct \
-   Connect gateway.\n"]
+   Connect gateway."]
 
 module AllocateConnectionOnInterconnect : sig
   val error_to_string :
@@ -57,16 +57,11 @@ module AllocateConnectionOnInterconnect : sig
     result
 end
 [@@ocaml.doc
-  " Deprecated. Use [AllocateHostedConnection] instead.\n\
-  \ \n\
-  \   Creates a hosted connection on an interconnect.\n\
-  \   \n\
-  \    Allocates a VLAN number and a specified amount of bandwidth for use by a hosted connection \
-   on the specified interconnect.\n\
-  \    \n\
-  \      Intended for use by Direct Connect Partners only.\n\
-  \      \n\
-  \       "]
+  "Deprecated. Use {!module-AllocateHostedConnection} instead.\n\n\
+  \  Creates a hosted connection on an interconnect.\n\n\
+  \ Allocates a VLAN number and a specified amount of bandwidth for use by a hosted connection on \
+   the specified interconnect.\n\n\
+  \  Intended for use by Direct Connect Partners only."]
 
 module AllocateHostedConnection : sig
   val error_to_string :
@@ -106,11 +101,8 @@ end
   \ Allocates a VLAN number and a specified amount of capacity (bandwidth) for use by a hosted \
    connection on the specified interconnect or LAG of interconnects. Amazon Web Services polices \
    the hosted connection for the specified capacity and the Direct Connect Partner must also \
-   police the hosted connection for the specified capacity.\n\
-  \ \n\
-  \   Intended for use by Direct Connect Partners only.\n\
-  \   \n\
-  \    "]
+   police the hosted connection for the specified capacity.\n\n\
+  \  Intended for use by Direct Connect Partners only."]
 
 module AllocatePrivateVirtualInterface : sig
   val error_to_string :
@@ -151,9 +143,8 @@ end
   "Provisions a private virtual interface to be owned by the specified Amazon Web Services \
    account.\n\n\
   \ Virtual interfaces created using this action must be confirmed by the owner using \
-   [ConfirmPrivateVirtualInterface]. Until then, the virtual interface is in the [Confirming] \
-   state and is not available to handle traffic.\n\
-  \ "]
+   {!module-ConfirmPrivateVirtualInterface}. Until then, the virtual interface is in the \
+   [Confirming] state and is not available to handle traffic."]
 
 module AllocatePublicVirtualInterface : sig
   val error_to_string :
@@ -193,16 +184,13 @@ end
 [@@ocaml.doc
   "Provisions a public virtual interface to be owned by the specified Amazon Web Services account.\n\n\
   \ The owner of a connection calls this function to provision a public virtual interface to be \
-   owned by the specified Amazon Web Services account.\n\
-  \ \n\
-  \  Virtual interfaces created using this function must be confirmed by the owner using \
-   [ConfirmPublicVirtualInterface]. Until this step has been completed, the virtual interface is \
-   in the [confirming] state and is not available to handle traffic.\n\
-  \  \n\
-  \   When creating an IPv6 public virtual interface, omit the Amazon address and customer \
-   address. IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you \
-   cannot specify custom IPv6 addresses.\n\
-  \   "]
+   owned by the specified Amazon Web Services account.\n\n\
+  \ Virtual interfaces created using this function must be confirmed by the owner using \
+   {!module-ConfirmPublicVirtualInterface}. Until this step has been completed, the virtual \
+   interface is in the [confirming] state and is not available to handle traffic.\n\n\
+  \ When creating an IPv6 public virtual interface, omit the Amazon address and customer address. \
+   IPv6 addresses are automatically assigned from the Amazon pool of IPv6 addresses; you cannot \
+   specify custom IPv6 addresses."]
 
 module AllocateTransitVirtualInterface : sig
   val error_to_string :
@@ -244,12 +232,10 @@ end
    account. Use this type of interface to connect a transit gateway to your Direct Connect \
    gateway.\n\n\
   \ The owner of a connection provisions a transit virtual interface to be owned by the specified \
-   Amazon Web Services account.\n\
-  \ \n\
-  \  After you create a transit virtual interface, it must be confirmed by the owner using \
-   [ConfirmTransitVirtualInterface]. Until this step has been completed, the transit virtual \
-   interface is in the [requested] state and is not available to handle traffic.\n\
-  \  "]
+   Amazon Web Services account.\n\n\
+  \ After you create a transit virtual interface, it must be confirmed by the owner using \
+   {!module-ConfirmTransitVirtualInterface}. Until this step has been completed, the transit \
+   virtual interface is in the [requested] state and is not available to handle traffic."]
 
 module AssociateConnectionWithLag : sig
   val error_to_string :
@@ -290,12 +276,10 @@ end
    request fails.\n\n\
   \ Any virtual interfaces that are directly associated with the connection are automatically \
    re-associated with the LAG. If the connection was originally associated with a different LAG, \
-   the virtual interfaces remain associated with the original LAG.\n\
-  \ \n\
-  \  For interconnects, any hosted connections are automatically re-associated with the LAG. If \
-   the interconnect was originally associated with a different LAG, the hosted connections remain \
-   associated with the original LAG.\n\
-  \  "]
+   the virtual interfaces remain associated with the original LAG.\n\n\
+  \ For interconnects, any hosted connections are automatically re-associated with the LAG. If the \
+   interconnect was originally associated with a different LAG, the hosted connections remain \
+   associated with the original LAG."]
 
 module AssociateHostedConnection : sig
   val error_to_string :
@@ -328,9 +312,7 @@ end
    or interconnect. If the target interconnect or LAG has an existing hosted connection with a \
    conflicting VLAN number or IP address, the operation fails. This action temporarily interrupts \
    the hosted connection's connectivity to Amazon Web Services as it is being migrated.\n\n\
-  \  Intended for use by Direct Connect Partners only.\n\
-  \  \n\
-  \   "]
+  \  Intended for use by Direct Connect Partners only."]
 
 module AssociateMacSecKey : sig
   val error_to_string :
@@ -361,12 +343,12 @@ end
 [@@ocaml.doc
   "Associates a MAC Security (MACsec) Connection Key Name (CKN)/ Connectivity Association Key \
    (CAK) pair with a Direct Connect connection.\n\n\
-  \ You must supply either the [secretARN,] or the CKN/CAK ([ckn] and [cak]) pair in the request.\n\
-  \ \n\
-  \  For information about MAC Security (MACsec) key considerations, see \
-   {{:https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-key-consideration}MACsec \
-   pre-shared CKN/CAK key considerations } in the {i Direct Connect User Guide}.\n\
-  \  "]
+  \ You must supply either the [secretARN,] or the CKN/CAK \
+   ({!Types.type-associate_mac_sec_key_request.ckn} and \
+   {!Types.type-associate_mac_sec_key_request.cak}) pair in the request.\n\n\
+  \ For information about MAC Security (MACsec) key considerations, see {{: \
+   https://docs.aws.amazon.com/directconnect/latest/UserGuide/direct-connect-mac-sec-getting-started.html#mac-sec-key-consideration \
+   }MACsec pre-shared CKN/CAK key considerations } in the {i Direct Connect User Guide}."]
 
 module AssociateVirtualInterface : sig
   val error_to_string :
@@ -401,12 +383,10 @@ end
    conflicting VLAN number or a conflicting IP address, the operation fails.\n\n\
   \ Virtual interfaces associated with a hosted connection cannot be associated with a LAG; hosted \
    connections must be migrated along with their virtual interfaces using \
-   [AssociateHostedConnection].\n\
-  \ \n\
-  \  To reassociate a virtual interface to a new connection or LAG, the requester must own either \
+   {!module-AssociateHostedConnection}.\n\n\
+  \ To reassociate a virtual interface to a new connection or LAG, the requester must own either \
    the virtual interface itself or the connection to which the virtual interface is currently \
-   associated. Additionally, the requester must own the connection or LAG for the association.\n\
-  \  "]
+   associated. Additionally, the requester must own the connection or LAG for the association."]
 
 module ConfirmConnection : sig
   val error_to_string :
@@ -437,8 +417,7 @@ end
 [@@ocaml.doc
   "Confirms the creation of the specified hosted connection on an interconnect.\n\n\
   \ Upon creation, the hosted connection is initially in the [Ordering] state, and remains in this \
-   state until the owner confirms creation of the hosted connection.\n\
-  \ "]
+   state until the owner confirms creation of the hosted connection."]
 
 module ConfirmCustomerAgreement : sig
   val error_to_string :
@@ -467,8 +446,8 @@ module ConfirmCustomerAgreement : sig
     result
 end
 [@@ocaml.doc
-  " The confirmation of the terms of agreement when creating the connection/link aggregation group \
-   (LAG). \n"]
+  "The confirmation of the terms of agreement when creating the connection/link aggregation group \
+   (LAG)."]
 
 module ConfirmPrivateVirtualInterface : sig
   val error_to_string :
@@ -501,8 +480,7 @@ end
    account.\n\n\
   \ After the virtual interface owner makes this call, the virtual interface is created and \
    attached to the specified virtual private gateway or Direct Connect gateway, and is made \
-   available to handle traffic.\n\
-  \ "]
+   available to handle traffic."]
 
 module ConfirmPublicVirtualInterface : sig
   val error_to_string :
@@ -533,8 +511,7 @@ end
 [@@ocaml.doc
   "Accepts ownership of a public virtual interface created by another Amazon Web Services account.\n\n\
   \ After the virtual interface owner makes this call, the specified virtual interface is created \
-   and made available to handle traffic.\n\
-  \ "]
+   and made available to handle traffic."]
 
 module ConfirmTransitVirtualInterface : sig
   val error_to_string :
@@ -566,8 +543,7 @@ end
   "Accepts ownership of a transit virtual interface created by another Amazon Web Services \
    account.\n\n\
   \  After the owner of the transit virtual interface makes this call, the specified transit \
-   virtual interface is created and made available to handle traffic.\n\
-  \ "]
+   virtual interface is created and made available to handle traffic."]
 
 module CreateBGPPeer : sig
   val error_to_string :
@@ -598,25 +574,20 @@ end
 [@@ocaml.doc
   "Creates a BGP peer on the specified virtual interface.\n\n\
   \ You must create a BGP peer for the corresponding address family (IPv4/IPv6) in order to access \
-   Amazon Web Services resources that also use that address family.\n\
-  \ \n\
-  \  If logical redundancy is not supported by the connection, interconnect, or LAG, the BGP peer \
-   cannot be in the same address family as an existing BGP peer on the virtual interface.\n\
-  \  \n\
-  \   When creating a IPv6 BGP peer, omit the Amazon address and customer address. IPv6 addresses \
+   Amazon Web Services resources that also use that address family.\n\n\
+  \ If logical redundancy is not supported by the connection, interconnect, or LAG, the BGP peer \
+   cannot be in the same address family as an existing BGP peer on the virtual interface.\n\n\
+  \ When creating a IPv6 BGP peer, omit the Amazon address and customer address. IPv6 addresses \
    are automatically assigned from the Amazon pool of IPv6 addresses; you cannot specify custom \
-   IPv6 addresses.\n\
-  \   \n\
-  \     If you let Amazon Web Services auto-assign IPv4 addresses, a /30 CIDR will be allocated \
-   from 169.254.0.0/16. Amazon Web Services does not recommend this option if you intend to use \
-   the customer router peer IP address as the source and destination for traffic. Instead you \
-   should use RFC 1918 or other addressing, and specify the address yourself. For more information \
-   about RFC 1918 see {{:https://datatracker.ietf.org/doc/html/rfc1918} Address Allocation for \
-   Private Internets}.\n\
-  \     \n\
-  \       For a public virtual interface, the Autonomous System Number (ASN) must be private or \
-   already on the allow list for the virtual interface.\n\
-  \       "]
+   IPv6 addresses.\n\n\
+  \  If you let Amazon Web Services auto-assign IPv4 addresses, a /30 CIDR will be allocated from \
+   169.254.0.0/16. Amazon Web Services does not recommend this option if you intend to use the \
+   customer router peer IP address as the source and destination for traffic. Instead you should \
+   use RFC 1918 or other addressing, and specify the address yourself. For more information about \
+   RFC 1918 see {{: https://datatracker.ietf.org/doc/html/rfc1918 } Address Allocation for Private \
+   Internets}.\n\n\
+  \  For a public virtual interface, the Autonomous System Number (ASN) must be private or already \
+   on the allow list for the virtual interface."]
 
 module CreateConnection : sig
   val error_to_string :
@@ -654,15 +625,12 @@ end
   "Creates a connection between a customer network and a specific Direct Connect location.\n\n\
   \ A connection links your internal network to an Direct Connect location over a standard \
    Ethernet fiber-optic cable. One end of the cable is connected to your router, the other to an \
-   Direct Connect router.\n\
-  \ \n\
-  \  To find the locations for your Region, use [DescribeLocations].\n\
-  \  \n\
-  \   You can automatically add the new connection to a link aggregation group (LAG) by specifying \
-   a LAG ID in the request. This ensures that the new connection is allocated on the same Direct \
+   Direct Connect router.\n\n\
+  \ To find the locations for your Region, use {!module-DescribeLocations}.\n\n\
+  \ You can automatically add the new connection to a link aggregation group (LAG) by specifying a \
+   LAG ID in the request. This ensures that the new connection is allocated on the same Direct \
    Connect endpoint that hosts the specified LAG. If there are no available ports on the endpoint, \
-   the request fails and no connection is created.\n\
-  \   "]
+   the request fails and no connection is created."]
 
 module CreateDirectConnectGateway : sig
   val error_to_string :
@@ -697,7 +665,7 @@ end
    virtual private gateways that are connected through a Direct Connect gateway can be in \
    different Amazon Web Services Regions. This enables you to connect to a VPC in any Region, \
    regardless of the Region in which the virtual interfaces are located, and pass traffic between \
-   them.\n"]
+   them."]
 
 module CreateDirectConnectGatewayAssociation : sig
   val error_to_string :
@@ -728,7 +696,7 @@ end
 [@@ocaml.doc
   "Creates an association between a Direct Connect gateway and a virtual private gateway. The \
    virtual private gateway must be attached to a VPC and must not be associated with another \
-   Direct Connect gateway.\n"]
+   Direct Connect gateway."]
 
 module CreateDirectConnectGatewayAssociationProposal : sig
   val error_to_string :
@@ -760,8 +728,7 @@ end
   "Creates a proposal to associate the specified virtual private gateway or transit gateway with \
    the specified Direct Connect gateway.\n\n\
   \ You can associate a Direct Connect gateway and virtual private gateway or transit gateway that \
-   is owned by any Amazon Web Services account. \n\
-  \ "]
+   is owned by any Amazon Web Services account."]
 
 module CreateInterconnect : sig
   val error_to_string :
@@ -802,21 +769,16 @@ end
    Connect Partner can use an interconnect to provide Direct Connect hosted connections to \
    customers through their own network services. Like a standard connection, an interconnect links \
    the partner's network to an Direct Connect location over a standard Ethernet fiber-optic cable. \
-   One end is connected to the partner's router, the other to an Direct Connect router.\n\
-  \ \n\
-  \  You can automatically add the new interconnect to a link aggregation group (LAG) by \
-   specifying a LAG ID in the request. This ensures that the new interconnect is allocated on the \
-   same Direct Connect endpoint that hosts the specified LAG. If there are no available ports on \
-   the endpoint, the request fails and no interconnect is created.\n\
-  \  \n\
-  \   For each end customer, the Direct Connect Partner provisions a connection on their \
-   interconnect by calling [AllocateHostedConnection]. The end customer can then connect to Amazon \
-   Web Services resources by creating a virtual interface on their connection, using the VLAN \
-   assigned to them by the Direct Connect Partner.\n\
-  \   \n\
-  \     Intended for use by Direct Connect Partners only.\n\
-  \     \n\
-  \      "]
+   One end is connected to the partner's router, the other to an Direct Connect router.\n\n\
+  \ You can automatically add the new interconnect to a link aggregation group (LAG) by specifying \
+   a LAG ID in the request. This ensures that the new interconnect is allocated on the same Direct \
+   Connect endpoint that hosts the specified LAG. If there are no available ports on the endpoint, \
+   the request fails and no interconnect is created.\n\n\
+  \ For each end customer, the Direct Connect Partner provisions a connection on their \
+   interconnect by calling {!module-AllocateHostedConnection}. The end customer can then connect \
+   to Amazon Web Services resources by creating a virtual interface on their connection, using the \
+   VLAN assigned to them by the Direct Connect Partner.\n\n\
+  \  Intended for use by Direct Connect Partners only."]
 
 module CreateLag : sig
   val error_to_string :
@@ -856,23 +818,19 @@ end
    logical interface that uses the Link Aggregation Control Protocol (LACP) to aggregate multiple \
    interfaces, enabling you to treat them as a single interface.\n\n\
   \ All connections in a LAG must use the same bandwidth (either 1Gbps, 10Gbps, 100Gbps, or \
-   400Gbps) and must terminate at the same Direct Connect endpoint.\n\
-  \ \n\
-  \  You can have up to 10 dedicated connections per location. Regardless of this limit, if you \
+   400Gbps) and must terminate at the same Direct Connect endpoint.\n\n\
+  \ You can have up to 10 dedicated connections per location. Regardless of this limit, if you \
    request more connections for the LAG than Direct Connect can allocate on a single endpoint, no \
-   LAG is created..\n\
-  \  \n\
-  \   You can specify an existing physical dedicated connection or interconnect to include in the \
+   LAG is created..\n\n\
+  \ You can specify an existing physical dedicated connection or interconnect to include in the \
    LAG (which counts towards the total number of connections). Doing so interrupts the current \
    physical dedicated connection, and re-establishes them as a member of the LAG. The LAG will be \
    created on the same Direct Connect endpoint to which the dedicated connection terminates. Any \
    virtual interfaces associated with the dedicated connection are automatically disassociated and \
-   re-associated with the LAG. The connection ID does not change.\n\
-  \   \n\
-  \    If the Amazon Web Services account used to create a LAG is a registered Direct Connect \
+   re-associated with the LAG. The connection ID does not change.\n\n\
+  \ If the Amazon Web Services account used to create a LAG is a registered Direct Connect \
    Partner, the LAG is automatically enabled to host sub-connections. For a LAG owned by a \
-   partner, any associated virtual interfaces cannot be directly configured.\n\
-  \    "]
+   partner, any associated virtual interfaces cannot be directly configured."]
 
 module CreatePrivateVirtualInterface : sig
   val error_to_string :
@@ -920,9 +878,8 @@ end
    underlying physical connection if it wasn't updated to support jumbo frames. Updating the \
    connection disrupts network connectivity for all virtual interfaces associated with the \
    connection for up to 30 seconds. To check whether your connection supports jumbo frames, call \
-   [DescribeConnections]. To check whether your virtual interface supports jumbo frames, call \
-   [DescribeVirtualInterfaces].\n\
-  \ "]
+   {!module-DescribeConnections}. To check whether your virtual interface supports jumbo frames, \
+   call {!module-DescribeVirtualInterfaces}."]
 
 module CreatePublicVirtualInterface : sig
   val error_to_string :
@@ -963,10 +920,9 @@ end
   "Creates a public virtual interface. A virtual interface is the VLAN that transports Direct \
    Connect traffic. A public virtual interface supports sending traffic to public services of \
    Amazon Web Services such as Amazon S3.\n\n\
-  \ When creating an IPv6 public virtual interface ([addressFamily] is [ipv6]), leave the \
-   [customer] and [amazon] address fields blank to use auto-assigned IPv6 space. Custom IPv6 \
-   addresses are not supported.\n\
-  \ "]
+  \ When creating an IPv6 public virtual interface ({!Types.type-virtual_interface.address_family} \
+   is [ipv6]), leave the [customer] and [amazon] address fields blank to use auto-assigned IPv6 \
+   space. Custom IPv6 addresses are not supported."]
 
 module CreateTransitVirtualInterface : sig
   val error_to_string :
@@ -1011,16 +967,14 @@ end
   \  If you associate your transit gateway with one or more Direct Connect gateways, the \
    Autonomous System Number (ASN) used by the transit gateway and the Direct Connect gateway must \
    be different. For example, if you use the default ASN 64512 for both your the transit gateway \
-   and Direct Connect gateway, the association request fails.\n\
-  \  \n\
-  \    A jumbo MTU value must be either 1500 or 8500. No other values will be accepted. Setting \
-   the MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying \
+   and Direct Connect gateway, the association request fails.\n\n\
+  \  A jumbo MTU value must be either 1500 or 8500. No other values will be accepted. Setting the \
+   MTU of a virtual interface to 8500 (jumbo frames) can cause an update to the underlying \
    physical connection if it wasn't updated to support jumbo frames. Updating the connection \
    disrupts network connectivity for all virtual interfaces associated with the connection for up \
    to 30 seconds. To check whether your connection supports jumbo frames, call \
-   [DescribeConnections]. To check whether your virtual interface supports jumbo frames, call \
-   [DescribeVirtualInterfaces].\n\
-  \    "]
+   {!module-DescribeConnections}. To check whether your virtual interface supports jumbo frames, \
+   call {!module-DescribeVirtualInterfaces}."]
 
 module DeleteBGPPeer : sig
   val error_to_string :
@@ -1051,8 +1005,7 @@ end
 [@@ocaml.doc
   "Deletes the specified BGP peer on the specified virtual interface with the specified customer \
    address and ASN.\n\n\
-  \ You cannot delete the last BGP peer from a virtual interface.\n\
-  \ "]
+  \ You cannot delete the last BGP peer from a virtual interface."]
 
 module DeleteConnection : sig
   val error_to_string :
@@ -1084,8 +1037,7 @@ end
   "Deletes the specified connection.\n\n\
   \ Deleting a connection only stops the Direct Connect port hour and data transfer charges. If \
    you are partnering with any third parties to connect with the Direct Connect location, you must \
-   cancel your service with them separately.\n\
-  \ "]
+   cancel your service with them separately."]
 
 module DeleteDirectConnectGateway : sig
   val error_to_string :
@@ -1116,7 +1068,7 @@ end
 [@@ocaml.doc
   "Deletes the specified Direct Connect gateway. You must first delete all virtual interfaces that \
    are attached to the Direct Connect gateway and disassociate all virtual private gateways \
-   associated with the Direct Connect gateway.\n"]
+   associated with the Direct Connect gateway."]
 
 module DeleteDirectConnectGatewayAssociation : sig
   val error_to_string :
@@ -1149,8 +1101,9 @@ end
    gateway.\n\n\
   \ We recommend that you specify the [associationID] to delete the association. Alternatively, if \
    you own virtual gateway and a Direct Connect gateway association, you can specify the \
-   [virtualGatewayId] and [directConnectGatewayId] to delete an association.\n\
-  \ "]
+   {!Types.type-delete_direct_connect_gateway_association_request.virtual_gateway_id} and \
+   {!Types.type-delete_direct_connect_gateway_association_request.direct_connect_gateway_id} to \
+   delete an association."]
 
 module DeleteDirectConnectGatewayAssociationProposal : sig
   val error_to_string :
@@ -1180,7 +1133,7 @@ module DeleteDirectConnectGatewayAssociationProposal : sig
 end
 [@@ocaml.doc
   "Deletes the association proposal request between the specified Direct Connect gateway and \
-   virtual private gateway or transit gateway.\n"]
+   virtual private gateway or transit gateway."]
 
 module DeleteInterconnect : sig
   val error_to_string :
@@ -1209,10 +1162,7 @@ module DeleteInterconnect : sig
     result
 end
 [@@ocaml.doc
-  "Deletes the specified interconnect.\n\n\
-  \  Intended for use by Direct Connect Partners only.\n\
-  \  \n\
-  \   "]
+  "Deletes the specified interconnect.\n\n  Intended for use by Direct Connect Partners only."]
 
 module DeleteLag : sig
   val error_to_string :
@@ -1242,7 +1192,7 @@ module DeleteLag : sig
 end
 [@@ocaml.doc
   "Deletes the specified link aggregation group (LAG). You cannot delete a LAG if it has active \
-   virtual interfaces or hosted connections.\n"]
+   virtual interfaces or hosted connections."]
 
 module DeleteVirtualInterface : sig
   val error_to_string :
@@ -1270,7 +1220,7 @@ module DeleteVirtualInterface : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a virtual interface.\n"]
+[@@ocaml.doc "Deletes a virtual interface."]
 
 module DescribeConnectionLoa : sig
   val error_to_string :
@@ -1299,16 +1249,13 @@ module DescribeConnectionLoa : sig
     result
 end
 [@@ocaml.doc
-  " Deprecated. Use [DescribeLoa] instead.\n\
-  \ \n\
-  \   Gets the LOA-CFA for a connection.\n\
-  \   \n\
-  \    The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that \
-   your APN partner or service provider uses when establishing your cross connect to Amazon Web \
-   Services at the colocation facility. For more information, see \
-   {{:https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html}Requesting Cross \
-   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}.\n\
-  \    "]
+  "Deprecated. Use {!module-DescribeLoa} instead.\n\n\
+  \  Gets the LOA-CFA for a connection.\n\n\
+  \ The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that your \
+   APN partner or service provider uses when establishing your cross connect to Amazon Web \
+   Services at the colocation facility. For more information, see {{: \
+   https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html }Requesting Cross \
+   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeConnections : sig
   val error_to_string :
@@ -1336,7 +1283,7 @@ module DescribeConnections : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Displays the specified connection or all connections in this Region.\n"]
+[@@ocaml.doc "Displays the specified connection or all connections in this Region."]
 
 module DescribeConnectionsOnInterconnect : sig
   val error_to_string :
@@ -1365,13 +1312,9 @@ module DescribeConnectionsOnInterconnect : sig
     result
 end
 [@@ocaml.doc
-  " Deprecated. Use [DescribeHostedConnections] instead.\n\
-  \ \n\
-  \   Lists the connections that have been provisioned on the specified interconnect.\n\
-  \   \n\
-  \     Intended for use by Direct Connect Partners only.\n\
-  \     \n\
-  \      "]
+  "Deprecated. Use {!module-DescribeHostedConnections} instead.\n\n\
+  \  Lists the connections that have been provisioned on the specified interconnect.\n\n\
+  \  Intended for use by Direct Connect Partners only."]
 
 module DescribeCustomerMetadata : sig
   val error_to_string :
@@ -1401,7 +1344,7 @@ module DescribeCustomerMetadata : sig
 end
 [@@ocaml.doc
   "Get and view a list of customer agreements, along with their signed status and whether the \
-   customer is an NNIPartner, NNIPartnerV2, or a nonPartner. \n"]
+   customer is an NNIPartner, NNIPartnerV2, or a nonPartner."]
 
 module DescribeDirectConnectGatewayAssociationProposals : sig
   val error_to_string :
@@ -1431,7 +1374,7 @@ module DescribeDirectConnectGatewayAssociationProposals : sig
 end
 [@@ocaml.doc
   "Describes one or more association proposals for connection between a virtual private gateway or \
-   transit gateway and a Direct Connect gateway. \n"]
+   transit gateway and a Direct Connect gateway."]
 
 module DescribeDirectConnectGatewayAssociations : sig
   val error_to_string :
@@ -1462,49 +1405,21 @@ end
 [@@ocaml.doc
   "Lists the associations between your Direct Connect gateways and virtual private gateways and \
    transit gateways. You must specify one of the following:\n\n\
-  \ {ul\n\
-  \       {-  A Direct Connect gateway\n\
-  \           \n\
-  \            The response contains all virtual private gateways and transit gateways associated \
-   with the Direct Connect gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A virtual private gateway\n\
-  \           \n\
-  \            The response contains the Direct Connect gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A transit gateway\n\
-  \           \n\
-  \            The response contains the Direct Connect gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A Direct Connect gateway and a virtual private gateway\n\
-  \           \n\
-  \            The response contains the association between the Direct Connect gateway and \
-   virtual private gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A Direct Connect gateway and a transit gateway\n\
-  \           \n\
-  \            The response contains the association between the Direct Connect gateway and \
-   transit gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A Direct Connect gateway and a virtual private gateway\n\
-  \           \n\
-  \            The response contains the association between the Direct Connect gateway and \
-   virtual private gateway.\n\
-  \            \n\
-  \             }\n\
-  \       {-  A Direct Connect gateway association to a Cloud WAN core network\n\
-  \           \n\
-  \            The response contains the Cloud WAN core network ID that the Direct Connect gateway \
-   is associated to.\n\
-  \            \n\
-  \             }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- A Direct Connect gateway\n\n\
+  \ The response contains all virtual private gateways and transit gateways associated with the \
+   Direct Connect gateway.} {- A virtual private gateway\n\n\
+  \ The response contains the Direct Connect gateway.} {- A transit gateway\n\n\
+  \ The response contains the Direct Connect gateway.} {- A Direct Connect gateway and a virtual \
+   private gateway\n\n\
+  \ The response contains the association between the Direct Connect gateway and virtual private \
+   gateway.} {- A Direct Connect gateway and a transit gateway\n\n\
+  \ The response contains the association between the Direct Connect gateway and transit gateway.} \
+   {- A Direct Connect gateway and a virtual private gateway\n\n\
+  \ The response contains the association between the Direct Connect gateway and virtual private \
+   gateway.} {- A Direct Connect gateway association to a Cloud WAN core network\n\n\
+  \ The response contains the Cloud WAN core network ID that the Direct Connect gateway is \
+   associated to.}}"]
 
 module DescribeDirectConnectGatewayAttachments : sig
   val error_to_string :
@@ -1538,7 +1453,7 @@ end
    gateway, the response contains all virtual interfaces attached to the Direct Connect gateway. \
    If you specify a virtual interface, the response contains all Direct Connect gateways attached \
    to the virtual interface. If you specify both, the response contains the attachment between the \
-   Direct Connect gateway and the virtual interface.\n"]
+   Direct Connect gateway and the virtual interface."]
 
 module DescribeDirectConnectGateways : sig
   val error_to_string :
@@ -1568,7 +1483,7 @@ module DescribeDirectConnectGateways : sig
 end
 [@@ocaml.doc
   "Lists all your Direct Connect gateways or only the specified Direct Connect gateway. Deleted \
-   Direct Connect gateways are not returned.\n"]
+   Direct Connect gateways are not returned."]
 
 module DescribeHostedConnections : sig
   val error_to_string :
@@ -1599,9 +1514,7 @@ end
 [@@ocaml.doc
   "Lists the hosted connections that have been provisioned on the specified interconnect or link \
    aggregation group (LAG).\n\n\
-  \  Intended for use by Direct Connect Partners only.\n\
-  \  \n\
-  \   "]
+  \  Intended for use by Direct Connect Partners only."]
 
 module DescribeInterconnectLoa : sig
   val error_to_string :
@@ -1630,16 +1543,13 @@ module DescribeInterconnectLoa : sig
     result
 end
 [@@ocaml.doc
-  " Deprecated. Use [DescribeLoa] instead.\n\
-  \ \n\
-  \   Gets the LOA-CFA for the specified interconnect.\n\
-  \   \n\
-  \    The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that \
-   is used when establishing your cross connect to Amazon Web Services at the colocation facility. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html}Requesting Cross \
-   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}.\n\
-  \    "]
+  "Deprecated. Use {!module-DescribeLoa} instead.\n\n\
+  \  Gets the LOA-CFA for the specified interconnect.\n\n\
+  \ The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is \
+   used when establishing your cross connect to Amazon Web Services at the colocation facility. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html }Requesting Cross \
+   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeInterconnects : sig
   val error_to_string :
@@ -1669,7 +1579,7 @@ module DescribeInterconnects : sig
 end
 [@@ocaml.doc
   "Lists the interconnects owned by the Amazon Web Services account or only the specified \
-   interconnect.\n"]
+   interconnect."]
 
 module DescribeLags : sig
   val error_to_string :
@@ -1697,7 +1607,7 @@ module DescribeLags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes all your link aggregation groups (LAG) or the specified LAG.\n"]
+[@@ocaml.doc "Describes all your link aggregation groups (LAG) or the specified LAG."]
 
 module DescribeLoa : sig
   val error_to_string :
@@ -1729,10 +1639,9 @@ end
   "Gets the LOA-CFA for a connection, interconnect, or link aggregation group (LAG).\n\n\
   \ The Letter of Authorization - Connecting Facility Assignment (LOA-CFA) is a document that is \
    used when establishing your cross connect to Amazon Web Services at the colocation facility. \
-   For more information, see \
-   {{:https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html}Requesting Cross \
-   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}.\n\
-  \ "]
+   For more information, see {{: \
+   https://docs.aws.amazon.com/directconnect/latest/UserGuide/Colocation.html }Requesting Cross \
+   Connects at Direct Connect Locations} in the {i Direct Connect User Guide}."]
 
 module DescribeLocations : sig
   val error_to_string :
@@ -1762,7 +1671,8 @@ module DescribeLocations : sig
 end
 [@@ocaml.doc
   "Lists the Direct Connect locations in the current Amazon Web Services Region. These are the \
-   locations that can be selected when calling [CreateConnection] or [CreateInterconnect].\n"]
+   locations that can be selected when calling {!module-CreateConnection} or \
+   {!module-CreateInterconnect}."]
 
 module DescribeRouterConfiguration : sig
   val error_to_string :
@@ -1790,7 +1700,7 @@ module DescribeRouterConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Details about the router. \n"]
+[@@ocaml.doc "Details about the router."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -1818,7 +1728,7 @@ module DescribeTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the tags associated with the specified Direct Connect resources.\n"]
+[@@ocaml.doc "Describes the tags associated with the specified Direct Connect resources."]
 
 module DescribeVirtualGateways : sig
   val error_to_string :
@@ -1847,15 +1757,12 @@ module DescribeVirtualGateways : sig
     result
 end
 [@@ocaml.doc
-  " Deprecated. Use [DescribeVpnGateways] instead. See \
-   {{:https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVpnGateways.html}DescribeVPNGateways} \
-   in the {i Amazon Elastic Compute Cloud API Reference}.\n\
-  \ \n\
-  \   Lists the virtual private gateways owned by the Amazon Web Services account.\n\
-  \   \n\
-  \    You can create one or more Direct Connect private virtual interfaces linked to a virtual \
-   private gateway.\n\
-  \    "]
+  "Deprecated. Use [DescribeVpnGateways] instead. See {{: \
+   https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DescribeVpnGateways.html \
+   }DescribeVPNGateways} in the {i Amazon Elastic Compute Cloud API Reference}.\n\n\
+  \  Lists the virtual private gateways owned by the Amazon Web Services account.\n\n\
+  \ You can create one or more Direct Connect private virtual interfaces linked to a virtual \
+   private gateway."]
 
 module DescribeVirtualInterfaces : sig
   val error_to_string :
@@ -1889,19 +1796,12 @@ end
    connection ID, only the virtual interfaces associated with the connection are returned. If you \
    specify a virtual interface ID, then only a single virtual interface is returned.\n\n\
   \ A virtual interface (VLAN) transmits the traffic between the Direct Connect location and the \
-   customer network.\n\
+   customer network.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  If you're using an [asn], the response includes the ASN value in both the [asn] and \
-   [asnLong] fields.\n\
-  \            \n\
-  \             }\n\
-  \        {-  If you're using [asnLong], the response returns a value of [0] (zero) for the [asn] \
-   attribute because it exceeds the highest ASN value of 2,147,483,647 that it can support\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- If you're using an [asn], the response includes the ASN value in both the [asn] and \
+   [asnLong] fields.} {- If you're using [asnLong], the response returns a value of [0] (zero) for \
+   the [asn] attribute because it exceeds the highest ASN value of 2,147,483,647 that it can \
+   support}}"]
 
 module DisassociateConnectionFromLag : sig
   val error_to_string :
@@ -1932,14 +1832,13 @@ end
 [@@ocaml.doc
   "Disassociates a connection from a link aggregation group (LAG). The connection is interrupted \
    and re-established as a standalone connection (the connection is not deleted; to delete the \
-   connection, use the [DeleteConnection] request). If the LAG has associated virtual interfaces \
-   or hosted connections, they remain associated with the LAG. A disassociated connection owned by \
-   an Direct Connect Partner is automatically converted to an interconnect.\n\n\
+   connection, use the {!module-DeleteConnection} request). If the LAG has associated virtual \
+   interfaces or hosted connections, they remain associated with the LAG. A disassociated \
+   connection owned by an Direct Connect Partner is automatically converted to an interconnect.\n\n\
   \ If disassociating the connection would cause the LAG to fall below its setting for minimum \
    number of operational connections, the request fails, except when it's the last member of the \
    LAG. If all connections are disassociated, the LAG continues to exist as an empty LAG with no \
-   physical connections. \n\
-  \ "]
+   physical connections."]
 
 module DisassociateMacSecKey : sig
   val error_to_string :
@@ -1969,7 +1868,7 @@ module DisassociateMacSecKey : sig
 end
 [@@ocaml.doc
   "Removes the association between a MAC Security (MACsec) security key and a Direct Connect \
-   connection.\n"]
+   connection."]
 
 module ListVirtualInterfaceTestHistory : sig
   val error_to_string :
@@ -1997,7 +1896,7 @@ module ListVirtualInterfaceTestHistory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the virtual interface failover test history.\n"]
+[@@ocaml.doc "Lists the virtual interface failover test history."]
 
 module StartBgpFailoverTest : sig
   val error_to_string :
@@ -2029,15 +1928,13 @@ end
   "Starts the virtual interface failover test that verifies your configuration meets your \
    resiliency requirements by placing the BGP peering session in the DOWN state. You can then send \
    traffic to verify that there are no outages.\n\n\
-  \ You can run the test on public, private, transit, and hosted virtual interfaces.\n\
-  \ \n\
-  \  You can use \
-   {{:https://docs.aws.amazon.com/directconnect/latest/APIReference/API_ListVirtualInterfaceTestHistory.html}ListVirtualInterfaceTestHistory} \
-   to view the virtual interface test history.\n\
-  \  \n\
-  \   If you need to stop the test before the test interval completes, use \
-   {{:https://docs.aws.amazon.com/directconnect/latest/APIReference/API_StopBgpFailoverTest.html}StopBgpFailoverTest}.\n\
-  \   "]
+  \ You can run the test on public, private, transit, and hosted virtual interfaces.\n\n\
+  \ You can use {{: \
+   https://docs.aws.amazon.com/directconnect/latest/APIReference/API_ListVirtualInterfaceTestHistory.html \
+   }ListVirtualInterfaceTestHistory} to view the virtual interface test history.\n\n\
+  \ If you need to stop the test before the test interval completes, use {{: \
+   https://docs.aws.amazon.com/directconnect/latest/APIReference/API_StopBgpFailoverTest.html \
+   }StopBgpFailoverTest}."]
 
 module StopBgpFailoverTest : sig
   val error_to_string :
@@ -2065,7 +1962,7 @@ module StopBgpFailoverTest : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Stops the virtual interface failover test.\n"]
+[@@ocaml.doc "Stops the virtual interface failover test."]
 
 module TagResource : sig
   val error_to_string :
@@ -2103,8 +2000,7 @@ end
   "Adds the specified tags to the specified Direct Connect resource. Each resource can have a \
    maximum of 50 tags.\n\n\
   \ Each tag consists of a key and an optional value. If a tag with the same key is already \
-   associated with the resource, this action updates its value.\n\
-  \ "]
+   associated with the resource, this action updates its value."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2132,7 +2028,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes one or more tags from the specified Direct Connect resource.\n"]
+[@@ocaml.doc "Removes one or more tags from the specified Direct Connect resource."]
 
 module UpdateConnection : sig
   val error_to_string :
@@ -2162,17 +2058,9 @@ module UpdateConnection : sig
 end
 [@@ocaml.doc
   "Updates the Direct Connect connection configuration.\n\n\
-  \ You can update the following parameters for a connection:\n\
+  \ You can update the following parameters for a connection:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  The connection name\n\
-  \            \n\
-  \             }\n\
-  \        {-  The connection's MAC Security (MACsec) encryption mode.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- The connection name} {- The connection's MAC Security (MACsec) encryption mode.}}"]
 
 module UpdateDirectConnectGateway : sig
   val error_to_string :
@@ -2200,7 +2088,7 @@ module UpdateDirectConnectGateway : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the name of a current Direct Connect gateway.\n"]
+[@@ocaml.doc "Updates the name of a current Direct Connect gateway."]
 
 module UpdateDirectConnectGatewayAssociation : sig
   val error_to_string :
@@ -2230,8 +2118,7 @@ module UpdateDirectConnectGatewayAssociation : sig
 end
 [@@ocaml.doc
   "Updates the specified attributes of the Direct Connect gateway association.\n\n\
-  \ Add or remove prefixes from the association.\n\
-  \ "]
+  \ Add or remove prefixes from the association."]
 
 module UpdateLag : sig
   val error_to_string :
@@ -2261,30 +2148,15 @@ module UpdateLag : sig
 end
 [@@ocaml.doc
   "Updates the attributes of the specified link aggregation group (LAG).\n\n\
-  \ You can update the following LAG attributes:\n\
+  \ You can update the following LAG attributes:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  The name of the LAG.\n\
-  \            \n\
-  \             }\n\
-  \        {-  The value for the minimum number of connections that must be operational for the \
-   LAG itself to be operational. \n\
-  \            \n\
-  \             }\n\
-  \        {-  The LAG's MACsec encryption mode.\n\
-  \            \n\
-  \             Amazon Web Services assigns this value to each connection which is part of the LAG.\n\
-  \             \n\
-  \              }\n\
-  \        {-  The tags\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \    If you adjust the threshold value for the minimum number of operational connections, ensure \
+   {ul {- The name of the LAG.} {- The value for the minimum number of connections that must be \
+   operational for the LAG itself to be operational.} {- The LAG's MACsec encryption mode.\n\n\
+  \ Amazon Web Services assigns this value to each connection which is part of the LAG.} {- The \
+   tags}}\n\
+  \  If you adjust the threshold value for the minimum number of operational connections, ensure \
    that the new value does not cause the LAG to fall below the threshold and become \
-   non-operational.\n\
-  \    \n\
-  \     "]
+   non-operational."]
 
 module UpdateVirtualInterfaceAttributes : sig
   val error_to_string :
@@ -2318,6 +2190,5 @@ end
    underlying physical connection if it wasn't updated to support jumbo frames. Updating the \
    connection disrupts network connectivity for all virtual interfaces associated with the \
    connection for up to 30 seconds. To check whether your connection supports jumbo frames, call \
-   [DescribeConnections]. To check whether your virtual interface supports jumbo frames, call \
-   [DescribeVirtualInterfaces].\n\
-  \ "]
+   {!module-DescribeConnections}. To check whether your virtual interface supports jumbo frames, \
+   call {!module-DescribeVirtualInterfaces}."]

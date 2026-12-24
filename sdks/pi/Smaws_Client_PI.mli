@@ -1,4 +1,26 @@
-(** PI client library built on EIO. *)
+[@@@ocaml.text
+"Amazon RDS Performance Insights enables you to monitor and explore different dimensions of \
+ database load based on data captured from a running DB instance. The guide provides detailed \
+ information about Performance Insights data types, parameters and errors.\n\n\
+\ When Performance Insights is enabled, the Amazon RDS Performance Insights API provides \
+ visibility into the performance of your DB instance. Amazon CloudWatch provides the authoritative \
+ source for Amazon Web Services service-vended monitoring metrics. Performance Insights offers a \
+ domain-specific view of DB load.\n\n\
+\ DB load is measured as average active sessions. Performance Insights provides the data to API \
+ consumers as a two-dimensional time-series dataset. The time dimension provides DB load data for \
+ each time point in the queried time range. Each time point decomposes overall load in relation to \
+ the requested dimensions, measured at that time point. Examples include SQL, Wait event, User, \
+ and Host.\n\n\
+\ \n\
+ {ul {- To learn more about Performance Insights and Amazon Aurora DB instances, go to the {i  {{: \
+ https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_PerfInsights.html } Amazon \
+ Aurora User Guide} }.} {- To learn more about Performance Insights and Amazon RDS DB instances, \
+ go to the {i  {{: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html } \
+ Amazon RDS User Guide} }.} {- To learn more about Performance Insights and Amazon DocumentDB \
+ clusters, go to the {i  {{: \
+ https://docs.aws.amazon.com/documentdb/latest/developerguide/performance-insights.html } Amazon \
+ DocumentDB Developer Guide} }.}}\n\n\
+ PI client library built on EIO."]
 
 open Types
 
@@ -332,7 +354,7 @@ module CreatePerformanceAnalysisReport : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new performance analysis report for a specific time period for the DB instance.\n"]
+  "Creates a new performance analysis report for a specific time period for the DB instance."]
 
 module DeletePerformanceAnalysisReport : sig
   val error_to_string :
@@ -363,7 +385,7 @@ module DeletePerformanceAnalysisReport : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a performance analysis report.\n"]
+[@@ocaml.doc "Deletes a performance analysis report."]
 
 module DescribeDimensionKeys : sig
   val error_to_string :
@@ -397,9 +419,7 @@ end
 [@@ocaml.doc
   "For a specific time period, retrieve the top [N] dimension keys for a metric. \n\n\
   \  Each response element returns a maximum of 500 bytes. For larger elements, such as SQL \
-   statements, only the first 500 bytes are returned.\n\
-  \  \n\
-  \   "]
+   statements, only the first 500 bytes are returned."]
 
 module GetDimensionKeyDetails : sig
   val error_to_string :
@@ -432,10 +452,10 @@ module GetDimensionKeyDetails : sig
 end
 [@@ocaml.doc
   "Get the attributes of the specified dimension group for a DB instance or data source. For \
-   example, if you specify a SQL ID, [GetDimensionKeyDetails] retrieves the full text of the \
-   dimension [db.sql.statement] associated with this ID. This operation is useful because \
-   [GetResourceMetrics] and [DescribeDimensionKeys] don't support retrieval of large SQL statement \
-   text, lock snapshots, and execution plans.\n"]
+   example, if you specify a SQL ID, {!module-GetDimensionKeyDetails} retrieves the full text of \
+   the dimension [db.sql.statement] associated with this ID. This operation is useful because \
+   {!module-GetResourceMetrics} and {!module-DescribeDimensionKeys} don't support retrieval of \
+   large SQL statement text, lock snapshots, and execution plans."]
 
 module GetPerformanceAnalysisReport : sig
   val error_to_string :
@@ -469,7 +489,7 @@ end
 [@@ocaml.doc
   "Retrieves the report including the report ID, status, time details, and the insights with \
    recommendations. The report status can be [RUNNING], [SUCCEEDED], or [FAILED]. The insights \
-   include the [description] and [recommendation] fields. \n"]
+   include the [description] and [recommendation] fields."]
 
 module GetResourceMetadata : sig
   val error_to_string :
@@ -502,7 +522,7 @@ module GetResourceMetadata : sig
 end
 [@@ocaml.doc
   "Retrieve the metadata for different features. For example, the metadata might indicate that a \
-   feature is turned on or off on a specific DB instance. \n"]
+   feature is turned on or off on a specific DB instance."]
 
 module GetResourceMetrics : sig
   val error_to_string :
@@ -538,9 +558,7 @@ end
    provide specific dimension groups and dimensions, and provide filtering criteria for each \
    group. You must specify an aggregate function for each metric.\n\n\
   \  Each response element returns a maximum of 500 bytes. For larger elements, such as SQL \
-   statements, only the first 500 bytes are returned.\n\
-  \  \n\
-  \   "]
+   statements, only the first 500 bytes are returned."]
 
 module ListAvailableResourceDimensions : sig
   val error_to_string :
@@ -573,7 +591,7 @@ module ListAvailableResourceDimensions : sig
 end
 [@@ocaml.doc
   "Retrieve the dimensions that can be queried for each specified metric type on a specified DB \
-   instance.\n"]
+   instance."]
 
 module ListAvailableResourceMetrics : sig
   val error_to_string :
@@ -605,7 +623,7 @@ module ListAvailableResourceMetrics : sig
     result
 end
 [@@ocaml.doc
-  "Retrieve metrics of the specified types that can be queried for a specified DB instance. \n"]
+  "Retrieve metrics of the specified types that can be queried for a specified DB instance."]
 
 module ListPerformanceAnalysisReportRecommendations : sig
   val error_to_string :
@@ -636,7 +654,7 @@ module ListPerformanceAnalysisReportRecommendations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves recommendations for a performance analysis report.\n"]
+[@@ocaml.doc "Retrieves recommendations for a performance analysis report."]
 
 module ListPerformanceAnalysisReports : sig
   val error_to_string :
@@ -669,7 +687,7 @@ module ListPerformanceAnalysisReports : sig
 end
 [@@ocaml.doc
   "Lists all the analysis reports created for the DB instance. The reports are sorted based on the \
-   start time of each report.\n"]
+   start time of each report."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -701,7 +719,7 @@ module ListTagsForResource : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves all the metadata tags associated with Amazon RDS Performance Insights resource.\n"]
+  "Retrieves all the metadata tags associated with Amazon RDS Performance Insights resource."]
 
 module TagResource : sig
   val error_to_string :
@@ -732,9 +750,9 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds metadata tags to the Amazon RDS Performance Insights resource.\n"]
+[@@ocaml.doc "Adds metadata tags to the Amazon RDS Performance Insights resource."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UntagResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -764,7 +782,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the metadata tags from the Amazon RDS Performance Insights resource.\n"]
+[@@ocaml.doc "Deletes the metadata tags from the Amazon RDS Performance Insights resource."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

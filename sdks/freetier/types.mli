@@ -6,7 +6,7 @@ type nonrec generic_string = string [@@ocaml.doc ""]
 
 type nonrec validation_exception = { message : generic_string [@ocaml.doc ""] }
 [@@ocaml.doc
-  "The input fails to satisfy the constraints specified by an Amazon Web Services service.\n"]
+  "The input fails to satisfy the constraints specified by an Amazon Web Services service."]
 
 type nonrec account_id = string [@@ocaml.doc ""]
 
@@ -20,31 +20,31 @@ type nonrec account_plan_status =
 
 type nonrec upgrade_account_plan_response = {
   account_plan_status : account_plan_status;
-      [@ocaml.doc " This indicates the latest state of the account plan within its lifecycle. \n"]
-  account_plan_type : account_plan_type; [@ocaml.doc " The type of plan for the account. \n"]
-  account_id : account_id; [@ocaml.doc " A unique identifier that identifies the account. \n"]
+      [@ocaml.doc "This indicates the latest state of the account plan within its lifecycle."]
+  account_plan_type : account_plan_type; [@ocaml.doc "The type of plan for the account."]
+  account_id : account_id; [@ocaml.doc "A unique identifier that identifies the account."]
 }
 [@@ocaml.doc ""]
 
 type nonrec upgrade_account_plan_request = {
   account_plan_type : account_plan_type;
       [@ocaml.doc
-        " The target account plan type. This makes it explicit about the change and latest value \
-         of the [accountPlanType]. \n"]
+        "The target account plan type. This makes it explicit about the change and latest value of \
+         the {!type-upgrade_account_plan_request.account_plan_type}."]
 }
 [@@ocaml.doc ""]
 
 type nonrec throttling_exception = { message : generic_string [@ocaml.doc ""] }
-[@@ocaml.doc "The request was denied due to request throttling.\n"]
+[@@ocaml.doc "The request was denied due to request throttling."]
 
 type nonrec resource_not_found_exception = { message : generic_string [@ocaml.doc ""] }
-[@@ocaml.doc " This exception is thrown when the requested resource cannot be found. \n"]
+[@@ocaml.doc "This exception is thrown when the requested resource cannot be found."]
 
 type nonrec internal_server_exception = { message : generic_string [@ocaml.doc ""] }
-[@@ocaml.doc "An unexpected error occurred during the processing of your request.\n"]
+[@@ocaml.doc "An unexpected error occurred during the processing of your request."]
 
 type nonrec access_denied_exception = { message : generic_string [@ocaml.doc ""] }
-[@@ocaml.doc " You don't have sufficient access to perform this action. \n"]
+[@@ocaml.doc "You don't have sufficient access to perform this action."]
 
 type nonrec next_page_token = string [@@ocaml.doc ""]
 
@@ -53,10 +53,10 @@ type nonrec generic_double = float [@@ocaml.doc ""]
 type nonrec currency_code = USD [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec monetary_amount = {
-  unit_ : currency_code; [@ocaml.doc " The unit that the monetary amount is given in. \n"]
-  amount : generic_double; [@ocaml.doc " The aggregated monetary amount of credits earned. \n"]
+  unit_ : currency_code; [@ocaml.doc "The unit that the monetary amount is given in."]
+  amount : generic_double; [@ocaml.doc "The aggregated monetary amount of credits earned."]
 }
-[@@ocaml.doc " The monetary amount of the credit. \n"]
+[@@ocaml.doc "The monetary amount of the credit."]
 
 type nonrec max_results = int [@@ocaml.doc ""]
 
@@ -73,8 +73,8 @@ type nonrec match_options = match_option list [@@ocaml.doc ""]
 type nonrec activity_id = string [@@ocaml.doc ""]
 
 type nonrec activity_reward =
-  | Credit of monetary_amount [@ocaml.doc " The credits gained by activity rewards. \n"]
-[@@ocaml.doc " The summary of the rewards granted as a result of activities completed. \n"]
+  | Credit of monetary_amount [@ocaml.doc "The credits gained by activity rewards."]
+[@@ocaml.doc "The summary of the rewards granted as a result of activities completed."]
 
 type nonrec activity_status =
   | EXPIRING [@ocaml.doc ""]
@@ -84,21 +84,21 @@ type nonrec activity_status =
 [@@ocaml.doc ""]
 
 type nonrec activity_summary = {
-  status : activity_status; [@ocaml.doc " The current status of the activity. \n"]
-  reward : activity_reward; [@ocaml.doc " The reward for the activity. \n"]
-  title : generic_string; [@ocaml.doc " The title of the activity. \n"]
-  activity_id : activity_id; [@ocaml.doc " A unique identifier that identifies the activity. \n"]
+  status : activity_status; [@ocaml.doc "The current status of the activity."]
+  reward : activity_reward; [@ocaml.doc "The reward for the activity."]
+  title : generic_string; [@ocaml.doc "The title of the activity."]
+  activity_id : activity_id; [@ocaml.doc "A unique identifier that identifies the activity."]
 }
-[@@ocaml.doc " The summary of activities. \n"]
+[@@ocaml.doc "The summary of activities."]
 
 type nonrec activities = activity_summary list [@@ocaml.doc ""]
 
 type nonrec list_account_activities_response = {
   next_token : next_page_token option;
       [@ocaml.doc
-        " The token to include in another request to get the next page of items. This value is \
-         [null] when there are no more items to return. \n"]
-  activities : activities; [@ocaml.doc " A brief information about the activities. \n"]
+        "The token to include in another request to get the next page of items. This value is \
+         [null] when there are no more items to return."]
+  activities : activities; [@ocaml.doc "A brief information about the activities."]
 }
 [@@ocaml.doc ""]
 
@@ -122,20 +122,20 @@ type nonrec language_code =
 
 type nonrec list_account_activities_request = {
   language_code : language_code option;
-      [@ocaml.doc " The language code used to return translated titles. \n"]
+      [@ocaml.doc "The language code used to return translated titles."]
   max_results : max_results option;
       [@ocaml.doc
-        " The maximum number of items to return for this request. To get the next page of items, \
-         make another request with the token returned in the output. \n"]
+        "The maximum number of items to return for this request. To get the next page of items, \
+         make another request with the token returned in the output."]
   next_token : next_page_token option;
       [@ocaml.doc
-        " A token from a previous paginated response. If this is specified, the response includes \
+        "A token from a previous paginated response. If this is specified, the response includes \
          records beginning from this token (inclusive), up to the number specified by \
-         [maxResults]. \n"]
+         {!type-list_account_activities_request.max_results}."]
   filter_activity_statuses : filter_activity_statuses option;
       [@ocaml.doc
-        " The activity status filter. This field can be used to filter the response by activities \
-         status. \n"]
+        "The activity status filter. This field can be used to filter the response by activities \
+         status."]
 }
 [@@ocaml.doc ""]
 
@@ -143,43 +143,42 @@ type nonrec free_tier_usage = {
   free_tier_type : generic_string option;
       [@ocaml.doc
         "Describes the type of the Free Tier offer. For example, the offer can be [\"12 Months \
-         Free\"], [\"Always Free\"], and [\"Free Trial\"].\n"]
-  description : generic_string option; [@ocaml.doc "The description of the Free Tier offer.\n"]
+         Free\"], [\"Always Free\"], and [\"Free Trial\"]."]
+  description : generic_string option; [@ocaml.doc "The description of the Free Tier offer."]
   unit_ : generic_string option;
-      [@ocaml.doc "Describes the unit of the [usageType], such as [Hrs].\n"]
-  limit : generic_double option; [@ocaml.doc "Describes the maximum usage allowed in Free Tier.\n"]
+      [@ocaml.doc "Describes the unit of the {!type-free_tier_usage.usage_type}, such as [Hrs]."]
+  limit : generic_double option; [@ocaml.doc "Describes the maximum usage allowed in Free Tier."]
   forecasted_usage_amount : generic_double option;
-      [@ocaml.doc "Describes the forecasted usage by the month that you're expected to use.\n"]
+      [@ocaml.doc "Describes the forecasted usage by the month that you're expected to use."]
   actual_usage_amount : generic_double option;
-      [@ocaml.doc
-        "Describes the actual usage accrued month-to-day (MTD) that you've used so far.\n"]
+      [@ocaml.doc "Describes the actual usage accrued month-to-day (MTD) that you've used so far."]
   region : generic_string option;
-      [@ocaml.doc "Describes the Amazon Web Services Region for which this offer is applicable\n"]
+      [@ocaml.doc "Describes the Amazon Web Services Region for which this offer is applicable"]
   usage_type : generic_string option;
       [@ocaml.doc
         "Describes the usage details of the offer. For example, this might be \
-         [Global-BoxUsage:freetrial].\n"]
+         [Global-BoxUsage:freetrial]."]
   operation : generic_string option;
       [@ocaml.doc
-        "Describes [usageType] more granularly with the specific Amazon Web Services service API \
-         operation. For example, this can be the [RunInstances] API operation for Amazon Elastic \
-         Compute Cloud.\n"]
+        "Describes {!type-free_tier_usage.usage_type} more granularly with the specific Amazon Web \
+         Services service API operation. For example, this can be the [RunInstances] API operation \
+         for Amazon Elastic Compute Cloud."]
   service : generic_string option;
       [@ocaml.doc
         "The name of the Amazon Web Services service providing the Free Tier offer. For example, \
-         this can be Amazon Elastic Compute Cloud.\n"]
+         this can be Amazon Elastic Compute Cloud."]
 }
 [@@ocaml.doc
   "Consists of a Amazon Web Services Free Tier offer\226\128\153s metadata and your data usage for \
-   the offer.\n"]
+   the offer."]
 
 type nonrec free_tier_usages = free_tier_usage list [@@ocaml.doc ""]
 
 type nonrec get_free_tier_usage_response = {
   next_token : next_page_token option;
-      [@ocaml.doc "The pagination token that indicates the next set of results to retrieve.\n"]
+      [@ocaml.doc "The pagination token that indicates the next set of results to retrieve."]
   free_tier_usages : free_tier_usages;
-      [@ocaml.doc "The list of Free Tier usage objects that meet your filter expression.\n"]
+      [@ocaml.doc "The list of Free Tier usage objects that meet your filter expression."]
 }
 [@@ocaml.doc ""]
 
@@ -197,98 +196,81 @@ type nonrec dimension_values = {
   match_options : match_options;
       [@ocaml.doc
         "The match options that you can use to filter your results. You can specify only one of \
-         these values in the array.\n"]
+         these values in the array."]
   values : values;
       [@ocaml.doc
         "The metadata values you can specify to filter upon, so that the results all match at \
-         least one of the specified values.\n"]
-  key : dimension; [@ocaml.doc "The name of the dimension that you want to filter on.\n"]
+         least one of the specified values."]
+  key : dimension; [@ocaml.doc "The name of the dimension that you want to filter on."]
 }
-[@@ocaml.doc "Contains the specifications for the filters to use for your request.\n"]
+[@@ocaml.doc "Contains the specifications for the filters to use for your request."]
 
 type expression = {
   dimensions : dimension_values option;
-      [@ocaml.doc "The specific dimension, values, and match type to filter objects with.\n"]
+      [@ocaml.doc "The specific dimension, values, and match type to filter objects with."]
   not : expression option;
       [@ocaml.doc
-        "Return results that don\226\128\153t match the [Expression] that you specified.\n"]
+        "Return results that don\226\128\153t match the {!type-expression} that you specified."]
   and_ : expressions option;
-      [@ocaml.doc "Return results that match all [Expressions] that you specified in the array.\n"]
+      [@ocaml.doc
+        "Return results that match all {!type-expressions} that you specified in the array."]
   \#or : expressions option;
       [@ocaml.doc
-        "Return results that match any of the [Expressions] that you specified. in the array.\n"]
+        "Return results that match any of the {!type-expressions} that you specified. in the array."]
 }
 [@@ocaml.doc
-  "Use [Expression] to filter in the [GetFreeTierUsage] API operation.\n\n\
-  \ You can use the following patterns:\n\
+  "Use {!type-expression} to filter in the [GetFreeTierUsage] API operation.\n\n\
+  \ You can use the following patterns:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Simple dimension values ([Dimensions] root operator)\n\
-  \            \n\
-  \             }\n\
-  \        {-  Complex expressions with logical operators ([AND], [NOT], and [OR] root operators).\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For {i simple dimension values}, you can set the dimension name, values, and match type for \
-   the filters that you plan to use.\n\
-  \   \n\
-  \     {b Example for simple dimension values} \n\
-  \    \n\
-  \     You can filter to match exactly for [REGION==us-east-1 OR REGION==us-west-1].\n\
-  \     \n\
-  \      The corresponding [Expression] appears like the following: [{ \"Dimensions\": { \"Key\": \
+   {ul {- Simple dimension values ({!type-expression.dimensions} root operator)} {- Complex \
+   expressions with logical operators ([AND], [NOT], and [OR] root operators).}}\n\
+  \ For {i simple dimension values}, you can set the dimension name, values, and match type for \
+   the filters that you plan to use.\n\n\
+  \  {b Example for simple dimension values} \n\n\
+  \ You can filter to match exactly for [REGION==us-east-1 OR REGION==us-west-1].\n\n\
+  \ The corresponding {!type-expression} appears like the following: [{ \"Dimensions\": { \"Key\": \
    \"REGION\", \"Values\": \\[ \"us-east-1\", \"us-west-1\" \\], \"MatchOptions\": \
-   \\[\"EQUALS\"\\] } }] \n\
-  \      \n\
-  \       As shown in the previous example, lists of dimension values are combined with [OR] when \
-   you apply the filter.\n\
-  \       \n\
-  \        For {i complex expressions with logical operators}, you can have nested expressions to \
-   use the logical operators and specify advanced filtering.\n\
-  \        \n\
-  \          {b Example for complex expressions with logical operators} \n\
-  \         \n\
-  \          You can filter by [((REGION == us-east-1 OR REGION == us-west-1) OR (SERVICE CONTAINS \
-   AWSLambda)) AND (USAGE_TYPE !CONTAINS DataTransfer)].\n\
-  \          \n\
-  \           The corresponding [Expression] appears like the following: [{ \"And\": \\[ {\"Or\": \
-   \\[ {\"Dimensions\": { \"Key\": \"REGION\", \"Values\": \\[ \"us-east-1\", \"us-west-1\" \\], \
+   \\[\"EQUALS\"\\] } }] \n\n\
+  \ As shown in the previous example, lists of dimension values are combined with [OR] when you \
+   apply the filter.\n\n\
+  \ For {i complex expressions with logical operators}, you can have nested expressions to use the \
+   logical operators and specify advanced filtering.\n\n\
+  \  {b Example for complex expressions with logical operators} \n\n\
+  \ You can filter by [((REGION == us-east-1 OR REGION == us-west-1) OR (SERVICE CONTAINS \
+   AWSLambda)) AND (USAGE_TYPE !CONTAINS DataTransfer)].\n\n\
+  \ The corresponding {!type-expression} appears like the following: [{ \"And\": \\[ {\"Or\": \\[ \
+   {\"Dimensions\": { \"Key\": \"REGION\", \"Values\": \\[ \"us-east-1\", \"us-west-1\" \\], \
    \"MatchOptions\": \\[\"EQUALS\"\\] }}, {\"Dimensions\": { \"Key\": \"SERVICE\", \"Values\": \
    \\[\"AWSLambda\"\\], \"MatchOptions\": \\[\"CONTAINS\"\\] } } \\]}, {\"Not\": {\"Dimensions\": \
    { \"Key\": \"USAGE_TYPE\", \"Values\": \\[\"DataTransfer\"\\], \"MatchOptions\": \
-   \\[\"CONTAINS\"\\] }}} \\] }] \n\
-  \           \n\
-  \            In the following {b Contents}, you must specify exactly one of the following root \
-   operators.\n\
-  \            "]
+   \\[\"CONTAINS\"\\] }}} \\] }] \n\n\
+  \ In the following {b Contents}, you must specify exactly one of the following root operators."]
 
 and expressions = expression list [@@ocaml.doc ""]
 
 type nonrec get_free_tier_usage_request = {
   next_token : next_page_token option;
-      [@ocaml.doc "The pagination token that indicates the next set of results to retrieve.\n"]
+      [@ocaml.doc "The pagination token that indicates the next set of results to retrieve."]
   max_results : max_results option;
       [@ocaml.doc
-        "The maximum number of results to return in the response. [MaxResults] means that there \
-         can be up to the specified number of values, but there might be fewer results based on \
-         your filters.\n"]
+        "The maximum number of results to return in the response. {!type-max_results} means that \
+         there can be up to the specified number of values, but there might be fewer results based \
+         on your filters."]
   filter : expression option;
       [@ocaml.doc
-        "An expression that specifies the conditions that you want each [FreeTierUsage] object to \
-         meet.\n"]
+        "An expression that specifies the conditions that you want each {!type-free_tier_usage} \
+         object to meet."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_account_plan_state_response = {
   account_plan_expiration_date : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc " The timestamp for when the current account plan expires. \n"]
+      [@ocaml.doc "The timestamp for when the current account plan expires."]
   account_plan_remaining_credits : monetary_amount option;
-      [@ocaml.doc " The amount of credits remaining for the account. \n"]
-  account_plan_status : account_plan_status;
-      [@ocaml.doc " The current status for the account plan. \n"]
-  account_plan_type : account_plan_type; [@ocaml.doc " The plan type for the account. \n"]
-  account_id : account_id; [@ocaml.doc " A unique identifier that identifies the account. \n"]
+      [@ocaml.doc "The amount of credits remaining for the account."]
+  account_plan_status : account_plan_status; [@ocaml.doc "The current status for the account plan."]
+  account_plan_type : account_plan_type; [@ocaml.doc "The plan type for the account."]
+  account_id : account_id; [@ocaml.doc "A unique identifier that identifies the account."]
 }
 [@@ocaml.doc ""]
 
@@ -297,32 +279,31 @@ type nonrec get_account_plan_state_request = unit [@@ocaml.doc ""]
 type nonrec get_account_activity_response = {
   completed_at : Smaws_Lib.Smithy_api.Types.timestamp option;
       [@ocaml.doc
-        " The timestamp when the activity is completed. This field appears only for activities in \
-         the [COMPLETED] state. \n"]
+        "The timestamp when the activity is completed. This field appears only for activities in \
+         the [COMPLETED] state."]
   started_at : Smaws_Lib.Smithy_api.Types.timestamp option;
       [@ocaml.doc
-        " The timestamp when the activity started. This field appears only for activities in the \
-         [IN_PROGRESS] or [COMPLETED] states. \n"]
+        "The timestamp when the activity started. This field appears only for activities in the \
+         [IN_PROGRESS] or [COMPLETED] states."]
   expires_at : Smaws_Lib.Smithy_api.Types.timestamp option;
-      [@ocaml.doc " The time by which the activity must be completed to receive a reward. \n"]
+      [@ocaml.doc "The time by which the activity must be completed to receive a reward."]
   estimated_time_to_complete_in_minutes : Smaws_Lib.Smithy_api.Types.integer option;
-      [@ocaml.doc
-        " The estimated time to complete the activity. This is the duration in minutes. \n"]
-  reward : activity_reward; [@ocaml.doc " A reward granted upon activity completion. \n"]
+      [@ocaml.doc "The estimated time to complete the activity. This is the duration in minutes."]
+  reward : activity_reward; [@ocaml.doc "A reward granted upon activity completion."]
   instructions_url : generic_string;
       [@ocaml.doc
-        " The URL resource that provides guidance on activity requirements and completion. \n"]
-  status : activity_status; [@ocaml.doc " The current activity status. \n"]
+        "The URL resource that provides guidance on activity requirements and completion."]
+  status : activity_status; [@ocaml.doc "The current activity status."]
   description : generic_string;
-      [@ocaml.doc " Provides detailed information about the activity and its expected outcomes. \n"]
-  title : generic_string; [@ocaml.doc " A short activity title. \n"]
-  activity_id : activity_id; [@ocaml.doc " A unique identifier that identifies the activity. \n"]
+      [@ocaml.doc "Provides detailed information about the activity and its expected outcomes."]
+  title : generic_string; [@ocaml.doc "A short activity title."]
+  activity_id : activity_id; [@ocaml.doc "A unique identifier that identifies the activity."]
 }
 [@@ocaml.doc ""]
 
 type nonrec get_account_activity_request = {
   language_code : language_code option;
-      [@ocaml.doc " The language code used to return translated title and description fields. \n"]
-  activity_id : activity_id; [@ocaml.doc " A unique identifier that identifies the activity. \n"]
+      [@ocaml.doc "The language code used to return translated title and description fields."]
+  activity_id : activity_id; [@ocaml.doc "A unique identifier that identifies the activity."]
 }
 [@@ocaml.doc ""]

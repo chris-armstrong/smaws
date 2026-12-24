@@ -1,4 +1,15 @@
-(** Application Insights client library built on EIO. *)
+[@@@ocaml.text
+"Amazon CloudWatch Application Insights is a service that helps you detect common problems with \
+ your applications. It enables you to pinpoint the source of issues in your applications (built \
+ with technologies such as Microsoft IIS, .NET, and Microsoft SQL Server), by providing key \
+ insights into detected problems.\n\n\
+\ After you onboard your application, CloudWatch Application Insights identifies, recommends, and \
+ sets up metrics and logs. It continuously analyzes and correlates your metrics and logs for \
+ unusual behavior to surface actionable problems with your application. For example, if your \
+ application is slow and unresponsive and leading to HTTP 500 errors in your Application Load \
+ Balancer (ALB), Application Insights informs you that a memory pressure problem with your SQL \
+ Server database is occurring. It bases this analysis on impactful metrics and log errors.\n\n\
+ Application Insights client library built on EIO."]
 
 open Types
 
@@ -561,7 +572,7 @@ module AddWorkload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a workload to a component. Each component can have at most five workloads.\n"]
+[@@ocaml.doc "Adds a workload to a component. Each component can have at most five workloads."]
 
 module CreateApplication : sig
   val error_to_string :
@@ -601,7 +612,7 @@ module CreateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds an application that is created from a resource group.\n"]
+[@@ocaml.doc "Adds an application that is created from a resource group."]
 
 module CreateComponent : sig
   val error_to_string :
@@ -635,7 +646,7 @@ module CreateComponent : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a custom component by grouping similar standalone instances to monitor.\n"]
+[@@ocaml.doc "Creates a custom component by grouping similar standalone instances to monitor."]
 
 module CreateLogPattern : sig
   val error_to_string :
@@ -669,7 +680,7 @@ module CreateLogPattern : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds an log pattern to a [LogPatternSet].\n"]
+[@@ocaml.doc "Adds an log pattern to a [LogPatternSet]."]
 
 module DeleteApplication : sig
   val error_to_string :
@@ -703,8 +714,7 @@ module DeleteApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Removes the specified application from monitoring. Does not delete the application.\n"]
+[@@ocaml.doc "Removes the specified application from monitoring. Does not delete the application."]
 
 module DeleteComponent : sig
   val error_to_string :
@@ -737,7 +747,7 @@ module DeleteComponent : sig
 end
 [@@ocaml.doc
   "Ungroups a custom component. When you ungroup custom components, all applicable monitors that \
-   are set up for the component are removed and the instances revert to their standalone status.\n"]
+   are set up for the component are removed and the instances revert to their standalone status."]
 
 module DeleteLogPattern : sig
   val error_to_string :
@@ -771,7 +781,7 @@ module DeleteLogPattern : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the specified log pattern from a [LogPatternSet].\n"]
+[@@ocaml.doc "Removes the specified log pattern from a [LogPatternSet]."]
 
 module DescribeApplication : sig
   val error_to_string :
@@ -802,7 +812,7 @@ module DescribeApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the application.\n"]
+[@@ocaml.doc "Describes the application."]
 
 module DescribeComponent : sig
   val error_to_string :
@@ -834,7 +844,7 @@ module DescribeComponent : sig
     result
 end
 [@@ocaml.doc
-  "Describes a component and lists the resources that are grouped together in a component.\n"]
+  "Describes a component and lists the resources that are grouped together in a component."]
 
 module DescribeComponentConfiguration : sig
   val error_to_string :
@@ -865,7 +875,7 @@ module DescribeComponentConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the monitoring configuration of the component.\n"]
+[@@ocaml.doc "Describes the monitoring configuration of the component."]
 
 module DescribeComponentConfigurationRecommendation : sig
   val error_to_string :
@@ -896,7 +906,7 @@ module DescribeComponentConfigurationRecommendation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the recommended monitoring configuration of the component.\n"]
+[@@ocaml.doc "Describes the recommended monitoring configuration of the component."]
 
 module DescribeLogPattern : sig
   val error_to_string :
@@ -927,7 +937,7 @@ module DescribeLogPattern : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe a specific log pattern from a [LogPatternSet].\n"]
+[@@ocaml.doc "Describe a specific log pattern from a [LogPatternSet]."]
 
 module DescribeObservation : sig
   val error_to_string :
@@ -958,7 +968,7 @@ module DescribeObservation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes an anomaly or error with the application.\n"]
+[@@ocaml.doc "Describes an anomaly or error with the application."]
 
 module DescribeProblem : sig
   val error_to_string :
@@ -989,7 +999,7 @@ module DescribeProblem : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes an application problem.\n"]
+[@@ocaml.doc "Describes an application problem."]
 
 module DescribeProblemObservations : sig
   val error_to_string :
@@ -1020,7 +1030,7 @@ module DescribeProblemObservations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the anomalies or errors associated with the problem.\n"]
+[@@ocaml.doc "Describes the anomalies or errors associated with the problem."]
 
 module DescribeWorkload : sig
   val error_to_string :
@@ -1051,7 +1061,7 @@ module DescribeWorkload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes a workload and its configuration.\n"]
+[@@ocaml.doc "Describes a workload and its configuration."]
 
 module ListApplications : sig
   val error_to_string :
@@ -1079,7 +1089,7 @@ module ListApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the IDs of the applications that you are monitoring. \n"]
+[@@ocaml.doc "Lists the IDs of the applications that you are monitoring."]
 
 module ListComponents : sig
   val error_to_string :
@@ -1110,7 +1120,7 @@ module ListComponents : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the auto-grouped, standalone, and custom components of the application.\n"]
+[@@ocaml.doc "Lists the auto-grouped, standalone, and custom components of the application."]
 
 module ListConfigurationHistory : sig
   val error_to_string :
@@ -1142,20 +1152,12 @@ module ListConfigurationHistory : sig
     result
 end
 [@@ocaml.doc
-  " Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by \
+  "Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by \
    Application Insights. Examples of events represented are: \n\n\
-  \ {ul\n\
-  \       {-  INFO: creating a new alarm or updating an alarm threshold.\n\
-  \           \n\
-  \            }\n\
-  \       {-  WARN: alarm not created due to insufficient data points used to predict thresholds.\n\
-  \           \n\
-  \            }\n\
-  \       {-  ERROR: alarm not created due to permission errors or exceeding quotas. \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- INFO: creating a new alarm or updating an alarm threshold.} {- WARN: alarm not created \
+   due to insufficient data points used to predict thresholds.} {- ERROR: alarm not created due to \
+   permission errors or exceeding quotas.}}"]
 
 module ListLogPatternSets : sig
   val error_to_string :
@@ -1186,7 +1188,7 @@ module ListLogPatternSets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the log pattern sets in the specific application.\n"]
+[@@ocaml.doc "Lists the log pattern sets in the specific application."]
 
 module ListLogPatterns : sig
   val error_to_string :
@@ -1217,7 +1219,7 @@ module ListLogPatterns : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the log patterns in the specific log [LogPatternSet].\n"]
+[@@ocaml.doc "Lists the log patterns in the specific log [LogPatternSet]."]
 
 module ListProblems : sig
   val error_to_string :
@@ -1248,7 +1250,7 @@ module ListProblems : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the problems with your application.\n"]
+[@@ocaml.doc "Lists the problems with your application."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1281,7 +1283,7 @@ end
    A {i tag} is a label that you optionally define and associate with an application. Each tag \
    consists of a required {i tag key} and an optional associated {i tag value}. A tag key is a \
    general label that acts as a category for more specific tag values. A tag value acts as a \
-   descriptor within a tag key.\n"]
+   descriptor within a tag key."]
 
 module ListWorkloads : sig
   val error_to_string :
@@ -1312,7 +1314,7 @@ module ListWorkloads : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the workloads that are configured on a given component.\n"]
+[@@ocaml.doc "Lists the workloads that are configured on a given component."]
 
 module RemoveWorkload : sig
   val error_to_string :
@@ -1343,7 +1345,7 @@ module RemoveWorkload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove workload from a component.\n"]
+[@@ocaml.doc "Remove workload from a component."]
 
 module TagResource : sig
   val error_to_string :
@@ -1381,8 +1383,7 @@ end
    criteria. \n\n\
   \ Each tag consists of a required {i tag key} and an associated {i tag value}, both of which you \
    define. A tag key is a general label that acts as a category for more specific tag values. A \
-   tag value acts as a descriptor within a tag key.\n\
-  \ "]
+   tag value acts as a descriptor within a tag key."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1410,7 +1411,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove one or more tags (keys and values) from a specified application.\n"]
+[@@ocaml.doc "Remove one or more tags (keys and values) from a specified application."]
 
 module UpdateApplication : sig
   val error_to_string :
@@ -1441,7 +1442,7 @@ module UpdateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the application.\n"]
+[@@ocaml.doc "Updates the application."]
 
 module UpdateComponent : sig
   val error_to_string :
@@ -1476,7 +1477,7 @@ module UpdateComponent : sig
     result
 end
 [@@ocaml.doc
-  "Updates the custom component name and/or the list of resources that make up the component.\n"]
+  "Updates the custom component name and/or the list of resources that make up the component."]
 
 module UpdateComponentConfiguration : sig
   val error_to_string :
@@ -1513,7 +1514,7 @@ end
 [@@ocaml.doc
   "Updates the monitoring configurations for the component. The configuration input parameter is \
    an escaped JSON of the configuration and should match the schema of what is returned by \
-   [DescribeComponentConfigurationRecommendation]. \n"]
+   {!module-DescribeComponentConfigurationRecommendation}."]
 
 module UpdateLogPattern : sig
   val error_to_string :
@@ -1547,7 +1548,7 @@ module UpdateLogPattern : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a log pattern to a [LogPatternSet].\n"]
+[@@ocaml.doc "Adds a log pattern to a [LogPatternSet]."]
 
 module UpdateProblem : sig
   val error_to_string :
@@ -1578,9 +1579,9 @@ module UpdateProblem : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the visibility of the problem or specifies the problem as [RESOLVED].\n"]
+[@@ocaml.doc "Updates the visibility of the problem or specifies the problem as [RESOLVED]."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateWorkload : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1610,7 +1611,7 @@ module UpdateWorkload : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds a workload to a component. Each component can have at most five workloads.\n"]
+[@@ocaml.doc "Adds a workload to a component. Each component can have at most five workloads."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

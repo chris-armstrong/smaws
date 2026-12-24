@@ -46,17 +46,14 @@ end
   \ The listener port range must be large enough to support the number of IP addresses that can be \
    specified in your subnet. The number of ports required is: subnet size times the number of \
    ports per destination EC2 instances. For example, a subnet defined as /24 requires a listener \
-   port range of at least 255 ports. \n\
-  \ \n\
-  \  Note: You must have enough remaining listener ports available to map to the subnet ports, or \
-   the call will fail with a LimitExceededException.\n\
-  \  \n\
-  \   By default, all destinations in a subnet in a custom routing accelerator cannot receive \
+   port range of at least 255 ports. \n\n\
+  \ Note: You must have enough remaining listener ports available to map to the subnet ports, or \
+   the call will fail with a LimitExceededException.\n\n\
+  \ By default, all destinations in a subnet in a custom routing accelerator cannot receive \
    traffic. To enable all destinations to receive traffic, or to specify individual port mappings \
-   that can receive traffic, see the \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html} \
-   AllowCustomRoutingTraffic} operation.\n\
-  \   "]
+   that can receive traffic, see the {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html } \
+   AllowCustomRoutingTraffic} operation."]
 
 module AddEndpoints : sig
   val error_to_string :
@@ -97,30 +94,24 @@ module AddEndpoints : sig
     result
 end
 [@@ocaml.doc
-  "Add endpoints to an endpoint group. The [AddEndpoints] API operation is the recommended option \
-   for adding endpoints. The alternative options are to add endpoints when you create an endpoint \
-   group (with the \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/API_CreateEndpointGroup.html}CreateEndpointGroup} \
-   API) or when you update an endpoint group (with the \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html}UpdateEndpointGroup} \
-   API). \n\n\
-  \ There are two advantages to using [AddEndpoints] to add endpoints in Global Accelerator:\n\
+  "Add endpoints to an endpoint group. The {!module-AddEndpoints} API operation is the recommended \
+   option for adding endpoints. The alternative options are to add endpoints when you create an \
+   endpoint group (with the {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/API_CreateEndpointGroup.html \
+   }CreateEndpointGroup} API) or when you update an endpoint group (with the {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html \
+   }UpdateEndpointGroup} API). \n\n\
+  \ There are two advantages to using {!module-AddEndpoints} to add endpoints in Global \
+   Accelerator:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  It's faster, because Global Accelerator only has to resolve the new endpoints that \
-   you're adding, rather than resolving new and existing endpoints.\n\
-  \            \n\
-  \             }\n\
-  \        {-  It's more convenient, because you don't need to specify the current endpoints that \
-   are already in the endpoint group, in addition to the new endpoints that you want to add.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For information about endpoint types and requirements for endpoints that you can add to \
-   Global Accelerator, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html} Endpoints for \
-   standard accelerators} in the {i Global Accelerator Developer Guide}.\n\
-  \   "]
+   {ul {- It's faster, because Global Accelerator only has to resolve the new endpoints that \
+   you're adding, rather than resolving new and existing endpoints.} {- It's more convenient, \
+   because you don't need to specify the current endpoints that are already in the endpoint group, \
+   in addition to the new endpoints that you want to add.}}\n\
+  \ For information about endpoint types and requirements for endpoints that you can add to Global \
+   Accelerator, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html } Endpoints for \
+   standard accelerators} in the {i Global Accelerator Developer Guide}."]
 
 module AdvertiseByoipCidr : sig
   val error_to_string :
@@ -162,14 +153,12 @@ end
    resources through bring your own IP addresses (BYOIP). It can take a few minutes before traffic \
    to the specified addresses starts routing to Amazon Web Services because of propagation delays. \
    \n\n\
-  \ To stop advertising the BYOIP address range, use \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html} \
-   WithdrawByoipCidr}.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html}Bring your own IP \
-   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}.\n\
-  \  "]
+  \ To stop advertising the BYOIP address range, use {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html } \
+   WithdrawByoipCidr}.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html }Bring your own IP \
+   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module AllowCustomRoutingTraffic : sig
   val error_to_string :
@@ -207,8 +196,7 @@ end
    addresses and ports in the subnet. Note that you cannot specify IP addresses or ports outside \
    of the range that you configured for the endpoint group.\n\n\
   \ After you make changes, you can verify that the updates are complete by checking the status of \
-   your accelerator: the status changes from IN_PROGRESS to DEPLOYED.\n\
-  \ "]
+   your accelerator: the status changes from IN_PROGRESS to DEPLOYED."]
 
 module CreateAccelerator : sig
   val error_to_string :
@@ -252,9 +240,7 @@ end
   \  Global Accelerator is a global service that supports endpoints in multiple Amazon Web \
    Services Regions but you must specify the US West (Oregon) Region to create, update, or \
    otherwise work with accelerators. That is, for example, specify [--region us-west-2] on Amazon \
-   Web Services CLI commands.\n\
-  \  \n\
-  \   "]
+   Web Services CLI commands."]
 
 module CreateCrossAccountAttachment : sig
   val error_to_string :
@@ -300,19 +286,15 @@ end
    listed in the attachment, you must sign in to an account specified as a principal. Then, you \
    can work with resources that are listed, with any of your accelerators. If an accelerator ARN \
    is listed in the cross-account attachment as a principal, anyone with permission to make \
-   updates to the accelerator can work with resources that are listed in the attachment. \n\
-  \ \n\
-  \  Specify each principal and resource separately. To specify two CIDR address pools, list them \
-   individually under [Resources], and so on. For a command line operation, for example, you might \
-   use a statement like the following:\n\
-  \  \n\
-  \    [ \"Resources\": \\[{\"Cidr\": \"169.254.60.0/24\"},{\"Cidr\": \"169.254.59.0/24\"}\\]] \n\
-  \   \n\
-  \    For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html} \
-   Working with cross-account attachments and resources in Global Accelerator} in the {i  Global \
-   Accelerator Developer Guide}.\n\
-  \    "]
+   updates to the accelerator can work with resources that are listed in the attachment. \n\n\
+  \ Specify each principal and resource separately. To specify two CIDR address pools, list them \
+   individually under {!Types.type-create_cross_account_attachment_request.resources}, and so on. \
+   For a command line operation, for example, you might use a statement like the following:\n\n\
+  \  [ \"Resources\": \\[{\"Cidr\": \"169.254.60.0/24\"},{\"Cidr\": \"169.254.59.0/24\"}\\]] \n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html } Working \
+   with cross-account attachments and resources in Global Accelerator} in the {i  Global \
+   Accelerator Developer Guide}."]
 
 module CreateCustomRoutingAccelerator : sig
   val error_to_string :
@@ -355,16 +337,13 @@ end
    private clouds (VPC) subnet endpoints.\n\n\
   \ Be aware that, by default, all destination EC2 instances in a VPC subnet endpoint cannot \
    receive traffic. To enable all destinations to receive traffic, or to specify individual port \
-   mappings that can receive traffic, see the \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html} \
-   AllowCustomRoutingTraffic} operation.\n\
-  \ \n\
-  \   Global Accelerator is a global service that supports endpoints in multiple Amazon Web \
+   mappings that can receive traffic, see the {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/API_AllowCustomRoutingTraffic.html } \
+   AllowCustomRoutingTraffic} operation.\n\n\
+  \  Global Accelerator is a global service that supports endpoints in multiple Amazon Web \
    Services Regions but you must specify the US West (Oregon) Region to create, update, or \
    otherwise work with accelerators. That is, for example, specify [--region us-west-2] on Amazon \
-   Web Services CLI commands.\n\
-  \   \n\
-  \    "]
+   Web Services CLI commands."]
 
 module CreateCustomRoutingEndpointGroup : sig
   val error_to_string :
@@ -412,7 +391,7 @@ module CreateCustomRoutingEndpointGroup : sig
 end
 [@@ocaml.doc
   "Create an endpoint group for the specified listener for a custom routing accelerator. An \
-   endpoint group is a collection of endpoints in one Amazon Web Services Region. \n"]
+   endpoint group is a collection of endpoints in one Amazon Web Services Region."]
 
 module CreateCustomRoutingListener : sig
   val error_to_string :
@@ -451,7 +430,7 @@ module CreateCustomRoutingListener : sig
 end
 [@@ocaml.doc
   "Create a listener to process inbound connections from clients to a custom routing accelerator. \
-   Connections arrive to assigned static IP addresses on the port range that you specify. \n"]
+   Connections arrive to assigned static IP addresses on the port range that you specify."]
 
 module CreateEndpointGroup : sig
   val error_to_string :
@@ -499,10 +478,9 @@ end
    endpoints in one Amazon Web Services Region. A resource must be valid and active when you add \
    it as an endpoint.\n\n\
   \ For more information about endpoint types and requirements for endpoints that you can add to \
-   Global Accelerator, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html} Endpoints for \
-   standard accelerators} in the {i Global Accelerator Developer Guide}.\n\
-  \ "]
+   Global Accelerator, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/about-endpoints.html } Endpoints for \
+   standard accelerators} in the {i Global Accelerator Developer Guide}."]
 
 module CreateListener : sig
   val error_to_string :
@@ -542,7 +520,7 @@ end
 [@@ocaml.doc
   "Create a listener to process inbound connections from clients to an accelerator. Connections \
    arrive to assigned static IP addresses on a port, port range, or list of port ranges that you \
-   specify. \n"]
+   specify."]
 
 module DeleteAccelerator : sig
   val error_to_string :
@@ -588,19 +566,16 @@ end
    accelerator to set [Enabled] to false.\n\n\
   \  When you create an accelerator, by default, Global Accelerator provides you with a set of two \
    static IP addresses. Alternatively, you can bring your own IP address ranges to Global \
-   Accelerator and assign IP addresses from those ranges. \n\
-  \  \n\
-  \   The IP addresses are assigned to your accelerator for as long as it exists, even if you \
+   Accelerator and assign IP addresses from those ranges. \n\n\
+  \ The IP addresses are assigned to your accelerator for as long as it exists, even if you \
    disable the accelerator and it no longer accepts or routes traffic. However, when you {i \
    delete} an accelerator, you lose the static IP addresses that are assigned to the accelerator, \
    so you can no longer route traffic by using them. As a best practice, ensure that you have \
    permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies \
    with Global Accelerator to limit the users who have permissions to delete an accelerator. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html}Identity \
-   and access management} in the {i Global Accelerator Developer Guide}.\n\
-  \   \n\
-  \    "]
+   more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html }Identity \
+   and access management} in the {i Global Accelerator Developer Guide}."]
 
 module DeleteCrossAccountAttachment : sig
   val error_to_string :
@@ -641,11 +616,10 @@ end
   "Delete a cross-account attachment. When you delete an attachment, Global Accelerator revokes \
    the permission to use the resources in the attachment from all principals in the list of \
    principals. Global Accelerator revokes the permission for specific resources.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html} \
-   Working with cross-account attachments and resources in Global Accelerator} in the {i  Global \
-   Accelerator Developer Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html } Working \
+   with cross-account attachments and resources in Global Accelerator} in the {i  Global \
+   Accelerator Developer Guide}."]
 
 module DeleteCustomRoutingAccelerator : sig
   val error_to_string :
@@ -690,19 +664,16 @@ end
    and remove all dependent resources (listeners and endpoint groups). To disable the accelerator, \
    update the accelerator to set [Enabled] to false.\n\n\
   \  When you create a custom routing accelerator, by default, Global Accelerator provides you \
-   with a set of two static IP addresses. \n\
-  \  \n\
-  \   The IP addresses are assigned to your accelerator for as long as it exists, even if you \
+   with a set of two static IP addresses. \n\n\
+  \ The IP addresses are assigned to your accelerator for as long as it exists, even if you \
    disable the accelerator and it no longer accepts or routes traffic. However, when you {i \
    delete} an accelerator, you lose the static IP addresses that are assigned to the accelerator, \
    so you can no longer route traffic by using them. As a best practice, ensure that you have \
    permissions in place to avoid inadvertently deleting accelerators. You can use IAM policies \
    with Global Accelerator to limit the users who have permissions to delete an accelerator. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html}Identity \
-   and access management} in the {i Global Accelerator Developer Guide}.\n\
-  \   \n\
-  \    "]
+   more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/auth-and-access-control.html }Identity \
+   and access management} in the {i Global Accelerator Developer Guide}."]
 
 module DeleteCustomRoutingEndpointGroup : sig
   val error_to_string :
@@ -733,7 +704,7 @@ module DeleteCustomRoutingEndpointGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete an endpoint group from a listener for a custom routing accelerator.\n"]
+[@@ocaml.doc "Delete an endpoint group from a listener for a custom routing accelerator."]
 
 module DeleteCustomRoutingListener : sig
   val error_to_string :
@@ -767,7 +738,7 @@ module DeleteCustomRoutingListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a listener for a custom routing accelerator.\n"]
+[@@ocaml.doc "Delete a listener for a custom routing accelerator."]
 
 module DeleteEndpointGroup : sig
   val error_to_string :
@@ -798,7 +769,7 @@ module DeleteEndpointGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete an endpoint group from a listener.\n"]
+[@@ocaml.doc "Delete an endpoint group from a listener."]
 
 module DeleteListener : sig
   val error_to_string :
@@ -832,7 +803,7 @@ module DeleteListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Delete a listener from an accelerator.\n"]
+[@@ocaml.doc "Delete a listener from an accelerator."]
 
 module DenyCustomRoutingTraffic : sig
   val error_to_string :
@@ -870,8 +841,7 @@ end
    addresses and ports. Note that you cannot specify IP addresses or ports outside of the range \
    that you configured for the endpoint group.\n\n\
   \ After you make changes, you can verify that the updates are complete by checking the status of \
-   your accelerator: the status changes from IN_PROGRESS to DEPLOYED.\n\
-  \ "]
+   your accelerator: the status changes from IN_PROGRESS to DEPLOYED."]
 
 module DeprovisionByoipCidr : sig
   val error_to_string :
@@ -912,15 +882,13 @@ end
   "Releases the specified address range that you provisioned to use with your Amazon Web Services \
    resources through bring your own IP addresses (BYOIP) and deletes the corresponding address \
    pool. \n\n\
-  \ Before you can release an address range, you must stop advertising it by using \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html}WithdrawByoipCidr} \
-   and you must not have any accelerators that are using static IP addresses allocated from its \
-   address range. \n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html}Bring your own IP \
-   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}.\n\
-  \  "]
+  \ Before you can release an address range, you must stop advertising it by using {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/WithdrawByoipCidr.html \
+   }WithdrawByoipCidr} and you must not have any accelerators that are using static IP addresses \
+   allocated from its address range. \n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html }Bring your own IP \
+   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module DescribeAccelerator : sig
   val error_to_string :
@@ -951,7 +919,7 @@ module DescribeAccelerator : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe an accelerator. \n"]
+[@@ocaml.doc "Describe an accelerator."]
 
 module DescribeAcceleratorAttributes : sig
   val error_to_string :
@@ -982,7 +950,7 @@ module DescribeAcceleratorAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe the attributes of an accelerator. \n"]
+[@@ocaml.doc "Describe the attributes of an accelerator."]
 
 module DescribeCrossAccountAttachment : sig
   val error_to_string :
@@ -1016,7 +984,7 @@ module DescribeCrossAccountAttachment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets configuration information about a cross-account attachment.\n"]
+[@@ocaml.doc "Gets configuration information about a cross-account attachment."]
 
 module DescribeCustomRoutingAccelerator : sig
   val error_to_string :
@@ -1047,7 +1015,7 @@ module DescribeCustomRoutingAccelerator : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe a custom routing accelerator. \n"]
+[@@ocaml.doc "Describe a custom routing accelerator."]
 
 module DescribeCustomRoutingAcceleratorAttributes : sig
   val error_to_string :
@@ -1078,7 +1046,7 @@ module DescribeCustomRoutingAcceleratorAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe the attributes of a custom routing accelerator. \n"]
+[@@ocaml.doc "Describe the attributes of a custom routing accelerator."]
 
 module DescribeCustomRoutingEndpointGroup : sig
   val error_to_string :
@@ -1109,7 +1077,7 @@ module DescribeCustomRoutingEndpointGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe an endpoint group for a custom routing accelerator. \n"]
+[@@ocaml.doc "Describe an endpoint group for a custom routing accelerator."]
 
 module DescribeCustomRoutingListener : sig
   val error_to_string :
@@ -1140,7 +1108,7 @@ module DescribeCustomRoutingListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "The description of a listener for a custom routing accelerator.\n"]
+[@@ocaml.doc "The description of a listener for a custom routing accelerator."]
 
 module DescribeEndpointGroup : sig
   val error_to_string :
@@ -1171,7 +1139,7 @@ module DescribeEndpointGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe an endpoint group. \n"]
+[@@ocaml.doc "Describe an endpoint group."]
 
 module DescribeListener : sig
   val error_to_string :
@@ -1202,7 +1170,7 @@ module DescribeListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describe a listener. \n"]
+[@@ocaml.doc "Describe a listener."]
 
 module ListAccelerators : sig
   val error_to_string :
@@ -1233,7 +1201,7 @@ module ListAccelerators : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the accelerators for an Amazon Web Services account. \n"]
+[@@ocaml.doc "List the accelerators for an Amazon Web Services account."]
 
 module ListByoipCidrs : sig
   val error_to_string :
@@ -1268,9 +1236,9 @@ module ListByoipCidrs : sig
     result
 end
 [@@ocaml.doc
-  "Lists the IP address ranges that were specified in calls to \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/ProvisionByoipCidr.html}ProvisionByoipCidr}, \
-   including the current state and a history of state changes.\n"]
+  "Lists the IP address ranges that were specified in calls to {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/ProvisionByoipCidr.html \
+   }ProvisionByoipCidr}, including the current state and a history of state changes."]
 
 module ListCrossAccountAttachments : sig
   val error_to_string :
@@ -1304,7 +1272,7 @@ module ListCrossAccountAttachments : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the cross-account attachments that have been created in Global Accelerator.\n"]
+[@@ocaml.doc "List the cross-account attachments that have been created in Global Accelerator."]
 
 module ListCrossAccountResourceAccounts : sig
   val error_to_string :
@@ -1334,11 +1302,10 @@ module ListCrossAccountResourceAccounts : sig
 end
 [@@ocaml.doc
   "List the accounts that have cross-account resources.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html} \
-   Working with cross-account attachments and resources in Global Accelerator} in the {i  Global \
-   Accelerator Developer Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html } Working \
+   with cross-account attachments and resources in Global Accelerator} in the {i  Global \
+   Accelerator Developer Guide}."]
 
 module ListCrossAccountResources : sig
   val error_to_string :
@@ -1375,7 +1342,7 @@ module ListCrossAccountResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the cross-account resources available to work with.\n"]
+[@@ocaml.doc "List the cross-account resources available to work with."]
 
 module ListCustomRoutingAccelerators : sig
   val error_to_string :
@@ -1406,7 +1373,7 @@ module ListCustomRoutingAccelerators : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the custom routing accelerators for an Amazon Web Services account. \n"]
+[@@ocaml.doc "List the custom routing accelerators for an Amazon Web Services account."]
 
 module ListCustomRoutingEndpointGroups : sig
   val error_to_string :
@@ -1441,7 +1408,7 @@ module ListCustomRoutingEndpointGroups : sig
     result
 end
 [@@ocaml.doc
-  "List the endpoint groups that are associated with a listener for a custom routing accelerator. \n"]
+  "List the endpoint groups that are associated with a listener for a custom routing accelerator."]
 
 module ListCustomRoutingListeners : sig
   val error_to_string :
@@ -1475,7 +1442,7 @@ module ListCustomRoutingListeners : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the listeners for a custom routing accelerator. \n"]
+[@@ocaml.doc "List the listeners for a custom routing accelerator."]
 
 module ListCustomRoutingPortMappings : sig
   val error_to_string :
@@ -1522,11 +1489,9 @@ end
    mappings. If you add a subnet to your accelerator, Global Accelerator creates new port mappings \
    (the existing ones don't change). If you add or remove EC2 instances in your subnet, the port \
    mappings don't change, because the mappings are created when you add the subnet to Global \
-   Accelerator.\n\
-  \ \n\
-  \  The mappings also include a flag for each destination denoting which destination IP addresses \
-   and ports are allowed or denied traffic.\n\
-  \  "]
+   Accelerator.\n\n\
+  \ The mappings also include a flag for each destination denoting which destination IP addresses \
+   and ports are allowed or denied traffic."]
 
 module ListCustomRoutingPortMappingsByDestination : sig
   val error_to_string :
@@ -1564,7 +1529,7 @@ end
   "List the port mappings for a specific EC2 instance (destination) in a VPC subnet endpoint. The \
    response is the mappings for one destination IP address. This is useful when your subnet \
    endpoint has mappings that span multiple custom routing accelerators in your account, or for \
-   scenarios where you only want to list the port mappings for a specific destination instance.\n"]
+   scenarios where you only want to list the port mappings for a specific destination instance."]
 
 module ListEndpointGroups : sig
   val error_to_string :
@@ -1598,7 +1563,7 @@ module ListEndpointGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the endpoint groups that are associated with a listener. \n"]
+[@@ocaml.doc "List the endpoint groups that are associated with a listener."]
 
 module ListListeners : sig
   val error_to_string :
@@ -1632,7 +1597,7 @@ module ListListeners : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "List the listeners for an accelerator. \n"]
+[@@ocaml.doc "List the listeners for an accelerator."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1674,10 +1639,9 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "List all tags for an accelerator. \n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html}Tagging \
-   in Global Accelerator} in the {i Global Accelerator Developer Guide}. \n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html \
+   }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module ProvisionByoipCidr : sig
   val error_to_string :
@@ -1717,13 +1681,12 @@ end
 [@@ocaml.doc
   "Provisions an IP address range to use with your Amazon Web Services resources through bring \
    your own IP addresses (BYOIP) and creates a corresponding address pool. After the address range \
-   is provisioned, it is ready to be advertised using \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/AdvertiseByoipCidr.html} \
+   is provisioned, it is ready to be advertised using {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/AdvertiseByoipCidr.html } \
    AdvertiseByoipCidr}.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html}Bring your own IP \
-   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html }Bring your own IP \
+   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]
 
 module RemoveCustomRoutingEndpoints : sig
   val error_to_string :
@@ -1763,7 +1726,7 @@ module RemoveCustomRoutingEndpoints : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Remove endpoints from a custom routing accelerator.\n"]
+[@@ocaml.doc "Remove endpoints from a custom routing accelerator."]
 
 module RemoveEndpoints : sig
   val error_to_string :
@@ -1802,24 +1765,18 @@ module RemoveEndpoints : sig
 end
 [@@ocaml.doc
   "Remove endpoints from an endpoint group. \n\n\
-  \ The [RemoveEndpoints] API operation is the recommended option for removing endpoints. The \
-   alternative is to remove endpoints by updating an endpoint group by using the \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html}UpdateEndpointGroup} \
-   API operation. There are two advantages to using [AddEndpoints] to remove endpoints instead:\n\
+  \ The {!module-RemoveEndpoints} API operation is the recommended option for removing endpoints. \
+   The alternative is to remove endpoints by updating an endpoint group by using the {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/api/API_UpdateEndpointGroup.html \
+   }UpdateEndpointGroup} API operation. There are two advantages to using {!module-AddEndpoints} \
+   to remove endpoints instead:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  It's more convenient, because you only need to specify the endpoints that you want \
-   to remove. With the [UpdateEndpointGroup] API operation, you must specify all of the endpoints \
-   in the endpoint group except the ones that you want to remove from the group.\n\
-  \            \n\
-  \             }\n\
-  \        {-  It's faster, because Global Accelerator doesn't need to resolve any endpoints. With \
-   the [UpdateEndpointGroup] API operation, Global Accelerator must resolve all of the endpoints \
-   that remain in the group.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- It's more convenient, because you only need to specify the endpoints that you want to \
+   remove. With the {!module-UpdateEndpointGroup} API operation, you must specify all of the \
+   endpoints in the endpoint group except the ones that you want to remove from the group.} {- \
+   It's faster, because Global Accelerator doesn't need to resolve any endpoints. With the \
+   {!module-UpdateEndpointGroup} API operation, Global Accelerator must resolve all of the \
+   endpoints that remain in the group.}}"]
 
 module TagResource : sig
   val error_to_string :
@@ -1852,10 +1809,9 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Add tags to an accelerator resource. \n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html}Tagging \
-   in Global Accelerator} in the {i Global Accelerator Developer Guide}. \n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html \
+   }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1890,10 +1846,9 @@ end
   "Remove tags from a Global Accelerator resource. When you specify a tag key, the action removes \
    both that key and its associated value. The operation succeeds even if you attempt to remove \
    tags from an accelerator that was already removed.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html}Tagging \
-   in Global Accelerator} in the {i Global Accelerator Developer Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/tagging-in-global-accelerator.html \
+   }Tagging in Global Accelerator} in the {i Global Accelerator Developer Guide}."]
 
 module UpdateAccelerator : sig
   val error_to_string :
@@ -1935,33 +1890,19 @@ module UpdateAccelerator : sig
 end
 [@@ocaml.doc
   "Update an accelerator to make changes, such as the following: \n\n\
-  \ {ul\n\
-  \       {-  Change the name of the accelerator.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Disable the accelerator so that it no longer accepts or routes traffic, or so that \
-   you can delete it.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Enable the accelerator, if it is disabled.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Change the IP address type to dual-stack if it is IPv4, or change the IP address \
-   type to IPv4 if it's dual-stack.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   Be aware that static IP addresses remain assigned to your accelerator for as long as it \
+  \ \n\
+   {ul {- Change the name of the accelerator.} {- Disable the accelerator so that it no longer \
+   accepts or routes traffic, or so that you can delete it.} {- Enable the accelerator, if it is \
+   disabled.} {- Change the IP address type to dual-stack if it is IPv4, or change the IP address \
+   type to IPv4 if it's dual-stack.}}\n\
+  \ Be aware that static IP addresses remain assigned to your accelerator for as long as it \
    exists, even if you disable the accelerator and it no longer accepts or routes traffic. \
    However, when you delete the accelerator, you lose the static IP addresses that are assigned to \
-   it, so you can no longer route traffic by using them.\n\
-  \   \n\
-  \     Global Accelerator is a global service that supports endpoints in multiple Amazon Web \
+   it, so you can no longer route traffic by using them.\n\n\
+  \  Global Accelerator is a global service that supports endpoints in multiple Amazon Web \
    Services Regions but you must specify the US West (Oregon) Region to create, update, or \
    otherwise work with accelerators. That is, for example, specify [--region us-west-2] on Amazon \
-   Web Services CLI commands.\n\
-  \     \n\
-  \      "]
+   Web Services CLI commands."]
 
 module UpdateAcceleratorAttributes : sig
   val error_to_string :
@@ -1998,7 +1939,7 @@ module UpdateAcceleratorAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the attributes for an accelerator. \n"]
+[@@ocaml.doc "Update the attributes for an accelerator."]
 
 module UpdateCrossAccountAttachment : sig
   val error_to_string :
@@ -2042,11 +1983,10 @@ end
   "Update a cross-account attachment to add or remove principals or resources. When you update an \
    attachment to remove a principal (account ID or accelerator) or a resource, Global Accelerator \
    revokes the permission for specific resources. \n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html} \
-   Working with cross-account attachments and resources in Global Accelerator} in the {i  Global \
-   Accelerator Developer Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/cross-account-resources.html } Working \
+   with cross-account attachments and resources in Global Accelerator} in the {i  Global \
+   Accelerator Developer Guide}."]
 
 module UpdateCustomRoutingAccelerator : sig
   val error_to_string :
@@ -2083,7 +2023,7 @@ module UpdateCustomRoutingAccelerator : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a custom routing accelerator. \n"]
+[@@ocaml.doc "Update a custom routing accelerator."]
 
 module UpdateCustomRoutingAcceleratorAttributes : sig
   val error_to_string :
@@ -2120,7 +2060,7 @@ module UpdateCustomRoutingAcceleratorAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update the attributes for a custom routing accelerator. \n"]
+[@@ocaml.doc "Update the attributes for a custom routing accelerator."]
 
 module UpdateCustomRoutingListener : sig
   val error_to_string :
@@ -2157,7 +2097,7 @@ module UpdateCustomRoutingListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a listener for a custom routing accelerator. \n"]
+[@@ocaml.doc "Update a listener for a custom routing accelerator."]
 
 module UpdateEndpointGroup : sig
   val error_to_string :
@@ -2195,7 +2135,7 @@ module UpdateEndpointGroup : sig
     result
 end
 [@@ocaml.doc
-  "Update an endpoint group. A resource must be valid and active when you add it as an endpoint.\n"]
+  "Update an endpoint group. A resource must be valid and active when you add it as an endpoint."]
 
 module UpdateListener : sig
   val error_to_string :
@@ -2232,7 +2172,7 @@ module UpdateListener : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Update a listener. \n"]
+[@@ocaml.doc "Update a listener."]
 
 module WithdrawByoipCidr : sig
   val error_to_string :
@@ -2274,9 +2214,7 @@ end
    operation at most once every 10 seconds, even if you specify different address ranges each \
    time.\n\n\
   \ It can take a few minutes before traffic to the specified addresses stops routing to Amazon \
-   Web Services because of propagation delays.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html}Bring your own IP \
-   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}.\n\
-  \  "]
+   Web Services because of propagation delays.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/global-accelerator/latest/dg/using-byoip.html }Bring your own IP \
+   addresses (BYOIP)} in the {i Global Accelerator Developer Guide}."]

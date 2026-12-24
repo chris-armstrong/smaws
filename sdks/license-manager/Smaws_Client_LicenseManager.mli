@@ -1,4 +1,7 @@
-(** License Manager client library built on EIO. *)
+[@@@ocaml.text
+"License Manager makes it easier to manage licenses from software vendors across multiple Amazon \
+ Web Services accounts and on-premises servers.\n\n\
+ License Manager client library built on EIO."]
 
 open Types
 
@@ -1137,7 +1140,7 @@ module AcceptGrant : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Accepts the specified grant.\n"]
+[@@ocaml.doc "Accepts the specified grant."]
 
 module CheckInLicense : sig
   val error_to_string :
@@ -1183,7 +1186,7 @@ module CheckInLicense : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Checks in the specified license. Check in a license when it is no longer in use.\n"]
+[@@ocaml.doc "Checks in the specified license. Check in a license when it is no longer in use."]
 
 module CheckoutBorrowLicense : sig
   val error_to_string :
@@ -1240,7 +1243,7 @@ module CheckoutBorrowLicense : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Checks out the specified license for offline use.\n"]
+[@@ocaml.doc "Checks out the specified license for offline use."]
 
 module CheckoutLicense : sig
   val error_to_string :
@@ -1297,9 +1300,7 @@ end
 [@@ocaml.doc
   "Checks out the specified license.\n\n\
   \  If the account that created the license is the same that is performing the check out, you \
-   must specify the account as the beneficiary.\n\
-  \  \n\
-  \   "]
+   must specify the account as the beneficiary."]
 
 module CreateGrant : sig
   val error_to_string :
@@ -1345,9 +1346,9 @@ end
 [@@ocaml.doc
   "Creates a grant for the specified license. A grant shares the use of license entitlements with \
    a specific Amazon Web Services account, an organization, or an organizational unit (OU). For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html}Granted \
-   licenses in License Manager} in the {i License Manager User Guide}.\n"]
+   more information, see {{: \
+   https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html }Granted \
+   licenses in License Manager} in the {i License Manager User Guide}."]
 
 module CreateGrantVersion : sig
   val error_to_string :
@@ -1391,9 +1392,9 @@ module CreateGrantVersion : sig
     result
 end
 [@@ocaml.doc
-  "Creates a new version of the specified grant. For more information, see \
-   {{:https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html}Granted \
-   licenses in License Manager} in the {i License Manager User Guide}.\n"]
+  "Creates a new version of the specified grant. For more information, see {{: \
+   https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html }Granted \
+   licenses in License Manager} in the {i License Manager User Guide}."]
 
 module CreateLicense : sig
   val error_to_string :
@@ -1436,7 +1437,7 @@ module CreateLicense : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a license.\n"]
+[@@ocaml.doc "Creates a license."]
 
 module CreateLicenseAssetGroup : sig
   val error_to_string :
@@ -1476,7 +1477,7 @@ module CreateLicenseAssetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a license asset group.\n"]
+[@@ocaml.doc "Creates a license asset group."]
 
 module CreateLicenseAssetRuleset : sig
   val error_to_string :
@@ -1516,7 +1517,7 @@ module CreateLicenseAssetRuleset : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a license asset ruleset.\n"]
+[@@ocaml.doc "Creates a license asset ruleset."]
 
 module CreateLicenseConfiguration : sig
   val error_to_string :
@@ -1562,8 +1563,7 @@ end
    and enforced by License Manager. Components include specifications for the license type \
    (licensing by instance, socket, CPU, or vCPU), allowed tenancy (shared tenancy, Dedicated \
    Instance, Dedicated Host, or all of these), license affinity to host (how long a license must \
-   be associated with a host), and the number of licenses purchased and used.\n\
-  \ "]
+   be associated with a host), and the number of licenses purchased and used."]
 
 module CreateLicenseConversionTaskForResource : sig
   val error_to_string :
@@ -1603,7 +1603,7 @@ module CreateLicenseConversionTaskForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new license conversion task.\n"]
+[@@ocaml.doc "Creates a new license conversion task."]
 
 module CreateLicenseManagerReportGenerator : sig
   val error_to_string :
@@ -1649,7 +1649,7 @@ module CreateLicenseManagerReportGenerator : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a report generator.\n"]
+[@@ocaml.doc "Creates a report generator."]
 
 module CreateLicenseVersion : sig
   val error_to_string :
@@ -1695,7 +1695,7 @@ module CreateLicenseVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new version of the specified license.\n"]
+[@@ocaml.doc "Creates a new version of the specified license."]
 
 module CreateToken : sig
   val error_to_string :
@@ -1745,8 +1745,7 @@ end
   "Creates a long-lived token.\n\n\
   \ A refresh token is a JWT token used to get an access token. With an access token, you can call \
    AssumeRoleWithWebIdentity to get role credentials that you can use to call License Manager to \
-   manage the specified license.\n\
-  \ "]
+   manage the specified license."]
 
 module DeleteGrant : sig
   val error_to_string :
@@ -1789,7 +1788,7 @@ module DeleteGrant : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified grant.\n"]
+[@@ocaml.doc "Deletes the specified grant."]
 
 module DeleteLicense : sig
   val error_to_string :
@@ -1835,7 +1834,7 @@ module DeleteLicense : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified license.\n"]
+[@@ocaml.doc "Deletes the specified license."]
 
 module DeleteLicenseAssetGroup : sig
   val error_to_string :
@@ -1875,7 +1874,7 @@ module DeleteLicenseAssetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a license asset group.\n"]
+[@@ocaml.doc "Deletes a license asset group."]
 
 module DeleteLicenseAssetRuleset : sig
   val error_to_string :
@@ -1915,7 +1914,7 @@ module DeleteLicenseAssetRuleset : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a license asset ruleset.\n"]
+[@@ocaml.doc "Deletes a license asset ruleset."]
 
 module DeleteLicenseConfiguration : sig
   val error_to_string :
@@ -1954,8 +1953,7 @@ module DeleteLicenseConfiguration : sig
 end
 [@@ocaml.doc
   "Deletes the specified license configuration.\n\n\
-  \ You cannot delete a license configuration that is in use.\n\
-  \ "]
+  \ You cannot delete a license configuration that is in use."]
 
 module DeleteLicenseManagerReportGenerator : sig
   val error_to_string :
@@ -2004,8 +2002,7 @@ end
 [@@ocaml.doc
   "Deletes the specified report generator.\n\n\
   \ This action deletes the report generator, which stops it from generating future reports. The \
-   action cannot be reversed. It has no effect on the previous reports from this generator.\n\
-  \ "]
+   action cannot be reversed. It has no effect on the previous reports from this generator."]
 
 module DeleteToken : sig
   val error_to_string :
@@ -2048,7 +2045,7 @@ module DeleteToken : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified token. Must be called in the license home Region.\n"]
+[@@ocaml.doc "Deletes the specified token. Must be called in the license home Region."]
 
 module ExtendLicenseConsumption : sig
   val error_to_string :
@@ -2091,7 +2088,7 @@ module ExtendLicenseConsumption : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Extends the expiration date for license consumption.\n"]
+[@@ocaml.doc "Extends the expiration date for license consumption."]
 
 module GetAccessToken : sig
   val error_to_string :
@@ -2130,7 +2127,7 @@ module GetAccessToken : sig
 end
 [@@ocaml.doc
   "Gets a temporary access token to use with AssumeRoleWithWebIdentity. Access tokens are valid \
-   for one hour.\n"]
+   for one hour."]
 
 module GetGrant : sig
   val error_to_string :
@@ -2173,7 +2170,7 @@ module GetGrant : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about the specified grant.\n"]
+[@@ocaml.doc "Gets detailed information about the specified grant."]
 
 module GetLicense : sig
   val error_to_string :
@@ -2213,7 +2210,7 @@ module GetLicense : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about the specified license.\n"]
+[@@ocaml.doc "Gets detailed information about the specified license."]
 
 module GetLicenseAssetGroup : sig
   val error_to_string :
@@ -2253,7 +2250,7 @@ module GetLicenseAssetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a license asset group.\n"]
+[@@ocaml.doc "Gets a license asset group."]
 
 module GetLicenseAssetRuleset : sig
   val error_to_string :
@@ -2293,7 +2290,7 @@ module GetLicenseAssetRuleset : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a license asset ruleset.\n"]
+[@@ocaml.doc "Gets a license asset ruleset."]
 
 module GetLicenseConfiguration : sig
   val error_to_string :
@@ -2330,7 +2327,7 @@ module GetLicenseConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about the specified license configuration.\n"]
+[@@ocaml.doc "Gets detailed information about the specified license configuration."]
 
 module GetLicenseConversionTask : sig
   val error_to_string :
@@ -2367,7 +2364,7 @@ module GetLicenseConversionTask : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the specified license type conversion task.\n"]
+[@@ocaml.doc "Gets information about the specified license type conversion task."]
 
 module GetLicenseManagerReportGenerator : sig
   val error_to_string :
@@ -2413,7 +2410,7 @@ module GetLicenseManagerReportGenerator : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about the specified report generator.\n"]
+[@@ocaml.doc "Gets information about the specified report generator."]
 
 module GetLicenseUsage : sig
   val error_to_string :
@@ -2453,7 +2450,7 @@ module GetLicenseUsage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets detailed information about the usage of the specified license.\n"]
+[@@ocaml.doc "Gets detailed information about the usage of the specified license."]
 
 module GetServiceSettings : sig
   val error_to_string :
@@ -2487,7 +2484,7 @@ module GetServiceSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the License Manager settings for the current Region.\n"]
+[@@ocaml.doc "Gets the License Manager settings for the current Region."]
 
 module ListAssetsForLicenseAssetGroup : sig
   val error_to_string :
@@ -2527,7 +2524,7 @@ module ListAssetsForLicenseAssetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists assets for a license asset group.\n"]
+[@@ocaml.doc "Lists assets for a license asset group."]
 
 module ListAssociationsForLicenseConfiguration : sig
   val error_to_string :
@@ -2570,8 +2567,7 @@ end
 [@@ocaml.doc
   "Lists the resource associations for the specified license configuration.\n\n\
   \ Resource associations need not consume licenses from a license configuration. For example, an \
-   AMI or a stopped instance might not consume a license (depending on the license rules).\n\
-  \ "]
+   AMI or a stopped instance might not consume a license (depending on the license rules)."]
 
 module ListDistributedGrants : sig
   val error_to_string :
@@ -2614,7 +2610,7 @@ module ListDistributedGrants : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the grants distributed for the specified license.\n"]
+[@@ocaml.doc "Lists the grants distributed for the specified license."]
 
 module ListFailuresForLicenseConfigurationOperations : sig
   val error_to_string :
@@ -2651,7 +2647,7 @@ module ListFailuresForLicenseConfigurationOperations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the license configuration operations that failed.\n"]
+[@@ocaml.doc "Lists the license configuration operations that failed."]
 
 module ListLicenseAssetGroups : sig
   val error_to_string :
@@ -2691,7 +2687,7 @@ module ListLicenseAssetGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists license asset groups.\n"]
+[@@ocaml.doc "Lists license asset groups."]
 
 module ListLicenseAssetRulesets : sig
   val error_to_string :
@@ -2731,7 +2727,7 @@ module ListLicenseAssetRulesets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists license asset rulesets.\n"]
+[@@ocaml.doc "Lists license asset rulesets."]
 
 module ListLicenseConfigurations : sig
   val error_to_string :
@@ -2771,7 +2767,7 @@ module ListLicenseConfigurations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the license configurations for your account.\n"]
+[@@ocaml.doc "Lists the license configurations for your account."]
 
 module ListLicenseConfigurationsForOrganization : sig
   val error_to_string :
@@ -2811,7 +2807,7 @@ module ListLicenseConfigurationsForOrganization : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists license configurations for an organization.\n"]
+[@@ocaml.doc "Lists license configurations for an organization."]
 
 module ListLicenseConversionTasks : sig
   val error_to_string :
@@ -2848,7 +2844,7 @@ module ListLicenseConversionTasks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the license type conversion tasks for your account.\n"]
+[@@ocaml.doc "Lists the license type conversion tasks for your account."]
 
 module ListLicenseManagerReportGenerators : sig
   val error_to_string :
@@ -2894,7 +2890,7 @@ module ListLicenseManagerReportGenerators : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the report generators for your account.\n"]
+[@@ocaml.doc "Lists the report generators for your account."]
 
 module ListLicenseSpecificationsForResource : sig
   val error_to_string :
@@ -2931,7 +2927,7 @@ module ListLicenseSpecificationsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the license configurations for the specified resource.\n"]
+[@@ocaml.doc "Describes the license configurations for the specified resource."]
 
 module ListLicenseVersions : sig
   val error_to_string :
@@ -2968,7 +2964,7 @@ module ListLicenseVersions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all versions of the specified license.\n"]
+[@@ocaml.doc "Lists all versions of the specified license."]
 
 module ListLicenses : sig
   val error_to_string :
@@ -3008,7 +3004,7 @@ module ListLicenses : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the licenses for your account.\n"]
+[@@ocaml.doc "Lists the licenses for your account."]
 
 module ListReceivedGrants : sig
   val error_to_string :
@@ -3054,7 +3050,7 @@ end
 [@@ocaml.doc
   "Lists grants that are received. Received grants are grants created while specifying the \
    recipient as this Amazon Web Services account, your organization, or an organizational unit \
-   (OU) to which this member account belongs.\n"]
+   (OU) to which this member account belongs."]
 
 module ListReceivedGrantsForOrganization : sig
   val error_to_string :
@@ -3097,7 +3093,7 @@ module ListReceivedGrantsForOrganization : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the grants received for all accounts in the organization.\n"]
+[@@ocaml.doc "Lists the grants received for all accounts in the organization."]
 
 module ListReceivedLicenses : sig
   val error_to_string :
@@ -3140,7 +3136,7 @@ module ListReceivedLicenses : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists received licenses.\n"]
+[@@ocaml.doc "Lists received licenses."]
 
 module ListReceivedLicensesForOrganization : sig
   val error_to_string :
@@ -3183,7 +3179,7 @@ module ListReceivedLicensesForOrganization : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the licenses received for all accounts in the organization.\n"]
+[@@ocaml.doc "Lists the licenses received for all accounts in the organization."]
 
 module ListResourceInventory : sig
   val error_to_string :
@@ -3226,7 +3222,7 @@ module ListResourceInventory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists resources managed using Systems Manager inventory.\n"]
+[@@ocaml.doc "Lists resources managed using Systems Manager inventory."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -3268,9 +3264,9 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Lists the tags for the specified resource. For more information about tagging support in \
-   License Manager, see the \
-   {{:https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html}TagResource} \
-   operation.\n"]
+   License Manager, see the {{: \
+   https://docs.aws.amazon.com/license-manager/latest/APIReference/API_TagResource.html \
+   }TagResource} operation."]
 
 module ListTokens : sig
   val error_to_string :
@@ -3307,7 +3303,7 @@ module ListTokens : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists your tokens.\n"]
+[@@ocaml.doc "Lists your tokens."]
 
 module ListUsageForLicenseConfiguration : sig
   val error_to_string :
@@ -3350,7 +3346,7 @@ end
 [@@ocaml.doc
   "Lists all license usage records for a license configuration, displaying license consumption \
    details by resource at a selected point in time. Use this action to audit the current license \
-   consumption for any license inventory and configuration.\n"]
+   consumption for any license inventory and configuration."]
 
 module RejectGrant : sig
   val error_to_string :
@@ -3393,7 +3389,7 @@ module RejectGrant : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Rejects the specified grant.\n"]
+[@@ocaml.doc "Rejects the specified grant."]
 
 module TagResource : sig
   val error_to_string :
@@ -3436,21 +3432,8 @@ end
 [@@ocaml.doc
   "Adds the specified tags to the specified resource. The following resources support tagging in \
    License Manager:\n\n\
-  \ {ul\n\
-  \       {-  Licenses\n\
-  \           \n\
-  \            }\n\
-  \       {-  Grants\n\
-  \           \n\
-  \            }\n\
-  \       {-  License configurations\n\
-  \           \n\
-  \            }\n\
-  \       {-  Report generators\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- Licenses} {- Grants} {- License configurations} {- Report generators}}"]
 
 module UntagResource : sig
   val error_to_string :
@@ -3490,7 +3473,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes the specified tags from the specified resource.\n"]
+[@@ocaml.doc "Removes the specified tags from the specified resource."]
 
 module UpdateLicenseAssetGroup : sig
   val error_to_string :
@@ -3530,7 +3513,7 @@ module UpdateLicenseAssetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a license asset group.\n"]
+[@@ocaml.doc "Updates a license asset group."]
 
 module UpdateLicenseAssetRuleset : sig
   val error_to_string :
@@ -3570,7 +3553,7 @@ module UpdateLicenseAssetRuleset : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a license asset ruleset.\n"]
+[@@ocaml.doc "Updates a license asset ruleset."]
 
 module UpdateLicenseConfiguration : sig
   val error_to_string :
@@ -3613,7 +3596,7 @@ module UpdateLicenseConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the attributes of an existing license configuration.\n"]
+[@@ocaml.doc "Modifies the attributes of an existing license configuration."]
 
 module UpdateLicenseManagerReportGenerator : sig
   val error_to_string :
@@ -3662,8 +3645,7 @@ end
 [@@ocaml.doc
   "Updates a report generator.\n\n\
   \ After you make changes to a report generator, it starts generating new reports within 60 \
-   minutes of being updated.\n\
-  \ "]
+   minutes of being updated."]
 
 module UpdateLicenseSpecificationsForResource : sig
   val error_to_string :
@@ -3714,10 +3696,9 @@ end
    resource.\n\n\
   \ You can update the license specifications of AMIs, instances, and hosts. You cannot update the \
    license specifications for launch templates and CloudFormation templates, as they send license \
-   configurations to the operation that creates the resource.\n\
-  \ "]
+   configurations to the operation that creates the resource."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateServiceSettings : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3759,7 +3740,7 @@ module UpdateServiceSettings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates License Manager settings for the current Region.\n"]
+[@@ocaml.doc "Updates License Manager settings for the current Region."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

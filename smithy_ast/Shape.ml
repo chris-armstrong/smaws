@@ -27,7 +27,16 @@ type operationShapeDetails = {
 type serviceShapeDetails = {
   version : string;
   operations : string list option;
+  resources : string list option;
   traits : Trait.t list option;
+}
+[@@deriving show, equal]
+
+type resourceShapeDetails = {
+  operations : string list;
+      (** Lifecycle operations (create, put, read, update, delete, list), then the instance and
+          collection operations *)
+  resources : string list;
 }
 [@@deriving show, equal]
 
@@ -62,7 +71,7 @@ type shapeDescriptor =
   | BigIntegerShape of primitiveShapeDetails
   | BigDecimalShape of primitiveShapeDetails
   | MapShape of mapShapeDetails
-  | ResourceShape
+  | ResourceShape of resourceShapeDetails
   | TimestampShape of timestampShapeDetails
   | LongShape of primitiveShapeDetails
   | FloatShape of primitiveShapeDetails
@@ -97,7 +106,7 @@ let getShapeTraits descriptor =
     | ByteShape { traits; _ } ->
         traits
     | UnitShape -> None
-    | ResourceShape -> None
+    | ResourceShape _ -> None
     | DocumentShape -> None
   in
   Option.value ~default:[] traits

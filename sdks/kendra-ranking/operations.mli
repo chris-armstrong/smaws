@@ -40,14 +40,13 @@ module CreateRescoreExecutionPlan : sig
 end
 [@@ocaml.doc
   "Creates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent \
-   Ranking resource used for provisioning the [Rescore] API. You set the number of capacity units \
-   that you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search service's \
-   results.\n\n\
-  \ For an example of using the [CreateRescoreExecutionPlan] API, including using the Python and \
-   Java SDKs, see \
-   {{:https://docs.aws.amazon.com/kendra/latest/dg/search-service-rerank.html}Semantically ranking \
-   a search service's results}.\n\
-  \ "]
+   Ranking resource used for provisioning the {!module-Rescore} API. You set the number of \
+   capacity units that you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a \
+   search service's results.\n\n\
+  \ For an example of using the {!module-CreateRescoreExecutionPlan} API, including using the \
+   Python and Java SDKs, see {{: \
+   https://docs.aws.amazon.com/kendra/latest/dg/search-service-rerank.html }Semantically ranking a \
+   search service's results}."]
 
 module DeleteRescoreExecutionPlan : sig
   val error_to_string :
@@ -89,7 +88,7 @@ module DeleteRescoreExecutionPlan : sig
 end
 [@@ocaml.doc
   "Deletes a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent \
-   Ranking resource used for provisioning the [Rescore] API.\n"]
+   Ranking resource used for provisioning the {!module-Rescore} API."]
 
 module DescribeRescoreExecutionPlan : sig
   val error_to_string :
@@ -128,7 +127,7 @@ module DescribeRescoreExecutionPlan : sig
 end
 [@@ocaml.doc
   "Gets information about a rescore execution plan. A rescore execution plan is an Amazon Kendra \
-   Intelligent Ranking resource used for provisioning the [Rescore] API.\n"]
+   Intelligent Ranking resource used for provisioning the {!module-Rescore} API."]
 
 module ListRescoreExecutionPlans : sig
   val error_to_string :
@@ -164,7 +163,7 @@ module ListRescoreExecutionPlans : sig
 end
 [@@ocaml.doc
   "Lists your rescore execution plans. A rescore execution plan is an Amazon Kendra Intelligent \
-   Ranking resource used for provisioning the [Rescore] API.\n"]
+   Ranking resource used for provisioning the {!module-Rescore} API."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -203,7 +202,7 @@ module ListTagsForResource : sig
 end
 [@@ocaml.doc
   "Gets a list of tags associated with a specified resource. A rescore execution plan is an \
-   example of a resource that can have tags associated with it.\n"]
+   example of a resource that can have tags associated with it."]
 
 module Rescore : sig
   val error_to_string :
@@ -246,7 +245,7 @@ end
 [@@ocaml.doc
   "Rescores or re-ranks search results from a search service such as OpenSearch (self managed). \
    You use the semantic search capabilities of Amazon Kendra Intelligent Ranking to improve the \
-   search service's results.\n"]
+   search service's results."]
 
 module TagResource : sig
   val error_to_string :
@@ -285,8 +284,8 @@ module TagResource : sig
 end
 [@@ocaml.doc
   "Adds a specified tag to a specified rescore execution plan. A rescore execution plan is an \
-   Amazon Kendra Intelligent Ranking resource used for provisioning the [Rescore] API. If the tag \
-   already exists, the existing value is replaced with the new value.\n"]
+   Amazon Kendra Intelligent Ranking resource used for provisioning the {!module-Rescore} API. If \
+   the tag already exists, the existing value is replaced with the new value."]
 
 module UntagResource : sig
   val error_to_string :
@@ -325,7 +324,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc
   "Removes a tag from a rescore execution plan. A rescore execution plan is an Amazon Kendra \
-   Intelligent Ranking resource used for provisioning the [Rescore] operation.\n"]
+   Intelligent Ranking resource used for provisioning the {!module-Rescore} operation."]
 
 module UpdateRescoreExecutionPlan : sig
   val error_to_string :
@@ -370,6 +369,6 @@ module UpdateRescoreExecutionPlan : sig
 end
 [@@ocaml.doc
   "Updates a rescore execution plan. A rescore execution plan is an Amazon Kendra Intelligent \
-   Ranking resource used for provisioning the [Rescore] API. You can update the number of capacity \
-   units you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search \
-   service's results.\n"]
+   Ranking resource used for provisioning the {!module-Rescore} API. You can update the number of \
+   capacity units you require for Amazon Kendra Intelligent Ranking to rescore or re-rank a search \
+   service's results."]

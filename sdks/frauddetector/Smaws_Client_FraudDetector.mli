@@ -1,4 +1,20 @@
-(** FraudDetector client library built on EIO. *)
+[@@@ocaml.text
+"This is the Amazon Fraud Detector API Reference. This guide is for developers who need detailed \
+ information about Amazon Fraud Detector API actions, data types, and errors. For more information \
+ about Amazon Fraud Detector features, see the {{: \
+ https://docs.aws.amazon.com/frauddetector/latest/ug/ }Amazon Fraud Detector User Guide}.\n\n\
+\ We provide the Query API as well as AWS software development kits (SDK) for Amazon Fraud \
+ Detector in Java and Python programming languages.\n\n\
+\ The Amazon Fraud Detector Query API provides HTTPS requests that use the HTTP verb GET or POST \
+ and a Query parameter [Action]. AWS SDK provides libraries, sample code, tutorials, and other \
+ resources for software developers who prefer to build applications using language-specific APIs \
+ instead of submitting a request over HTTP or HTTPS. These libraries provide basic functions that \
+ automatically take care of tasks such as cryptographically signing your requests, retrying \
+ requests, and handling error responses, so that it is easier for you to get started. For more \
+ information about the AWS SDKs, go to {{: https://aws.amazon.com/developer/tools/ }Tools to build \
+ on AWS} page, scroll down to the {b SDK} section, and choose plus (+) sign to expand the \
+ section.\n\n\
+ FraudDetector client library built on EIO."]
 
 open Types
 
@@ -968,7 +984,7 @@ module BatchCreateVariable : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a batch of variables.\n"]
+[@@ocaml.doc "Creates a batch of variables."]
 
 module BatchGetVariable : sig
   val error_to_string :
@@ -1002,7 +1018,7 @@ module BatchGetVariable : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a batch of variables.\n"]
+[@@ocaml.doc "Gets a batch of variables."]
 
 module CancelBatchImportJob : sig
   val error_to_string :
@@ -1039,7 +1055,7 @@ module CancelBatchImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Cancels an in-progress batch import job.\n"]
+[@@ocaml.doc "Cancels an in-progress batch import job."]
 
 module CancelBatchPredictionJob : sig
   val error_to_string :
@@ -1076,7 +1092,7 @@ module CancelBatchPredictionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Cancels the specified batch prediction job.\n"]
+[@@ocaml.doc "Cancels the specified batch prediction job."]
 
 module CreateBatchImportJob : sig
   val error_to_string :
@@ -1113,7 +1129,7 @@ module CreateBatchImportJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a batch import job. \n"]
+[@@ocaml.doc "Creates a batch import job."]
 
 module CreateBatchPredictionJob : sig
   val error_to_string :
@@ -1150,7 +1166,7 @@ module CreateBatchPredictionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a batch prediction job.\n"]
+[@@ocaml.doc "Creates a batch prediction job."]
 
 module CreateDetectorVersion : sig
   val error_to_string :
@@ -1187,7 +1203,7 @@ module CreateDetectorVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a detector version. The detector version starts in a [DRAFT] status.\n"]
+[@@ocaml.doc "Creates a detector version. The detector version starts in a [DRAFT] status."]
 
 module CreateList : sig
   val error_to_string :
@@ -1222,11 +1238,10 @@ module CreateList : sig
     result
 end
 [@@ocaml.doc
-  " Creates a list. \n\n\
+  "Creates a list. \n\n\
   \ List is a set of input data for a variable in your event dataset. You use the input data in a \
-   rule that's associated with your detector. For more information, see \
-   {{:https://docs.aws.amazon.com/frauddetector/latest/ug/lists.html}Lists}.\n\
-  \ "]
+   rule that's associated with your detector. For more information, see {{: \
+   https://docs.aws.amazon.com/frauddetector/latest/ug/lists.html }Lists}."]
 
 module CreateModel : sig
   val error_to_string :
@@ -1260,7 +1275,7 @@ module CreateModel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a model using the specified model type.\n"]
+[@@ocaml.doc "Creates a model using the specified model type."]
 
 module CreateModelVersion : sig
   val error_to_string :
@@ -1297,7 +1312,7 @@ module CreateModelVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a version of the model using the specified model type and model id. \n"]
+[@@ocaml.doc "Creates a version of the model using the specified model type and model id."]
 
 module CreateRule : sig
   val error_to_string :
@@ -1331,7 +1346,7 @@ module CreateRule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a rule for use with the specified detector. \n"]
+[@@ocaml.doc "Creates a rule for use with the specified detector."]
 
 module CreateVariable : sig
   val error_to_string :
@@ -1365,7 +1380,7 @@ module CreateVariable : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a variable.\n"]
+[@@ocaml.doc "Creates a variable."]
 
 module DeleteBatchImportJob : sig
   val error_to_string :
@@ -1401,7 +1416,7 @@ module DeleteBatchImportJob : sig
 end
 [@@ocaml.doc
   "Deletes the specified batch import job ID record. This action does not delete the data that was \
-   batch imported. \n"]
+   batch imported."]
 
 module DeleteBatchPredictionJob : sig
   val error_to_string :
@@ -1435,7 +1450,7 @@ module DeleteBatchPredictionJob : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a batch prediction job.\n"]
+[@@ocaml.doc "Deletes a batch prediction job."]
 
 module DeleteDetector : sig
   val error_to_string :
@@ -1476,8 +1491,7 @@ end
   "Deletes the detector. Before deleting a detector, you must first delete all detector versions \
    and rule versions associated with the detector.\n\n\
   \ When you delete a detector, Amazon Fraud Detector permanently deletes the detector and the \
-   data is no longer stored in Amazon Fraud Detector.\n\
-  \ "]
+   data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteDetectorVersion : sig
   val error_to_string :
@@ -1520,8 +1534,7 @@ end
 [@@ocaml.doc
   "Deletes the detector version. You cannot delete detector versions that are in [ACTIVE] status.\n\n\
   \ When you delete a detector version, Amazon Fraud Detector permanently deletes the detector and \
-   the data is no longer stored in Amazon Fraud Detector.\n\
-  \ "]
+   the data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteEntityType : sig
   val error_to_string :
@@ -1560,11 +1573,9 @@ module DeleteEntityType : sig
 end
 [@@ocaml.doc
   "Deletes an entity type.\n\n\
-  \ You cannot delete an entity type that is included in an event type.\n\
-  \ \n\
-  \  When you delete an entity type, Amazon Fraud Detector permanently deletes that entity type \
-   and the data is no longer stored in Amazon Fraud Detector.\n\
-  \  "]
+  \ You cannot delete an entity type that is included in an event type.\n\n\
+  \ When you delete an entity type, Amazon Fraud Detector permanently deletes that entity type and \
+   the data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteEvent : sig
   val error_to_string :
@@ -1601,9 +1612,9 @@ end
 [@@ocaml.doc
   "Deletes the specified event.\n\n\
   \ When you delete an event, Amazon Fraud Detector permanently deletes that event and the event \
-   data is no longer stored in Amazon Fraud Detector. If [deleteAuditHistory] is [True], event \
-   data is available through search for up to 30 seconds after the delete operation is completed.\n\
-  \ "]
+   data is no longer stored in Amazon Fraud Detector. If \
+   {!Types.type-delete_event_request.delete_audit_history} is [True], event data is available \
+   through search for up to 30 seconds after the delete operation is completed."]
 
 module DeleteEventType : sig
   val error_to_string :
@@ -1642,11 +1653,9 @@ module DeleteEventType : sig
 end
 [@@ocaml.doc
   "Deletes an event type.\n\n\
-  \ You cannot delete an event type that is used in a detector or a model.\n\
-  \ \n\
-  \  When you delete an event type, Amazon Fraud Detector permanently deletes that event type and \
-   the data is no longer stored in Amazon Fraud Detector.\n\
-  \  "]
+  \ You cannot delete an event type that is used in a detector or a model.\n\n\
+  \ When you delete an event type, Amazon Fraud Detector permanently deletes that event type and \
+   the data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteEventsByEventType : sig
   val error_to_string :
@@ -1686,7 +1695,7 @@ module DeleteEventsByEventType : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes all events of a particular event type.\n"]
+[@@ocaml.doc "Deletes all events of a particular event type."]
 
 module DeleteExternalModel : sig
   val error_to_string :
@@ -1727,8 +1736,7 @@ end
   "Removes a SageMaker model from Amazon Fraud Detector.\n\n\
   \ You can remove an Amazon SageMaker model if it is not associated with a detector version. \
    Removing a SageMaker model disconnects it from Amazon Fraud Detector, but the model remains \
-   available in SageMaker.\n\
-  \ "]
+   available in SageMaker."]
 
 module DeleteLabel : sig
   val error_to_string :
@@ -1764,13 +1772,11 @@ module DeleteLabel : sig
 end
 [@@ocaml.doc
   "Deletes a label.\n\n\
-  \ You cannot delete labels that are included in an event type in Amazon Fraud Detector.\n\
-  \ \n\
-  \  You cannot delete a label assigned to an event ID. You must first delete the relevant event ID.\n\
-  \  \n\
-  \   When you delete a label, Amazon Fraud Detector permanently deletes that label and the data \
-   is no longer stored in Amazon Fraud Detector.\n\
-  \   "]
+  \ You cannot delete labels that are included in an event type in Amazon Fraud Detector.\n\n\
+  \ You cannot delete a label assigned to an event ID. You must first delete the relevant event \
+   ID.\n\n\
+  \ When you delete a label, Amazon Fraud Detector permanently deletes that label and the data is \
+   no longer stored in Amazon Fraud Detector."]
 
 module DeleteList : sig
   val error_to_string :
@@ -1808,10 +1814,9 @@ module DeleteList : sig
     result
 end
 [@@ocaml.doc
-  " Deletes the list, provided it is not used in a rule. \n\n\
+  "Deletes the list, provided it is not used in a rule. \n\n\
   \  When you delete a list, Amazon Fraud Detector permanently deletes that list and the elements \
-   in the list.\n\
-  \ "]
+   in the list."]
 
 module DeleteModel : sig
   val error_to_string :
@@ -1851,11 +1856,9 @@ end
 [@@ocaml.doc
   "Deletes a model.\n\n\
   \ You can delete models and model versions in Amazon Fraud Detector, provided that they are not \
-   associated with a detector version.\n\
-  \ \n\
-  \   When you delete a model, Amazon Fraud Detector permanently deletes that model and the data \
-   is no longer stored in Amazon Fraud Detector.\n\
-  \  "]
+   associated with a detector version.\n\n\
+  \  When you delete a model, Amazon Fraud Detector permanently deletes that model and the data is \
+   no longer stored in Amazon Fraud Detector."]
 
 module DeleteModelVersion : sig
   val error_to_string :
@@ -1895,11 +1898,9 @@ end
 [@@ocaml.doc
   "Deletes a model version.\n\n\
   \ You can delete models and model versions in Amazon Fraud Detector, provided that they are not \
-   associated with a detector version.\n\
-  \ \n\
-  \   When you delete a model version, Amazon Fraud Detector permanently deletes that model \
-   version and the data is no longer stored in Amazon Fraud Detector.\n\
-  \  "]
+   associated with a detector version.\n\n\
+  \  When you delete a model version, Amazon Fraud Detector permanently deletes that model version \
+   and the data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteOutcome : sig
   val error_to_string :
@@ -1938,11 +1939,9 @@ module DeleteOutcome : sig
 end
 [@@ocaml.doc
   "Deletes an outcome.\n\n\
-  \ You cannot delete an outcome that is used in a rule version.\n\
-  \ \n\
-  \  When you delete an outcome, Amazon Fraud Detector permanently deletes that outcome and the \
-   data is no longer stored in Amazon Fraud Detector.\n\
-  \  "]
+  \ You cannot delete an outcome that is used in a rule version.\n\n\
+  \ When you delete an outcome, Amazon Fraud Detector permanently deletes that outcome and the \
+   data is no longer stored in Amazon Fraud Detector."]
 
 module DeleteRule : sig
   val error_to_string :
@@ -1983,8 +1982,7 @@ end
   "Deletes the rule. You cannot delete a rule if it is used by an [ACTIVE] or [INACTIVE] detector \
    version.\n\n\
   \ When you delete a rule, Amazon Fraud Detector permanently deletes that rule and the data is no \
-   longer stored in Amazon Fraud Detector.\n\
-  \ "]
+   longer stored in Amazon Fraud Detector."]
 
 module DeleteVariable : sig
   val error_to_string :
@@ -2023,14 +2021,11 @@ module DeleteVariable : sig
 end
 [@@ocaml.doc
   "Deletes a variable.\n\n\
-  \ You can't delete variables that are included in an event type in Amazon Fraud Detector.\n\
-  \ \n\
-  \  Amazon Fraud Detector automatically deletes model output variables and SageMaker model output \
-   variables when you delete the model. You can't delete these variables manually.\n\
-  \  \n\
-  \   When you delete a variable, Amazon Fraud Detector permanently deletes that variable and the \
-   data is no longer stored in Amazon Fraud Detector.\n\
-  \   "]
+  \ You can't delete variables that are included in an event type in Amazon Fraud Detector.\n\n\
+  \ Amazon Fraud Detector automatically deletes model output variables and SageMaker model output \
+   variables when you delete the model. You can't delete these variables manually.\n\n\
+  \ When you delete a variable, Amazon Fraud Detector permanently deletes that variable and the \
+   data is no longer stored in Amazon Fraud Detector."]
 
 module DescribeDetector : sig
   val error_to_string :
@@ -2067,7 +2062,7 @@ module DescribeDetector : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets all versions for a specified detector.\n"]
+[@@ocaml.doc "Gets all versions for a specified detector."]
 
 module DescribeModelVersions : sig
   val error_to_string :
@@ -2106,7 +2101,7 @@ module DescribeModelVersions : sig
 end
 [@@ocaml.doc
   "Gets all of the model versions for the specified model type or for the specified model type and \
-   model ID. You can also get details for a single, specified model version. \n"]
+   model ID. You can also get details for a single, specified model version."]
 
 module GetBatchImportJobs : sig
   val error_to_string :
@@ -2145,10 +2140,11 @@ module GetBatchImportJobs : sig
 end
 [@@ocaml.doc
   "Gets all batch import jobs or a specific job of the specified ID. This is a paginated API. If \
-   you provide a null [maxResults], this action retrieves a maximum of 50 records per page. If you \
-   provide a [maxResults], the value must be between 1 and 50. To get the next page results, \
-   provide the pagination token from the [GetBatchImportJobsResponse] as part of your request. A \
-   null pagination token fetches the records from the beginning.\n"]
+   you provide a null {!Types.type-get_batch_import_jobs_request.max_results}, this action \
+   retrieves a maximum of 50 records per page. If you provide a \
+   {!Types.type-get_batch_import_jobs_request.max_results}, the value must be between 1 and 50. To \
+   get the next page results, provide the pagination token from the [GetBatchImportJobsResponse] \
+   as part of your request. A null pagination token fetches the records from the beginning."]
 
 module GetBatchPredictionJobs : sig
   val error_to_string :
@@ -2190,7 +2186,7 @@ end
    API. If you provide a null maxResults, this action retrieves a maximum of 50 records per page. \
    If you provide a maxResults, the value must be between 1 and 50. To get the next page results, \
    provide the pagination token from the GetBatchPredictionJobsResponse as part of your request. A \
-   null pagination token fetches the records from the beginning.\n"]
+   null pagination token fetches the records from the beginning."]
 
 module GetDeleteEventsByEventTypeStatus : sig
   val error_to_string :
@@ -2227,7 +2223,7 @@ module GetDeleteEventsByEventTypeStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieves the status of a [DeleteEventsByEventType] action.\n"]
+[@@ocaml.doc "Retrieves the status of a {!module-DeleteEventsByEventType} action."]
 
 module GetDetectorVersion : sig
   val error_to_string :
@@ -2264,7 +2260,7 @@ module GetDetectorVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a particular detector version. \n"]
+[@@ocaml.doc "Gets a particular detector version."]
 
 module GetDetectors : sig
   val error_to_string :
@@ -2302,11 +2298,13 @@ module GetDetectors : sig
     result
 end
 [@@ocaml.doc
-  "Gets all detectors or a single detector if a [detectorId] is specified. This is a paginated \
-   API. If you provide a null [maxResults], this action retrieves a maximum of 10 records per \
-   page. If you provide a [maxResults], the value must be between 5 and 10. To get the next page \
-   results, provide the pagination token from the [GetDetectorsResponse] as part of your request. \
-   A null pagination token fetches the records from the beginning. \n"]
+  "Gets all detectors or a single detector if a {!Types.type-get_detectors_request.detector_id} is \
+   specified. This is a paginated API. If you provide a null \
+   {!Types.type-get_detectors_request.max_results}, this action retrieves a maximum of 10 records \
+   per page. If you provide a {!Types.type-get_detectors_request.max_results}, the value must be \
+   between 5 and 10. To get the next page results, provide the pagination token from the \
+   [GetDetectorsResponse] as part of your request. A null pagination token fetches the records \
+   from the beginning."]
 
 module GetEntityTypes : sig
   val error_to_string :
@@ -2345,10 +2343,11 @@ module GetEntityTypes : sig
 end
 [@@ocaml.doc
   "Gets all entity types or a specific entity type if a name is specified. This is a paginated \
-   API. If you provide a null [maxResults], this action retrieves a maximum of 10 records per \
-   page. If you provide a [maxResults], the value must be between 5 and 10. To get the next page \
-   results, provide the pagination token from the [GetEntityTypesResponse] as part of your \
-   request. A null pagination token fetches the records from the beginning. \n"]
+   API. If you provide a null {!Types.type-get_entity_types_request.max_results}, this action \
+   retrieves a maximum of 10 records per page. If you provide a \
+   {!Types.type-get_entity_types_request.max_results}, the value must be between 5 and 10. To get \
+   the next page results, provide the pagination token from the [GetEntityTypesResponse] as part \
+   of your request. A null pagination token fetches the records from the beginning."]
 
 module GetEvent : sig
   val error_to_string :
@@ -2387,7 +2386,7 @@ module GetEvent : sig
 end
 [@@ocaml.doc
   "Retrieves details of events stored with Amazon Fraud Detector. This action does not retrieve \
-   prediction results.\n"]
+   prediction results."]
 
 module GetEventPrediction : sig
   val error_to_string :
@@ -2432,7 +2431,7 @@ module GetEventPrediction : sig
 end
 [@@ocaml.doc
   "Evaluates an event against a detector version. If a version ID is not provided, the \
-   detector\226\128\153s ([ACTIVE]) version is used.\n"]
+   detector\226\128\153s ([ACTIVE]) version is used."]
 
 module GetEventPredictionMetadata : sig
   val error_to_string :
@@ -2470,8 +2469,8 @@ module GetEventPredictionMetadata : sig
     result
 end
 [@@ocaml.doc
-  " Gets details of the past fraud predictions for the specified event ID, event type, detector \
-   ID, and detector version ID that was generated in the specified time period. \n"]
+  "Gets details of the past fraud predictions for the specified event ID, event type, detector ID, \
+   and detector version ID that was generated in the specified time period."]
 
 module GetEventTypes : sig
   val error_to_string :
@@ -2510,10 +2509,11 @@ module GetEventTypes : sig
 end
 [@@ocaml.doc
   "Gets all event types or a specific event type if name is provided. This is a paginated API. If \
-   you provide a null [maxResults], this action retrieves a maximum of 10 records per page. If you \
-   provide a [maxResults], the value must be between 5 and 10. To get the next page results, \
-   provide the pagination token from the [GetEventTypesResponse] as part of your request. A null \
-   pagination token fetches the records from the beginning. \n"]
+   you provide a null {!Types.type-get_event_types_request.max_results}, this action retrieves a \
+   maximum of 10 records per page. If you provide a \
+   {!Types.type-get_event_types_request.max_results}, the value must be between 5 and 10. To get \
+   the next page results, provide the pagination token from the [GetEventTypesResponse] as part of \
+   your request. A null pagination token fetches the records from the beginning."]
 
 module GetExternalModels : sig
   val error_to_string :
@@ -2552,11 +2552,12 @@ module GetExternalModels : sig
 end
 [@@ocaml.doc
   "Gets the details for one or more Amazon SageMaker models that have been imported into the \
-   service. This is a paginated API. If you provide a null [maxResults], this actions retrieves a \
-   maximum of 10 records per page. If you provide a [maxResults], the value must be between 5 and \
-   10. To get the next page results, provide the pagination token from the \
-   [GetExternalModelsResult] as part of your request. A null pagination token fetches the records \
-   from the beginning. \n"]
+   service. This is a paginated API. If you provide a null \
+   {!Types.type-get_external_models_request.max_results}, this actions retrieves a maximum of 10 \
+   records per page. If you provide a {!Types.type-get_external_models_request.max_results}, the \
+   value must be between 5 and 10. To get the next page results, provide the pagination token from \
+   the {!Types.type-get_external_models_result} as part of your request. A null pagination token \
+   fetches the records from the beginning."]
 
 module GetKMSEncryptionKey : sig
   val error_to_string :
@@ -2592,7 +2593,7 @@ module GetKMSEncryptionKey : sig
 end
 [@@ocaml.doc
   "Gets the encryption key if a KMS key has been specified to be used to encrypt content in Amazon \
-   Fraud Detector.\n"]
+   Fraud Detector."]
 
 module GetLabels : sig
   val error_to_string :
@@ -2631,10 +2632,11 @@ module GetLabels : sig
 end
 [@@ocaml.doc
   "Gets all labels or a specific label if name is provided. This is a paginated API. If you \
-   provide a null [maxResults], this action retrieves a maximum of 50 records per page. If you \
-   provide a [maxResults], the value must be between 10 and 50. To get the next page results, \
-   provide the pagination token from the [GetGetLabelsResponse] as part of your request. A null \
-   pagination token fetches the records from the beginning. \n"]
+   provide a null {!Types.type-get_labels_request.max_results}, this action retrieves a maximum of \
+   50 records per page. If you provide a {!Types.type-get_labels_request.max_results}, the value \
+   must be between 10 and 50. To get the next page results, provide the pagination token from the \
+   [GetGetLabelsResponse] as part of your request. A null pagination token fetches the records \
+   from the beginning."]
 
 module GetListElements : sig
   val error_to_string :
@@ -2671,7 +2673,7 @@ module GetListElements : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Gets all the elements in the specified list. \n"]
+[@@ocaml.doc "Gets all the elements in the specified list."]
 
 module GetListsMetadata : sig
   val error_to_string :
@@ -2708,8 +2710,7 @@ module GetListsMetadata : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  " Gets the metadata of either all the lists under the account or the specified list. \n"]
+[@@ocaml.doc "Gets the metadata of either all the lists under the account or the specified list."]
 
 module GetModelVersion : sig
   val error_to_string :
@@ -2746,7 +2747,7 @@ module GetModelVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the details of the specified model version.\n"]
+[@@ocaml.doc "Gets the details of the specified model version."]
 
 module GetModels : sig
   val error_to_string :
@@ -2788,11 +2789,11 @@ end
    and no model id provided. Gets all models for the Amazon Web Services account and model type, \
    if the model type is specified but model id is not provided. Gets a specific model if (model \
    type, model id) tuple is specified. \n\n\
-  \ This is a paginated API. If you provide a null [maxResults], this action retrieves a maximum \
-   of 10 records per page. If you provide a [maxResults], the value must be between 1 and 10. To \
-   get the next page results, provide the pagination token from the response as part of your \
-   request. A null pagination token fetches the records from the beginning.\n\
-  \ "]
+  \ This is a paginated API. If you provide a null {!Types.type-get_models_request.max_results}, \
+   this action retrieves a maximum of 10 records per page. If you provide a \
+   {!Types.type-get_models_request.max_results}, the value must be between 1 and 10. To get the \
+   next page results, provide the pagination token from the response as part of your request. A \
+   null pagination token fetches the records from the beginning."]
 
 module GetOutcomes : sig
   val error_to_string :
@@ -2830,11 +2831,12 @@ module GetOutcomes : sig
     result
 end
 [@@ocaml.doc
-  "Gets one or more outcomes. This is a paginated API. If you provide a null [maxResults], this \
-   actions retrieves a maximum of 100 records per page. If you provide a [maxResults], the value \
-   must be between 50 and 100. To get the next page results, provide the pagination token from the \
-   [GetOutcomesResult] as part of your request. A null pagination token fetches the records from \
-   the beginning. \n"]
+  "Gets one or more outcomes. This is a paginated API. If you provide a null \
+   {!Types.type-get_outcomes_request.max_results}, this actions retrieves a maximum of 100 records \
+   per page. If you provide a {!Types.type-get_outcomes_request.max_results}, the value must be \
+   between 50 and 100. To get the next page results, provide the pagination token from the \
+   {!Types.type-get_outcomes_result} as part of your request. A null pagination token fetches the \
+   records from the beginning."]
 
 module GetRules : sig
   val error_to_string :
@@ -2872,14 +2874,15 @@ module GetRules : sig
     result
 end
 [@@ocaml.doc
-  "Get all rules for a detector (paginated) if [ruleId] and [ruleVersion] are not specified. Gets \
-   all rules for the detector and the [ruleId] if present (paginated). Gets a specific rule if \
-   both the [ruleId] and the [ruleVersion] are specified.\n\n\
+  "Get all rules for a detector (paginated) if {!Types.type-get_rules_request.rule_id} and \
+   {!Types.type-get_rules_request.rule_version} are not specified. Gets all rules for the detector \
+   and the {!Types.type-get_rules_request.rule_id} if present (paginated). Gets a specific rule if \
+   both the {!Types.type-get_rules_request.rule_id} and the \
+   {!Types.type-get_rules_request.rule_version} are specified.\n\n\
   \ This is a paginated API. Providing null maxResults results in retrieving maximum of 100 \
    records per page. If you provide maxResults the value must be between 50 and 100. To get the \
    next page result, a provide a pagination token from GetRulesResult as part of your request. \
-   Null pagination token fetches the records from the beginning.\n\
-  \ "]
+   Null pagination token fetches the records from the beginning."]
 
 module GetVariables : sig
   val error_to_string :
@@ -2920,8 +2923,8 @@ end
   "Gets all of the variables or the specific variable. This is a paginated API. Providing null \
    [maxSizePerPage] results in retrieving maximum of 100 records per page. If you provide \
    [maxSizePerPage] the value must be between 50 and 100. To get the next page result, a provide a \
-   pagination token from [GetVariablesResult] as part of your request. Null pagination token \
-   fetches the records from the beginning. \n"]
+   pagination token from {!Types.type-get_variables_result} as part of your request. Null \
+   pagination token fetches the records from the beginning."]
 
 module ListEventPredictions : sig
   val error_to_string :
@@ -2959,16 +2962,16 @@ end
   "Gets a list of past predictions. The list can be filtered by detector ID, detector version ID, \
    event ID, event type, or by specifying a time period. If filter is not specified, the most \
    recent prediction is returned.\n\n\
-  \ For example, the following filter lists all past predictions for [xyz] event type - [{ \n\
-  \        \"eventType\":{\n\
-  \        \"value\": \"xyz\" }\226\128\157 \n\
-  \        }  ] \n\
-  \ \n\
-  \  This is a paginated API. If you provide a null [maxResults], this action will retrieve a \
-   maximum of 10 records per page. If you provide a [maxResults], the value must be between 50 and \
-   100. To get the next page results, provide the [nextToken] from the response as part of your \
-   request. A null [nextToken] fetches the records from the beginning. \n\
-  \  "]
+  \ For example, the following filter lists all past predictions for [xyz] event type - [{ \
+   \"eventType\":{ \"value\": \"xyz\" }\226\128\157 } ] \n\n\
+  \ This is a paginated API. If you provide a null \
+   {!Types.type-list_event_predictions_request.max_results}, this action will retrieve a maximum \
+   of 10 records per page. If you provide a \
+   {!Types.type-list_event_predictions_request.max_results}, the value must be between 50 and 100. \
+   To get the next page results, provide the \
+   {!Types.type-list_event_predictions_request.next_token} from the response as part of your \
+   request. A null {!Types.type-list_event_predictions_request.next_token} fetches the records \
+   from the beginning."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -3005,7 +3008,7 @@ end
 [@@ocaml.doc
   "Lists all tags associated with the resource. This is a paginated API. To get the next page \
    results, provide the pagination token from the response as part of your request. A null \
-   pagination token fetches the records from the beginning. \n"]
+   pagination token fetches the records from the beginning."]
 
 module PutDetector : sig
   val error_to_string :
@@ -3042,7 +3045,7 @@ module PutDetector : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates a detector. \n"]
+[@@ocaml.doc "Creates or updates a detector."]
 
 module PutEntityType : sig
   val error_to_string :
@@ -3083,7 +3086,7 @@ end
   "Creates or updates an entity type. An entity represents who is performing the event. As part of \
    a fraud prediction, you pass the entity ID to indicate the specific entity who performed the \
    event. An entity type classifies the entity. Example classifications include customer, \
-   merchant, or account.\n"]
+   merchant, or account."]
 
 module PutEventType : sig
   val error_to_string :
@@ -3126,7 +3129,7 @@ end
    defines the structure for an event sent to Amazon Fraud Detector. This includes the variables \
    sent as part of the event, the entity performing the event (such as a customer), and the labels \
    that classify the event. Example event types include online payment transactions, account \
-   registrations, and authentications.\n"]
+   registrations, and authentications."]
 
 module PutExternalModel : sig
   val error_to_string :
@@ -3165,7 +3168,7 @@ module PutExternalModel : sig
 end
 [@@ocaml.doc
   "Creates or updates an Amazon SageMaker model endpoint. You can also use this action to update \
-   the configuration of the model endpoint, including the IAM role and/or the mapped variables. \n"]
+   the configuration of the model endpoint, including the IAM role and/or the mapped variables."]
 
 module PutKMSEncryptionKey : sig
   val error_to_string :
@@ -3205,7 +3208,7 @@ module PutKMSEncryptionKey : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Specifies the KMS key to be used to encrypt content in Amazon Fraud Detector.\n"]
+[@@ocaml.doc "Specifies the KMS key to be used to encrypt content in Amazon Fraud Detector."]
 
 module PutLabel : sig
   val error_to_string :
@@ -3245,7 +3248,7 @@ end
 [@@ocaml.doc
   "Creates or updates label. A label classifies an event as fraudulent or legitimate. Labels are \
    associated with event types and used to train supervised machine learning models in Amazon \
-   Fraud Detector. \n"]
+   Fraud Detector."]
 
 module PutOutcome : sig
   val error_to_string :
@@ -3282,7 +3285,7 @@ module PutOutcome : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates or updates an outcome. \n"]
+[@@ocaml.doc "Creates or updates an outcome."]
 
 module SendEvent : sig
   val error_to_string :
@@ -3324,8 +3327,8 @@ module SendEvent : sig
 end
 [@@ocaml.doc
   "Stores events in Amazon Fraud Detector without generating fraud predictions for those events. \
-   For example, you can use [SendEvent] to upload a historical dataset, which you can then later \
-   use to train a model.\n"]
+   For example, you can use {!module-SendEvent} to upload a historical dataset, which you can then \
+   later use to train a model."]
 
 module TagResource : sig
   val error_to_string :
@@ -3359,7 +3362,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Assigns tags to a resource.\n"]
+[@@ocaml.doc "Assigns tags to a resource."]
 
 module UntagResource : sig
   val error_to_string :
@@ -3393,7 +3396,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes tags from a resource.\n"]
+[@@ocaml.doc "Removes tags from a resource."]
 
 module UpdateDetectorVersion : sig
   val error_to_string :
@@ -3434,9 +3437,9 @@ module UpdateDetectorVersion : sig
     result
 end
 [@@ocaml.doc
-  " Updates a detector version. The detector version attributes that you can update include \
-   models, external model endpoints, rules, rule execution mode, and description. You can only \
-   update a [DRAFT] detector version.\n"]
+  "Updates a detector version. The detector version attributes that you can update include models, \
+   external model endpoints, rules, rule execution mode, and description. You can only update a \
+   [DRAFT] detector version."]
 
 module UpdateDetectorVersionMetadata : sig
   val error_to_string :
@@ -3475,7 +3478,7 @@ module UpdateDetectorVersionMetadata : sig
 end
 [@@ocaml.doc
   "Updates the detector version's description. You can update the metadata for any detector \
-   version ([DRAFT, ACTIVE,] or [INACTIVE]). \n"]
+   version ([DRAFT, ACTIVE,] or [INACTIVE])."]
 
 module UpdateDetectorVersionStatus : sig
   val error_to_string :
@@ -3517,8 +3520,8 @@ module UpdateDetectorVersionStatus : sig
 end
 [@@ocaml.doc
   "Updates the detector version\226\128\153s status. You can perform the following promotions or \
-   demotions using [UpdateDetectorVersionStatus]: [DRAFT] to [ACTIVE], [ACTIVE] to [INACTIVE], and \
-   [INACTIVE] to [ACTIVE].\n"]
+   demotions using {!module-UpdateDetectorVersionStatus}: [DRAFT] to [ACTIVE], [ACTIVE] to \
+   [INACTIVE], and [INACTIVE] to [ACTIVE]."]
 
 module UpdateEventLabel : sig
   val error_to_string :
@@ -3558,7 +3561,7 @@ module UpdateEventLabel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the specified event with a new label.\n"]
+[@@ocaml.doc "Updates the specified event with a new label."]
 
 module UpdateList : sig
   val error_to_string :
@@ -3598,7 +3601,7 @@ module UpdateList : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Updates a list. \n"]
+[@@ocaml.doc "Updates a list."]
 
 module UpdateModel : sig
   val error_to_string :
@@ -3638,7 +3641,7 @@ module UpdateModel : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates model description.\n"]
+[@@ocaml.doc "Updates model description."]
 
 module UpdateModelVersion : sig
   val error_to_string :
@@ -3682,7 +3685,7 @@ end
   "Updates a model version. Updating a model version retrains an existing model version using \
    updated training data and produces a new minor version of the model. You can update the \
    training data set location and data access role attributes using this action. This action \
-   creates and trains a new minor version of the model, for example version 1.01, 1.02, 1.03.\n"]
+   creates and trains a new minor version of the model, for example version 1.01, 1.02, 1.03."]
 
 module UpdateModelVersionStatus : sig
   val error_to_string :
@@ -3724,20 +3727,10 @@ module UpdateModelVersionStatus : sig
 end
 [@@ocaml.doc
   "Updates the status of a model version.\n\n\
-  \ You can perform the following status updates:\n\
+  \ You can perform the following status updates:\n\n\
   \ \n\
-  \  {ol\n\
-  \        {-  Change the [TRAINING_IN_PROGRESS] status to [TRAINING_CANCELLED].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Change the [TRAINING_COMPLETE] status to [ACTIVE].\n\
-  \            \n\
-  \             }\n\
-  \        {-  Change [ACTIVE] to [INACTIVE].\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ol {- Change the [TRAINING_IN_PROGRESS] status to [TRAINING_CANCELLED].} {- Change the \
+   [TRAINING_COMPLETE] status to [ACTIVE].} {- Change [ACTIVE] to [INACTIVE].}}"]
 
 module UpdateRuleMetadata : sig
   val error_to_string :
@@ -3777,7 +3770,7 @@ module UpdateRuleMetadata : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a rule's metadata. The description attribute can be updated.\n"]
+[@@ocaml.doc "Updates a rule's metadata. The description attribute can be updated."]
 
 module UpdateRuleVersion : sig
   val error_to_string :
@@ -3819,9 +3812,9 @@ module UpdateRuleVersion : sig
 end
 [@@ocaml.doc
   "Updates a rule version resulting in a new rule version. Updates a rule version resulting in a \
-   new rule version (version 1, 2, 3 ...). \n"]
+   new rule version (version 1, 2, 3 ...)."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateVariable : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -3860,7 +3853,7 @@ module UpdateVariable : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates a variable.\n"]
+[@@ocaml.doc "Updates a variable."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

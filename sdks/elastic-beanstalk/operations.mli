@@ -24,7 +24,7 @@ module AbortEnvironmentUpdate : sig
     result
 end
 [@@ocaml.doc
-  "Cancels in-progress environment configuration update or application version deployment.\n"]
+  "Cancels in-progress environment configuration update or application version deployment."]
 
 module ApplyEnvironmentManagedAction : sig
   val error_to_string :
@@ -55,7 +55,7 @@ end
 [@@ocaml.doc
   "Applies a scheduled managed action immediately. A managed action can be applied only if its \
    status is [Scheduled]. Get the status and action ID of a managed action with \
-   [DescribeEnvironmentManagedActions].\n"]
+   {!module-DescribeEnvironmentManagedActions}."]
 
 module AssociateEnvironmentOperationsRole : sig
   val error_to_string :
@@ -83,9 +83,9 @@ end
 [@@ocaml.doc
   "Add or change the operations role used by an environment. After this call is made, Elastic \
    Beanstalk uses the associated operations role for permissions to downstream services during \
-   subsequent calls acting on this environment. For more information, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html}Operations \
-   roles} in the {i AWS Elastic Beanstalk Developer Guide}.\n"]
+   subsequent calls acting on this environment. For more information, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html }Operations \
+   roles} in the {i AWS Elastic Beanstalk Developer Guide}."]
 
 module CheckDNSAvailability : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -102,7 +102,7 @@ module CheckDNSAvailability : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Checks if the specified CNAME is available.\n"]
+[@@ocaml.doc "Checks if the specified CNAME is available."]
 
 module ComposeEnvironments : sig
   val error_to_string :
@@ -135,9 +135,8 @@ end
    application. Takes a list of version labels that specify application source bundles for each of \
    the environments to create or update. The name of each environment and other required \
    information must be included in the source bundles in an environment manifest named [env.yaml]. \
-   See \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-mgmt-compose.html}Compose \
-   Environments} for details.\n"]
+   See {{: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/environment-mgmt-compose.html \
+   }Compose Environments} for details."]
 
 module CreateApplication : sig
   val error_to_string :
@@ -164,7 +163,7 @@ module CreateApplication : sig
 end
 [@@ocaml.doc
   "Creates an application that has one configuration template named [default] and no application \
-   versions.\n"]
+   versions."]
 
 module CreateApplicationVersion : sig
   val error_to_string :
@@ -205,19 +204,19 @@ end
   "Creates an application version for the specified application. You can create an application \
    version from a source bundle in Amazon S3, a commit in AWS CodeCommit, or the output of an AWS \
    CodeBuild build as follows:\n\n\
-  \ Specify a commit in an AWS CodeCommit repository with [SourceBuildInformation].\n\
-  \ \n\
-  \  Specify a build in an AWS CodeBuild with [SourceBuildInformation] and [BuildConfiguration].\n\
-  \  \n\
-  \   Specify a source bundle in S3 with [SourceBundle] \n\
-  \   \n\
-  \    Omit both [SourceBuildInformation] and [SourceBundle] to use the default sample application.\n\
-  \    \n\
-  \      After you create an application version with a specified Amazon S3 bucket and key \
-   location, you can't change that Amazon S3 location. If you change the Amazon S3 location, you \
-   receive an exception when you attempt to launch an environment from the application version.\n\
-  \      \n\
-  \       "]
+  \ Specify a commit in an AWS CodeCommit repository with \
+   {!Types.type-create_application_version_message.source_build_information}.\n\n\
+  \ Specify a build in an AWS CodeBuild with \
+   {!Types.type-create_application_version_message.source_build_information} and \
+   {!Types.type-create_application_version_message.build_configuration}.\n\n\
+  \ Specify a source bundle in S3 with \
+   {!Types.type-create_application_version_message.source_bundle} \n\n\
+  \ Omit both {!Types.type-create_application_version_message.source_build_information} and \
+   {!Types.type-create_application_version_message.source_bundle} to use the default sample \
+   application.\n\n\
+  \  After you create an application version with a specified Amazon S3 bucket and key location, \
+   you can't change that Amazon S3 location. If you change the Amazon S3 location, you receive an \
+   exception when you attempt to launch an environment from the application version."]
 
 module CreateConfigurationTemplate : sig
   val error_to_string :
@@ -253,23 +252,13 @@ end
    Beanstalk application. You define application configuration settings in a configuration \
    template. You can then use the configuration template to deploy different versions of the \
    application with the same configuration settings.\n\n\
-  \ Templates aren't associated with any environment. The [EnvironmentName] response element is \
-   always [null].\n\
+  \ Templates aren't associated with any environment. The \
+   {!Types.type-configuration_settings_description.environment_name} response element is always \
+   [null].\n\n\
+  \ Related Topics\n\n\
   \ \n\
-  \  Related Topics\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   [DescribeConfigurationOptions] \n\
-  \             \n\
-  \              }\n\
-  \         {-   [DescribeConfigurationSettings] \n\
-  \             \n\
-  \              }\n\
-  \         {-   [ListAvailableSolutionStacks] \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {!module-DescribeConfigurationOptions}} {- {!module-DescribeConfigurationSettings}} {- \
+   {!module-ListAvailableSolutionStacks}}}"]
 
 module CreateEnvironment : sig
   val error_to_string :
@@ -299,7 +288,7 @@ module CreateEnvironment : sig
 end
 [@@ocaml.doc
   "Launches an AWS Elastic Beanstalk environment for the specified application using the specified \
-   configuration.\n"]
+   configuration."]
 
 module CreatePlatformVersion : sig
   val error_to_string :
@@ -330,7 +319,7 @@ module CreatePlatformVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Create a new version of your custom platform.\n"]
+[@@ocaml.doc "Create a new version of your custom platform."]
 
 module CreateStorageLocation : sig
   val error_to_string :
@@ -365,7 +354,7 @@ end
   "Creates a bucket in Amazon S3 to store application versions, logs, and other files used by \
    Elastic Beanstalk environments. The Elastic Beanstalk console and EB CLI call this API the \
    first time you create an environment in a region. If the storage location already exists, \
-   [CreateStorageLocation] still returns the bucket name but does not create a new bucket.\n"]
+   {!module-CreateStorageLocation} still returns the bucket name but does not create a new bucket."]
 
 module DeleteApplication : sig
   val error_to_string :
@@ -393,9 +382,7 @@ end
 [@@ocaml.doc
   "Deletes the specified application along with all associated versions and configurations. The \
    application versions will not be deleted from your Amazon S3 bucket.\n\n\
-  \  You cannot delete an application that has a running environment.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete an application that has a running environment."]
 
 module DeleteApplicationVersion : sig
   val error_to_string :
@@ -431,9 +418,7 @@ module DeleteApplicationVersion : sig
 end
 [@@ocaml.doc
   "Deletes the specified version from the specified application.\n\n\
-  \  You cannot delete an application version that is associated with a running environment.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete an application version that is associated with a running environment."]
 
 module DeleteConfigurationTemplate : sig
   val error_to_string :
@@ -462,9 +447,7 @@ end
   "Deletes the specified configuration template.\n\n\
   \  When you launch an environment using a configuration template, the environment gets a copy of \
    the template. You can delete or modify the environment's copy of the template without affecting \
-   the running environment.\n\
-  \  \n\
-  \   "]
+   the running environment."]
 
 module DeleteEnvironmentConfiguration : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -484,11 +467,10 @@ end
 [@@ocaml.doc
   "Deletes the draft configuration associated with the running environment.\n\n\
   \ Updating a running environment with any configuration changes creates a draft configuration \
-   set. You can get the draft configuration using [DescribeConfigurationSettings] while the update \
-   is in progress or if the update fails. The [DeploymentStatus] for the draft configuration \
-   indicates whether the deployment is in process or has failed. The draft configuration remains \
-   in existence until it is deleted with this action.\n\
-  \ "]
+   set. You can get the draft configuration using {!module-DescribeConfigurationSettings} while \
+   the update is in progress or if the update fails. The [DeploymentStatus] for the draft \
+   configuration indicates whether the deployment is in process or has failed. The draft \
+   configuration remains in existence until it is deleted with this action."]
 
 module DeletePlatformVersion : sig
   val error_to_string :
@@ -523,7 +505,7 @@ module DeletePlatformVersion : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified version of a custom platform.\n"]
+[@@ocaml.doc "Deletes the specified version of a custom platform."]
 
 module DescribeAccountAttributes : sig
   val error_to_string :
@@ -551,8 +533,7 @@ end
 [@@ocaml.doc
   "Returns attributes related to AWS Elastic Beanstalk that are associated with the calling AWS \
    account.\n\n\
-  \ The result currently has one set of attributes\226\128\148resource quotas.\n\
-  \ "]
+  \ The result currently has one set of attributes\226\128\148resource quotas."]
 
 module DescribeApplicationVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -569,7 +550,7 @@ module DescribeApplicationVersions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Retrieve a list of application versions.\n"]
+[@@ocaml.doc "Retrieve a list of application versions."]
 
 module DescribeApplications : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -586,7 +567,7 @@ module DescribeApplications : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the descriptions of existing applications.\n"]
+[@@ocaml.doc "Returns the descriptions of existing applications."]
 
 module DescribeConfigurationOptions : sig
   val error_to_string :
@@ -614,7 +595,7 @@ end
   "Describes the configuration options that are used in a particular configuration template or \
    environment, or that a specified solution stack defines. The description includes the values \
    the options, their default values, and an indication of the required action on a running \
-   environment if an option value is changed.\n"]
+   environment if an option value is changed."]
 
 module DescribeConfigurationSettings : sig
   val error_to_string :
@@ -644,16 +625,10 @@ end
   \ When describing the settings for the configuration set associated with a running environment, \
    it is possible to receive two sets of setting descriptions. One is the deployed configuration \
    set, and the other is a draft configuration of an environment that is either in the process of \
-   deployment or that failed to deploy.\n\
+   deployment or that failed to deploy.\n\n\
+  \ Related Topics\n\n\
   \ \n\
-  \  Related Topics\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   [DeleteEnvironmentConfiguration] \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {!module-DeleteEnvironmentConfiguration}}}"]
 
 module DescribeEnvironmentHealth : sig
   val error_to_string :
@@ -684,7 +659,7 @@ end
 [@@ocaml.doc
   "Returns information about the overall health of the specified environment. The {b \
    DescribeEnvironmentHealth} operation is only available with AWS Elastic Beanstalk Enhanced \
-   Health.\n"]
+   Health."]
 
 module DescribeEnvironmentManagedActionHistory : sig
   val error_to_string :
@@ -709,7 +684,7 @@ module DescribeEnvironmentManagedActionHistory : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists an environment's completed and failed managed actions.\n"]
+[@@ocaml.doc "Lists an environment's completed and failed managed actions."]
 
 module DescribeEnvironmentManagedActions : sig
   val error_to_string :
@@ -734,7 +709,7 @@ module DescribeEnvironmentManagedActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists an environment's upcoming and in-progress managed actions.\n"]
+[@@ocaml.doc "Lists an environment's upcoming and in-progress managed actions."]
 
 module DescribeEnvironmentResources : sig
   val error_to_string :
@@ -759,7 +734,7 @@ module DescribeEnvironmentResources : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns AWS resources for this environment.\n"]
+[@@ocaml.doc "Returns AWS resources for this environment."]
 
 module DescribeEnvironments : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -776,7 +751,7 @@ module DescribeEnvironments : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns descriptions for existing environments.\n"]
+[@@ocaml.doc "Returns descriptions for existing environments."]
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -795,9 +770,8 @@ module DescribeEvents : sig
 end
 [@@ocaml.doc
   "Returns list of event descriptions matching criteria up to the last 6 weeks.\n\n\
-  \  This action returns the most recent 1,000 events from the specified [NextToken].\n\
-  \  \n\
-  \   "]
+  \  This action returns the most recent 1,000 events from the specified \
+   {!Types.type-describe_events_message.next_token}."]
 
 module DescribeInstancesHealth : sig
   val error_to_string :
@@ -827,9 +801,9 @@ module DescribeInstancesHealth : sig
 end
 [@@ocaml.doc
   "Retrieves detailed information about the health of instances in your AWS Elastic Beanstalk. \
-   This operation requires \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html}enhanced health \
-   reporting}.\n"]
+   This operation requires {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-enhanced.html }enhanced health \
+   reporting}."]
 
 module DescribePlatformVersion : sig
   val error_to_string :
@@ -858,12 +832,11 @@ module DescribePlatformVersion : sig
     result
 end
 [@@ocaml.doc
-  "Describes a platform version. Provides full details. Compare to [ListPlatformVersions], which \
-   provides summary information about a list of platform versions.\n\n\
-  \ For definitions of platform version and other platform-related terms, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html}AWS Elastic \
-   Beanstalk Platforms Glossary}.\n\
-  \ "]
+  "Describes a platform version. Provides full details. Compare to {!module-ListPlatformVersions}, \
+   which provides summary information about a list of platform versions.\n\n\
+  \ For definitions of platform version and other platform-related terms, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html }AWS Elastic \
+   Beanstalk Platforms Glossary}."]
 
 module DisassociateEnvironmentOperationsRole : sig
   val error_to_string :
@@ -891,9 +864,9 @@ end
 [@@ocaml.doc
   "Disassociate the operations role from an environment. After this call is made, Elastic \
    Beanstalk uses the caller's permissions for permissions to downstream services during \
-   subsequent calls acting on this environment. For more information, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html}Operations \
-   roles} in the {i AWS Elastic Beanstalk Developer Guide}.\n"]
+   subsequent calls acting on this environment. For more information, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/iam-operationsrole.html }Operations \
+   roles} in the {i AWS Elastic Beanstalk Developer Guide}."]
 
 module ListAvailableSolutionStacks : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -912,7 +885,7 @@ module ListAvailableSolutionStacks : sig
 end
 [@@ocaml.doc
   "Returns a list of the available solution stack names, with the public version first and then in \
-   reverse chronological order.\n"]
+   reverse chronological order."]
 
 module ListPlatformBranches : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -932,10 +905,9 @@ end
 [@@ocaml.doc
   "Lists the platform branches available for your account in an AWS Region. Provides summary \
    information about each platform branch.\n\n\
-  \ For definitions of platform branch and other platform-related terms, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html}AWS Elastic \
-   Beanstalk Platforms Glossary}.\n\
-  \ "]
+  \ For definitions of platform branch and other platform-related terms, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html }AWS Elastic \
+   Beanstalk Platforms Glossary}."]
 
 module ListPlatformVersions : sig
   val error_to_string :
@@ -965,12 +937,11 @@ module ListPlatformVersions : sig
 end
 [@@ocaml.doc
   "Lists the platform versions available for your account in an AWS Region. Provides summary \
-   information about each platform version. Compare to [DescribePlatformVersion], which provides \
-   full details about a single platform version.\n\n\
-  \ For definitions of platform version and other platform-related terms, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html}AWS Elastic \
-   Beanstalk Platforms Glossary}.\n\
-  \ "]
+   information about each platform version. Compare to {!module-DescribePlatformVersion}, which \
+   provides full details about a single platform version.\n\n\
+  \ For definitions of platform version and other platform-related terms, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-glossary.html }AWS Elastic \
+   Beanstalk Platforms Glossary}."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -1005,10 +976,9 @@ end
   "Return the tags applied to an AWS Elastic Beanstalk resource. The response contains a list of \
    tag key-value pairs.\n\n\
   \ Elastic Beanstalk supports tagging of all of its resources. For details about resource \
-   tagging, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-tagging-resources.html}Tagging \
-   Application Resources}.\n\
-  \ "]
+   tagging, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-tagging-resources.html \
+   }Tagging Application Resources}."]
 
 module RebuildEnvironment : sig
   val error_to_string :
@@ -1035,7 +1005,7 @@ module RebuildEnvironment : sig
 end
 [@@ocaml.doc
   "Deletes and recreates all of the AWS resources (for example: the Auto Scaling group, load \
-   balancer, etc.) for a specified environment and forces a restart.\n"]
+   balancer, etc.) for a specified environment and forces a restart."]
 
 module RequestEnvironmentInfo : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1054,26 +1024,19 @@ module RequestEnvironmentInfo : sig
 end
 [@@ocaml.doc
   "Initiates a request to compile the specified type of information of the deployed environment.\n\n\
-  \  Setting the [InfoType] to [tail] compiles the last lines from the application server log \
-   files of every Amazon EC2 instance in your environment. \n\
+  \  Setting the {!Types.type-request_environment_info_message.info_type} to [tail] compiles the \
+   last lines from the application server log files of every Amazon EC2 instance in your \
+   environment. \n\n\
+  \  Setting the {!Types.type-request_environment_info_message.info_type} to [bundle] compresses \
+   the application server log files for every Amazon EC2 instance into a [.zip] file. Legacy and \
+   .NET containers do not support bundle logs. \n\n\
+  \  Setting the {!Types.type-request_environment_info_message.info_type} to [analyze] collects \
+   recent events, instance health, and logs from your environment and sends them to Amazon Bedrock \
+   in your account to generate diagnostic insights and recommended next steps. \n\n\
+  \  Use {!module-RetrieveEnvironmentInfo} to obtain the set of logs. \n\n\
+  \ Related Topics\n\n\
   \ \n\
-  \   Setting the [InfoType] to [bundle] compresses the application server log files for every \
-   Amazon EC2 instance into a [.zip] file. Legacy and .NET containers do not support bundle logs. \n\
-  \  \n\
-  \    Setting the [InfoType] to [analyze] collects recent events, instance health, and logs from \
-   your environment and sends them to Amazon Bedrock in your account to generate diagnostic \
-   insights and recommended next steps. \n\
-  \   \n\
-  \     Use [RetrieveEnvironmentInfo] to obtain the set of logs. \n\
-  \    \n\
-  \     Related Topics\n\
-  \     \n\
-  \      {ul\n\
-  \            {-   [RetrieveEnvironmentInfo] \n\
-  \                \n\
-  \                 }\n\
-  \            }\n\
-  \  "]
+   {ul {- {!module-RetrieveEnvironmentInfo}}}"]
 
 module RestartAppServer : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1092,7 +1055,7 @@ module RestartAppServer : sig
 end
 [@@ocaml.doc
   "Causes the environment to restart the application container server running on each Amazon EC2 \
-   instance.\n"]
+   instance."]
 
 module RetrieveEnvironmentInfo : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1110,15 +1073,10 @@ module RetrieveEnvironmentInfo : sig
     result
 end
 [@@ocaml.doc
-  "Retrieves the compiled information from a [RequestEnvironmentInfo] request.\n\n\
-  \ Related Topics\n\
+  "Retrieves the compiled information from a {!module-RequestEnvironmentInfo} request.\n\n\
+  \ Related Topics\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   [RequestEnvironmentInfo] \n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {!module-RequestEnvironmentInfo}}}"]
 
 module SwapEnvironmentCNAMEs : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1135,7 +1093,7 @@ module SwapEnvironmentCNAMEs : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Swaps the CNAMEs of two environments.\n"]
+[@@ocaml.doc "Swaps the CNAMEs of two environments."]
 
 module TerminateEnvironment : sig
   val error_to_string :
@@ -1160,7 +1118,7 @@ module TerminateEnvironment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Terminates the specified environment.\n"]
+[@@ocaml.doc "Terminates the specified environment."]
 
 module UpdateApplication : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1180,9 +1138,7 @@ end
 [@@ocaml.doc
   "Updates the specified application to have the specified properties.\n\n\
   \  If a property (for example, [description]) is not provided, the value remains unchanged. To \
-   clear these properties, specify an empty string.\n\
-  \  \n\
-  \   "]
+   clear these properties, specify an empty string."]
 
 module UpdateApplicationResourceLifecycle : sig
   val error_to_string :
@@ -1207,7 +1163,7 @@ module UpdateApplicationResourceLifecycle : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies lifecycle settings for an application.\n"]
+[@@ocaml.doc "Modifies lifecycle settings for an application."]
 
 module UpdateApplicationVersion : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1227,9 +1183,7 @@ end
 [@@ocaml.doc
   "Updates the specified application version to have the specified properties.\n\n\
   \  If a property (for example, [description]) is not provided, the value remains unchanged. To \
-   clear properties, specify an empty string.\n\
-  \  \n\
-  \   "]
+   clear properties, specify an empty string."]
 
 module UpdateConfigurationTemplate : sig
   val error_to_string :
@@ -1260,17 +1214,12 @@ end
 [@@ocaml.doc
   "Updates the specified configuration template to have the specified properties or configuration \
    option values.\n\n\
-  \  If a property (for example, [ApplicationName]) is not provided, its value remains unchanged. \
-   To clear such properties, specify an empty string.\n\
-  \  \n\
-  \    Related Topics\n\
-  \    \n\
-  \     {ul\n\
-  \           {-   [DescribeConfigurationOptions] \n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+  \  If a property (for example, \
+   {!Types.type-update_configuration_template_message.application_name}) is not provided, its \
+   value remains unchanged. To clear such properties, specify an empty string.\n\n\
+  \  Related Topics\n\n\
+  \ \n\
+   {ul {- {!module-DescribeConfigurationOptions}}}"]
 
 module UpdateEnvironment : sig
   val error_to_string :
@@ -1303,12 +1252,10 @@ end
    configuration settings to an entirely new configuration template, or updates select \
    configuration option values in the running environment.\n\n\
   \  Attempting to update both the release and configuration is not allowed and AWS Elastic \
-   Beanstalk returns an [InvalidParameterCombination] error. \n\
-  \ \n\
-  \   When updating the configuration settings to a new template or individual settings, a draft \
-   configuration is created and [DescribeConfigurationSettings] for this environment returns two \
-   setting descriptions with different [DeploymentStatus] values. \n\
-  \  "]
+   Beanstalk returns an [InvalidParameterCombination] error. \n\n\
+  \  When updating the configuration settings to a new template or individual settings, a draft \
+   configuration is created and {!module-DescribeConfigurationSettings} for this environment \
+   returns two setting descriptions with different [DeploymentStatus] values."]
 
 module UpdateTagsForResource : sig
   val error_to_string :
@@ -1347,26 +1294,24 @@ module UpdateTagsForResource : sig
 end
 [@@ocaml.doc
   "Update the list of tags applied to an AWS Elastic Beanstalk resource. Two lists can be passed: \
-   [TagsToAdd] for tags to add or update, and [TagsToRemove].\n\n\
+   {!Types.type-update_tags_for_resource_message.tags_to_add} for tags to add or update, and \
+   {!Types.type-update_tags_for_resource_message.tags_to_remove}.\n\n\
   \ Elastic Beanstalk supports tagging of all of its resources. For details about resource \
-   tagging, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-tagging-resources.html}Tagging \
-   Application Resources}.\n\
+   tagging, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/applications-tagging-resources.html \
+   }Tagging Application Resources}.\n\n\
+  \ If you create a custom IAM user policy to control permission to this operation, specify one of \
+   the following two virtual actions (or both) instead of the API operation name:\n\n\
   \ \n\
-  \  If you create a custom IAM user policy to control permission to this operation, specify one \
-   of the following two virtual actions (or both) instead of the API operation name:\n\
-  \  \n\
-  \    elasticbeanstalk:AddTags  Controls permission to call [UpdateTagsForResource] and pass a \
-   list of tags to add in the [TagsToAdd] parameter.\n\
-  \                              \n\
-  \                                elasticbeanstalk:RemoveTags  Controls permission to call \
-   [UpdateTagsForResource] and pass a list of tag keys to remove in the [TagsToRemove] parameter.\n\
-  \                                                             \n\
-  \                                                                For details about creating a \
-   custom user policy, see \
-   {{:https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#AWSHowTo.iam.policies}Creating \
-   a Custom User Policy}.\n\
-  \                                                                "]
+   {ul {- {b elasticbeanstalk:AddTags} Controls permission to call {!module-UpdateTagsForResource} \
+   and pass a list of tags to add in the \
+   {!Types.type-update_tags_for_resource_message.tags_to_add} parameter.} {- {b \
+   elasticbeanstalk:RemoveTags} Controls permission to call {!module-UpdateTagsForResource} and \
+   pass a list of tag keys to remove in the \
+   {!Types.type-update_tags_for_resource_message.tags_to_remove} parameter.}}\n\
+  \ For details about creating a custom user policy, see {{: \
+   https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/AWSHowTo.iam.managed-policies.html#AWSHowTo.iam.policies \
+   }Creating a Custom User Policy}."]
 
 module ValidateConfigurationSettings : sig
   val error_to_string :
@@ -1398,5 +1343,4 @@ end
   "Takes a set of configuration settings and either a configuration template or environment, and \
    determines whether those values are valid.\n\n\
   \ This action returns a list of messages indicating any errors or warnings associated with the \
-   selection of option values.\n\
-  \ "]
+   selection of option values."]

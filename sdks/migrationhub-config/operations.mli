@@ -38,7 +38,7 @@ module CreateHomeRegionControl : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This API sets up the home region for the calling account only.\n"]
+[@@ocaml.doc "This API sets up the home region for the calling account only."]
 
 module DeleteHomeRegionControl : sig
   val error_to_string :
@@ -77,7 +77,7 @@ module DeleteHomeRegionControl : sig
 end
 [@@ocaml.doc
   "This operation deletes the home region configuration for the calling account. The operation \
-   does not delete discovery or migration tracking data in the home region.\n"]
+   does not delete discovery or migration tracking data in the home region."]
 
 module DescribeHomeRegionControls : sig
   val error_to_string :
@@ -114,7 +114,10 @@ module DescribeHomeRegionControls : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This API permits filtering on the [ControlId] and [HomeRegion] fields.\n"]
+[@@ocaml.doc
+  "This API permits filtering on the \
+   {!Types.type-describe_home_region_controls_request.control_id} and \
+   {!Types.type-describe_home_region_controls_request.home_region} fields."]
 
 module GetHomeRegion : sig
   val error_to_string :
@@ -154,6 +157,6 @@ end
 [@@ocaml.doc
   "Returns the calling account\226\128\153s home region, if configured. This API is used by other \
    AWS services to determine the regional endpoint for calling AWS Application Discovery Service \
-   and Migration Hub. You must call [GetHomeRegion] at least once before you call any other AWS \
-   Application Discovery Service and AWS Migration Hub APIs, to obtain the account's Migration Hub \
-   home region.\n"]
+   and Migration Hub. You must call {!module-GetHomeRegion} at least once before you call any \
+   other AWS Application Discovery Service and AWS Migration Hub APIs, to obtain the account's \
+   Migration Hub home region."]

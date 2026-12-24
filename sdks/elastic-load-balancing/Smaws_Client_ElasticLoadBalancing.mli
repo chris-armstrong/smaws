@@ -1,4 +1,23 @@
-(** Elastic Load Balancing client library built on EIO. *)
+[@@@ocaml.text
+"A load balancer can distribute incoming traffic across your EC2 instances. This enables you to \
+ increase the availability of your application. The load balancer also monitors the health of its \
+ registered instances and ensures that it routes traffic only to healthy instances. You configure \
+ your load balancer to accept incoming traffic by specifying one or more listeners, which are \
+ configured with a protocol and port number for connections from clients to the load balancer and \
+ a protocol and port number for connections from the load balancer to the instances.\n\n\
+\ Elastic Load Balancing supports three types of load balancers: Application Load Balancers, \
+ Network Load Balancers, and Classic Load Balancers. You can select a load balancer based on your \
+ application needs. For more information, see the {{: \
+ https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/ }Elastic Load Balancing User \
+ Guide}.\n\n\
+\ This reference covers the 2012-06-01 API, which supports Classic Load Balancers. The 2015-12-01 \
+ API supports Application Load Balancers and Network Load Balancers.\n\n\
+\ To get started, create a load balancer with one or more listeners using \
+ {!module-CreateLoadBalancer}. Register your instances with the load balancer using \
+ {!module-RegisterInstancesWithLoadBalancer}.\n\n\
+\ All Elastic Load Balancing operations are {i idempotent}, which means that they complete at most \
+ one time. If you repeat an operation, it succeeds with a 200 OK response code.\n\n\
+ Elastic Load Balancing client library built on EIO."]
 
 open Types
 
@@ -429,12 +448,10 @@ end
   "Adds the specified tags to the specified load balancer. Each load balancer can have a maximum \
    of 10 tags.\n\n\
   \ Each tag consists of a key and an optional value. If a tag with the same key is already \
-   associated with the load balancer, [AddTags] updates its value.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html}Tag \
-   Your Classic Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \  "]
+   associated with the load balancer, {!module-AddTags} updates its value.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/add-remove-tags.html }Tag Your \
+   Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module ApplySecurityGroupsToLoadBalancer : sig
   val error_to_string :
@@ -468,10 +485,9 @@ end
 [@@ocaml.doc
   "Associates one or more security groups with your load balancer in a virtual private cloud \
    (VPC). The specified security groups override the previously associated security groups.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-groups.html#elb-vpc-security-groups}Security \
-   Groups for Load Balancers in a VPC} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-security-groups.html#elb-vpc-security-groups \
+   }Security Groups for Load Balancers in a VPC} in the {i Classic Load Balancers Guide}."]
 
 module AttachLoadBalancerToSubnets : sig
   val error_to_string :
@@ -508,10 +524,9 @@ end
 [@@ocaml.doc
   "Adds one or more subnets to the set of configured subnets for the specified load balancer.\n\n\
   \ The load balancer evenly distributes requests across all registered subnets. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-manage-subnets.html}Add \
-   or Remove Subnets for Your Load Balancer in a VPC} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+   information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-manage-subnets.html }Add or \
+   Remove Subnets for Your Load Balancer in a VPC} in the {i Classic Load Balancers Guide}."]
 
 module ConfigureHealthCheck : sig
   val error_to_string :
@@ -539,10 +554,9 @@ end
 [@@ocaml.doc
   "Specifies the health check settings to use when evaluating the health state of your EC2 \
    instances.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-healthchecks.html}Configure \
-   Health Checks for Your Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-healthchecks.html \
+   }Configure Health Checks for Your Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateAppCookieStickinessPolicy : sig
   val error_to_string :
@@ -579,18 +593,16 @@ end
 [@@ocaml.doc
   "Generates a stickiness policy with sticky session lifetimes that follow that of an \
    application-generated cookie. This policy can be associated only with HTTP/HTTPS listeners.\n\n\
-  \ This policy is similar to the policy created by [CreateLBCookieStickinessPolicy], except that \
-   the lifetime of the special Elastic Load Balancing cookie, [AWSELB], follows the lifetime of \
-   the application-generated cookie specified in the policy configuration. The load balancer only \
-   inserts a new stickiness cookie when the application response includes a new application cookie.\n\
-  \ \n\
-  \  If the application cookie is explicitly removed or expires, the session stops being sticky \
-   until a new application cookie is issued.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application}Application-Controlled \
-   Session Stickiness} in the {i Classic Load Balancers Guide}.\n\
-  \   "]
+  \ This policy is similar to the policy created by {!module-CreateLBCookieStickinessPolicy}, \
+   except that the lifetime of the special Elastic Load Balancing cookie, [AWSELB], follows the \
+   lifetime of the application-generated cookie specified in the policy configuration. The load \
+   balancer only inserts a new stickiness cookie when the application response includes a new \
+   application cookie.\n\n\
+  \ If the application cookie is explicitly removed or expires, the session stops being sticky \
+   until a new application cookie is issued.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application \
+   }Application-Controlled Session Stickiness} in the {i Classic Load Balancers Guide}."]
 
 module CreateLBCookieStickinessPolicy : sig
   val error_to_string :
@@ -632,16 +644,13 @@ end
    the instance for each request. When the load balancer receives a request, it first checks to \
    see if this cookie is present in the request. If so, the load balancer sends the request to the \
    application server specified in the cookie. If not, the load balancer sends the request to a \
-   server that is chosen based on the existing load-balancing algorithm.\n\
-  \ \n\
-  \  A cookie is inserted into the response for binding subsequent requests from the same user to \
+   server that is chosen based on the existing load-balancing algorithm.\n\n\
+  \ A cookie is inserted into the response for binding subsequent requests from the same user to \
    that server. The validity of the cookie is based on the cookie expiration time, which is \
-   specified in the policy configuration.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration}Duration-Based \
-   Session Stickiness} in the {i Classic Load Balancers Guide}.\n\
-  \   "]
+   specified in the policy configuration.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration \
+   }Duration-Based Session Stickiness} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancer : sig
   val error_to_string :
@@ -702,17 +711,15 @@ end
 [@@ocaml.doc
   "Creates a Classic Load Balancer.\n\n\
   \ You can add listeners, security groups, subnets, and tags when you create your load balancer, \
-   or you can add them later using [CreateLoadBalancerListeners], \
-   [ApplySecurityGroupsToLoadBalancer], [AttachLoadBalancerToSubnets], and [AddTags].\n\
-  \ \n\
-  \  To describe your current load balancers, see [DescribeLoadBalancers]. When you are finished \
-   with a load balancer, you can delete it using [DeleteLoadBalancer].\n\
-  \  \n\
-  \   You can create up to 20 load balancers per region per account. You can request an increase \
-   for the number of load balancers for your account. For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html}Limits for \
-   Your Classic Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \   "]
+   or you can add them later using {!module-CreateLoadBalancerListeners}, \
+   {!module-ApplySecurityGroupsToLoadBalancer}, {!module-AttachLoadBalancerToSubnets}, and \
+   {!module-AddTags}.\n\n\
+  \ To describe your current load balancers, see {!module-DescribeLoadBalancers}. When you are \
+   finished with a load balancer, you can delete it using {!module-DeleteLoadBalancer}.\n\n\
+  \ You can create up to 20 load balancers per region per account. You can request an increase for \
+   the number of load balancers for your account. For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html }Limits for \
+   Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancerListeners : sig
   val error_to_string :
@@ -753,10 +760,9 @@ end
   "Creates one or more listeners for the specified load balancer. If a listener with the specified \
    port does not already exist, it is created; otherwise, the properties of the new listener must \
    match the properties of the existing listener.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html}Listeners \
-   for Your Classic Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-listener-config.html \
+   }Listeners for Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module CreateLoadBalancerPolicy : sig
   val error_to_string :
@@ -796,8 +802,7 @@ end
 [@@ocaml.doc
   "Creates a policy with the specified attributes for the specified load balancer.\n\n\
   \ Policies are settings that are saved for your load balancer and that can be applied to the \
-   listener or the application server, depending on the policy type.\n\
-  \ "]
+   listener or the application server, depending on the policy type."]
 
 module DeleteLoadBalancer : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -819,11 +824,9 @@ end
   \ If you are attempting to recreate a load balancer, you must reconfigure all settings. The DNS \
    name associated with a deleted load balancer are no longer usable. The name and associated DNS \
    record of the deleted load balancer no longer exist and traffic sent to any of its IP addresses \
-   is no longer delivered to your instances.\n\
-  \ \n\
-  \  If the load balancer does not exist or has already been deleted, the call to \
-   [DeleteLoadBalancer] still succeeds.\n\
-  \  "]
+   is no longer delivered to your instances.\n\n\
+  \ If the load balancer does not exist or has already been deleted, the call to \
+   {!module-DeleteLoadBalancer} still succeeds."]
 
 module DeleteLoadBalancerListeners : sig
   val error_to_string :
@@ -848,7 +851,7 @@ module DeleteLoadBalancerListeners : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified listeners from the specified load balancer.\n"]
+[@@ocaml.doc "Deletes the specified listeners from the specified load balancer."]
 
 module DeleteLoadBalancerPolicy : sig
   val error_to_string :
@@ -878,7 +881,7 @@ module DeleteLoadBalancerPolicy : sig
 end
 [@@ocaml.doc
   "Deletes the specified policy from the specified load balancer. This policy must not be enabled \
-   for any listeners.\n"]
+   for any listeners."]
 
 module DeregisterInstancesFromLoadBalancer : sig
   val error_to_string :
@@ -909,13 +912,11 @@ end
 [@@ocaml.doc
   "Deregisters the specified instances from the specified load balancer. After the instance is \
    deregistered, it no longer receives traffic from the load balancer.\n\n\
-  \ You can use [DescribeLoadBalancers] to verify that the instance is deregistered from the load \
-   balancer.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html}Register \
-   or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}.\n\
-  \  "]
+  \ You can use {!module-DescribeLoadBalancers} to verify that the instance is deregistered from \
+   the load balancer.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html \
+   }Register or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}."]
 
 module DescribeAccountLimits : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -934,10 +935,9 @@ module DescribeAccountLimits : sig
 end
 [@@ocaml.doc
   "Describes the current Elastic Load Balancing resource limits for your AWS account.\n\n\
-  \ For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html}Limits for \
-   Your Classic Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-limits.html }Limits for \
+   Your Classic Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module DescribeInstanceHealth : sig
   val error_to_string :
@@ -970,7 +970,7 @@ end
    no instances are specified, the call describes the state of all instances that are currently \
    registered with the load balancer. If instances are specified, their state is returned even if \
    they are no longer registered with the load balancer. The state of terminated instances is not \
-   returned.\n"]
+   returned."]
 
 module DescribeLoadBalancerAttributes : sig
   val error_to_string :
@@ -998,7 +998,7 @@ module DescribeLoadBalancerAttributes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the attributes for the specified load balancer.\n"]
+[@@ocaml.doc "Describes the attributes for the specified load balancer."]
 
 module DescribeLoadBalancerPolicies : sig
   val error_to_string :
@@ -1032,8 +1032,7 @@ end
    created for the load balancer. If you specify a policy name associated with your load balancer, \
    the action returns the description of that policy. If you don't specify a load balancer name, \
    the action returns descriptions of the specified sample policies, or descriptions of all sample \
-   policies. The names of the sample policies have the [ELBSample-] prefix.\n\
-  \ "]
+   policies. The names of the sample policies have the [ELBSample-] prefix."]
 
 module DescribeLoadBalancerPolicyTypes : sig
   val error_to_string :
@@ -1062,13 +1061,11 @@ end
   "Describes the specified load balancer policy types or all load balancer policy types.\n\n\
   \ The description of each type indicates how it can be used. For example, some policies can be \
    used only with layer 7 listeners, some policies can be used only with layer 4 listeners, and \
-   some policies can be used only with your EC2 instances.\n\
-  \ \n\
-  \  You can use [CreateLoadBalancerPolicy] to create a policy configuration for any of these \
-   policy types. Then, depending on the policy type, use either \
-   [SetLoadBalancerPoliciesOfListener] or [SetLoadBalancerPoliciesForBackendServer] to set the \
-   policy.\n\
-  \  "]
+   some policies can be used only with your EC2 instances.\n\n\
+  \ You can use {!module-CreateLoadBalancerPolicy} to create a policy configuration for any of \
+   these policy types. Then, depending on the policy type, use either \
+   {!module-SetLoadBalancerPoliciesOfListener} or \
+   {!module-SetLoadBalancerPoliciesForBackendServer} to set the policy."]
 
 module DescribeLoadBalancers : sig
   val error_to_string :
@@ -1098,7 +1095,7 @@ module DescribeLoadBalancers : sig
 end
 [@@ocaml.doc
   "Describes the specified the load balancers. If no load balancers are specified, the call \
-   describes all of your load balancers.\n"]
+   describes all of your load balancers."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -1123,7 +1120,7 @@ module DescribeTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes the tags associated with the specified load balancers.\n"]
+[@@ocaml.doc "Describes the tags associated with the specified load balancers."]
 
 module DetachLoadBalancerFromSubnets : sig
   val error_to_string :
@@ -1155,8 +1152,7 @@ end
   "Removes the specified subnets from the set of configured subnets for the load balancer.\n\n\
   \ After a subnet is removed, all EC2 instances registered with the load balancer in the removed \
    subnet go into the [OutOfService] state. Then, the load balancer balances the traffic among the \
-   remaining routable subnets.\n\
-  \ "]
+   remaining routable subnets."]
 
 module DisableAvailabilityZonesForLoadBalancer : sig
   val error_to_string :
@@ -1187,17 +1183,14 @@ end
 [@@ocaml.doc
   "Removes the specified Availability Zones from the set of Availability Zones for the specified \
    load balancer in EC2-Classic or a default VPC.\n\n\
-  \ For load balancers in a non-default VPC, use [DetachLoadBalancerFromSubnets].\n\
-  \ \n\
-  \  There must be at least one Availability Zone registered with a load balancer at all times. \
+  \ For load balancers in a non-default VPC, use {!module-DetachLoadBalancerFromSubnets}.\n\n\
+  \ There must be at least one Availability Zone registered with a load balancer at all times. \
    After an Availability Zone is removed, all instances registered with the load balancer that are \
    in the removed Availability Zone go into the [OutOfService] state. Then, the load balancer \
-   attempts to equally balance the traffic among its remaining Availability Zones.\n\
-  \  \n\
-  \   For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html}Add \
-   or Remove Availability Zones} in the {i Classic Load Balancers Guide}.\n\
-  \   "]
+   attempts to equally balance the traffic among its remaining Availability Zones.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html }Add or \
+   Remove Availability Zones} in the {i Classic Load Balancers Guide}."]
 
 module EnableAvailabilityZonesForLoadBalancer : sig
   val error_to_string :
@@ -1225,13 +1218,11 @@ end
 [@@ocaml.doc
   "Adds the specified Availability Zones to the set of Availability Zones for the specified load \
    balancer in EC2-Classic or a default VPC.\n\n\
-  \ For load balancers in a non-default VPC, use [AttachLoadBalancerToSubnets].\n\
-  \ \n\
-  \  The load balancer evenly distributes requests across all its registered Availability Zones \
-   that contain instances. For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html}Add \
-   or Remove Availability Zones} in the {i Classic Load Balancers Guide}.\n\
-  \  "]
+  \ For load balancers in a non-default VPC, use {!module-AttachLoadBalancerToSubnets}.\n\n\
+  \ The load balancer evenly distributes requests across all its registered Availability Zones \
+   that contain instances. For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-az.html }Add or \
+   Remove Availability Zones} in the {i Classic Load Balancers Guide}."]
 
 module ModifyLoadBalancerAttributes : sig
   val error_to_string :
@@ -1264,36 +1255,22 @@ module ModifyLoadBalancerAttributes : sig
 end
 [@@ocaml.doc
   "Modifies the attributes of the specified load balancer.\n\n\
-  \ You can modify the load balancer attributes, such as [AccessLogs], [ConnectionDraining], and \
-   [CrossZoneLoadBalancing] by either enabling or disabling them. Or, you can modify the load \
-   balancer attribute [ConnectionSettings] by specifying an idle connection timeout value for your \
-   load balancer.\n\
+  \ You can modify the load balancer attributes, such as [AccessLogs], \
+   {!Types.type-connection_draining}, and {!Types.type-cross_zone_load_balancing} by either \
+   enabling or disabling them. Or, you can modify the load balancer attribute \
+   {!Types.type-connection_settings} by specifying an idle connection timeout value for your load \
+   balancer.\n\n\
+  \ For more information, see the following in the {i Classic Load Balancers Guide}:\n\n\
   \ \n\
-  \  For more information, see the following in the {i Classic Load Balancers Guide}:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-crosszone-lb.html}Cross-Zone \
-   Load Balancing} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html}Connection \
-   Draining} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html}Access \
-   Logs} \n\
-  \             \n\
-  \              }\n\
-  \         {-   \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-idle-timeout.html}Idle \
-   Connection Timeout} \n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-disable-crosszone-lb.html \
+   }Cross-Zone Load Balancing}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-conn-drain.html \
+   }Connection Draining}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/access-log-collection.html \
+   }Access Logs}} {- {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/config-idle-timeout.html }Idle \
+   Connection Timeout}}}"]
 
 module RegisterInstancesWithLoadBalancer : sig
   val error_to_string :
@@ -1326,23 +1303,19 @@ end
   \ The instance must be a running instance in the same network as the load balancer (EC2-Classic \
    or the same VPC). If you have EC2-Classic instances and a load balancer in a VPC with \
    ClassicLink enabled, you can link the EC2-Classic instances to that VPC and then register the \
-   linked EC2-Classic instances with the load balancer in the VPC.\n\
-  \ \n\
-  \  Note that [RegisterInstanceWithLoadBalancer] completes when the request has been registered. \
+   linked EC2-Classic instances with the load balancer in the VPC.\n\n\
+  \ Note that [RegisterInstanceWithLoadBalancer] completes when the request has been registered. \
    Instance registration takes a little time to complete. To check the state of the registered \
-   instances, use [DescribeLoadBalancers] or [DescribeInstanceHealth].\n\
-  \  \n\
-  \   After the instance is registered, it starts receiving traffic and requests from the load \
+   instances, use {!module-DescribeLoadBalancers} or {!module-DescribeInstanceHealth}.\n\n\
+  \ After the instance is registered, it starts receiving traffic and requests from the load \
    balancer. Any instance that is not in one of the Availability Zones registered for the load \
    balancer is moved to the [OutOfService] state. If an Availability Zone is added to the load \
-   balancer later, any instances registered with the load balancer move to the [InService] state.\n\
-  \   \n\
-  \    To deregister instances from a load balancer, use [DeregisterInstancesFromLoadBalancer].\n\
-  \    \n\
-  \     For more information, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html}Register \
-   or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}.\n\
-  \     "]
+   balancer later, any instances registered with the load balancer move to the [InService] state.\n\n\
+  \ To deregister instances from a load balancer, use \
+   {!module-DeregisterInstancesFromLoadBalancer}.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-deregister-register-instances.html \
+   }Register or De-Register EC2 Instances} in the {i Classic Load Balancers Guide}."]
 
 module RemoveTags : sig
   val error_to_string :
@@ -1367,7 +1340,7 @@ module RemoveTags : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes one or more tags from the specified load balancer.\n"]
+[@@ocaml.doc "Removes one or more tags from the specified load balancer."]
 
 module SetLoadBalancerListenerSSLCertificate : sig
   val error_to_string :
@@ -1407,10 +1380,9 @@ end
 [@@ocaml.doc
   "Sets the certificate that terminates the specified listener's SSL connections. The specified \
    certificate replaces any prior certificate that was used on the same load balancer and port.\n\n\
-  \ For more information about updating your SSL certificate, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-update-ssl-cert.html}Replace \
-   the SSL Certificate for Your Load Balancer} in the {i Classic Load Balancers Guide}.\n\
-  \ "]
+  \ For more information about updating your SSL certificate, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-update-ssl-cert.html \
+   }Replace the SSL Certificate for Your Load Balancer} in the {i Classic Load Balancers Guide}."]
 
 module SetLoadBalancerPoliciesForBackendServer : sig
   val error_to_string :
@@ -1446,21 +1418,19 @@ end
    listening with a new set of policies. At this time, only the back-end server authentication \
    policy type can be applied to the instance ports; this policy type is composed of multiple \
    public key policies.\n\n\
-  \ Each time you use [SetLoadBalancerPoliciesForBackendServer] to enable the policies, use the \
-   [PolicyNames] parameter to list the policies that you want to enable.\n\
-  \ \n\
-  \  You can use [DescribeLoadBalancers] or [DescribeLoadBalancerPolicies] to verify that the \
-   policy is associated with the EC2 instance.\n\
-  \  \n\
-  \   For more information about enabling back-end instance authentication, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-create-https-ssl-load-balancer.html#configure_backendauth_clt}Configure \
-   Back-end Instance Authentication} in the {i Classic Load Balancers Guide}. For more information \
-   about Proxy Protocol, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html}Configure \
-   Proxy Protocol Support} in the {i Classic Load Balancers Guide}.\n\
-  \   "]
+  \ Each time you use {!module-SetLoadBalancerPoliciesForBackendServer} to enable the policies, \
+   use the {!Types.type-set_load_balancer_policies_for_backend_server_input.policy_names} \
+   parameter to list the policies that you want to enable.\n\n\
+  \ You can use {!module-DescribeLoadBalancers} or {!module-DescribeLoadBalancerPolicies} to \
+   verify that the policy is associated with the EC2 instance.\n\n\
+  \ For more information about enabling back-end instance authentication, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-create-https-ssl-load-balancer.html#configure_backendauth_clt \
+   }Configure Back-end Instance Authentication} in the {i Classic Load Balancers Guide}. For more \
+   information about Proxy Protocol, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/enable-proxy-protocol.html \
+   }Configure Proxy Protocol Support} in the {i Classic Load Balancers Guide}."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module SetLoadBalancerPoliciesOfListener : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -1496,16 +1466,15 @@ end
 [@@ocaml.doc
   "Replaces the current set of policies for the specified load balancer port with the specified \
    set of policies.\n\n\
-  \ To enable back-end server authentication, use [SetLoadBalancerPoliciesForBackendServer].\n\
-  \ \n\
-  \  For more information about setting policies, see \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-config-update.html}Update \
-   the SSL Negotiation Configuration}, \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration}Duration-Based \
-   Session Stickiness}, and \
-   {{:https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application}Application-Controlled \
-   Session Stickiness} in the {i Classic Load Balancers Guide}.\n\
-  \  "]
+  \ To enable back-end server authentication, use \
+   {!module-SetLoadBalancerPoliciesForBackendServer}.\n\n\
+  \ For more information about setting policies, see {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-config-update.html }Update \
+   the SSL Negotiation Configuration}, {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-duration \
+   }Duration-Based Session Stickiness}, and {{: \
+   https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/elb-sticky-sessions.html#enable-sticky-sessions-application \
+   }Application-Controlled Session Stickiness} in the {i Classic Load Balancers Guide}."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

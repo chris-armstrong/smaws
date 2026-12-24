@@ -1,6 +1,5 @@
 open Base
 open Markup
-module Format = Stdlib.Format
 
 module BasicDom = struct
   let equal_name (_, name1) (_, name2) = String.equal name1 name2
@@ -13,8 +12,9 @@ module BasicDom = struct
   let text txt = Text txt
 end
 
+open BasicDom
+
 let html_to_tree html =
-  let open BasicDom in
   html |> string |> parse_html |> signals
   |> tree
        ~text:(fun ss -> Text (String.concat ~sep:"" ss))
@@ -22,143 +22,176 @@ let html_to_tree html =
          Element (name, attrs |> List.map ~f:(fun ((_, name), value) -> (name, value)), children))
   |> Option.value ~default:(Text "")
 
-let beginning_whitespace = Re.Perl.(re {|^[\t \n\r]+|} |> compile)
-let trailing_whitespace = Re.Perl.(re {|[\t \n\r]+$|} |> compile)
-let multi_whitespace_regex = Re.Perl.(re ~opts:[ `Multiline ] {|[\t \n\r]+|} |> compile)
-let special_char_pattern = Re.Perl.(re ~opts:[ `Multiline ] {|\[|\]|\{|\}|} |> compile)
+type code_ref = { reference : string option; name : string }
+(** What a [<code>] span names: [reference] is an odoc reference target (without the [{!...}]),
+    [name] the text to show when no reference can be emitted (e.g. inside a link). *)
 
-exception UnexpectedElement of string
+let rec text_of = function Text txt -> txt | Element (_, _, children) -> children_text children
+and children_text children = children |> List.map ~f:text_of |> String.concat ~sep:""
 
-type list_type = Unordered | Ordered | Undefined
+let space_re = Re.(compile (rep1 (set " \n\r\t")))
+let collapse_spaces txt = Re.replace_string space_re ~by:" " txt
+let blank_re = Re.(compile (whole_string (rep (set " \n\r\t"))))
+let is_blank txt = Re.execp blank_re txt
 
-type context = {
-  fmt : Stdlib.Format.formatter;
-  indent : int;
-  list_type : list_type;
-  first : bool;
-  last : bool;
-}
+let escape_chars chars =
+  let re = Re.(compile (set chars)) in
+  Re.replace re ~f:(fun g -> "\\" ^ Re.Group.get g 0)
 
-let context ?(first = true) ?(last = true) ~fmt ~indent ~list_type () =
-  { fmt; indent; list_type; first; last }
+(* A trailing backslash would escape whatever odoc markup follows it. *)
+let protect_trailing_backslash txt = if String.is_suffix txt ~suffix:"\\" then txt ^ " " else txt
 
-let rec transform_children ~ctx children =
-  let len = List.length children in
-  List.iteri
-    ~f:(fun index child ->
-      let first = index = 0 in
-      let last = index = len - 1 in
-      let _ = transform ~ctx:{ ctx with first; last } child in
-      ())
-    children
+let escape_code =
+  let escape = escape_chars "[]" in
+  fun txt -> txt |> escape |> collapse_spaces |> protect_trailing_backslash
 
-and transform ~ctx dom =
-  let { first; last; list_type; fmt; indent } = ctx in
-  let indent_str = Int.to_string indent in
-  let open BasicDom in
-  ignore
-    begin match dom with
-    | Element ("p", _, children) ->
-        Format.pp_open_vbox fmt 0;
-        transform_children ~ctx children;
-        Format.pp_force_newline fmt ();
-        if not last then begin
-          Format.pp_force_newline fmt ()
-        end;
-        Format.pp_close_box fmt ()
-    | Element ("b", _, children) ->
-        Fmt.pf fmt "{b ";
-        transform_children ~ctx children;
-        Fmt.pf fmt "}"
-    | Element (("ul" as lt), _, children) | Element (("ol" as lt), _, children) ->
-        Fmt.pf fmt "{";
-        Fmt.pf fmt "%s" (if String.equal lt "ul" then "ul" else "ol");
-        Format.pp_open_vbox fmt indent;
-        Format.pp_print_cut fmt ();
-        transform_children
-          ~ctx:{ ctx with list_type = (if String.equal lt "ol" then Ordered else Unordered) }
-          children;
-        Format.pp_close_box fmt ();
-        Format.pp_print_break fmt 0 indent;
-        Fmt.pf fmt "}";
-        Format.pp_print_break fmt 0 indent
-    | Element ("li", _, children) ->
-        Fmt.pf fmt "{- ";
-        (* Fmt.pf fmt (if list_type == Unordered then "- " else "+ "); *)
-        transform_children ~ctx children;
-        Fmt.pf fmt "}";
-        Format.pp_print_cut fmt ()
-    | Element ("i", _, children) ->
-        Fmt.pf fmt "{i ";
-        transform_children ~ctx children;
-        Fmt.pf fmt "}"
-    | Element ("code", _, children) ->
-        begin match children with
-        | [] -> ()
-        | [ Text str ] ->
-            Fmt.pf fmt "[%s]"
-              (str
-              |> String.substr_replace_all ~pattern:"[" ~with_:"\\["
-              |> String.substr_replace_all ~pattern:"]" ~with_:"\\]")
-        | _ ->
-            Fmt.pf fmt "@\n{[@\n";
-            transform_children ~ctx children;
-            Fmt.pf fmt "@\n]}@\n"
-        end
-    | Element ("pre", _, children) ->
-        Fmt.pf fmt "{v";
-        Format.pp_print_break fmt 0 0;
-        let _ =
-          match children with
-          | [ Text str ] ->
-              Format.pp_open_box fmt indent;
-              Format.pp_print_break fmt 0 0;
-              Format.pp_print_string fmt str;
-              Format.pp_close_box fmt ()
-          | _ -> raise (UnexpectedElement "<pre> tags should not contain other elements")
-        in
-        Format.pp_print_break fmt 0 0;
-        Fmt.pf fmt "v}";
-        Format.pp_print_break fmt 0 0
-    | Element ("a", attrs, children) -> (
-        let href = List.Assoc.find attrs ~equal:String.equal "href" in
-        match href with
-        | Some href -> begin
-            Fmt.pf fmt "{{:%s}" href;
-            transform_children ~ctx children;
-            Fmt.pf fmt "}"
-          end
-        | None -> begin
-            let link_href_fallback = match children with [ Text str ] -> str | _ -> "" in
-            Fmt.pf fmt "[%s]" link_href_fallback
-          end)
-    | Element (_, _, children) -> transform_children ~ctx children
-    | Text str ->
-        (* let str = *)
-        (*   if first then Re.replace_string ~all:false beginning_whitespace ~by:"" str else str *)
-        (* in *)
-        (* let str = *)
-        (*   if last then Re.replace_string ~all:false trailing_whitespace ~by:"" str else str *)
-        (* in *)
-        let str = Re.replace_string ~all:true multi_whitespace_regex ~by:" " str in
-        let str =
-          str
-          |> String.substr_replace_all ~pattern:"{" ~with_:"\\{"
-          |> String.substr_replace_all ~pattern:"}" ~with_:"\\}"
-          |> String.substr_replace_all ~pattern:"[" ~with_:"\\["
-          |> String.substr_replace_all ~pattern:"]" ~with_:"\\]"
-          |> String.substr_replace_all ~pattern:"@" ~with_:"\\@"
-        in
-        Format.pp_print_string fmt str
-    end
+let escape_text =
+  let escape = escape_chars "{[]}@" in
+  fun txt -> txt |> escape |> collapse_spaces |> protect_trailing_backslash
 
-and html_to_odoc ?(indent = 2) ?(start_indent = 4) html =
-  let buffer = Buffer.create (String.length html) in
-  let fmt = Format.formatter_of_buffer buffer in
-  Format.pp_set_geometry ~max_indent:80 ~margin:100 fmt;
-  (* if start_indent > 0 then Format.pp_open_vbox fmt start_indent; *)
-  (* Format.pp_print_break fmt 0 0; *)
-  html |> html_to_tree |> transform ~ctx:(context ~fmt ~indent ~list_type:Undefined ());
-  (* Format.pp_close_box fmt (); *)
-  Format.pp_print_flush fmt ();
-  buffer |> Buffer.contents
+let escape_url url =
+  url |> String.strip
+  |> String.substr_replace_all ~pattern:"}" ~with_:"%7D"
+  |> Re.replace_string space_re ~by:"%20"
+
+(* Keeps a leading newline: a nested list or verbatim block must start on its own line. *)
+let trim_block txt = txt |> String.rstrip |> String.lstrip ~drop:(Char.equal ' ')
+let block_elements = [ "p"; "ul"; "ol"; "dl"; "li"; "dt"; "dd"; "pre"; "br" ]
+
+(* odoc forbids blank lines and lists inside styled text and link labels. *)
+let rec contains_block nodes =
+  List.exists nodes ~f:(function
+    | Text _ -> false
+    | Element (name, _, children) ->
+        List.mem block_elements name ~equal:String.equal || contains_block children)
+
+let is_list_item = function Element ("li", _, _) -> true | _ -> false
+
+(** Split the children of a [<ul>]/[<ol>] into items: stray nodes between [<li>]s belong to the
+    preceding item, and [<b>] wrappers around [<li>]s are dropped. *)
+let list_items children =
+  let rec flatten nodes =
+    List.concat_map nodes ~f:(function
+      | Element ("b", _, inner) when List.exists inner ~f:is_list_item -> flatten inner
+      | node -> [ node ])
+  in
+  let items, current =
+    List.fold (flatten children) ~init:([], None) ~f:(fun (items, current) node ->
+        match (node, current) with
+        | Element ("li", _, inner), _ ->
+            ( Option.value_map current ~default:items ~f:(fun c -> List.rev c :: items),
+              Some (List.rev inner) )
+        | Text txt, None when is_blank txt -> (items, None)
+        | node, current -> (items, Some (node :: Option.value current ~default:[])))
+  in
+  List.rev (Option.value_map current ~default:items ~f:(fun c -> List.rev c :: items))
+
+type ctx = { resolve : string -> code_ref option; in_anchor : bool }
+
+let rec format ~ctx node =
+  match node with
+  | Text txt -> escape_text txt
+  | Element ("p", _, children) -> format_children ~ctx children ^ "\n\n"
+  | Element ("br", _, _) -> "\n\n"
+  | Element ("code", _, children) -> format_code ~ctx (children_text children)
+  | Element ("a", attrs, children) -> (
+      match List.Assoc.find attrs ~equal:String.equal "href" with
+      | Some url when not (is_blank url) ->
+          let label = format_children ~ctx:{ ctx with in_anchor = true } children in
+          if contains_block children || ctx.in_anchor then label
+          else if is_blank label then "{:" ^ escape_url url ^ "}"
+          else "{{: " ^ escape_url url ^ " }" ^ label ^ "}"
+      | _ ->
+          let txt = String.strip (children_text children) in
+          if (not (String.is_empty txt)) && not (String.exists txt ~f:Char.is_whitespace) then
+            format_code ~ctx txt
+          else format_children ~ctx children)
+  | Element (("i" | "em" | "replaceable" | "title"), _, children) -> styled ~ctx "i" children
+  | Element (("b" | "strong"), _, children) -> styled ~ctx "b" children
+  | Element ((("ul" | "ol") as kind), _, children) ->
+      list ~kind
+        (list_items children |> List.map ~f:(fun item -> trim_block (format_children ~ctx item)))
+  | Element ("dl", _, children) -> list ~kind:"ul" (format_dl ~ctx children)
+  | Element ("pre", _, children) ->
+      let txt = children_text children |> String.substr_replace_all ~pattern:"v}" ~with_:"v }" in
+      if is_blank txt then "" else "\n{v\n" ^ txt ^ "\nv}\n"
+  | Element ("fullname", _, _) -> ""
+  | Element (("li" | "note" | "important" | "para" | "u" | "span" | "div" | "body"), _, children) ->
+      format_children ~ctx children
+  | Element (name, _, children) ->
+      (* AWS docs write placeholders such as <region> in plain text; the HTML parser turns them
+         into elements, so put the placeholder back. *)
+      "<" ^ name ^ ">" ^ format_children ~ctx children
+
+and format_children ~ctx children = children |> List.map ~f:(format ~ctx) |> String.concat ~sep:""
+
+and format_code ~ctx txt =
+  let code name = if is_blank name then "" else "[" ^ escape_code name ^ "]" in
+  match ctx.resolve (String.strip txt) with
+  | Some { reference = Some reference; _ } when not ctx.in_anchor -> "{!" ^ reference ^ "}"
+  | Some { name; _ } -> code name
+  | None -> code txt
+
+and styled ~ctx style children =
+  let txt = format_children ~ctx children in
+  if is_blank txt || contains_block children then txt else "{" ^ style ^ " " ^ txt ^ "}"
+
+and list ~kind items =
+  match List.filter items ~f:(fun item -> not (is_blank item)) with
+  | [] -> ""
+  | items ->
+      "\n{" ^ kind ^ " "
+      ^ String.concat ~sep:" " (List.map items ~f:(fun i -> "{- " ^ i ^ "}"))
+      ^ "}\n"
+
+(** Render a definition list as a bulleted list of "{b term} definition" items. *)
+and format_dl ~ctx children =
+  let format_group (terms, definitions) =
+    let terms =
+      List.rev terms
+      |> List.filter_map ~f:(fun (nodes, txt) ->
+          if is_blank txt then None
+          else if contains_block nodes then Some txt
+          else Some ("{b " ^ txt ^ "}"))
+    in
+    let definitions = List.rev definitions |> List.filter ~f:(fun d -> not (is_blank d)) in
+    let body =
+      match definitions with
+      | [ definition ] -> definition
+      | definitions -> list ~kind:"ul" definitions
+    in
+    String.concat ~sep:" / " terms ^ " " ^ body
+  in
+  let format_nodes nodes = trim_block (format_children ~ctx nodes) in
+  let groups, current =
+    List.fold children
+      ~init:([], ([], []))
+      ~f:(fun (groups, (terms, definitions)) node ->
+        match node with
+        | Element ("dt", _, nodes) ->
+            let groups, terms =
+              if List.is_empty definitions then (groups, terms)
+              else ((terms, definitions) :: groups, [])
+            in
+            (groups, ((nodes, format_nodes nodes) :: terms, []))
+        | Element ("dd", _, nodes) -> (groups, (terms, format_nodes nodes :: definitions))
+        | Text txt when is_blank txt -> (groups, (terms, definitions))
+        | node -> (groups, (terms, format_nodes [ node ] :: definitions)))
+  in
+  current :: groups
+  |> List.filter ~f:(fun (terms, definitions) ->
+      not (List.is_empty terms && List.is_empty definitions))
+  |> List.rev_map ~f:format_group |> List.map ~f:trim_block
+
+let rec body_children = function
+  | Element ("body", _, children) -> Some children
+  | Element (_, _, children) -> List.find_map children ~f:body_children
+  | Text _ -> None
+
+(** Convert an AWS HTML documentation string to odoc markup. [resolve] maps the contents of a
+    [<code>] span (or of an [<a>] without [href]) to the generated OCaml item it names. *)
+let html_to_odoc ?(resolve = fun _ -> None) html =
+  let tree = html_to_tree ("<body>" ^ html ^ "</body>") in
+  body_children tree |> Option.value ~default:[ tree ]
+  |> format_children ~ctx:{ resolve; in_anchor = false }
+  |> String.strip

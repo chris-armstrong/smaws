@@ -65,7 +65,7 @@ module CreateCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a DAX cluster. All nodes in the cluster run the same DAX caching software.\n"]
+[@@ocaml.doc "Creates a DAX cluster. All nodes in the cluster run the same DAX caching software."]
 
 module CreateParameterGroup : sig
   val error_to_string :
@@ -107,7 +107,7 @@ module CreateParameterGroup : sig
 end
 [@@ocaml.doc
   "Creates a new parameter group. A parameter group is a collection of parameters that you apply \
-   to all of the nodes in a DAX cluster.\n"]
+   to all of the nodes in a DAX cluster."]
 
 module CreateSubnetGroup : sig
   val error_to_string :
@@ -147,7 +147,7 @@ module CreateSubnetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a new subnet group.\n"]
+[@@ocaml.doc "Creates a new subnet group."]
 
 module DecreaseReplicationFactor : sig
   val error_to_string :
@@ -189,10 +189,8 @@ module DecreaseReplicationFactor : sig
 end
 [@@ocaml.doc
   "Removes one or more nodes from a DAX cluster.\n\n\
-  \  You cannot use [DecreaseReplicationFactor] to remove the last node in a DAX cluster. If you \
-   need to do this, use [DeleteCluster] instead.\n\
-  \  \n\
-  \   "]
+  \  You cannot use {!module-DecreaseReplicationFactor} to remove the last node in a DAX cluster. \
+   If you need to do this, use {!module-DeleteCluster} instead."]
 
 module DeleteCluster : sig
   val error_to_string :
@@ -232,7 +230,7 @@ end
 [@@ocaml.doc
   "Deletes a previously provisioned DAX cluster. {i DeleteCluster} deletes all associated nodes, \
    node endpoints and the DAX cluster itself. When you receive a successful response from this \
-   action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action.\n"]
+   action, DAX immediately begins deleting the cluster; you cannot cancel or revert this action."]
 
 module DeleteParameterGroup : sig
   val error_to_string :
@@ -271,7 +269,7 @@ module DeleteParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes the specified parameter group. You cannot delete a parameter group if it is associated \
-   with any DAX clusters.\n"]
+   with any DAX clusters."]
 
 module DeleteSubnetGroup : sig
   val error_to_string :
@@ -304,9 +302,7 @@ module DeleteSubnetGroup : sig
 end
 [@@ocaml.doc
   "Deletes a subnet group.\n\n\
-  \  You cannot delete a subnet group if it is associated with any DAX clusters.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete a subnet group if it is associated with any DAX clusters."]
 
 module DescribeClusters : sig
   val error_to_string :
@@ -344,17 +340,13 @@ end
   "Returns information about all provisioned DAX clusters if no cluster identifier is specified, \
    or about a specific DAX cluster if a cluster identifier is supplied.\n\n\
   \ If the cluster is in the CREATING state, only cluster level information will be displayed \
-   until all of the nodes are successfully provisioned.\n\
-  \ \n\
-  \  If the cluster is in the DELETING state, only cluster level information will be displayed.\n\
-  \  \n\
-  \   If nodes are currently being added to the DAX cluster, node endpoint information and \
-   creation time for the additional nodes will not be displayed until they are completely \
-   provisioned. When the DAX cluster state is {i available}, the cluster is ready for use.\n\
-  \   \n\
-  \    If nodes are currently being removed from the DAX cluster, no endpoint information for the \
-   removed nodes is displayed.\n\
-  \    "]
+   until all of the nodes are successfully provisioned.\n\n\
+  \ If the cluster is in the DELETING state, only cluster level information will be displayed.\n\n\
+  \ If nodes are currently being added to the DAX cluster, node endpoint information and creation \
+   time for the additional nodes will not be displayed until they are completely provisioned. When \
+   the DAX cluster state is {i available}, the cluster is ready for use.\n\n\
+  \ If nodes are currently being removed from the DAX cluster, no endpoint information for the \
+   removed nodes is displayed."]
 
 module DescribeDefaultParameters : sig
   val error_to_string :
@@ -385,7 +377,7 @@ module DescribeDefaultParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the default system parameter information for the DAX caching software.\n"]
+[@@ocaml.doc "Returns the default system parameter information for the DAX caching software."]
 
 module DescribeEvents : sig
   val error_to_string :
@@ -420,8 +412,7 @@ end
   "Returns events related to DAX clusters and parameter groups. You can obtain events specific to \
    a particular DAX cluster or parameter group by providing the name as a parameter.\n\n\
   \ By default, only the events occurring within the last 24 hours are returned; however, you can \
-   retrieve up to 14 days' worth of events if necessary.\n\
-  \ "]
+   retrieve up to 14 days' worth of events if necessary."]
 
 module DescribeParameterGroups : sig
   val error_to_string :
@@ -457,7 +448,7 @@ module DescribeParameterGroups : sig
 end
 [@@ocaml.doc
   "Returns a list of parameter group descriptions. If a parameter group name is specified, the \
-   list will contain only the descriptions for that group.\n"]
+   list will contain only the descriptions for that group."]
 
 module DescribeParameters : sig
   val error_to_string :
@@ -491,7 +482,7 @@ module DescribeParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular parameter group."]
 
 module DescribeSubnetGroups : sig
   val error_to_string :
@@ -521,7 +512,7 @@ module DescribeSubnetGroups : sig
 end
 [@@ocaml.doc
   "Returns a list of subnet group descriptions. If a subnet group name is specified, the list will \
-   contain only the description of that group.\n"]
+   contain only the description of that group."]
 
 module IncreaseReplicationFactor : sig
   val error_to_string :
@@ -570,7 +561,7 @@ module IncreaseReplicationFactor : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds one or more nodes to a DAX cluster.\n"]
+[@@ocaml.doc "Adds one or more nodes to a DAX cluster."]
 
 module ListTags : sig
   val error_to_string :
@@ -611,8 +602,8 @@ module ListTags : sig
     result
 end
 [@@ocaml.doc
-  "List all of the tags for a DAX cluster. You can call [ListTags] up to 10 times per second, per \
-   account.\n"]
+  "List all of the tags for a DAX cluster. You can call {!module-ListTags} up to 10 times per \
+   second, per account."]
 
 module RebootNode : sig
   val error_to_string :
@@ -655,9 +646,8 @@ end
 [@@ocaml.doc
   "Reboots a single node of a DAX cluster. The reboot action takes place as soon as possible. \
    During the reboot, the node status is set to REBOOTING.\n\n\
-  \   [RebootNode] restarts the DAX engine process and does not remove the contents of the cache.\n\
-  \  \n\
-  \   "]
+  \   {!module-RebootNode} restarts the DAX engine process and does not remove the contents of the \
+   cache."]
 
 module TagResource : sig
   val error_to_string :
@@ -701,8 +691,8 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  "Associates a set of tags with a DAX resource. You can call [TagResource] up to 5 times per \
-   second, per account. \n"]
+  "Associates a set of tags with a DAX resource. You can call {!module-TagResource} up to 5 times \
+   per second, per account."]
 
 module UntagResource : sig
   val error_to_string :
@@ -746,8 +736,8 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  "Removes the association of tags from a DAX resource. You can call [UntagResource] up to 5 times \
-   per second, per account. \n"]
+  "Removes the association of tags from a DAX resource. You can call {!module-UntagResource} up to \
+   5 times per second, per account."]
 
 module UpdateCluster : sig
   val error_to_string :
@@ -792,7 +782,7 @@ module UpdateCluster : sig
 end
 [@@ocaml.doc
   "Modifies the settings for a DAX cluster. You can use this action to change one or more cluster \
-   configuration parameters by specifying the parameters and the new values.\n"]
+   configuration parameters by specifying the parameters and the new values."]
 
 module UpdateParameterGroup : sig
   val error_to_string :
@@ -831,7 +821,7 @@ module UpdateParameterGroup : sig
 end
 [@@ocaml.doc
   "Modifies the parameters of a parameter group. You can modify up to 20 parameters in a single \
-   request by submitting a list parameter name and value pairs.\n"]
+   request by submitting a list parameter name and value pairs."]
 
 module UpdateSubnetGroup : sig
   val error_to_string :
@@ -871,4 +861,4 @@ module UpdateSubnetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies an existing subnet group.\n"]
+[@@ocaml.doc "Modifies an existing subnet group."]

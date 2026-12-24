@@ -1161,7 +1161,7 @@ module Operations = struct
     generate_error_constructor_list alias_ctx errors ~namespace_resolver () |> fun cs ->
     B.ptyp_variant cs Closed None
 
-  let generate_operation_module_sig ~name ~operation_name ~operation_shape ~dependencies
+  let generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
       ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Ast.Shape in
     let module_name = SafeNames.safeConstructorName operation_name in
@@ -1180,7 +1180,11 @@ module Operations = struct
     let exception_type =
       generate_error_type alias_context operation_shape.errors ~namespace_resolver ()
     in
-    let doc_string = Docs.convert_docs operation_shape.traits in
+    let doc_string =
+      Docs.convert_docs ?env:docs
+        ~members_of:(List.filter_opt [ operation_shape.input; operation_shape.output ])
+        operation_shape.traits
+    in
     B.psig_module
       (B.module_declaration
          ~name:(Location.mknoloc (Some module_name))
@@ -1220,10 +1224,10 @@ module Operations = struct
         generate_operation_module ~name ~operation_name ~operation_shape ~dependencies
           ~alias_context ~xml_namespace ~namespace_resolver ~shape_resolver ())
 
-  let generate_mli ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes ~alias_context
-      ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
+  let generate_mli ?docs ~name ~(service : Shape.serviceShapeDetails) ~operation_shapes
+      ~alias_context ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     operation_shapes
     |> List.map ~f:(fun (operation_name, operation_shape, dependencies) ->
-        generate_operation_module_sig ~name ~operation_name ~operation_shape ~dependencies
+        generate_operation_module_sig ?docs ~name ~operation_name ~operation_shape ~dependencies
           ~alias_context ~namespace_resolver ())
 end

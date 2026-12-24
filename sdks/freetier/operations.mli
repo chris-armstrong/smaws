@@ -32,7 +32,7 @@ module GetAccountActivity : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns a specific activity record that is available to the customer. \n"]
+[@@ocaml.doc "Returns a specific activity record that is available to the customer."]
 
 module GetAccountPlanState : sig
   val error_to_string :
@@ -70,8 +70,8 @@ module GetAccountPlanState : sig
     result
 end
 [@@ocaml.doc
-  " This returns all of the information related to the state of the account plan related to Free \
-   Tier. \n"]
+  "This returns all of the information related to the state of the account plan related to Free \
+   Tier."]
 
 module GetFreeTierUsage : sig
   val error_to_string :
@@ -102,7 +102,7 @@ module GetFreeTierUsage : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all Free Tier usage objects that match your filters.\n"]
+[@@ocaml.doc "Returns a list of all Free Tier usage objects that match your filters."]
 
 module ListAccountActivities : sig
   val error_to_string :
@@ -134,8 +134,8 @@ module ListAccountActivities : sig
     result
 end
 [@@ocaml.doc
-  " Returns a list of activities that are available. This operation supports pagination and \
-   filtering by status. \n"]
+  "Returns a list of activities that are available. This operation supports pagination and \
+   filtering by status."]
 
 module UpgradeAccountPlan : sig
   val error_to_string :
@@ -172,4 +172,4 @@ module UpgradeAccountPlan : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " The account plan type for the Amazon Web Services account. \n"]
+[@@ocaml.doc "The account plan type for the Amazon Web Services account."]

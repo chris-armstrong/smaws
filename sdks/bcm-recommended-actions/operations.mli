@@ -32,4 +32,4 @@ module ListRecommendedActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of recommended actions that match the filter criteria.\n"]
+[@@ocaml.doc "Returns a list of recommended actions that match the filter criteria."]

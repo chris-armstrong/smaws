@@ -1,4 +1,51 @@
-(** CodeDeploy client library built on EIO. *)
+[@@@ocaml.text
+"CodeDeploy is a deployment service that automates application deployments to Amazon EC2 \
+ instances, on-premises instances running in your own facility, serverless Lambda functions, or \
+ applications in an Amazon ECS service.\n\n\
+\ You can deploy a nearly unlimited variety of application content, such as an updated Lambda \
+ function, updated applications in an Amazon ECS service, code, web and configuration files, \
+ executables, packages, scripts, multimedia files, and so on. CodeDeploy can deploy application \
+ content stored in Amazon S3 buckets, GitHub repositories, or Bitbucket repositories. You do not \
+ need to make changes to your existing code before you can use CodeDeploy.\n\n\
+\ CodeDeploy makes it easier for you to rapidly release new features, helps you avoid downtime \
+ during application deployment, and handles the complexity of updating your applications, without \
+ many of the risks associated with error-prone manual deployments.\n\n\
+\  {b CodeDeploy Components} \n\n\
+\ Use the information in this guide to help you work with the following CodeDeploy components:\n\n\
+\ \n\
+ {ul {- {b Application}: A name that uniquely identifies the application you want to deploy. \
+ CodeDeploy uses this name, which functions as a container, to ensure the correct combination of \
+ revision, deployment configuration, and deployment group are referenced during a deployment.} {- \
+ {b Deployment group}: A set of individual instances, CodeDeploy Lambda deployment configuration \
+ settings, or an Amazon ECS service and network details. A Lambda deployment group specifies how \
+ to route traffic to a new version of a Lambda function. An Amazon ECS deployment group specifies \
+ the service created in Amazon ECS to deploy, a load balancer, and a listener to reroute \
+ production traffic to an updated containerized application. An Amazon EC2/On-premises deployment \
+ group contains individually tagged instances, Amazon EC2 instances in Amazon EC2 Auto Scaling \
+ groups, or both. All deployment groups can specify optional trigger, alarm, and rollback \
+ settings.} {- {b Deployment configuration}: A set of deployment rules and deployment success and \
+ failure conditions used by CodeDeploy during a deployment.} {- {b Deployment}: The process and \
+ the components used when updating a Lambda function, a containerized application in an Amazon ECS \
+ service, or of installing content on one or more instances.} {- {b Application revisions}: For an \
+ Lambda deployment, this is an AppSpec file that specifies the Lambda function to be updated and \
+ one or more functions to validate deployment lifecycle events. For an Amazon ECS deployment, this \
+ is an AppSpec file that specifies the Amazon ECS task definition, container, and port where \
+ production traffic is rerouted. For an EC2/On-premises deployment, this is an archive file that \
+ contains source content\226\128\148source code, webpages, executable files, and deployment \
+ scripts\226\128\148along with an AppSpec file. Revisions are stored in Amazon S3 buckets or \
+ GitHub repositories. For Amazon S3, a revision is uniquely identified by its Amazon S3 object key \
+ and its ETag, version, or both. For GitHub, a revision is uniquely identified by its commit ID.}}\n\
+\ This guide also contains information to help you get details about the instances in your \
+ deployments, to make on-premises instances available for CodeDeploy deployments, to get details \
+ about a Lambda function deployment, and to get details about Amazon ECS service deployments.\n\n\
+\  {b CodeDeploy Information Resources} \n\n\
+\ \n\
+ {ul {- {{: https://docs.aws.amazon.com/codedeploy/latest/userguide }CodeDeploy User Guide}} {- \
+ {{: https://docs.aws.amazon.com/codedeploy/latest/APIReference/ }CodeDeploy API Reference Guide}} \
+ {- {{: https://docs.aws.amazon.com/cli/latest/reference/deploy/index.html }CLI Reference for \
+ CodeDeploy}} {- {{: https://forums.aws.amazon.com/forum.jspa?forumID=179 }CodeDeploy Developer \
+ Forum}}}\n\n\
+ CodeDeploy client library built on EIO."]
 
 open Types
 
@@ -861,7 +908,7 @@ module AddTagsToOnPremisesInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Adds tags to on-premises instances.\n"]
+[@@ocaml.doc "Adds tags to on-premises instances."]
 
 module BatchGetApplicationRevisions : sig
   val error_to_string :
@@ -903,7 +950,7 @@ module BatchGetApplicationRevisions : sig
 end
 [@@ocaml.doc
   "Gets information about one or more application revisions. The maximum number of application \
-   revisions that can be returned is 25.\n"]
+   revisions that can be returned is 25."]
 
 module BatchGetApplications : sig
   val error_to_string :
@@ -939,7 +986,7 @@ module BatchGetApplications : sig
 end
 [@@ocaml.doc
   "Gets information about one or more applications. The maximum number of applications that can be \
-   returned is 100.\n"]
+   returned is 100."]
 
 module BatchGetDeploymentGroups : sig
   val error_to_string :
@@ -982,7 +1029,7 @@ module BatchGetDeploymentGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about one or more deployment groups.\n"]
+[@@ocaml.doc "Gets information about one or more deployment groups."]
 
 module BatchGetDeploymentInstances : sig
   val error_to_string :
@@ -1026,12 +1073,11 @@ module BatchGetDeploymentInstances : sig
     result
 end
 [@@ocaml.doc
-  "  This method works, but is deprecated. Use [BatchGetDeploymentTargets] instead. \n\
-  \ \n\
-  \    Returns an array of one or more instances associated with a deployment. This method works \
-   with EC2/On-premises and Lambda compute platforms. The newer [BatchGetDeploymentTargets] works \
-   with all compute platforms. The maximum number of instances that can be returned is 25.\n\
-  \   "]
+  "This method works, but is deprecated. Use {!module-BatchGetDeploymentTargets} instead. \n\n\
+  \   Returns an array of one or more instances associated with a deployment. This method works \
+   with EC2/On-premises and Lambda compute platforms. The newer \
+   {!module-BatchGetDeploymentTargets} works with all compute platforms. The maximum number of \
+   instances that can be returned is 25."]
 
 module BatchGetDeployments : sig
   val error_to_string :
@@ -1064,7 +1110,7 @@ module BatchGetDeployments : sig
 end
 [@@ocaml.doc
   "Gets information about one or more deployments. The maximum number of deployments that can be \
-   returned is 25.\n"]
+   returned is 25."]
 
 module BatchGetDeploymentTargets : sig
   val error_to_string :
@@ -1114,28 +1160,17 @@ module BatchGetDeploymentTargets : sig
     result
 end
 [@@ocaml.doc
-  " Returns an array of one or more targets associated with a deployment. This method works with \
-   all compute types and should be used instead of the deprecated [BatchGetDeploymentInstances]. \
-   The maximum number of targets that can be returned is 25.\n\n\
+  "Returns an array of one or more targets associated with a deployment. This method works with \
+   all compute types and should be used instead of the deprecated \
+   {!module-BatchGetDeploymentInstances}. The maximum number of targets that can be returned is \
+   25.\n\n\
   \  The type of targets returned depends on the deployment's compute platform or deployment \
-   method: \n\
+   method: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   {b EC2/On-premises}: Information about Amazon EC2 instance targets. \n\
-  \            \n\
-  \             }\n\
-  \        {-   {b Lambda}: Information about Lambda functions targets. \n\
-  \            \n\
-  \             }\n\
-  \        {-   {b Amazon ECS}: Information about Amazon ECS service targets. \n\
-  \            \n\
-  \             }\n\
-  \        {-   {b CloudFormation}: Information about targets of blue/green deployments initiated \
-   by a CloudFormation stack update.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {b EC2/On-premises}: Information about Amazon EC2 instance targets.} {- {b Lambda}: \
+   Information about Lambda functions targets.} {- {b Amazon ECS}: Information about Amazon ECS \
+   service targets.} {- {b CloudFormation}: Information about targets of blue/green deployments \
+   initiated by a CloudFormation stack update.}}"]
 
 module BatchGetOnPremisesInstances : sig
   val error_to_string :
@@ -1168,7 +1203,7 @@ module BatchGetOnPremisesInstances : sig
 end
 [@@ocaml.doc
   "Gets information about one or more on-premises instances. The maximum number of on-premises \
-   instances that can be returned is 25.\n"]
+   instances that can be returned is 25."]
 
 module ContinueDeployment : sig
   val error_to_string :
@@ -1222,7 +1257,7 @@ end
    original environment to instances in the replacement environment without waiting for a \
    specified wait time to elapse. (Traffic rerouting, which is achieved by registering instances \
    in the replacement environment with the load balancer, can start as soon as all instances have \
-   a status of Ready.) \n"]
+   a status of Ready.)"]
 
 module CreateApplication : sig
   val error_to_string :
@@ -1262,7 +1297,7 @@ module CreateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an application.\n"]
+[@@ocaml.doc "Creates an application."]
 
 module CreateDeployment : sig
   val error_to_string :
@@ -1371,7 +1406,7 @@ module CreateDeployment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deploys an application revision through the specified deployment group.\n"]
+[@@ocaml.doc "Deploys an application revision through the specified deployment group."]
 
 module CreateDeploymentConfig : sig
   val error_to_string :
@@ -1423,7 +1458,7 @@ module CreateDeploymentConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Creates a deployment configuration. \n"]
+[@@ocaml.doc "Creates a deployment configuration."]
 
 module CreateDeploymentGroup : sig
   val error_to_string :
@@ -1550,7 +1585,7 @@ module CreateDeploymentGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a deployment group to which application revisions are deployed.\n"]
+[@@ocaml.doc "Creates a deployment group to which application revisions are deployed."]
 
 module DeleteApplication : sig
   val error_to_string :
@@ -1581,7 +1616,7 @@ module DeleteApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an application.\n"]
+[@@ocaml.doc "Deletes an application."]
 
 module DeleteDeploymentConfig : sig
   val error_to_string :
@@ -1618,9 +1653,7 @@ end
 [@@ocaml.doc
   "Deletes a deployment configuration.\n\n\
   \  A deployment configuration cannot be deleted if it is currently in use. Predefined \
-   configurations cannot be deleted.\n\
-  \  \n\
-  \   "]
+   configurations cannot be deleted."]
 
 module DeleteDeploymentGroup : sig
   val error_to_string :
@@ -1657,7 +1690,7 @@ module DeleteDeploymentGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a deployment group.\n"]
+[@@ocaml.doc "Deletes a deployment group."]
 
 module DeleteGitHubAccountToken : sig
   val error_to_string :
@@ -1694,7 +1727,7 @@ module DeleteGitHubAccountToken : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a GitHub account connection.\n"]
+[@@ocaml.doc "Deletes a GitHub account connection."]
 
 module DeleteResourcesByExternalId : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsJson.error ] -> string
@@ -1716,9 +1749,7 @@ end
    blue/green deployments through CloudFormation. \n\n\
   \  It is not necessary to call this action directly. CloudFormation calls it on your behalf when \
    it needs to delete stack resources. This action is offered publicly in case you need to delete \
-   resources to comply with General Data Protection Regulation (GDPR) requirements.\n\
-  \  \n\
-  \   "]
+   resources to comply with General Data Protection Regulation (GDPR) requirements."]
 
 module DeregisterOnPremisesInstance : sig
   val error_to_string :
@@ -1746,7 +1777,7 @@ module DeregisterOnPremisesInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deregisters an on-premises instance.\n"]
+[@@ocaml.doc "Deregisters an on-premises instance."]
 
 module GetApplication : sig
   val error_to_string :
@@ -1777,7 +1808,7 @@ module GetApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about an application.\n"]
+[@@ocaml.doc "Gets information about an application."]
 
 module GetApplicationRevision : sig
   val error_to_string :
@@ -1817,7 +1848,7 @@ module GetApplicationRevision : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about an application revision.\n"]
+[@@ocaml.doc "Gets information about an application revision."]
 
 module GetDeployment : sig
   val error_to_string :
@@ -1851,10 +1882,8 @@ end
 [@@ocaml.doc
   "Gets information about a deployment.\n\n\
   \   The [content] property of the [appSpecContent] object in the returned revision is always \
-   null. Use [GetApplicationRevision] and the [sha256] property of the returned [appSpecContent] \
-   object to get the content of the deployment\226\128\153s AppSpec file. \n\
-  \  \n\
-  \   "]
+   null. Use {!module-GetApplicationRevision} and the [sha256] property of the returned \
+   [appSpecContent] object to get the content of the deployment\226\128\153s AppSpec file."]
 
 module GetDeploymentConfig : sig
   val error_to_string :
@@ -1888,7 +1917,7 @@ module GetDeploymentConfig : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a deployment configuration.\n"]
+[@@ocaml.doc "Gets information about a deployment configuration."]
 
 module GetDeploymentGroup : sig
   val error_to_string :
@@ -1931,7 +1960,7 @@ module GetDeploymentGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about a deployment group.\n"]
+[@@ocaml.doc "Gets information about a deployment group."]
 
 module GetDeploymentInstance : sig
   val error_to_string :
@@ -1974,7 +2003,7 @@ module GetDeploymentInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets information about an instance as part of a deployment.\n"]
+[@@ocaml.doc "Gets information about an instance as part of a deployment."]
 
 module GetDeploymentTarget : sig
   val error_to_string :
@@ -2020,7 +2049,7 @@ module GetDeploymentTarget : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns information about a deployment target. \n"]
+[@@ocaml.doc "Returns information about a deployment target."]
 
 module GetOnPremisesInstance : sig
   val error_to_string :
@@ -2051,7 +2080,7 @@ module GetOnPremisesInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Gets information about an on-premises instance. \n"]
+[@@ocaml.doc "Gets information about an on-premises instance."]
 
 module ListApplicationRevisions : sig
   val error_to_string :
@@ -2103,7 +2132,7 @@ module ListApplicationRevisions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists information about revisions for an application.\n"]
+[@@ocaml.doc "Lists information about revisions for an application."]
 
 module ListApplications : sig
   val error_to_string :
@@ -2128,7 +2157,7 @@ module ListApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the applications registered with the user or Amazon Web Services account.\n"]
+[@@ocaml.doc "Lists the applications registered with the user or Amazon Web Services account."]
 
 module ListDeploymentConfigs : sig
   val error_to_string :
@@ -2153,7 +2182,7 @@ module ListDeploymentConfigs : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the deployment configurations with the user or Amazon Web Services account.\n"]
+[@@ocaml.doc "Lists the deployment configurations with the user or Amazon Web Services account."]
 
 module ListDeploymentGroups : sig
   val error_to_string :
@@ -2189,7 +2218,7 @@ module ListDeploymentGroups : sig
 end
 [@@ocaml.doc
   "Lists the deployment groups for an application registered with the Amazon Web Services user or \
-   Amazon Web Services account.\n"]
+   Amazon Web Services account."]
 
 module ListDeploymentInstances : sig
   val error_to_string :
@@ -2242,12 +2271,10 @@ module ListDeploymentInstances : sig
     result
 end
 [@@ocaml.doc
-  "  The newer [BatchGetDeploymentTargets] should be used instead because it works with all \
-   compute types. [ListDeploymentInstances] throws an exception if it is used with a compute \
-   platform other than EC2/On-premises or Lambda. \n\
-  \ \n\
-  \    Lists the instance for a deployment associated with the user or Amazon Web Services account. \n\
-  \   "]
+  "The newer {!module-BatchGetDeploymentTargets} should be used instead because it works with all \
+   compute types. {!module-ListDeploymentInstances} throws an exception if it is used with a \
+   compute platform other than EC2/On-premises or Lambda. \n\n\
+  \   Lists the instance for a deployment associated with the user or Amazon Web Services account."]
 
 module ListDeploymentTargets : sig
   val error_to_string :
@@ -2296,7 +2323,7 @@ module ListDeploymentTargets : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Returns an array of target IDs that are associated a deployment. \n"]
+[@@ocaml.doc "Returns an array of target IDs that are associated a deployment."]
 
 module ListDeployments : sig
   val error_to_string :
@@ -2353,7 +2380,7 @@ module ListDeployments : sig
 end
 [@@ocaml.doc
   "Lists the deployments in a deployment group for an application registered with the user or \
-   Amazon Web Services account.\n"]
+   Amazon Web Services account."]
 
 module ListGitHubAccountTokenNames : sig
   val error_to_string :
@@ -2384,7 +2411,7 @@ module ListGitHubAccountTokenNames : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the names of stored connections to GitHub accounts.\n"]
+[@@ocaml.doc "Lists the names of stored connections to GitHub accounts."]
 
 module ListOnPremisesInstances : sig
   val error_to_string :
@@ -2419,8 +2446,7 @@ end
   "Gets a list of names for one or more on-premises instances.\n\n\
   \ Unless otherwise specified, both registered and deregistered on-premises instance names are \
    listed. To list only registered or deregistered on-premises instance names, use the \
-   registration status parameter.\n\
-  \ "]
+   registration status parameter."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2452,8 +2478,8 @@ module ListTagsForResource : sig
     result
 end
 [@@ocaml.doc
-  " Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). \
-   Tags are used to organize and categorize your CodeDeploy resources. \n"]
+  "Returns a list of tags for the resource identified by a specified Amazon Resource Name (ARN). \
+   Tags are used to organize and categorize your CodeDeploy resources."]
 
 module PutLifecycleEventHookExecutionStatus : sig
   val error_to_string :
@@ -2506,16 +2532,16 @@ module PutLifecycleEventHookExecutionStatus : sig
     result
 end
 [@@ocaml.doc
-  " Sets the result of a Lambda validation function. The function validates lifecycle hooks during \
+  "Sets the result of a Lambda validation function. The function validates lifecycle hooks during \
    a deployment that uses the Lambda or Amazon ECS compute platform. For Lambda deployments, the \
    available lifecycle hooks are [BeforeAllowTraffic] and [AfterAllowTraffic]. For Amazon ECS \
    deployments, the available lifecycle hooks are [BeforeInstall], [AfterInstall], \
    [AfterAllowTestTraffic], [BeforeAllowTraffic], and [AfterAllowTraffic]. Lambda validation \
-   functions return [Succeeded] or [Failed]. For more information, see \
-   {{:https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-lambda}AppSpec \
-   'hooks' Section for an Lambda Deployment } and \
-   {{:https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-ecs}AppSpec \
-   'hooks' Section for an Amazon ECS Deployment}.\n"]
+   functions return [Succeeded] or [Failed]. For more information, see {{: \
+   https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-lambda \
+   }AppSpec 'hooks' Section for an Lambda Deployment } and {{: \
+   https://docs.aws.amazon.com/codedeploy/latest/userguide/reference-appspec-file-structure-hooks.html#appspec-hooks-ecs \
+   }AppSpec 'hooks' Section for an Amazon ECS Deployment}."]
 
 module RegisterApplicationRevision : sig
   val error_to_string :
@@ -2555,7 +2581,7 @@ module RegisterApplicationRevision : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Registers with CodeDeploy a revision for the specified application.\n"]
+[@@ocaml.doc "Registers with CodeDeploy a revision for the specified application."]
 
 module RegisterOnPremisesInstance : sig
   val error_to_string :
@@ -2610,9 +2636,7 @@ end
 [@@ocaml.doc
   "Registers an on-premises instance.\n\n\
   \  Only one IAM ARN (an IAM session ARN or IAM user ARN) is supported in the request. You cannot \
-   use both.\n\
-  \  \n\
-  \   "]
+   use both."]
 
 module RemoveTagsFromOnPremisesInstances : sig
   val error_to_string :
@@ -2655,7 +2679,7 @@ module RemoveTagsFromOnPremisesInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes one or more tags from one or more on-premises instances.\n"]
+[@@ocaml.doc "Removes one or more tags from one or more on-premises instances."]
 
 module SkipWaitTimeForInstanceTermination : sig
   val error_to_string :
@@ -2700,7 +2724,7 @@ module SkipWaitTimeForInstanceTermination : sig
 end
 [@@ocaml.doc
   "In a blue/green deployment, overrides any specified wait time and starts terminating instances \
-   immediately after the traffic routing is complete.\n"]
+   immediately after the traffic routing is complete."]
 
 module StopDeployment : sig
   val error_to_string :
@@ -2743,7 +2767,7 @@ module StopDeployment : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Attempts to stop an ongoing deployment.\n"]
+[@@ocaml.doc "Attempts to stop an ongoing deployment."]
 
 module TagResource : sig
   val error_to_string :
@@ -2790,8 +2814,8 @@ module TagResource : sig
     result
 end
 [@@ocaml.doc
-  " Associates the list of tags in the input [Tags] parameter with the resource identified by the \
-   [ResourceArn] input parameter. \n"]
+  "Associates the list of tags in the input {!Types.type-tag_resource_input.tags} parameter with \
+   the resource identified by the {!Types.type-tag_resource_input.resource_arn} input parameter."]
 
 module UntagResource : sig
   val error_to_string :
@@ -2838,8 +2862,9 @@ module UntagResource : sig
     result
 end
 [@@ocaml.doc
-  " Disassociates a resource from a list of tags. The resource is identified by the [ResourceArn] \
-   input parameter. The tags are identified by the list of keys in the [TagKeys] input parameter. \n"]
+  "Disassociates a resource from a list of tags. The resource is identified by the \
+   {!Types.type-untag_resource_input.resource_arn} input parameter. The tags are identified by the \
+   list of keys in the {!Types.type-untag_resource_input.tag_keys} input parameter."]
 
 module UpdateApplication : sig
   val error_to_string :
@@ -2873,9 +2898,9 @@ module UpdateApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes the name of an application.\n"]
+[@@ocaml.doc "Changes the name of an application."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateDeploymentGroup : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -2995,7 +3020,7 @@ module UpdateDeploymentGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes information about a deployment group.\n"]
+[@@ocaml.doc "Changes information about a deployment group."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

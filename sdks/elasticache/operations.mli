@@ -72,18 +72,16 @@ end
   "A tag is a key-value pair where the key and value are case-sensitive. You can use tags to \
    categorize and track all your ElastiCache resources, with the exception of global replication \
    group. When you add or remove tags on replication groups, those actions will be replicated to \
-   all nodes in the replication group. For more information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html}Resource-level \
-   permissions}.\n\n\
+   all nodes in the replication group. For more information, see {{: \
+   http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html \
+   }Resource-level permissions}.\n\n\
   \  For example, you can use cost-allocation tags to your ElastiCache resources, Amazon generates \
    a cost allocation report as a comma-separated value (CSV) file with your usage and costs \
    aggregated by your tags. You can apply tags that represent business categories (such as cost \
-   centers, application names, or owners) to organize your costs across multiple services.\n\
-  \ \n\
-  \  For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Tagging.html}Using Cost Allocation \
-   Tags in Amazon ElastiCache} in the {i ElastiCache User Guide}.\n\
-  \  "]
+   centers, application names, or owners) to organize your costs across multiple services.\n\n\
+  \ For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Tagging.html }Using Cost Allocation \
+   Tags in Amazon ElastiCache} in the {i ElastiCache User Guide}."]
 
 module AuthorizeCacheSecurityGroupIngress : sig
   val error_to_string :
@@ -124,9 +122,7 @@ end
   "Allows network ingress to a cache security group. Applications using ElastiCache must be \
    running on Amazon EC2, and Amazon EC2 security groups are used as the authorization mechanism.\n\n\
   \  You cannot authorize ingress from an Amazon EC2 security group in one region to an \
-   ElastiCache cluster in another region.\n\
-  \  \n\
-  \   "]
+   ElastiCache cluster in another region."]
 
 module BatchApplyUpdateAction : sig
   val error_to_string :
@@ -155,9 +151,9 @@ module BatchApplyUpdateAction : sig
     result
 end
 [@@ocaml.doc
-  "Apply the service update. For more information on service updates and applying them, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/applying-updates.html}Applying \
-   Service Updates}.\n"]
+  "Apply the service update. For more information on service updates and applying them, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/applying-updates.html }Applying Service \
+   Updates}."]
 
 module BatchStopUpdateAction : sig
   val error_to_string :
@@ -186,9 +182,9 @@ module BatchStopUpdateAction : sig
     result
 end
 [@@ocaml.doc
-  "Stop the service update. For more information on service updates and stopping them, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/stopping-self-service-updates.html}Stopping \
-   Service Updates}.\n"]
+  "Stop the service update. For more information on service updates and stopping them, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/stopping-self-service-updates.html \
+   }Stopping Service Updates}."]
 
 module CompleteMigration : sig
   val error_to_string :
@@ -219,7 +215,7 @@ module CompleteMigration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Complete the migration of data.\n"]
+[@@ocaml.doc "Complete the migration of data."]
 
 module CopyServerlessCacheSnapshot : sig
   val error_to_string :
@@ -267,7 +263,7 @@ module CopyServerlessCacheSnapshot : sig
 end
 [@@ocaml.doc
   "Creates a copy of an existing serverless cache\226\128\153s snapshot. Available for Valkey, \
-   Redis OSS and Serverless Memcached only.\n"]
+   Redis OSS and Serverless Memcached only."]
 
 module CopySnapshot : sig
   val error_to_string :
@@ -312,89 +308,50 @@ module CopySnapshot : sig
 end
 [@@ocaml.doc
   "Makes a copy of an existing snapshot.\n\n\
-  \  This operation is valid for Valkey or Redis OSS only.\n\
-  \  \n\
-  \     Users or groups that have permissions to use the [CopySnapshot] operation can create their \
-   own Amazon S3 buckets and copy snapshots to it. To control access to your snapshots, use an IAM \
-   policy to control who has the ability to use the [CopySnapshot] operation. For more information \
-   about using IAM to control the use of ElastiCache operations, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html}Exporting \
-   Snapshots} and \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html}Authentication & Access \
-   Control}.\n\
-  \     \n\
-  \       You could receive the following error messages.\n\
-  \       \n\
-  \         {b Error Messages} \n\
-  \        \n\
-  \         {ul\n\
-  \               {-   {b Error Message:} The S3 bucket %s is outside of the region.\n\
-  \                   \n\
-  \                     {b Solution:} Create an Amazon S3 bucket in the same region as your \
-   snapshot. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket}Step \
-   1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message:} The S3 bucket %s does not exist.\n\
-  \                   \n\
-  \                     {b Solution:} Create an Amazon S3 bucket in the same region as your \
-   snapshot. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket}Step \
-   1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message:} The S3 bucket %s is not owned by the authenticated user.\n\
-  \                   \n\
-  \                     {b Solution:} Create an Amazon S3 bucket in the same region as your \
-   snapshot. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket}Step \
-   1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message:} The authenticated user does not have sufficient \
-   permissions to perform the desired activity.\n\
-  \                   \n\
-  \                     {b Solution:} Contact your system administrator to get the needed \
-   permissions.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message:} The S3 bucket %s already contains an object with key %s.\n\
-  \                   \n\
-  \                     {b Solution:} Give the [TargetSnapshotName] a new and unique value. If \
-   exporting a snapshot, you could alternatively create a new Amazon S3 bucket and use this same \
-   value for [TargetSnapshotName].\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message: } ElastiCache has not been granted READ permissions %s on \
-   the S3 Bucket.\n\
-  \                   \n\
-  \                     {b Solution:} Add List and Read permissions on the bucket. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access}Step \
-   2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message: } ElastiCache has not been granted WRITE permissions %s \
-   on the S3 Bucket.\n\
-  \                   \n\
-  \                     {b Solution:} Add Upload/Delete permissions on the bucket. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access}Step \
-   2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               {-   {b Error Message: } ElastiCache has not been granted READ_ACP permissions \
-   %s on the S3 Bucket.\n\
-  \                   \n\
-  \                     {b Solution:} Add View Permissions on the bucket. For more information, \
-   see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access}Step \
-   2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.\n\
-  \                    \n\
-  \                     }\n\
-  \               }\n\
-  \  "]
+  \  This operation is valid for Valkey or Redis OSS only.\n\n\
+  \   Users or groups that have permissions to use the {!module-CopySnapshot} operation can create \
+   their own Amazon S3 buckets and copy snapshots to it. To control access to your snapshots, use \
+   an IAM policy to control who has the ability to use the {!module-CopySnapshot} operation. For \
+   more information about using IAM to control the use of ElastiCache operations, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html }Exporting \
+   Snapshots} and {{: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.html \
+   }Authentication & Access Control}.\n\n\
+  \  You could receive the following error messages.\n\n\
+  \  {b Error Messages} \n\n\
+  \ \n\
+   {ul {- {b Error Message:} The S3 bucket %s is outside of the region.\n\n\
+  \  {b Solution:} Create an Amazon S3 bucket in the same region as your snapshot. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket \
+   }Step 1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.} {- {b Error Message:} The \
+   S3 bucket %s does not exist.\n\n\
+  \  {b Solution:} Create an Amazon S3 bucket in the same region as your snapshot. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket \
+   }Step 1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.} {- {b Error Message:} The \
+   S3 bucket %s is not owned by the authenticated user.\n\n\
+  \  {b Solution:} Create an Amazon S3 bucket in the same region as your snapshot. For more \
+   information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-create-s3-bucket \
+   }Step 1: Create an Amazon S3 Bucket} in the ElastiCache User Guide.} {- {b Error Message:} The \
+   authenticated user does not have sufficient permissions to perform the desired activity.\n\n\
+  \  {b Solution:} Contact your system administrator to get the needed permissions.} {- {b Error \
+   Message:} The S3 bucket %s already contains an object with key %s.\n\n\
+  \  {b Solution:} Give the {!Types.type-copy_snapshot_message.target_snapshot_name} a new and \
+   unique value. If exporting a snapshot, you could alternatively create a new Amazon S3 bucket \
+   and use this same value for {!Types.type-copy_snapshot_message.target_snapshot_name}.} {- {b \
+   Error Message: } ElastiCache has not been granted READ permissions %s on the S3 Bucket.\n\n\
+  \  {b Solution:} Add List and Read permissions on the bucket. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access \
+   }Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.} {- \
+   {b Error Message: } ElastiCache has not been granted WRITE permissions %s on the S3 Bucket.\n\n\
+  \  {b Solution:} Add Upload/Delete permissions on the bucket. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access \
+   }Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.} {- \
+   {b Error Message: } ElastiCache has not been granted READ_ACP permissions %s on the S3 Bucket.\n\n\
+  \  {b Solution:} Add View Permissions on the bucket. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access \
+   }Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the ElastiCache User Guide.}}"]
 
 module CreateCacheCluster : sig
   val error_to_string :
@@ -461,8 +418,7 @@ end
 [@@ocaml.doc
   "Creates a cluster. All nodes in the cluster run the same protocol-compliant cache engine \
    software, either Memcached, Valkey or Redis OSS.\n\n\
-  \ This operation is not supported for Valkey or Redis OSS (cluster mode enabled) clusters.\n\
-  \ "]
+  \ This operation is not supported for Valkey or Redis OSS (cluster mode enabled) clusters."]
 
 module CreateCacheParameterGroup : sig
   val error_to_string :
@@ -508,21 +464,13 @@ end
    or replication group using the CacheParameterGroup.\n\n\
   \ A newly created CacheParameterGroup is an exact duplicate of the default parameter group for \
    the CacheParameterGroupFamily. To customize the newly created CacheParameterGroup you can \
-   change the values of specific parameters. For more information, see:\n\
+   change the values of specific parameters. For more information, see:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheParameterGroup.html}ModifyCacheParameterGroup} \
-   in the ElastiCache API Reference.\n\
-  \            \n\
-  \             }\n\
-  \        {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.html}Parameters and \
-   Parameter Groups} in the ElastiCache User Guide.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyCacheParameterGroup.html \
+   }ModifyCacheParameterGroup} in the ElastiCache API Reference.} {- {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ParameterGroups.html }Parameters and \
+   Parameter Groups} in the ElastiCache User Guide.}}"]
 
 module CreateCacheSecurityGroup : sig
   val error_to_string :
@@ -564,9 +512,9 @@ end
    clusters.\n\n\
   \ Cache security groups are only used when you are creating a cluster outside of an Amazon \
    Virtual Private Cloud (Amazon VPC). If you are creating a cluster inside of a VPC, use a cache \
-   subnet group instead. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheSubnetGroup.html}CreateCacheSubnetGroup}.\n\
-  \ "]
+   subnet group instead. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_CreateCacheSubnetGroup.html \
+   }CreateCacheSubnetGroup}."]
 
 module CreateCacheSubnetGroup : sig
   val error_to_string :
@@ -609,8 +557,7 @@ end
 [@@ocaml.doc
   "Creates a new cache subnet group.\n\n\
   \ Use this parameter only when you are creating a cluster in an Amazon Virtual Private Cloud \
-   (Amazon VPC).\n\
-  \ "]
+   (Amazon VPC)."]
 
 module CreateGlobalReplicationGroup : sig
   val error_to_string :
@@ -651,19 +598,13 @@ end
   "Global Datastore offers fully managed, fast, reliable and secure cross-region replication. \
    Using Global Datastore with Valkey or Redis OSS, you can create cross-region read replica \
    clusters for ElastiCache to enable low-latency reads and disaster recovery across regions. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html}Replication \
-   Across Regions Using Global Datastore}. \n\n\
-  \ {ul\n\
-  \       {-  The {b GlobalReplicationGroupIdSuffix} is the name of the Global datastore.\n\
-  \           \n\
-  \            }\n\
-  \       {-  The {b PrimaryReplicationGroupId} represents the name of the primary cluster that \
-   accepts writes and will replicate updates to the secondary cluster.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+   more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastore.html \
+   }Replication Across Regions Using Global Datastore}. \n\n\
+  \ \n\
+   {ul {- The {b GlobalReplicationGroupIdSuffix} is the name of the Global datastore.} {- The {b \
+   PrimaryReplicationGroupId} represents the name of the primary cluster that accepts writes and \
+   will replicate updates to the secondary cluster.}}"]
 
 module CreateReplicationGroup : sig
   val error_to_string :
@@ -749,41 +690,33 @@ end
   "Creates a Valkey or Redis OSS (cluster mode disabled) or a Valkey or Redis OSS (cluster mode \
    enabled) replication group.\n\n\
   \ This API can be used to create a standalone regional replication group or a secondary \
-   replication group associated with a Global datastore.\n\
-  \ \n\
-  \  A Valkey or Redis OSS (cluster mode disabled) replication group is a collection of nodes, \
+   replication group associated with a Global datastore.\n\n\
+  \ A Valkey or Redis OSS (cluster mode disabled) replication group is a collection of nodes, \
    where one of the nodes is a read/write primary and the others are read-only replicas. Writes to \
-   the primary are asynchronously propagated to the replicas.\n\
-  \  \n\
-  \   A Valkey or Redis OSS cluster-mode enabled cluster is comprised of from 1 to 90 shards \
+   the primary are asynchronously propagated to the replicas.\n\n\
+  \ A Valkey or Redis OSS cluster-mode enabled cluster is comprised of from 1 to 90 shards \
    (API/CLI: node groups). Each shard has a primary node and up to 5 read-only replica nodes. The \
    configuration can range from 90 shards and 0 replicas to 15 shards and 5 replicas, which is the \
-   maximum number or replicas allowed. \n\
-  \   \n\
-  \    The node or shard limit can be increased to a maximum of 500 per cluster if the Valkey or \
+   maximum number or replicas allowed. \n\n\
+  \ The node or shard limit can be increased to a maximum of 500 per cluster if the Valkey or \
    Redis OSS engine version is 5.0.6 or higher. For example, you can choose to configure a 500 \
    node cluster that ranges between 83 shards (one primary and 5 replicas per shard) and 500 \
    shards (single primary and no replicas). Make sure there are enough available IP addresses to \
    accommodate the increase. Common pitfalls include the subnets in the subnet group have too \
    small a CIDR range or the subnets are shared and heavily used by other clusters. For more \
-   information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.Creating.html}Creating \
-   a Subnet Group}. For versions below 5.0.6, the limit is 250 per cluster.\n\
-  \    \n\
-  \     To request a limit increase, see \
-   {{:https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html}Amazon Service Limits} \
-   and choose the limit type {b Nodes per cluster per instance type}. \n\
-  \     \n\
-  \      When a Valkey or Redis OSS (cluster mode disabled) replication group has been \
-   successfully created, you can add one or more read replicas to it, up to a total of 5 read \
-   replicas. If you need to increase or decrease the number of node groups (console: shards), you \
-   can use scaling. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling.html}Scaling self-designed \
-   clusters} in the {i ElastiCache User Guide}.\n\
-  \      \n\
-  \        This operation is valid for Valkey and Redis OSS only.\n\
-  \        \n\
-  \         "]
+   information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.Creating.html }Creating a \
+   Subnet Group}. For versions below 5.0.6, the limit is 250 per cluster.\n\n\
+  \ To request a limit increase, see {{: \
+   https://docs.aws.amazon.com/general/latest/gr/aws_service_limits.html }Amazon Service Limits} \
+   and choose the limit type {b Nodes per cluster per instance type}. \n\n\
+  \ When a Valkey or Redis OSS (cluster mode disabled) replication group has been successfully \
+   created, you can add one or more read replicas to it, up to a total of 5 read replicas. If you \
+   need to increase or decrease the number of node groups (console: shards), you can use scaling. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Scaling.html }Scaling self-designed \
+   clusters} in the {i ElastiCache User Guide}.\n\n\
+  \  This operation is valid for Valkey and Redis OSS only."]
 
 module CreateServerlessCache : sig
   val error_to_string :
@@ -841,7 +774,7 @@ module CreateServerlessCache : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a serverless cache.\n"]
+[@@ocaml.doc "Creates a serverless cache."]
 
 module CreateServerlessCacheSnapshot : sig
   val error_to_string :
@@ -889,7 +822,7 @@ module CreateServerlessCacheSnapshot : sig
 end
 [@@ocaml.doc
   "This API creates a copy of an entire ServerlessCache at a specific moment in time. Available \
-   for Valkey, Redis OSS and Serverless Memcached only.\n"]
+   for Valkey, Redis OSS and Serverless Memcached only."]
 
 module CreateSnapshot : sig
   val error_to_string :
@@ -943,9 +876,7 @@ module CreateSnapshot : sig
 end
 [@@ocaml.doc
   "Creates a copy of an entire cluster or replication group at a specific moment in time.\n\n\
-  \  This operation is valid for Valkey or Redis OSS only.\n\
-  \  \n\
-  \   "]
+  \  This operation is valid for Valkey or Redis OSS only."]
 
 module CreateUser : sig
   val error_to_string :
@@ -990,9 +921,8 @@ module CreateUser : sig
 end
 [@@ocaml.doc
   "For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user. For more \
-   information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html}Using Role Based \
-   Access Control (RBAC)}.\n"]
+   information, see {{: http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html \
+   }Using Role Based Access Control (RBAC)}."]
 
 module CreateUserGroup : sig
   val error_to_string :
@@ -1040,9 +970,8 @@ module CreateUserGroup : sig
 end
 [@@ocaml.doc
   "For Valkey engine version 7.2 onwards and Redis OSS 6.0 to 7.1: Creates a user group. For more \
-   information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html}Using Role Based \
-   Access Control (RBAC)} \n"]
+   information, see {{: http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html \
+   }Using Role Based Access Control (RBAC)}"]
 
 module DecreaseNodeGroupsInGlobalReplicationGroup : sig
   val error_to_string :
@@ -1076,7 +1005,7 @@ module DecreaseNodeGroupsInGlobalReplicationGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Decreases the number of node groups in a Global datastore\n"]
+[@@ocaml.doc "Decreases the number of node groups in a Global datastore"]
 
 module DecreaseReplicaCount : sig
   val error_to_string :
@@ -1141,7 +1070,7 @@ end
   "Dynamically decreases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) \
    replication group or the number of replica nodes in one or more node groups (shards) of a \
    Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with \
-   no cluster down time.\n"]
+   no cluster down time."]
 
 module DeleteCacheCluster : sig
   val error_to_string :
@@ -1185,36 +1114,17 @@ module DeleteCacheCluster : sig
     result
 end
 [@@ocaml.doc
-  "Deletes a previously provisioned cluster. [DeleteCacheCluster] deletes all associated cache \
-   nodes, node endpoints and the cluster itself. When you receive a successful response from this \
-   operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel or \
-   revert this operation.\n\n\
-  \ This operation is not valid for:\n\
+  "Deletes a previously provisioned cluster. {!module-DeleteCacheCluster} deletes all associated \
+   cache nodes, node endpoints and the cluster itself. When you receive a successful response from \
+   this operation, Amazon ElastiCache immediately begins deleting the cluster; you cannot cancel \
+   or revert this operation.\n\n\
+  \ This operation is not valid for:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Valkey or Redis OSS (cluster mode enabled) clusters\n\
-  \            \n\
-  \             }\n\
-  \        {-  Valkey or Redis OSS (cluster mode disabled) clusters\n\
-  \            \n\
-  \             }\n\
-  \        {-  A cluster that is the last read replica of a replication group\n\
-  \            \n\
-  \             }\n\
-  \        {-  A cluster that is the primary node of a replication group\n\
-  \            \n\
-  \             }\n\
-  \        {-  A node group (shard) that has Multi-AZ mode enabled\n\
-  \            \n\
-  \             }\n\
-  \        {-  A cluster from a Valkey or Redis OSS (cluster mode enabled) replication group\n\
-  \            \n\
-  \             }\n\
-  \        {-  A cluster that is not in the [available] state\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- Valkey or Redis OSS (cluster mode enabled) clusters} {- Valkey or Redis OSS (cluster \
+   mode disabled) clusters} {- A cluster that is the last read replica of a replication group} {- \
+   A cluster that is the primary node of a replication group} {- A node group (shard) that has \
+   Multi-AZ mode enabled} {- A cluster from a Valkey or Redis OSS (cluster mode enabled) \
+   replication group} {- A cluster that is not in the [available] state}}"]
 
 module DeleteCacheParameterGroup : sig
   val error_to_string :
@@ -1251,7 +1161,7 @@ end
 [@@ocaml.doc
   "Deletes the specified cache parameter group. You cannot delete a cache parameter group if it is \
    associated with any cache clusters. You cannot delete the default cache parameter groups in \
-   your account.\n"]
+   your account."]
 
 module DeleteCacheSecurityGroup : sig
   val error_to_string :
@@ -1287,9 +1197,7 @@ module DeleteCacheSecurityGroup : sig
 end
 [@@ocaml.doc
   "Deletes a cache security group.\n\n\
-  \  You cannot delete a cache security group if it is associated with any clusters.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete a cache security group if it is associated with any clusters."]
 
 module DeleteCacheSubnetGroup : sig
   val error_to_string :
@@ -1319,9 +1227,7 @@ module DeleteCacheSubnetGroup : sig
 end
 [@@ocaml.doc
   "Deletes a cache subnet group.\n\n\
-  \  You cannot delete a default cache subnet group or one that is associated with any clusters.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete a default cache subnet group or one that is associated with any clusters."]
 
 module DeleteGlobalReplicationGroup : sig
   val error_to_string :
@@ -1354,25 +1260,17 @@ module DeleteGlobalReplicationGroup : sig
 end
 [@@ocaml.doc
   "Deleting a Global datastore is a two-step process: \n\n\
-  \ {ul\n\
-  \       {-  First, you must [DisassociateGlobalReplicationGroup] to remove the secondary \
-   clusters in the Global datastore.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Once the Global datastore contains only the primary cluster, you can use the \
-   [DeleteGlobalReplicationGroup] API to delete the Global datastore while retainining the primary \
-   cluster using [RetainPrimaryReplicationGroup=true].\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   Since the Global Datastore has only a primary cluster, you can delete the Global Datastore \
+  \ \n\
+   {ul {- First, you must {!module-DisassociateGlobalReplicationGroup} to remove the secondary \
+   clusters in the Global datastore.} {- Once the Global datastore contains only the primary \
+   cluster, you can use the {!module-DeleteGlobalReplicationGroup} API to delete the Global \
+   datastore while retainining the primary cluster using [RetainPrimaryReplicationGroup=true].}}\n\
+  \ Since the Global Datastore has only a primary cluster, you can delete the Global Datastore \
    while retaining the primary by setting [RetainPrimaryReplicationGroup=true]. The primary \
    cluster is never deleted when deleting a Global Datastore. It can only be deleted when it no \
-   longer is associated with any Global Datastore.\n\
-  \   \n\
-  \    When you receive a successful response from this operation, Amazon ElastiCache immediately \
-   begins deleting the selected resources; you cannot cancel or revert this operation.\n\
-  \    "]
+   longer is associated with any Global Datastore.\n\n\
+  \ When you receive a successful response from this operation, Amazon ElastiCache immediately \
+   begins deleting the selected resources; you cannot cancel or revert this operation."]
 
 module DeleteReplicationGroup : sig
   val error_to_string :
@@ -1421,18 +1319,11 @@ end
    replication group has only one primary, you can optionally delete only the read replicas, while \
    retaining the primary by setting [RetainPrimaryCluster=true].\n\n\
   \ When you receive a successful response from this operation, Amazon ElastiCache immediately \
-   begins deleting the selected resources; you cannot cancel or revert this operation.\n\
-  \ \n\
-  \   {ul\n\
-  \         {-   [CreateSnapshot] permission is required to create a final snapshot. Without this \
-   permission, the API call will fail with an [Access Denied] exception.\n\
-  \             \n\
-  \              }\n\
-  \         {-  This operation is valid for Redis OSS only.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   "]
+   begins deleting the selected resources; you cannot cancel or revert this operation.\n\n\
+  \  \n\
+   {ul {- {!module-CreateSnapshot} permission is required to create a final snapshot. Without this \
+   permission, the API call will fail with an [Access Denied] exception.} {- This operation is \
+   valid for Redis OSS only.}}"]
 
 module DeleteServerlessCache : sig
   val error_to_string :
@@ -1477,10 +1368,8 @@ module DeleteServerlessCache : sig
 end
 [@@ocaml.doc
   "Deletes a specified existing serverless cache.\n\n\
-  \   [CreateServerlessCacheSnapshot] permission is required to create a final snapshot. Without \
-   this permission, the API call will fail with an [Access Denied] exception.\n\
-  \  \n\
-  \   "]
+  \   {!module-CreateServerlessCacheSnapshot} permission is required to create a final snapshot. \
+   Without this permission, the API call will fail with an [Access Denied] exception."]
 
 module DeleteServerlessCacheSnapshot : sig
   val error_to_string :
@@ -1516,7 +1405,7 @@ module DeleteServerlessCacheSnapshot : sig
 end
 [@@ocaml.doc
   "Deletes an existing serverless cache snapshot. Available for Valkey, Redis OSS and Serverless \
-   Memcached only.\n"]
+   Memcached only."]
 
 module DeleteSnapshot : sig
   val error_to_string :
@@ -1554,9 +1443,7 @@ end
   "Deletes an existing snapshot. When you receive a successful response from this operation, \
    ElastiCache immediately begins deleting the snapshot; you cannot cancel or revert this \
    operation.\n\n\
-  \  This operation is valid for Valkey or Redis OSS only.\n\
-  \  \n\
-  \   "]
+  \  This operation is valid for Valkey or Redis OSS only."]
 
 module DeleteUser : sig
   val error_to_string :
@@ -1596,9 +1483,8 @@ end
 [@@ocaml.doc
   "For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user. The user will \
    be removed from all user groups and in turn removed from all replication groups. For more \
-   information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html}Using Role Based \
-   Access Control (RBAC)}. \n"]
+   information, see {{: http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html \
+   }Using Role Based Access Control (RBAC)}."]
 
 module DeleteUserGroup : sig
   val error_to_string :
@@ -1635,9 +1521,8 @@ end
 [@@ocaml.doc
   "For Valkey engine version 7.2 onwards and Redis OSS 6.0 onwards: Deletes a user group. The user \
    group must first be disassociated from the replication group before it can be deleted. For more \
-   information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html}Using Role Based \
-   Access Control (RBAC)}. \n"]
+   information, see {{: http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.RBAC.html \
+   }Using Role Based Access Control (RBAC)}."]
 
 module DescribeCacheClusters : sig
   val error_to_string :
@@ -1673,20 +1558,15 @@ end
    about a specific cache cluster if a cluster identifier is supplied.\n\n\
   \ By default, abbreviated information about the clusters is returned. You can use the optional \
    {i ShowCacheNodeInfo} flag to retrieve detailed information about the cache nodes associated \
-   with the clusters. These details include the DNS address and port for the cache node endpoint.\n\
-  \ \n\
-  \  If the cluster is in the {i creating} state, only cluster-level information is displayed \
-   until all of the nodes are successfully provisioned.\n\
-  \  \n\
-  \   If the cluster is in the {i deleting} state, only cluster-level information is displayed.\n\
-  \   \n\
-  \    If cache nodes are currently being added to the cluster, node endpoint information and \
+   with the clusters. These details include the DNS address and port for the cache node endpoint.\n\n\
+  \ If the cluster is in the {i creating} state, only cluster-level information is displayed until \
+   all of the nodes are successfully provisioned.\n\n\
+  \ If the cluster is in the {i deleting} state, only cluster-level information is displayed.\n\n\
+  \ If cache nodes are currently being added to the cluster, node endpoint information and \
    creation time for the additional nodes are not displayed until they are completely provisioned. \
-   When the cluster state is {i available}, the cluster is ready for use.\n\
-  \    \n\
-  \     If cache nodes are currently being removed from the cluster, no endpoint information for \
-   the removed nodes is displayed.\n\
-  \     "]
+   When the cluster state is {i available}, the cluster is ready for use.\n\n\
+  \ If cache nodes are currently being removed from the cluster, no endpoint information for the \
+   removed nodes is displayed."]
 
 module DescribeCacheEngineVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -1703,7 +1583,7 @@ module DescribeCacheEngineVersions : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of the available cache engines and their versions.\n"]
+[@@ocaml.doc "Returns a list of the available cache engines and their versions."]
 
 module DescribeCacheParameterGroups : sig
   val error_to_string :
@@ -1736,7 +1616,7 @@ module DescribeCacheParameterGroups : sig
 end
 [@@ocaml.doc
   "Returns a list of cache parameter group descriptions. If a cache parameter group name is \
-   specified, the list contains only the descriptions for that group.\n"]
+   specified, the list contains only the descriptions for that group."]
 
 module DescribeCacheParameters : sig
   val error_to_string :
@@ -1767,7 +1647,7 @@ module DescribeCacheParameters : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the detailed parameter list for a particular cache parameter group.\n"]
+[@@ocaml.doc "Returns the detailed parameter list for a particular cache parameter group."]
 
 module DescribeCacheSecurityGroups : sig
   val error_to_string :
@@ -1801,7 +1681,7 @@ end
 [@@ocaml.doc
   "Returns a list of cache security group descriptions. If a cache security group name is \
    specified, the list contains only the description of that group. This applicable only when you \
-   have ElastiCache in Classic setup \n"]
+   have ElastiCache in Classic setup"]
 
 module DescribeCacheSubnetGroups : sig
   val error_to_string :
@@ -1829,7 +1709,7 @@ end
 [@@ocaml.doc
   "Returns a list of cache subnet group descriptions. If a subnet group name is specified, the \
    list contains only the description of that group. This is applicable only when you have \
-   ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default. \n"]
+   ElastiCache in VPC setup. All ElastiCache clusters now launch in VPC by default."]
 
 module DescribeEngineDefaultParameters : sig
   val error_to_string :
@@ -1858,7 +1738,7 @@ module DescribeEngineDefaultParameters : sig
     result
 end
 [@@ocaml.doc
-  "Returns the default engine and system parameter information for the specified cache engine.\n"]
+  "Returns the default engine and system parameter information for the specified cache engine."]
 
 module DescribeEvents : sig
   val error_to_string :
@@ -1891,8 +1771,7 @@ end
    obtain events specific to a particular cluster, cache security group, or cache parameter group \
    by providing the name as a parameter.\n\n\
   \ By default, only the events occurring within the last hour are returned; however, you can \
-   retrieve up to 14 days' worth of events if necessary.\n\
-  \ "]
+   retrieve up to 14 days' worth of events if necessary."]
 
 module DescribeGlobalReplicationGroups : sig
   val error_to_string :
@@ -1925,7 +1804,7 @@ module DescribeGlobalReplicationGroups : sig
 end
 [@@ocaml.doc
   "Returns information about a particular global replication group. If no identifier is specified, \
-   returns information about all Global datastores. \n"]
+   returns information about all Global datastores."]
 
 module DescribeReplicationGroups : sig
   val error_to_string :
@@ -1958,10 +1837,8 @@ module DescribeReplicationGroups : sig
 end
 [@@ocaml.doc
   "Returns information about a particular replication group. If no identifier is specified, \
-   [DescribeReplicationGroups] returns information about all replication groups.\n\n\
-  \  This operation is valid for Valkey or Redis OSS only.\n\
-  \  \n\
-  \   "]
+   {!module-DescribeReplicationGroups} returns information about all replication groups.\n\n\
+  \  This operation is valid for Valkey or Redis OSS only."]
 
 module DescribeReservedCacheNodes : sig
   val error_to_string :
@@ -1994,7 +1871,7 @@ module DescribeReservedCacheNodes : sig
 end
 [@@ocaml.doc
   "Returns information about reserved cache nodes for this account, or about a specified reserved \
-   cache node.\n"]
+   cache node."]
 
 module DescribeReservedCacheNodesOfferings : sig
   val error_to_string :
@@ -2027,7 +1904,7 @@ module DescribeReservedCacheNodesOfferings : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists available reserved cache node offerings.\n"]
+[@@ocaml.doc "Lists available reserved cache node offerings."]
 
 module DescribeServerlessCacheSnapshots : sig
   val error_to_string :
@@ -2065,7 +1942,7 @@ end
   "Returns information about serverless cache snapshots. By default, this API lists all of the \
    customer\226\128\153s serverless cache snapshots. It can also describe a single serverless \
    cache snapshot, or the snapshots associated with a particular serverless cache. Available for \
-   Valkey, Redis OSS and Serverless Memcached only.\n"]
+   Valkey, Redis OSS and Serverless Memcached only."]
 
 module DescribeServerlessCaches : sig
   val error_to_string :
@@ -2099,7 +1976,7 @@ end
 [@@ocaml.doc
   "Returns information about a specific serverless cache. If no identifier is specified, then the \
    API returns information on all the serverless caches belonging to this Amazon Web Services \
-   account.\n"]
+   account."]
 
 module DescribeServiceUpdates : sig
   val error_to_string :
@@ -2130,7 +2007,7 @@ module DescribeServiceUpdates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns details of the service updates\n"]
+[@@ocaml.doc "Returns details of the service updates"]
 
 module DescribeSnapshots : sig
   val error_to_string :
@@ -2166,11 +2043,9 @@ module DescribeSnapshots : sig
 end
 [@@ocaml.doc
   "Returns information about cluster or replication group snapshots. By default, \
-   [DescribeSnapshots] lists all of your snapshots; it can optionally describe a single snapshot, \
-   or just the snapshots associated with a particular cache cluster.\n\n\
-  \  This operation is valid for Valkey or Redis OSS only.\n\
-  \  \n\
-  \   "]
+   {!module-DescribeSnapshots} lists all of your snapshots; it can optionally describe a single \
+   snapshot, or just the snapshots associated with a particular cache cluster.\n\n\
+  \  This operation is valid for Valkey or Redis OSS only."]
 
 module DescribeUpdateActions : sig
   val error_to_string :
@@ -2198,7 +2073,7 @@ module DescribeUpdateActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns details of the update actions \n"]
+[@@ocaml.doc "Returns details of the update actions"]
 
 module DescribeUserGroups : sig
   val error_to_string :
@@ -2229,7 +2104,7 @@ module DescribeUserGroups : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of user groups.\n"]
+[@@ocaml.doc "Returns a list of user groups."]
 
 module DescribeUsers : sig
   val error_to_string :
@@ -2260,7 +2135,7 @@ module DescribeUsers : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of users.\n"]
+[@@ocaml.doc "Returns a list of users."]
 
 module DisassociateGlobalReplicationGroup : sig
   val error_to_string :
@@ -2297,7 +2172,7 @@ end
 [@@ocaml.doc
   "Remove a secondary cluster from the Global datastore using the Global datastore name. The \
    secondary cluster will no longer receive updates from the primary cluster, but will remain as a \
-   standalone cluster in that Amazon region.\n"]
+   standalone cluster in that Amazon region."]
 
 module ExportServerlessCacheSnapshot : sig
   val error_to_string :
@@ -2333,7 +2208,7 @@ module ExportServerlessCacheSnapshot : sig
 end
 [@@ocaml.doc
   "Provides the functionality to export the serverless cache snapshot data to Amazon S3. Available \
-   for Valkey and Redis OSS only.\n"]
+   for Valkey and Redis OSS only."]
 
 module FailoverGlobalReplicationGroup : sig
   val error_to_string :
@@ -2369,7 +2244,7 @@ module FailoverGlobalReplicationGroup : sig
 end
 [@@ocaml.doc
   "Used to failover the primary region to a secondary region. The secondary region will become \
-   primary, and all other clusters will become secondary.\n"]
+   primary, and all other clusters will become secondary."]
 
 module IncreaseNodeGroupsInGlobalReplicationGroup : sig
   val error_to_string :
@@ -2400,7 +2275,7 @@ module IncreaseNodeGroupsInGlobalReplicationGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Increase the number of node groups in the Global datastore\n"]
+[@@ocaml.doc "Increase the number of node groups in the Global datastore"]
 
 module IncreaseReplicaCount : sig
   val error_to_string :
@@ -2465,7 +2340,7 @@ end
   "Dynamically increases the number of replicas in a Valkey or Redis OSS (cluster mode disabled) \
    replication group or the number of replica nodes in one or more node groups (shards) of a \
    Valkey or Redis OSS (cluster mode enabled) replication group. This operation is performed with \
-   no cluster down time.\n"]
+   no cluster down time."]
 
 module ListAllowedNodeTypeModifications : sig
   val error_to_string :
@@ -2502,10 +2377,9 @@ end
 [@@ocaml.doc
   "Lists all available node types that you can scale with your cluster's replication group's \
    current node type.\n\n\
-  \ When you use the [ModifyCacheCluster] or [ModifyReplicationGroup] operations to scale your \
-   cluster or replication group, the value of the [CacheNodeType] parameter must be one of the \
-   node types returned by this operation.\n\
-  \ "]
+  \ When you use the {!module-ModifyCacheCluster} or {!module-ModifyReplicationGroup} operations \
+   to scale your cluster or replication group, the value of the [CacheNodeType] parameter must be \
+   one of the node types returned by this operation."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -2577,12 +2451,11 @@ end
   \  A tag is a key-value pair where the key and value are case-sensitive. You can use tags to \
    categorize and track all your ElastiCache resources, with the exception of global replication \
    group. When you add or remove tags on replication groups, those actions will be replicated to \
-   all nodes in the replication group. For more information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html}Resource-level \
-   permissions}.\n\
-  \ \n\
-  \  If the cluster is not in the {i available} state, [ListTagsForResource] returns an error.\n\
-  \  "]
+   all nodes in the replication group. For more information, see {{: \
+   http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html \
+   }Resource-level permissions}.\n\n\
+  \ If the cluster is not in the {i available} state, {!module-ListTagsForResource} returns an \
+   error."]
 
 module ModifyCacheCluster : sig
   val error_to_string :
@@ -2639,7 +2512,7 @@ module ModifyCacheCluster : sig
 end
 [@@ocaml.doc
   "Modifies the settings for a cluster. You can use this operation to change one or more cluster \
-   configuration parameters by specifying the parameters and the new values.\n"]
+   configuration parameters by specifying the parameters and the new values."]
 
 module ModifyCacheParameterGroup : sig
   val error_to_string :
@@ -2678,7 +2551,7 @@ module ModifyCacheParameterGroup : sig
 end
 [@@ocaml.doc
   "Modifies the parameters of a cache parameter group. You can modify up to 20 parameters in a \
-   single request by submitting a list parameter name and value pairs.\n"]
+   single request by submitting a list parameter name and value pairs."]
 
 module ModifyCacheSubnetGroup : sig
   val error_to_string :
@@ -2715,7 +2588,7 @@ module ModifyCacheSubnetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies an existing cache subnet group.\n"]
+[@@ocaml.doc "Modifies an existing cache subnet group."]
 
 module ModifyGlobalReplicationGroup : sig
   val error_to_string :
@@ -2746,7 +2619,7 @@ module ModifyGlobalReplicationGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the settings for a Global datastore.\n"]
+[@@ocaml.doc "Modifies the settings for a Global datastore."]
 
 module ModifyReplicationGroup : sig
   val error_to_string :
@@ -2819,21 +2692,13 @@ end
 [@@ocaml.doc
   "Modifies the settings for a replication group. This is limited to Valkey and Redis OSS 7 and \
    above.\n\n\
-  \ {ul\n\
-  \       {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/scaling-redis-cluster-mode-enabled.html}Scaling \
-   for Valkey or Redis OSS (cluster mode enabled)} in the ElastiCache User Guide\n\
-  \           \n\
-  \            }\n\
-  \       {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyReplicationGroupShardConfiguration.html}ModifyReplicationGroupShardConfiguration} \
-   in the ElastiCache API Reference\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \    This operation is valid for Valkey or Redis OSS only.\n\
-  \    \n\
-  \     "]
+  \ \n\
+   {ul {- {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/scaling-redis-cluster-mode-enabled.html \
+   }Scaling for Valkey or Redis OSS (cluster mode enabled)} in the ElastiCache User Guide} {- {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_ModifyReplicationGroupShardConfiguration.html \
+   }ModifyReplicationGroupShardConfiguration} in the ElastiCache API Reference}}\n\
+  \  This operation is valid for Valkey or Redis OSS only."]
 
 module ModifyReplicationGroupShardConfiguration : sig
   val error_to_string :
@@ -2890,7 +2755,7 @@ module ModifyReplicationGroupShardConfiguration : sig
 end
 [@@ocaml.doc
   "Modifies a replication group's shards (node groups) by allowing you to add shards, remove \
-   shards, or rebalance the keyspaces among existing shards.\n"]
+   shards, or rebalance the keyspaces among existing shards."]
 
 module ModifyServerlessCache : sig
   val error_to_string :
@@ -2936,7 +2801,7 @@ module ModifyServerlessCache : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "This API modifies the attributes of a serverless cache.\n"]
+[@@ocaml.doc "This API modifies the attributes of a serverless cache."]
 
 module ModifyUser : sig
   val error_to_string :
@@ -2973,7 +2838,7 @@ module ModifyUser : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes user password(s) and/or access string.\n"]
+[@@ocaml.doc "Changes user password(s) and/or access string."]
 
 module ModifyUserGroup : sig
   val error_to_string :
@@ -3019,7 +2884,7 @@ module ModifyUserGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes the list of users that belong to the user group.\n"]
+[@@ocaml.doc "Changes the list of users that belong to the user group."]
 
 module PurchaseReservedCacheNodesOffering : sig
   val error_to_string :
@@ -3061,9 +2926,9 @@ module PurchaseReservedCacheNodesOffering : sig
 end
 [@@ocaml.doc
   "Allows you to purchase a reserved cache node offering. Reserved nodes are not eligible for \
-   cancellation and are non-refundable. For more information, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/reserved-nodes.html}Managing Costs \
-   with Reserved Nodes}.\n"]
+   cancellation and are non-refundable. For more information, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/reserved-nodes.html }Managing Costs \
+   with Reserved Nodes}."]
 
 module RebalanceSlotsInGlobalReplicationGroup : sig
   val error_to_string :
@@ -3095,7 +2960,7 @@ module RebalanceSlotsInGlobalReplicationGroup : sig
     result
 end
 [@@ocaml.doc
-  "Redistribute slots to ensure uniform distribution across existing shards in the cluster.\n"]
+  "Redistribute slots to ensure uniform distribution across existing shards in the cluster."]
 
 module RebootCacheCluster : sig
   val error_to_string :
@@ -3128,19 +2993,15 @@ end
    any modified cache parameter groups to the cluster. The reboot operation takes place as soon as \
    possible, and results in a momentary outage to the cluster. During the reboot, the cluster \
    status is set to REBOOTING.\n\n\
-  \ The reboot causes the contents of the cache (for each cache node being rebooted) to be lost.\n\
-  \ \n\
-  \  When the reboot is complete, a cluster event is created.\n\
-  \  \n\
-  \   Rebooting a cluster is currently supported on Memcached, Valkey and Redis OSS (cluster mode \
+  \ The reboot causes the contents of the cache (for each cache node being rebooted) to be lost.\n\n\
+  \ When the reboot is complete, a cluster event is created.\n\n\
+  \ Rebooting a cluster is currently supported on Memcached, Valkey and Redis OSS (cluster mode \
    disabled) clusters. Rebooting is not supported on Valkey or Redis OSS (cluster mode enabled) \
-   clusters.\n\
-  \   \n\
-  \    If you make changes to parameters that require a Valkey or Redis OSS (cluster mode enabled) \
-   cluster reboot for the changes to be applied, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/nodes.rebooting.html}Rebooting a \
-   Cluster} for an alternate process.\n\
-  \    "]
+   clusters.\n\n\
+  \ If you make changes to parameters that require a Valkey or Redis OSS (cluster mode enabled) \
+   cluster reboot for the changes to be applied, see {{: \
+   http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/nodes.rebooting.html }Rebooting a \
+   Cluster} for an alternate process."]
 
 module RemoveTagsFromResource : sig
   val error_to_string :
@@ -3211,13 +3072,14 @@ module RemoveTagsFromResource : sig
     result
 end
 [@@ocaml.doc
-  "Removes the tags identified by the [TagKeys] list from the named resource. A tag is a key-value \
-   pair where the key and value are case-sensitive. You can use tags to categorize and track all \
-   your ElastiCache resources, with the exception of global replication group. When you add or \
-   remove tags on replication groups, those actions will be replicated to all nodes in the \
-   replication group. For more information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html}Resource-level \
-   permissions}.\n"]
+  "Removes the tags identified by the {!Types.type-remove_tags_from_resource_message.tag_keys} \
+   list from the named resource. A tag is a key-value pair where the key and value are \
+   case-sensitive. You can use tags to categorize and track all your ElastiCache resources, with \
+   the exception of global replication group. When you add or remove tags on replication groups, \
+   those actions will be replicated to all nodes in the replication group. For more information, \
+   see {{: \
+   http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/IAM.ResourceLevelPermissions.html \
+   }Resource-level permissions}."]
 
 module ResetCacheParameterGroup : sig
   val error_to_string :
@@ -3257,8 +3119,9 @@ end
 [@@ocaml.doc
   "Modifies the parameters of a cache parameter group to the engine or system default value. You \
    can reset specific parameters by submitting a list of parameter names. To reset the entire \
-   cache parameter group, specify the [ResetAllParameters] and [CacheParameterGroupName] \
-   parameters.\n"]
+   cache parameter group, specify the \
+   {!Types.type-reset_cache_parameter_group_message.reset_all_parameters} and \
+   {!Types.type-reset_cache_parameter_group_message.cache_parameter_group_name} parameters."]
 
 module RevokeCacheSecurityGroupIngress : sig
   val error_to_string :
@@ -3297,7 +3160,7 @@ module RevokeCacheSecurityGroupIngress : sig
 end
 [@@ocaml.doc
   "Revokes ingress from a cache security group. Use this operation to disallow access from an \
-   Amazon EC2 security group that had been previously authorized.\n"]
+   Amazon EC2 security group that had been previously authorized."]
 
 module StartMigration : sig
   val error_to_string :
@@ -3333,7 +3196,7 @@ module StartMigration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Start the migration of data.\n"]
+[@@ocaml.doc "Start the migration of data."]
 
 module TestFailover : sig
   val error_to_string :
@@ -3383,95 +3246,38 @@ module TestFailover : sig
     result
 end
 [@@ocaml.doc
-  "Represents the input of a [TestFailover] operation which tests automatic failover on a \
+  "Represents the input of a {!module-TestFailover} operation which tests automatic failover on a \
    specified node group (called shard in the console) in a replication group (called cluster in \
    the console).\n\n\
   \ This API is designed for testing the behavior of your application in case of ElastiCache \
    failover. It is not designed to be an operational tool for initiating a failover to overcome a \
    problem you may have with the cluster. Moreover, in certain conditions such as large-scale \
-   operational events, Amazon may block this API. \n\
+   operational events, Amazon may block this API. \n\n\
+  \  {b Note the following} \n\n\
   \ \n\
-  \   {b Note the following} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-  A customer can use this operation to test automatic failover on up to 15 shards \
-   (called node groups in the ElastiCache API and Amazon CLI) in any rolling 24-hour period.\n\
-  \             \n\
-  \              }\n\
-  \         {-  If calling this operation on shards in different clusters (called replication \
-   groups in the API and CLI), the calls can be made concurrently.\n\
-  \             \n\
-  \               \n\
-  \              \n\
-  \               }\n\
-  \         {-  If calling this operation multiple times on different shards in the same Valkey or \
-   Redis OSS (cluster mode enabled) replication group, the first node replacement must complete \
-   before a subsequent call can be made.\n\
-  \             \n\
-  \              }\n\
-  \         {-  To determine whether the node replacement is complete you can check Events using \
-   the Amazon ElastiCache console, the Amazon CLI, or the ElastiCache API. Look for the following \
-   automatic failover related events, listed here in order of occurrance:\n\
-  \             \n\
-  \              {ol\n\
-  \                    {-  Replication group message: \n\
-  \                        {[\n\
-  \                        Test Failover API called for node group \n\
-  \                        ]}\n\
-  \                         \n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  Cache cluster message: \n\
-  \                        {[\n\
-  \                        Failover from primary node  to replica node  completed\n\
-  \                        ]}\n\
-  \                         \n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  Replication group message: \n\
-  \                        {[\n\
-  \                        Failover from primary node  to replica node  completed\n\
-  \                        ]}\n\
-  \                         \n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  Cache cluster message: \n\
-  \                        {[\n\
-  \                        Recovering cache nodes \n\
-  \                        ]}\n\
-  \                         \n\
-  \                        \n\
-  \                         }\n\
-  \                    {-  Cache cluster message: \n\
-  \                        {[\n\
-  \                        Finished recovery for cache nodes \n\
-  \                        ]}\n\
-  \                         \n\
-  \                        \n\
-  \                         }\n\
-  \                    \n\
-  \          }\n\
-  \           For more information see:\n\
-  \           \n\
-  \            {ul\n\
-  \                  {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ECEvents.Viewing.html}Viewing \
-   ElastiCache Events} in the {i ElastiCache User Guide} \n\
-  \                      \n\
-  \                       }\n\
-  \                  {-   \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeEvents.html}DescribeEvents} \
-   in the ElastiCache API Reference\n\
-  \                      \n\
-  \                       }\n\
-  \                  \n\
-  \          }\n\
-  \           }\n\
-  \         }\n\
-  \   Also see, \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html#auto-failover-test}Testing \
-   Multi-AZ } in the {i ElastiCache User Guide}.\n\
-  \   "]
+   {ul {- A customer can use this operation to test automatic failover on up to 15 shards (called \
+   node groups in the ElastiCache API and Amazon CLI) in any rolling 24-hour period.} {- If \
+   calling this operation on shards in different clusters (called replication groups in the API \
+   and CLI), the calls can be made concurrently.} {- If calling this operation multiple times on \
+   different shards in the same Valkey or Redis OSS (cluster mode enabled) replication group, the \
+   first node replacement must complete before a subsequent call can be made.} {- To determine \
+   whether the node replacement is complete you can check Events using the Amazon ElastiCache \
+   console, the Amazon CLI, or the ElastiCache API. Look for the following automatic failover \
+   related events, listed here in order of occurrance:\n\n\
+  \ \n\
+   {ol {- Replication group message: [Test Failover API called for node group ]} {- Cache cluster \
+   message: [Failover from primary node to replica node completed]} {- Replication group message: \
+   [Failover from primary node to replica node completed]} {- Cache cluster message: [Recovering \
+   cache nodes ]} {- Cache cluster message: [Finished recovery for cache nodes ]}}\n\
+  \ For more information see:\n\n\
+  \ \n\
+   {ul {- {{: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ECEvents.Viewing.html \
+   }Viewing ElastiCache Events} in the {i ElastiCache User Guide}} {- {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeEvents.html \
+   }DescribeEvents} in the ElastiCache API Reference}}}}\n\
+  \ Also see, {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html#auto-failover-test \
+   }Testing Multi-AZ } in the {i ElastiCache User Guide}."]
 
 module TestMigration : sig
   val error_to_string :
@@ -3507,4 +3313,4 @@ module TestMigration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc " Async API to test connection between source and target replication group. \n"]
+[@@ocaml.doc "Async API to test connection between source and target replication group."]

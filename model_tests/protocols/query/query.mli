@@ -1,4 +1,6 @@
-(** Query Protocol client library built on EIO. *)
+[@@@ocaml.text
+"A query service that sends query requests and XML responses.\n\n\
+ Query Protocol client library built on EIO."]
 
 open Types
 
@@ -785,7 +787,7 @@ module XmlNamespaces : sig
 end
 [@@ocaml.doc ""]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module XmlTimestamps : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 

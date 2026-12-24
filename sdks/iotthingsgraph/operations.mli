@@ -35,8 +35,7 @@ end
 [@@ocaml.doc
   "Associates a device with a concrete thing that is in the user's registry.\n\n\
   \ A thing can be associated with only one device at a time. If you associate a thing with a new \
-   device id, its previous association will be removed.\n\
-  \ "]
+   device id, its previous association will be removed."]
 
 module CreateFlowTemplate : sig
   val error_to_string :
@@ -77,7 +76,7 @@ end
   "Creates a workflow template. Workflows can be created only in the user's namespace. (The public \
    namespace contains only entities.) The workflow can contain only entities in the specified \
    namespace. The workflow is validated against the entities in the latest version of the user's \
-   namespace unless another namespace version is specified in the request.\n"]
+   namespace unless another namespace version is specified in the request."]
 
 module CreateSystemInstance : sig
   val error_to_string :
@@ -118,21 +117,20 @@ end
   "Creates a system instance. \n\n\
   \ This action validates the system instance, prepares the deployment-related resources. For \
    Greengrass deployments, it updates the Greengrass group that is specified by the \
-   [greengrassGroupName] parameter. It also adds a file to the S3 bucket specified by the \
-   [s3BucketName] parameter. You need to call [DeploySystemInstance] after running this action.\n\
-  \ \n\
-  \  For Greengrass deployments, since this action modifies and adds resources to a Greengrass \
+   {!Types.type-create_system_instance_request.greengrass_group_name} parameter. It also adds a \
+   file to the S3 bucket specified by the \
+   {!Types.type-create_system_instance_request.s3_bucket_name} parameter. You need to call \
+   {!module-DeploySystemInstance} after running this action.\n\n\
+  \ For Greengrass deployments, since this action modifies and adds resources to a Greengrass \
    group and an S3 bucket on the caller's behalf, the calling identity must have write permissions \
    to both the specified Greengrass group and S3 bucket. Otherwise, the call will fail with an \
-   authorization error.\n\
-  \  \n\
-  \   For cloud deployments, this action requires a [flowActionsRoleArn] value. This is an IAM \
-   role that has permissions to access AWS services, such as AWS Lambda and AWS IoT, that the flow \
-   uses when it executes.\n\
-  \   \n\
-  \    If the definition document doesn't specify a version of the user's namespace, the latest \
-   version will be used by default.\n\
-  \    "]
+   authorization error.\n\n\
+  \ For cloud deployments, this action requires a \
+   {!Types.type-create_system_instance_request.flow_actions_role_arn} value. This is an IAM role \
+   that has permissions to access AWS services, such as AWS Lambda and AWS IoT, that the flow uses \
+   when it executes.\n\n\
+  \ If the definition document doesn't specify a version of the user's namespace, the latest \
+   version will be used by default."]
 
 module CreateSystemTemplate : sig
   val error_to_string :
@@ -168,7 +166,7 @@ module CreateSystemTemplate : sig
 end
 [@@ocaml.doc
   "Creates a system. The system is validated against the entities in the latest version of the \
-   user's namespace unless another namespace version is specified in the request.\n"]
+   user's namespace unless another namespace version is specified in the request."]
 
 module DeleteFlowTemplate : sig
   val error_to_string :
@@ -205,7 +203,7 @@ end
 [@@ocaml.doc
   "Deletes a workflow. Any new system or deployment that contains this workflow will fail to \
    update or deploy. Existing deployments that contain the workflow will continue to run (since \
-   they use a snapshot of the workflow taken at the time of deployment).\n"]
+   they use a snapshot of the workflow taken at the time of deployment)."]
 
 module DeleteNamespace : sig
   val error_to_string :
@@ -236,7 +234,7 @@ end
 [@@ocaml.doc
   "Deletes the specified namespace. This action deletes all of the entities in the namespace. \
    Delete the systems and flows that use entities in the namespace before performing this action. \
-   This action takes no request parameters.\n"]
+   This action takes no request parameters."]
 
 module DeleteSystemInstance : sig
   val error_to_string :
@@ -273,8 +271,7 @@ end
 [@@ocaml.doc
   "Deletes a system instance. Only system instances that have never been deployed, or that have \
    been undeployed can be deleted.\n\n\
-  \ Users can create a new system instance that has the same ID as a deleted system instance.\n\
-  \ "]
+  \ Users can create a new system instance that has the same ID as a deleted system instance."]
 
 module DeleteSystemTemplate : sig
   val error_to_string :
@@ -311,7 +308,7 @@ end
 [@@ocaml.doc
   "Deletes a system. New deployments can't contain the system after its deletion. Existing \
    deployments that contain the system will continue to work because they use a snapshot of the \
-   system that is taken when it is deployed.\n"]
+   system that is taken when it is deployed."]
 
 module DeploySystemInstance : sig
   val error_to_string :
@@ -349,24 +346,18 @@ module DeploySystemInstance : sig
     result
 end
 [@@ocaml.doc
-  " {b Greengrass and Cloud Deployments} \n\n\
-  \ Deploys the system instance to the target specified in [CreateSystemInstance]. \n\
-  \ \n\
-  \   {b Greengrass Deployments} \n\
-  \  \n\
-  \   If the system or any workflows and entities have been updated before this action is called, \
+  "{b Greengrass and Cloud Deployments} \n\n\
+  \ Deploys the system instance to the target specified in {!module-CreateSystemInstance}. \n\n\
+  \  {b Greengrass Deployments} \n\n\
+  \ If the system or any workflows and entities have been updated before this action is called, \
    then the deployment will create a new Amazon Simple Storage Service resource file and then \
-   deploy it.\n\
-  \   \n\
-  \    Since this action creates a Greengrass deployment on the caller's behalf, the calling \
-   identity must have write permissions to the specified Greengrass group. Otherwise, the call \
-   will fail with an authorization error.\n\
-  \    \n\
-  \     For information about the artifacts that get added to your Greengrass core device when you \
-   use this API, see \
-   {{:https://docs.aws.amazon.com/thingsgraph/latest/ug/iot-tg-greengrass.html}AWS IoT Things \
-   Graph and AWS IoT Greengrass}.\n\
-  \     "]
+   deploy it.\n\n\
+  \ Since this action creates a Greengrass deployment on the caller's behalf, the calling identity \
+   must have write permissions to the specified Greengrass group. Otherwise, the call will fail \
+   with an authorization error.\n\n\
+  \ For information about the artifacts that get added to your Greengrass core device when you use \
+   this API, see {{: https://docs.aws.amazon.com/thingsgraph/latest/ug/iot-tg-greengrass.html }AWS \
+   IoT Things Graph and AWS IoT Greengrass}."]
 
 module DeprecateFlowTemplate : sig
   val error_to_string :
@@ -402,7 +393,7 @@ module DeprecateFlowTemplate : sig
 end
 [@@ocaml.doc
   "Deprecates the specified workflow. This action marks the workflow for deletion. Deprecated \
-   flows can't be deployed, but existing deployments will continue to run.\n"]
+   flows can't be deployed, but existing deployments will continue to run."]
 
 module DeprecateSystemTemplate : sig
   val error_to_string :
@@ -436,7 +427,7 @@ module DeprecateSystemTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deprecates the specified system.\n"]
+[@@ocaml.doc "Deprecates the specified system."]
 
 module DescribeNamespace : sig
   val error_to_string :
@@ -471,7 +462,7 @@ module DescribeNamespace : sig
     result
 end
 [@@ocaml.doc
-  "Gets the latest version of the user's namespace and the public version that it is tracking.\n"]
+  "Gets the latest version of the user's namespace and the public version that it is tracking."]
 
 module DissociateEntityFromThing : sig
   val error_to_string :
@@ -508,7 +499,7 @@ end
 [@@ocaml.doc
   "Dissociates a device entity from a concrete thing. The action takes only the type of the entity \
    that you need to dissociate because only one entity of a particular type can be associated with \
-   a thing.\n"]
+   a thing."]
 
 module GetEntities : sig
   val error_to_string :
@@ -545,37 +536,10 @@ end
 [@@ocaml.doc
   "Gets definitions of the specified entities. Uses the latest version of the user's namespace by \
    default. This API returns the following TDM entities.\n\n\
-  \ {ul\n\
-  \       {-  Properties\n\
-  \           \n\
-  \            }\n\
-  \       {-  States\n\
-  \           \n\
-  \            }\n\
-  \       {-  Events\n\
-  \           \n\
-  \            }\n\
-  \       {-  Actions\n\
-  \           \n\
-  \            }\n\
-  \       {-  Capabilities\n\
-  \           \n\
-  \            }\n\
-  \       {-  Mappings\n\
-  \           \n\
-  \            }\n\
-  \       {-  Devices\n\
-  \           \n\
-  \            }\n\
-  \       {-  Device Models\n\
-  \           \n\
-  \            }\n\
-  \       {-  Services\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   This action doesn't return definitions for systems, flows, and deployments.\n\
-  \   "]
+  \ \n\
+   {ul {- Properties} {- States} {- Events} {- Actions} {- Capabilities} {- Mappings} {- Devices} \
+   {- Device Models} {- Services}}\n\
+  \ This action doesn't return definitions for systems, flows, and deployments."]
 
 module GetFlowTemplate : sig
   val error_to_string :
@@ -610,8 +574,8 @@ module GetFlowTemplate : sig
     result
 end
 [@@ocaml.doc
-  "Gets the latest version of the [DefinitionDocument] and [FlowTemplateSummary] for the specified \
-   workflow.\n"]
+  "Gets the latest version of the {!Types.type-definition_document} and \
+   {!Types.type-flow_template_summary} for the specified workflow."]
 
 module GetFlowTemplateRevisions : sig
   val error_to_string :
@@ -648,7 +612,7 @@ end
 [@@ocaml.doc
   "Gets revisions of the specified workflow. Only the last 100 revisions are stored. If the \
    workflow has been deprecated, this action will return revisions that occurred before the \
-   deprecation. This action won't work for workflows that have been deleted.\n"]
+   deprecation. This action won't work for workflows that have been deleted."]
 
 module GetNamespaceDeletionStatus : sig
   val error_to_string :
@@ -679,7 +643,7 @@ module GetNamespaceDeletionStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the status of a namespace deletion task.\n"]
+[@@ocaml.doc "Gets the status of a namespace deletion task."]
 
 module GetSystemInstance : sig
   val error_to_string :
@@ -713,7 +677,7 @@ module GetSystemInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a system instance.\n"]
+[@@ocaml.doc "Gets a system instance."]
 
 module GetSystemTemplate : sig
   val error_to_string :
@@ -747,7 +711,7 @@ module GetSystemTemplate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets a system.\n"]
+[@@ocaml.doc "Gets a system."]
 
 module GetSystemTemplateRevisions : sig
   val error_to_string :
@@ -784,7 +748,7 @@ end
 [@@ocaml.doc
   "Gets revisions made to the specified system template. Only the previous 100 revisions are \
    stored. If the system has been deprecated, this action will return the revisions that occurred \
-   before its deprecation. This action won't work with systems that have been deleted.\n"]
+   before its deprecation. This action won't work with systems that have been deleted."]
 
 module GetUploadStatus : sig
   val error_to_string :
@@ -818,7 +782,7 @@ module GetUploadStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Gets the status of the specified upload.\n"]
+[@@ocaml.doc "Gets the status of the specified upload."]
 
 module ListFlowExecutionMessages : sig
   val error_to_string :
@@ -852,8 +816,7 @@ module ListFlowExecutionMessages : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "Returns a list of objects that contain information about events in a flow execution.\n"]
+[@@ocaml.doc "Returns a list of objects that contain information about events in a flow execution."]
 
 module ListTagsForResource : sig
   val error_to_string :
@@ -887,7 +850,7 @@ module ListTagsForResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists all tags on an AWS IoT Things Graph resource.\n"]
+[@@ocaml.doc "Lists all tags on an AWS IoT Things Graph resource."]
 
 module SearchEntities : sig
   val error_to_string :
@@ -920,7 +883,7 @@ module SearchEntities : sig
 end
 [@@ocaml.doc
   "Searches for entities of the specified type. You can search for entities in your namespace and \
-   the public namespace that you're tracking.\n"]
+   the public namespace that you're tracking."]
 
 module SearchFlowExecutions : sig
   val error_to_string :
@@ -954,7 +917,7 @@ module SearchFlowExecutions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Searches for AWS IoT Things Graph workflow execution instances.\n"]
+[@@ocaml.doc "Searches for AWS IoT Things Graph workflow execution instances."]
 
 module SearchFlowTemplates : sig
   val error_to_string :
@@ -985,7 +948,7 @@ module SearchFlowTemplates : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Searches for summary information about workflows.\n"]
+[@@ocaml.doc "Searches for summary information about workflows."]
 
 module SearchSystemInstances : sig
   val error_to_string :
@@ -1016,7 +979,7 @@ module SearchSystemInstances : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Searches for system instances in the user's account.\n"]
+[@@ocaml.doc "Searches for system instances in the user's account."]
 
 module SearchSystemTemplates : sig
   val error_to_string :
@@ -1049,7 +1012,7 @@ module SearchSystemTemplates : sig
 end
 [@@ocaml.doc
   "Searches for summary information about systems in the user's account. You can filter by the ID \
-   of a workflow to return only systems that use the specified workflow.\n"]
+   of a workflow to return only systems that use the specified workflow."]
 
 module SearchThings : sig
   val error_to_string :
@@ -1088,10 +1051,8 @@ end
    device model.\n\n\
   \ For example, if two different devices, camera1 and camera2, implement the camera device model, \
    the user can associate thing1 to camera1 and thing2 to camera2. [SearchThings(camera2)] will \
-   return only thing2, but [SearchThings(camera)] will return both thing1 and thing2.\n\
-  \ \n\
-  \  This action searches for exact matches and doesn't perform partial text matching.\n\
-  \  "]
+   return only thing2, but [SearchThings(camera)] will return both thing1 and thing2.\n\n\
+  \ This action searches for exact matches and doesn't perform partial text matching."]
 
 module TagResource : sig
   val error_to_string :
@@ -1125,7 +1086,7 @@ module TagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a tag for the specified resource.\n"]
+[@@ocaml.doc "Creates a tag for the specified resource."]
 
 module UndeploySystemInstance : sig
   val error_to_string :
@@ -1162,7 +1123,7 @@ module UndeploySystemInstance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a system instance from its target (Cloud or Greengrass).\n"]
+[@@ocaml.doc "Removes a system instance from its target (Cloud or Greengrass)."]
 
 module UntagResource : sig
   val error_to_string :
@@ -1196,7 +1157,7 @@ module UntagResource : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Removes a tag from the specified resource.\n"]
+[@@ocaml.doc "Removes a tag from the specified resource."]
 
 module UpdateFlowTemplate : sig
   val error_to_string :
@@ -1234,7 +1195,7 @@ end
   "Updates the specified workflow. All deployed systems and system instances that use the workflow \
    will see the changes in the flow when it is redeployed. If you don't want this behavior, copy \
    the workflow (creating a new workflow with a different ID), and update the copy. The workflow \
-   can contain only entities in the specified namespace. \n"]
+   can contain only entities in the specified namespace."]
 
 module UpdateSystemTemplate : sig
   val error_to_string :
@@ -1270,7 +1231,7 @@ module UpdateSystemTemplate : sig
 end
 [@@ocaml.doc
   "Updates the specified system. You don't need to run this action after updating a workflow. Any \
-   deployment that uses the system will see the changes in the system when it is redeployed.\n"]
+   deployment that uses the system will see the changes in the system when it is redeployed."]
 
 module UploadEntityDefinitions : sig
   val error_to_string :
@@ -1302,22 +1263,24 @@ module UploadEntityDefinitions : sig
     result
 end
 [@@ocaml.doc
-  "Asynchronously uploads one or more entity definitions to the user's namespace. The [document] \
-   parameter is required if [syncWithPublicNamespace] and [deleteExistingEntites] are false. If \
-   the [syncWithPublicNamespace] parameter is set to [true], the user's namespace will synchronize \
-   with the latest version of the public namespace. If [deprecateExistingEntities] is set to true, \
-   all entities in the latest version will be deleted before the new [DefinitionDocument] is \
-   uploaded.\n\n\
+  "Asynchronously uploads one or more entity definitions to the user's namespace. The \
+   {!Types.type-upload_entity_definitions_request.document} parameter is required if \
+   {!Types.type-upload_entity_definitions_request.sync_with_public_namespace} and \
+   [deleteExistingEntites] are false. If the \
+   {!Types.type-upload_entity_definitions_request.sync_with_public_namespace} parameter is set to \
+   [true], the user's namespace will synchronize with the latest version of the public namespace. \
+   If {!Types.type-upload_entity_definitions_request.deprecate_existing_entities} is set to true, \
+   all entities in the latest version will be deleted before the new \
+   {!Types.type-definition_document} is uploaded.\n\n\
   \ When a user uploads entity definitions for the first time, the service creates a new namespace \
    for the user. The new namespace tracks the public namespace. Currently users can have only one \
    namespace. The namespace version increments whenever a user uploads entity definitions that are \
-   backwards-incompatible and whenever a user sets the [syncWithPublicNamespace] parameter or the \
-   [deprecateExistingEntities] parameter to [true].\n\
-  \ \n\
-  \  The IDs for all of the entities should be in URN format. Each entity must be in the user's \
+   backwards-incompatible and whenever a user sets the \
+   {!Types.type-upload_entity_definitions_request.sync_with_public_namespace} parameter or the \
+   {!Types.type-upload_entity_definitions_request.deprecate_existing_entities} parameter to \
+   [true].\n\n\
+  \ The IDs for all of the entities should be in URN format. Each entity must be in the user's \
    namespace. Users can't create entities in the public namespace, but entity definitions can \
-   refer to entities in the public namespace.\n\
-  \  \n\
-  \   Valid entities are [Device], [DeviceModel], [Service], [Capability], [State], [Action], \
-   [Event], [Property], [Mapping], [Enum]. \n\
-  \   "]
+   refer to entities in the public namespace.\n\n\
+  \ Valid entities are [Device], [DeviceModel], [Service], [Capability], [State], [Action], \
+   [Event], [Property], [Mapping], [Enum]."]

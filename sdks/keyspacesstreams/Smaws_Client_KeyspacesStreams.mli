@@ -1,4 +1,22 @@
-(** KeyspacesStreams client library built on EIO. *)
+[@@@ocaml.text
+"Amazon Keyspaces (for Apache Cassandra) change data capture (CDC) records change events for \
+ Amazon Keyspaces tables. The change events captured in a stream are time-ordered and \
+ de-duplicated write operations. Using stream data you can build event driven applications that \
+ incorporate near-real time change events from Amazon Keyspaces tables. \n\n\
+\ Amazon Keyspaces CDC is serverless and scales the infrastructure for change events automatically \
+ based on the volume of changes on your table. \n\n\
+\  This API reference describes the Amazon Keyspaces CDC stream API in detail. \n\n\
+\ For more information about Amazon Keyspaces CDC, see {{: \
+ https://docs.aws.amazon.com/keyspaces/latest/devguide/cdc.html }Working with change data capture \
+ (CDC) streams in Amazon Keyspaces} in the {i Amazon Keyspaces Developer Guide}.\n\n\
+\ To learn how Amazon Keyspaces CDC API actions are recorded with CloudTrail, see {{: \
+ https://docs.aws.amazon.com/keyspaces/latest/devguide/logging-using-cloudtrail.html#service-name-info-in-cloudtrail \
+ }Amazon Keyspaces information in CloudTrail} in the {i Amazon Keyspaces Developer Guide}.\n\n\
+\ To see the metrics Amazon Keyspaces CDC sends to Amazon CloudWatch, see {{: \
+ https://docs.aws.amazon.com/keyspaces/latest/devguide/metrics-dimensions.html#keyspaces-cdc-metrics \
+ }Amazon Keyspaces change data capture (CDC) CloudWatch metrics} in the {i Amazon Keyspaces \
+ Developer Guide}.\n\n\
+ KeyspacesStreams client library built on EIO."]
 
 open Types
 
@@ -165,7 +183,7 @@ end
    operation returns a collection of data records from the shard, including the primary key \
    columns and information about modifications made to the captured table data. Each record \
    represents a single data modification in the Amazon Keyspaces table and includes metadata about \
-   when the change occurred.\n"]
+   when the change occurred."]
 
 module GetShardIterator : sig
   val error_to_string :
@@ -206,7 +224,7 @@ end
   "Returns a shard iterator that serves as a bookmark for reading data from a specific position in \
    an Amazon Keyspaces data stream's shard. The shard iterator specifies the shard position from \
    which to start reading data records sequentially. You can specify whether to begin reading at \
-   the latest record, the oldest record, or at a particular sequence number within the shard.\n"]
+   the latest record, the oldest record, or at a particular sequence number within the shard."]
 
 module GetStream : sig
   val error_to_string :
@@ -247,9 +265,9 @@ end
   "Returns detailed information about a specific data capture stream for an Amazon Keyspaces \
    table. The information includes the stream's Amazon Resource Name (ARN), creation time, current \
    status, retention period, shard composition, and associated table details. This operation helps \
-   you monitor and manage the configuration of your Amazon Keyspaces data streams.\n"]
+   you monitor and manage the configuration of your Amazon Keyspaces data streams."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module ListStreams : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -289,7 +307,7 @@ end
   "Returns a list of all data capture streams associated with your Amazon Keyspaces account or for \
    a specific keyspace or table. The response includes information such as stream ARNs, table \
    associations, creation timestamps, and current status. This operation helps you discover and \
-   manage all active data streams in your Amazon Keyspaces environment.\n"]
+   manage all active data streams in your Amazon Keyspaces environment."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

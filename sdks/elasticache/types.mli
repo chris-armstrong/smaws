@@ -1,10 +1,10 @@
 type nonrec exception_message = string [@@ocaml.doc ""]
 
 type nonrec user_quota_exceeded_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The quota of users has been exceeded.\n"]
+[@@ocaml.doc "The quota of users has been exceeded."]
 
 type nonrec user_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The user does not exist or could not be found.\n"]
+[@@ocaml.doc "The user does not exist or could not be found."]
 
 type nonrec user_name = string [@@ocaml.doc ""]
 
@@ -26,26 +26,26 @@ type nonrec integer_optional = int [@@ocaml.doc ""]
 
 type nonrec authentication = {
   password_count : integer_optional option;
-      [@ocaml.doc "The number of passwords belonging to the user. The maximum is two.\n"]
+      [@ocaml.doc "The number of passwords belonging to the user. The maximum is two."]
   type_ : authentication_type option;
-      [@ocaml.doc "Indicates whether the user requires a password to authenticate.\n"]
+      [@ocaml.doc "Indicates whether the user requires a password to authenticate."]
 }
-[@@ocaml.doc "Indicates whether the user requires a password to authenticate.\n"]
+[@@ocaml.doc "Indicates whether the user requires a password to authenticate."]
 
 type nonrec user = {
-  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the user.\n"]
+  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the user."]
   authentication : authentication option;
-      [@ocaml.doc "Denotes whether the user requires a password to authenticate.\n"]
+      [@ocaml.doc "Denotes whether the user requires a password to authenticate."]
   user_group_ids : user_group_id_list option;
-      [@ocaml.doc "Returns a list of the user group IDs the user belongs to.\n"]
-  access_string : string_ option; [@ocaml.doc "Access permissions string used for this user.\n"]
+      [@ocaml.doc "Returns a list of the user group IDs the user belongs to."]
+  access_string : string_ option; [@ocaml.doc "Access permissions string used for this user."]
   minimum_engine_version : string_ option;
-      [@ocaml.doc "The minimum engine version required, which is Redis OSS 6.0\n"]
-  engine : engine_type option; [@ocaml.doc "The options are valkey or redis.\n"]
+      [@ocaml.doc "The minimum engine version required, which is Redis OSS 6.0"]
+  engine : engine_type option; [@ocaml.doc "The options are valkey or redis."]
   status : string_ option;
-      [@ocaml.doc "Indicates the user status. Can be \"active\", \"modifying\" or \"deleting\".\n"]
-  user_name : string_ option; [@ocaml.doc "The username of the user.\n"]
-  user_id : string_ option; [@ocaml.doc "The ID of the user.\n"]
+      [@ocaml.doc "Indicates the user status. Can be \"active\", \"modifying\" or \"deleting\"."]
+  user_name : string_ option; [@ocaml.doc "The username of the user."]
+  user_id : string_ option; [@ocaml.doc "The ID of the user."]
 }
 [@@ocaml.doc ""]
 
@@ -59,47 +59,45 @@ type nonrec user_id_list = user_id list [@@ocaml.doc ""]
 
 type nonrec user_groups_update_status = {
   user_group_ids_to_remove : user_group_id_list option;
-      [@ocaml.doc "The ID of the user group to remove.\n"]
-  user_group_ids_to_add : user_group_id_list option;
-      [@ocaml.doc "The ID of the user group to add.\n"]
+      [@ocaml.doc "The ID of the user group to remove."]
+  user_group_ids_to_add : user_group_id_list option; [@ocaml.doc "The ID of the user group to add."]
 }
-[@@ocaml.doc "The status of the user group update.\n"]
+[@@ocaml.doc "The status of the user group update."]
 
 type nonrec user_group_quota_exceeded_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The number of users exceeds the user group limit.\n"]
+[@@ocaml.doc "The number of users exceeds the user group limit."]
 
 type nonrec user_group_pending_changes = {
-  user_ids_to_add : user_id_list option; [@ocaml.doc "The list of user IDs to add.\n"]
-  user_ids_to_remove : user_id_list option; [@ocaml.doc "The list of user IDs to remove.\n"]
+  user_ids_to_add : user_id_list option; [@ocaml.doc "The list of user IDs to add."]
+  user_ids_to_remove : user_id_list option; [@ocaml.doc "The list of user IDs to remove."]
 }
-[@@ocaml.doc "Returns the updates being applied to the user group.\n"]
+[@@ocaml.doc "Returns the updates being applied to the user group."]
 
 type nonrec user_group_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The user group was not found or does not exist\n"]
+[@@ocaml.doc "The user group was not found or does not exist"]
 
 type nonrec ug_replication_group_id_list = string_ list [@@ocaml.doc ""]
 
 type nonrec ug_serverless_cache_id_list = string_ list [@@ocaml.doc ""]
 
 type nonrec user_group = {
-  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the user group.\n"]
+  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the user group."]
   serverless_caches : ug_serverless_cache_id_list option;
       [@ocaml.doc
         "Indicates which serverless caches the specified user group is associated with. Available \
-         for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         for Valkey, Redis OSS and Serverless Memcached only."]
   replication_groups : ug_replication_group_id_list option;
-      [@ocaml.doc "A list of replication groups that the user group can access.\n"]
+      [@ocaml.doc "A list of replication groups that the user group can access."]
   pending_changes : user_group_pending_changes option;
-      [@ocaml.doc "A list of updates being applied to the user group.\n"]
+      [@ocaml.doc "A list of updates being applied to the user group."]
   minimum_engine_version : string_ option;
-      [@ocaml.doc "The minimum engine version required, which is Redis OSS 6.0\n"]
-  user_ids : user_id_list option;
-      [@ocaml.doc "The list of user IDs that belong to the user group.\n"]
-  engine : engine_type option; [@ocaml.doc "The options are valkey or redis.\n"]
+      [@ocaml.doc "The minimum engine version required, which is Redis OSS 6.0"]
+  user_ids : user_id_list option; [@ocaml.doc "The list of user IDs that belong to the user group."]
+  engine : engine_type option; [@ocaml.doc "The options are valkey or redis."]
   status : string_ option;
       [@ocaml.doc
-        "Indicates user group status. Can be \"creating\", \"active\", \"modifying\", \"deleting\".\n"]
-  user_group_id : string_ option; [@ocaml.doc "The ID of the user group.\n"]
+        "Indicates user group status. Can be \"creating\", \"active\", \"modifying\", \"deleting\"."]
+  user_group_id : string_ option; [@ocaml.doc "The ID of the user group."]
 }
 [@@ocaml.doc ""]
 
@@ -108,10 +106,10 @@ type nonrec user_group_list = user_group list [@@ocaml.doc ""]
 type nonrec user_group_id_list_input = user_group_id list [@@ocaml.doc ""]
 
 type nonrec user_group_already_exists_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The user group with this ID already exists.\n"]
+[@@ocaml.doc "The user group with this ID already exists."]
 
 type nonrec user_already_exists_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "A user with this ID already exists.\n"]
+[@@ocaml.doc "A user with this ID already exists."]
 
 type nonrec t_stamp = Smaws_Lib.CoreTypes.Timestamp.t [@@ocaml.doc ""]
 
@@ -159,104 +157,101 @@ type nonrec node_update_initiated_by = CUSTOMER [@ocaml.doc ""] | SYSTEM [@ocaml
 
 type nonrec node_group_member_update_status = {
   node_update_status_modified_date : t_stamp option;
-      [@ocaml.doc "The date when the NodeUpdateStatus was last modified\n"]
-  node_update_initiated_date : t_stamp option;
-      [@ocaml.doc "The date when the update is triggered\n"]
+      [@ocaml.doc "The date when the NodeUpdateStatus was last modified"]
+  node_update_initiated_date : t_stamp option; [@ocaml.doc "The date when the update is triggered"]
   node_update_initiated_by : node_update_initiated_by option;
       [@ocaml.doc
-        "Reflects whether the update was initiated by the customer or automatically applied\n"]
-  node_update_end_date : t_stamp option; [@ocaml.doc "The end date of the update for a node\n"]
-  node_update_start_date : t_stamp option; [@ocaml.doc "The start date of the update for a node\n"]
-  node_deletion_date : t_stamp option; [@ocaml.doc "The deletion date of the node\n"]
-  node_update_status : node_update_status option; [@ocaml.doc "The update status of the node\n"]
-  cache_node_id : string_ option; [@ocaml.doc "The node ID of the cache cluster\n"]
-  cache_cluster_id : string_ option; [@ocaml.doc "The cache cluster ID\n"]
+        "Reflects whether the update was initiated by the customer or automatically applied"]
+  node_update_end_date : t_stamp option; [@ocaml.doc "The end date of the update for a node"]
+  node_update_start_date : t_stamp option; [@ocaml.doc "The start date of the update for a node"]
+  node_deletion_date : t_stamp option; [@ocaml.doc "The deletion date of the node"]
+  node_update_status : node_update_status option; [@ocaml.doc "The update status of the node"]
+  cache_node_id : string_ option; [@ocaml.doc "The node ID of the cache cluster"]
+  cache_cluster_id : string_ option; [@ocaml.doc "The cache cluster ID"]
 }
-[@@ocaml.doc "The status of the service update on the node group member \n"]
+[@@ocaml.doc "The status of the service update on the node group member"]
 
 type nonrec node_group_member_update_status_list = node_group_member_update_status list
 [@@ocaml.doc ""]
 
 type nonrec node_group_update_status = {
   node_group_member_update_status : node_group_member_update_status_list option;
-      [@ocaml.doc "The status of the service update on the node group member\n"]
-  node_group_id : string_ option; [@ocaml.doc "The ID of the node group\n"]
+      [@ocaml.doc "The status of the service update on the node group member"]
+  node_group_id : string_ option; [@ocaml.doc "The ID of the node group"]
 }
-[@@ocaml.doc "The status of the service update on the node group \n"]
+[@@ocaml.doc "The status of the service update on the node group"]
 
 type nonrec node_group_update_status_list = node_group_update_status list [@@ocaml.doc ""]
 
 type nonrec cache_node_update_status = {
   node_update_status_modified_date : t_stamp option;
-      [@ocaml.doc "The date when the NodeUpdateStatus was last modified>\n"]
-  node_update_initiated_date : t_stamp option;
-      [@ocaml.doc "The date when the update is triggered\n"]
+      [@ocaml.doc "The date when the NodeUpdateStatus was last modified>"]
+  node_update_initiated_date : t_stamp option; [@ocaml.doc "The date when the update is triggered"]
   node_update_initiated_by : node_update_initiated_by option;
       [@ocaml.doc
-        "Reflects whether the update was initiated by the customer or automatically applied\n"]
-  node_update_end_date : t_stamp option; [@ocaml.doc "The end date of the update for a node\n"]
-  node_update_start_date : t_stamp option; [@ocaml.doc "The start date of the update for a node\n"]
-  node_deletion_date : t_stamp option; [@ocaml.doc "The deletion date of the node\n"]
-  node_update_status : node_update_status option; [@ocaml.doc "The update status of the node\n"]
-  cache_node_id : string_ option; [@ocaml.doc "The node ID of the cache cluster\n"]
+        "Reflects whether the update was initiated by the customer or automatically applied"]
+  node_update_end_date : t_stamp option; [@ocaml.doc "The end date of the update for a node"]
+  node_update_start_date : t_stamp option; [@ocaml.doc "The start date of the update for a node"]
+  node_deletion_date : t_stamp option; [@ocaml.doc "The deletion date of the node"]
+  node_update_status : node_update_status option; [@ocaml.doc "The update status of the node"]
+  cache_node_id : string_ option; [@ocaml.doc "The node ID of the cache cluster"]
 }
-[@@ocaml.doc "The status of the service update on the cache node\n"]
+[@@ocaml.doc "The status of the service update on the cache node"]
 
 type nonrec cache_node_update_status_list = cache_node_update_status list [@@ocaml.doc ""]
 
 type nonrec update_action = {
   engine : string_ option;
       [@ocaml.doc
-        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached.\n"]
+        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached."]
   estimated_update_time : string_ option;
-      [@ocaml.doc "The estimated length of time for the update to complete\n"]
+      [@ocaml.doc "The estimated length of time for the update to complete"]
   cache_node_update_status : cache_node_update_status_list option;
-      [@ocaml.doc "The status of the service update on the cache node\n"]
+      [@ocaml.doc "The status of the service update on the cache node"]
   node_group_update_status : node_group_update_status_list option;
-      [@ocaml.doc "The status of the service update on the node group\n"]
+      [@ocaml.doc "The status of the service update on the node group"]
   sla_met : sla_met option;
       [@ocaml.doc
         "If yes, all nodes in the replication group have been updated by the recommended apply-by \
          date. If no, at least one node in the replication group have not been updated by the \
          recommended apply-by date. If N/A, the replication group was created after the \
-         recommended apply-by date.\n"]
+         recommended apply-by date."]
   update_action_status_modified_date : t_stamp option;
-      [@ocaml.doc "The date when the UpdateActionStatus was last modified\n"]
+      [@ocaml.doc "The date when the UpdateActionStatus was last modified"]
   nodes_updated : string_ option;
-      [@ocaml.doc "The progress of the service update on the replication group\n"]
-  update_action_status : update_action_status option;
-      [@ocaml.doc "The status of the update action\n"]
+      [@ocaml.doc "The progress of the service update on the replication group"]
+  update_action_status : update_action_status option; [@ocaml.doc "The status of the update action"]
   update_action_available_date : t_stamp option;
-      [@ocaml.doc "The date that the service update is available to a replication group\n"]
+      [@ocaml.doc "The date that the service update is available to a replication group"]
   service_update_type : service_update_type option;
-      [@ocaml.doc "Reflects the nature of the service update \n"]
+      [@ocaml.doc "Reflects the nature of the service update"]
   service_update_recommended_apply_by_date : t_stamp option;
       [@ocaml.doc
         "The recommended date to apply the service update to ensure compliance. For information on \
-         compliance, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-compliance.html#elasticache-compliance-self-service}Self-Service \
-         Security Updates for Compliance}.\n"]
+         compliance, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-compliance.html#elasticache-compliance-self-service \
+         }Self-Service Security Updates for Compliance}."]
   service_update_status : service_update_status option;
-      [@ocaml.doc "The status of the service update\n"]
+      [@ocaml.doc "The status of the service update"]
   service_update_severity : service_update_severity option;
-      [@ocaml.doc "The severity of the service update\n"]
+      [@ocaml.doc "The severity of the service update"]
   service_update_release_date : t_stamp option;
-      [@ocaml.doc "The date the update is first available\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
-  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster\n"]
-  replication_group_id : string_ option; [@ocaml.doc "The ID of the replication group\n"]
+      [@ocaml.doc "The date the update is first available"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
+  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster"]
+  replication_group_id : string_ option; [@ocaml.doc "The ID of the replication group"]
 }
-[@@ocaml.doc "The status of the service update for a specific replication group\n"]
+[@@ocaml.doc "The status of the service update for a specific replication group"]
 
 type nonrec update_action_list = update_action list [@@ocaml.doc ""]
 
 type nonrec update_actions_message = {
-  update_actions : update_action_list option; [@ocaml.doc "Returns a list of update actions\n"]
+  update_actions : update_action_list option; [@ocaml.doc "Returns a list of update actions"]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by [MaxRecords]."]
 }
 [@@ocaml.doc ""]
 
@@ -264,33 +259,33 @@ type nonrec update_action_status_list = update_action_status list [@@ocaml.doc "
 
 type nonrec processed_update_action = {
   update_action_status : update_action_status option;
-      [@ocaml.doc "The status of the update action on the Valkey or Redis OSS cluster\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
-  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster\n"]
-  replication_group_id : string_ option; [@ocaml.doc "The ID of the replication group\n"]
+      [@ocaml.doc "The status of the update action on the Valkey or Redis OSS cluster"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
+  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster"]
+  replication_group_id : string_ option; [@ocaml.doc "The ID of the replication group"]
 }
-[@@ocaml.doc "Update action that has been processed for the corresponding apply/stop request\n"]
+[@@ocaml.doc "Update action that has been processed for the corresponding apply/stop request"]
 
 type nonrec processed_update_action_list = processed_update_action list [@@ocaml.doc ""]
 
 type nonrec unprocessed_update_action = {
   error_message : string_ option;
-      [@ocaml.doc "The error message that describes the reason the request was not processed\n"]
-  error_type : string_ option; [@ocaml.doc "The error type for requests that are not processed\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
-  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster\n"]
-  replication_group_id : string_ option; [@ocaml.doc "The replication group ID\n"]
+      [@ocaml.doc "The error message that describes the reason the request was not processed"]
+  error_type : string_ option; [@ocaml.doc "The error type for requests that are not processed"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
+  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cache cluster"]
+  replication_group_id : string_ option; [@ocaml.doc "The replication group ID"]
 }
 [@@ocaml.doc
-  "Update action that has failed to be processed for the corresponding apply/stop request\n"]
+  "Update action that has failed to be processed for the corresponding apply/stop request"]
 
 type nonrec unprocessed_update_action_list = unprocessed_update_action list [@@ocaml.doc ""]
 
 type nonrec update_action_results_message = {
   unprocessed_update_actions : unprocessed_update_action_list option;
-      [@ocaml.doc "Update actions that haven't been processed successfully\n"]
+      [@ocaml.doc "Update actions that haven't been processed successfully"]
   processed_update_actions : processed_update_action_list option;
-      [@ocaml.doc "Update actions that have been processed successfully\n"]
+      [@ocaml.doc "Update actions that have been processed successfully"]
 }
 [@@ocaml.doc ""]
 
@@ -298,21 +293,21 @@ type nonrec transit_encryption_mode = REQUIRED [@ocaml.doc ""] | PREFERRED [@oca
 [@@ocaml.doc ""]
 
 type nonrec time_range_filter = {
-  end_time : t_stamp option; [@ocaml.doc "The end time of the time range filter\n"]
-  start_time : t_stamp option; [@ocaml.doc "The start time of the time range filter\n"]
+  end_time : t_stamp option; [@ocaml.doc "The end time of the time range filter"]
+  start_time : t_stamp option; [@ocaml.doc "The start time of the time range filter"]
 }
 [@@ocaml.doc
   "Filters update actions from the service updates that are in available status during the time \
-   range.\n"]
+   range."]
 
 type nonrec global_replication_group_info = {
   global_replication_group_member_role : string_ option;
       [@ocaml.doc
-        "The role of the replication group in a Global datastore. Can be primary or secondary.\n"]
-  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore\n"]
+        "The role of the replication group in a Global datastore. Can be primary or secondary."]
+  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc
-  "The name of the Global datastore and role of this replication group in the Global datastore.\n"]
+  "The name of the Global datastore and role of this replication group in the Global datastore."]
 
 type nonrec pending_automatic_failover_status = DISABLED [@ocaml.doc ""] | ENABLED [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -321,15 +316,15 @@ type nonrec double = float [@@ocaml.doc ""]
 
 type nonrec slot_migration = {
   progress_percentage : double option;
-      [@ocaml.doc "The percentage of the slot migration that is complete.\n"]
+      [@ocaml.doc "The percentage of the slot migration that is complete."]
 }
-[@@ocaml.doc "Represents the progress of an online resharding operation.\n"]
+[@@ocaml.doc "Represents the progress of an online resharding operation."]
 
 type nonrec resharding_status = {
   slot_migration : slot_migration option;
-      [@ocaml.doc "Represents the progress of an online resharding operation.\n"]
+      [@ocaml.doc "Represents the progress of an online resharding operation."]
 }
-[@@ocaml.doc "The status of an online resharding operation.\n"]
+[@@ocaml.doc "The status of an online resharding operation."]
 
 type nonrec auth_token_update_status = ROTATING [@ocaml.doc ""] | SETTING [@ocaml.doc ""]
 [@@ocaml.doc ""]
@@ -340,41 +335,40 @@ type nonrec destination_type = KinesisFirehose [@ocaml.doc ""] | CloudWatchLogs 
 [@@ocaml.doc ""]
 
 type nonrec cloud_watch_logs_destination_details = {
-  log_group : string_ option; [@ocaml.doc "The name of the CloudWatch Logs log group.\n"]
+  log_group : string_ option; [@ocaml.doc "The name of the CloudWatch Logs log group."]
 }
-[@@ocaml.doc "The configuration details of the CloudWatch Logs destination.\n"]
+[@@ocaml.doc "The configuration details of the CloudWatch Logs destination."]
 
 type nonrec kinesis_firehose_destination_details = {
   delivery_stream : string_ option;
-      [@ocaml.doc "The name of the Kinesis Data Firehose delivery stream.\n"]
+      [@ocaml.doc "The name of the Kinesis Data Firehose delivery stream."]
 }
-[@@ocaml.doc "The configuration details of the Kinesis Data Firehose destination.\n"]
+[@@ocaml.doc "The configuration details of the Kinesis Data Firehose destination."]
 
 type nonrec destination_details = {
   kinesis_firehose_details : kinesis_firehose_destination_details option;
-      [@ocaml.doc "The configuration details of the Kinesis Data Firehose destination.\n"]
+      [@ocaml.doc "The configuration details of the Kinesis Data Firehose destination."]
   cloud_watch_logs_details : cloud_watch_logs_destination_details option;
-      [@ocaml.doc "The configuration details of the CloudWatch Logs destination.\n"]
+      [@ocaml.doc "The configuration details of the CloudWatch Logs destination."]
 }
 [@@ocaml.doc
   "Configuration details of either a CloudWatch Logs destination or Kinesis Data Firehose \
-   destination.\n"]
+   destination."]
 
 type nonrec log_format = JSON [@ocaml.doc ""] | TEXT [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec pending_log_delivery_configuration = {
-  log_format : log_format option; [@ocaml.doc "Returns the log format, either JSON or TEXT\n"]
+  log_format : log_format option; [@ocaml.doc "Returns the log format, either JSON or TEXT"]
   destination_details : destination_details option;
       [@ocaml.doc
         "Configuration details of either a CloudWatch Logs destination or Kinesis Data Firehose \
-         destination.\n"]
+         destination."]
   destination_type : destination_type option;
-      [@ocaml.doc
-        "Returns the destination type, either CloudWatch Logs or Kinesis Data Firehose.\n"]
+      [@ocaml.doc "Returns the destination type, either CloudWatch Logs or Kinesis Data Firehose."]
   log_type : log_type option;
-      [@ocaml.doc "Refers to {{:https://redis.io/commands/slowlog}slow-log} or engine-log..\n"]
+      [@ocaml.doc "Refers to {{: https://redis.io/commands/slowlog }slow-log} or engine-log.."]
 }
-[@@ocaml.doc "The log delivery configurations being modified \n"]
+[@@ocaml.doc "The log delivery configurations being modified"]
 
 type nonrec pending_log_delivery_configuration_list = pending_log_delivery_configuration list
 [@@ocaml.doc ""]
@@ -394,91 +388,90 @@ type nonrec replication_group_pending_modified_values = {
          the cluster mode to Compatible. Compatible mode allows your Valkey or Redis OSS clients \
          to connect using both cluster mode enabled and cluster mode disabled. After you migrate \
          all Valkey or Redis OSS clients to use cluster mode enabled, you can then complete \
-         cluster mode configuration and set the cluster mode to Enabled.\n"]
+         cluster mode configuration and set the cluster mode to Enabled."]
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
-         downtime.\n"]
+         downtime."]
   transit_encryption_enabled : boolean_optional option;
-      [@ocaml.doc "A flag that enables in-transit encryption when set to true.\n"]
+      [@ocaml.doc "A flag that enables in-transit encryption when set to true."]
   log_delivery_configurations : pending_log_delivery_configuration_list option;
-      [@ocaml.doc "The log delivery configurations being modified \n"]
-  user_groups : user_groups_update_status option; [@ocaml.doc "The user group being modified.\n"]
-  auth_token_status : auth_token_update_status option; [@ocaml.doc "The auth token status\n"]
+      [@ocaml.doc "The log delivery configurations being modified"]
+  user_groups : user_groups_update_status option; [@ocaml.doc "The user group being modified."]
+  auth_token_status : auth_token_update_status option; [@ocaml.doc "The auth token status"]
   resharding : resharding_status option;
-      [@ocaml.doc "The status of an online resharding operation.\n"]
+      [@ocaml.doc "The status of an online resharding operation."]
   automatic_failover_status : pending_automatic_failover_status option;
       [@ocaml.doc
-        "Indicates the status of automatic failover for this Valkey or Redis OSS replication group.\n"]
+        "Indicates the status of automatic failover for this Valkey or Redis OSS replication group."]
   primary_cluster_id : string_ option;
       [@ocaml.doc
         "The primary cluster ID that is applied immediately (if [--apply-immediately] was \
-         specified), or during the next maintenance window.\n"]
+         specified), or during the next maintenance window."]
 }
 [@@ocaml.doc
   "The settings to be applied to the Valkey or Redis OSS replication group, either immediately or \
-   during the next maintenance window.\n"]
+   during the next maintenance window."]
 
 type nonrec cluster_id_list = string_ list [@@ocaml.doc ""]
 
 type nonrec integer = int [@@ocaml.doc ""]
 
 type nonrec endpoint = {
-  port : integer option; [@ocaml.doc "The port number that the cache engine is listening on.\n"]
-  address : string_ option; [@ocaml.doc "The DNS hostname of the cache node.\n"]
+  port : integer option; [@ocaml.doc "The port number that the cache engine is listening on."]
+  address : string_ option; [@ocaml.doc "The DNS hostname of the cache node."]
 }
 [@@ocaml.doc
   "Represents the information required for client programs to connect to a cache node. This value \
-   is read-only.\n"]
+   is read-only."]
 
 type nonrec node_group_member = {
   current_role : string_ option;
       [@ocaml.doc
         "The role that is currently assigned to the node - [primary] or [replica]. This member is \
-         only applicable for Valkey or Redis OSS (cluster mode disabled) replication groups.\n"]
-  preferred_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the node group member.\n"]
+         only applicable for Valkey or Redis OSS (cluster mode disabled) replication groups."]
+  preferred_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the node group member."]
   preferred_availability_zone : string_ option;
-      [@ocaml.doc "The name of the Availability Zone in which the node is located.\n"]
+      [@ocaml.doc "The name of the Availability Zone in which the node is located."]
   read_endpoint : endpoint option;
       [@ocaml.doc
         "The information required for client programs to connect to a node for read operations. \
          The read endpoint is only applicable on Valkey or Redis OSS (cluster mode disabled) \
-         clusters.\n"]
+         clusters."]
   cache_node_id : string_ option;
       [@ocaml.doc
         "The ID of the node within its cluster. A node ID is a numeric identifier (0001, 0002, \
-         etc.).\n"]
-  cache_cluster_id : string_ option;
-      [@ocaml.doc "The ID of the cluster to which the node belongs.\n"]
+         etc.)."]
+  cache_cluster_id : string_ option; [@ocaml.doc "The ID of the cluster to which the node belongs."]
 }
-[@@ocaml.doc "Represents a single node within a node group (shard).\n"]
+[@@ocaml.doc "Represents a single node within a node group (shard)."]
 
 type nonrec node_group_member_list = node_group_member list [@@ocaml.doc ""]
 
 type nonrec node_group = {
   node_group_members : node_group_member_list option;
       [@ocaml.doc
-        "A list containing information about individual nodes within the node group (shard).\n"]
-  slots : string_ option; [@ocaml.doc "The keyspace for this node group (shard).\n"]
+        "A list containing information about individual nodes within the node group (shard)."]
+  slots : string_ option; [@ocaml.doc "The keyspace for this node group (shard)."]
   reader_endpoint : endpoint option;
       [@ocaml.doc
-        "The endpoint of the replica nodes in this node group (shard). This value is read-only.\n"]
+        "The endpoint of the replica nodes in this node group (shard). This value is read-only."]
   primary_endpoint : endpoint option;
-      [@ocaml.doc "The endpoint of the primary node in this node group (shard).\n"]
+      [@ocaml.doc "The endpoint of the primary node in this node group (shard)."]
   status : string_ option;
       [@ocaml.doc
         "The current state of this replication group - [creating], [available], [modifying], \
-         [deleting].\n"]
+         [deleting]."]
   node_group_id : string_ option;
       [@ocaml.doc
         "The identifier for the node group (shard). A Valkey or Redis OSS (cluster mode disabled) \
          replication group contains only 1 node group; therefore, the node group ID is 0001. A \
          Valkey or Redis OSS (cluster mode enabled) replication group contains 1 to 90 node groups \
-         numbered 0001 to 0090. Optionally, the user can provide the id for a node group. \n"]
+         numbered 0001 to 0090. Optionally, the user can provide the id for a node group."]
 }
 [@@ocaml.doc
   "Represents a collection of cache nodes in a replication group. One node in the node group is \
-   the read/write primary node. All the other nodes are read-only Replica nodes.\n"]
+   the read/write primary node. All the other nodes are read-only Replica nodes."]
 
 type nonrec node_group_list = node_group list [@@ocaml.doc ""]
 
@@ -509,22 +502,22 @@ type nonrec log_delivery_configuration_status =
 
 type nonrec log_delivery_configuration = {
   message : string_ option;
-      [@ocaml.doc "Returns an error message for the log delivery configuration.\n"]
+      [@ocaml.doc "Returns an error message for the log delivery configuration."]
   status : log_delivery_configuration_status option;
       [@ocaml.doc
         "Returns the log delivery configuration status. Values are one of [enabling] | [disabling] \
-         | [modifying] | [active] | [error] \n"]
-  log_format : log_format option; [@ocaml.doc "Returns the log format, either JSON or TEXT.\n"]
+         | [modifying] | [active] | [error]"]
+  log_format : log_format option; [@ocaml.doc "Returns the log format, either JSON or TEXT."]
   destination_details : destination_details option;
       [@ocaml.doc
         "Configuration details of either a CloudWatch Logs destination or Kinesis Data Firehose \
-         destination.\n"]
+         destination."]
   destination_type : destination_type option;
-      [@ocaml.doc "Returns the destination type, either [cloudwatch-logs] or [kinesis-firehose].\n"]
+      [@ocaml.doc "Returns the destination type, either [cloudwatch-logs] or [kinesis-firehose]."]
   log_type : log_type option;
-      [@ocaml.doc "Refers to {{:https://redis.io/commands/slowlog}slow-log} or engine-log.\n"]
+      [@ocaml.doc "Refers to {{: https://redis.io/commands/slowlog }slow-log} or engine-log."]
 }
-[@@ocaml.doc "Returns the destination, format and type of the logs. \n"]
+[@@ocaml.doc "Returns the destination, format and type of the logs."]
 
 type nonrec log_delivery_configuration_list = log_delivery_configuration list [@@ocaml.doc ""]
 
@@ -557,166 +550,157 @@ type nonrec effective_durability =
 type nonrec replication_group = {
   effective_durability : effective_durability option;
       [@ocaml.doc
-        "The effective durability of the replication group. When [Durability] is set to [default], \
-         the service resolves the actual durability based on the engine version, cluster mode, and \
-         other parameters. This field reflects the resolved value. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Durability.Configuring.html}Configuring \
-         Durability}.\n"]
+        "The effective durability of the replication group. When \
+         {!type-replication_group.durability} is set to [default], the service resolves the actual \
+         durability based on the engine version, cluster mode, and other parameters. This field \
+         reflects the resolved value. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Durability.Configuring.html \
+         }Configuring Durability}."]
   durability : durability option;
       [@ocaml.doc
-        "The durability setting of the replication group. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html}Durability}.\n"]
+        "The durability setting of the replication group. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html }Durability}."]
   engine : string_ option;
       [@ocaml.doc
-        "The engine used in a replication group. The options are valkey, memcached or redis.\n"]
+        "The engine used in a replication group. The options are valkey, memcached or redis."]
   cluster_mode : cluster_mode option;
       [@ocaml.doc
         "Enabled or Disabled. To modify cluster mode from Disabled to Enabled, you must first set \
          the cluster mode to Compatible. Compatible mode allows your Valkey or Redis OSS clients \
          to connect using both cluster mode enabled and cluster mode disabled. After you migrate \
          all Valkey or Redis OSS clients to use cluster mode enabled, you can then complete \
-         cluster mode configuration and set the cluster mode to Enabled.\n"]
+         cluster mode configuration and set the cluster mode to Enabled."]
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
-         downtime.\n"]
+         downtime."]
   ip_discovery : ip_discovery option;
       [@ocaml.doc
         "The network type you choose when modifying a cluster, either [ipv4] | [ipv6]. IPv6 is \
          supported for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 \
-         or Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         or Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   network_type : network_type option;
       [@ocaml.doc
         "Must be either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using \
          Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 or Memcached engine version \
-         1.6.6 and above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro \
-         system}.\n"]
+         1.6.6 and above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro \
+         system}."]
   auto_minor_version_upgrade : boolean_ option;
       [@ocaml.doc
         "If you are running Valkey 7.2 and above, or Redis OSS engine version 6.0 and above, set \
          this parameter to yes if you want to opt-in to the next auto minor version upgrade \
-         campaign. This parameter is disabled for previous versions. \n"]
+         campaign. This parameter is disabled for previous versions."]
   data_tiering : data_tiering_status option;
       [@ocaml.doc
         "Enables data tiering. Data tiering is only supported for replication groups using the \
          r6gd node type. This parameter must be set to true when using r6gd nodes. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html}Data \
-         tiering}.\n"]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html }Data tiering}."]
   replication_group_create_time : t_stamp option;
-      [@ocaml.doc "The date and time when the cluster was created.\n"]
+      [@ocaml.doc "The date and time when the cluster was created."]
   log_delivery_configurations : log_delivery_configuration_list option;
-      [@ocaml.doc "Returns the destination, format and type of the logs. \n"]
+      [@ocaml.doc "Returns the destination, format and type of the logs."]
   user_group_ids : user_group_id_list option;
-      [@ocaml.doc "The ID of the user group associated to the replication group.\n"]
-  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the replication group.\n"]
+      [@ocaml.doc "The ID of the user group associated to the replication group."]
+  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the replication group."]
   storage_encryption_type : storage_encryption_type option;
       [@ocaml.doc
         "Indicates the type of encryption for data stored at rest in the replication group. The \
          value is [none] if at-rest encryption is not enabled, [sse-elasticache] if an ElastiCache \
-         service-managed key is used, or [sse-kms] if a customer-managed KMS key is used.\n"]
+         service-managed key is used, or [sse-kms] if a customer-managed KMS key is used."]
   kms_key_id : string_ option;
-      [@ocaml.doc "The ID of the KMS key used to encrypt the disk in the cluster.\n"]
+      [@ocaml.doc "The ID of the KMS key used to encrypt the disk in the cluster."]
   member_clusters_outpost_arns : replication_group_outpost_arn_list option;
-      [@ocaml.doc "The outpost ARNs of the replication group's member clusters.\n"]
+      [@ocaml.doc "The outpost ARNs of the replication group's member clusters."]
   at_rest_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables encryption at-rest on the cluster when set to [true]. In some cases, \
          encryption at-rest may be enabled even when this value is false. Use \
-         [StorageEncryptionType] to view the effective encryption state of a cluster.\n\n\
-        \ You cannot modify the value of [AtRestEncryptionEnabled] after the cluster is created.\n\
-        \ \n\
-        \  Default: [true] when using Valkey, [false] when using Redis OSS\n\
-        \  "]
+         {!type-replication_group.storage_encryption_type} to view the effective encryption state \
+         of a cluster.\n\n\
+        \ You cannot modify the value of {!type-replication_group.at_rest_encryption_enabled} \
+         after the cluster is created.\n\n\
+        \ Default: [true] when using Valkey, [false] when using Redis OSS"]
   transit_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables in-transit encryption when set to [true].\n\n\
         \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \ \n\
-        \  Default: [false] \n\
-        \  "]
+         Redis OSS version [3.2.6], [4.x] or later.\n\n\
+        \ Default: [false]"]
   auth_token_last_modified_date : t_stamp option;
-      [@ocaml.doc "The date the auth token was last modified\n"]
+      [@ocaml.doc "The date the auth token was last modified"]
   auth_token_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables using an [AuthToken] (password) when issuing Valkey or Redis OSS \
          commands.\n\n\
-        \ Default: [false] \n\
-        \ "]
+        \ Default: [false]"]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The name of the compute and memory capacity node type for each node in the replication \
-         group.\n"]
+         group."]
   cluster_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag indicating whether or not this replication group is cluster enabled; i.e., whether \
          its data can be partitioned across multiple shards (API/CLI: node groups).\n\n\
-        \ Valid values: [true] | [false] \n\
-        \ "]
+        \ Valid values: [true] | [false]"]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
          your node group (shard).\n\n\
-        \ Example: [05:00-09:00] \n\
-        \ \n\
-        \  If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
-         time range.\n\
-        \  \n\
-        \    This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \    \n\
-        \     "]
+        \ Example: [05:00-09:00] \n\n\
+        \ If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
+         time range.\n\n\
+        \  This parameter is only valid if the {!type-replication_group.engine} parameter is \
+         [redis]."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic cluster snapshots before \
-         deleting them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot that was \
-         taken today is retained for 5 days before being deleted.\n\n\
-        \   If the value of [SnapshotRetentionLimit] is set to zero (0), backups are turned off.\n\
-        \  \n\
-        \   "]
+         deleting them. For example, if you set {!type-replication_group.snapshot_retention_limit} \
+         to 5, a snapshot that was taken today is retained for 5 days before being deleted.\n\n\
+        \   If the value of {!type-replication_group.snapshot_retention_limit} is set to zero (0), \
+         backups are turned off."]
   configuration_endpoint : endpoint option;
       [@ocaml.doc
         "The configuration endpoint for this replication group. Use the configuration endpoint to \
-         connect to this replication group.\n"]
+         connect to this replication group."]
   multi_a_z : multi_az_status option;
       [@ocaml.doc
         "A flag indicating if you have Multi-AZ enabled to enhance fault tolerance. For more \
-         information, see \
-         {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html}Minimizing \
-         Downtime: Multi-AZ} \n"]
+         information, see {{: \
+         http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html }Minimizing \
+         Downtime: Multi-AZ}"]
   automatic_failover : automatic_failover_status option;
       [@ocaml.doc
-        "Indicates the status of automatic failover for this Valkey or Redis OSS replication group.\n"]
+        "Indicates the status of automatic failover for this Valkey or Redis OSS replication group."]
   snapshotting_cluster_id : string_ option;
       [@ocaml.doc
-        "The cluster ID that is used as the daily snapshot source for the replication group.\n"]
+        "The cluster ID that is used as the daily snapshot source for the replication group."]
   node_groups : node_group_list option;
       [@ocaml.doc
         "A list of node groups in this replication group. For Valkey or Redis OSS (cluster mode \
          disabled) replication groups, this is a single-element list. For Valkey or Redis OSS \
          (cluster mode enabled) replication groups, the list contains an entry for each node group \
-         (shard).\n"]
+         (shard)."]
   member_clusters : cluster_id_list option;
-      [@ocaml.doc "The names of all the cache clusters that are part of this replication group.\n"]
+      [@ocaml.doc "The names of all the cache clusters that are part of this replication group."]
   pending_modified_values : replication_group_pending_modified_values option;
       [@ocaml.doc
         "A group of settings to be applied to the replication group, either immediately or during \
-         the next maintenance window.\n"]
+         the next maintenance window."]
   status : string_ option;
       [@ocaml.doc
         "The current state of this replication group - [creating], [available], [modifying], \
-         [deleting], [create-failed], [snapshotting].\n"]
+         [deleting], [create-failed], [snapshotting]."]
   global_replication_group_info : global_replication_group_info option;
       [@ocaml.doc
         "The name of the Global datastore and role of this replication group in the Global \
-         datastore.\n"]
+         datastore."]
   description : string_ option;
-      [@ocaml.doc "The user supplied description of the replication group.\n"]
-  replication_group_id : string_ option; [@ocaml.doc "The identifier for the replication group.\n"]
+      [@ocaml.doc "The user supplied description of the replication group."]
+  replication_group_id : string_ option; [@ocaml.doc "The identifier for the replication group."]
 }
-[@@ocaml.doc
-  "Contains all of the attributes of a specific Valkey or Redis OSS replication group.\n"]
+[@@ocaml.doc "Contains all of the attributes of a specific Valkey or Redis OSS replication group."]
 
 type nonrec test_migration_response = {
   replication_group : replication_group option; [@ocaml.doc ""]
@@ -724,43 +708,43 @@ type nonrec test_migration_response = {
 [@@ocaml.doc ""]
 
 type nonrec customer_node_endpoint = {
-  port : integer_optional option; [@ocaml.doc "The port of the node endpoint\n"]
-  address : string_ option; [@ocaml.doc "The address of the node endpoint\n"]
+  port : integer_optional option; [@ocaml.doc "The port of the node endpoint"]
+  address : string_ option; [@ocaml.doc "The address of the node endpoint"]
 }
-[@@ocaml.doc "The endpoint from which data should be migrated.\n"]
+[@@ocaml.doc "The endpoint from which data should be migrated."]
 
 type nonrec customer_node_endpoint_list = customer_node_endpoint list [@@ocaml.doc ""]
 
 type nonrec test_migration_message = {
   customer_node_endpoint_list : customer_node_endpoint_list;
       [@ocaml.doc
-        " List of endpoints from which data should be migrated. List should have only one element. \n"]
+        "List of endpoints from which data should be migrated. List should have only one element."]
   replication_group_id : string_;
-      [@ocaml.doc " The ID of the replication group to which data is to be migrated. \n"]
+      [@ocaml.doc "The ID of the replication group to which data is to be migrated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec replication_group_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The specified replication group does not exist.\n"]
+[@@ocaml.doc "The specified replication group does not exist."]
 
 type nonrec replication_group_already_under_migration_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The targeted replication group is not available. \n"]
+[@@ocaml.doc "The targeted replication group is not available."]
 
 type nonrec invalid_replication_group_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The requested replication group is not in the [available] state.\n"]
+[@@ocaml.doc "The requested replication group is not in the [available] state."]
 
 type nonrec aws_query_error_message = string [@@ocaml.doc ""]
 
 type nonrec invalid_parameter_value_exception = {
-  message : aws_query_error_message option; [@ocaml.doc "A parameter value is invalid.\n"]
+  message : aws_query_error_message option; [@ocaml.doc "A parameter value is invalid."]
 }
-[@@ocaml.doc "The value for a parameter is invalid.\n"]
+[@@ocaml.doc "The value for a parameter is invalid."]
 
 type nonrec test_failover_result = { replication_group : replication_group option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -768,7 +752,7 @@ type nonrec test_failover_result = { replication_group : replication_group optio
 type nonrec test_failover_not_available_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The [TestFailover] action is not available.\n"]
+[@@ocaml.doc "The [TestFailover] action is not available."]
 
 type nonrec allowed_node_group_id = string [@@ocaml.doc ""]
 
@@ -777,81 +761,81 @@ type nonrec test_failover_message = {
       [@ocaml.doc
         "The name of the node group (called shard in the console) in this replication group on \
          which automatic failover is to be tested. You may test automatic failover on up to 15 \
-         node groups in any rolling 24-hour period.\n"]
+         node groups in any rolling 24-hour period."]
   replication_group_id : string_;
       [@ocaml.doc
         "The name of the replication group (console: cluster) whose automatic failover is being \
-         tested by this operation.\n"]
+         tested by this operation."]
 }
 [@@ocaml.doc ""]
 
 type nonrec node_group_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "The node group specified by the [NodeGroupId] parameter could not be found. Please verify that \
-   the node group exists and that you spelled the [NodeGroupId] value correctly.\n"]
+   the node group exists and that you spelled the [NodeGroupId] value correctly."]
 
 type nonrec invalid_parameter_combination_exception = {
   message : aws_query_error_message option;
-      [@ocaml.doc "Two or more parameters that must not be used together were used together.\n"]
+      [@ocaml.doc "Two or more parameters that must not be used together were used together."]
 }
-[@@ocaml.doc "Two or more incompatible parameters were specified.\n"]
+[@@ocaml.doc "Two or more incompatible parameters were specified."]
 
 type nonrec invalid_kms_key_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The KMS key supplied is not valid.\n"]
+[@@ocaml.doc "The KMS key supplied is not valid."]
 
 type nonrec invalid_cache_cluster_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The requested cluster is not in the [available] state.\n"]
+[@@ocaml.doc "The requested cluster is not in the [available] state."]
 
 type nonrec api_call_rate_for_customer_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The customer has exceeded the allowed rate of API calls.\n"]
+[@@ocaml.doc "The customer has exceeded the allowed rate of API calls."]
 
 type nonrec tag_quota_per_resource_exceeded = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "The request cannot be processed because it would cause the resource to have more than the \
-   allowed number of tags. The maximum number of tags permitted on a resource is 50.\n"]
+   allowed number of tags. The maximum number of tags permitted on a resource is 50."]
 
 type nonrec tag_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested tag was not found on this resource.\n"]
+[@@ocaml.doc "The requested tag was not found on this resource."]
 
 type nonrec tag = {
-  value : string_ option; [@ocaml.doc "The tag's value. May be null.\n"]
-  key : string_ option; [@ocaml.doc "The key for the tag. May not be null.\n"]
+  value : string_ option; [@ocaml.doc "The tag's value. May be null."]
+  key : string_ option; [@ocaml.doc "The key for the tag. May not be null."]
 }
 [@@ocaml.doc
   "A tag that can be added to an ElastiCache cluster or replication group. Tags are composed of a \
    Key/Value pair. You can use tags to categorize and track all your ElastiCache resources, with \
    the exception of global replication group. When you add or remove tags on replication groups, \
    those actions will be replicated to all nodes in the replication group. A tag with a null Value \
-   is permitted.\n"]
+   is permitted."]
 
 type nonrec tag_list = tag list [@@ocaml.doc ""]
 
 type nonrec tag_list_message = {
-  tag_list : tag_list option; [@ocaml.doc "A list of tags as key-value pairs.\n"]
+  tag_list : tag_list option; [@ocaml.doc "A list of tags as key-value pairs."]
 }
 [@@ocaml.doc
   "Represents the output from the [AddTagsToResource], [ListTagsForResource], and \
-   [RemoveTagsFromResource] operations.\n"]
+   [RemoveTagsFromResource] operations."]
 
 type nonrec subnet_outpost = {
-  subnet_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the subnet.\n"]
+  subnet_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the subnet."]
 }
-[@@ocaml.doc "The ID of the outpost subnet.\n"]
+[@@ocaml.doc "The ID of the outpost subnet."]
 
 type nonrec subnet_not_allowed_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc
   "At least one subnet ID does not match the other subnet IDs. This mismatch typically occurs when \
    a user sets one subnet ID to a regional Availability Zone and a different one to an outpost. Or \
-   when a user sets the subnet ID to an Outpost when not subscribed on this service.\n"]
+   when a user sets the subnet ID to an Outpost when not subscribed on this service."]
 
 type nonrec availability_zone = {
-  name : string_ option; [@ocaml.doc "The name of the Availability Zone.\n"]
+  name : string_ option; [@ocaml.doc "The name of the Availability Zone."]
 }
-[@@ocaml.doc "Describes an Availability Zone in which the cluster is launched.\n"]
+[@@ocaml.doc "Describes an Availability Zone in which the cluster is launched."]
 
 type nonrec network_type_list = network_type list [@@ocaml.doc ""]
 
@@ -860,20 +844,20 @@ type nonrec subnet = {
       [@ocaml.doc
         "Either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using Valkey 7.2 \
          and above, Redis OSS engine version 6.2 to 7.1 or Memcached engine version 1.6.6 and \
-         above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
-  subnet_outpost : subnet_outpost option; [@ocaml.doc "The outpost ARN of the subnet.\n"]
+         above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
+  subnet_outpost : subnet_outpost option; [@ocaml.doc "The outpost ARN of the subnet."]
   subnet_availability_zone : availability_zone option;
-      [@ocaml.doc "The Availability Zone associated with the subnet.\n"]
-  subnet_identifier : string_ option; [@ocaml.doc "The unique identifier for the subnet.\n"]
+      [@ocaml.doc "The Availability Zone associated with the subnet."]
+  subnet_identifier : string_ option; [@ocaml.doc "The unique identifier for the subnet."]
 }
 [@@ocaml.doc
   "Represents the subnet associated with a cluster. This parameter refers to subnets defined in \
-   Amazon Virtual Private Cloud (Amazon VPC) and used with ElastiCache.\n"]
+   Amazon Virtual Private Cloud (Amazon VPC) and used with ElastiCache."]
 
 type nonrec subnet_list = subnet list [@@ocaml.doc ""]
 
 type nonrec subnet_in_use = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested subnet is being used by another cache subnet group.\n"]
+[@@ocaml.doc "The requested subnet is being used by another cache subnet group."]
 
 type nonrec subnet_ids_list = string_ list [@@ocaml.doc ""]
 
@@ -888,9 +872,9 @@ type nonrec start_migration_message = {
   customer_node_endpoint_list : customer_node_endpoint_list;
       [@ocaml.doc
         "List of endpoints from which data should be migrated. For Valkey or Redis OSS (cluster \
-         mode disabled), the list should have only one element.\n"]
+         mode disabled), the list should have only one element."]
   replication_group_id : string_;
-      [@ocaml.doc "The ID of the replication group to which data should be migrated.\n"]
+      [@ocaml.doc "The ID of the replication group to which data should be migrated."]
 }
 [@@ocaml.doc ""]
 
@@ -908,10 +892,10 @@ type nonrec source_type =
 
 type nonrec snapshot_quota_exceeded_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc
-  "The request cannot be processed because it would exceed the maximum number of snapshots.\n"]
+  "The request cannot be processed because it would exceed the maximum number of snapshots."]
 
 type nonrec snapshot_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested snapshot name does not refer to an existing snapshot.\n"]
+[@@ocaml.doc "The requested snapshot name does not refer to an existing snapshot."]
 
 type nonrec availability_zones_list = string_ list [@@ocaml.doc ""]
 
@@ -919,50 +903,52 @@ type nonrec outpost_arns_list = string_ list [@@ocaml.doc ""]
 
 type nonrec node_group_configuration = {
   replica_outpost_arns : outpost_arns_list option;
-      [@ocaml.doc "The outpost ARN of the node replicas.\n"]
-  primary_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the primary node.\n"]
+      [@ocaml.doc "The outpost ARN of the node replicas."]
+  primary_outpost_arn : string_ option; [@ocaml.doc "The outpost ARN of the primary node."]
   replica_availability_zones : availability_zones_list option;
       [@ocaml.doc
         "A list of Availability Zones to be used for the read replicas. The number of Availability \
-         Zones in this list must match the value of [ReplicaCount] or [ReplicasPerNodeGroup] if \
-         not specified.\n"]
+         Zones in this list must match the value of {!type-node_group_configuration.replica_count} \
+         or [ReplicasPerNodeGroup] if not specified."]
   primary_availability_zone : string_ option;
       [@ocaml.doc
-        "The Availability Zone where the primary node of this node group (shard) is launched.\n"]
+        "The Availability Zone where the primary node of this node group (shard) is launched."]
   replica_count : integer_optional option;
-      [@ocaml.doc "The number of read replica nodes in this node group (shard).\n"]
+      [@ocaml.doc "The number of read replica nodes in this node group (shard)."]
   slots : string_ option;
       [@ocaml.doc
         "A string that specifies the keyspace for a particular node group. Keyspaces range from 0 \
          to 16,383. The string is in the format [startkey-endkey].\n\n\
-        \ Example: [\"0-3999\"] \n\
-        \ "]
+        \ Example: [\"0-3999\"]"]
   node_group_id : allowed_node_group_id option;
       [@ocaml.doc
         "Either the ElastiCache supplied 4-digit id or a user supplied id for the node group these \
-         configuration values apply to.\n"]
+         configuration values apply to."]
 }
 [@@ocaml.doc
   "Node group (shard) configuration options. Each node group (shard) configuration has the \
-   following: [Slots], [PrimaryAvailabilityZone], [ReplicaAvailabilityZones], [ReplicaCount].\n"]
+   following: {!type-node_group_configuration.slots}, \
+   {!type-node_group_configuration.primary_availability_zone}, \
+   {!type-node_group_configuration.replica_availability_zones}, \
+   {!type-node_group_configuration.replica_count}."]
 
 type nonrec node_snapshot = {
   snapshot_create_time : t_stamp option;
       [@ocaml.doc
         "The date and time when the source node's metadata and cache data set was obtained for the \
-         snapshot.\n"]
+         snapshot."]
   cache_node_create_time : t_stamp option;
-      [@ocaml.doc "The date and time when the cache node was created in the source cluster.\n"]
-  cache_size : string_ option; [@ocaml.doc "The size of the cache on the source cache node.\n"]
+      [@ocaml.doc "The date and time when the cache node was created in the source cluster."]
+  cache_size : string_ option; [@ocaml.doc "The size of the cache on the source cache node."]
   node_group_configuration : node_group_configuration option;
-      [@ocaml.doc "The configuration for the source node group (shard).\n"]
+      [@ocaml.doc "The configuration for the source node group (shard)."]
   cache_node_id : string_ option;
-      [@ocaml.doc "The cache node identifier for the node in the source cluster.\n"]
+      [@ocaml.doc "The cache node identifier for the node in the source cluster."]
   node_group_id : string_ option;
-      [@ocaml.doc "A unique identifier for the source node group (shard).\n"]
-  cache_cluster_id : string_ option; [@ocaml.doc "A unique identifier for the source cluster.\n"]
+      [@ocaml.doc "A unique identifier for the source node group (shard)."]
+  cache_cluster_id : string_ option; [@ocaml.doc "A unique identifier for the source cluster."]
 }
-[@@ocaml.doc "Represents an individual cache node in a snapshot of a cluster.\n"]
+[@@ocaml.doc "Represents an individual cache node in a snapshot of a cluster."]
 
 type nonrec node_snapshot_list = node_snapshot list [@@ocaml.doc ""]
 
@@ -971,261 +957,172 @@ type nonrec snapshot = {
       [@ocaml.doc
         "The durability setting of the cluster when the snapshot was taken. When restoring from \
          this snapshot, the cluster uses this durability setting unless overridden in the restore \
-         request. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html}Durability}.\n"]
+         request. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html }Durability}."]
   data_tiering : data_tiering_status option;
       [@ocaml.doc
         "Enables data tiering. Data tiering is only supported for replication groups using the \
          r6gd node type. This parameter must be set to true when using r6gd nodes. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html}Data \
-         tiering}.\n"]
-  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the snapshot.\n"]
-  kms_key_id : string_ option; [@ocaml.doc "The ID of the KMS key used to encrypt the snapshot.\n"]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html }Data tiering}."]
+  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the snapshot."]
+  kms_key_id : string_ option; [@ocaml.doc "The ID of the KMS key used to encrypt the snapshot."]
   node_snapshots : node_snapshot_list option;
-      [@ocaml.doc "A list of the cache nodes in the source cluster.\n"]
+      [@ocaml.doc "A list of the cache nodes in the source cluster."]
   automatic_failover : automatic_failover_status option;
       [@ocaml.doc
         "Indicates the status of automatic failover for the source Valkey or Redis OSS replication \
-         group.\n"]
+         group."]
   num_node_groups : integer_optional option;
       [@ocaml.doc
         "The number of node groups (shards) in this snapshot. When restoring from a snapshot, the \
          number of node groups (shards) in the snapshot and in the restored replication group must \
-         be the same.\n"]
+         be the same."]
   snapshot_window : string_ option;
       [@ocaml.doc
-        "The daily time range during which ElastiCache takes daily snapshots of the source cluster.\n"]
+        "The daily time range during which ElastiCache takes daily snapshots of the source cluster."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "For an automatic snapshot, the number of days for which ElastiCache retains the snapshot \
          before deleting it.\n\n\
-        \ For manual snapshots, this field reflects the [SnapshotRetentionLimit] for the source \
-         cluster when the snapshot was created. This field is otherwise ignored: Manual snapshots \
-         do not expire, and can only be deleted using the [DeleteSnapshot] operation. \n\
-        \ \n\
-        \   {b Important} If the value of SnapshotRetentionLimit is set to zero (0), backups are \
-         turned off.\n\
-        \  "]
+        \ For manual snapshots, this field reflects the {!type-snapshot.snapshot_retention_limit} \
+         for the source cluster when the snapshot was created. This field is otherwise ignored: \
+         Manual snapshots do not expire, and can only be deleted using the [DeleteSnapshot] \
+         operation. \n\n\
+        \  {b Important} If the value of SnapshotRetentionLimit is set to zero (0), backups are \
+         turned off."]
   auto_minor_version_upgrade : boolean_ option;
       [@ocaml.doc
         "\194\160If you are running Valkey 7.2 and above or Redis OSS engine version 6.0 and \
          above, set this parameter to yes if you want to opt-in to the next auto minor version \
-         upgrade campaign. This parameter is disabled for previous versions.\194\160 \n"]
+         upgrade campaign. This parameter is disabled for previous versions.\194\160"]
   vpc_id : string_ option;
       [@ocaml.doc
         "The Amazon Virtual Private Cloud identifier (VPC ID) of the cache subnet group for the \
-         source cluster.\n"]
+         source cluster."]
   cache_subnet_group_name : string_ option;
-      [@ocaml.doc "The name of the cache subnet group associated with the source cluster.\n"]
+      [@ocaml.doc "The name of the cache subnet group associated with the source cluster."]
   cache_parameter_group_name : string_ option;
-      [@ocaml.doc "The cache parameter group that is associated with the source cluster.\n"]
+      [@ocaml.doc "The cache parameter group that is associated with the source cluster."]
   port : integer_optional option;
-      [@ocaml.doc "The port number used by each cache nodes in the source cluster.\n"]
+      [@ocaml.doc "The port number used by each cache nodes in the source cluster."]
   topic_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) for the topic used by the source cluster for publishing \
-         notifications.\n"]
+         notifications."]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
          minimum maintenance window is a 60 minute period.\n\n\
-        \ Valid values for [ddd] are:\n\
+        \ Valid values for [ddd] are:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [sun] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [mon] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [tue] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [wed] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [thu] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [fri] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [sat] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Example: [sun:23:00-mon:01:30] \n\
-        \   "]
+         {ul {- [sun]} {- [mon]} {- [tue]} {- [wed]} {- [thu]} {- [fri]} {- [sat]}}\n\
+        \ Example: [sun:23:00-mon:01:30]"]
   cache_cluster_create_time : t_stamp option;
-      [@ocaml.doc "The date and time when the source cluster was created.\n"]
+      [@ocaml.doc "The date and time when the source cluster was created."]
   preferred_outpost_arn : string_ option;
-      [@ocaml.doc "The ARN (Amazon Resource Name) of the preferred outpost.\n"]
+      [@ocaml.doc "The ARN (Amazon Resource Name) of the preferred outpost."]
   preferred_availability_zone : string_ option;
-      [@ocaml.doc "The name of the Availability Zone in which the source cluster is located.\n"]
+      [@ocaml.doc "The name of the Availability Zone in which the source cluster is located."]
   num_cache_nodes : integer_optional option;
       [@ocaml.doc
         "The number of cache nodes in the source cluster.\n\n\
         \ For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
-         Memcached, this value must be between 1 and 40.\n\
-        \ "]
+         Memcached, this value must be between 1 and 40."]
   engine_version : string_ option;
-      [@ocaml.doc "The version of the cache engine version that is used by the source cluster.\n"]
+      [@ocaml.doc "The version of the cache engine version that is used by the source cluster."]
   engine : string_ option;
       [@ocaml.doc
-        "The name of the cache engine ([memcached] or [redis]) used by the source cluster.\n"]
+        "The name of the cache engine ([memcached] or [redis]) used by the source cluster."]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The name of the compute and memory capacity node type for the source cluster.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   snapshot_source : string_ option;
       [@ocaml.doc
         "Indicates whether the snapshot is from an automatic backup ([automated]) or was created \
-         manually ([manual]).\n"]
+         manually ([manual])."]
   snapshot_status : string_ option;
       [@ocaml.doc
         "The status of the snapshot. Valid values: [creating] | [available] | [restoring] | \
-         [copying] | [deleting].\n"]
+         [copying] | [deleting]."]
   cache_cluster_id : string_ option;
-      [@ocaml.doc "The user-supplied identifier of the source cluster.\n"]
+      [@ocaml.doc "The user-supplied identifier of the source cluster."]
   replication_group_description : string_ option;
-      [@ocaml.doc "A description of the source replication group.\n"]
+      [@ocaml.doc "A description of the source replication group."]
   replication_group_id : string_ option;
-      [@ocaml.doc "The unique identifier of the source replication group.\n"]
+      [@ocaml.doc "The unique identifier of the source replication group."]
   snapshot_name : string_ option;
       [@ocaml.doc
         "The name of a snapshot. For an automatic snapshot, the name is system-generated. For a \
-         manual snapshot, this is the user-provided name.\n"]
+         manual snapshot, this is the user-provided name."]
 }
 [@@ocaml.doc
   "Represents a copy of an entire Valkey or Redis OSS cluster as of the time when the snapshot was \
-   taken.\n"]
+   taken."]
 
 type nonrec snapshot_list = snapshot list [@@ocaml.doc ""]
 
@@ -1234,145 +1131,137 @@ type nonrec snapshot_feature_not_supported_fault = {
 }
 [@@ocaml.doc
   "You attempted one of the following operations:\n\n\
-  \ {ul\n\
-  \       {-  Creating a snapshot of a Valkey or Redis OSS cluster running on a [cache.t1.micro] \
-   cache node.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Creating a snapshot of a cluster that is running Memcached rather than Valkey or \
-   Redis OSS.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   Neither of these are supported by ElastiCache.\n\
-  \   "]
+  \ \n\
+   {ul {- Creating a snapshot of a Valkey or Redis OSS cluster running on a [cache.t1.micro] cache \
+   node.} {- Creating a snapshot of a cluster that is running Memcached rather than Valkey or \
+   Redis OSS.}}\n\
+  \ Neither of these are supported by ElastiCache."]
 
 type nonrec snapshot_arns_list = string_ list [@@ocaml.doc ""]
 
 type nonrec snapshot_already_exists_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "You already have a snapshot with the given name.\n"]
+[@@ocaml.doc "You already have a snapshot with the given name."]
 
 type nonrec service_update = {
   estimated_update_time : string_ option;
-      [@ocaml.doc "The estimated length of time the service update will take\n"]
+      [@ocaml.doc "The estimated length of time the service update will take"]
   auto_update_after_recommended_apply_by_date : boolean_optional option;
       [@ocaml.doc
         "Indicates whether the service update will be automatically applied once the recommended \
-         apply-by date has expired. \n"]
+         apply-by date has expired."]
   engine_version : string_ option;
       [@ocaml.doc
         "The Elasticache engine version to which the update applies. Either Valkey, Redis OSS or \
-         Memcached engine version.\n"]
+         Memcached engine version."]
   engine : string_ option;
       [@ocaml.doc
-        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached.\n"]
+        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached."]
   service_update_type : service_update_type option;
-      [@ocaml.doc "Reflects the nature of the service update\n"]
-  service_update_description : string_ option;
-      [@ocaml.doc "Provides details of the service update\n"]
+      [@ocaml.doc "Reflects the nature of the service update"]
+  service_update_description : string_ option; [@ocaml.doc "Provides details of the service update"]
   service_update_status : service_update_status option;
-      [@ocaml.doc "The status of the service update\n"]
+      [@ocaml.doc "The status of the service update"]
   service_update_recommended_apply_by_date : t_stamp option;
       [@ocaml.doc
         "The recommendend date to apply the service update in order to ensure compliance. For \
-         information on compliance, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-compliance.html#elasticache-compliance-self-service}Self-Service \
-         Security Updates for Compliance}.\n"]
+         information on compliance, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/elasticache-compliance.html#elasticache-compliance-self-service \
+         }Self-Service Security Updates for Compliance}."]
   service_update_severity : service_update_severity option;
-      [@ocaml.doc "The severity of the service update\n"]
+      [@ocaml.doc "The severity of the service update"]
   service_update_end_date : t_stamp option;
-      [@ocaml.doc "The date after which the service update is no longer available\n"]
+      [@ocaml.doc "The date after which the service update is no longer available"]
   service_update_release_date : t_stamp option;
-      [@ocaml.doc "The date when the service update is initially available\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
+      [@ocaml.doc "The date when the service update is initially available"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
 }
-[@@ocaml.doc "An update that you can apply to your Valkey or Redis OSS clusters.\n"]
+[@@ocaml.doc "An update that you can apply to your Valkey or Redis OSS clusters."]
 
 type nonrec service_update_list = service_update list [@@ocaml.doc ""]
 
 type nonrec service_updates_message = {
-  service_updates : service_update_list option; [@ocaml.doc "A list of service updates\n"]
+  service_updates : service_update_list option; [@ocaml.doc "A list of service updates"]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by [MaxRecords]."]
 }
 [@@ocaml.doc ""]
 
 type nonrec service_update_status_list = service_update_status list [@@ocaml.doc ""]
 
 type nonrec service_update_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The service update doesn't exist\n"]
+[@@ocaml.doc "The service update doesn't exist"]
 
 type nonrec service_linked_role_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The specified service linked role (SLR) was not found.\n"]
+[@@ocaml.doc "The specified service linked role (SLR) was not found."]
 
 type nonrec serverless_cache_snapshot_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The number of serverless cache snapshots exceeds the customer snapshot quota. Available for \
-   Valkey, Redis OSS and Serverless Memcached only.\n"]
+   Valkey, Redis OSS and Serverless Memcached only."]
 
 type nonrec serverless_cache_snapshot_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "This serverless cache snapshot could not be found or does not exist. Available for Valkey, \
-   Redis OSS and Serverless Memcached only.\n"]
+   Redis OSS and Serverless Memcached only."]
 
 type nonrec serverless_cache_configuration = {
   major_engine_version : string_ option;
-      [@ocaml.doc "The engine version number that the serverless cache is configured with.\n"]
-  engine : string_ option; [@ocaml.doc "The engine that the serverless cache is configured with.\n"]
-  serverless_cache_name : string_ option; [@ocaml.doc "The identifier of a serverless cache.\n"]
+      [@ocaml.doc "The engine version number that the serverless cache is configured with."]
+  engine : string_ option; [@ocaml.doc "The engine that the serverless cache is configured with."]
+  serverless_cache_name : string_ option; [@ocaml.doc "The identifier of a serverless cache."]
 }
-[@@ocaml.doc "The configuration settings for a specific serverless cache.\n"]
+[@@ocaml.doc "The configuration settings for a specific serverless cache."]
 
 type nonrec serverless_cache_snapshot = {
   serverless_cache_configuration : serverless_cache_configuration option;
       [@ocaml.doc
         "The configuration of the serverless cache, at the time the snapshot was taken. Available \
-         for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         for Valkey, Redis OSS and Serverless Memcached only."]
   bytes_used_for_cache : string_ option;
       [@ocaml.doc
         "The total size of a serverless cache snapshot, in bytes. Available for Valkey, Redis OSS \
-         and Serverless Memcached only.\n"]
+         and Serverless Memcached only."]
   expiry_time : t_stamp option;
       [@ocaml.doc
         "The time that the serverless cache snapshot will expire. Available for Valkey, Redis OSS \
-         and Serverless Memcached only.\n"]
+         and Serverless Memcached only."]
   create_time : t_stamp option;
       [@ocaml.doc
         "The date and time that the source serverless cache's metadata and cache data set was \
-         obtained for the snapshot. Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         obtained for the snapshot. Available for Valkey, Redis OSS and Serverless Memcached only."]
   status : string_ option;
       [@ocaml.doc
         "The current status of the serverless cache. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
   snapshot_type : string_ option;
       [@ocaml.doc
         "The type of snapshot of serverless cache. Available for Valkey, Redis OSS and Serverless \
-         Memcached only.\n"]
+         Memcached only."]
   kms_key_id : string_ option;
       [@ocaml.doc
         "The ID of the Amazon Web Services Key Management Service (KMS) key of a serverless cache \
-         snapshot. Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         snapshot. Available for Valkey, Redis OSS and Serverless Memcached only."]
   ar_n : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of a serverless cache snapshot. Available for Valkey, \
-         Redis OSS and Serverless Memcached only.\n"]
+         Redis OSS and Serverless Memcached only."]
   serverless_cache_snapshot_name : string_ option;
       [@ocaml.doc
         "The identifier of a serverless cache snapshot. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
 }
 [@@ocaml.doc
   "The resource representing a serverless cache snapshot. Available for Valkey, Redis OSS and \
-   Serverless Memcached only.\n"]
+   Serverless Memcached only."]
 
 type nonrec serverless_cache_snapshot_list = serverless_cache_snapshot list [@@ocaml.doc ""]
 
@@ -1381,48 +1270,48 @@ type nonrec serverless_cache_snapshot_already_exists_fault = {
 }
 [@@ocaml.doc
   "A serverless cache snapshot with this name already exists. Available for Valkey, Redis OSS and \
-   Serverless Memcached only.\n"]
+   Serverless Memcached only."]
 
 type nonrec serverless_cache_quota_for_customer_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The number of serverless caches exceeds the customer quota.\n"]
+[@@ocaml.doc "The number of serverless caches exceeds the customer quota."]
 
 type nonrec serverless_cache_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The serverless cache was not found or does not exist.\n"]
+[@@ocaml.doc "The serverless cache was not found or does not exist."]
 
 type nonrec data_storage_unit = GB [@ocaml.doc ""] [@@ocaml.doc ""]
 
 type nonrec data_storage = {
-  unit_ : data_storage_unit; [@ocaml.doc "The unit that the storage is measured in, in GB.\n"]
+  unit_ : data_storage_unit; [@ocaml.doc "The unit that the storage is measured in, in GB."]
   minimum : integer_optional option;
-      [@ocaml.doc "The lower limit for data storage the cache is set to use.\n"]
+      [@ocaml.doc "The lower limit for data storage the cache is set to use."]
   maximum : integer_optional option;
-      [@ocaml.doc "The upper limit for data storage the cache is set to use.\n"]
+      [@ocaml.doc "The upper limit for data storage the cache is set to use."]
 }
-[@@ocaml.doc "The data storage limit.\n"]
+[@@ocaml.doc "The data storage limit."]
 
 type nonrec ecpu_per_second = {
   minimum : integer_optional option;
       [@ocaml.doc
         "The configuration for the minimum number of ECPUs the cache should be able consume per \
-         second.\n"]
+         second."]
   maximum : integer_optional option;
       [@ocaml.doc
-        "The configuration for the maximum number of ECPUs the cache can consume per second.\n"]
+        "The configuration for the maximum number of ECPUs the cache can consume per second."]
 }
 [@@ocaml.doc
   "The configuration for the number of ElastiCache Processing Units (ECPU) the cache can consume \
-   per second.\n"]
+   per second."]
 
 type nonrec cache_usage_limits = {
   ecpu_per_second : ecpu_per_second option; [@ocaml.doc ""]
   data_storage : data_storage option;
-      [@ocaml.doc " The maximum data storage limit in the cache, expressed in Gigabytes. \n"]
+      [@ocaml.doc "The maximum data storage limit in the cache, expressed in Gigabytes."]
 }
-[@@ocaml.doc "The usage limits for storage and ElastiCache Processing Units for the cache.\n"]
+[@@ocaml.doc "The usage limits for storage and ElastiCache Processing Units for the cache."]
 
 type nonrec security_group_ids_list = string_ list [@@ocaml.doc ""]
 
@@ -1432,76 +1321,76 @@ type nonrec serverless_cache = {
         "The type of IP address protocol used by the serverless cache. Must be either [ipv4] | \
          [ipv6] | [dual_stack]. [ipv6] is only supported with IPv6-only subnets. If not specified, \
          defaults to [ipv4], unless all provided subnets are IPv6-only, in which case it defaults \
-         to [ipv6].\n"]
+         to [ipv6]."]
   daily_snapshot_time : string_ option;
       [@ocaml.doc
         "The daily time that a cache snapshot will be created. Default is NULL, i.e. snapshots \
          will not be created at a specific time on a daily basis. Available for Valkey, Redis OSS \
-         and Serverless Memcached only.\n"]
+         and Serverless Memcached only."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic snapshots before deleting \
          them. Available for Valkey, Redis OSS and Serverless Memcached only. The maximum value \
-         allowed is 35 days.\n"]
+         allowed is 35 days."]
   subnet_ids : subnet_ids_list option;
       [@ocaml.doc
         "If no subnet IDs are given and your VPC is in us-west-1, then ElastiCache will select 2 \
          default subnets across AZs in your VPC. For all other Regions, if no subnet IDs are given \
-         then ElastiCache will select 3 default subnets across AZs in your default VPC.\n"]
+         then ElastiCache will select 3 default subnets across AZs in your default VPC."]
   user_group_id : string_ option;
       [@ocaml.doc
         "The identifier of the user group associated with the serverless cache. Available for \
-         Valkey and Redis OSS only. Default is NULL.\n"]
-  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the serverless cache.\n"]
+         Valkey and Redis OSS only. Default is NULL."]
+  ar_n : string_ option; [@ocaml.doc "The Amazon Resource Name (ARN) of the serverless cache."]
   reader_endpoint : endpoint option; [@ocaml.doc ""]
   endpoint : endpoint option; [@ocaml.doc ""]
   security_group_ids : security_group_ids_list option;
-      [@ocaml.doc "The IDs of the EC2 security groups associated with the serverless cache.\n"]
+      [@ocaml.doc "The IDs of the EC2 security groups associated with the serverless cache."]
   storage_encryption_type : storage_encryption_type option;
       [@ocaml.doc
         "Indicates the type of encryption for data stored at rest in the serverless cache. \
          Serverless caches are always encrypted at rest. The value is [sse-elasticache] if an \
          ElastiCache service-managed key is used, or [sse-kms] if a customer-managed KMS key is \
-         used.\n"]
+         used."]
   kms_key_id : string_ option;
       [@ocaml.doc
         "The ID of the Amazon Web Services Key Management Service (KMS) key that is used to \
-         encrypt data at rest in the serverless cache.\n"]
+         encrypt data at rest in the serverless cache."]
   cache_usage_limits : cache_usage_limits option;
-      [@ocaml.doc "The cache usage limit for the serverless cache.\n"]
+      [@ocaml.doc "The cache usage limit for the serverless cache."]
   full_engine_version : string_ option;
       [@ocaml.doc
-        "The name and version number of the engine the serverless cache is compatible with.\n"]
+        "The name and version number of the engine the serverless cache is compatible with."]
   major_engine_version : string_ option;
-      [@ocaml.doc "The version number of the engine the serverless cache is compatible with.\n"]
-  engine : string_ option; [@ocaml.doc "The engine the serverless cache is compatible with.\n"]
+      [@ocaml.doc "The version number of the engine the serverless cache is compatible with."]
+  engine : string_ option; [@ocaml.doc "The engine the serverless cache is compatible with."]
   status : string_ option;
       [@ocaml.doc
         "The current status of the serverless cache. The allowed values are CREATING, AVAILABLE, \
-         DELETING, CREATE-FAILED and MODIFYING.\n"]
-  create_time : t_stamp option; [@ocaml.doc "When the serverless cache was created. \n"]
-  description : string_ option; [@ocaml.doc "A description of the serverless cache.\n"]
+         DELETING, CREATE-FAILED and MODIFYING."]
+  create_time : t_stamp option; [@ocaml.doc "When the serverless cache was created."]
+  description : string_ option; [@ocaml.doc "A description of the serverless cache."]
   serverless_cache_name : string_ option;
-      [@ocaml.doc "The unique identifier of the serverless cache.\n"]
+      [@ocaml.doc "The unique identifier of the serverless cache."]
 }
-[@@ocaml.doc "The resource representing a serverless cache.\n"]
+[@@ocaml.doc "The resource representing a serverless cache."]
 
 type nonrec serverless_cache_list = serverless_cache list [@@ocaml.doc ""]
 
 type nonrec serverless_cache_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "A serverless cache with this name already exists.\n"]
+[@@ocaml.doc "A serverless cache with this name already exists."]
 
 type nonrec security_group_membership = {
   status : string_ option;
       [@ocaml.doc
         "The status of the cache security group membership. The status changes whenever a cache \
          security group is modified, or when the cache security groups assigned to a cluster are \
-         modified.\n"]
-  security_group_id : string_ option; [@ocaml.doc "The identifier of the cache security group.\n"]
+         modified."]
+  security_group_id : string_ option; [@ocaml.doc "The identifier of the cache security group."]
 }
-[@@ocaml.doc "Represents a single cache security group and its status.\n"]
+[@@ocaml.doc "Represents a single cache security group and its status."]
 
 type nonrec security_group_membership_list = security_group_membership list [@@ocaml.doc ""]
 
@@ -1509,50 +1398,40 @@ type nonrec scale_config = {
   scale_interval_minutes : integer_optional option;
       [@ocaml.doc
         "The time interval in seconds between scaling operations when performing gradual scaling \
-         for a Memcached cluster.\n"]
+         for a Memcached cluster."]
   scale_percentage : integer_optional option;
       [@ocaml.doc
         "The percentage by which to scale the Memcached cluster, either horizontally by adding \
-         nodes or vertically by increasing resources.\n"]
+         nodes or vertically by increasing resources."]
 }
 [@@ocaml.doc
-  "Configuration settings for horizontal or vertical scaling operations on Memcached clusters.\n"]
+  "Configuration settings for horizontal or vertical scaling operations on Memcached clusters."]
 
 type nonrec ec2_security_group = {
   ec2_security_group_owner_id : string_ option;
-      [@ocaml.doc "The Amazon account ID of the Amazon EC2 security group owner.\n"]
+      [@ocaml.doc "The Amazon account ID of the Amazon EC2 security group owner."]
   ec2_security_group_name : string_ option;
-      [@ocaml.doc "The name of the Amazon EC2 security group.\n"]
-  status : string_ option; [@ocaml.doc "The status of the Amazon EC2 security group.\n"]
+      [@ocaml.doc "The name of the Amazon EC2 security group."]
+  status : string_ option; [@ocaml.doc "The status of the Amazon EC2 security group."]
 }
-[@@ocaml.doc "Provides ownership and status information for an Amazon EC2 security group.\n"]
+[@@ocaml.doc "Provides ownership and status information for an Amazon EC2 security group."]
 
 type nonrec ec2_security_group_list = ec2_security_group list [@@ocaml.doc ""]
 
 type nonrec cache_security_group = {
-  ar_n : string_ option; [@ocaml.doc "The ARN of the cache security group,\n"]
+  ar_n : string_ option; [@ocaml.doc "The ARN of the cache security group,"]
   ec2_security_groups : ec2_security_group_list option;
       [@ocaml.doc
-        "A list of Amazon EC2 security groups that are associated with this cache security group.\n"]
-  description : string_ option; [@ocaml.doc "The description of the cache security group.\n"]
-  cache_security_group_name : string_ option; [@ocaml.doc "The name of the cache security group.\n"]
-  owner_id : string_ option;
-      [@ocaml.doc "The Amazon account ID of the cache security group owner.\n"]
+        "A list of Amazon EC2 security groups that are associated with this cache security group."]
+  description : string_ option; [@ocaml.doc "The description of the cache security group."]
+  cache_security_group_name : string_ option; [@ocaml.doc "The name of the cache security group."]
+  owner_id : string_ option; [@ocaml.doc "The Amazon account ID of the cache security group owner."]
 }
 [@@ocaml.doc
   "Represents the output of one of the following operations:\n\n\
-  \ {ul\n\
-  \       {-   [AuthorizeCacheSecurityGroupIngress] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [CreateCacheSecurityGroup] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [RevokeCacheSecurityGroupIngress] \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- [AuthorizeCacheSecurityGroupIngress]} {- [CreateCacheSecurityGroup]} {- \
+   [RevokeCacheSecurityGroupIngress]}}"]
 
 type nonrec revoke_cache_security_group_ingress_result = {
   cache_security_group : cache_security_group option; [@ocaml.doc ""]
@@ -1564,260 +1443,191 @@ type nonrec revoke_cache_security_group_ingress_message = {
       [@ocaml.doc
         "The Amazon account number of the Amazon EC2 security group owner. Note that this is not \
          the same thing as an Amazon access key ID - you must provide a valid Amazon account \
-         number for this parameter.\n"]
+         number for this parameter."]
   ec2_security_group_name : string_;
-      [@ocaml.doc "The name of the Amazon EC2 security group to revoke access from.\n"]
+      [@ocaml.doc "The name of the Amazon EC2 security group to revoke access from."]
   cache_security_group_name : string_;
-      [@ocaml.doc "The name of the cache security group to revoke ingress from.\n"]
+      [@ocaml.doc "The name of the cache security group to revoke ingress from."]
 }
-[@@ocaml.doc "Represents the input of a [RevokeCacheSecurityGroupIngress] operation.\n"]
+[@@ocaml.doc "Represents the input of a [RevokeCacheSecurityGroupIngress] operation."]
 
 type nonrec invalid_cache_security_group_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The current state of the cache security group does not allow deletion.\n"]
+[@@ocaml.doc "The current state of the cache security group does not allow deletion."]
 
 type nonrec cache_security_group_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The requested cache security group name does not refer to an existing cache security group.\n"]
+  "The requested cache security group name does not refer to an existing cache security group."]
 
 type nonrec authorization_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
 [@@ocaml.doc
-  "The specified Amazon EC2 security group is not authorized for the specified cache security group.\n"]
+  "The specified Amazon EC2 security group is not authorized for the specified cache security \
+   group."]
 
 type nonrec resharding_configuration = {
   preferred_availability_zones : availability_zones_list option;
-      [@ocaml.doc "A list of preferred availability zones for the nodes in this cluster.\n"]
+      [@ocaml.doc "A list of preferred availability zones for the nodes in this cluster."]
   node_group_id : allowed_node_group_id option;
       [@ocaml.doc
         "Either the ElastiCache supplied 4-digit id or a user supplied id for the node group these \
-         configuration values apply to.\n"]
+         configuration values apply to."]
 }
 [@@ocaml.doc
-  "A list of [PreferredAvailabilityZones] objects that specifies the configuration of a node group \
-   in the resharded cluster.\n"]
+  "A list of {!type-resharding_configuration.preferred_availability_zones} objects that specifies \
+   the configuration of a node group in the resharded cluster."]
 
 type nonrec resharding_configuration_list = resharding_configuration list [@@ocaml.doc ""]
 
 type nonrec parameter_name_value = {
-  parameter_value : string_ option; [@ocaml.doc "The value of the parameter.\n"]
-  parameter_name : string_ option; [@ocaml.doc "The name of the parameter.\n"]
+  parameter_value : string_ option; [@ocaml.doc "The value of the parameter."]
+  parameter_name : string_ option; [@ocaml.doc "The name of the parameter."]
 }
-[@@ocaml.doc "Describes a name-value pair that is used to update the value of a parameter.\n"]
+[@@ocaml.doc "Describes a name-value pair that is used to update the value of a parameter."]
 
 type nonrec parameter_name_value_list = parameter_name_value list [@@ocaml.doc ""]
 
 type nonrec reset_cache_parameter_group_message = {
   parameter_name_values : parameter_name_value_list option;
       [@ocaml.doc
-        "An array of parameter names to reset to their default values. If [ResetAllParameters] is \
-         [true], do not use [ParameterNameValues]. If [ResetAllParameters] is [false], you must \
-         specify the name of at least one parameter to reset.\n"]
+        "An array of parameter names to reset to their default values. If \
+         {!type-reset_cache_parameter_group_message.reset_all_parameters} is [true], do not use \
+         {!type-reset_cache_parameter_group_message.parameter_name_values}. If \
+         {!type-reset_cache_parameter_group_message.reset_all_parameters} is [false], you must \
+         specify the name of at least one parameter to reset."]
   reset_all_parameters : boolean_ option;
       [@ocaml.doc
         "If [true], all parameters in the cache parameter group are reset to their default values. \
-         If [false], only the parameters listed by [ParameterNameValues] are reset to their \
+         If [false], only the parameters listed by \
+         {!type-reset_cache_parameter_group_message.parameter_name_values} are reset to their \
          default values.\n\n\
-        \ Valid values: [true] | [false] \n\
-        \ "]
+        \ Valid values: [true] | [false]"]
   cache_parameter_group_name : string_;
-      [@ocaml.doc "The name of the cache parameter group to reset.\n"]
+      [@ocaml.doc "The name of the cache parameter group to reset."]
 }
-[@@ocaml.doc "Represents the input of a [ResetCacheParameterGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [ResetCacheParameterGroup] operation."]
 
 type nonrec invalid_global_replication_group_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The Global datastore is not available or in primary-only state.\n"]
+[@@ocaml.doc "The Global datastore is not available or in primary-only state."]
 
 type nonrec invalid_cache_parameter_group_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The current state of the cache parameter group does not allow the requested operation to occur.\n"]
+  "The current state of the cache parameter group does not allow the requested operation to occur."]
 
 type nonrec cache_parameter_group_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The requested cache parameter group name does not refer to an existing cache parameter group.\n"]
+  "The requested cache parameter group name does not refer to an existing cache parameter group."]
 
 type nonrec cache_parameter_group_name_message = {
-  cache_parameter_group_name : string_ option;
-      [@ocaml.doc "The name of the cache parameter group.\n"]
+  cache_parameter_group_name : string_ option; [@ocaml.doc "The name of the cache parameter group."]
 }
 [@@ocaml.doc
   "Represents the output of one of the following operations:\n\n\
-  \ {ul\n\
-  \       {-   [ModifyCacheParameterGroup] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [ResetCacheParameterGroup] \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- [ModifyCacheParameterGroup]} {- [ResetCacheParameterGroup]}}"]
 
 type nonrec reserved_cache_nodes_offering_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The requested cache node offering does not exist.\n"]
+[@@ocaml.doc "The requested cache node offering does not exist."]
 
 type nonrec recurring_charge = {
-  recurring_charge_frequency : string_ option;
-      [@ocaml.doc "The frequency of the recurring charge.\n"]
+  recurring_charge_frequency : string_ option; [@ocaml.doc "The frequency of the recurring charge."]
   recurring_charge_amount : double option;
-      [@ocaml.doc "The monetary amount of the recurring charge.\n"]
+      [@ocaml.doc "The monetary amount of the recurring charge."]
 }
 [@@ocaml.doc
   "Contains the specific price and frequency of a recurring charges for a reserved cache node, or \
-   for a reserved cache node offering.\n"]
+   for a reserved cache node offering."]
 
 type nonrec recurring_charge_list = recurring_charge list [@@ocaml.doc ""]
 
 type nonrec reserved_cache_nodes_offering = {
   recurring_charges : recurring_charge_list option;
-      [@ocaml.doc "The recurring price charged to run this reserved cache node.\n"]
-  offering_type : string_ option; [@ocaml.doc "The offering type.\n"]
-  product_description : string_ option; [@ocaml.doc "The cache engine used by the offering.\n"]
-  usage_price : double option; [@ocaml.doc "The hourly price charged for this offering.\n"]
-  fixed_price : double option; [@ocaml.doc "The fixed price charged for this offering.\n"]
-  duration : integer option; [@ocaml.doc "The duration of the offering. in seconds.\n"]
+      [@ocaml.doc "The recurring price charged to run this reserved cache node."]
+  offering_type : string_ option; [@ocaml.doc "The offering type."]
+  product_description : string_ option; [@ocaml.doc "The cache engine used by the offering."]
+  usage_price : double option; [@ocaml.doc "The hourly price charged for this offering."]
+  fixed_price : double option; [@ocaml.doc "The fixed price charged for this offering."]
+  duration : integer option; [@ocaml.doc "The duration of the offering. in seconds."]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The cache node type for the reserved cache node.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   reserved_cache_nodes_offering_id : string_ option;
-      [@ocaml.doc "A unique identifier for the reserved cache node offering.\n"]
+      [@ocaml.doc "A unique identifier for the reserved cache node offering."]
 }
-[@@ocaml.doc "Describes all of the attributes of a reserved cache node offering.\n"]
+[@@ocaml.doc "Describes all of the attributes of a reserved cache node offering."]
 
 type nonrec reserved_cache_nodes_offering_list = reserved_cache_nodes_offering list [@@ocaml.doc ""]
 
@@ -1825,177 +1635,109 @@ type nonrec reserved_cache_nodes_offering_message = {
   reserved_cache_nodes_offerings : reserved_cache_nodes_offering_list option;
       [@ocaml.doc
         "A list of reserved cache node offerings. Each element in the list contains detailed \
-         information about one offering.\n"]
+         information about one offering."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeReservedCacheNodesOfferings] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeReservedCacheNodesOfferings] operation."]
 
 type nonrec reserved_cache_node_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc
-  "The request cannot be processed because it would exceed the user's cache node quota.\n"]
+[@@ocaml.doc "The request cannot be processed because it would exceed the user's cache node quota."]
 
 type nonrec reserved_cache_node_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The requested reserved cache node was not found.\n"]
+[@@ocaml.doc "The requested reserved cache node was not found."]
 
 type nonrec reserved_cache_node = {
   reservation_ar_n : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the reserved cache node.\n\n\
         \ Example: \
-         [arn:aws:elasticache:us-east-1:123456789012:reserved-instance:ri-2017-03-27-08-33-25-582] \n\
-        \ "]
+         [arn:aws:elasticache:us-east-1:123456789012:reserved-instance:ri-2017-03-27-08-33-25-582]"]
   recurring_charges : recurring_charge_list option;
-      [@ocaml.doc "The recurring price charged to run this reserved cache node.\n"]
-  state : string_ option; [@ocaml.doc "The state of the reserved cache node.\n"]
-  offering_type : string_ option; [@ocaml.doc "The offering type of this reserved cache node.\n"]
-  product_description : string_ option; [@ocaml.doc "The description of the reserved cache node.\n"]
+      [@ocaml.doc "The recurring price charged to run this reserved cache node."]
+  state : string_ option; [@ocaml.doc "The state of the reserved cache node."]
+  offering_type : string_ option; [@ocaml.doc "The offering type of this reserved cache node."]
+  product_description : string_ option; [@ocaml.doc "The description of the reserved cache node."]
   cache_node_count : integer option;
-      [@ocaml.doc "The number of cache nodes that have been reserved.\n"]
-  usage_price : double option;
-      [@ocaml.doc "The hourly price charged for this reserved cache node.\n"]
-  fixed_price : double option;
-      [@ocaml.doc "The fixed price charged for this reserved cache node.\n"]
-  duration : integer option; [@ocaml.doc "The duration of the reservation in seconds.\n"]
-  start_time : t_stamp option; [@ocaml.doc "The time the reservation started.\n"]
+      [@ocaml.doc "The number of cache nodes that have been reserved."]
+  usage_price : double option; [@ocaml.doc "The hourly price charged for this reserved cache node."]
+  fixed_price : double option; [@ocaml.doc "The fixed price charged for this reserved cache node."]
+  duration : integer option; [@ocaml.doc "The duration of the reservation in seconds."]
+  start_time : t_stamp option; [@ocaml.doc "The time the reservation started."]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The cache node type for the reserved cache nodes.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
-  reserved_cache_nodes_offering_id : string_ option; [@ocaml.doc "The offering identifier.\n"]
-  reserved_cache_node_id : string_ option;
-      [@ocaml.doc "The unique identifier for the reservation.\n"]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
+  reserved_cache_nodes_offering_id : string_ option; [@ocaml.doc "The offering identifier."]
+  reserved_cache_node_id : string_ option; [@ocaml.doc "The unique identifier for the reservation."]
 }
-[@@ocaml.doc "Represents the output of a [PurchaseReservedCacheNodesOffering] operation.\n"]
+[@@ocaml.doc "Represents the output of a [PurchaseReservedCacheNodesOffering] operation."]
 
 type nonrec reserved_cache_node_list = reserved_cache_node list [@@ocaml.doc ""]
 
@@ -2003,21 +1745,21 @@ type nonrec reserved_cache_node_message = {
   reserved_cache_nodes : reserved_cache_node_list option;
       [@ocaml.doc
         "A list of reserved cache nodes. Each element in the list contains detailed information \
-         about one node.\n"]
+         about one node."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeReservedCacheNodes] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeReservedCacheNodes] operation."]
 
 type nonrec reserved_cache_node_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "You already have a reservation with the given identifier.\n"]
+[@@ocaml.doc "You already have a reservation with the given identifier."]
 
 type nonrec replication_group_not_under_migration_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The designated replication group is not available for data migration.\n"]
+[@@ocaml.doc "The designated replication group is not available for data migration."]
 
 type nonrec replication_group_list = replication_group list [@@ocaml.doc ""]
 
@@ -2025,18 +1767,18 @@ type nonrec replication_group_message = {
   replication_groups : replication_group_list option;
       [@ocaml.doc
         "A list of replication groups. Each item in the list contains detailed information about \
-         one replication group.\n"]
+         one replication group."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeReplicationGroups] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeReplicationGroups] operation."]
 
 type nonrec replication_group_id_list = string_ list [@@ocaml.doc ""]
 
 type nonrec replication_group_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The specified replication group already exists.\n"]
+[@@ocaml.doc "The specified replication group already exists."]
 
 type nonrec preferred_availability_zone_list = string_ list [@@ocaml.doc ""]
 
@@ -2044,52 +1786,38 @@ type nonrec preferred_outpost_arn_list = string_ list [@@ocaml.doc ""]
 
 type nonrec configure_shard = {
   preferred_outpost_arns : preferred_outpost_arn_list option;
-      [@ocaml.doc "The outpost ARNs in which the cache cluster is created.\n"]
+      [@ocaml.doc "The outpost ARNs in which the cache cluster is created."]
   preferred_availability_zones : preferred_availability_zone_list option;
       [@ocaml.doc
         "A list of [PreferredAvailabilityZone] strings that specify which availability zones the \
          replication group's nodes are to be in. The nummber of [PreferredAvailabilityZone] values \
-         must equal the value of [NewReplicaCount] plus 1 to account for the primary node. If this \
-         member of [ReplicaConfiguration] is omitted, ElastiCache selects the availability zone \
-         for each of the replicas.\n"]
+         must equal the value of {!type-configure_shard.new_replica_count} plus 1 to account for \
+         the primary node. If this member of [ReplicaConfiguration] is omitted, ElastiCache \
+         selects the availability zone for each of the replicas."]
   new_replica_count : integer;
       [@ocaml.doc
         "The number of replicas you want in this node group at the end of this operation. The \
-         maximum value for [NewReplicaCount] is 5. The minimum value depends upon the type of \
-         Valkey or Redis OSS replication group you are working with.\n\n\
-        \ The minimum number of replicas in a shard or replication group is:\n\
+         maximum value for {!type-configure_shard.new_replica_count} is 5. The minimum value \
+         depends upon the type of Valkey or Redis OSS replication group you are working with.\n\n\
+        \ The minimum number of replicas in a shard or replication group is:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Valkey or Redis OSS (cluster mode disabled)\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  If Multi-AZ: 1\n\
-        \                       \n\
-        \                        }\n\
-        \                   {-  If Multi-AZ: 0\n\
-        \                       \n\
-        \                        }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be able to \
-         failover to a replica if your primary node fails)\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Valkey or Redis OSS (cluster mode disabled)\n\n\
+        \ \n\
+         {ul {- If Multi-AZ: 1} {- If Multi-AZ: 0}}} {- Valkey or Redis OSS (cluster mode \
+         enabled): 0 (though you will not be able to failover to a replica if your primary node \
+         fails)}}"]
   node_group_id : allowed_node_group_id;
       [@ocaml.doc
         "The 4-digit id for the node group you are configuring. For Valkey or Redis OSS (cluster \
          mode disabled) replication groups, the node group id is always 0001. To find a Valkey or \
-         Redis OSS (cluster mode enabled)'s node group's (shard's) id, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/shard-find-id.html}Finding a \
-         Shard's Id}.\n"]
+         Redis OSS (cluster mode enabled)'s node group's (shard's) id, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/shard-find-id.html }Finding a \
+         Shard's Id}."]
 }
 [@@ocaml.doc
   "Node group (shard) configuration options when adding or removing replicas. Each node group \
    (shard) configuration has the following members: NodeGroupId, NewReplicaCount, and \
-   PreferredAvailabilityZones. \n"]
+   PreferredAvailabilityZones."]
 
 type nonrec replica_configuration_list = configure_shard list [@@ocaml.doc ""]
 
@@ -2098,42 +1826,42 @@ type nonrec key_list = string_ list [@@ocaml.doc ""]
 type nonrec remove_tags_from_resource_message = {
   tag_keys : key_list;
       [@ocaml.doc
-        "A list of [TagKeys] identifying the tags you want removed from the named resource.\n"]
+        "A list of {!type-remove_tags_from_resource_message.tag_keys} identifying the tags you \
+         want removed from the named resource."]
   resource_name : string_;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource from which you want the tags removed, for \
          example [arn:aws:elasticache:us-west-2:0123456789:cluster:myCluster] or \
          [arn:aws:elasticache:us-west-2:0123456789:snapshot:mySnapshot].\n\n\
-        \ For more information about ARNs, see \
-         {{:https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html}Amazon \
-         Resource Names (ARNs) and Amazon Service Namespaces}.\n\
-        \ "]
+        \ For more information about ARNs, see {{: \
+         https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html }Amazon \
+         Resource Names (ARNs) and Amazon Service Namespaces}."]
 }
-[@@ocaml.doc "Represents the input of a [RemoveTagsFromResource] operation.\n"]
+[@@ocaml.doc "Represents the input of a [RemoveTagsFromResource] operation."]
 
 type nonrec invalid_serverless_cache_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The account for these credentials is not currently active.\n"]
+[@@ocaml.doc "The account for these credentials is not currently active."]
 
 type nonrec invalid_serverless_cache_snapshot_state_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The state of the serverless cache snapshot was not received. Available for Valkey, Redis OSS \
-   and Serverless Memcached only.\n"]
+   and Serverless Memcached only."]
 
 type nonrec invalid_arn_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested Amazon Resource Name (ARN) does not refer to an existing resource.\n"]
+[@@ocaml.doc "The requested Amazon Resource Name (ARN) does not refer to an existing resource."]
 
 type nonrec cache_subnet_group_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The requested cache subnet group name does not refer to an existing cache subnet group.\n"]
+  "The requested cache subnet group name does not refer to an existing cache subnet group."]
 
 type nonrec cache_cluster_not_found_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested cluster ID does not refer to an existing cluster.\n"]
+[@@ocaml.doc "The requested cluster ID does not refer to an existing cluster."]
 
 type nonrec remove_replicas_list = string_ list [@@ocaml.doc ""]
 
@@ -2141,11 +1869,11 @@ type nonrec regional_configuration = {
   resharding_configuration : resharding_configuration_list;
       [@ocaml.doc
         "A list of [PreferredAvailabilityZones] objects that specifies the configuration of a node \
-         group in the resharded cluster. \n"]
-  replication_group_region : string_; [@ocaml.doc "The Amazon region where the cluster is stored\n"]
-  replication_group_id : string_; [@ocaml.doc "The name of the secondary cluster\n"]
+         group in the resharded cluster."]
+  replication_group_region : string_; [@ocaml.doc "The Amazon region where the cluster is stored"]
+  replication_group_id : string_; [@ocaml.doc "The name of the secondary cluster"]
 }
-[@@ocaml.doc "A list of the replication groups \n"]
+[@@ocaml.doc "A list of the replication groups"]
 
 type nonrec regional_configuration_list = regional_configuration list [@@ocaml.doc ""]
 
@@ -2153,53 +1881,52 @@ type nonrec cache_node_ids_list = string_ list [@@ocaml.doc ""]
 
 type nonrec pending_modified_values = {
   scale_config : scale_config option;
-      [@ocaml.doc "The scaling configuration changes that are pending for the Memcached cluster.\n"]
+      [@ocaml.doc "The scaling configuration changes that are pending for the Memcached cluster."]
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
-         downtime.\n"]
+         downtime."]
   transit_encryption_enabled : boolean_optional option;
-      [@ocaml.doc "A flag that enables in-transit encryption when set to true.\n"]
+      [@ocaml.doc "A flag that enables in-transit encryption when set to true."]
   log_delivery_configurations : pending_log_delivery_configuration_list option;
-      [@ocaml.doc "The log delivery configurations being modified \n"]
-  auth_token_status : auth_token_update_status option; [@ocaml.doc "The auth token status\n"]
+      [@ocaml.doc "The log delivery configurations being modified"]
+  auth_token_status : auth_token_update_status option; [@ocaml.doc "The auth token status"]
   cache_node_type : string_ option;
-      [@ocaml.doc "The cache node type that this cluster or replication group is scaled to.\n"]
+      [@ocaml.doc "The cache node type that this cluster or replication group is scaled to."]
   engine_version : string_ option;
-      [@ocaml.doc "The new cache engine version that the cluster runs.\n"]
+      [@ocaml.doc "The new cache engine version that the cluster runs."]
   cache_node_ids_to_remove : cache_node_ids_list option;
       [@ocaml.doc
         "A list of cache node IDs that are being removed (or will be removed) from the cluster. A \
-         node ID is a 4-digit numeric identifier (0001, 0002, etc.).\n"]
+         node ID is a 4-digit numeric identifier (0001, 0002, etc.)."]
   num_cache_nodes : integer_optional option;
       [@ocaml.doc
         "The new number of cache nodes for the cluster.\n\n\
         \ For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
-         Memcached, this value must be between 1 and 40.\n\
-        \ "]
+         Memcached, this value must be between 1 and 40."]
 }
 [@@ocaml.doc
   "A group of settings that are applied to the cluster in the future, or that are currently being \
-   applied.\n"]
+   applied."]
 
 type nonrec notification_configuration = {
-  topic_status : string_ option; [@ocaml.doc "The current state of the topic.\n"]
+  topic_status : string_ option; [@ocaml.doc "The current state of the topic."]
   topic_arn : string_ option;
-      [@ocaml.doc "The Amazon Resource Name (ARN) that identifies the topic.\n"]
+      [@ocaml.doc "The Amazon Resource Name (ARN) that identifies the topic."]
 }
 [@@ocaml.doc
   "Describes a notification topic and its status. Notification topics are used for publishing \
-   ElastiCache events to subscribers using Amazon Simple Notification Service (SNS).\n"]
+   ElastiCache events to subscribers using Amazon Simple Notification Service (SNS)."]
 
 type nonrec cache_security_group_membership = {
   status : string_ option;
       [@ocaml.doc
         "The membership status in the cache security group. The status changes when a cache \
          security group is modified, or when the cache security groups assigned to a cluster are \
-         modified.\n"]
-  cache_security_group_name : string_ option; [@ocaml.doc "The name of the cache security group.\n"]
+         modified."]
+  cache_security_group_name : string_ option; [@ocaml.doc "The name of the cache security group."]
 }
-[@@ocaml.doc "Represents a cluster's status within a particular cache security group.\n"]
+[@@ocaml.doc "Represents a cluster's status within a particular cache security group."]
 
 type nonrec cache_security_group_membership_list = cache_security_group_membership list
 [@@ocaml.doc ""]
@@ -2208,166 +1935,99 @@ type nonrec cache_parameter_group_status = {
   cache_node_ids_to_reboot : cache_node_ids_list option;
       [@ocaml.doc
         "A list of the cache node IDs which need to be rebooted for parameter changes to be \
-         applied. A node ID is a numeric identifier (0001, 0002, etc.).\n"]
-  parameter_apply_status : string_ option; [@ocaml.doc "The status of parameter updates.\n"]
-  cache_parameter_group_name : string_ option;
-      [@ocaml.doc "The name of the cache parameter group.\n"]
+         applied. A node ID is a numeric identifier (0001, 0002, etc.)."]
+  parameter_apply_status : string_ option; [@ocaml.doc "The status of parameter updates."]
+  cache_parameter_group_name : string_ option; [@ocaml.doc "The name of the cache parameter group."]
 }
-[@@ocaml.doc "Status of the cache parameter group.\n"]
+[@@ocaml.doc "Status of the cache parameter group."]
 
 type nonrec cache_node = {
-  customer_outpost_arn : string_ option;
-      [@ocaml.doc "The customer outpost ARN of the cache node.\n"]
+  customer_outpost_arn : string_ option; [@ocaml.doc "The customer outpost ARN of the cache node."]
   customer_availability_zone : string_ option;
-      [@ocaml.doc "The Availability Zone where this node was created and now resides.\n"]
+      [@ocaml.doc "The Availability Zone where this node was created and now resides."]
   source_cache_node_id : string_ option;
       [@ocaml.doc
         "The ID of the primary node to which this read replica node is synchronized. If this field \
-         is empty, this node is not associated with a primary cluster.\n"]
+         is empty, this node is not associated with a primary cluster."]
   parameter_group_status : string_ option;
-      [@ocaml.doc "The status of the parameter group applied to this cache node.\n"]
-  endpoint : endpoint option; [@ocaml.doc "The hostname for connecting to this cache node.\n"]
+      [@ocaml.doc "The status of the parameter group applied to this cache node."]
+  endpoint : endpoint option; [@ocaml.doc "The hostname for connecting to this cache node."]
   cache_node_create_time : t_stamp option;
-      [@ocaml.doc "The date and time when the cache node was created.\n"]
+      [@ocaml.doc "The date and time when the cache node was created."]
   cache_node_status : string_ option;
       [@ocaml.doc
         "The current state of this cache node, one of the following values: [available], \
-         [creating], [rebooting], or [deleting].\n"]
+         [creating], [rebooting], or [deleting]."]
   cache_node_id : string_ option;
       [@ocaml.doc
         "The cache node identifier. A node ID is a numeric identifier (0001, 0002, etc.). The \
          combination of cluster ID and node ID uniquely identifies every cache node used in a \
-         customer's Amazon account.\n"]
+         customer's Amazon account."]
 }
 [@@ocaml.doc
   "Represents an individual cache node within a cluster. Each cache node runs its own instance of \
    the cluster's protocol-compliant caching software - either Memcached, Valkey or Redis OSS.\n\n\
   \ The following node types are supported by ElastiCache. Generally speaking, the current \
    generation types provide more memory and computational power at lower cost when compared to \
-   their equivalent previous generation counterparts.\n\
+   their equivalent previous generation counterparts.\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  General purpose:\n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  Current generation: \n\
-  \                       \n\
-  \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-   [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-   [cache.m7g.16xlarge] \n\
-  \                        \n\
-  \                          For region availability, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-   Node Types} \n\
-  \                          \n\
-  \                             {b M6g node types} (available only for Redis OSS engine version \
-   5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-   [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-   [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-  \                            \n\
-  \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-   [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-  \                             \n\
-  \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-   [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-  \                              \n\
-  \                                {b T4g node types} (available only for Redis OSS engine version \
-   5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
-   [cache.t4g.medium] \n\
-  \                               \n\
-  \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-   [cache.t3.medium] \n\
-  \                                \n\
-  \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-   [cache.t2.medium] \n\
-  \                                 \n\
-  \                                  }\n\
-  \                   {-  Previous generation: (not recommended. Existing clusters are still \
-   supported but creation of new clusters is not supported for these types.)\n\
-  \                       \n\
-  \                         {b T1 node types:} [cache.t1.micro] \n\
-  \                        \n\
-  \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-   [cache.m1.large], [cache.m1.xlarge] \n\
-  \                         \n\
-  \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-   [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-  \                          \n\
-  \                           }\n\
-  \                   \n\
-  \         }\n\
-  \          }\n\
-  \        {-  Compute optimized:\n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  Previous generation: (not recommended. Existing clusters are still \
-   supported but creation of new clusters is not supported for these types.)\n\
-  \                       \n\
-  \                         {b C1 node types:} [cache.c1.xlarge] \n\
-  \                        \n\
-  \                         }\n\
-  \                   \n\
-  \         }\n\
-  \          }\n\
-  \        {-  Memory optimized:\n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  Current generation: \n\
-  \                       \n\
-  \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-   [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-   [cache.r7g.16xlarge] \n\
-  \                        \n\
-  \                          For region availability, see \
-   {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-   Node Types} \n\
-  \                          \n\
-  \                             {b R6g node types} (available only for Redis OSS engine version \
-   5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-   [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-   [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-  \                            \n\
-  \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-   [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-  \                             \n\
-  \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-   [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-  \                              \n\
-  \                               }\n\
-  \                   {-  Previous generation: (not recommended. Existing clusters are still \
-   supported but creation of new clusters is not supported for these types.)\n\
-  \                       \n\
-  \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-   [cache.m2.4xlarge] \n\
-  \                        \n\
-  \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-   [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-  \                         \n\
-  \                          }\n\
-  \                   \n\
-  \         }\n\
-  \          }\n\
-  \        }\n\
-  \    {b Additional node type info} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-   instances.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-   instances.\n\
-  \              \n\
-  \               }\n\
-  \          {-  The configuration variables [appendonly] and [appendfsync] are not supported on \
-   Valkey, or on Redis OSS version 2.8.22 and later.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- General purpose:\n\n\
+  \ \n\
+   {ul {- Current generation: \n\n\
+  \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+   [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+  \  For region availability, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+   }Supported Node Types} \n\n\
+  \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+   Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+   [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+   [cache.m6g.16xlarge] \n\n\
+  \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+   [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+  \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+   [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+  \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and Memcached \
+   engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], [cache.t4g.medium] \n\n\
+  \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+  \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+   generation: (not recommended. Existing clusters are still supported but creation of new \
+   clusters is not supported for these types.)\n\n\
+  \  {b T1 node types:} [cache.t1.micro] \n\n\
+  \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], [cache.m1.xlarge] \n\n\
+  \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+   [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+  \ \n\
+   {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+   creation of new clusters is not supported for these types.)\n\n\
+  \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+  \ \n\
+   {ul {- Current generation: \n\n\
+  \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+   [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+  \  For region availability, see {{: \
+   https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+   }Supported Node Types} \n\n\
+  \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+   Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+   [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+   [cache.r6g.16xlarge] \n\n\
+  \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+   [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+  \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+   [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+   recommended. Existing clusters are still supported but creation of new clusters is not \
+   supported for these types.)\n\n\
+  \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+  \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+   [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+  \  {b Additional node type info} \n\n\
+  \ \n\
+   {ul {- All current generation instance types are created in Amazon VPC by default.} {- Valkey \
+   or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- Valkey or \
+   Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} {- The \
+   configuration variables [appendonly] and [appendfsync] are not supported on Valkey, or on Redis \
+   OSS version 2.8.22 and later.}}"]
 
 type nonrec cache_node_list = cache_node list [@@ocaml.doc ""]
 
@@ -2375,296 +2035,196 @@ type nonrec cache_cluster = {
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
-         downtime.\n"]
+         downtime."]
   ip_discovery : ip_discovery option;
       [@ocaml.doc
         "The network type associated with the cluster, either [ipv4] | [ipv6]. IPv6 is supported \
          for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 or \
-         Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   network_type : network_type option;
       [@ocaml.doc
         "Must be either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using \
          Valkey 7.2 and above, Redis OSS engine version 6.2 7.1 or Memcached engine version 1.6.6 \
-         and above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         and above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro \
+         system}."]
   log_delivery_configurations : log_delivery_configuration_list option;
-      [@ocaml.doc "Returns the destination, format and type of the logs.\n"]
+      [@ocaml.doc "Returns the destination, format and type of the logs."]
   replication_group_log_delivery_enabled : boolean_ option;
       [@ocaml.doc
-        "A boolean value indicating whether log delivery is enabled for the replication group.\n"]
-  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the cache cluster.\n"]
+        "A boolean value indicating whether log delivery is enabled for the replication group."]
+  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the cache cluster."]
   at_rest_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables encryption at-rest when set to [true].\n\n\
-        \ You cannot modify the value of [AtRestEncryptionEnabled] after the cluster is created. \
-         To enable at-rest encryption on a cluster you must set [AtRestEncryptionEnabled] to \
-         [true] when you create a cluster.\n\
-        \ \n\
-        \   {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \  \n\
-        \   Default: [false] \n\
-        \   "]
+        \ You cannot modify the value of {!type-cache_cluster.at_rest_encryption_enabled} after \
+         the cluster is created. To enable at-rest encryption on a cluster you must set \
+         {!type-cache_cluster.at_rest_encryption_enabled} to [true] when you create a cluster.\n\n\
+        \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
+         Redis OSS version [3.2.6], [4.x] or later.\n\n\
+        \ Default: [false]"]
   transit_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables in-transit encryption when set to [true].\n\n\
         \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \ \n\
-        \  Default: [false] \n\
-        \  "]
+         Redis OSS version [3.2.6], [4.x] or later.\n\n\
+        \ Default: [false]"]
   auth_token_last_modified_date : t_stamp option;
-      [@ocaml.doc "The date the auth token was last modified\n"]
+      [@ocaml.doc "The date the auth token was last modified"]
   auth_token_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables using an [AuthToken] (password) when issuing Valkey or Redis OSS \
          commands.\n\n\
-        \ Default: [false] \n\
-        \ "]
+        \ Default: [false]"]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
          your cluster.\n\n\
-        \ Example: [05:00-09:00] \n\
-        \ "]
+        \ Example: [05:00-09:00]"]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic cluster snapshots before \
-         deleting them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot that was \
-         taken today is retained for 5 days before being deleted.\n\n\
-        \   If the value of SnapshotRetentionLimit is set to zero (0), backups are turned off.\n\
-        \  \n\
-        \   "]
+         deleting them. For example, if you set {!type-cache_cluster.snapshot_retention_limit} to \
+         5, a snapshot that was taken today is retained for 5 days before being deleted.\n\n\
+        \   If the value of SnapshotRetentionLimit is set to zero (0), backups are turned off."]
   replication_group_id : string_ option;
       [@ocaml.doc
         "The replication group to which this cluster belongs. If this field is empty, the cluster \
-         is not associated with any replication group.\n"]
+         is not associated with any replication group."]
   security_groups : security_group_membership_list option;
-      [@ocaml.doc "A list of VPC Security Groups associated with the cluster.\n"]
+      [@ocaml.doc "A list of VPC Security Groups associated with the cluster."]
   auto_minor_version_upgrade : boolean_ option;
       [@ocaml.doc
         "\194\160If you are running Valkey or Redis OSS engine version 6.0 or later, set this \
          parameter to yes if you want to opt-in to the next auto minor version upgrade campaign. \
-         This parameter is disabled for previous versions.\194\160 \n"]
+         This parameter is disabled for previous versions.\194\160"]
   cache_nodes : cache_node_list option;
-      [@ocaml.doc "A list of cache nodes that are members of the cluster.\n"]
+      [@ocaml.doc "A list of cache nodes that are members of the cluster."]
   cache_subnet_group_name : string_ option;
-      [@ocaml.doc "The name of the cache subnet group associated with the cluster.\n"]
+      [@ocaml.doc "The name of the cache subnet group associated with the cluster."]
   cache_parameter_group : cache_parameter_group_status option;
-      [@ocaml.doc "Status of the cache parameter group.\n"]
+      [@ocaml.doc "Status of the cache parameter group."]
   cache_security_groups : cache_security_group_membership_list option;
       [@ocaml.doc
-        "A list of cache security group elements, composed of name and status sub-elements.\n"]
+        "A list of cache security group elements, composed of name and status sub-elements."]
   notification_configuration : notification_configuration option;
       [@ocaml.doc
         "Describes a notification topic and its status. Notification topics are used for \
          publishing ElastiCache events to subscribers using Amazon Simple Notification Service \
-         (SNS). \n"]
+         (SNS)."]
   pending_modified_values : pending_modified_values option; [@ocaml.doc ""]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
          minimum maintenance window is a 60 minute period.\n\n\
-        \ Valid values for [ddd] are:\n\
+        \ Valid values for [ddd] are:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [sun] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [mon] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [tue] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [wed] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [thu] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [fri] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [sat] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Example: [sun:23:00-mon:01:30] \n\
-        \   "]
+         {ul {- [sun]} {- [mon]} {- [tue]} {- [wed]} {- [thu]} {- [fri]} {- [sat]}}\n\
+        \ Example: [sun:23:00-mon:01:30]"]
   cache_cluster_create_time : t_stamp option;
-      [@ocaml.doc "The date and time when the cluster was created.\n"]
+      [@ocaml.doc "The date and time when the cluster was created."]
   preferred_outpost_arn : string_ option;
-      [@ocaml.doc "The outpost ARN in which the cache cluster is created.\n"]
+      [@ocaml.doc "The outpost ARN in which the cache cluster is created."]
   preferred_availability_zone : string_ option;
       [@ocaml.doc
         "The name of the Availability Zone in which the cluster is located or \"Multiple\" if the \
-         cache nodes are located in different Availability Zones.\n"]
+         cache nodes are located in different Availability Zones."]
   num_cache_nodes : integer_optional option;
       [@ocaml.doc
         "The number of cache nodes in the cluster.\n\n\
         \ For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
-         Memcached, this value must be between 1 and 40.\n\
-        \ "]
+         Memcached, this value must be between 1 and 40."]
   cache_cluster_status : string_ option;
       [@ocaml.doc
         "The current state of this cluster, one of the following values: [available], [creating], \
          [deleted], [deleting], [incompatible-network], [modifying], [rebooting cluster nodes], \
-         [restore-failed], or [snapshotting].\n"]
+         [restore-failed], or [snapshotting]."]
   engine_version : string_ option;
-      [@ocaml.doc "The version of the cache engine that is used in this cluster.\n"]
+      [@ocaml.doc "The version of the cache engine that is used in this cluster."]
   engine : string_ option;
       [@ocaml.doc
-        "The name of the cache engine ([memcached] or [redis]) to be used for this cluster.\n"]
+        "The name of the cache engine ([memcached] or [redis]) to be used for this cluster."]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The name of the compute and memory capacity node type for the cluster.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   client_download_landing_page : string_ option;
       [@ocaml.doc
-        "The URL of the web page where you can download the latest ElastiCache client library.\n"]
+        "The URL of the web page where you can download the latest ElastiCache client library."]
   configuration_endpoint : endpoint option;
       [@ocaml.doc
         "Represents a Memcached cluster endpoint which can be used by an application to connect to \
          any node in the cluster. The configuration endpoint will always have [.cfg] in it.\n\n\
-        \ Example: \n\
-        \ {[\n\
-        \ mem-3.9dvc4r.cfg.usw2.cache.amazonaws.com:11211\n\
-        \ ]}\n\
-        \  \n\
-        \ "]
+        \ Example: [mem-3.9dvc4r.cfg.usw2.cache.amazonaws.com:11211]"]
   cache_cluster_id : string_ option;
       [@ocaml.doc
         "The user-supplied identifier of the cluster. This identifier is a unique key that \
-         identifies a cluster.\n"]
+         identifies a cluster."]
 }
-[@@ocaml.doc "Contains all of the attributes of a specific cluster.\n"]
+[@@ocaml.doc "Contains all of the attributes of a specific cluster."]
 
 type nonrec reboot_cache_cluster_result = { cache_cluster : cache_cluster option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -2673,88 +2233,82 @@ type nonrec reboot_cache_cluster_message = {
   cache_node_ids_to_reboot : cache_node_ids_list;
       [@ocaml.doc
         "A list of cache node IDs to reboot. A node ID is a numeric identifier (0001, 0002, etc.). \
-         To reboot an entire cluster, specify all of the cache node IDs.\n"]
+         To reboot an entire cluster, specify all of the cache node IDs."]
   cache_cluster_id : string_;
-      [@ocaml.doc "The cluster identifier. This parameter is stored as a lowercase string.\n"]
+      [@ocaml.doc "The cluster identifier. This parameter is stored as a lowercase string."]
 }
-[@@ocaml.doc "Represents the input of a [RebootCacheCluster] operation.\n"]
+[@@ocaml.doc "Represents the input of a [RebootCacheCluster] operation."]
 
 type nonrec global_replication_group_member = {
-  status : string_ option; [@ocaml.doc "The status of the membership of the replication group.\n"]
+  status : string_ option; [@ocaml.doc "The status of the membership of the replication group."]
   automatic_failover : automatic_failover_status option;
-      [@ocaml.doc "Indicates whether automatic failover is enabled for the replication group.\n"]
+      [@ocaml.doc "Indicates whether automatic failover is enabled for the replication group."]
   role : string_ option;
-      [@ocaml.doc "Indicates the role of the replication group, primary or secondary.\n"]
+      [@ocaml.doc "Indicates the role of the replication group, primary or secondary."]
   replication_group_region : string_ option;
-      [@ocaml.doc "The Amazon region of the Global datastore member.\n"]
+      [@ocaml.doc "The Amazon region of the Global datastore member."]
   replication_group_id : string_ option;
-      [@ocaml.doc "The replication group id of the Global datastore member.\n"]
+      [@ocaml.doc "The replication group id of the Global datastore member."]
 }
 [@@ocaml.doc
   "A member of a Global datastore. It contains the Replication Group Id, the Amazon region and the \
-   role of the replication group. \n"]
+   role of the replication group."]
 
 type nonrec global_replication_group_member_list = global_replication_group_member list
 [@@ocaml.doc ""]
 
 type nonrec global_node_group = {
-  slots : string_ option; [@ocaml.doc "The keyspace for this node group\n"]
-  global_node_group_id : string_ option; [@ocaml.doc "The name of the global node group\n"]
+  slots : string_ option; [@ocaml.doc "The keyspace for this node group"]
+  global_node_group_id : string_ option; [@ocaml.doc "The name of the global node group"]
 }
-[@@ocaml.doc "Indicates the slot configuration and global identifier for a slice group.\n"]
+[@@ocaml.doc "Indicates the slot configuration and global identifier for a slice group."]
 
 type nonrec global_node_group_list = global_node_group list [@@ocaml.doc ""]
 
 type nonrec global_replication_group = {
   ar_n : string_ option;
-      [@ocaml.doc "The ARN (Amazon Resource Name) of the global replication group.\n"]
+      [@ocaml.doc "The ARN (Amazon Resource Name) of the global replication group."]
   at_rest_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables encryption at rest when set to [true].\n\n\
-        \ You cannot modify the value of [AtRestEncryptionEnabled] after the replication group is \
-         created. To enable encryption at rest on a replication group you must set \
-         [AtRestEncryptionEnabled] to [true] when you create the replication group. \n\
-        \ \n\
-        \   {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \  "]
+        \ You cannot modify the value of \
+         {!type-global_replication_group.at_rest_encryption_enabled} after the replication group \
+         is created. To enable encryption at rest on a replication group you must set \
+         {!type-global_replication_group.at_rest_encryption_enabled} to [true] when you create the \
+         replication group. \n\n\
+        \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
+         Redis OSS version [3.2.6], [4.x] or later."]
   transit_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables in-transit encryption when set to true.\n\n\
         \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \ "]
+         Redis OSS version [3.2.6], [4.x] or later."]
   auth_token_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables using an [AuthToken] (password) when issuing Valkey or Redis OSS \
          commands.\n\n\
-        \ Default: [false] \n\
-        \ "]
+        \ Default: [false]"]
   global_node_groups : global_node_group_list option;
-      [@ocaml.doc "Indicates the slot configuration and global identifier for each slice group.\n"]
+      [@ocaml.doc "Indicates the slot configuration and global identifier for each slice group."]
   cluster_enabled : boolean_optional option;
-      [@ocaml.doc "A flag that indicates whether the Global datastore is cluster enabled.\n"]
+      [@ocaml.doc "A flag that indicates whether the Global datastore is cluster enabled."]
   members : global_replication_group_member_list option;
-      [@ocaml.doc "The replication groups that comprise the Global datastore.\n"]
-  engine_version : string_ option; [@ocaml.doc "The ElastiCache engine version.\n"]
-  engine : string_ option; [@ocaml.doc "The ElastiCache engine. For Valkey or Redis OSS only.\n"]
-  cache_node_type : string_ option; [@ocaml.doc "The cache node type of the Global datastore\n"]
-  status : string_ option; [@ocaml.doc "The status of the Global datastore\n"]
+      [@ocaml.doc "The replication groups that comprise the Global datastore."]
+  engine_version : string_ option; [@ocaml.doc "The ElastiCache engine version."]
+  engine : string_ option; [@ocaml.doc "The ElastiCache engine. For Valkey or Redis OSS only."]
+  cache_node_type : string_ option; [@ocaml.doc "The cache node type of the Global datastore"]
+  status : string_ option; [@ocaml.doc "The status of the Global datastore"]
   global_replication_group_description : string_ option;
-      [@ocaml.doc "The optional description of the Global datastore\n"]
-  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore\n"]
+      [@ocaml.doc "The optional description of the Global datastore"]
+  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc
   "Consists of a primary cluster that accepts writes and an associated secondary cluster that \
    resides in a different Amazon region. The secondary cluster accepts only reads. The primary \
    cluster automatically replicates updates to the secondary cluster.\n\n\
-  \ {ul\n\
-  \       {-  The {b GlobalReplicationGroupIdSuffix} represents the name of the Global datastore, \
-   which is what you use to associate a secondary cluster.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- The {b GlobalReplicationGroupIdSuffix} represents the name of the Global datastore, \
+   which is what you use to associate a secondary cluster.}}"]
 
 type nonrec rebalance_slots_in_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -2762,15 +2316,15 @@ type nonrec rebalance_slots_in_global_replication_group_result = {
 [@@ocaml.doc ""]
 
 type nonrec rebalance_slots_in_global_replication_group_message = {
-  apply_immediately : boolean_; [@ocaml.doc "If [True], redistribution is applied immediately.\n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+  apply_immediately : boolean_; [@ocaml.doc "If [True], redistribution is applied immediately."]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
 type nonrec global_replication_group_not_found_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The Global datastore does not exist\n"]
+[@@ocaml.doc "The Global datastore does not exist"]
 
 type nonrec purchase_reserved_cache_nodes_offering_result = {
   reserved_cache_node : reserved_cache_node option; [@ocaml.doc ""]
@@ -2781,25 +2335,22 @@ type nonrec purchase_reserved_cache_nodes_offering_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
+         accompanied by a tag value, although null is accepted."]
   cache_node_count : integer_optional option;
-      [@ocaml.doc "The number of cache node instances to reserve.\n\n Default: [1] \n "]
+      [@ocaml.doc "The number of cache node instances to reserve.\n\n Default: [1]"]
   reserved_cache_node_id : string_ option;
       [@ocaml.doc
         "A customer-specified identifier to track this reservation.\n\n\
         \  The Reserved Cache Node ID is an unique customer-specified identifier to track this \
          reservation. If this parameter is not specified, ElastiCache automatically generates an \
-         identifier for the reservation.\n\
-        \  \n\
-        \    Example: myreservationID\n\
-        \    "]
+         identifier for the reservation.\n\n\
+        \  Example: myreservationID"]
   reserved_cache_nodes_offering_id : string_;
       [@ocaml.doc
         "The ID of the reserved cache node offering to purchase.\n\n\
-        \ Example: [438012d3-4052-4cc7-b2e3-8d3372e0e706] \n\
-        \ "]
+        \ Example: [438012d3-4052-4cc7-b2e3-8d3372e0e706]"]
 }
-[@@ocaml.doc "Represents the input of a [PurchaseReservedCacheNodesOffering] operation.\n"]
+[@@ocaml.doc "Represents the input of a [PurchaseReservedCacheNodesOffering] operation."]
 
 type nonrec password_list_input = string_ list [@@ocaml.doc ""]
 
@@ -2811,23 +2362,24 @@ type nonrec parameter = {
       [@ocaml.doc
         "Indicates whether a change to the parameter is applied immediately or requires a reboot \
          for the change to be applied. You can force a reboot or wait until the next maintenance \
-         window's reboot. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.Rebooting.html}Rebooting \
-         a Cluster}.\n"]
+         window's reboot. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.Rebooting.html \
+         }Rebooting a Cluster}."]
   minimum_engine_version : string_ option;
-      [@ocaml.doc "The earliest cache engine version to which the parameter can apply.\n"]
+      [@ocaml.doc "The earliest cache engine version to which the parameter can apply."]
   is_modifiable : boolean_ option;
       [@ocaml.doc
         "Indicates whether ([true]) or not ([false]) the parameter can be modified. Some \
-         parameters have security or operational implications that prevent them from being changed.\n"]
-  allowed_values : string_ option; [@ocaml.doc "The valid range of values for the parameter.\n"]
-  data_type : string_ option; [@ocaml.doc "The valid data type for the parameter.\n"]
-  source : string_ option; [@ocaml.doc "The source of the parameter.\n"]
-  description : string_ option; [@ocaml.doc "A description of the parameter.\n"]
-  parameter_value : string_ option; [@ocaml.doc "The value of the parameter.\n"]
-  parameter_name : string_ option; [@ocaml.doc "The name of the parameter.\n"]
+         parameters have security or operational implications that prevent them from being \
+         changed."]
+  allowed_values : string_ option; [@ocaml.doc "The valid range of values for the parameter."]
+  data_type : string_ option; [@ocaml.doc "The valid data type for the parameter."]
+  source : string_ option; [@ocaml.doc "The source of the parameter."]
+  description : string_ option; [@ocaml.doc "A description of the parameter."]
+  parameter_value : string_ option; [@ocaml.doc "The value of the parameter."]
+  parameter_name : string_ option; [@ocaml.doc "The name of the parameter."]
 }
-[@@ocaml.doc "Describes an individual setting that controls some aspect of ElastiCache behavior.\n"]
+[@@ocaml.doc "Describes an individual setting that controls some aspect of ElastiCache behavior."]
 
 type nonrec parameters_list = parameter list [@@ocaml.doc ""]
 
@@ -2841,14 +2393,14 @@ type nonrec node_quota_for_customer_exceeded_fault = {
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of cache nodes per \
-   customer.\n"]
+   customer."]
 
 type nonrec node_quota_for_cluster_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of cache nodes in a \
-   single cluster.\n"]
+   single cluster."]
 
 type nonrec node_groups_to_retain_list = allowed_node_group_id list [@@ocaml.doc ""]
 
@@ -2859,12 +2411,12 @@ type nonrec node_groups_per_replication_group_quota_exceeded_fault = {
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the maximum allowed number of node \
-   groups (shards) in a single replication group. The default maximum is 90\n"]
+   groups (shards) in a single replication group. The default maximum is 90"]
 
 type nonrec node_group_configuration_list = node_group_configuration list [@@ocaml.doc ""]
 
 type nonrec no_operation_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The operation was not performed because no changes were required.\n"]
+[@@ocaml.doc "The operation was not performed because no changes were required."]
 
 type nonrec access_string = string [@@ocaml.doc ""]
 
@@ -2877,106 +2429,106 @@ type nonrec input_authentication_type =
 type nonrec authentication_mode = {
   passwords : password_list_input option;
       [@ocaml.doc
-        "Specifies the passwords to use for authentication if [Type] is set to [password].\n"]
+        "Specifies the passwords to use for authentication if {!type-authentication_mode.type_} is \
+         set to [password]."]
   type_ : input_authentication_type option;
       [@ocaml.doc
         "Specifies the authentication type. Possible options are IAM authentication, password and \
-         no password.\n"]
+         no password."]
 }
-[@@ocaml.doc "Specifies the authentication mode to use.\n"]
+[@@ocaml.doc "Specifies the authentication mode to use."]
 
 type nonrec modify_user_message = {
   engine : engine_type option;
-      [@ocaml.doc "Modifies the engine listed for a user. The options are valkey or redis.\n"]
+      [@ocaml.doc "Modifies the engine listed for a user. The options are valkey or redis."]
   authentication_mode : authentication_mode option;
-      [@ocaml.doc "Specifies how to authenticate the user.\n"]
+      [@ocaml.doc "Specifies how to authenticate the user."]
   no_password_required : boolean_optional option;
-      [@ocaml.doc "Indicates no password is required for the user.\n"]
+      [@ocaml.doc "Indicates no password is required for the user."]
   passwords : password_list_input option;
-      [@ocaml.doc "The passwords belonging to the user. You are allowed up to two.\n"]
+      [@ocaml.doc "The passwords belonging to the user. You are allowed up to two."]
   append_access_string : access_string option;
-      [@ocaml.doc "Adds additional user permissions to the access string.\n"]
-  access_string : access_string option;
-      [@ocaml.doc "Access permissions string used for this user.\n"]
-  user_id : user_id; [@ocaml.doc "The ID of the user.\n"]
+      [@ocaml.doc "Adds additional user permissions to the access string."]
+  access_string : access_string option; [@ocaml.doc "Access permissions string used for this user."]
+  user_id : user_id; [@ocaml.doc "The ID of the user."]
 }
 [@@ocaml.doc ""]
 
 type nonrec modify_user_group_message = {
   engine : engine_type option;
-      [@ocaml.doc "Modifies the engine listed in a user group. The options are valkey or redis.\n"]
+      [@ocaml.doc "Modifies the engine listed in a user group. The options are valkey or redis."]
   user_ids_to_remove : user_id_list_input option;
-      [@ocaml.doc "The list of user IDs to remove from the user group.\n"]
+      [@ocaml.doc "The list of user IDs to remove from the user group."]
   user_ids_to_add : user_id_list_input option;
-      [@ocaml.doc "The list of user IDs to add to the user group.\n"]
-  user_group_id : string_; [@ocaml.doc "The ID of the user group.\n"]
+      [@ocaml.doc "The list of user IDs to add to the user group."]
+  user_group_id : string_; [@ocaml.doc "The ID of the user group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec invalid_user_group_state_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The user group is not in an active state.\n"]
+[@@ocaml.doc "The user group is not in an active state."]
 
 type nonrec duplicate_user_name_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "A user with this username already exists.\n"]
+[@@ocaml.doc "A user with this username already exists."]
 
 type nonrec default_user_required = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "You must add default user to a user group.\n"]
+[@@ocaml.doc "You must add default user to a user group."]
 
 type nonrec invalid_user_state_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The user is not in active state.\n"]
+[@@ocaml.doc "The user is not in active state."]
 
 type nonrec modify_serverless_cache_response = {
   serverless_cache : serverless_cache option;
-      [@ocaml.doc "The response for the attempt to modify the serverless cache.\n"]
+      [@ocaml.doc "The response for the attempt to modify the serverless cache."]
 }
 [@@ocaml.doc ""]
 
 type nonrec modify_serverless_cache_request = {
   major_engine_version : string_ option;
-      [@ocaml.doc "Modifies the engine vesion listed in a serverless cache request. \n"]
+      [@ocaml.doc "Modifies the engine vesion listed in a serverless cache request."]
   engine : string_ option;
       [@ocaml.doc
         "Modifies the engine listed in a serverless cache request. The options are valkey, \
-         memcached or redis.\n"]
+         memcached or redis."]
   daily_snapshot_time : string_ option;
       [@ocaml.doc
         "The daily time during which Elasticache begins taking a daily snapshot of the serverless \
          cache. Available for Valkey, Redis OSS and Serverless Memcached only. The default is \
-         NULL, i.e. the existing snapshot time configured for the cluster is not removed.\n"]
+         NULL, i.e. the existing snapshot time configured for the cluster is not removed."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which Elasticache retains automatic snapshots before deleting \
          them. Available for Valkey, Redis OSS and Serverless Memcached only. Default = NULL, i.e. \
          the existing snapshot-retention-limit will not be removed or modified. The maximum value \
-         allowed is 35 days.\n"]
+         allowed is 35 days."]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "The new list of VPC security groups to be associated with the serverless cache. \
          Populating this list means the current VPC security groups will be removed. This security \
          group is used to authorize traffic access for the VPC end-point (private-link). Default = \
-         NULL - the existing list of VPC security groups is not removed.\n"]
+         NULL - the existing list of VPC security groups is not removed."]
   user_group_id : string_ option;
       [@ocaml.doc
         "The identifier of the UserGroup to be associated with the serverless cache. Available for \
-         Valkey and Redis OSS only. Default is NULL - the existing UserGroup is not removed.\n"]
+         Valkey and Redis OSS only. Default is NULL - the existing UserGroup is not removed."]
   remove_user_group : boolean_optional option;
       [@ocaml.doc
         "The identifier of the UserGroup to be removed from association with the Valkey and Redis \
-         OSS serverless cache. Available for Valkey and Redis OSS only. Default is NULL.\n"]
+         OSS serverless cache. Available for Valkey and Redis OSS only. Default is NULL."]
   cache_usage_limits : cache_usage_limits option;
-      [@ocaml.doc "Modify the cache usage limit for the serverless cache.\n"]
+      [@ocaml.doc "Modify the cache usage limit for the serverless cache."]
   description : string_ option;
       [@ocaml.doc
         "User provided description for the serverless cache. Default = NULL, i.e. the existing \
          description is not removed/modified. The description has a maximum length of 255 \
-         characters.\n"]
+         characters."]
   serverless_cache_name : string_;
-      [@ocaml.doc "User-provided identifier for the serverless cache to be modified.\n"]
+      [@ocaml.doc "User-provided identifier for the serverless cache to be modified."]
 }
 [@@ocaml.doc ""]
 
 type nonrec invalid_credentials_exception = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "You must enter valid credentials.\n"]
+[@@ocaml.doc "You must enter valid credentials."]
 
 type nonrec modify_replication_group_shard_configuration_result = {
   replication_group : replication_group option; [@ocaml.doc ""]
@@ -2986,57 +2538,67 @@ type nonrec modify_replication_group_shard_configuration_result = {
 type nonrec modify_replication_group_shard_configuration_message = {
   node_groups_to_retain : node_groups_to_retain_list option;
       [@ocaml.doc
-        "If the value of [NodeGroupCount] is less than the current number of node groups (shards), \
-         then either [NodeGroupsToRemove] or [NodeGroupsToRetain] is required. \
-         [NodeGroupsToRetain] is a list of [NodeGroupId]s to retain in the cluster.\n\n\
+        "If the value of \
+         {!type-modify_replication_group_shard_configuration_message.node_group_count} is less \
+         than the current number of node groups (shards), then either \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_remove} or \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_retain} is \
+         required. \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_retain} is a \
+         list of [NodeGroupId]s to retain in the cluster.\n\n\
         \ ElastiCache will attempt to remove all node groups except those listed by \
-         [NodeGroupsToRetain] from the cluster.\n\
-        \ "]
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_retain} from \
+         the cluster."]
   node_groups_to_remove : node_groups_to_remove_list option;
       [@ocaml.doc
-        "If the value of [NodeGroupCount] is less than the current number of node groups (shards), \
-         then either [NodeGroupsToRemove] or [NodeGroupsToRetain] is required. \
-         [NodeGroupsToRemove] is a list of [NodeGroupId]s to remove from the cluster.\n\n\
-        \ ElastiCache will attempt to remove all node groups listed by [NodeGroupsToRemove] from \
-         the cluster.\n\
-        \ "]
+        "If the value of \
+         {!type-modify_replication_group_shard_configuration_message.node_group_count} is less \
+         than the current number of node groups (shards), then either \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_remove} or \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_retain} is \
+         required. \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_remove} is a \
+         list of [NodeGroupId]s to remove from the cluster.\n\n\
+        \ ElastiCache will attempt to remove all node groups listed by \
+         {!type-modify_replication_group_shard_configuration_message.node_groups_to_remove} from \
+         the cluster."]
   resharding_configuration : resharding_configuration_list option;
       [@ocaml.doc
         "Specifies the preferred availability zones for each node group in the cluster. If the \
-         value of [NodeGroupCount] is greater than the current number of node groups (shards), you \
-         can use this parameter to specify the preferred availability zones of the cluster's \
-         shards. If you omit this parameter ElastiCache selects availability zones for you.\n\n\
-        \ You can specify this parameter only if the value of [NodeGroupCount] is greater than the \
-         current number of node groups (shards).\n\
-        \ "]
+         value of {!type-modify_replication_group_shard_configuration_message.node_group_count} is \
+         greater than the current number of node groups (shards), you can use this parameter to \
+         specify the preferred availability zones of the cluster's shards. If you omit this \
+         parameter ElastiCache selects availability zones for you.\n\n\
+        \ You can specify this parameter only if the value of \
+         {!type-modify_replication_group_shard_configuration_message.node_group_count} is greater \
+         than the current number of node groups (shards)."]
   apply_immediately : boolean_;
       [@ocaml.doc
         "Indicates that the shard reconfiguration process begins immediately. At present, the only \
          permitted value for this parameter is [true].\n\n\
-        \ Value: true\n\
-        \ "]
+        \ Value: true"]
   node_group_count : integer;
       [@ocaml.doc
         "The number of node groups (shards) that results from the modification of the shard \
-         configuration.\n"]
+         configuration."]
   replication_group_id : string_;
       [@ocaml.doc
         "The name of the Valkey or Redis OSS (cluster mode enabled) cluster (replication group) on \
-         which the shards are to be configured.\n"]
+         which the shards are to be configured."]
 }
-[@@ocaml.doc "Represents the input for a [ModifyReplicationGroupShardConfiguration] operation.\n"]
+[@@ocaml.doc "Represents the input for a [ModifyReplicationGroupShardConfiguration] operation."]
 
 type nonrec invalid_vpc_network_state_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The VPC network is in an invalid state.\n"]
+[@@ocaml.doc "The VPC network is in an invalid state."]
 
 type nonrec insufficient_cache_cluster_capacity_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The requested cache node type is not available in the specified Availability Zone. For more \
-   information, see \
-   {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ErrorMessages.html#ErrorMessages.INSUFFICIENT_CACHE_CLUSTER_CAPACITY}InsufficientCacheClusterCapacity} \
-   in the ElastiCache User Guide.\n"]
+   information, see {{: \
+   http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/ErrorMessages.html#ErrorMessages.INSUFFICIENT_CACHE_CLUSTER_CAPACITY \
+   }InsufficientCacheClusterCapacity} in the ElastiCache User Guide."]
 
 type nonrec modify_replication_group_result = {
   replication_group : replication_group option; [@ocaml.doc ""]
@@ -3053,19 +2615,18 @@ type nonrec auth_token_update_strategy_type =
 
 type nonrec log_delivery_configuration_request = {
   enabled : boolean_optional option;
-      [@ocaml.doc "Specify if log delivery is enabled. Default [true].\n"]
-  log_format : log_format option; [@ocaml.doc "Specifies either JSON or TEXT\n"]
+      [@ocaml.doc "Specify if log delivery is enabled. Default [true]."]
+  log_format : log_format option; [@ocaml.doc "Specifies either JSON or TEXT"]
   destination_details : destination_details option;
       [@ocaml.doc
         "Configuration details of either a CloudWatch Logs destination or Kinesis Data Firehose \
-         destination.\n"]
+         destination."]
   destination_type : destination_type option;
-      [@ocaml.doc
-        "Specify either [cloudwatch-logs] or [kinesis-firehose] as the destination type.\n"]
+      [@ocaml.doc "Specify either [cloudwatch-logs] or [kinesis-firehose] as the destination type."]
   log_type : log_type option;
-      [@ocaml.doc "Refers to {{:https://redis.io/commands/slowlog}slow-log} or engine-log..\n"]
+      [@ocaml.doc "Refers to {{: https://redis.io/commands/slowlog }slow-log} or engine-log.."]
 }
-[@@ocaml.doc "Specifies the destination, format and type of the logs. \n"]
+[@@ocaml.doc "Specifies the destination, format and type of the logs."]
 
 type nonrec log_delivery_configuration_request_list = log_delivery_configuration_request list
 [@@ocaml.doc ""]
@@ -3075,225 +2636,176 @@ type nonrec modify_replication_group_message = {
       [@ocaml.doc
         "Specifies the durability setting for the replication group. Use this parameter to change \
          the durability mode of an existing replication group, for example from [sync] to [async] \
-         or vice versa. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html}Durability}.\n"]
+         or vice versa. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html }Durability}."]
   cluster_mode : cluster_mode option;
       [@ocaml.doc
         "Enabled or Disabled. To modify cluster mode from Disabled to Enabled, you must first set \
          the cluster mode to Compatible. Compatible mode allows your Valkey or Redis OSS clients \
          to connect using both cluster mode enabled and cluster mode disabled. After you migrate \
          all Valkey or Redis OSS clients to use cluster mode enabled, you can then complete \
-         cluster mode configuration and set the cluster mode to Enabled.\n"]
+         cluster mode configuration and set the cluster mode to Enabled."]
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
          downtime.\n\n\
-        \ You must set [TransitEncryptionEnabled] to [true], for your existing cluster, and set \
-         [TransitEncryptionMode] to [preferred] in the same request to allow both encrypted and \
-         unencrypted connections at the same time. Once you migrate all your Valkey or Redis OSS \
-         clients to use encrypted connections you can set the value to [required] to allow \
-         encrypted connections only.\n\
-        \ \n\
-        \  Setting [TransitEncryptionMode] to [required] is a two-step process that requires you \
-         to first set the [TransitEncryptionMode] to [preferred], after that you can set \
-         [TransitEncryptionMode] to [required]. \n\
-        \  "]
+        \ You must set {!type-modify_replication_group_message.transit_encryption_enabled} to \
+         [true], for your existing cluster, and set \
+         {!type-modify_replication_group_message.transit_encryption_mode} to [preferred] in the \
+         same request to allow both encrypted and unencrypted connections at the same time. Once \
+         you migrate all your Valkey or Redis OSS clients to use encrypted connections you can set \
+         the value to [required] to allow encrypted connections only.\n\n\
+        \ Setting {!type-modify_replication_group_message.transit_encryption_mode} to [required] \
+         is a two-step process that requires you to first set the \
+         {!type-modify_replication_group_message.transit_encryption_mode} to [preferred], after \
+         that you can set {!type-modify_replication_group_message.transit_encryption_mode} to \
+         [required]."]
   transit_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables in-transit encryption when set to true. If you are enabling \
-         in-transit encryption for an existing cluster, you must also set [TransitEncryptionMode] \
-         to [preferred].\n"]
+         in-transit encryption for an existing cluster, you must also set \
+         {!type-modify_replication_group_message.transit_encryption_mode} to [preferred]."]
   ip_discovery : ip_discovery option;
       [@ocaml.doc
         "The network type you choose when modifying a cluster, either [ipv4] | [ipv6]. IPv6 is \
          supported for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 \
-         and Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         and Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   log_delivery_configurations : log_delivery_configuration_request_list option;
-      [@ocaml.doc "Specifies the destination, format and type of the logs.\n"]
+      [@ocaml.doc "Specifies the destination, format and type of the logs."]
   remove_user_groups : boolean_optional option;
-      [@ocaml.doc "Removes the user group associated with this replication group.\n"]
+      [@ocaml.doc "Removes the user group associated with this replication group."]
   user_group_ids_to_remove : user_group_id_list option;
       [@ocaml.doc
         "The ID of the user group to disassociate from the replication group, meaning the users in \
-         the group no longer can access the replication group.\n"]
+         the group no longer can access the replication group."]
   user_group_ids_to_add : user_group_id_list option;
-      [@ocaml.doc "The ID of the user group you are associating with the replication group.\n"]
+      [@ocaml.doc "The ID of the user group you are associating with the replication group."]
   auth_token_update_strategy : auth_token_update_strategy_type option;
       [@ocaml.doc
         "Specifies the strategy to use to update the AUTH token. This parameter must be specified \
          with the [auth-token] parameter. Possible values:\n\n\
-        \ {ul\n\
-        \       {-  ROTATE - default, if no update strategy is provided\n\
-        \           \n\
-        \            }\n\
-        \       {-  SET - allowed only after ROTATE\n\
-        \           \n\
-        \            }\n\
-        \       {-  DELETE - allowed only when transitioning to RBAC\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    For more information, see \
-         {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html}Authenticating Users \
-         with AUTH} \n\
-        \   "]
+        \ \n\
+         {ul {- ROTATE - default, if no update strategy is provided} {- SET - allowed only after \
+         ROTATE} {- DELETE - allowed only when transitioning to RBAC}}\n\
+        \  For more information, see {{: \
+         http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html }Authenticating Users \
+         with AUTH}"]
   auth_token : string_ option;
       [@ocaml.doc
         "Reserved parameter. The password used to access a password protected server. This \
          parameter must be specified with the [auth-token-update-strategy ] parameter. Password \
          constraints:\n\n\
-        \ {ul\n\
-        \       {-  Must be only printable ASCII characters\n\
-        \           \n\
-        \            }\n\
-        \       {-  Must be at least 16 characters and no more than 128 characters in length\n\
-        \           \n\
-        \            }\n\
-        \       {-  Cannot contain any of the following characters: '/', '\"', or '\\@', '%'\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    For more information, see AUTH password at {{:http://redis.io/commands/AUTH}AUTH}.\n\
-        \   "]
+        \ \n\
+         {ul {- Must be only printable ASCII characters} {- Must be at least 16 characters and no \
+         more than 128 characters in length} {- Cannot contain any of the following characters: \
+         '/', '\"', or '\\@', '%'}}\n\
+        \  For more information, see AUTH password at {{: http://redis.io/commands/AUTH }AUTH}."]
   cache_node_type : string_ option;
-      [@ocaml.doc "A valid cache node type that you want to scale this replication group to.\n"]
+      [@ocaml.doc "A valid cache node type that you want to scale this replication group to."]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
-         the node group (shard) specified by [SnapshottingClusterId].\n\n\
-        \ Example: [05:00-09:00] \n\
-        \ \n\
-        \  If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
-         time range.\n\
-        \  "]
+         the node group (shard) specified by \
+         {!type-modify_replication_group_message.snapshotting_cluster_id}.\n\n\
+        \ Example: [05:00-09:00] \n\n\
+        \ If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
+         time range."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic node group (shard) snapshots \
-         before deleting them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot \
-         that was taken today is retained for 5 days before being deleted.\n\n\
+         before deleting them. For example, if you set \
+         {!type-modify_replication_group_message.snapshot_retention_limit} to 5, a snapshot that \
+         was taken today is retained for 5 days before being deleted.\n\n\
         \  {b Important} If the value of SnapshotRetentionLimit is set to zero (0), backups are \
-         turned off.\n\
-        \ "]
+         turned off."]
   auto_minor_version_upgrade : boolean_optional option;
       [@ocaml.doc
         "\194\160If you are running Valkey or Redis OSS engine version 6.0 or later, set this \
          parameter to yes if you want to opt-in to the next auto minor version upgrade campaign. \
-         This parameter is disabled for previous versions.\194\160 \n"]
+         This parameter is disabled for previous versions.\194\160"]
   engine_version : string_ option;
       [@ocaml.doc
         "The upgraded version of the cache engine to be run on the clusters in the replication \
          group.\n\n\
-        \  {b Important:} You can upgrade to a newer engine version (see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement}Selecting \
-         a Cache Engine and Version}), but you cannot downgrade to an earlier engine version. If \
-         you want to use an earlier engine version, you must delete the existing replication group \
-         and create it anew with the earlier engine version. \n\
-        \ "]
+        \  {b Important:} You can upgrade to a newer engine version (see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement \
+         }Selecting a Cache Engine and Version}), but you cannot downgrade to an earlier engine \
+         version. If you want to use an earlier engine version, you must delete the existing \
+         replication group and create it anew with the earlier engine version."]
   engine : string_ option;
       [@ocaml.doc
         "Modifies the engine listed in a replication group message. The options are valkey, \
-         memcached or redis.\n"]
+         memcached or redis."]
   apply_immediately : boolean_ option;
       [@ocaml.doc
         "If [true], this parameter causes the modifications in this request and any pending \
          modifications to be applied, asynchronously and as soon as possible, regardless of the \
-         [PreferredMaintenanceWindow] setting for the replication group.\n\n\
+         {!type-modify_replication_group_message.preferred_maintenance_window} setting for the \
+         replication group.\n\n\
         \ If [false], changes to the nodes in the replication group are applied on the next \
-         maintenance reboot, or the next failure reboot, whichever occurs first.\n\
-        \ \n\
-        \  Valid values: [true] | [false] \n\
-        \  \n\
-        \   Default: [false] \n\
-        \   "]
+         maintenance reboot, or the next failure reboot, whichever occurs first.\n\n\
+        \ Valid values: [true] | [false] \n\n\
+        \ Default: [false]"]
   notification_topic_status : string_ option;
       [@ocaml.doc
         "The status of the Amazon SNS notification topic for the replication group. Notifications \
          are sent only if the status is [active].\n\n\
-        \ Valid values: [active] | [inactive] \n\
-        \ "]
+        \ Valid values: [active] | [inactive]"]
   cache_parameter_group_name : string_ option;
       [@ocaml.doc
         "The name of the cache parameter group to apply to all of the clusters in this replication \
          group. This change is asynchronously applied as soon as possible for parameters when the \
-         [ApplyImmediately] parameter is specified as [true] for this request.\n"]
+         {!type-modify_replication_group_message.apply_immediately} parameter is specified as \
+         [true] for this request."]
   notification_topic_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon SNS topic to which notifications are sent.\n\n\
-        \  The Amazon SNS topic owner must be same as the replication group owner. \n\
-        \  \n\
-        \   "]
+        \  The Amazon SNS topic owner must be same as the replication group owner."]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
          minimum maintenance window is a 60 minute period.\n\n\
-        \ Valid values for [ddd] are:\n\
+        \ Valid values for [ddd] are:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [sun] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [mon] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [tue] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [wed] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [thu] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [fri] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [sat] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Example: [sun:23:00-mon:01:30] \n\
-        \   "]
+         {ul {- [sun]} {- [mon]} {- [tue]} {- [wed]} {- [thu]} {- [fri]} {- [sat]}}\n\
+        \ Example: [sun:23:00-mon:01:30]"]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "Specifies the VPC Security Groups associated with the clusters in the replication group.\n\n\
         \ This parameter can be used only with replication group containing clusters running in an \
-         Amazon Virtual Private Cloud (Amazon VPC).\n\
-        \ "]
+         Amazon Virtual Private Cloud (Amazon VPC)."]
   cache_security_group_names : cache_security_group_name_list option;
       [@ocaml.doc
         "A list of cache security group names to authorize for the clusters in this replication \
          group. This change is asynchronously applied as soon as possible.\n\n\
         \ This parameter can be used only with replication group containing clusters running \
-         outside of an Amazon Virtual Private Cloud (Amazon VPC).\n\
-        \ \n\
-        \  Constraints: Must contain no more than 255 alphanumeric characters. Must not be \
-         [Default].\n\
-        \  "]
-  node_group_id : string_ option; [@ocaml.doc "Deprecated. This parameter is not used.\n"]
-  multi_az_enabled : boolean_optional option;
-      [@ocaml.doc "A flag to indicate MultiAZ is enabled.\n"]
+         outside of an Amazon Virtual Private Cloud (Amazon VPC).\n\n\
+        \ Constraints: Must contain no more than 255 alphanumeric characters. Must not be \
+         [Default]."]
+  node_group_id : string_ option; [@ocaml.doc "Deprecated. This parameter is not used."]
+  multi_az_enabled : boolean_optional option; [@ocaml.doc "A flag to indicate MultiAZ is enabled."]
   automatic_failover_enabled : boolean_optional option;
       [@ocaml.doc
         "Determines whether a read replica is automatically promoted to read/write primary if the \
          existing primary encounters a failure.\n\n\
-        \ Valid values: [true] | [false] \n\
-        \ "]
+        \ Valid values: [true] | [false]"]
   snapshotting_cluster_id : string_ option;
       [@ocaml.doc
         "The cluster ID that is used as the daily snapshot source for the replication group. This \
-         parameter cannot be set for Valkey or Redis OSS (cluster mode enabled) replication groups.\n"]
+         parameter cannot be set for Valkey or Redis OSS (cluster mode enabled) replication \
+         groups."]
   primary_cluster_id : string_ option;
       [@ocaml.doc
         "For replication groups with a single primary, if this parameter is specified, ElastiCache \
          promotes the specified cluster in the specified replication group to the primary role. \
-         The nodes of all other clusters in the replication group are read replicas.\n"]
+         The nodes of all other clusters in the replication group are read replicas."]
   replication_group_description : string_ option;
-      [@ocaml.doc "A description for the replication group. Maximum length is 255 characters.\n"]
-  replication_group_id : string_; [@ocaml.doc "The identifier of the replication group to modify.\n"]
+      [@ocaml.doc "A description for the replication group. Maximum length is 255 characters."]
+  replication_group_id : string_; [@ocaml.doc "The identifier of the replication group to modify."]
 }
-[@@ocaml.doc "Represents the input of a [ModifyReplicationGroups] operation.\n"]
+[@@ocaml.doc "Represents the input of a [ModifyReplicationGroups] operation."]
 
 type nonrec modify_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -3304,29 +2816,29 @@ type nonrec modify_global_replication_group_message = {
   automatic_failover_enabled : boolean_optional option;
       [@ocaml.doc
         "Determines whether a read replica is automatically promoted to read/write primary if the \
-         existing primary encounters a failure. \n"]
+         existing primary encounters a failure."]
   global_replication_group_description : string_ option;
-      [@ocaml.doc "A description of the Global datastore\n"]
+      [@ocaml.doc "A description of the Global datastore"]
   cache_parameter_group_name : string_ option;
       [@ocaml.doc
         "The name of the cache parameter group to use with the Global datastore. It must be \
-         compatible with the major engine version used by the Global datastore.\n"]
+         compatible with the major engine version used by the Global datastore."]
   engine_version : string_ option;
       [@ocaml.doc
         "The upgraded version of the cache engine to be run on the clusters in the Global \
-         datastore. \n"]
+         datastore."]
   engine : string_ option;
       [@ocaml.doc
         "Modifies the engine listed in a global replication group message. The options are valkey, \
-         memcached or redis.\n"]
+         memcached or redis."]
   cache_node_type : string_ option;
-      [@ocaml.doc "A valid cache node type that you want to scale this Global datastore to.\n"]
+      [@ocaml.doc "A valid cache node type that you want to scale this Global datastore to."]
   apply_immediately : boolean_;
       [@ocaml.doc
         "This parameter causes the modifications in this request and any pending modifications to \
          be applied, asynchronously and as soon as possible. Modifications to Global Replication \
-         Groups cannot be requested to be applied in PreferredMaintenceWindow. \n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+         Groups cannot be requested to be applied in PreferredMaintenceWindow."]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -3335,28 +2847,20 @@ type nonrec cache_subnet_group = {
       [@ocaml.doc
         "Either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using Valkey 7.2 \
          and above, Redis OSS engine version 6.2 to 7.1 or Memcached engine version 1.6.6 and \
-         above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
-  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the cache subnet group.\n"]
+         above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
+  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the cache subnet group."]
   subnets : subnet_list option;
-      [@ocaml.doc "A list of subnets associated with the cache subnet group.\n"]
+      [@ocaml.doc "A list of subnets associated with the cache subnet group."]
   vpc_id : string_ option;
-      [@ocaml.doc
-        "The Amazon Virtual Private Cloud identifier (VPC ID) of the cache subnet group.\n"]
+      [@ocaml.doc "The Amazon Virtual Private Cloud identifier (VPC ID) of the cache subnet group."]
   cache_subnet_group_description : string_ option;
-      [@ocaml.doc "The description of the cache subnet group.\n"]
-  cache_subnet_group_name : string_ option; [@ocaml.doc "The name of the cache subnet group.\n"]
+      [@ocaml.doc "The description of the cache subnet group."]
+  cache_subnet_group_name : string_ option; [@ocaml.doc "The name of the cache subnet group."]
 }
 [@@ocaml.doc
   "Represents the output of one of the following operations:\n\n\
-  \ {ul\n\
-  \       {-   [CreateCacheSubnetGroup] \n\
-  \           \n\
-  \            }\n\
-  \       {-   [ModifyCacheSubnetGroup] \n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- [CreateCacheSubnetGroup]} {- [ModifyCacheSubnetGroup]}}"]
 
 type nonrec modify_cache_subnet_group_result = {
   cache_subnet_group : cache_subnet_group option; [@ocaml.doc ""]
@@ -3365,39 +2869,37 @@ type nonrec modify_cache_subnet_group_result = {
 
 type nonrec modify_cache_subnet_group_message = {
   subnet_ids : subnet_identifier_list option;
-      [@ocaml.doc "The EC2 subnet IDs for the cache subnet group.\n"]
+      [@ocaml.doc "The EC2 subnet IDs for the cache subnet group."]
   cache_subnet_group_description : string_ option;
-      [@ocaml.doc "A description of the cache subnet group.\n"]
+      [@ocaml.doc "A description of the cache subnet group."]
   cache_subnet_group_name : string_;
       [@ocaml.doc
         "The name for the cache subnet group. This value is stored as a lowercase string.\n\n\
-        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens.\n\
-        \ \n\
-        \  Example: [mysubnetgroup] \n\
-        \  "]
+        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens.\n\n\
+        \ Example: [mysubnetgroup]"]
 }
-[@@ocaml.doc "Represents the input of a [ModifyCacheSubnetGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [ModifyCacheSubnetGroup] operation."]
 
 type nonrec invalid_subnet = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "An invalid subnet identifier was specified.\n"]
+[@@ocaml.doc "An invalid subnet identifier was specified."]
 
 type nonrec cache_subnet_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of subnets in a \
-   cache subnet group.\n"]
+   cache subnet group."]
 
 type nonrec modify_cache_parameter_group_message = {
   parameter_name_values : parameter_name_value_list;
       [@ocaml.doc
         "An array of parameter names and values for the parameter update. You must supply at least \
          one parameter name and value; subsequent arguments are optional. A maximum of 20 \
-         parameters may be modified per request.\n"]
+         parameters may be modified per request."]
   cache_parameter_group_name : string_;
-      [@ocaml.doc "The name of the cache parameter group to modify.\n"]
+      [@ocaml.doc "The name of the cache parameter group to modify."]
 }
-[@@ocaml.doc "Represents the input of a [ModifyCacheParameterGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [ModifyCacheParameterGroup] operation."]
 
 type nonrec modify_cache_cluster_result = { cache_cluster : cache_cluster option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -3408,322 +2910,202 @@ type nonrec modify_cache_cluster_message = {
   scale_config : scale_config option;
       [@ocaml.doc
         "Configures horizontal or vertical scaling for Memcached clusters, specifying the scaling \
-         percentage and interval.\n"]
+         percentage and interval."]
   ip_discovery : ip_discovery option;
       [@ocaml.doc
         "The network type you choose when modifying a cluster, either [ipv4] | [ipv6]. IPv6 is \
          supported for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 \
-         or Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         or Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   log_delivery_configurations : log_delivery_configuration_request_list option;
-      [@ocaml.doc "Specifies the destination, format and type of the logs.\n"]
+      [@ocaml.doc "Specifies the destination, format and type of the logs."]
   auth_token_update_strategy : auth_token_update_strategy_type option;
       [@ocaml.doc
         "Specifies the strategy to use to update the AUTH token. This parameter must be specified \
          with the [auth-token] parameter. Possible values:\n\n\
-        \ {ul\n\
-        \       {-  ROTATE - default, if no update strategy is provided\n\
-        \           \n\
-        \            }\n\
-        \       {-  SET - allowed only after ROTATE\n\
-        \           \n\
-        \            }\n\
-        \       {-  DELETE - allowed only when transitioning to RBAC\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    For more information, see \
-         {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html}Authenticating Users \
-         with AUTH} \n\
-        \   "]
+        \ \n\
+         {ul {- ROTATE - default, if no update strategy is provided} {- SET - allowed only after \
+         ROTATE} {- DELETE - allowed only when transitioning to RBAC}}\n\
+        \  For more information, see {{: \
+         http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/auth.html }Authenticating Users \
+         with AUTH}"]
   auth_token : string_ option;
       [@ocaml.doc
         "Reserved parameter. The password used to access a password protected server. This \
          parameter must be specified with the [auth-token-update] parameter. Password \
          constraints:\n\n\
-        \ {ul\n\
-        \       {-  Must be only printable ASCII characters\n\
-        \           \n\
-        \            }\n\
-        \       {-  Must be at least 16 characters and no more than 128 characters in length\n\
-        \           \n\
-        \            }\n\
-        \       {-  Cannot contain any of the following characters: '/', '\"', or '\\@', '%'\n\
-        \           \n\
-        \            }\n\
-        \       }\n\
-        \    For more information, see AUTH password at {{:http://redis.io/commands/AUTH}AUTH}.\n\
-        \   "]
+        \ \n\
+         {ul {- Must be only printable ASCII characters} {- Must be at least 16 characters and no \
+         more than 128 characters in length} {- Cannot contain any of the following characters: \
+         '/', '\"', or '\\@', '%'}}\n\
+        \  For more information, see AUTH password at {{: http://redis.io/commands/AUTH }AUTH}."]
   cache_node_type : string_ option;
-      [@ocaml.doc "A valid cache node type that you want to scale this cluster up to.\n"]
+      [@ocaml.doc "A valid cache node type that you want to scale this cluster up to."]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
-         your cluster. \n"]
+         your cluster."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic cluster snapshots before \
-         deleting them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot that was \
+         deleting them. For example, if you set \
+         {!type-modify_cache_cluster_message.snapshot_retention_limit} to 5, a snapshot that was \
          taken today is retained for 5 days before being deleted.\n\n\
-        \  If the value of [SnapshotRetentionLimit] is set to zero (0), backups are turned off.\n\
-        \  \n\
-        \   "]
+        \  If the value of {!type-modify_cache_cluster_message.snapshot_retention_limit} is set to \
+         zero (0), backups are turned off."]
   auto_minor_version_upgrade : boolean_optional option;
       [@ocaml.doc
         "\194\160If you are running Valkey 7.2 or Redis OSS engine version 6.0 or later, set this \
          parameter to yes to opt-in to the next auto minor version upgrade campaign. This \
-         parameter is disabled for previous versions.\194\160 \n"]
+         parameter is disabled for previous versions.\194\160"]
   engine_version : string_ option;
       [@ocaml.doc
         "The upgraded version of the cache engine to be run on the cache nodes.\n\n\
-        \  {b Important:} You can upgrade to a newer engine version (see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement}Selecting \
-         a Cache Engine and Version}), but you cannot downgrade to an earlier engine version. If \
-         you want to use an earlier engine version, you must delete the existing cluster and \
-         create it anew with the earlier engine version. \n\
-        \ "]
+        \  {b Important:} You can upgrade to a newer engine version (see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement \
+         }Selecting a Cache Engine and Version}), but you cannot downgrade to an earlier engine \
+         version. If you want to use an earlier engine version, you must delete the existing \
+         cluster and create it anew with the earlier engine version."]
   engine : string_ option;
       [@ocaml.doc
-        "The engine type used by the cache cluster. The options are valkey, memcached or redis.\n"]
+        "The engine type used by the cache cluster. The options are valkey, memcached or redis."]
   apply_immediately : boolean_ option;
       [@ocaml.doc
         "If [true], this parameter causes the modifications in this request and any pending \
          modifications to be applied, asynchronously and as soon as possible, regardless of the \
-         [PreferredMaintenanceWindow] setting for the cluster.\n\n\
+         {!type-modify_cache_cluster_message.preferred_maintenance_window} setting for the \
+         cluster.\n\n\
         \ If [false], changes to the cluster are applied on the next maintenance reboot, or the \
-         next failure reboot, whichever occurs first.\n\
-        \ \n\
-        \   If you perform a [ModifyCacheCluster] before a pending modification is applied, the \
+         next failure reboot, whichever occurs first.\n\n\
+        \  If you perform a [ModifyCacheCluster] before a pending modification is applied, the \
          pending modification is replaced by the newer modification. However, a pending node-count \
          increase on Memcached clusters cannot be superseded by a request to add fewer nodes. To \
-         change a pending node addition, first cancel it by setting [NumCacheNodes] equal to the \
-         current number of nodes in the cluster, then submit the new request. See the \
-         [NumCacheNodes] parameter for details on node scaling behavior.\n\
-        \   \n\
-        \     Valid values: [true] | [false] \n\
-        \     \n\
-        \      Default: [false] \n\
-        \      "]
+         change a pending node addition, first cancel it by setting \
+         {!type-modify_cache_cluster_message.num_cache_nodes} equal to the current number of nodes \
+         in the cluster, then submit the new request. See the \
+         {!type-modify_cache_cluster_message.num_cache_nodes} parameter for details on node \
+         scaling behavior.\n\n\
+        \  Valid values: [true] | [false] \n\n\
+        \ Default: [false]"]
   notification_topic_status : string_ option;
       [@ocaml.doc
         "The status of the Amazon SNS notification topic. Notifications are sent only if the \
          status is [active].\n\n\
-        \ Valid values: [active] | [inactive] \n\
-        \ "]
+        \ Valid values: [active] | [inactive]"]
   cache_parameter_group_name : string_ option;
       [@ocaml.doc
         "The name of the cache parameter group to apply to this cluster. This change is \
-         asynchronously applied as soon as possible for parameters when the [ApplyImmediately] \
-         parameter is specified as [true] for this request.\n"]
+         asynchronously applied as soon as possible for parameters when the \
+         {!type-modify_cache_cluster_message.apply_immediately} parameter is specified as [true] \
+         for this request."]
   notification_topic_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon SNS topic to which notifications are sent.\n\n\
-        \  The Amazon SNS topic owner must be same as the cluster owner.\n\
-        \  \n\
-        \   "]
+        \  The Amazon SNS topic owner must be same as the cluster owner."]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
          minimum maintenance window is a 60 minute period.\n\n\
-        \ Valid values for [ddd] are:\n\
+        \ Valid values for [ddd] are:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [sun] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [mon] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [tue] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [wed] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [thu] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [fri] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [sat] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Example: [sun:23:00-mon:01:30] \n\
-        \   "]
+         {ul {- [sun]} {- [mon]} {- [tue]} {- [wed]} {- [thu]} {- [fri]} {- [sat]}}\n\
+        \ Example: [sun:23:00-mon:01:30]"]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "Specifies the VPC Security Groups associated with the cluster.\n\n\
         \ This parameter can be used only with clusters that are created in an Amazon Virtual \
-         Private Cloud (Amazon VPC).\n\
-        \ "]
+         Private Cloud (Amazon VPC)."]
   cache_security_group_names : cache_security_group_name_list option;
       [@ocaml.doc
         "A list of cache security group names to authorize on this cluster. This change is \
          asynchronously applied as soon as possible.\n\n\
         \ You can use this parameter only with clusters that are created outside of an Amazon \
-         Virtual Private Cloud (Amazon VPC).\n\
-        \ \n\
-        \  Constraints: Must contain no more than 255 alphanumeric characters. Must not be \
-         \"Default\".\n\
-        \  "]
+         Virtual Private Cloud (Amazon VPC).\n\n\
+        \ Constraints: Must contain no more than 255 alphanumeric characters. Must not be \
+         \"Default\"."]
   new_availability_zones : preferred_availability_zone_list option;
       [@ocaml.doc
-        " This option is only supported on Memcached clusters.\n\
+        "This option is only supported on Memcached clusters.\n\n\
+        \  The list of Availability Zones where the new Memcached cache nodes are created.\n\n\
+        \ This parameter is only valid when {!type-modify_cache_cluster_message.num_cache_nodes} \
+         in the request is greater than the sum of the number of active cache nodes and the number \
+         of cache nodes pending creation (which may be zero). The number of Availability Zones \
+         supplied in this list must match the cache nodes being added in this request.\n\n\
+        \ Scenarios:\n\n\
         \ \n\
-        \   The list of Availability Zones where the new Memcached cache nodes are created.\n\
-        \   \n\
-        \    This parameter is only valid when [NumCacheNodes] in the request is greater than the \
-         sum of the number of active cache nodes and the number of cache nodes pending creation \
-         (which may be zero). The number of Availability Zones supplied in this list must match \
-         the cache nodes being added in this request.\n\
-        \    \n\
-        \     Scenarios:\n\
-        \     \n\
-        \      {ul\n\
-        \            {-   {b Scenario 1:} You have 3 active nodes and wish to add 2 nodes. Specify \
+         {ul {- {b Scenario 1:} You have 3 active nodes and wish to add 2 nodes. Specify \
          [NumCacheNodes=5] (3 + 2) and optionally specify two Availability Zones for the two new \
-         nodes.\n\
-        \                \n\
-        \                 }\n\
-        \            {-   {b Scenario 2:} You have 3 active nodes and 2 nodes pending creation \
-         (from the scenario 1 call) and want to add 1 more node. Specify [NumCacheNodes=6] ((3 + \
-         2) + 1) and optionally specify an Availability Zone for the new node.\n\
-        \                \n\
-        \                 }\n\
-        \            {-   {b Scenario 3:} You want to cancel all pending operations. Specify \
-         [NumCacheNodes=3] to cancel all pending operations.\n\
-        \                \n\
-        \                 }\n\
-        \            }\n\
-        \   The Availability Zone placement of nodes pending creation cannot be modified. If you \
-         wish to cancel any nodes pending creation, add 0 nodes by setting [NumCacheNodes] to the \
-         number of current nodes.\n\
-        \   \n\
-        \    If [cross-az] is specified, existing Memcached nodes remain in their current \
+         nodes.} {- {b Scenario 2:} You have 3 active nodes and 2 nodes pending creation (from the \
+         scenario 1 call) and want to add 1 more node. Specify [NumCacheNodes=6] ((3 + 2) + 1) and \
+         optionally specify an Availability Zone for the new node.} {- {b Scenario 3:} You want to \
+         cancel all pending operations. Specify [NumCacheNodes=3] to cancel all pending \
+         operations.}}\n\
+        \ The Availability Zone placement of nodes pending creation cannot be modified. If you \
+         wish to cancel any nodes pending creation, add 0 nodes by setting \
+         {!type-modify_cache_cluster_message.num_cache_nodes} to the number of current nodes.\n\n\
+        \ If [cross-az] is specified, existing Memcached nodes remain in their current \
          Availability Zone. Only newly created nodes can be located in different Availability \
          Zones. For guidance on how to move existing Memcached nodes to different Availability \
-         Zones, see the {b Availability Zone Considerations} section of \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html}Cache \
-         Node Considerations for Memcached}.\n\
-        \    \n\
-        \      {b Impact of new add/remove requests upon pending requests} \n\
-        \     \n\
-        \      {ul\n\
-        \            {-  Scenario-1\n\
-        \                \n\
-        \                 {ul\n\
-        \                       {-  Pending Action: Delete\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  New Request: Delete\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  Result: The new delete, pending or immediate, replaces the \
-         pending delete.\n\
-        \                           \n\
-        \                            }\n\
-        \                       \n\
-        \             }\n\
-        \              }\n\
-        \            {-  Scenario-2\n\
-        \                \n\
-        \                 {ul\n\
-        \                       {-  Pending Action: Delete\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  New Request: Create\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  Result: The new create, pending or immediate, replaces the \
-         pending delete.\n\
-        \                           \n\
-        \                            }\n\
-        \                       \n\
-        \             }\n\
-        \              }\n\
-        \            {-  Scenario-3\n\
-        \                \n\
-        \                 {ul\n\
-        \                       {-  Pending Action: Create\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  New Request: Delete\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  Result: The new delete, pending or immediate, replaces the \
-         pending create.\n\
-        \                           \n\
-        \                            }\n\
-        \                       \n\
-        \             }\n\
-        \              }\n\
-        \            {-  Scenario-4\n\
-        \                \n\
-        \                 {ul\n\
-        \                       {-  Pending Action: Create\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  New Request: Create\n\
-        \                           \n\
-        \                            }\n\
-        \                       {-  Result: The new create is added to the pending create.\n\
-        \                           \n\
-        \                              {b Important:} If the new create request is {b Apply \
-         Immediately - Yes}, all creates are performed immediately. If the new create request is \
-         {b Apply Immediately - No}, all creates are pending.\n\
-        \                             \n\
-        \                               }\n\
-        \                       \n\
-        \             }\n\
-        \              }\n\
-        \            }\n\
-        \  "]
+         Zones, see the {b Availability Zone Considerations} section of {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html \
+         }Cache Node Considerations for Memcached}.\n\n\
+        \  {b Impact of new add/remove requests upon pending requests} \n\n\
+        \ \n\
+         {ul {- Scenario-1\n\n\
+        \ \n\
+         {ul {- Pending Action: Delete} {- New Request: Delete} {- Result: The new delete, pending \
+         or immediate, replaces the pending delete.}}} {- Scenario-2\n\n\
+        \ \n\
+         {ul {- Pending Action: Delete} {- New Request: Create} {- Result: The new create, pending \
+         or immediate, replaces the pending delete.}}} {- Scenario-3\n\n\
+        \ \n\
+         {ul {- Pending Action: Create} {- New Request: Delete} {- Result: The new delete, pending \
+         or immediate, replaces the pending create.}}} {- Scenario-4\n\n\
+        \ \n\
+         {ul {- Pending Action: Create} {- New Request: Create} {- Result: The new create is added \
+         to the pending create.\n\n\
+        \   {b Important:} If the new create request is {b Apply Immediately - Yes}, all creates \
+         are performed immediately. If the new create request is {b Apply Immediately - No}, all \
+         creates are pending.}}}}"]
   az_mode : az_mode option;
       [@ocaml.doc
         "Specifies whether the new nodes in this Memcached cluster are all created in a single \
          Availability Zone or created across multiple Availability Zones.\n\n\
-        \ Valid values: [single-az] | [cross-az].\n\
-        \ \n\
-        \  This option is only supported for Memcached clusters.\n\
-        \  \n\
-        \    You cannot specify [single-az] if the Memcached cluster already has cache nodes in \
+        \ Valid values: [single-az] | [cross-az].\n\n\
+        \ This option is only supported for Memcached clusters.\n\n\
+        \  You cannot specify [single-az] if the Memcached cluster already has cache nodes in \
          different Availability Zones. If [cross-az] is specified, existing Memcached nodes remain \
-         in their current Availability Zone.\n\
-        \    \n\
-        \     Only newly created nodes are located in different Availability Zones. \n\
-        \     \n\
-        \      "]
+         in their current Availability Zone.\n\n\
+        \ Only newly created nodes are located in different Availability Zones."]
   cache_node_ids_to_remove : cache_node_ids_list option;
       [@ocaml.doc
         "A list of cache node IDs to be removed. A node ID is a numeric identifier (0001, 0002, \
-         etc.). This parameter is only valid when [NumCacheNodes] is less than the existing number \
-         of cache nodes. The number of cache node IDs supplied in this parameter must match the \
+         etc.). This parameter is only valid when \
+         {!type-modify_cache_cluster_message.num_cache_nodes} is less than the existing number of \
+         cache nodes. The number of cache node IDs supplied in this parameter must match the \
          difference between the existing number of cache nodes in the cluster or pending cache \
-         nodes, whichever is greater, and the value of [NumCacheNodes] in the request.\n\n\
+         nodes, whichever is greater, and the value of \
+         {!type-modify_cache_cluster_message.num_cache_nodes} in the request.\n\n\
         \ For example: If you have 3 active cache nodes, 7 pending cache nodes, and the number of \
          cache nodes in this [ModifyCacheCluster] call is 5, you must list 2 (7 - 5) cache node \
-         IDs to remove.\n\
-        \ "]
+         IDs to remove."]
   num_cache_nodes : integer_optional option;
       [@ocaml.doc
-        "The number of cache nodes that the cluster should have. If the value for [NumCacheNodes] \
-         is greater than the sum of the number of current cache nodes and the number of cache \
-         nodes pending creation (which may be zero), more nodes are added. If the value is less \
-         than the number of existing cache nodes, nodes are removed. If the value is equal to the \
-         number of current cache nodes, any pending add or remove requests are canceled.\n\n\
-        \ If you are removing cache nodes, you must use the [CacheNodeIdsToRemove] parameter to \
-         provide the IDs of the specific cache nodes to remove.\n\
-        \ \n\
-        \  For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
-         Memcached, this value must be between 1 and 40.\n\
-        \  \n\
-        \    Adding or removing Memcached cache nodes can be applied immediately or as a pending \
-         operation (see [ApplyImmediately]).\n\
-        \    \n\
-        \     A pending operation to modify the number of cache nodes in a cluster during its \
+        "The number of cache nodes that the cluster should have. If the value for \
+         {!type-modify_cache_cluster_message.num_cache_nodes} is greater than the sum of the \
+         number of current cache nodes and the number of cache nodes pending creation (which may \
+         be zero), more nodes are added. If the value is less than the number of existing cache \
+         nodes, nodes are removed. If the value is equal to the number of current cache nodes, any \
+         pending add or remove requests are canceled.\n\n\
+        \ If you are removing cache nodes, you must use the \
+         {!type-modify_cache_cluster_message.cache_node_ids_to_remove} parameter to provide the \
+         IDs of the specific cache nodes to remove.\n\n\
+        \ For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
+         Memcached, this value must be between 1 and 40.\n\n\
+        \  Adding or removing Memcached cache nodes can be applied immediately or as a pending \
+         operation (see {!type-modify_cache_cluster_message.apply_immediately}).\n\n\
+        \ A pending operation to modify the number of cache nodes in a cluster during its \
          maintenance window, whether by adding or removing nodes in accordance with the scale out \
          architecture, is not queued. The customer's latest request to add or remove nodes to the \
          cluster overrides any previous pending operations to modify the number of cache nodes in \
@@ -3735,14 +3117,12 @@ type nonrec modify_cache_cluster_message = {
          nodes. The customer can modify the previous pending operation to add more nodes or \
          explicitly cancel the pending request and retry the new request. To cancel pending \
          operations to modify the number of cache nodes in a cluster, use the [ModifyCacheCluster] \
-         request and set [NumCacheNodes] equal to the number of cache nodes currently in the \
-         cluster.\n\
-        \     \n\
-        \      "]
+         request and set {!type-modify_cache_cluster_message.num_cache_nodes} equal to the number \
+         of cache nodes currently in the cluster."]
   cache_cluster_id : string_;
-      [@ocaml.doc "The cluster identifier. This value is stored as a lowercase string.\n"]
+      [@ocaml.doc "The cluster identifier. This value is stored as a lowercase string."]
 }
-[@@ocaml.doc "Represents the input of a [ModifyCacheCluster] operation.\n"]
+[@@ocaml.doc "Represents the input of a [ModifyCacheCluster] operation."]
 
 type nonrec list_tags_for_resource_message = {
   resource_name : string_;
@@ -3750,12 +3130,11 @@ type nonrec list_tags_for_resource_message = {
         "The Amazon Resource Name (ARN) of the resource for which you want the list of tags, for \
          example [arn:aws:elasticache:us-west-2:0123456789:cluster:myCluster] or \
          [arn:aws:elasticache:us-west-2:0123456789:snapshot:mySnapshot].\n\n\
-        \ For more information about ARNs, see \
-         {{:https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html}Amazon \
-         Resource Names (ARNs) and Amazon Web Services Service Namespaces}.\n\
-        \ "]
+        \ For more information about ARNs, see {{: \
+         https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html }Amazon \
+         Resource Names (ARNs) and Amazon Web Services Service Namespaces}."]
 }
-[@@ocaml.doc "The input parameters for the [ListTagsForResource] operation.\n"]
+[@@ocaml.doc "The input parameters for the [ListTagsForResource] operation."]
 
 type nonrec list_allowed_node_type_modifications_message = {
   replication_group_id : string_ option;
@@ -3763,19 +3142,19 @@ type nonrec list_allowed_node_type_modifications_message = {
         "The name of the replication group want to scale up to a larger node type. ElastiCache \
          uses the replication group id to identify the current node type being used by this \
          replication group, and from that to create a list of node types you can scale up to.\n\n\
-        \  You must provide a value for either the [CacheClusterId] or the [ReplicationGroupId].\n\
-        \  \n\
-        \   "]
+        \  You must provide a value for either the \
+         {!type-list_allowed_node_type_modifications_message.cache_cluster_id} or the \
+         {!type-list_allowed_node_type_modifications_message.replication_group_id}."]
   cache_cluster_id : string_ option;
       [@ocaml.doc
         "The name of the cluster you want to scale up to a larger node instanced type. ElastiCache \
          uses the cluster id to identify the current node type of this cluster and from that to \
          create a list of node types you can scale up to.\n\n\
-        \  You must provide a value for either the [CacheClusterId] or the [ReplicationGroupId].\n\
-        \  \n\
-        \   "]
+        \  You must provide a value for either the \
+         {!type-list_allowed_node_type_modifications_message.cache_cluster_id} or the \
+         {!type-list_allowed_node_type_modifications_message.replication_group_id}."]
 }
-[@@ocaml.doc "The input parameters for the [ListAllowedNodeTypeModifications] operation.\n"]
+[@@ocaml.doc "The input parameters for the [ListAllowedNodeTypeModifications] operation."]
 
 type nonrec allowed_node_type_modifications_message = {
   scale_down_modifications : node_type_list option;
@@ -3783,21 +3162,20 @@ type nonrec allowed_node_type_modifications_message = {
         "A string list, each element of which specifies a cache node type which you can use to \
          scale your cluster or replication group. When scaling down a Valkey or Redis OSS cluster \
          or replication group using ModifyCacheCluster or ModifyReplicationGroup, use a value from \
-         this list for the CacheNodeType parameter. \n"]
+         this list for the CacheNodeType parameter."]
   scale_up_modifications : node_type_list option;
       [@ocaml.doc
         "A string list, each element of which specifies a cache node type which you can use to \
          scale your cluster or replication group.\n\n\
         \ When scaling up a Valkey or Redis OSS cluster or replication group using \
          [ModifyCacheCluster] or [ModifyReplicationGroup], use a value from this list for the \
-         [CacheNodeType] parameter.\n\
-        \ "]
+         [CacheNodeType] parameter."]
 }
 [@@ocaml.doc
-  "Represents the allowed node types you can use to modify your cluster or replication group.\n"]
+  "Represents the allowed node types you can use to modify your cluster or replication group."]
 
 type nonrec invalid_snapshot_state_fault = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The current state of the snapshot does not allow the requested operation to occur.\n"]
+[@@ocaml.doc "The current state of the snapshot does not allow the requested operation to occur."]
 
 type nonrec increase_replica_count_result = {
   replication_group : replication_group option; [@ocaml.doc ""]
@@ -3808,21 +3186,22 @@ type nonrec increase_replica_count_message = {
   apply_immediately : boolean_;
       [@ocaml.doc
         "If [True], the number of replica nodes is increased immediately. [ApplyImmediately=False] \
-         is not currently supported.\n"]
+         is not currently supported."]
   replica_configuration : replica_configuration_list option;
       [@ocaml.doc
-        "A list of [ConfigureShard] objects that can be used to configure each shard in a Valkey \
-         or Redis OSS (cluster mode enabled) replication group. The [ConfigureShard] has three \
-         members: [NewReplicaCount], [NodeGroupId], and [PreferredAvailabilityZones].\n"]
+        "A list of {!type-configure_shard} objects that can be used to configure each shard in a \
+         Valkey or Redis OSS (cluster mode enabled) replication group. The {!type-configure_shard} \
+         has three members: {!type-increase_replica_count_message.new_replica_count}, \
+         [NodeGroupId], and [PreferredAvailabilityZones]."]
   new_replica_count : integer_optional option;
       [@ocaml.doc
         "The number of read replica nodes you want at the completion of this operation. For Valkey \
          or Redis OSS (cluster mode disabled) replication groups, this is the number of replica \
          nodes in the replication group. For Valkey or Redis OSS (cluster mode enabled) \
          replication groups, this is the number of replica nodes in each of the replication \
-         group's node groups.\n"]
+         group's node groups."]
   replication_group_id : string_;
-      [@ocaml.doc "The id of the replication group to which you want to add replica nodes.\n"]
+      [@ocaml.doc "The id of the replication group to which you want to add replica nodes."]
 }
 [@@ocaml.doc ""]
 
@@ -3831,7 +3210,7 @@ type nonrec cluster_quota_for_customer_exceeded_fault = {
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of clusters per \
-   customer.\n"]
+   customer."]
 
 type nonrec increase_node_groups_in_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -3842,13 +3221,13 @@ type nonrec increase_node_groups_in_global_replication_group_message = {
   apply_immediately : boolean_;
       [@ocaml.doc
         "Indicates that the process begins immediately. At present, the only permitted value for \
-         this parameter is true.\n"]
+         this parameter is true."]
   regional_configurations : regional_configuration_list option;
       [@ocaml.doc
         "Describes the replication group IDs, the Amazon regions where they are stored and the \
-         shard configuration for each that comprise the Global datastore\n"]
-  node_group_count : integer; [@ocaml.doc "Total number of node groups you want\n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+         shard configuration for each that comprise the Global datastore"]
+  node_group_count : integer; [@ocaml.doc "Total number of node groups you want"]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -3857,7 +3236,7 @@ type nonrec global_replication_group_list = global_replication_group list [@@oca
 type nonrec global_replication_group_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The Global datastore name already exists.\n"]
+[@@ocaml.doc "The Global datastore name already exists."]
 
 type nonrec global_node_group_id_list = string_ list [@@ocaml.doc ""]
 
@@ -3869,10 +3248,10 @@ type nonrec filter_name = string [@@ocaml.doc ""]
 
 type nonrec filter = {
   values : filter_value_list;
-      [@ocaml.doc "The property values to filter on. For example, \"user-123\".\n"]
-  name : filter_name; [@ocaml.doc "The property being filtered. For example, UserId.\n"]
+      [@ocaml.doc "The property values to filter on. For example, \"user-123\"."]
+  name : filter_name; [@ocaml.doc "The property being filtered. For example, UserId."]
 }
-[@@ocaml.doc "Used to streamline results of a search based on the property being filtered.\n"]
+[@@ocaml.doc "Used to streamline results of a search based on the property being filtered."]
 
 type nonrec filter_list = filter list [@@ocaml.doc ""]
 
@@ -3882,10 +3261,10 @@ type nonrec failover_global_replication_group_result = {
 [@@ocaml.doc ""]
 
 type nonrec failover_global_replication_group_message = {
-  primary_replication_group_id : string_; [@ocaml.doc "The name of the primary replication group\n"]
+  primary_replication_group_id : string_; [@ocaml.doc "The name of the primary replication group"]
   primary_region : string_;
-      [@ocaml.doc "The Amazon region of the primary cluster of the Global datastore\n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+      [@ocaml.doc "The Amazon region of the primary cluster of the Global datastore"]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -3893,7 +3272,7 @@ type nonrec export_serverless_cache_snapshot_response = {
   serverless_cache_snapshot : serverless_cache_snapshot option;
       [@ocaml.doc
         "The state of a serverless cache at a specific point in time, to the millisecond. \
-         Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         Available for Valkey, Redis OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -3901,46 +3280,45 @@ type nonrec export_serverless_cache_snapshot_request = {
   s3_bucket_name : string_;
       [@ocaml.doc
         "Name of the Amazon S3 bucket to export the snapshot to. The Amazon S3 bucket must also be \
-         in same region as the snapshot. Available for Valkey and Redis OSS only.\n"]
+         in same region as the snapshot. Available for Valkey and Redis OSS only."]
   serverless_cache_snapshot_name : string_;
       [@ocaml.doc
         "The identifier of the serverless cache snapshot to be exported to S3. Available for \
-         Valkey and Redis OSS only.\n"]
+         Valkey and Redis OSS only."]
 }
 [@@ocaml.doc ""]
 
 type nonrec event = {
-  date : t_stamp option; [@ocaml.doc "The date and time when the event occurred.\n"]
-  message : string_ option; [@ocaml.doc "The text of the event.\n"]
+  date : t_stamp option; [@ocaml.doc "The date and time when the event occurred."]
+  message : string_ option; [@ocaml.doc "The text of the event."]
   source_type : source_type option;
       [@ocaml.doc
-        "Specifies the origin of this event - a cluster, a parameter group, a security group, etc.\n"]
+        "Specifies the origin of this event - a cluster, a parameter group, a security group, etc."]
   source_identifier : string_ option;
       [@ocaml.doc
         "The identifier for the source of the event. For example, if the event occurred at the \
-         cluster level, the identifier would be the name of the cluster.\n"]
+         cluster level, the identifier would be the name of the cluster."]
 }
 [@@ocaml.doc
   "Represents a single occurrence of something interesting within the system. Some examples of \
-   events are creating a cluster, adding or removing a cache node, or rebooting a node.\n"]
+   events are creating a cluster, adding or removing a cache node, or rebooting a node."]
 
 type nonrec event_list = event list [@@ocaml.doc ""]
 
 type nonrec events_message = {
   events : event_list option;
       [@ocaml.doc
-        "A list of events. Each element in the list contains detailed information about one event.\n"]
+        "A list of events. Each element in the list contains detailed information about one event."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeEvents] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeEvents] operation."]
 
 type nonrec cache_node_type_specific_value = {
-  value : string_ option; [@ocaml.doc "The value for the cache node type.\n"]
-  cache_node_type : string_ option;
-      [@ocaml.doc "The cache node type for which this value applies.\n"]
+  value : string_ option; [@ocaml.doc "The value for the cache node type."]
+  cache_node_type : string_ option; [@ocaml.doc "The cache node type for which this value applies."]
 }
-[@@ocaml.doc "A value that applies only to a certain cache node type.\n"]
+[@@ocaml.doc "A value that applies only to a certain cache node type."]
 
 type nonrec cache_node_type_specific_value_list = cache_node_type_specific_value list
 [@@ocaml.doc ""]
@@ -3950,27 +3328,28 @@ type nonrec cache_node_type_specific_parameter = {
       [@ocaml.doc
         "Indicates whether a change to the parameter is applied immediately or requires a reboot \
          for the change to be applied. You can force a reboot or wait until the next maintenance \
-         window's reboot. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.Rebooting.html}Rebooting \
-         a Cluster}.\n"]
+         window's reboot. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Clusters.Rebooting.html \
+         }Rebooting a Cluster}."]
   cache_node_type_specific_values : cache_node_type_specific_value_list option;
-      [@ocaml.doc "A list of cache node types and their corresponding values for this parameter.\n"]
+      [@ocaml.doc "A list of cache node types and their corresponding values for this parameter."]
   minimum_engine_version : string_ option;
-      [@ocaml.doc "The earliest cache engine version to which the parameter can apply.\n"]
+      [@ocaml.doc "The earliest cache engine version to which the parameter can apply."]
   is_modifiable : boolean_ option;
       [@ocaml.doc
         "Indicates whether ([true]) or not ([false]) the parameter can be modified. Some \
-         parameters have security or operational implications that prevent them from being changed.\n"]
-  allowed_values : string_ option; [@ocaml.doc "The valid range of values for the parameter.\n"]
-  data_type : string_ option; [@ocaml.doc "The valid data type for the parameter.\n"]
-  source : string_ option; [@ocaml.doc "The source of the parameter value.\n"]
-  description : string_ option; [@ocaml.doc "A description of the parameter.\n"]
-  parameter_name : string_ option; [@ocaml.doc "The name of the parameter.\n"]
+         parameters have security or operational implications that prevent them from being \
+         changed."]
+  allowed_values : string_ option; [@ocaml.doc "The valid range of values for the parameter."]
+  data_type : string_ option; [@ocaml.doc "The valid data type for the parameter."]
+  source : string_ option; [@ocaml.doc "The source of the parameter value."]
+  description : string_ option; [@ocaml.doc "A description of the parameter."]
+  parameter_name : string_ option; [@ocaml.doc "The name of the parameter."]
 }
 [@@ocaml.doc
   "A parameter that has a different value for each cache node type it is applied to. For example, \
    in a Valkey or Redis OSS cluster, a [cache.m1.large] cache node type would have a larger \
-   [maxmemory] value than a [cache.m1.small] type.\n"]
+   [maxmemory] value than a [cache.m1.small] type."]
 
 type nonrec cache_node_type_specific_parameters_list = cache_node_type_specific_parameter list
 [@@ocaml.doc ""]
@@ -3979,20 +3358,18 @@ type nonrec engine_defaults = {
   cache_node_type_specific_parameters : cache_node_type_specific_parameters_list option;
       [@ocaml.doc
         "A list of parameters specific to a particular cache node type. Each element in the list \
-         contains detailed information about one parameter.\n"]
-  parameters : parameters_list option;
-      [@ocaml.doc "Contains a list of engine default parameters.\n"]
+         contains detailed information about one parameter."]
+  parameters : parameters_list option; [@ocaml.doc "Contains a list of engine default parameters."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
   cache_parameter_group_family : string_ option;
       [@ocaml.doc
         "Specifies the name of the cache parameter group family to which the engine default \
          parameters apply.\n\n\
         \ Valid values are: [memcached1.4] | [memcached1.5] | [memcached1.6] | [redis2.6] | \
-         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.0] | [redis6.x] | [redis7] \n\
-        \ "]
+         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.0] | [redis6.x] | [redis7]"]
 }
-[@@ocaml.doc "Represents the output of a [DescribeEngineDefaultParameters] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeEngineDefaultParameters] operation."]
 
 type nonrec disassociate_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -4002,11 +3379,10 @@ type nonrec disassociate_global_replication_group_result = {
 type nonrec disassociate_global_replication_group_message = {
   replication_group_region : string_;
       [@ocaml.doc
-        "The Amazon region of secondary cluster you wish to remove from the Global datastore\n"]
+        "The Amazon region of secondary cluster you wish to remove from the Global datastore"]
   replication_group_id : string_;
-      [@ocaml.doc
-        "The name of the secondary cluster you wish to remove from the Global datastore\n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+      [@ocaml.doc "The name of the secondary cluster you wish to remove from the Global datastore"]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -4015,8 +3391,8 @@ type nonrec describe_users_result = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by MaxRecords. >\n"]
-  users : user_list option; [@ocaml.doc "A list of users.\n"]
+         records beyond the marker, up to the value specified by MaxRecords. >"]
+  users : user_list option; [@ocaml.doc "A list of users."]
 }
 [@@ocaml.doc ""]
 
@@ -4025,15 +3401,15 @@ type nonrec describe_users_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by MaxRecords. >\n"]
+         records beyond the marker, up to the value specified by MaxRecords. >"]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
          specified MaxRecords value, a marker is included in the response so that the remaining \
-         results can be retrieved. \n"]
-  filters : filter_list option; [@ocaml.doc "Filter to determine the list of User IDs to return.\n"]
-  user_id : user_id option; [@ocaml.doc "The ID of the user.\n"]
-  engine : engine_type option; [@ocaml.doc "The engine. \n"]
+         results can be retrieved."]
+  filters : filter_list option; [@ocaml.doc "Filter to determine the list of User IDs to return."]
+  user_id : user_id option; [@ocaml.doc "The ID of the user."]
+  engine : engine_type option; [@ocaml.doc "The engine."]
 }
 [@@ocaml.doc ""]
 
@@ -4042,8 +3418,8 @@ type nonrec describe_user_groups_result = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by MaxRecords.>\n"]
-  user_groups : user_group_list option; [@ocaml.doc "Returns a list of user groups.\n"]
+         records beyond the marker, up to the value specified by MaxRecords.>"]
+  user_groups : user_group_list option; [@ocaml.doc "Returns a list of user groups."]
 }
 [@@ocaml.doc ""]
 
@@ -4052,13 +3428,13 @@ type nonrec describe_user_groups_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by MaxRecords. >\n"]
+         records beyond the marker, up to the value specified by MaxRecords. >"]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
          specified MaxRecords value, a marker is included in the response so that the remaining \
-         results can be retrieved. \n"]
-  user_group_id : string_ option; [@ocaml.doc "The ID of the user group.\n"]
+         results can be retrieved."]
+  user_group_id : string_ option; [@ocaml.doc "The ID of the user group."]
 }
 [@@ocaml.doc ""]
 
@@ -4069,25 +3445,25 @@ type nonrec describe_update_actions_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_update_actions_message.max_records}."]
   max_records : integer_optional option;
-      [@ocaml.doc "The maximum number of records to include in the response\n"]
+      [@ocaml.doc "The maximum number of records to include in the response"]
   show_node_level_update_status : boolean_optional option;
-      [@ocaml.doc "Dictates whether to include node level update status in the response \n"]
+      [@ocaml.doc "Dictates whether to include node level update status in the response"]
   update_action_status : update_action_status_list option;
-      [@ocaml.doc "The status of the update action.\n"]
+      [@ocaml.doc "The status of the update action."]
   service_update_time_range : time_range_filter option;
       [@ocaml.doc
-        "The range of time specified to search for service updates that are in available status\n"]
+        "The range of time specified to search for service updates that are in available status"]
   service_update_status : service_update_status_list option;
-      [@ocaml.doc "The status of the service update\n"]
+      [@ocaml.doc "The status of the service update"]
   engine : string_ option;
       [@ocaml.doc
-        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached.\n"]
-  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs\n"]
-  replication_group_ids : replication_group_id_list option;
-      [@ocaml.doc "The replication group IDs\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
+        "The Elasticache engine to which the update applies. Either Valkey, Redis OSS or Memcached."]
+  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs"]
+  replication_group_ids : replication_group_id_list option; [@ocaml.doc "The replication group IDs"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
 }
 [@@ocaml.doc ""]
 
@@ -4095,76 +3471,76 @@ type nonrec describe_snapshots_message = {
   show_node_group_config : boolean_optional option;
       [@ocaml.doc
         "A Boolean value which if true, the node group (shard) configuration is included in the \
-         snapshot description.\n"]
+         snapshot description."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 50\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 50.\n\
-        \  "]
+         specified {!type-describe_snapshots_message.max_records} value, a marker is included in \
+         the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 50\n\n\
+        \ Constraints: minimum 20; maximum 50."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_snapshots_message.max_records}."]
   snapshot_source : string_ option;
       [@ocaml.doc
         "If set to [system], the output shows snapshots that were automatically created by \
          ElastiCache. If set to [user] the output shows snapshots that were manually created. If \
-         omitted, the output shows both automatically and manually created snapshots.\n"]
+         omitted, the output shows both automatically and manually created snapshots."]
   snapshot_name : string_ option;
       [@ocaml.doc
         "A user-supplied name of the snapshot. If this parameter is specified, only this snapshot \
-         are described.\n"]
+         are described."]
   cache_cluster_id : string_ option;
       [@ocaml.doc
         "A user-supplied cluster identifier. If this parameter is specified, only snapshots \
-         associated with that specific cluster are described.\n"]
+         associated with that specific cluster are described."]
   replication_group_id : string_ option;
       [@ocaml.doc
         "A user-supplied replication group identifier. If this parameter is specified, only \
-         snapshots associated with that specific replication group are described.\n"]
+         snapshots associated with that specific replication group are described."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeSnapshotsMessage] operation.\n"]
+[@@ocaml.doc "Represents the input of a {!type-describe_snapshots_message} operation."]
 
 type nonrec describe_snapshots_list_message = {
   snapshots : snapshot_list option;
       [@ocaml.doc
         "A list of snapshots. Each item in the list contains detailed information about one \
-         snapshot.\n"]
+         snapshot."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by [MaxRecords]."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeSnapshots] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeSnapshots] operation."]
 
 type nonrec describe_service_updates_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_service_updates_message.max_records}."]
   max_records : integer_optional option;
-      [@ocaml.doc "The maximum number of records to include in the response\n"]
+      [@ocaml.doc "The maximum number of records to include in the response"]
   service_update_status : service_update_status_list option;
-      [@ocaml.doc "The status of the service update\n"]
-  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update\n"]
+      [@ocaml.doc "The status of the service update"]
+  service_update_name : string_ option; [@ocaml.doc "The unique ID of the service update"]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_serverless_caches_response = {
   serverless_caches : serverless_cache_list option;
-      [@ocaml.doc "The serverless caches associated with a given description request.\n"]
+      [@ocaml.doc "The serverless caches associated with a given description request."]
   next_token : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request to support pagination of results from \
          this operation. If this parameter is specified, the response includes only records beyond \
-         the marker, up to the value specified by MaxResults.\n"]
+         the marker, up to the value specified by MaxResults."]
 }
 [@@ocaml.doc ""]
 
@@ -4173,16 +3549,16 @@ type nonrec describe_serverless_caches_request = {
       [@ocaml.doc
         "An optional marker returned from a prior request to support pagination of results from \
          this operation. If this parameter is specified, the response includes only records beyond \
-         the marker, up to the value specified by MaxResults.\n"]
+         the marker, up to the value specified by MaxResults."]
   max_results : integer_optional option;
       [@ocaml.doc
         "The maximum number of records in the response. If more records exist than the specified \
          max-records value, the next token is included in the response so that remaining results \
-         can be retrieved. The default is 50.\n"]
+         can be retrieved. The default is 50."]
   serverless_cache_name : string_ option;
       [@ocaml.doc
         "The identifier for the serverless cache. If this parameter is specified, only information \
-         about that specific serverless cache is returned. Default: NULL\n"]
+         about that specific serverless cache is returned. Default: NULL"]
 }
 [@@ocaml.doc ""]
 
@@ -4190,13 +3566,13 @@ type nonrec describe_serverless_cache_snapshots_response = {
   serverless_cache_snapshots : serverless_cache_snapshot_list option;
       [@ocaml.doc
         "The serverless caches snapshots associated with a given description request. Available \
-         for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         for Valkey, Redis OSS and Serverless Memcached only."]
   next_token : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request to support pagination of results from \
          this operation. If this parameter is specified, the response includes only records beyond \
          the marker, up to the value specified by max-results. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -4206,27 +3582,27 @@ type nonrec describe_serverless_cache_snapshots_request = {
         "The maximum number of records to include in the response. If more records exist than the \
          specified max-results value, a market is included in the response so that remaining \
          results can be retrieved. Available for Valkey, Redis OSS and Serverless Memcached \
-         only.The default is 50. The Validation Constraints are a maximum of 50.\n"]
+         only.The default is 50. The Validation Constraints are a maximum of 50."]
   next_token : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request to support pagination of results from \
          this operation. If this parameter is specified, the response includes only records beyond \
          the marker, up to the value specified by max-results. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
   snapshot_type : string_ option;
       [@ocaml.doc
         "The type of snapshot that is being described. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
   serverless_cache_snapshot_name : string_ option;
       [@ocaml.doc
         "The identifier of the serverless cache\226\128\153s snapshot. If this parameter is \
          specified, only this snapshot is described. Available for Valkey, Redis OSS and \
-         Serverless Memcached only.\n"]
+         Serverless Memcached only."]
   serverless_cache_name : string_ option;
       [@ocaml.doc
         "The identifier of serverless cache. If this parameter is specified, only snapshots \
          associated with that specific serverless cache are described. Available for Valkey, Redis \
-         OSS and Serverless Memcached only.\n"]
+         OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -4235,395 +3611,261 @@ type nonrec describe_reserved_cache_nodes_offerings_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_reserved_cache_nodes_offerings_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_reserved_cache_nodes_offerings_message.max_records} value, a \
+         marker is included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   offering_type : string_ option;
       [@ocaml.doc
         "The offering type filter value. Use this parameter to show only the available offerings \
          matching the specified offering type.\n\n\
-        \ Valid Values: [\"Light Utilization\"|\"Medium Utilization\"|\"Heavy Utilization\" |\"All\n\
-        \                Upfront\"|\"Partial Upfront\"| \"No Upfront\"] \n\
-        \ "]
+        \ Valid Values: [\"Light Utilization\"|\"Medium Utilization\"|\"Heavy Utilization\" |\"All \
+         Upfront\"|\"Partial Upfront\"| \"No Upfront\"]"]
   product_description : string_ option;
       [@ocaml.doc
         "The product description filter value. Use this parameter to show only the available \
-         offerings matching the specified product description.\n"]
+         offerings matching the specified product description."]
   duration : string_ option;
       [@ocaml.doc
         "Duration filter value, specified in years or seconds. Use this parameter to show only \
          reservations for a given duration.\n\n\
-        \ Valid Values: [1 | 3 | 31536000 | 94608000] \n\
-        \ "]
+        \ Valid Values: [1 | 3 | 31536000 | 94608000]"]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The cache node type filter value. Use this parameter to show only the available offerings \
          matching the specified cache node type.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   reserved_cache_nodes_offering_id : string_ option;
       [@ocaml.doc
         "The offering identifier filter value. Use this parameter to show only the available \
          offering that matches the specified reservation identifier.\n\n\
-        \ Example: [438012d3-4052-4cc7-b2e3-8d3372e0e706] \n\
-        \ "]
+        \ Example: [438012d3-4052-4cc7-b2e3-8d3372e0e706]"]
 }
-[@@ocaml.doc "Represents the input of a [DescribeReservedCacheNodesOfferings] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeReservedCacheNodesOfferings] operation."]
 
 type nonrec describe_reserved_cache_nodes_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_reserved_cache_nodes_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_reserved_cache_nodes_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   offering_type : string_ option;
       [@ocaml.doc
         "The offering type filter value. Use this parameter to show only the available offerings \
          matching the specified offering type.\n\n\
-        \ Valid values: [\"Light Utilization\"|\"Medium Utilization\"|\"Heavy Utilization\"|\"All\n\
-        \                Upfront\"|\"Partial Upfront\"| \"No Upfront\"] \n\
-        \ "]
+        \ Valid values: [\"Light Utilization\"|\"Medium Utilization\"|\"Heavy Utilization\"|\"All \
+         Upfront\"|\"Partial Upfront\"| \"No Upfront\"]"]
   product_description : string_ option;
       [@ocaml.doc
         "The product description filter value. Use this parameter to show only those reservations \
-         matching the specified product description.\n"]
+         matching the specified product description."]
   duration : string_ option;
       [@ocaml.doc
         "The duration filter value, specified in years or seconds. Use this parameter to show only \
          reservations for this duration.\n\n\
-        \ Valid Values: [1 | 3 | 31536000 | 94608000] \n\
-        \ "]
+        \ Valid Values: [1 | 3 | 31536000 | 94608000]"]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The cache node type filter value. Use this parameter to show only those reservations \
          matching the specified cache node type.\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   reserved_cache_nodes_offering_id : string_ option;
       [@ocaml.doc
         "The offering identifier filter value. Use this parameter to show only purchased \
-         reservations matching the specified offering identifier.\n"]
+         reservations matching the specified offering identifier."]
   reserved_cache_node_id : string_ option;
       [@ocaml.doc
         "The reserved cache node identifier filter value. Use this parameter to show only the \
-         reservation that matches the specified reservation ID.\n"]
+         reservation that matches the specified reservation ID."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeReservedCacheNodes] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeReservedCacheNodes] operation."]
 
 type nonrec describe_replication_groups_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_replication_groups_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_replication_groups_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   replication_group_id : string_ option;
       [@ocaml.doc
         "The identifier for the replication group to be described. This parameter is not case \
          sensitive.\n\n\
         \ If you do not specify this parameter, information about all replication groups is \
-         returned.\n\
-        \ "]
+         returned."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeReplicationGroups] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeReplicationGroups] operation."]
 
 type nonrec describe_global_replication_groups_result = {
   global_replication_groups : global_replication_group_list option;
-      [@ocaml.doc "Indicates the slot configuration and global identifier for each slice group.\n"]
+      [@ocaml.doc "Indicates the slot configuration and global identifier for each slice group."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by MaxRecords. >\n"]
+         records beyond the marker, up to the value specified by MaxRecords. >"]
 }
 [@@ocaml.doc ""]
 
 type nonrec describe_global_replication_groups_message = {
   show_member_info : boolean_optional option;
-      [@ocaml.doc "Returns the list of members that comprise the Global datastore.\n"]
+      [@ocaml.doc "Returns the list of members that comprise the Global datastore."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords]. \n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_global_replication_groups_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
          specified MaxRecords value, a marker is included in the response so that the remaining \
-         results can be retrieved. \n"]
-  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore\n"]
+         results can be retrieved."]
+  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -4632,37 +3874,35 @@ type nonrec describe_events_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_events_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_events_message.max_records} value, a marker is included in the \
+         response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   duration : integer_optional option;
-      [@ocaml.doc "The number of minutes worth of events to retrieve.\n"]
+      [@ocaml.doc "The number of minutes worth of events to retrieve."]
   end_time : t_stamp option;
       [@ocaml.doc
         "The end of the time interval for which to retrieve events, specified in ISO 8601 format.\n\n\
-        \  {b Example:} 2017-03-30T07:03:49.555Z\n\
-        \ "]
+        \  {b Example:} 2017-03-30T07:03:49.555Z"]
   start_time : t_stamp option;
       [@ocaml.doc
         "The beginning of the time interval to retrieve events for, specified in ISO 8601 format.\n\n\
-        \  {b Example:} 2017-03-30T07:03:49.555Z\n\
-        \ "]
+        \  {b Example:} 2017-03-30T07:03:49.555Z"]
   source_type : source_type option;
       [@ocaml.doc
-        "The event source to retrieve events for. If no value is specified, all events are returned.\n"]
+        "The event source to retrieve events for. If no value is specified, all events are \
+         returned."]
   source_identifier : string_ option;
       [@ocaml.doc
         "The identifier of the event source for which events are returned. If not specified, all \
-         sources are included in the response.\n"]
+         sources are included in the response."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeEvents] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeEvents] operation."]
 
 type nonrec describe_engine_default_parameters_result = {
   engine_defaults : engine_defaults option; [@ocaml.doc ""]
@@ -4674,44 +3914,41 @@ type nonrec describe_engine_default_parameters_message = {
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_engine_default_parameters_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_engine_default_parameters_message.max_records} value, a marker \
+         is included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_parameter_group_family : string_;
       [@ocaml.doc
         "The name of the cache parameter group family.\n\n\
         \ Valid values are: [memcached1.4] | [memcached1.5] | [memcached1.6] | [redis2.6] | \
-         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis6.2] | [redis7] \n\
-        \ "]
+         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis6.2] | [redis7]"]
 }
-[@@ocaml.doc "Represents the input of a [DescribeEngineDefaultParameters] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeEngineDefaultParameters] operation."]
 
 type nonrec describe_cache_subnet_groups_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_subnet_groups_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_subnet_groups_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_subnet_group_name : string_ option;
-      [@ocaml.doc "The name of the cache subnet group to return details for.\n"]
+      [@ocaml.doc "The name of the cache subnet group to return details for."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheSubnetGroups] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheSubnetGroups] operation."]
 
 type nonrec cache_subnet_groups = cache_subnet_group list [@@ocaml.doc ""]
 
@@ -4719,31 +3956,30 @@ type nonrec cache_subnet_group_message = {
   cache_subnet_groups : cache_subnet_groups option;
       [@ocaml.doc
         "A list of cache subnet groups. Each element in the list contains detailed information \
-         about one group.\n"]
+         about one group."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheSubnetGroups] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheSubnetGroups] operation."]
 
 type nonrec describe_cache_security_groups_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_security_groups_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_security_groups_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_security_group_name : string_ option;
-      [@ocaml.doc "The name of the cache security group to return details for.\n"]
+      [@ocaml.doc "The name of the cache security group to return details for."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheSecurityGroups] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheSecurityGroups] operation."]
 
 type nonrec cache_security_groups = cache_security_group list [@@ocaml.doc ""]
 
@@ -4751,83 +3987,78 @@ type nonrec cache_security_group_message = {
   cache_security_groups : cache_security_groups option;
       [@ocaml.doc
         "A list of cache security groups. Each element in the list contains detailed information \
-         about one group.\n"]
+         about one group."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheSecurityGroups] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheSecurityGroups] operation."]
 
 type nonrec describe_cache_parameters_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_parameters_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_parameters_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   source : string_ option;
       [@ocaml.doc
-        "The parameter types to return.\n\n Valid values: [user] | [system] | [engine-default] \n "]
+        "The parameter types to return.\n\n Valid values: [user] | [system] | [engine-default]"]
   cache_parameter_group_name : string_;
-      [@ocaml.doc "The name of a specific cache parameter group to return details for.\n"]
+      [@ocaml.doc "The name of a specific cache parameter group to return details for."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheParameters] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheParameters] operation."]
 
 type nonrec cache_parameter_group_details = {
   cache_node_type_specific_parameters : cache_node_type_specific_parameters_list option;
       [@ocaml.doc
         "A list of parameters specific to a particular cache node type. Each element in the list \
-         contains detailed information about one parameter.\n"]
-  parameters : parameters_list option; [@ocaml.doc "A list of [Parameter] instances.\n"]
+         contains detailed information about one parameter."]
+  parameters : parameters_list option; [@ocaml.doc "A list of {!type-parameter} instances."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheParameters] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheParameters] operation."]
 
 type nonrec describe_cache_parameter_groups_message = {
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_parameter_groups_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_parameter_groups_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_parameter_group_name : string_ option;
-      [@ocaml.doc "The name of a specific cache parameter group to return details for.\n"]
+      [@ocaml.doc "The name of a specific cache parameter group to return details for."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheParameterGroups] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheParameterGroups] operation."]
 
 type nonrec cache_parameter_group = {
-  ar_n : string_ option;
-      [@ocaml.doc "The ARN (Amazon Resource Name) of the cache parameter group.\n"]
+  ar_n : string_ option; [@ocaml.doc "The ARN (Amazon Resource Name) of the cache parameter group."]
   is_global : boolean_ option;
-      [@ocaml.doc "Indicates whether the parameter group is associated with a Global datastore\n"]
-  description : string_ option; [@ocaml.doc "The description for this cache parameter group.\n"]
+      [@ocaml.doc "Indicates whether the parameter group is associated with a Global datastore"]
+  description : string_ option; [@ocaml.doc "The description for this cache parameter group."]
   cache_parameter_group_family : string_ option;
       [@ocaml.doc
         "The name of the cache parameter group family that this cache parameter group is \
          compatible with.\n\n\
         \ Valid values are: [memcached1.4] | [memcached1.5] | [memcached1.6] | [redis2.6] | \
-         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis7] \n\
-        \ "]
-  cache_parameter_group_name : string_ option;
-      [@ocaml.doc "The name of the cache parameter group.\n"]
+         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis7]"]
+  cache_parameter_group_name : string_ option; [@ocaml.doc "The name of the cache parameter group."]
 }
-[@@ocaml.doc "Represents the output of a [CreateCacheParameterGroup] operation.\n"]
+[@@ocaml.doc "Represents the output of a [CreateCacheParameterGroup] operation."]
 
 type nonrec cache_parameter_group_list = cache_parameter_group list [@@ocaml.doc ""]
 
@@ -4835,73 +4066,60 @@ type nonrec cache_parameter_groups_message = {
   cache_parameter_groups : cache_parameter_group_list option;
       [@ocaml.doc
         "A list of cache parameter groups. Each element in the list contains detailed information \
-         about one cache parameter group.\n"]
+         about one cache parameter group."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheParameterGroups] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheParameterGroups] operation."]
 
 type nonrec describe_cache_engine_versions_message = {
   default_only : boolean_ option;
       [@ocaml.doc
         "If [true], specifies that only the default version of the specified engine or engine and \
-         major version combination is to be returned.\n"]
+         major version combination is to be returned."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_engine_versions_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_engine_versions_message.max_records} value, a marker is \
+         included in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_parameter_group_family : string_ option;
       [@ocaml.doc
         "The name of a specific cache parameter group family to return details for.\n\n\
         \ Valid values are: [memcached1.4] | [memcached1.5] | [memcached1.6] | [redis2.6] | \
          [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis6.2] | [redis7] | \
-         [valkey7] \n\
+         [valkey7] \n\n\
+        \ Constraints:\n\n\
         \ \n\
-        \  Constraints:\n\
-        \  \n\
-        \   {ul\n\
-        \         {-  Must be 1 to 255 alphanumeric characters\n\
-        \             \n\
-        \              }\n\
-        \         {-  First character must be a letter\n\
-        \             \n\
-        \              }\n\
-        \         {-  Cannot end with a hyphen or contain two consecutive hyphens\n\
-        \             \n\
-        \              }\n\
-        \         }\n\
-        \  "]
+         {ul {- Must be 1 to 255 alphanumeric characters} {- First character must be a letter} {- \
+         Cannot end with a hyphen or contain two consecutive hyphens}}"]
   engine_version : string_ option;
-      [@ocaml.doc "The cache engine version to return.\n\n Example: [1.4.14] \n "]
+      [@ocaml.doc "The cache engine version to return.\n\n Example: [1.4.14]"]
   engine : string_ option;
-      [@ocaml.doc "The cache engine to return. Valid values: [memcached] | [redis] \n"]
+      [@ocaml.doc "The cache engine to return. Valid values: [memcached] | [redis]"]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheEngineVersions] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheEngineVersions] operation."]
 
 type nonrec cache_engine_version = {
   cache_engine_version_description : string_ option;
-      [@ocaml.doc "The description of the cache engine version.\n"]
-  cache_engine_description : string_ option; [@ocaml.doc "The description of the cache engine.\n"]
+      [@ocaml.doc "The description of the cache engine version."]
+  cache_engine_description : string_ option; [@ocaml.doc "The description of the cache engine."]
   cache_parameter_group_family : string_ option;
       [@ocaml.doc
         "The name of the cache parameter group family associated with this cache engine.\n\n\
         \ Valid values are: [memcached1.4] | [memcached1.5] | [memcached1.6] | [redis2.6] | \
-         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis7] \n\
-        \ "]
-  engine_version : string_ option; [@ocaml.doc "The version number of the cache engine.\n"]
-  engine : string_ option; [@ocaml.doc "The name of the cache engine.\n"]
+         [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | [redis6.x] | [redis7]"]
+  engine_version : string_ option; [@ocaml.doc "The version number of the cache engine."]
+  engine : string_ option; [@ocaml.doc "The name of the cache engine."]
 }
-[@@ocaml.doc "Provides all of the details about a particular cache engine version.\n"]
+[@@ocaml.doc "Provides all of the details about a particular cache engine version."]
 
 type nonrec cache_engine_version_list = cache_engine_version list [@@ocaml.doc ""]
 
@@ -4909,78 +4127,77 @@ type nonrec cache_engine_version_message = {
   cache_engine_versions : cache_engine_version_list option;
       [@ocaml.doc
         "A list of cache engine version details. Each element in the list contains detailed \
-         information about one cache engine version.\n"]
+         information about one cache engine version."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheEngineVersions] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheEngineVersions] operation."]
 
 type nonrec describe_cache_clusters_message = {
   show_cache_clusters_not_in_replication_groups : boolean_optional option;
       [@ocaml.doc
         "An optional flag that can be included in the [DescribeCacheCluster] request to show only \
          nodes (API/CLI: clusters) that are not members of a replication group. In practice, this \
-         means Memcached and single node Valkey or Redis OSS clusters.\n"]
+         means Memcached and single node Valkey or Redis OSS clusters."]
   show_cache_node_info : boolean_optional option;
       [@ocaml.doc
         "An optional flag that can be included in the [DescribeCacheCluster] request to retrieve \
-         information about the individual cache nodes.\n"]
+         information about the individual cache nodes."]
   marker : string_ option;
       [@ocaml.doc
         "An optional marker returned from a prior request. Use this marker for pagination of \
          results from this operation. If this parameter is specified, the response includes only \
-         records beyond the marker, up to the value specified by [MaxRecords].\n"]
+         records beyond the marker, up to the value specified by \
+         {!type-describe_cache_clusters_message.max_records}."]
   max_records : integer_optional option;
       [@ocaml.doc
         "The maximum number of records to include in the response. If more records exist than the \
-         specified [MaxRecords] value, a marker is included in the response so that the remaining \
-         results can be retrieved.\n\n\
-        \ Default: 100\n\
-        \ \n\
-        \  Constraints: minimum 20; maximum 100.\n\
-        \  "]
+         specified {!type-describe_cache_clusters_message.max_records} value, a marker is included \
+         in the response so that the remaining results can be retrieved.\n\n\
+        \ Default: 100\n\n\
+        \ Constraints: minimum 20; maximum 100."]
   cache_cluster_id : string_ option;
       [@ocaml.doc
         "The user-supplied cluster identifier. If this parameter is specified, only information \
-         about that specific cluster is returned. This parameter isn't case sensitive.\n"]
+         about that specific cluster is returned. This parameter isn't case sensitive."]
 }
-[@@ocaml.doc "Represents the input of a [DescribeCacheClusters] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DescribeCacheClusters] operation."]
 
 type nonrec cache_cluster_list = cache_cluster list [@@ocaml.doc ""]
 
 type nonrec cache_cluster_message = {
   cache_clusters : cache_cluster_list option;
       [@ocaml.doc
-        "A list of clusters. Each item in the list contains detailed information about one cluster.\n"]
+        "A list of clusters. Each item in the list contains detailed information about one cluster."]
   marker : string_ option;
-      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results.\n"]
+      [@ocaml.doc "Provides an identifier to allow retrieval of paginated results."]
 }
-[@@ocaml.doc "Represents the output of a [DescribeCacheClusters] operation.\n"]
+[@@ocaml.doc "Represents the output of a [DescribeCacheClusters] operation."]
 
-type nonrec delete_user_message = { user_id : user_id [@ocaml.doc "The ID of the user.\n"] }
+type nonrec delete_user_message = { user_id : user_id [@ocaml.doc "The ID of the user."] }
 [@@ocaml.doc ""]
 
 type nonrec delete_user_group_message = {
-  user_group_id : string_; [@ocaml.doc "The ID of the user group.\n"]
+  user_group_id : string_; [@ocaml.doc "The ID of the user group."]
 }
 [@@ocaml.doc ""]
 
 type nonrec default_user_associated_to_user_group_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "The default user assigned to the user group.\n"]
+[@@ocaml.doc "The default user assigned to the user group."]
 
 type nonrec delete_snapshot_result = { snapshot : snapshot option [@ocaml.doc ""] } [@@ocaml.doc ""]
 
 type nonrec delete_snapshot_message = {
-  snapshot_name : string_; [@ocaml.doc "The name of the snapshot to be deleted.\n"]
+  snapshot_name : string_; [@ocaml.doc "The name of the snapshot to be deleted."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteSnapshot] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteSnapshot] operation."]
 
 type nonrec delete_serverless_cache_snapshot_response = {
   serverless_cache_snapshot : serverless_cache_snapshot option;
       [@ocaml.doc
-        "The snapshot to be deleted. Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+        "The snapshot to be deleted. Available for Valkey, Redis OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -4988,14 +4205,14 @@ type nonrec delete_serverless_cache_snapshot_request = {
   serverless_cache_snapshot_name : string_;
       [@ocaml.doc
         "Idenfitier of the snapshot to be deleted. Available for Valkey, Redis OSS and Serverless \
-         Memcached only.\n"]
+         Memcached only."]
 }
 [@@ocaml.doc ""]
 
 type nonrec delete_serverless_cache_response = {
   serverless_cache : serverless_cache option;
       [@ocaml.doc
-        "Provides the details of the specified serverless cache that is about to be deleted.\n"]
+        "Provides the details of the specified serverless cache that is about to be deleted."]
 }
 [@@ocaml.doc ""]
 
@@ -5004,9 +4221,9 @@ type nonrec delete_serverless_cache_request = {
       [@ocaml.doc
         "Name of the final snapshot to be taken before the serverless cache is deleted. Available \
          for Valkey, Redis OSS and Serverless Memcached only. Default: NULL, i.e. a final snapshot \
-         is not taken.\n"]
+         is not taken."]
   serverless_cache_name : string_;
-      [@ocaml.doc "The identifier of the serverless cache to be deleted.\n"]
+      [@ocaml.doc "The identifier of the serverless cache to be deleted."]
 }
 [@@ocaml.doc ""]
 
@@ -5021,15 +4238,15 @@ type nonrec delete_replication_group_message = {
         "The name of a final node group (shard) snapshot. ElastiCache creates the snapshot from \
          the primary node in the cluster, rather than one of the replicas; this is to ensure that \
          it captures the freshest data. After the final snapshot is taken, the replication group \
-         is immediately deleted.\n"]
+         is immediately deleted."]
   retain_primary_cluster : boolean_optional option;
       [@ocaml.doc
-        "If set to [true], all of the read replicas are deleted, but the primary node is retained.\n"]
+        "If set to [true], all of the read replicas are deleted, but the primary node is retained."]
   replication_group_id : string_;
       [@ocaml.doc
-        "The identifier for the cluster to be deleted. This parameter is not case sensitive.\n"]
+        "The identifier for the cluster to be deleted. This parameter is not case sensitive."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteReplicationGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteReplicationGroup] operation."]
 
 type nonrec delete_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -5038,8 +4255,8 @@ type nonrec delete_global_replication_group_result = {
 
 type nonrec delete_global_replication_group_message = {
   retain_primary_replication_group : boolean_;
-      [@ocaml.doc "The primary replication group is retained as a standalone replication group. \n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+      [@ocaml.doc "The primary replication group is retained as a standalone replication group."]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
@@ -5047,33 +4264,28 @@ type nonrec delete_cache_subnet_group_message = {
   cache_subnet_group_name : string_;
       [@ocaml.doc
         "The name of the cache subnet group to delete.\n\n\
-        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens.\n\
-        \ "]
+        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteCacheSubnetGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteCacheSubnetGroup] operation."]
 
 type nonrec cache_subnet_group_in_use = { message : exception_message option [@ocaml.doc ""] }
-[@@ocaml.doc "The requested cache subnet group is currently in use.\n"]
+[@@ocaml.doc "The requested cache subnet group is currently in use."]
 
 type nonrec delete_cache_security_group_message = {
   cache_security_group_name : string_;
       [@ocaml.doc
         "The name of the cache security group to delete.\n\n\
-        \  You cannot delete the default security group.\n\
-        \  \n\
-        \   "]
+        \  You cannot delete the default security group."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteCacheSecurityGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteCacheSecurityGroup] operation."]
 
 type nonrec delete_cache_parameter_group_message = {
   cache_parameter_group_name : string_;
       [@ocaml.doc
         "The name of the cache parameter group to delete.\n\n\
-        \  The specified cache security group must not be associated with any clusters.\n\
-        \  \n\
-        \   "]
+        \  The specified cache security group must not be associated with any clusters."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteCacheParameterGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteCacheParameterGroup] operation."]
 
 type nonrec delete_cache_cluster_result = { cache_cluster : cache_cluster option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -5083,12 +4295,13 @@ type nonrec delete_cache_cluster_message = {
       [@ocaml.doc
         "The user-supplied name of a final cluster snapshot. This is the unique name that \
          identifies the snapshot. ElastiCache creates the snapshot, and then deletes the cluster \
-         immediately afterward.\n"]
+         immediately afterward."]
   cache_cluster_id : string_;
       [@ocaml.doc
-        "The cluster identifier for the cluster to be deleted. This parameter is not case sensitive.\n"]
+        "The cluster identifier for the cluster to be deleted. This parameter is not case \
+         sensitive."]
 }
-[@@ocaml.doc "Represents the input of a [DeleteCacheCluster] operation.\n"]
+[@@ocaml.doc "Represents the input of a [DeleteCacheCluster] operation."]
 
 type nonrec decrease_replica_count_result = {
   replication_group : replication_group option; [@ocaml.doc ""]
@@ -5099,15 +4312,16 @@ type nonrec decrease_replica_count_message = {
   apply_immediately : boolean_;
       [@ocaml.doc
         "If [True], the number of replica nodes is decreased immediately. [ApplyImmediately=False] \
-         is not currently supported.\n"]
+         is not currently supported."]
   replicas_to_remove : remove_replicas_list option;
       [@ocaml.doc
-        "A list of the node ids to remove from the replication group or node group (shard).\n"]
+        "A list of the node ids to remove from the replication group or node group (shard)."]
   replica_configuration : replica_configuration_list option;
       [@ocaml.doc
-        "A list of [ConfigureShard] objects that can be used to configure each shard in a Valkey \
-         or Redis OSS replication group. The [ConfigureShard] has three members: \
-         [NewReplicaCount], [NodeGroupId], and [PreferredAvailabilityZones].\n"]
+        "A list of {!type-configure_shard} objects that can be used to configure each shard in a \
+         Valkey or Redis OSS replication group. The {!type-configure_shard} has three members: \
+         {!type-decrease_replica_count_message.new_replica_count}, [NodeGroupId], and \
+         [PreferredAvailabilityZones]."]
   new_replica_count : integer_optional option;
       [@ocaml.doc
         "The number of read replica nodes you want at the completion of this operation. For Valkey \
@@ -5115,29 +4329,15 @@ type nonrec decrease_replica_count_message = {
          nodes in the replication group. For Valkey or Redis OSS (cluster mode enabled) \
          replication groups, this is the number of replica nodes in each of the replication \
          group's node groups.\n\n\
-        \ The minimum number of replicas in a shard or replication group is:\n\
+        \ The minimum number of replicas in a shard or replication group is:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Valkey or Redis OSS (cluster mode disabled)\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  If Multi-AZ is enabled: 1\n\
-        \                       \n\
-        \                        }\n\
-        \                   {-  If Multi-AZ is not enabled: 0\n\
-        \                       \n\
-        \                        }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Valkey or Redis OSS (cluster mode enabled): 0 (though you will not be able to \
-         failover to a replica if your primary node fails)\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- Valkey or Redis OSS (cluster mode disabled)\n\n\
+        \ \n\
+         {ul {- If Multi-AZ is enabled: 1} {- If Multi-AZ is not enabled: 0}}} {- Valkey or Redis \
+         OSS (cluster mode enabled): 0 (though you will not be able to failover to a replica if \
+         your primary node fails)}}"]
   replication_group_id : string_;
-      [@ocaml.doc "The id of the replication group from which you want to remove replica nodes.\n"]
+      [@ocaml.doc "The id of the replication group from which you want to remove replica nodes."]
 }
 [@@ocaml.doc ""]
 
@@ -5150,45 +4350,44 @@ type nonrec decrease_node_groups_in_global_replication_group_message = {
   apply_immediately : boolean_;
       [@ocaml.doc
         "Indicates that the shard reconfiguration process begins immediately. At present, the only \
-         permitted value for this parameter is true. \n"]
+         permitted value for this parameter is true."]
   global_node_groups_to_retain : global_node_group_id_list option;
       [@ocaml.doc
         "If the value of NodeGroupCount is less than the current number of node groups (shards), \
          then either NodeGroupsToRemove or NodeGroupsToRetain is required. \
          GlobalNodeGroupsToRetain is a list of NodeGroupIds to retain from the cluster. \
          ElastiCache will attempt to retain all node groups listed by GlobalNodeGroupsToRetain \
-         from the cluster. \n"]
+         from the cluster."]
   global_node_groups_to_remove : global_node_group_id_list option;
       [@ocaml.doc
         "If the value of NodeGroupCount is less than the current number of node groups (shards), \
          then either NodeGroupsToRemove or NodeGroupsToRetain is required. \
          GlobalNodeGroupsToRemove is a list of NodeGroupIds to remove from the cluster. \
          ElastiCache will attempt to remove all node groups listed by GlobalNodeGroupsToRemove \
-         from the cluster. \n"]
+         from the cluster."]
   node_group_count : integer;
       [@ocaml.doc
         "The number of node groups (shards) that results from the modification of the shard \
-         configuration\n"]
-  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore\n"]
+         configuration"]
+  global_replication_group_id : string_; [@ocaml.doc "The name of the Global datastore"]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_user_message = {
   authentication_mode : authentication_mode option;
-      [@ocaml.doc "Specifies how to authenticate the user.\n"]
+      [@ocaml.doc "Specifies how to authenticate the user."]
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
+         accompanied by a tag value, although null is accepted."]
   no_password_required : boolean_optional option;
-      [@ocaml.doc "Indicates a password is not required for this user.\n"]
-  access_string : access_string; [@ocaml.doc "Access permissions string used for this user.\n"]
+      [@ocaml.doc "Indicates a password is not required for this user."]
+  access_string : access_string; [@ocaml.doc "Access permissions string used for this user."]
   passwords : password_list_input option;
-      [@ocaml.doc
-        "Passwords used for this user. You can create up to two passwords for each user.\n"]
-  engine : engine_type; [@ocaml.doc "The options are valkey or redis. \n"]
-  user_name : user_name; [@ocaml.doc "The username of the user.\n"]
-  user_id : user_id; [@ocaml.doc "The ID of the user. This value is stored as a lowercase string.\n"]
+      [@ocaml.doc "Passwords used for this user. You can create up to two passwords for each user."]
+  engine : engine_type; [@ocaml.doc "The options are valkey or redis."]
+  user_name : user_name; [@ocaml.doc "The username of the user."]
+  user_id : user_id; [@ocaml.doc "The ID of the user. This value is stored as a lowercase string."]
 }
 [@@ocaml.doc ""]
 
@@ -5197,13 +4396,13 @@ type nonrec create_user_group_message = {
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
          accompanied by a tag value, although null is accepted. Available for Valkey and Redis OSS \
-         only.\n"]
+         only."]
   user_ids : user_id_list_input option;
-      [@ocaml.doc "The list of user IDs that belong to the user group.\n"]
+      [@ocaml.doc "The list of user IDs that belong to the user group."]
   engine : engine_type;
-      [@ocaml.doc "Sets the engine listed in a user group. The options are valkey or redis.\n"]
+      [@ocaml.doc "Sets the engine listed in a user group. The options are valkey or redis."]
   user_group_id : string_;
-      [@ocaml.doc "The ID of the user group. This value is stored as a lowercase string.\n"]
+      [@ocaml.doc "The ID of the user group. This value is stored as a lowercase string."]
 }
 [@@ocaml.doc ""]
 
@@ -5213,26 +4412,26 @@ type nonrec create_snapshot_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
-  kms_key_id : string_ option; [@ocaml.doc "The ID of the KMS key used to encrypt the snapshot.\n"]
+         accompanied by a tag value, although null is accepted."]
+  kms_key_id : string_ option; [@ocaml.doc "The ID of the KMS key used to encrypt the snapshot."]
   snapshot_name : string_;
       [@ocaml.doc
-        "A name for the snapshot being created. This value is stored as a lowercase string.\n"]
+        "A name for the snapshot being created. This value is stored as a lowercase string."]
   cache_cluster_id : string_ option;
       [@ocaml.doc
-        "The identifier of an existing cluster. The snapshot is created from this cluster.\n"]
+        "The identifier of an existing cluster. The snapshot is created from this cluster."]
   replication_group_id : string_ option;
       [@ocaml.doc
         "The identifier of an existing replication group. The snapshot is created from this \
-         replication group.\n"]
+         replication group."]
 }
-[@@ocaml.doc "Represents the input of a [CreateSnapshot] operation.\n"]
+[@@ocaml.doc "Represents the input of a [CreateSnapshot] operation."]
 
 type nonrec create_serverless_cache_snapshot_response = {
   serverless_cache_snapshot : serverless_cache_snapshot option;
       [@ocaml.doc
         "The state of a serverless cache snapshot at a specific point in time, to the millisecond. \
-         Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         Available for Valkey, Redis OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -5240,26 +4439,26 @@ type nonrec create_serverless_cache_snapshot_request = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to the snapshot resource. A tag is a key-value pair. Available \
-         for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         for Valkey, Redis OSS and Serverless Memcached only."]
   kms_key_id : string_ option;
       [@ocaml.doc
         "The ID of the KMS key used to encrypt the snapshot. Available for Valkey, Redis OSS and \
-         Serverless Memcached only. Default: NULL\n"]
+         Serverless Memcached only. Default: NULL"]
   serverless_cache_name : string_;
       [@ocaml.doc
         "The name of an existing serverless cache. The snapshot is created from this cache. \
-         Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         Available for Valkey, Redis OSS and Serverless Memcached only."]
   serverless_cache_snapshot_name : string_;
       [@ocaml.doc
         "The name for the snapshot being created. Must be unique for the customer account. \
          Available for Valkey, Redis OSS and Serverless Memcached only. Must be between 1 and 255 \
-         characters. This value is stored as a lowercase string.\n"]
+         characters. This value is stored as a lowercase string."]
 }
 [@@ocaml.doc ""]
 
 type nonrec create_serverless_cache_response = {
   serverless_cache : serverless_cache option;
-      [@ocaml.doc "The response for the attempt to create the serverless cache.\n"]
+      [@ocaml.doc "The response for the attempt to create the serverless cache."]
 }
 [@@ocaml.doc ""]
 
@@ -5269,60 +4468,60 @@ type nonrec create_serverless_cache_request = {
         "The IP protocol version used by the serverless cache. Must be either [ipv4] | [ipv6] | \
          [dual_stack]. [ipv6] is only supported with IPv6-only subnets. If not specified, defaults \
          to [ipv4], unless all provided subnets are IPv6-only, in which case it defaults to \
-         [ipv6]. \n"]
+         [ipv6]."]
   daily_snapshot_time : string_ option;
       [@ocaml.doc
         "The daily time that snapshots will be created from the new serverless cache. By default \
          this number is populated with 0, i.e. no snapshots will be created on an automatic daily \
-         basis. Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         basis. Available for Valkey, Redis OSS and Serverless Memcached only."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic snapshots before deleting \
          them. Available for Valkey, Redis OSS and Serverless Memcached only. The maximum value \
-         allowed is 35 days.\n"]
+         allowed is 35 days."]
   subnet_ids : subnet_ids_list option;
       [@ocaml.doc
         "A list of the identifiers of the subnets where the VPC endpoint for the serverless cache \
-         will be deployed. All the subnetIds must belong to the same VPC.\n"]
+         will be deployed. All the subnetIds must belong to the same VPC."]
   user_group_id : string_ option;
       [@ocaml.doc
         "The identifier of the UserGroup to be associated with the serverless cache. Available for \
-         Valkey and Redis OSS only. Default is NULL.\n"]
+         Valkey and Redis OSS only. Default is NULL."]
   tags : tag_list option;
       [@ocaml.doc
         "The list of tags (key, value) pairs to be added to the serverless cache resource. Default \
-         is NULL.\n"]
+         is NULL."]
   snapshot_arns_to_restore : snapshot_arns_list option;
       [@ocaml.doc
         "The ARN(s) of the snapshot that the new serverless cache will be created from. Available \
-         for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         for Valkey, Redis OSS and Serverless Memcached only."]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "A list of the one or more VPC security groups to be associated with the serverless cache. \
          The security group will authorize traffic access for the VPC end-point (private-link). If \
          no other information is given this will be the VPC\226\128\153s Default Security Group \
-         that is associated with the cluster VPC end-point.\n"]
+         that is associated with the cluster VPC end-point."]
   kms_key_id : string_ option;
       [@ocaml.doc
         "ARN of the customer managed key for encrypting the data at rest. If no KMS key is \
-         provided, a default service key is used.\n"]
+         provided, a default service key is used."]
   cache_usage_limits : cache_usage_limits option;
       [@ocaml.doc
-        "Sets the cache usage limits for storage and ElastiCache Processing Units for the cache.\n"]
+        "Sets the cache usage limits for storage and ElastiCache Processing Units for the cache."]
   major_engine_version : string_ option;
       [@ocaml.doc
-        "The version of the cache engine that will be used to create the serverless cache.\n"]
+        "The version of the cache engine that will be used to create the serverless cache."]
   engine : string_;
-      [@ocaml.doc "The name of the cache engine to be used for creating the serverless cache.\n"]
+      [@ocaml.doc "The name of the cache engine to be used for creating the serverless cache."]
   description : string_ option;
       [@ocaml.doc
         "User-provided description for the serverless cache. The default is NULL, i.e. if no \
          description is provided then an empty string will be returned. The maximum length is 255 \
-         characters. \n"]
+         characters."]
   serverless_cache_name : string_;
       [@ocaml.doc
         "User-provided identifier for the serverless cache. This parameter is stored as a \
-         lowercase string.\n"]
+         lowercase string."]
 }
 [@@ocaml.doc ""]
 
@@ -5336,182 +4535,139 @@ type nonrec create_replication_group_message = {
       [@ocaml.doc
         "Specifies the durability setting for the replication group. When set to [default], the \
          service determines the effective durability based on the engine version, cluster mode, \
-         and other parameters. The resolved setting is reflected in the [EffectiveDurability] \
-         property of the replication group. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html}Durability}.\n"]
+         and other parameters. The resolved setting is reflected in the \
+         {!type-effective_durability} property of the replication group. For more information, see \
+         {{: https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/durability.html }Durability}."]
   serverless_cache_snapshot_name : string_ option;
       [@ocaml.doc
         "The name of the snapshot used to create a replication group. Available for Valkey, Redis \
-         OSS only.\n"]
+         OSS only."]
   cluster_mode : cluster_mode option;
       [@ocaml.doc
         "Enabled or Disabled. To modify cluster mode from Disabled to Enabled, you must first set \
          the cluster mode to Compatible. Compatible mode allows your Valkey or Redis OSS clients \
          to connect using both cluster mode enabled and cluster mode disabled. After you migrate \
          all Valkey or Redis OSS clients to use cluster mode enabled, you can then complete \
-         cluster mode configuration and set the cluster mode to Enabled.\n"]
+         cluster mode configuration and set the cluster mode to Enabled."]
   transit_encryption_mode : transit_encryption_mode option;
       [@ocaml.doc
         "A setting that allows you to migrate your clients to use in-transit encryption, with no \
          downtime.\n\n\
-        \ When setting [TransitEncryptionEnabled] to [true], you can set your \
-         [TransitEncryptionMode] to [preferred] in the same request, to allow both encrypted and \
-         unencrypted connections at the same time. Once you migrate all your Valkey or Redis OSS \
-         clients to use encrypted connections you can modify the value to [required] to allow \
-         encrypted connections only.\n\
-        \ \n\
-        \  Setting [TransitEncryptionMode] to [required] is a two-step process that requires you \
-         to first set the [TransitEncryptionMode] to [preferred], after that you can set \
-         [TransitEncryptionMode] to [required].\n\
-        \  \n\
-        \   This process will not trigger the replacement of the replication group.\n\
-        \   "]
+        \ When setting {!type-create_replication_group_message.transit_encryption_enabled} to \
+         [true], you can set your {!type-create_replication_group_message.transit_encryption_mode} \
+         to [preferred] in the same request, to allow both encrypted and unencrypted connections \
+         at the same time. Once you migrate all your Valkey or Redis OSS clients to use encrypted \
+         connections you can modify the value to [required] to allow encrypted connections only.\n\n\
+        \ Setting {!type-create_replication_group_message.transit_encryption_mode} to [required] \
+         is a two-step process that requires you to first set the \
+         {!type-create_replication_group_message.transit_encryption_mode} to [preferred], after \
+         that you can set {!type-create_replication_group_message.transit_encryption_mode} to \
+         [required].\n\n\
+        \ This process will not trigger the replacement of the replication group."]
   ip_discovery : ip_discovery option;
       [@ocaml.doc
         "The network type you choose when creating a replication group, either [ipv4] | [ipv6]. \
          IPv6 is supported for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 \
-         to 7.1 or Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         to 7.1 or Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   network_type : network_type option;
       [@ocaml.doc
         "Must be either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using \
          Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 and Memcached engine version \
-         1.6.6 and above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro \
-         system}.\n"]
+         1.6.6 and above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro \
+         system}."]
   data_tiering_enabled : boolean_optional option;
       [@ocaml.doc
         "Enables data tiering. Data tiering is only supported for replication groups using the \
          r6gd node type. This parameter must be set to true when using r6gd nodes. For more \
-         information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html}Data \
-         tiering}.\n"]
+         information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/data-tiering.html }Data tiering}."]
   log_delivery_configurations : log_delivery_configuration_request_list option;
-      [@ocaml.doc "Specifies the destination, format and type of the logs.\n"]
+      [@ocaml.doc "Specifies the destination, format and type of the logs."]
   user_group_ids : user_group_id_list_input option;
-      [@ocaml.doc "The user group to associate with the replication group.\n"]
+      [@ocaml.doc "The user group to associate with the replication group."]
   kms_key_id : string_ option;
-      [@ocaml.doc "The ID of the KMS key used to encrypt the disk in the cluster.\n"]
+      [@ocaml.doc "The ID of the KMS key used to encrypt the disk in the cluster."]
   at_rest_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables encryption at-rest on the replication group when set to [true]. In \
          some cases, encryption at-rest may be enabled even when this value is false. Use \
-         [StorageEncryptionType] to view the effective encryption state of a cluster.\n\n\
-        \ You cannot modify the value of [AtRestEncryptionEnabled] after the replication group is \
-         created.\n\
-        \ \n\
-        \  Default: [true] when using Valkey, [false] when using Redis OSS\n\
-        \  "]
+         {!type-storage_encryption_type} to view the effective encryption state of a cluster.\n\n\
+        \ You cannot modify the value of \
+         {!type-create_replication_group_message.at_rest_encryption_enabled} after the replication \
+         group is created.\n\n\
+        \ Default: [true] when using Valkey, [false] when using Redis OSS"]
   transit_encryption_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag that enables in-transit encryption when set to [true].\n\n\
-        \ This parameter is valid only if the [Engine] parameter is [redis], the [EngineVersion] \
-         parameter is [3.2.6], [4.x] or later, and the cluster is being created in an Amazon VPC.\n\
-        \ \n\
-        \  If you enable in-transit encryption, you must also specify a value for \
-         [CacheSubnetGroup].\n\
-        \  \n\
-        \    {b Required:} Only available when creating a replication group in an Amazon VPC using \
-         Redis OSS version [3.2.6], [4.x] or later.\n\
-        \   \n\
-        \    Default: [false] \n\
-        \    \n\
-        \      For HIPAA compliance, you must specify [TransitEncryptionEnabled] as [true], an \
-         [AuthToken], and a [CacheSubnetGroup].\n\
-        \      \n\
-        \       "]
+        \ This parameter is valid only if the {!type-create_replication_group_message.engine} \
+         parameter is [redis], the {!type-create_replication_group_message.engine_version} \
+         parameter is [3.2.6], [4.x] or later, and the cluster is being created in an Amazon VPC.\n\n\
+        \ If you enable in-transit encryption, you must also specify a value for \
+         {!type-cache_subnet_group}.\n\n\
+        \  {b Required:} Only available when creating a replication group in an Amazon VPC using \
+         Redis OSS version [3.2.6], [4.x] or later.\n\n\
+        \ Default: [false] \n\n\
+        \  For HIPAA compliance, you must specify \
+         {!type-create_replication_group_message.transit_encryption_enabled} as [true], an \
+         {!type-create_replication_group_message.auth_token}, and a {!type-cache_subnet_group}."]
   auth_token : string_ option;
       [@ocaml.doc
-        " {b Reserved parameter.} The password used to access a password protected server.\n\n\
-        \  [AuthToken] can be specified only on replication groups where \
-         [TransitEncryptionEnabled] is [true].\n\
+        "{b Reserved parameter.} The password used to access a password protected server.\n\n\
+        \  {!type-create_replication_group_message.auth_token} can be specified only on \
+         replication groups where \
+         {!type-create_replication_group_message.transit_encryption_enabled} is [true].\n\n\
+        \  For HIPAA compliance, you must specify \
+         {!type-create_replication_group_message.transit_encryption_enabled} as [true], an \
+         {!type-create_replication_group_message.auth_token}, and a {!type-cache_subnet_group}.\n\n\
+        \  Password constraints:\n\n\
         \ \n\
-        \   For HIPAA compliance, you must specify [TransitEncryptionEnabled] as [true], an \
-         [AuthToken], and a [CacheSubnetGroup].\n\
-        \   \n\
-        \     Password constraints:\n\
-        \     \n\
-        \      {ul\n\
-        \            {-  Must be only printable ASCII characters.\n\
-        \                \n\
-        \                 }\n\
-        \            {-  Must be at least 16 characters and no more than 128 characters in length.\n\
-        \                \n\
-        \                 }\n\
-        \            {-  The only permitted printable special characters are !, &, #, $, ^, <, >, \
-         and -. Other printable special characters cannot be used in the AUTH token.\n\
-        \                \n\
-        \                 }\n\
-        \            }\n\
-        \   For more information, see {{:http://redis.io/commands/AUTH}AUTH password} at \
-         http://redis.io/commands/AUTH.\n\
-        \   "]
+         {ul {- Must be only printable ASCII characters.} {- Must be at least 16 characters and no \
+         more than 128 characters in length.} {- The only permitted printable special characters \
+         are !, &, #, $, ^, <, >, and -. Other printable special characters cannot be used in the \
+         AUTH token.}}\n\
+        \ For more information, see {{: http://redis.io/commands/AUTH }AUTH password} at \
+         http://redis.io/commands/AUTH."]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
          your node group (shard).\n\n\
-        \ Example: [05:00-09:00] \n\
-        \ \n\
-        \  If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
-         time range.\n\
-        \  "]
+        \ Example: [05:00-09:00] \n\n\
+        \ If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
+         time range."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic snapshots before deleting \
-         them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot that was taken \
-         today is retained for 5 days before being deleted.\n\n\
-        \ Default: 0 (i.e., automatic backups are disabled for this cluster).\n\
-        \ "]
+         them. For example, if you set \
+         {!type-create_replication_group_message.snapshot_retention_limit} to 5, a snapshot that \
+         was taken today is retained for 5 days before being deleted.\n\n\
+        \ Default: 0 (i.e., automatic backups are disabled for this cluster)."]
   auto_minor_version_upgrade : boolean_optional option;
       [@ocaml.doc
         "\194\160If you are running Valkey 7.2 and above or Redis OSS engine version 6.0 and \
          above, set this parameter to yes to opt-in to the next auto minor version upgrade \
-         campaign. This parameter is disabled for previous versions.\194\160 \n"]
+         campaign. This parameter is disabled for previous versions.\194\160"]
   notification_topic_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon Simple Notification Service (SNS) topic to \
          which notifications are sent.\n\n\
-        \  The Amazon SNS topic owner must be the same as the cluster owner.\n\
-        \  \n\
-        \   "]
+        \  The Amazon SNS topic owner must be the same as the cluster owner."]
   port : integer_optional option;
       [@ocaml.doc
-        "The port number on which each member of the replication group accepts connections.\n"]
+        "The port number on which each member of the replication group accepts connections."]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
          minimum maintenance window is a 60 minute period.\n\n\
-        \ Valid values for [ddd] are:\n\
+        \ Valid values for [ddd] are:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-   [sun] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [mon] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [tue] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [wed] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [thu] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [fri] \n\
-        \            \n\
-        \             }\n\
-        \        {-   [sat] \n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   Example: [sun:23:00-mon:01:30] \n\
-        \   "]
+         {ul {- [sun]} {- [mon]} {- [tue]} {- [wed]} {- [thu]} {- [fri]} {- [sat]}}\n\
+        \ Example: [sun:23:00-mon:01:30]"]
   snapshot_name : string_ option;
       [@ocaml.doc
         "The name of a snapshot from which to restore data into the new replication group. The \
-         snapshot status changes to [restoring] while the new replication group is being created.\n"]
+         snapshot status changes to [restoring] while the new replication group is being created."]
   snapshot_arns : snapshot_arns_list option;
       [@ocaml.doc
         "A list of Amazon Resource Names (ARN) that uniquely identify the Valkey or Redis OSS RDB \
@@ -5520,196 +4676,120 @@ type nonrec create_replication_group_message = {
          new replication group will have the number of node groups (console: shards) specified by \
          the parameter {i NumNodeGroups} or the number of node groups configured by {i \
          NodeGroupConfiguration} regardless of the number of ARNs specified here.\n\n\
-        \ Example of an Amazon S3 ARN: [arn:aws:s3:::my_bucket/snapshot1.rdb] \n\
-        \ "]
+        \ Example of an Amazon S3 ARN: [arn:aws:s3:::my_bucket/snapshot1.rdb]"]
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. Tags are comma-separated key,value pairs \
          (e.g. Key=[myKey], Value=[myKeyValue]. You can include multiple tags as shown following: \
          Key=[myKey], Value=[myKeyValue] Key=[mySecondKey], Value=[mySecondKeyValue]. Tags on \
-         replication groups will be replicated to all nodes.\n"]
+         replication groups will be replicated to all nodes."]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "One or more Amazon VPC security groups associated with this replication group.\n\n\
         \ Use this parameter only when you are creating a replication group in an Amazon Virtual \
-         Private Cloud (Amazon VPC).\n\
-        \ "]
+         Private Cloud (Amazon VPC)."]
   cache_security_group_names : cache_security_group_name_list option;
-      [@ocaml.doc
-        "A list of cache security group names to associate with this replication group.\n"]
+      [@ocaml.doc "A list of cache security group names to associate with this replication group."]
   cache_subnet_group_name : string_ option;
       [@ocaml.doc
         "The name of the cache subnet group to be used for the replication group.\n\n\
         \  If you're going to launch your cluster in an Amazon VPC, you need to create a subnet \
-         group before you start creating a cluster. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html}Subnets and \
-         Subnet Groups}.\n\
-        \  \n\
-        \   "]
+         group before you start creating a cluster. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html }Subnets and \
+         Subnet Groups}."]
   cache_parameter_group_name : string_ option;
       [@ocaml.doc
         "The name of the parameter group to associate with this replication group. If this \
          argument is omitted, the default cache parameter group for the specified engine is used.\n\n\
         \ If you are running Valkey or Redis OSS version 3.2.4 or later, only one node group \
          (shard), and want to use a default parameter group, we recommend that you specify the \
-         parameter group by name. \n\
+         parameter group by name. \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  To create a Valkey or Redis OSS (cluster mode disabled) replication group, \
-         use [CacheParameterGroupName=default.redis3.2].\n\
-        \            \n\
-        \             }\n\
-        \        {-  To create a Valkey or Redis OSS (cluster mode enabled) replication group, use \
-         [CacheParameterGroupName=default.redis3.2.cluster.on].\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- To create a Valkey or Redis OSS (cluster mode disabled) replication group, use \
+         [CacheParameterGroupName=default.redis3.2].} {- To create a Valkey or Redis OSS (cluster \
+         mode enabled) replication group, use \
+         [CacheParameterGroupName=default.redis3.2.cluster.on].}}"]
   engine_version : string_ option;
       [@ocaml.doc
         "The version number of the cache engine to be used for the clusters in this replication \
          group. To view the supported cache engine versions, use the [DescribeCacheEngineVersions] \
          operation.\n\n\
-        \  {b Important:} You can upgrade to a newer engine version (see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement}Selecting \
-         a Cache Engine and Version}) in the {i ElastiCache User Guide}, but you cannot downgrade \
-         to an earlier engine version. If you want to use an earlier engine version, you must \
-         delete the existing cluster or replication group and create it anew with the earlier \
-         engine version. \n\
-        \ "]
+        \  {b Important:} You can upgrade to a newer engine version (see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement \
+         }Selecting a Cache Engine and Version}) in the {i ElastiCache User Guide}, but you cannot \
+         downgrade to an earlier engine version. If you want to use an earlier engine version, you \
+         must delete the existing cluster or replication group and create it anew with the earlier \
+         engine version."]
   engine : string_ option;
       [@ocaml.doc
         "The name of the cache engine to be used for the clusters in this replication group. The \
-         value must be set to [valkey] or [redis].\n"]
+         value must be set to [valkey] or [redis]."]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The compute and memory capacity of the nodes in the node group (shard).\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   node_group_configuration : node_group_configuration_list option;
       [@ocaml.doc
         "A list of node group (shard) configuration options. Each node group (shard) configuration \
@@ -5720,91 +4800,77 @@ type nonrec create_replication_group_message = {
          configure each node group (shard), or you can omit this parameter. However, it is \
          required when seeding a Valkey or Redis OSS (cluster mode enabled) cluster from a S3 rdb \
          file. You must configure each node group (shard) using this parameter because you must \
-         specify the slots for each node group.\n\
-        \ "]
+         specify the slots for each node group."]
   replicas_per_node_group : integer_optional option;
       [@ocaml.doc
         "An optional parameter that specifies the number of replica nodes in each node group \
-         (shard). Valid values are 0 to 5.\n"]
+         (shard). Valid values are 0 to 5."]
   num_node_groups : integer_optional option;
       [@ocaml.doc
         "An optional parameter that specifies the number of node groups (shards) for this Valkey \
          or Redis OSS (cluster mode enabled) replication group. For Valkey or Redis OSS (cluster \
          mode disabled) either omit this parameter or set it to 1.\n\n\
-        \ Default: 1\n\
-        \ "]
+        \ Default: 1"]
   preferred_cache_cluster_a_zs : availability_zones_list option;
       [@ocaml.doc
         "A list of EC2 Availability Zones in which the replication group's clusters are created. \
          The order of the Availability Zones in the list is the order in which clusters are \
          allocated. The primary cluster is created in the first AZ in the list.\n\n\
         \ This parameter is not used if there is more than one node group (shard). You should use \
-         [NodeGroupConfiguration] instead.\n\
-        \ \n\
-        \   If you are creating your replication group in an Amazon VPC (recommended), you can \
-         only locate clusters in Availability Zones associated with the subnets in the selected \
-         subnet group.\n\
-        \   \n\
-        \    The number of Availability Zones listed must equal the value of [NumCacheClusters].\n\
-        \    \n\
-        \      Default: system chosen Availability Zones.\n\
-        \      "]
+         {!type-create_replication_group_message.node_group_configuration} instead.\n\n\
+        \  If you are creating your replication group in an Amazon VPC (recommended), you can only \
+         locate clusters in Availability Zones associated with the subnets in the selected subnet \
+         group.\n\n\
+        \ The number of Availability Zones listed must equal the value of \
+         {!type-create_replication_group_message.num_cache_clusters}.\n\n\
+        \  Default: system chosen Availability Zones."]
   num_cache_clusters : integer_optional option;
       [@ocaml.doc
         "The number of clusters this replication group initially has.\n\n\
         \ This parameter is not used if there is more than one node group (shard). You should use \
-         [ReplicasPerNodeGroup] instead.\n\
-        \ \n\
-        \  If [AutomaticFailoverEnabled] is [true], the value of this parameter must be at least \
-         2. If [AutomaticFailoverEnabled] is [false] you can omit this parameter (it will default \
-         to 1), or you can explicitly set it to a value between 2 and 6.\n\
-        \  \n\
-        \   The maximum permitted value for [NumCacheClusters] is 6 (1 primary plus 5 replicas).\n\
-        \   "]
+         {!type-create_replication_group_message.replicas_per_node_group} instead.\n\n\
+        \ If {!type-create_replication_group_message.automatic_failover_enabled} is [true], the \
+         value of this parameter must be at least 2. If \
+         {!type-create_replication_group_message.automatic_failover_enabled} is [false] you can \
+         omit this parameter (it will default to 1), or you can explicitly set it to a value \
+         between 2 and 6.\n\n\
+        \ The maximum permitted value for \
+         {!type-create_replication_group_message.num_cache_clusters} is 6 (1 primary plus 5 \
+         replicas)."]
   multi_az_enabled : boolean_optional option;
       [@ocaml.doc
         "A flag indicating if you have Multi-AZ enabled to enhance fault tolerance. For more \
-         information, see \
-         {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html}Minimizing \
-         Downtime: Multi-AZ}.\n"]
+         information, see {{: \
+         http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/AutoFailover.html }Minimizing \
+         Downtime: Multi-AZ}."]
   automatic_failover_enabled : boolean_optional option;
       [@ocaml.doc
         "Specifies whether a read-only replica is automatically promoted to read/write primary if \
          the existing primary fails.\n\n\
-        \  [AutomaticFailoverEnabled] must be enabled for Valkey or Redis OSS (cluster mode \
-         enabled) replication groups.\n\
-        \ \n\
-        \  Default: false\n\
-        \  "]
+        \  {!type-create_replication_group_message.automatic_failover_enabled} must be enabled for \
+         Valkey or Redis OSS (cluster mode enabled) replication groups.\n\n\
+        \ Default: false"]
   primary_cluster_id : string_ option;
       [@ocaml.doc
         "The identifier of the cluster that serves as the primary for this replication group. This \
          cluster must already exist and have a status of [available].\n\n\
-        \ This parameter is not required if [NumCacheClusters], [NumNodeGroups], or \
-         [ReplicasPerNodeGroup] is specified.\n\
-        \ "]
-  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore\n"]
+        \ This parameter is not required if \
+         {!type-create_replication_group_message.num_cache_clusters}, \
+         {!type-create_replication_group_message.num_node_groups}, or \
+         {!type-create_replication_group_message.replicas_per_node_group} is specified."]
+  global_replication_group_id : string_ option; [@ocaml.doc "The name of the Global datastore"]
   replication_group_description : string_;
-      [@ocaml.doc "A user-created description for the replication group.\n"]
+      [@ocaml.doc "A user-created description for the replication group."]
   replication_group_id : string_;
       [@ocaml.doc
         "The replication group identifier. This parameter is stored as a lowercase string.\n\n\
-        \ Constraints:\n\
+        \ Constraints:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  A name must contain from 1 to 40 alphanumeric characters or hyphens.\n\
-        \            \n\
-        \             }\n\
-        \        {-  The first character must be a letter.\n\
-        \            \n\
-        \             }\n\
-        \        {-  A name cannot end with a hyphen or contain two consecutive hyphens.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- A name must contain from 1 to 40 alphanumeric characters or hyphens.} {- The first \
+         character must be a letter.} {- A name cannot end with a hyphen or contain two \
+         consecutive hyphens.}}"]
 }
-[@@ocaml.doc "Represents the input of a [CreateReplicationGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [CreateReplicationGroup] operation."]
 
 type nonrec create_global_replication_group_result = {
   global_replication_group : global_replication_group option; [@ocaml.doc ""]
@@ -5815,9 +4881,9 @@ type nonrec create_global_replication_group_message = {
   primary_replication_group_id : string_;
       [@ocaml.doc
         "The name of the primary cluster that accepts writes and will replicate updates to the \
-         secondary cluster. This value is stored as a lowercase string.\n"]
+         secondary cluster. This value is stored as a lowercase string."]
   global_replication_group_description : string_ option;
-      [@ocaml.doc "Provides details of the Global datastore\n"]
+      [@ocaml.doc "Provides details of the Global datastore"]
   global_replication_group_id_suffix : string_;
       [@ocaml.doc
         "The suffix name of a Global datastore. Amazon ElastiCache automatically applies a prefix \
@@ -5826,9 +4892,9 @@ type nonrec create_global_replication_group_message = {
          along with the suffix name you provide. The suffix, combined with the auto-generated \
          prefix, guarantees uniqueness of the Global datastore name across multiple regions. \n\n\
         \ For a full list of Amazon Regions and their respective Global datastore iD prefixes, see \
-         {{:http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html}Using \
-         the Amazon CLI with Global datastores }.\n\
-        \ "]
+         {{: \
+         http://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Redis-Global-Datastores-CLI.html \
+         }Using the Amazon CLI with Global datastores }."]
 }
 [@@ocaml.doc ""]
 
@@ -5841,33 +4907,30 @@ type nonrec create_cache_subnet_group_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
+         accompanied by a tag value, although null is accepted."]
   subnet_ids : subnet_identifier_list;
-      [@ocaml.doc "A list of VPC subnet IDs for the cache subnet group.\n"]
-  cache_subnet_group_description : string_;
-      [@ocaml.doc "A description for the cache subnet group.\n"]
+      [@ocaml.doc "A list of VPC subnet IDs for the cache subnet group."]
+  cache_subnet_group_description : string_; [@ocaml.doc "A description for the cache subnet group."]
   cache_subnet_group_name : string_;
       [@ocaml.doc
         "A name for the cache subnet group. This value is stored as a lowercase string.\n\n\
-        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens.\n\
-        \ \n\
-        \  Example: [mysubnetgroup] \n\
-        \  "]
+        \ Constraints: Must contain no more than 255 alphanumeric characters or hyphens.\n\n\
+        \ Example: [mysubnetgroup]"]
 }
-[@@ocaml.doc "Represents the input of a [CreateCacheSubnetGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [CreateCacheSubnetGroup] operation."]
 
 type nonrec cache_subnet_group_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of cache subnet \
-   groups.\n"]
+   groups."]
 
 type nonrec cache_subnet_group_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
-  "The requested cache subnet group name is already in use by an existing cache subnet group.\n"]
+  "The requested cache subnet group name is already in use by an existing cache subnet group."]
 
 type nonrec create_cache_security_group_result = {
   cache_security_group : cache_security_group option; [@ocaml.doc ""]
@@ -5878,30 +4941,28 @@ type nonrec create_cache_security_group_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
-  description : string_; [@ocaml.doc "A description for the cache security group.\n"]
+         accompanied by a tag value, although null is accepted."]
+  description : string_; [@ocaml.doc "A description for the cache security group."]
   cache_security_group_name : string_;
       [@ocaml.doc
         "A name for the cache security group. This value is stored as a lowercase string.\n\n\
         \ Constraints: Must contain no more than 255 alphanumeric characters. Cannot be the word \
-         \"Default\".\n\
-        \ \n\
-        \  Example: [mysecuritygroup] \n\
-        \  "]
+         \"Default\".\n\n\
+        \ Example: [mysecuritygroup]"]
 }
-[@@ocaml.doc "Represents the input of a [CreateCacheSecurityGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [CreateCacheSecurityGroup] operation."]
 
 type nonrec cache_security_group_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the allowed number of cache security \
-   groups.\n"]
+   groups."]
 
 type nonrec cache_security_group_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "A cache security group with the specified name already exists.\n"]
+[@@ocaml.doc "A cache security group with the specified name already exists."]
 
 type nonrec create_cache_parameter_group_result = {
   cache_parameter_group : cache_parameter_group option; [@ocaml.doc ""]
@@ -5912,35 +4973,33 @@ type nonrec create_cache_parameter_group_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
-  description : string_;
-      [@ocaml.doc "A user-specified description for the cache parameter group.\n"]
+         accompanied by a tag value, although null is accepted."]
+  description : string_; [@ocaml.doc "A user-specified description for the cache parameter group."]
   cache_parameter_group_family : string_;
       [@ocaml.doc
         "The name of the cache parameter group family that the cache parameter group can be used \
          with.\n\n\
         \ Valid values are: [valkey8] | [valkey7] | [memcached1.4] | [memcached1.5] | \
          [memcached1.6] | [redis2.6] | [redis2.8] | [redis3.2] | [redis4.0] | [redis5.0] | \
-         [redis6.x] | [redis7] \n\
-        \ "]
+         [redis6.x] | [redis7]"]
   cache_parameter_group_name : string_;
       [@ocaml.doc
         "A user-specified name for the cache parameter group. This value is stored as a lowercase \
-         string.\n"]
+         string."]
 }
-[@@ocaml.doc "Represents the input of a [CreateCacheParameterGroup] operation.\n"]
+[@@ocaml.doc "Represents the input of a [CreateCacheParameterGroup] operation."]
 
 type nonrec cache_parameter_group_quota_exceeded_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The request cannot be processed because it would exceed the maximum number of cache security \
-   groups.\n"]
+   groups."]
 
 type nonrec cache_parameter_group_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "A cache parameter group with the requested name already exists.\n"]
+[@@ocaml.doc "A cache parameter group with the requested name already exists."]
 
 type nonrec create_cache_cluster_result = { cache_cluster : cache_cluster option [@ocaml.doc ""] }
 [@@ocaml.doc ""]
@@ -5950,324 +5009,230 @@ type nonrec create_cache_cluster_message = {
       [@ocaml.doc
         "The network type you choose when modifying a cluster, either [ipv4] | [ipv6]. IPv6 is \
          supported for workloads using Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 \
-         and Memcached engine version 1.6.6 and above on all instances built on the \
-         {{:http://aws.amazon.com/ec2/nitro/}Nitro system}.\n"]
+         and Memcached engine version 1.6.6 and above on all instances built on the {{: \
+         http://aws.amazon.com/ec2/nitro/ }Nitro system}."]
   network_type : network_type option;
       [@ocaml.doc
         "Must be either [ipv4] | [ipv6] | [dual_stack]. IPv6 is supported for workloads using \
          Valkey 7.2 and above, Redis OSS engine version 6.2 to 7.1 and Memcached engine version \
-         1.6.6 and above on all instances built on the {{:http://aws.amazon.com/ec2/nitro/}Nitro \
-         system}. \n"]
+         1.6.6 and above on all instances built on the {{: http://aws.amazon.com/ec2/nitro/ }Nitro \
+         system}."]
   transit_encryption_enabled : boolean_optional option;
-      [@ocaml.doc "A flag that enables in-transit encryption when set to true.\n"]
+      [@ocaml.doc "A flag that enables in-transit encryption when set to true."]
   log_delivery_configurations : log_delivery_configuration_request_list option;
-      [@ocaml.doc "Specifies the destination, format and type of the logs. \n"]
+      [@ocaml.doc "Specifies the destination, format and type of the logs."]
   preferred_outpost_arns : preferred_outpost_arn_list option;
-      [@ocaml.doc "The outpost ARNs in which the cache cluster is created.\n"]
+      [@ocaml.doc "The outpost ARNs in which the cache cluster is created."]
   preferred_outpost_arn : string_ option;
-      [@ocaml.doc "The outpost ARN in which the cache cluster is created.\n"]
+      [@ocaml.doc "The outpost ARN in which the cache cluster is created."]
   outpost_mode : outpost_mode option;
       [@ocaml.doc
         "Specifies whether the nodes in the cluster are created in a single outpost or across \
-         multiple outposts.\n"]
+         multiple outposts."]
   auth_token : string_ option;
       [@ocaml.doc
-        " {b Reserved parameter.} The password used to access a password protected server.\n\n\
-        \ Password constraints:\n\
+        "{b Reserved parameter.} The password used to access a password protected server.\n\n\
+        \ Password constraints:\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  Must be only printable ASCII characters.\n\
-        \            \n\
-        \             }\n\
-        \        {-  Must be at least 16 characters and no more than 128 characters in length.\n\
-        \            \n\
-        \             }\n\
-        \        {-  The only permitted printable special characters are !, &, #, $, ^, <, >, and \
-         -. Other printable special characters cannot be used in the AUTH token.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \   For more information, see {{:http://redis.io/commands/AUTH}AUTH password} at \
-         http://redis.io/commands/AUTH.\n\
-        \   "]
+         {ul {- Must be only printable ASCII characters.} {- Must be at least 16 characters and no \
+         more than 128 characters in length.} {- The only permitted printable special characters \
+         are !, &, #, $, ^, <, >, and -. Other printable special characters cannot be used in the \
+         AUTH token.}}\n\
+        \ For more information, see {{: http://redis.io/commands/AUTH }AUTH password} at \
+         http://redis.io/commands/AUTH."]
   snapshot_window : string_ option;
       [@ocaml.doc
         "The daily time range (in UTC) during which ElastiCache begins taking a daily snapshot of \
          your node group (shard).\n\n\
-        \ Example: [05:00-09:00] \n\
-        \ \n\
-        \  If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
-         time range.\n\
-        \  \n\
-        \    This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \    \n\
-        \     "]
+        \ Example: [05:00-09:00] \n\n\
+        \ If you do not specify this parameter, ElastiCache automatically chooses an appropriate \
+         time range.\n\n\
+        \  This parameter is only valid if the {!type-create_cache_cluster_message.engine} \
+         parameter is [redis]."]
   snapshot_retention_limit : integer_optional option;
       [@ocaml.doc
         "The number of days for which ElastiCache retains automatic snapshots before deleting \
-         them. For example, if you set [SnapshotRetentionLimit] to 5, a snapshot taken today is \
-         retained for 5 days before being deleted.\n\n\
-        \  This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \  \n\
-        \    Default: 0 (i.e., automatic backups are disabled for this cache cluster).\n\
-        \    "]
+         them. For example, if you set \
+         {!type-create_cache_cluster_message.snapshot_retention_limit} to 5, a snapshot taken \
+         today is retained for 5 days before being deleted.\n\n\
+        \  This parameter is only valid if the {!type-create_cache_cluster_message.engine} \
+         parameter is [redis].\n\n\
+        \  Default: 0 (i.e., automatic backups are disabled for this cache cluster)."]
   auto_minor_version_upgrade : boolean_optional option;
       [@ocaml.doc
         "\194\160If you are running Valkey 7.2 and above or Redis OSS engine version 6.0 and \
          above, set this parameter to yes to opt-in to the next auto minor version upgrade \
-         campaign. This parameter is disabled for previous versions.\194\160 \n"]
+         campaign. This parameter is disabled for previous versions.\194\160"]
   notification_topic_arn : string_ option;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the Amazon Simple Notification Service (SNS) topic to \
          which notifications are sent.\n\n\
-        \  The Amazon SNS topic owner must be the same as the cluster owner.\n\
-        \  \n\
-        \   "]
+        \  The Amazon SNS topic owner must be the same as the cluster owner."]
   port : integer_optional option;
-      [@ocaml.doc "The port number on which each of the cache nodes accepts connections.\n"]
+      [@ocaml.doc "The port number on which each of the cache nodes accepts connections."]
   preferred_maintenance_window : string_ option;
       [@ocaml.doc
         "Specifies the weekly time range during which maintenance on the cluster is performed. It \
          is specified as a range in the format ddd:hh24:mi-ddd:hh24:mi (24H Clock UTC). The \
-         minimum maintenance window is a 60 minute period. \n"]
+         minimum maintenance window is a 60 minute period."]
   snapshot_name : string_ option;
       [@ocaml.doc
         "The name of a Valkey or Redis OSS snapshot from which to restore data into the new node \
          group (shard). The snapshot status changes to [restoring] while the new node group \
          (shard) is being created.\n\n\
-        \  This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \  \n\
-        \   "]
+        \  This parameter is only valid if the {!type-create_cache_cluster_message.engine} \
+         parameter is [redis]."]
   snapshot_arns : snapshot_arns_list option;
       [@ocaml.doc
         "A single-element string list containing an Amazon Resource Name (ARN) that uniquely \
          identifies a Valkey or Redis OSS RDB snapshot file stored in Amazon S3. The snapshot file \
          is used to populate the node group (shard). The Amazon S3 object name in the ARN cannot \
          contain any commas.\n\n\
-        \  This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \  \n\
-        \    Example of an Amazon S3 ARN: [arn:aws:s3:::my_bucket/snapshot1.rdb] \n\
-        \    "]
-  tags : tag_list option; [@ocaml.doc "A list of tags to be added to this resource.\n"]
+        \  This parameter is only valid if the {!type-create_cache_cluster_message.engine} \
+         parameter is [redis].\n\n\
+        \  Example of an Amazon S3 ARN: [arn:aws:s3:::my_bucket/snapshot1.rdb]"]
+  tags : tag_list option; [@ocaml.doc "A list of tags to be added to this resource."]
   security_group_ids : security_group_ids_list option;
       [@ocaml.doc
         "One or more VPC security groups associated with the cluster.\n\n\
         \ Use this parameter only when you are creating a cluster in an Amazon Virtual Private \
-         Cloud (Amazon VPC).\n\
-        \ "]
+         Cloud (Amazon VPC)."]
   cache_security_group_names : cache_security_group_name_list option;
       [@ocaml.doc
         "A list of security group names to associate with this cluster.\n\n\
         \ Use this parameter only when you are creating a cluster outside of an Amazon Virtual \
-         Private Cloud (Amazon VPC).\n\
-        \ "]
+         Private Cloud (Amazon VPC)."]
   cache_subnet_group_name : string_ option;
       [@ocaml.doc
         "The name of the subnet group to be used for the cluster.\n\n\
         \ Use this parameter only when you are creating a cluster in an Amazon Virtual Private \
-         Cloud (Amazon VPC).\n\
-        \ \n\
-        \   If you're going to launch your cluster in an Amazon VPC, you need to create a subnet \
-         group before you start creating a cluster. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html}Subnets and \
-         Subnet Groups}.\n\
-        \   \n\
-        \    "]
+         Cloud (Amazon VPC).\n\n\
+        \  If you're going to launch your cluster in an Amazon VPC, you need to create a subnet \
+         group before you start creating a cluster. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SubnetGroups.html }Subnets and \
+         Subnet Groups}."]
   cache_parameter_group_name : string_ option;
       [@ocaml.doc
         "The name of the parameter group to associate with this cluster. If this argument is \
          omitted, the default parameter group for the specified engine is used. You cannot use any \
-         parameter group which has [cluster-enabled='yes'] when creating a cluster.\n"]
+         parameter group which has [cluster-enabled='yes'] when creating a cluster."]
   engine_version : string_ option;
       [@ocaml.doc
         "The version number of the cache engine to be used for this cluster. To view the supported \
          cache engine versions, use the DescribeCacheEngineVersions operation.\n\n\
-        \  {b Important:} You can upgrade to a newer engine version (see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement}Selecting \
-         a Cache Engine and Version}), but you cannot downgrade to an earlier engine version. If \
-         you want to use an earlier engine version, you must delete the existing cluster or \
-         replication group and create it anew with the earlier engine version. \n\
-        \ "]
+        \  {b Important:} You can upgrade to a newer engine version (see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/SelectEngine.html#VersionManagement \
+         }Selecting a Cache Engine and Version}), but you cannot downgrade to an earlier engine \
+         version. If you want to use an earlier engine version, you must delete the existing \
+         cluster or replication group and create it anew with the earlier engine version."]
   engine : string_ option;
       [@ocaml.doc
         "The name of the cache engine to be used for this cluster.\n\n\
-        \ Valid values for this parameter are: [memcached] | [redis] \n\
-        \ "]
+        \ Valid values for this parameter are: [memcached] | [redis]"]
   cache_node_type : string_ option;
       [@ocaml.doc
         "The compute and memory capacity of the nodes in the node group (shard).\n\n\
         \ The following node types are supported by ElastiCache. Generally speaking, the current \
          generation types provide more memory and computational power at lower cost when compared \
-         to their equivalent previous generation counterparts.\n\
+         to their equivalent previous generation counterparts.\n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  General purpose:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], \
-         [cache.m7g.2xlarge], [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], \
-         [cache.m7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b M6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.m6g.large], \
-         [cache.m6g.xlarge], [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], \
-         [cache.m6g.12xlarge], [cache.m6g.16xlarge] \n\
-        \                            \n\
-        \                              {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], \
-         [cache.m5.2xlarge], [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\
-        \                             \n\
-        \                               {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], \
-         [cache.m4.2xlarge], [cache.m4.4xlarge], [cache.m4.10xlarge] \n\
-        \                              \n\
-        \                                {b T4g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and Memcached engine version 1.5.16 onward): [cache.t4g.micro], \
-         [cache.t4g.small], [cache.t4g.medium] \n\
-        \                               \n\
-        \                                 {b T3 node types:} [cache.t3.micro], [cache.t3.small], \
-         [cache.t3.medium] \n\
-        \                                \n\
-        \                                  {b T2 node types:} [cache.t2.micro], [cache.t2.small], \
-         [cache.t2.medium] \n\
-        \                                 \n\
-        \                                  }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b T1 node types:} [cache.t1.micro] \n\
-        \                        \n\
-        \                          {b M1 node types:} [cache.m1.small], [cache.m1.medium], \
-         [cache.m1.large], [cache.m1.xlarge] \n\
-        \                         \n\
-        \                           {b M3 node types:} [cache.m3.medium], [cache.m3.large], \
-         [cache.m3.xlarge], [cache.m3.2xlarge] \n\
-        \                          \n\
-        \                           }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Compute optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b C1 node types:} [cache.c1.xlarge] \n\
-        \                        \n\
-        \                         }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        {-  Memory optimized:\n\
-        \            \n\
-        \             {ul\n\
-        \                   {-  Current generation: \n\
-        \                       \n\
-        \                         {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], \
-         [cache.r7g.2xlarge], [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], \
-         [cache.r7g.16xlarge] \n\
-        \                        \n\
-        \                          For region availability, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion}Supported \
-         Node Types} \n\
-        \                          \n\
-        \                             {b R6g node types} (available only for Redis OSS engine \
-         version 5.0.6 onward and for Memcached engine version 1.5.16 onward): [cache.r6g.large], \
-         [cache.r6g.xlarge], [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], \
-         [cache.r6g.12xlarge], [cache.r6g.16xlarge] \n\
-        \                            \n\
-        \                              {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], \
-         [cache.r5.2xlarge], [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\
-        \                             \n\
-        \                               {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], \
-         [cache.r4.2xlarge], [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge] \n\
-        \                              \n\
-        \                               }\n\
-        \                   {-  Previous generation: (not recommended. Existing clusters are still \
-         supported but creation of new clusters is not supported for these types.)\n\
-        \                       \n\
-        \                         {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], \
-         [cache.m2.4xlarge] \n\
-        \                        \n\
-        \                          {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], \
-         [cache.r3.2xlarge], [cache.r3.4xlarge], [cache.r3.8xlarge] \n\
-        \                         \n\
-        \                          }\n\
-        \                   \n\
-        \         }\n\
-        \          }\n\
-        \        }\n\
-        \    {b Additional node type info} \n\
-        \   \n\
-        \    {ul\n\
-        \          {-  All current generation instance types are created in Amazon VPC by default.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 \
-         instances.\n\
-        \              \n\
-        \               }\n\
-        \          {-  The configuration variables [appendonly] and [appendfsync] are not \
-         supported on Valkey, or on Redis OSS version 2.8.22 and later.\n\
-        \              \n\
-        \               }\n\
-        \          }\n\
-        \  "]
+         {ul {- General purpose:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b M7g node types}: [cache.m7g.large], [cache.m7g.xlarge], [cache.m7g.2xlarge], \
+         [cache.m7g.4xlarge], [cache.m7g.8xlarge], [cache.m7g.12xlarge], [cache.m7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b M6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.m6g.large], [cache.m6g.xlarge], \
+         [cache.m6g.2xlarge], [cache.m6g.4xlarge], [cache.m6g.8xlarge], [cache.m6g.12xlarge], \
+         [cache.m6g.16xlarge] \n\n\
+        \  {b M5 node types:} [cache.m5.large], [cache.m5.xlarge], [cache.m5.2xlarge], \
+         [cache.m5.4xlarge], [cache.m5.12xlarge], [cache.m5.24xlarge] \n\n\
+        \  {b M4 node types:} [cache.m4.large], [cache.m4.xlarge], [cache.m4.2xlarge], \
+         [cache.m4.4xlarge], [cache.m4.10xlarge] \n\n\
+        \  {b T4g node types} (available only for Redis OSS engine version 5.0.6 onward and \
+         Memcached engine version 1.5.16 onward): [cache.t4g.micro], [cache.t4g.small], \
+         [cache.t4g.medium] \n\n\
+        \  {b T3 node types:} [cache.t3.micro], [cache.t3.small], [cache.t3.medium] \n\n\
+        \  {b T2 node types:} [cache.t2.micro], [cache.t2.small], [cache.t2.medium]} {- Previous \
+         generation: (not recommended. Existing clusters are still supported but creation of new \
+         clusters is not supported for these types.)\n\n\
+        \  {b T1 node types:} [cache.t1.micro] \n\n\
+        \  {b M1 node types:} [cache.m1.small], [cache.m1.medium], [cache.m1.large], \
+         [cache.m1.xlarge] \n\n\
+        \  {b M3 node types:} [cache.m3.medium], [cache.m3.large], [cache.m3.xlarge], \
+         [cache.m3.2xlarge]}}} {- Compute optimized:\n\n\
+        \ \n\
+         {ul {- Previous generation: (not recommended. Existing clusters are still supported but \
+         creation of new clusters is not supported for these types.)\n\n\
+        \  {b C1 node types:} [cache.c1.xlarge]}}} {- Memory optimized:\n\n\
+        \ \n\
+         {ul {- Current generation: \n\n\
+        \  {b R7g node types}: [cache.r7g.large], [cache.r7g.xlarge], [cache.r7g.2xlarge], \
+         [cache.r7g.4xlarge], [cache.r7g.8xlarge], [cache.r7g.12xlarge], [cache.r7g.16xlarge] \n\n\
+        \  For region availability, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheNodes.SupportedTypes.html#CacheNodes.SupportedTypesByRegion \
+         }Supported Node Types} \n\n\
+        \   {b R6g node types} (available only for Redis OSS engine version 5.0.6 onward and for \
+         Memcached engine version 1.5.16 onward): [cache.r6g.large], [cache.r6g.xlarge], \
+         [cache.r6g.2xlarge], [cache.r6g.4xlarge], [cache.r6g.8xlarge], [cache.r6g.12xlarge], \
+         [cache.r6g.16xlarge] \n\n\
+        \  {b R5 node types:} [cache.r5.large], [cache.r5.xlarge], [cache.r5.2xlarge], \
+         [cache.r5.4xlarge], [cache.r5.12xlarge], [cache.r5.24xlarge] \n\n\
+        \  {b R4 node types:} [cache.r4.large], [cache.r4.xlarge], [cache.r4.2xlarge], \
+         [cache.r4.4xlarge], [cache.r4.8xlarge], [cache.r4.16xlarge]} {- Previous generation: (not \
+         recommended. Existing clusters are still supported but creation of new clusters is not \
+         supported for these types.)\n\n\
+        \  {b M2 node types:} [cache.m2.xlarge], [cache.m2.2xlarge], [cache.m2.4xlarge] \n\n\
+        \  {b R3 node types:} [cache.r3.large], [cache.r3.xlarge], [cache.r3.2xlarge], \
+         [cache.r3.4xlarge], [cache.r3.8xlarge]}}}}\n\
+        \  {b Additional node type info} \n\n\
+        \ \n\
+         {ul {- All current generation instance types are created in Amazon VPC by default.} {- \
+         Valkey or Redis OSS append-only files (AOF) are not supported for T1 or T2 instances.} {- \
+         Valkey or Redis OSS Multi-AZ with automatic failover is not supported on T1 instances.} \
+         {- The configuration variables [appendonly] and [appendfsync] are not supported on \
+         Valkey, or on Redis OSS version 2.8.22 and later.}}"]
   num_cache_nodes : integer_optional option;
       [@ocaml.doc
         "The initial number of cache nodes that the cluster has.\n\n\
         \ For clusters running Valkey or Redis OSS, this value must be 1. For clusters running \
-         Memcached, this value must be between 1 and 40.\n\
-        \ \n\
-        \  If you need more than 40 nodes for your Memcached cluster, please fill out the \
-         ElastiCache Limit Increase Request form at \
-         {{:http://aws.amazon.com/contact-us/elasticache-node-limit-request/}http://aws.amazon.com/contact-us/elasticache-node-limit-request/}.\n\
-        \  "]
+         Memcached, this value must be between 1 and 40.\n\n\
+        \ If you need more than 40 nodes for your Memcached cluster, please fill out the \
+         ElastiCache Limit Increase Request form at {{: \
+         http://aws.amazon.com/contact-us/elasticache-node-limit-request/ \
+         }http://aws.amazon.com/contact-us/elasticache-node-limit-request/}."]
   preferred_availability_zones : preferred_availability_zone_list option;
       [@ocaml.doc
         "A list of the Availability Zones in which cache nodes are created. The order of the zones \
          in the list is not important.\n\n\
-        \ This option is only supported on Memcached.\n\
-        \ \n\
-        \   If you are creating your cluster in an Amazon VPC (recommended) you can only locate \
+        \ This option is only supported on Memcached.\n\n\
+        \  If you are creating your cluster in an Amazon VPC (recommended) you can only locate \
          nodes in Availability Zones that are associated with the subnets in the selected subnet \
-         group.\n\
-        \   \n\
-        \    The number of Availability Zones listed must equal the value of [NumCacheNodes].\n\
-        \    \n\
-        \      If you want all the nodes in the same Availability Zone, use \
-         [PreferredAvailabilityZone] instead, or repeat the Availability Zone multiple times in \
-         the list.\n\
-        \      \n\
-        \       Default: System chosen Availability Zones.\n\
-        \       "]
+         group.\n\n\
+        \ The number of Availability Zones listed must equal the value of \
+         {!type-create_cache_cluster_message.num_cache_nodes}.\n\n\
+        \  If you want all the nodes in the same Availability Zone, use \
+         {!type-create_cache_cluster_message.preferred_availability_zone} instead, or repeat the \
+         Availability Zone multiple times in the list.\n\n\
+        \ Default: System chosen Availability Zones."]
   preferred_availability_zone : string_ option;
       [@ocaml.doc
         "The EC2 Availability Zone in which the cluster is created.\n\n\
         \ All nodes belonging to this cluster are placed in the preferred Availability Zone. If \
          you want to create your nodes across multiple Availability Zones, use \
-         [PreferredAvailabilityZones].\n\
-        \ \n\
-        \  Default: System chosen Availability Zone.\n\
-        \  "]
+         {!type-create_cache_cluster_message.preferred_availability_zones}.\n\n\
+        \ Default: System chosen Availability Zone."]
   az_mode : az_mode option;
       [@ocaml.doc
         "Specifies whether the nodes in this Memcached cluster are created in a single \
          Availability Zone or created across multiple Availability Zones in the cluster's region.\n\n\
-        \ This parameter is only supported for Memcached clusters.\n\
-        \ \n\
-        \  If the [AZMode] and [PreferredAvailabilityZones] are not specified, ElastiCache assumes \
-         [single-az] mode.\n\
-        \  "]
+        \ This parameter is only supported for Memcached clusters.\n\n\
+        \ If the {!type-create_cache_cluster_message.az_mode} and \
+         {!type-create_cache_cluster_message.preferred_availability_zones} are not specified, \
+         ElastiCache assumes [single-az] mode."]
   replication_group_id : string_ option;
       [@ocaml.doc
         "The ID of the replication group to which this cluster should belong. If this parameter is \
@@ -6276,35 +5241,24 @@ type nonrec create_cache_cluster_message = {
          group.\n\n\
         \ If the specified replication group is Multi-AZ enabled and the Availability Zone is not \
          specified, the cluster is created in Availability Zones that provide the best spread of \
-         read replicas across Availability Zones.\n\
-        \ \n\
-        \   This parameter is only valid if the [Engine] parameter is [redis].\n\
-        \   \n\
-        \    "]
+         read replicas across Availability Zones.\n\n\
+        \  This parameter is only valid if the {!type-create_cache_cluster_message.engine} \
+         parameter is [redis]."]
   cache_cluster_id : string_;
       [@ocaml.doc
         "The node group (shard) identifier. This parameter is stored as a lowercase string.\n\n\
-        \  {b Constraints:} \n\
+        \  {b Constraints:} \n\n\
         \ \n\
-        \  {ul\n\
-        \        {-  A name must contain from 1 to 50 alphanumeric characters or hyphens.\n\
-        \            \n\
-        \             }\n\
-        \        {-  The first character must be a letter.\n\
-        \            \n\
-        \             }\n\
-        \        {-  A name cannot end with a hyphen or contain two consecutive hyphens.\n\
-        \            \n\
-        \             }\n\
-        \        }\n\
-        \  "]
+         {ul {- A name must contain from 1 to 50 alphanumeric characters or hyphens.} {- The first \
+         character must be a letter.} {- A name cannot end with a hyphen or contain two \
+         consecutive hyphens.}}"]
 }
-[@@ocaml.doc "Represents the input of a CreateCacheCluster operation.\n"]
+[@@ocaml.doc "Represents the input of a CreateCacheCluster operation."]
 
 type nonrec cache_cluster_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
-[@@ocaml.doc "You already have a cluster with the given identifier.\n"]
+[@@ocaml.doc "You already have a cluster with the given identifier."]
 
 type nonrec copy_snapshot_result = { snapshot : snapshot option [@ocaml.doc ""] } [@@ocaml.doc ""]
 
@@ -6312,38 +5266,36 @@ type nonrec copy_snapshot_message = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
+         accompanied by a tag value, although null is accepted."]
   kms_key_id : string_ option;
-      [@ocaml.doc "The ID of the KMS key used to encrypt the target snapshot.\n"]
+      [@ocaml.doc "The ID of the KMS key used to encrypt the target snapshot."]
   target_bucket : string_ option;
       [@ocaml.doc
         "The Amazon S3 bucket to which the snapshot is exported. This parameter is used only when \
          exporting a snapshot for external access.\n\n\
         \ When using this parameter to export a snapshot, be sure Amazon ElastiCache has the \
-         needed permissions to this S3 bucket. For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access}Step \
-         2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the {i Amazon ElastiCache User \
-         Guide}.\n\
-        \ \n\
-        \  For more information, see \
-         {{:https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html}Exporting \
-         a Snapshot} in the {i Amazon ElastiCache User Guide}.\n\
-        \  "]
+         needed permissions to this S3 bucket. For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html#backups-exporting-grant-access \
+         }Step 2: Grant ElastiCache Access to Your Amazon S3 Bucket} in the {i Amazon ElastiCache \
+         User Guide}.\n\n\
+        \ For more information, see {{: \
+         https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/backups-exporting.html }Exporting \
+         a Snapshot} in the {i Amazon ElastiCache User Guide}."]
   target_snapshot_name : string_;
       [@ocaml.doc
         "A name for the snapshot copy. ElastiCache does not permit overwriting a snapshot, \
          therefore this name must be unique within its context - ElastiCache or an Amazon S3 \
-         bucket if exporting. This value is stored as a lowercase string.\n"]
+         bucket if exporting. This value is stored as a lowercase string."]
   source_snapshot_name : string_;
-      [@ocaml.doc "The name of an existing snapshot from which to make a copy.\n"]
+      [@ocaml.doc "The name of an existing snapshot from which to make a copy."]
 }
-[@@ocaml.doc "Represents the input of a [CopySnapshotMessage] operation.\n"]
+[@@ocaml.doc "Represents the input of a {!type-copy_snapshot_message} operation."]
 
 type nonrec copy_serverless_cache_snapshot_response = {
   serverless_cache_snapshot : serverless_cache_snapshot option;
       [@ocaml.doc
         "The response for the attempt to copy the serverless cache snapshot. Available for Valkey, \
-         Redis OSS and Serverless Memcached only.\n"]
+         Redis OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -6351,19 +5303,19 @@ type nonrec copy_serverless_cache_snapshot_request = {
   tags : tag_list option;
       [@ocaml.doc
         "A list of tags to be added to the target snapshot resource. A tag is a key-value pair. \
-         Available for Valkey, Redis OSS and Serverless Memcached only. Default: NULL\n"]
+         Available for Valkey, Redis OSS and Serverless Memcached only. Default: NULL"]
   kms_key_id : string_ option;
       [@ocaml.doc
         "The identifier of the KMS key used to encrypt the target snapshot. Available for Valkey, \
-         Redis OSS and Serverless Memcached only.\n"]
+         Redis OSS and Serverless Memcached only."]
   target_serverless_cache_snapshot_name : string_;
       [@ocaml.doc
         "The identifier for the snapshot to be created. Available for Valkey, Redis OSS and \
-         Serverless Memcached only. This value is stored as a lowercase string.\n"]
+         Serverless Memcached only. This value is stored as a lowercase string."]
   source_serverless_cache_snapshot_name : string_;
       [@ocaml.doc
         "The identifier of the existing serverless cache\226\128\153s snapshot to be copied. \
-         Available for Valkey, Redis OSS and Serverless Memcached only.\n"]
+         Available for Valkey, Redis OSS and Serverless Memcached only."]
 }
 [@@ocaml.doc ""]
 
@@ -6377,25 +5329,23 @@ type nonrec complete_migration_message = {
       [@ocaml.doc
         "Forces the migration to stop without ensuring that data is in sync. It is recommended to \
          use this option only to abort the migration and not recommended when application wants to \
-         continue migration to ElastiCache.\n"]
+         continue migration to ElastiCache."]
   replication_group_id : string_;
-      [@ocaml.doc "The ID of the replication group to which data is being migrated.\n"]
+      [@ocaml.doc "The ID of the replication group to which data is being migrated."]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_stop_update_action_message = {
-  service_update_name : string_; [@ocaml.doc "The unique ID of the service update\n"]
-  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs\n"]
-  replication_group_ids : replication_group_id_list option;
-      [@ocaml.doc "The replication group IDs\n"]
+  service_update_name : string_; [@ocaml.doc "The unique ID of the service update"]
+  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs"]
+  replication_group_ids : replication_group_id_list option; [@ocaml.doc "The replication group IDs"]
 }
 [@@ocaml.doc ""]
 
 type nonrec batch_apply_update_action_message = {
-  service_update_name : string_; [@ocaml.doc "The unique ID of the service update\n"]
-  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs\n"]
-  replication_group_ids : replication_group_id_list option;
-      [@ocaml.doc "The replication group IDs\n"]
+  service_update_name : string_; [@ocaml.doc "The unique ID of the service update"]
+  cache_cluster_ids : cache_cluster_id_list option; [@ocaml.doc "The cache cluster IDs"]
+  replication_group_ids : replication_group_id_list option; [@ocaml.doc "The replication group IDs"]
 }
 [@@ocaml.doc ""]
 
@@ -6409,36 +5359,35 @@ type nonrec authorize_cache_security_group_ingress_message = {
       [@ocaml.doc
         "The Amazon account number of the Amazon EC2 security group owner. Note that this is not \
          the same thing as an Amazon access key ID - you must provide a valid Amazon account \
-         number for this parameter.\n"]
+         number for this parameter."]
   ec2_security_group_name : string_;
       [@ocaml.doc
-        "The Amazon EC2 security group to be authorized for ingress to the cache security group.\n"]
+        "The Amazon EC2 security group to be authorized for ingress to the cache security group."]
   cache_security_group_name : string_;
-      [@ocaml.doc "The cache security group that allows network ingress.\n"]
+      [@ocaml.doc "The cache security group that allows network ingress."]
 }
-[@@ocaml.doc "Represents the input of an AuthorizeCacheSecurityGroupIngress operation.\n"]
+[@@ocaml.doc "Represents the input of an AuthorizeCacheSecurityGroupIngress operation."]
 
 type nonrec authorization_already_exists_fault = {
   message : exception_message option; [@ocaml.doc ""]
 }
 [@@ocaml.doc
   "The specified Amazon EC2 security group is already authorized for the specified cache security \
-   group.\n"]
+   group."]
 
 type nonrec add_tags_to_resource_message = {
   tags : tag_list;
       [@ocaml.doc
         "A list of tags to be added to this resource. A tag is a key-value pair. A tag key must be \
-         accompanied by a tag value, although null is accepted.\n"]
+         accompanied by a tag value, although null is accepted."]
   resource_name : string_;
       [@ocaml.doc
         "The Amazon Resource Name (ARN) of the resource to which the tags are to be added, for \
          example [arn:aws:elasticache:us-west-2:0123456789:cluster:myCluster] or \
          [arn:aws:elasticache:us-west-2:0123456789:snapshot:mySnapshot]. ElastiCache resources are \
          {i cluster} and {i snapshot}.\n\n\
-        \ For more information about ARNs, see \
-         {{:https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html}Amazon \
-         Resource Names (ARNs) and Amazon Service Namespaces}.\n\
-        \ "]
+        \ For more information about ARNs, see {{: \
+         https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html }Amazon \
+         Resource Names (ARNs) and Amazon Service Namespaces}."]
 }
-[@@ocaml.doc "Represents the input of an AddTagsToResource operation.\n"]
+[@@ocaml.doc "Represents the input of an AddTagsToResource operation."]

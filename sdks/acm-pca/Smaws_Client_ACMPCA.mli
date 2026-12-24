@@ -1,4 +1,23 @@
-(** ACM PCA client library built on EIO. *)
+[@@@ocaml.text
+"This is the {i Amazon Web Services Private Certificate Authority API Reference}. It provides \
+ descriptions, syntax, and usage examples for each of the actions and data types involved in \
+ creating and managing a private certificate authority (CA) for your organization.\n\n\
+\ The documentation for each action shows the API request parameters and the JSON response. \
+ Alternatively, you can use one of the Amazon Web Services SDKs to access an API that is tailored \
+ to the programming language or platform that you prefer. For more information, see {{: \
+ https://aws.amazon.com/tools/#SDKs }Amazon Web Services SDKs}.\n\n\
+\ Each Amazon Web Services Private CA API operation has a quota that determines the number of \
+ times the operation can be called per second. Amazon Web Services Private CA throttles API \
+ requests at different rates depending on the operation. Throttling means that Amazon Web Services \
+ Private CA rejects an otherwise valid request because the request exceeds the operation's quota \
+ for the number of requests per second. When a request is throttled, Amazon Web Services Private \
+ CA returns a {{: https://docs.aws.amazon.com/privateca/latest/APIReference/CommonErrors.html \
+ }ThrottlingException} error. Amazon Web Services Private CA does not guarantee a minimum request \
+ rate for APIs. \n\n\
+\ To see an up-to-date list of your Amazon Web Services Private CA quotas, or to request a quota \
+ increase, log into your Amazon Web Services account and visit the {{: \
+ https://console.aws.amazon.com/servicequotas/ }Service Quotas} console.\n\n\
+ ACM PCA client library built on EIO."]
 
 open Types
 
@@ -394,15 +413,13 @@ end
    returns the Amazon Resource Name (ARN) of the CA.\n\n\
   \  Both Amazon Web Services Private CA and the IAM principal must have permission to write to \
    the S3 bucket that you specify. If the IAM principal making the call does not have permission \
-   to write to the bucket, then an exception is thrown. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies}Access \
-   policies for CRLs in Amazon S3}.\n\
-  \  \n\
-  \    Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with \
-   encryption. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#crl-encryption}Encrypting \
-   Your CRLs}.\n\
-  \    "]
+   to write to the bucket, then an exception is thrown. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies }Access \
+   policies for CRLs in Amazon S3}.\n\n\
+  \  Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with \
+   encryption. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#crl-encryption \
+   }Encrypting Your CRLs}."]
 
 module CreateCertificateAuthorityAuditReport : sig
   val error_to_string :
@@ -444,25 +461,21 @@ module CreateCertificateAuthorityAuditReport : sig
 end
 [@@ocaml.doc
   "Creates an audit report that lists every time that your CA private key is used to issue a \
-   certificate. The \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html}IssueCertificate} \
-   and \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html}RevokeCertificate} \
-   actions use the private key.\n\n\
+   certificate. The {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html \
+   }IssueCertificate} and {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html \
+   }RevokeCertificate} actions use the private key.\n\n\
   \ To save the audit report to your designated Amazon S3 bucket, you must create a bucket policy \
    that grants Amazon Web Services Private CA permission to access and write to it. For an example \
-   policy, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#s3-access}Prepare \
-   an Amazon S3 bucket for audit reports}.\n\
-  \ \n\
-  \  Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with \
-   encryption. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#audit-report-encryption}Encrypting \
-   Your Audit Reports}.\n\
-  \  \n\
-  \    You can generate a maximum of one report every 30 minutes.\n\
-  \    \n\
-  \     "]
+   policy, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#s3-access }Prepare \
+   an Amazon S3 bucket for audit reports}.\n\n\
+  \ Amazon Web Services Private CA assets that are stored in Amazon S3 can be protected with \
+   encryption. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/PcaAuditReport.html#audit-report-encryption \
+   }Encrypting Your Audit Reports}.\n\n\
+  \  You can generate a maximum of one report every 30 minutes."]
 
 module CreatePermission : sig
   val error_to_string :
@@ -506,33 +519,22 @@ end
   "Grants one or more permissions on a private CA to the Certificate Manager (ACM) service \
    principal ([acm.amazonaws.com]). These permissions allow ACM to issue and renew ACM \
    certificates that reside in the same Amazon Web Services account as the CA.\n\n\
-  \ You can list current permissions with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListPermissions.html}ListPermissions} \
-   action and revoke them with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePermission.html}DeletePermission} \
-   action.\n\
+  \ You can list current permissions with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListPermissions.html \
+   }ListPermissions} action and revoke them with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePermission.html \
+   }DeletePermission} action.\n\n\
+  \  {b About Permissions} \n\n\
   \ \n\
-  \   {b About Permissions} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-  If the private CA and the certificates it issues reside in the same account, you \
-   can use [CreatePermission] to grant permissions for ACM to carry out automatic certificate \
-   renewals.\n\
-  \             \n\
-  \              }\n\
-  \         {-  For automatic certificate renewal to succeed, the ACM service principal needs \
-   permissions to create, retrieve, and list certificates.\n\
-  \             \n\
-  \              }\n\
-  \         {-  If the private CA and the ACM certificates reside in different accounts, then \
-   permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner \
-   must set up a resource-based policy to enable cross-account issuance and renewals. For more \
-   information, see {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a \
-   Resource Based Policy with Amazon Web Services Private CA}.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- If the private CA and the certificates it issues reside in the same account, you can use \
+   {!module-CreatePermission} to grant permissions for ACM to carry out automatic certificate \
+   renewals.} {- For automatic certificate renewal to succeed, the ACM service principal needs \
+   permissions to create, retrieve, and list certificates.} {- If the private CA and the ACM \
+   certificates reside in different accounts, then permissions cannot be used to enable automatic \
+   renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable \
+   cross-account issuance and renewals. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.}}"]
 
 module DeleteCertificateAuthority : sig
   val error_to_string :
@@ -568,42 +570,37 @@ module DeleteCertificateAuthority : sig
 end
 [@@ocaml.doc
   "Deletes a private certificate authority (CA). You must provide the Amazon Resource Name (ARN) \
-   of the private CA that you want to delete. You can find the ARN by calling the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html}ListCertificateAuthorities} \
-   action. \n\n\
-  \  Deleting a CA will invalidate other CAs and certificates below it in your CA hierarchy.\n\
-  \  \n\
-  \    Before you can delete a CA that you have created and activated, you must disable it. To do \
-   this, call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html}UpdateCertificateAuthority} \
-   action and set the {b CertificateAuthorityStatus} parameter to [DISABLED]. \n\
-  \    \n\
-  \     Additionally, you can delete a CA if you are waiting for it to be created (that is, the \
-   status of the CA is [CREATING]). You can also delete it if the CA has been created but you \
-   haven't yet imported the signed certificate into Amazon Web Services Private CA (that is, the \
-   status of the CA is [PENDING_CERTIFICATE]). \n\
-  \     \n\
-  \      When you successfully call \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html}DeleteCertificateAuthority}, \
-   the CA's status changes to [DELETED]. However, the CA won't be permanently deleted until the \
-   restoration period has passed. By default, if you do not set the [PermanentDeletionTimeInDays] \
-   parameter, the CA remains restorable for 30 days. You can set the parameter from 7 to 30 days. \
-   The \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html}DescribeCertificateAuthority} \
-   action returns the time remaining in the restoration window of a private CA in the [DELETED] \
-   state. To restore an eligible CA, call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_RestoreCertificateAuthority.html}RestoreCertificateAuthority} \
-   action.\n\
-  \      \n\
-  \        A private CA can be deleted if it is in the [PENDING_CERTIFICATE], [CREATING], \
-   [EXPIRED], [DISABLED], or [FAILED] state. To delete a CA in the [ACTIVE] state, you must first \
-   disable it, or else the delete request results in an exception. If you are deleting a private \
-   CA in the [PENDING_CERTIFICATE] or [DISABLED] state, you can set the length of its restoration \
-   period to 7-30 days. The default is 30. During this time, the status is set to [DELETED] and \
-   the CA can be restored. A private CA deleted in the [CREATING] or [FAILED] state has no \
-   assigned restoration period and cannot be restored.\n\
-  \        \n\
-  \         "]
+   of the private CA that you want to delete. You can find the ARN by calling the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html \
+   }ListCertificateAuthorities} action. \n\n\
+  \  Deleting a CA will invalidate other CAs and certificates below it in your CA hierarchy.\n\n\
+  \  Before you can delete a CA that you have created and activated, you must disable it. To do \
+   this, call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html \
+   }UpdateCertificateAuthority} action and set the {b CertificateAuthorityStatus} parameter to \
+   [DISABLED]. \n\n\
+  \ Additionally, you can delete a CA if you are waiting for it to be created (that is, the status \
+   of the CA is [CREATING]). You can also delete it if the CA has been created but you haven't yet \
+   imported the signed certificate into Amazon Web Services Private CA (that is, the status of the \
+   CA is [PENDING_CERTIFICATE]). \n\n\
+  \ When you successfully call {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html \
+   }DeleteCertificateAuthority}, the CA's status changes to [DELETED]. However, the CA won't be \
+   permanently deleted until the restoration period has passed. By default, if you do not set the \
+   {!Types.type-delete_certificate_authority_request.permanent_deletion_time_in_days} parameter, \
+   the CA remains restorable for 30 days. You can set the parameter from 7 to 30 days. The {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html \
+   }DescribeCertificateAuthority} action returns the time remaining in the restoration window of a \
+   private CA in the [DELETED] state. To restore an eligible CA, call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_RestoreCertificateAuthority.html \
+   }RestoreCertificateAuthority} action.\n\n\
+  \  A private CA can be deleted if it is in the [PENDING_CERTIFICATE], [CREATING], [EXPIRED], \
+   [DISABLED], or [FAILED] state. To delete a CA in the [ACTIVE] state, you must first disable it, \
+   or else the delete request results in an exception. If you are deleting a private CA in the \
+   [PENDING_CERTIFICATE] or [DISABLED] state, you can set the length of its restoration period to \
+   7-30 days. The default is 30. During this time, the status is set to [DELETED] and the CA can \
+   be restored. A private CA deleted in the [CREATING] or [FAILED] state has no assigned \
+   restoration period and cannot be restored."]
 
 module DeletePermission : sig
   val error_to_string :
@@ -642,35 +639,23 @@ end
    (acm.amazonaws.com). \n\n\
   \ These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon \
    Web Services account as the CA. If you revoke these permissions, ACM will no longer renew the \
-   affected certificates automatically.\n\
+   affected certificates automatically.\n\n\
+  \ Permissions can be granted with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreatePermission.html \
+   }CreatePermission} action and listed with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListPermissions.html \
+   }ListPermissions} action. \n\n\
+  \  {b About Permissions} \n\n\
   \ \n\
-  \  Permissions can be granted with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreatePermission.html}CreatePermission} \
-   action and listed with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListPermissions.html}ListPermissions} \
-   action. \n\
-  \  \n\
-  \    {b About Permissions} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-  If the private CA and the certificates it issues reside in the same account, you \
-   can use [CreatePermission] to grant permissions for ACM to carry out automatic certificate \
-   renewals.\n\
-  \              \n\
-  \               }\n\
-  \          {-  For automatic certificate renewal to succeed, the ACM service principal needs \
-   permissions to create, retrieve, and list certificates.\n\
-  \              \n\
-  \               }\n\
-  \          {-  If the private CA and the ACM certificates reside in different accounts, then \
-   permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner \
-   must set up a resource-based policy to enable cross-account issuance and renewals. For more \
-   information, see {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a \
-   Resource Based Policy with Amazon Web Services Private CA}.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- If the private CA and the certificates it issues reside in the same account, you can use \
+   {!module-CreatePermission} to grant permissions for ACM to carry out automatic certificate \
+   renewals.} {- For automatic certificate renewal to succeed, the ACM service principal needs \
+   permissions to create, retrieve, and list certificates.} {- If the private CA and the ACM \
+   certificates reside in different accounts, then permissions cannot be used to enable automatic \
+   renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable \
+   cross-account issuance and renewals. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.}}"]
 
 module DeletePolicy : sig
   val error_to_string :
@@ -715,45 +700,29 @@ end
    that the policy has granted. If there is no policy attached to the private CA, this action will \
    return successful.\n\n\
   \ If you delete a policy that was applied through Amazon Web Services Resource Access Manager \
-   (RAM), the CA will be removed from all shares in which it was included. \n\
+   (RAM), the CA will be removed from all shares in which it was included. \n\n\
+  \ The Certificate Manager Service Linked Role that the policy supports is not affected when you \
+   delete the policy. \n\n\
+  \ The current policy can be shown with {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html }GetPolicy} and \
+   updated with {{: https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html \
+   }PutPolicy}.\n\n\
+  \  {b About Policies} \n\n\
   \ \n\
-  \  The Certificate Manager Service Linked Role that the policy supports is not affected when you \
-   delete the policy. \n\
-  \  \n\
-  \   The current policy can be shown with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html}GetPolicy} and \
-   updated with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html}PutPolicy}.\n\
-  \   \n\
-  \     {b About Policies} \n\
-  \    \n\
-  \     {ul\n\
-  \           {-  A policy grants access on a private CA to an Amazon Web Services customer \
-   account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. \
-   Policies are under the control of a CA administrator. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a Resource Based \
-   Policy with Amazon Web Services Private CA}.\n\
-  \               \n\
-  \                }\n\
-  \           {-  A policy permits a user of Certificate Manager (ACM) to issue ACM certificates \
-   signed by a CA in another account.\n\
-  \               \n\
-  \                }\n\
-  \           {-  For ACM to manage automatic renewal of these certificates, the ACM user must \
-   configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of \
-   the user, subject to confirmation against the Amazon Web Services Private CA policy. For more \
-   information, see {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html}Using a \
-   Service Linked Role with ACM}.\n\
-  \               \n\
-  \                }\n\
-  \           {-  Updates made in Amazon Web Services Resource Manager (RAM) are reflected in \
-   policies. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html}Attach a Policy for \
-   Cross-Account Access}.\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \  "]
+   {ul {- A policy grants access on a private CA to an Amazon Web Services customer account, to \
+   Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies \
+   are under the control of a CA administrator. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.} {- A policy permits a user of Certificate Manager \
+   (ACM) to issue ACM certificates signed by a CA in another account.} {- For ACM to manage \
+   automatic renewal of these certificates, the ACM user must configure a Service Linked Role \
+   (SLR). The SLR allows the ACM service to assume the identity of the user, subject to \
+   confirmation against the Amazon Web Services Private CA policy. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html }Using a Service Linked Role with \
+   ACM}.} {- Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html }Attach a Policy for \
+   Cross-Account Access}.}}"]
 
 module DescribeCertificateAuthority : sig
   val error_to_string :
@@ -785,37 +754,17 @@ end
   "Lists information about your private certificate authority (CA) or one that has been shared \
    with you. You specify the private CA on input by its ARN (Amazon Resource Name). The output \
    contains the status of your CA. This can be any of the following: \n\n\
-  \ {ul\n\
-  \       {-   [CREATING] - Amazon Web Services Private CA is creating your private certificate \
-   authority.\n\
-  \           \n\
-  \            }\n\
-  \       {-   [PENDING_CERTIFICATE] - The certificate is pending. You must use your Amazon Web \
+  \ \n\
+   {ul {- [CREATING] - Amazon Web Services Private CA is creating your private certificate \
+   authority.} {- [PENDING_CERTIFICATE] - The certificate is pending. You must use your Amazon Web \
    Services Private CA-hosted or on-premises root or subordinate CA to sign your private CA CSR \
-   and then import it into Amazon Web Services Private CA. \n\
-  \           \n\
-  \            }\n\
-  \       {-   [ACTIVE] - Your private CA is active.\n\
-  \           \n\
-  \            }\n\
-  \       {-   [DISABLED] - Your private CA has been disabled.\n\
-  \           \n\
-  \            }\n\
-  \       {-   [EXPIRED] - Your private CA certificate has expired.\n\
-  \           \n\
-  \            }\n\
-  \       {-   [FAILED] - Your private CA has failed. Your CA can fail because of problems such a \
-   network outage or back-end Amazon Web Services failure or other errors. A failed CA can never \
-   return to the pending state. You must create a new CA. \n\
-  \           \n\
-  \            }\n\
-  \       {-   [DELETED] - Your private CA is within the restoration period, after which it is \
-   permanently deleted. The length of time remaining in the CA's restoration period is also \
-   included in this action's output.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+   and then import it into Amazon Web Services Private CA.} {- [ACTIVE] - Your private CA is \
+   active.} {- [DISABLED] - Your private CA has been disabled.} {- [EXPIRED] - Your private CA \
+   certificate has expired.} {- [FAILED] - Your private CA has failed. Your CA can fail because of \
+   problems such a network outage or back-end Amazon Web Services failure or other errors. A \
+   failed CA can never return to the pending state. You must create a new CA.} {- [DELETED] - Your \
+   private CA is within the restoration period, after which it is permanently deleted. The length \
+   of time remaining in the CA's restoration period is also included in this action's output.}}"]
 
 module DescribeCertificateAuthorityAuditReport : sig
   val error_to_string :
@@ -847,14 +796,14 @@ module DescribeCertificateAuthorityAuditReport : sig
     result
 end
 [@@ocaml.doc
-  "Lists information about a specific audit report created by calling the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html}CreateCertificateAuthorityAuditReport} \
-   action. Audit information is created every time the certificate authority (CA) private key is \
-   used. The private key is used when you call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html}IssueCertificate} \
-   action or the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html}RevokeCertificate} \
-   action. \n"]
+  "Lists information about a specific audit report created by calling the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html \
+   }CreateCertificateAuthorityAuditReport} action. Audit information is created every time the \
+   certificate authority (CA) private key is used. The private key is used when you call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html \
+   }IssueCertificate} action or the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_RevokeCertificate.html \
+   }RevokeCertificate} action."]
 
 module GetCertificate : sig
   val error_to_string :
@@ -893,14 +842,14 @@ module GetCertificate : sig
 end
 [@@ocaml.doc
   "Retrieves a certificate from your private CA or one that has been shared with you. The ARN of \
-   the certificate is returned when you call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html}IssueCertificate} \
-   action. You must specify both the ARN of your private CA and the ARN of the issued certificate \
-   when calling the {b GetCertificate} action. You can retrieve the certificate if it is in the {b \
-   ISSUED}, {b EXPIRED}, or {b REVOKED} state. You can call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html}CreateCertificateAuthorityAuditReport} \
-   action to create a report that contains information about all of the certificates issued and \
-   revoked by your private CA. \n"]
+   the certificate is returned when you call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_IssueCertificate.html \
+   }IssueCertificate} action. You must specify both the ARN of your private CA and the ARN of the \
+   issued certificate when calling the {b GetCertificate} action. You can retrieve the certificate \
+   if it is in the {b ISSUED}, {b EXPIRED}, or {b REVOKED} state. You can call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html \
+   }CreateCertificateAuthorityAuditReport} action to create a report that contains information \
+   about all of the certificates issued and revoked by your private CA."]
 
 module GetCertificateAuthorityCertificate : sig
   val error_to_string :
@@ -935,7 +884,7 @@ end
   "Retrieves the certificate and certificate chain for your private certificate authority (CA) or \
    one that has been shared with you. Both the certificate and the chain are base64 PEM-encoded. \
    The chain does not include the CA certificate. Each certificate in the chain signs the one \
-   before it. \n"]
+   before it."]
 
 module GetCertificateAuthorityCsr : sig
   val error_to_string :
@@ -974,13 +923,14 @@ module GetCertificateAuthorityCsr : sig
 end
 [@@ocaml.doc
   "Retrieves the certificate signing request (CSR) for your private certificate authority (CA). \
-   The CSR is created when you call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html}CreateCertificateAuthority} \
-   action. Sign the CSR with your Amazon Web Services Private CA-hosted or on-premises root or \
-   subordinate CA. Then import the signed certificate back into Amazon Web Services Private CA by \
-   calling the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html}ImportCertificateAuthorityCertificate} \
-   action. The CSR is returned as a base64 PEM-encoded string. \n"]
+   The CSR is created when you call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html \
+   }CreateCertificateAuthority} action. Sign the CSR with your Amazon Web Services Private \
+   CA-hosted or on-premises root or subordinate CA. Then import the signed certificate back into \
+   Amazon Web Services Private CA by calling the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html \
+   }ImportCertificateAuthorityCertificate} action. The CSR is returned as a base64 PEM-encoded \
+   string."]
 
 module GetPolicy : sig
   val error_to_string :
@@ -1016,41 +966,29 @@ module GetPolicy : sig
 end
 [@@ocaml.doc
   "Retrieves the resource-based policy attached to a private CA. If either the private CA resource \
-   or the policy cannot be found, this action returns a [ResourceNotFoundException]. \n\n\
-  \ The policy can be attached or updated with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html}PutPolicy} and \
-   removed with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html}DeletePolicy}.\n\
+   or the policy cannot be found, this action returns a \
+   {!Types.type-resource_not_found_exception}. \n\n\
+  \ The policy can be attached or updated with {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_PutPolicy.html }PutPolicy} and \
+   removed with {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html \
+   }DeletePolicy}.\n\n\
+  \  {b About Policies} \n\n\
   \ \n\
-  \   {b About Policies} \n\
-  \  \n\
-  \   {ul\n\
-  \         {-  A policy grants access on a private CA to an Amazon Web Services customer account, \
-   to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies \
-   are under the control of a CA administrator. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a Resource Based \
-   Policy with Amazon Web Services Private CA}.\n\
-  \             \n\
-  \              }\n\
-  \         {-  A policy permits a user of Certificate Manager (ACM) to issue ACM certificates \
-   signed by a CA in another account.\n\
-  \             \n\
-  \              }\n\
-  \         {-  For ACM to manage automatic renewal of these certificates, the ACM user must \
-   configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of \
-   the user, subject to confirmation against the Amazon Web Services Private CA policy. For more \
-   information, see {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html}Using a \
-   Service Linked Role with ACM}.\n\
-  \             \n\
-  \              }\n\
-  \         {-  Updates made in Amazon Web Services Resource Manager (RAM) are reflected in \
-   policies. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html}Attach a Policy for \
-   Cross-Account Access}.\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \  "]
+   {ul {- A policy grants access on a private CA to an Amazon Web Services customer account, to \
+   Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies \
+   are under the control of a CA administrator. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.} {- A policy permits a user of Certificate Manager \
+   (ACM) to issue ACM certificates signed by a CA in another account.} {- For ACM to manage \
+   automatic renewal of these certificates, the ACM user must configure a Service Linked Role \
+   (SLR). The SLR allows the ACM service to assume the identity of the user, subject to \
+   confirmation against the Amazon Web Services Private CA policy. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html }Using a Service Linked Role with \
+   ACM}.} {- Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html }Attach a Policy for \
+   Cross-Account Access}.}}"]
 
 module ImportCertificateAuthorityCertificate : sig
   val error_to_string :
@@ -1103,135 +1041,47 @@ end
   "Imports a signed private CA certificate into Amazon Web Services Private CA. This action is \
    used when you are using a chain of trust whose root is located outside Amazon Web Services \
    Private CA. Before you can call this action, the following preparations must in place:\n\n\
-  \ {ol\n\
-  \       {-  In Amazon Web Services Private CA, call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html}CreateCertificateAuthority} \
-   action to create the private CA that you plan to back with the imported certificate.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificateAuthorityCsr.html}GetCertificateAuthorityCsr} \
-   action to generate a certificate signing request (CSR).\n\
-  \           \n\
-  \            }\n\
-  \       {-  Sign the CSR using a root or intermediate CA hosted by either an on-premises PKI \
-   hierarchy or by a commercial CA.\n\
-  \           \n\
-  \            }\n\
-  \       {-  Create a certificate chain and copy the signed certificate and the certificate chain \
-   to your working directory.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \   Amazon Web Services Private CA supports three scenarios for installing a CA certificate:\n\
-  \   \n\
-  \    {ul\n\
-  \          {-  Installing a certificate for a root CA hosted by Amazon Web Services Private CA.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Installing a subordinate CA certificate whose parent authority is hosted by \
-   Amazon Web Services Private CA.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Installing a subordinate CA certificate whose parent authority is externally \
-   hosted.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \   The following additional requirements apply when you import a CA certificate.\n\
-  \   \n\
-  \    {ul\n\
-  \          {-  Only a self-signed certificate can be imported as a root CA.\n\
-  \              \n\
-  \               }\n\
-  \          {-  A self-signed certificate cannot be imported as a subordinate CA.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Your certificate chain must not include the private CA certificate that you are \
-   importing.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Your root CA must be the last certificate in your chain. The subordinate \
-   certificate, if any, that your root CA signed must be next to last. The subordinate certificate \
-   signed by the preceding subordinate CA must come next, and so on until your chain is built. \n\
-  \              \n\
-  \               }\n\
-  \          {-  The chain must be PEM-encoded.\n\
-  \              \n\
-  \               }\n\
-  \          {-  The maximum allowed size of a certificate is 32 KB.\n\
-  \              \n\
-  \               }\n\
-  \          {-  The maximum allowed size of a certificate chain is 2 MB.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \    {i Enforcement of Critical Constraints} \n\
-  \   \n\
-  \    Amazon Web Services Private CA allows the following extensions to be marked critical in the \
-   imported CA certificate or chain.\n\
-  \    \n\
-  \     {ul\n\
-  \           {-  Authority key identifier\n\
-  \               \n\
-  \                }\n\
-  \           {-  Basic constraints ({i must} be marked critical)\n\
-  \               \n\
-  \                }\n\
-  \           {-  Certificate policies\n\
-  \               \n\
-  \                }\n\
-  \           {-  Extended key usage\n\
-  \               \n\
-  \                }\n\
-  \           {-  Inhibit anyPolicy\n\
-  \               \n\
-  \                }\n\
-  \           {-  Issuer alternative name\n\
-  \               \n\
-  \                }\n\
-  \           {-  Key usage\n\
-  \               \n\
-  \                }\n\
-  \           {-  Name constraints\n\
-  \               \n\
-  \                }\n\
-  \           {-  Policy mappings\n\
-  \               \n\
-  \                }\n\
-  \           {-  Subject alternative name\n\
-  \               \n\
-  \                }\n\
-  \           {-  Subject directory attributes\n\
-  \               \n\
-  \                }\n\
-  \           {-  Subject key identifier\n\
-  \               \n\
-  \                }\n\
-  \           {-  Subject information access\n\
-  \               \n\
-  \                }\n\
-  \           }\n\
-  \   Amazon Web Services Private CA rejects the following extensions when they are marked \
-   critical in an imported CA certificate or chain.\n\
-  \   \n\
-  \    {ul\n\
-  \          {-  Authority information access\n\
-  \              \n\
-  \               }\n\
-  \          {-  CRL distribution points\n\
-  \              \n\
-  \               }\n\
-  \          {-  Freshest CRL\n\
-  \              \n\
-  \               }\n\
-  \          {-  Policy constraints\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \   Amazon Web Services Private Certificate Authority will also reject any other extension \
-   marked as critical not contained on the preceding list of allowed extensions.\n\
-  \   "]
+  \ \n\
+   {ol {- In Amazon Web Services Private CA, call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html \
+   }CreateCertificateAuthority} action to create the private CA that you plan to back with the \
+   imported certificate.} {- Call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificateAuthorityCsr.html \
+   }GetCertificateAuthorityCsr} action to generate a certificate signing request (CSR).} {- Sign \
+   the CSR using a root or intermediate CA hosted by either an on-premises PKI hierarchy or by a \
+   commercial CA.} {- Create a certificate chain and copy the signed certificate and the \
+   certificate chain to your working directory.}}\n\
+  \ Amazon Web Services Private CA supports three scenarios for installing a CA certificate:\n\n\
+  \ \n\
+   {ul {- Installing a certificate for a root CA hosted by Amazon Web Services Private CA.} {- \
+   Installing a subordinate CA certificate whose parent authority is hosted by Amazon Web Services \
+   Private CA.} {- Installing a subordinate CA certificate whose parent authority is externally \
+   hosted.}}\n\
+  \ The following additional requirements apply when you import a CA certificate.\n\n\
+  \ \n\
+   {ul {- Only a self-signed certificate can be imported as a root CA.} {- A self-signed \
+   certificate cannot be imported as a subordinate CA.} {- Your certificate chain must not include \
+   the private CA certificate that you are importing.} {- Your root CA must be the last \
+   certificate in your chain. The subordinate certificate, if any, that your root CA signed must \
+   be next to last. The subordinate certificate signed by the preceding subordinate CA must come \
+   next, and so on until your chain is built.} {- The chain must be PEM-encoded.} {- The maximum \
+   allowed size of a certificate is 32 KB.} {- The maximum allowed size of a certificate chain is \
+   2 MB.}}\n\
+  \  {i Enforcement of Critical Constraints} \n\n\
+  \ Amazon Web Services Private CA allows the following extensions to be marked critical in the \
+   imported CA certificate or chain.\n\n\
+  \ \n\
+   {ul {- Authority key identifier} {- Basic constraints ({i must} be marked critical)} {- \
+   Certificate policies} {- Extended key usage} {- Inhibit anyPolicy} {- Issuer alternative name} \
+   {- Key usage} {- Name constraints} {- Policy mappings} {- Subject alternative name} {- Subject \
+   directory attributes} {- Subject key identifier} {- Subject information access}}\n\
+  \ Amazon Web Services Private CA rejects the following extensions when they are marked critical \
+   in an imported CA certificate or chain.\n\n\
+  \ \n\
+   {ul {- Authority information access} {- CRL distribution points} {- Freshest CRL} {- Policy \
+   constraints}}\n\
+  \ Amazon Web Services Private Certificate Authority will also reject any other extension marked \
+   as critical not contained on the preceding list of allowed extensions."]
 
 module IssueCertificate : sig
   val error_to_string :
@@ -1274,13 +1124,11 @@ end
 [@@ocaml.doc
   "Uses your private certificate authority (CA), or one that has been shared with you, to issue a \
    client certificate. This action returns the Amazon Resource Name (ARN) of the certificate. You \
-   can retrieve the certificate by calling the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificate.html}GetCertificate} \
-   action and specifying the ARN. \n\n\
+   can retrieve the certificate by calling the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetCertificate.html \
+   }GetCertificate} action and specifying the ARN. \n\n\
   \  You cannot use the ACM {b ListCertificateAuthorities} action to retrieve the ARNs of the \
-   certificates that you issue by using Amazon Web Services Private CA.\n\
-  \  \n\
-  \   "]
+   certificates that you issue by using Amazon Web Services Private CA."]
 
 module ListCertificateAuthorities : sig
   val error_to_string :
@@ -1306,9 +1154,9 @@ module ListCertificateAuthorities : sig
     result
 end
 [@@ocaml.doc
-  "Lists the private certificate authorities that you created by using the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html}CreateCertificateAuthority} \
-   action.\n"]
+  "Lists the private certificate authorities that you created by using the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html \
+   }CreateCertificateAuthority} action."]
 
 module ListPermissions : sig
   val error_to_string :
@@ -1349,35 +1197,23 @@ end
   "List all permissions on a private CA, if any, granted to the Certificate Manager (ACM) service \
    principal (acm.amazonaws.com). \n\n\
   \ These permissions allow ACM to issue and renew ACM certificates that reside in the same Amazon \
-   Web Services account as the CA. \n\
+   Web Services account as the CA. \n\n\
+  \ Permissions can be granted with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreatePermission.html \
+   }CreatePermission} action and revoked with the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePermission.html \
+   }DeletePermission} action.\n\n\
+  \  {b About Permissions} \n\n\
   \ \n\
-  \  Permissions can be granted with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreatePermission.html}CreatePermission} \
-   action and revoked with the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePermission.html}DeletePermission} \
-   action.\n\
-  \  \n\
-  \    {b About Permissions} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-  If the private CA and the certificates it issues reside in the same account, you \
-   can use [CreatePermission] to grant permissions for ACM to carry out automatic certificate \
-   renewals.\n\
-  \              \n\
-  \               }\n\
-  \          {-  For automatic certificate renewal to succeed, the ACM service principal needs \
-   permissions to create, retrieve, and list certificates.\n\
-  \              \n\
-  \               }\n\
-  \          {-  If the private CA and the ACM certificates reside in different accounts, then \
-   permissions cannot be used to enable automatic renewals. Instead, the ACM certificate owner \
-   must set up a resource-based policy to enable cross-account issuance and renewals. For more \
-   information, see {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a \
-   Resource Based Policy with Amazon Web Services Private CA}.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- If the private CA and the certificates it issues reside in the same account, you can use \
+   {!module-CreatePermission} to grant permissions for ACM to carry out automatic certificate \
+   renewals.} {- For automatic certificate renewal to succeed, the ACM service principal needs \
+   permissions to create, retrieve, and list certificates.} {- If the private CA and the ACM \
+   certificates reside in different accounts, then permissions cannot be used to enable automatic \
+   renewals. Instead, the ACM certificate owner must set up a resource-based policy to enable \
+   cross-account issuance and renewals. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.}}"]
 
 module ListTags : sig
   val error_to_string :
@@ -1414,11 +1250,11 @@ end
 [@@ocaml.doc
   "Lists the tags, if any, that are associated with your private CA or one that has been shared \
    with you. Tags are labels that you can use to identify and organize your CAs. Each tag consists \
-   of a key and an optional value. Call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html}TagCertificateAuthority} \
-   action to add one or more tags to your CA. Call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html}UntagCertificateAuthority} \
-   action to remove tags. \n"]
+   of a key and an optional value. Call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html \
+   }TagCertificateAuthority} action to add one or more tags to your CA. Call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html \
+   }UntagCertificateAuthority} action to remove tags."]
 
 module PutPolicy : sig
   val error_to_string :
@@ -1464,44 +1300,30 @@ end
 [@@ocaml.doc
   "Attaches a resource-based policy to a private CA. \n\n\
   \ A policy can also be applied by sharing a private CA through Amazon Web Services Resource \
-   Access Manager (RAM). For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html}Attach a Policy for \
-   Cross-Account Access}.\n\
+   Access Manager (RAM). For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html }Attach a Policy for \
+   Cross-Account Access}.\n\n\
+  \ The policy can be displayed with {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html }GetPolicy} and \
+   removed with {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html \
+   }DeletePolicy}.\n\n\
+  \  {b About Policies} \n\n\
   \ \n\
-  \  The policy can be displayed with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_GetPolicy.html}GetPolicy} and \
-   removed with \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeletePolicy.html}DeletePolicy}.\n\
-  \  \n\
-  \    {b About Policies} \n\
-  \   \n\
-  \    {ul\n\
-  \          {-  A policy grants access on a private CA to an Amazon Web Services customer \
-   account, to Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. \
-   Policies are under the control of a CA administrator. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html}Using a Resource Based \
-   Policy with Amazon Web Services Private CA}.\n\
-  \              \n\
-  \               }\n\
-  \          {-  A policy permits a user of Certificate Manager (ACM) to issue ACM certificates \
-   signed by a CA in another account.\n\
-  \              \n\
-  \               }\n\
-  \          {-  For ACM to manage automatic renewal of these certificates, the ACM user must \
-   configure a Service Linked Role (SLR). The SLR allows the ACM service to assume the identity of \
-   the user, subject to confirmation against the Amazon Web Services Private CA policy. For more \
-   information, see {{:https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html}Using a \
-   Service Linked Role with ACM}.\n\
-  \              \n\
-  \               }\n\
-  \          {-  Updates made in Amazon Web Services Resource Manager (RAM) are reflected in \
-   policies. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html}Attach a Policy for \
-   Cross-Account Access}.\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \  "]
+   {ul {- A policy grants access on a private CA to an Amazon Web Services customer account, to \
+   Amazon Web Services Organizations, or to an Amazon Web Services Organizations unit. Policies \
+   are under the control of a CA administrator. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-rbp.html }Using a Resource Based \
+   Policy with Amazon Web Services Private CA}.} {- A policy permits a user of Certificate Manager \
+   (ACM) to issue ACM certificates signed by a CA in another account.} {- For ACM to manage \
+   automatic renewal of these certificates, the ACM user must configure a Service Linked Role \
+   (SLR). The SLR allows the ACM service to assume the identity of the user, subject to \
+   confirmation against the Amazon Web Services Private CA policy. For more information, see {{: \
+   https://docs.aws.amazon.com/acm/latest/userguide/acm-slr.html }Using a Service Linked Role with \
+   ACM}.} {- Updates made in Amazon Web Services Resource Manager (RAM) are reflected in policies. \
+   For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/pca-ram.html }Attach a Policy for \
+   Cross-Account Access}.}}"]
 
 module RestoreCertificateAuthority : sig
   val error_to_string :
@@ -1534,22 +1356,25 @@ module RestoreCertificateAuthority : sig
 end
 [@@ocaml.doc
   "Restores a certificate authority (CA) that is in the [DELETED] state. You can restore a CA \
-   during the period that you defined in the {b PermanentDeletionTimeInDays} parameter of the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html}DeleteCertificateAuthority} \
-   action. Currently, you can specify 7 to 30 days. If you did not specify a {b \
-   PermanentDeletionTimeInDays} value, by default you can restore the CA at any time in a 30 day \
-   period. You can check the time remaining in the restoration period of a private CA in the \
-   [DELETED] state by calling the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html}DescribeCertificateAuthority} \
-   or \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html}ListCertificateAuthorities} \
-   actions. The status of a restored CA is set to its pre-deletion status when the {b \
-   RestoreCertificateAuthority} action returns. To change its status to [ACTIVE], call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html}UpdateCertificateAuthority} \
-   action. If the private CA was in the [PENDING_CERTIFICATE] state at deletion, you must use the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html}ImportCertificateAuthorityCertificate} \
-   action to import a certificate authority into the private CA before it can be activated. You \
-   cannot restore a CA after the restoration period has ended.\n"]
+   during the period that you defined in the {b PermanentDeletionTimeInDays} parameter of the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DeleteCertificateAuthority.html \
+   }DeleteCertificateAuthority} action. Currently, you can specify 7 to 30 days. If you did not \
+   specify a {b PermanentDeletionTimeInDays} value, by default you can restore the CA at any time \
+   in a 30 day period. You can check the time remaining in the restoration period of a private CA \
+   in the [DELETED] state by calling the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_DescribeCertificateAuthority.html \
+   }DescribeCertificateAuthority} or {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListCertificateAuthorities.html \
+   }ListCertificateAuthorities} actions. The status of a restored CA is set to its pre-deletion \
+   status when the {b RestoreCertificateAuthority} action returns. To change its status to \
+   [ACTIVE], call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_UpdateCertificateAuthority.html \
+   }UpdateCertificateAuthority} action. If the private CA was in the [PENDING_CERTIFICATE] state \
+   at deletion, you must use the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ImportCertificateAuthorityCertificate.html \
+   }ImportCertificateAuthorityCertificate} action to import a certificate authority into the \
+   private CA before it can be activated. You cannot restore a CA after the restoration period has \
+   ended."]
 
 module RevokeCertificate : sig
   val error_to_string :
@@ -1606,21 +1431,18 @@ end
    a certificate is revoked. If for any reason the CRL update fails, Amazon Web Services Private \
    CA attempts makes further attempts every 15 minutes. With Amazon CloudWatch, you can create \
    alarms for the metrics [CRLGenerated] and [MisconfiguredCRLBucket]. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/PcaCloudWatch.html}Supported \
+   {{: https://docs.aws.amazon.com/privateca/latest/userguide/PcaCloudWatch.html }Supported \
    CloudWatch Metrics}.\n\n\
   \  Both Amazon Web Services Private CA and the IAM principal must have permission to write to \
    the S3 bucket that you specify. If the IAM principal making the call does not have permission \
-   to write to the bucket, then an exception is thrown. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies}Access \
-   policies for CRLs in Amazon S3}.\n\
-  \  \n\
-  \    Amazon Web Services Private CA also writes revocation information to the audit report. For \
-   more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html}CreateCertificateAuthorityAuditReport}.\n\
-  \    \n\
-  \      You cannot revoke a root CA self-signed certificate.\n\
-  \      \n\
-  \       "]
+   to write to the bucket, then an exception is thrown. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies }Access \
+   policies for CRLs in Amazon S3}.\n\n\
+  \  Amazon Web Services Private CA also writes revocation information to the audit report. For \
+   more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthorityAuditReport.html \
+   }CreateCertificateAuthorityAuditReport}.\n\n\
+  \  You cannot revoke a root CA self-signed certificate."]
 
 module TagCertificateAuthority : sig
   val error_to_string :
@@ -1664,18 +1486,16 @@ end
    using a key-value pair. You can apply a tag to just one private CA if you want to identify a \
    specific characteristic of that CA, or you can apply the same tag to multiple private CAs if \
    you want to filter for a common relationship among those CAs. To remove one or more tags, use \
-   the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html}UntagCertificateAuthority} \
-   action. Call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html}ListTags} action \
+   the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_UntagCertificateAuthority.html \
+   }UntagCertificateAuthority} action. Call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html }ListTags} action \
    to see what tags are associated with your CA. \n\n\
   \  To attach tags to a private CA during the creation procedure, a CA administrator must first \
-   associate an inline IAM policy with the [CreateCertificateAuthority] action and explicitly \
-   allow tagging. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/auth-InlinePolicies.html#policy-tag-ca}Attaching \
-   tags to a CA at the time of creation}.\n\
-  \  \n\
-  \   "]
+   associate an inline IAM policy with the {!module-CreateCertificateAuthority} action and \
+   explicitly allow tagging. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/auth-InlinePolicies.html#policy-tag-ca \
+   }Attaching tags to a CA at the time of creation}."]
 
 module UntagCertificateAuthority : sig
   val error_to_string :
@@ -1713,13 +1533,13 @@ end
   "Remove one or more tags from your private CA. A tag consists of a key-value pair. If you do not \
    specify the value portion of the tag when calling this action, the tag will be removed \
    regardless of value. If you specify a value, the tag is removed only if it is associated with \
-   the specified value. To add tags to a private CA, use the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html}TagCertificateAuthority}. \
-   Call the \
-   {{:https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html}ListTags} action \
-   to see what tags are associated with your CA. \n"]
+   the specified value. To add tags to a private CA, use the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_TagCertificateAuthority.html \
+   }TagCertificateAuthority}. Call the {{: \
+   https://docs.aws.amazon.com/privateca/latest/APIReference/API_ListTags.html }ListTags} action \
+   to see what tags are associated with your CA."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdateCertificateAuthority : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1764,11 +1584,9 @@ end
    CA that is in the [ACTIVE] state or make a CA that is in the [DISABLED] state active again.\n\n\
   \  Both Amazon Web Services Private CA and the IAM principal must have permission to write to \
    the S3 bucket that you specify. If the IAM principal making the call does not have permission \
-   to write to the bucket, then an exception is thrown. For more information, see \
-   {{:https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies}Access \
-   policies for CRLs in Amazon S3}.\n\
-  \  \n\
-  \   "]
+   to write to the bucket, then an exception is thrown. For more information, see {{: \
+   https://docs.aws.amazon.com/privateca/latest/userguide/crl-planning.html#s3-policies }Access \
+   policies for CRLs in Amazon S3}."]
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

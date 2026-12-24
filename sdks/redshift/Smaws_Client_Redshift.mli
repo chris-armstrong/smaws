@@ -1,4 +1,26 @@
-(** Redshift client library built on EIO. *)
+[@@@ocaml.text
+"{b Overview} \n\n\
+\ This is an interface reference for Amazon Redshift. It contains documentation for one of the \
+ programming or command line interfaces you can use to manage Amazon Redshift clusters. Note that \
+ Amazon Redshift is asynchronous, which means that some interfaces may require techniques, such as \
+ polling or asynchronous callback handlers, to determine when a command has been applied. In this \
+ reference, the parameter descriptions indicate whether a change is applied immediately, on the \
+ next instance reboot, or during the next maintenance window. For a summary of the Amazon Redshift \
+ cluster management interfaces, go to {{: \
+ https://docs.aws.amazon.com/redshift/latest/mgmt/using-aws-sdk.html }Using the Amazon Redshift \
+ Management Interfaces}.\n\n\
+\ Amazon Redshift manages all the work of setting up, operating, and scaling a data warehouse: \
+ provisioning capacity, monitoring and backing up the cluster, and applying patches and upgrades \
+ to the Amazon Redshift engine. You can focus on using your data to acquire new insights for your \
+ business and customers.\n\n\
+\ If you are a first-time user of Amazon Redshift, we recommend that you begin by reading the {{: \
+ https://docs.aws.amazon.com/redshift/latest/gsg/getting-started.html }Amazon Redshift Getting \
+ Started Guide}.\n\n\
+\ If you are a database developer, the {{: \
+ https://docs.aws.amazon.com/redshift/latest/dg/welcome.html }Amazon Redshift Database Developer \
+ Guide} explains how to design, build, query, and maintain the databases that make up your data \
+ warehouse.\n\n\
+ Redshift client library built on EIO."]
 
 open Types
 
@@ -2106,7 +2128,7 @@ module AcceptReservedNodeExchange : sig
 end
 [@@ocaml.doc
   "Exchanges a DC1 Reserved Node for a DC2 Reserved Node with no changes to the configuration \
-   (term, payment type, or number of nodes) and no additional costs. \n"]
+   (term, payment type, or number of nodes) and no additional costs."]
 
 module AddPartner : sig
   val error_to_string :
@@ -2143,7 +2165,7 @@ end
 [@@ocaml.doc
   "Adds a partner integration to a cluster. This operation authorizes a partner to push status \
    updates for the specified database. To complete the integration, you also set up the \
-   integration on the partner website.\n"]
+   integration on the partner website."]
 
 module AssociateDataShareConsumer : sig
   val error_to_string :
@@ -2174,7 +2196,7 @@ end
 [@@ocaml.doc
   "From a datashare consumer account, associates a datashare with the account \
    (AssociateEntireAccount) or the specified namespace (ConsumerArn). If you make this \
-   association, the consumer can consume the datashare.\n"]
+   association, the consumer can consume the datashare."]
 
 module AuthorizeClusterSecurityGroupIngress : sig
   val error_to_string :
@@ -2216,18 +2238,15 @@ end
    Amazon Redshift security group.\n\n\
   \ If you authorize access to an Amazon EC2 security group, specify {i EC2SecurityGroupName} and \
    {i EC2SecurityGroupOwnerId}. The Amazon EC2 security group and Amazon Redshift cluster must be \
-   in the same Amazon Web Services Region. \n\
-  \ \n\
-  \  If you authorize access to a CIDR/IP address range, specify {i CIDRIP}. For an overview of \
-   CIDR blocks, see the Wikipedia article on \
-   {{:http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing}Classless Inter-Domain Routing}. \n\
-  \  \n\
-  \   You must also associate the security group with a cluster so that clients running on these \
-   IP addresses or the EC2 instance are authorized to connect to the cluster. For information \
-   about managing security groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html}Working \
-   with Security Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \   "]
+   in the same Amazon Web Services Region. \n\n\
+  \ If you authorize access to a CIDR/IP address range, specify {i CIDRIP}. For an overview of \
+   CIDR blocks, see the Wikipedia article on {{: \
+   http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing }Classless Inter-Domain Routing}. \n\n\
+  \ You must also associate the security group with a cluster so that clients running on these IP \
+   addresses or the EC2 instance are authorized to connect to the cluster. For information about \
+   managing security groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html }Working \
+   with Security Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module AuthorizeDataShare : sig
   val error_to_string :
@@ -2253,7 +2272,7 @@ end
 [@@ocaml.doc
   "From a data producer account, authorizes the sharing of a datashare with one or more consumer \
    accounts or managing entities. To authorize a datashare for a data consumer, the producer \
-   account must have the correct access permissions.\n"]
+   account must have the correct access permissions."]
 
 module AuthorizeEndpointAccess : sig
   val error_to_string :
@@ -2296,7 +2315,7 @@ module AuthorizeEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Grants access to a cluster.\n"]
+[@@ocaml.doc "Grants access to a cluster."]
 
 module AuthorizeSnapshotAccess : sig
   val error_to_string :
@@ -2341,10 +2360,9 @@ module AuthorizeSnapshotAccess : sig
 end
 [@@ocaml.doc
   "Authorizes the specified Amazon Web Services account to restore the specified snapshot.\n\n\
-  \  For more information about working with snapshots, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html}Amazon Redshift \
-   Snapshots} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For more information about working with snapshots, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html }Amazon Redshift \
+   Snapshots} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module BatchDeleteClusterSnapshots : sig
   val error_to_string :
@@ -2369,7 +2387,7 @@ module BatchDeleteClusterSnapshots : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a set of cluster snapshots.\n"]
+[@@ocaml.doc "Deletes a set of cluster snapshots."]
 
 module BatchModifyClusterSnapshots : sig
   val error_to_string :
@@ -2400,7 +2418,7 @@ module BatchModifyClusterSnapshots : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the settings for a set of cluster snapshots.\n"]
+[@@ocaml.doc "Modifies the settings for a set of cluster snapshots."]
 
 module CancelResize : sig
   val error_to_string :
@@ -2434,7 +2452,7 @@ module CancelResize : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Cancels a resize operation for a cluster.\n"]
+[@@ocaml.doc "Cancels a resize operation for a cluster."]
 
 module CopyClusterSnapshot : sig
   val error_to_string :
@@ -2480,12 +2498,10 @@ end
   \ When you delete a cluster, Amazon Redshift deletes any automated snapshots of the cluster. \
    Also, when the retention period of the snapshot expires, Amazon Redshift automatically deletes \
    it. If you want to keep an automated snapshot for a longer period, you can make a manual copy \
-   of the snapshot. Manual snapshots are retained until you delete them.\n\
-  \ \n\
-  \   For more information about working with snapshots, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html}Amazon Redshift \
-   Snapshots} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \  "]
+   of the snapshot. Manual snapshots are retained until you delete them.\n\n\
+  \  For more information about working with snapshots, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html }Amazon Redshift \
+   Snapshots} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateAuthenticationProfile : sig
   val error_to_string :
@@ -2518,7 +2534,7 @@ module CreateAuthenticationProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an authentication profile with the specified parameters.\n"]
+[@@ocaml.doc "Creates an authentication profile with the specified parameters."]
 
 module CreateCluster : sig
   val error_to_string :
@@ -2627,34 +2643,20 @@ end
   "Creates a new cluster with the specified parameters.\n\n\
   \ To create a cluster in Virtual Private Cloud (VPC), you must provide a cluster subnet group \
    name. The cluster subnet group identifies the subnets of your VPC that Amazon Redshift uses \
-   when creating the cluster. For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ \n\
-  \  VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
+   when creating the cluster. For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
+   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
+  \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
    in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a subnet group for a provisioned cluster is in an account \
-   with VPC BPA turned on, the following capabilities are blocked:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  Creating a public cluster\n\
-  \             \n\
-  \              }\n\
-  \         {-  Restoring a public cluster\n\
-  \             \n\
-  \              }\n\
-  \         {-  Modifying a private cluster to be public\n\
-  \             \n\
-  \              }\n\
-  \         {-  Adding a subnet with VPC BPA turned on to the subnet group when there's at least \
-   one public cluster within the group\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   "]
+   with VPC BPA turned on, the following capabilities are blocked:\n\n\
+  \ \n\
+   {ul {- Creating a public cluster} {- Restoring a public cluster} {- Modifying a private cluster \
+   to be public} {- Adding a subnet with VPC BPA turned on to the subnet group when there's at \
+   least one public cluster within the group}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
 module CreateClusterParameterGroup : sig
   val error_to_string :
@@ -2692,13 +2694,11 @@ end
   "Creates an Amazon Redshift parameter group.\n\n\
   \ Creating parameter groups is independent of creating clusters. You can associate a cluster \
    with a parameter group when you create the cluster. You can also associate an existing cluster \
-   with a parameter group after the cluster is created by using [ModifyCluster]. \n\
-  \ \n\
-  \  Parameters in the parameter group define specific behavior that applies to the databases you \
-   create on the cluster. For more information about parameters and parameter groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html}Amazon \
-   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \  "]
+   with a parameter group after the cluster is created by using {!module-ModifyCluster}. \n\n\
+  \ Parameters in the parameter group define specific behavior that applies to the databases you \
+   create on the cluster. For more information about parameters and parameter groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html }Amazon \
+   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateClusterSecurityGroup : sig
   val error_to_string :
@@ -2735,10 +2735,9 @@ end
 [@@ocaml.doc
   "Creates a new Amazon Redshift security group. You use security groups to control access to \
    non-VPC clusters.\n\n\
-  \  For information about managing security groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html}Amazon \
-   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For information about managing security groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html }Amazon \
+   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateClusterSnapshot : sig
   val error_to_string :
@@ -2784,10 +2783,9 @@ end
 [@@ocaml.doc
   "Creates a manual snapshot of the specified cluster. The cluster must be in the [available] \
    state. \n\n\
-  \  For more information about working with snapshots, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html}Amazon Redshift \
-   Snapshots} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For more information about working with snapshots, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html }Amazon Redshift \
+   Snapshots} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateClusterSubnetGroup : sig
   val error_to_string :
@@ -2837,10 +2835,9 @@ end
   "Creates a new Amazon Redshift subnet group. You must provide a list of one or more subnets in \
    your existing Amazon Virtual Private Cloud (Amazon VPC) when creating Amazon Redshift subnet \
    group.\n\n\
-  \  For information about subnet groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-cluster-subnet-groups.html}Amazon \
-   Redshift Cluster Subnet Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For information about subnet groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-cluster-subnet-groups.html \
+   }Amazon Redshift Cluster Subnet Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateCustomDomainAssociation : sig
   val error_to_string :
@@ -2874,7 +2871,7 @@ end
 [@@ocaml.doc
   "Used to create a custom domain name for a cluster. Properties include the custom domain name, \
    the cluster the custom domain is associated with, and the certificate Amazon Resource Name \
-   (ARN).\n"]
+   (ARN)."]
 
 module CreateEndpointAccess : sig
   val error_to_string :
@@ -2929,7 +2926,7 @@ module CreateEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a Redshift-managed VPC endpoint.\n"]
+[@@ocaml.doc "Creates a Redshift-managed VPC endpoint."]
 
 module CreateEventSubscription : sig
   val error_to_string :
@@ -2994,16 +2991,14 @@ end
    criteria. For example, you can specify source type = cluster, source ID = my-cluster-1 and \
    mycluster2, event categories = Availability, Backup, and severity = ERROR. The subscription \
    will only send notifications for those ERROR events in the Availability and Backup categories \
-   for the specified clusters.\n\
-  \ \n\
-  \  If you specify both the source type and source IDs, such as source type = cluster and source \
+   for the specified clusters.\n\n\
+  \ If you specify both the source type and source IDs, such as source type = cluster and source \
    identifier = my-cluster-1, notifications will be sent for all the cluster events for \
    my-cluster-1. If you specify a source type but do not specify a source identifier, you will \
    receive notice of the events for the objects of that type in your Amazon Web Services account. \
    If you do not specify either the SourceType nor the SourceIdentifier, you will be notified of \
    events generated from all Amazon Redshift sources belonging to your Amazon Web Services \
-   account. You must specify a source type if you specify a source ID.\n\
-  \  "]
+   account. You must specify a source type if you specify a source ID."]
 
 module CreateHsmClientCertificate : sig
   val error_to_string :
@@ -3043,9 +3038,9 @@ end
   \ The command returns a public key, which you must store in the HSM. In addition to creating the \
    HSM certificate, you must create an Amazon Redshift HSM configuration that provides a cluster \
    the information needed to store and use encryption keys in the HSM. For more information, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html#working-with-HSM}Hardware \
-   Security Modules} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+   {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html#working-with-HSM \
+   }Hardware Security Modules} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateHsmConfiguration : sig
   val error_to_string :
@@ -3085,10 +3080,9 @@ end
    creating the HSM configuration, you can specify it as a parameter when creating a cluster. The \
    cluster will then store its encryption keys in the HSM.\n\n\
   \ In addition to creating an HSM configuration, you must also create an HSM client certificate. \
-   For more information, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-HSM.html}Hardware Security \
-   Modules} in the Amazon Redshift Cluster Management Guide.\n\
-  \ "]
+   For more information, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-HSM.html }Hardware Security \
+   Modules} in the Amazon Redshift Cluster Management Guide."]
 
 module CreateIntegration : sig
   val error_to_string :
@@ -3137,7 +3131,7 @@ module CreateIntegration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates a zero-ETL integration or S3 event integration with Amazon Redshift.\n"]
+[@@ocaml.doc "Creates a zero-ETL integration or S3 event integration with Amazon Redshift."]
 
 module CreateRedshiftIdcApplication : sig
   val error_to_string :
@@ -3180,7 +3174,7 @@ module CreateRedshiftIdcApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Creates an Amazon Redshift application for use with IAM Identity Center.\n"]
+[@@ocaml.doc "Creates an Amazon Redshift application for use with IAM Identity Center."]
 
 module CreateScheduledAction : sig
   val error_to_string :
@@ -3228,8 +3222,8 @@ module CreateScheduledAction : sig
 end
 [@@ocaml.doc
   "Creates a scheduled action. A scheduled action contains a schedule and an Amazon Redshift API \
-   action. For example, you can create a schedule of when to run the [ResizeCluster] API \
-   operation. \n"]
+   action. For example, you can create a schedule of when to run the {!module-ResizeCluster} API \
+   operation."]
 
 module CreateSnapshotCopyGrant : sig
   val error_to_string :
@@ -3272,10 +3266,9 @@ end
 [@@ocaml.doc
   "Creates a snapshot copy grant that permits Amazon Redshift to use an encrypted symmetric key \
    from Key Management Service (KMS) to encrypt copied snapshots in a destination region.\n\n\
-  \  For more information about managing snapshot copy grants, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html}Amazon \
-   Redshift Database Encryption} in the {i Amazon Redshift Cluster Management Guide}. \n\
-  \ "]
+  \  For more information about managing snapshot copy grants, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html }Amazon \
+   Redshift Database Encryption} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module CreateSnapshotSchedule : sig
   val error_to_string :
@@ -3317,7 +3310,7 @@ module CreateSnapshotSchedule : sig
 end
 [@@ocaml.doc
   "Create a snapshot schedule that can be associated to a cluster and which overrides the default \
-   system backup schedule. \n"]
+   system backup schedule."]
 
 module CreateTags : sig
   val error_to_string :
@@ -3354,11 +3347,9 @@ end
 [@@ocaml.doc
   "Adds tags to a cluster.\n\n\
   \ A resource can have up to 50 tags. If you try to create more than 50 tags for a resource, you \
-   will receive an error and the attempt will fail.\n\
-  \ \n\
-  \  If you specify a key that already exists for the resource, the value for that key will be \
-   updated with the new value.\n\
-  \  "]
+   will receive an error and the attempt will fail.\n\n\
+  \ If you specify a key that already exists for the resource, the value for that key will be \
+   updated with the new value."]
 
 module CreateUsageLimit : sig
   val error_to_string :
@@ -3403,7 +3394,7 @@ module CreateUsageLimit : sig
 end
 [@@ocaml.doc
   "Creates a usage limit for a specified Amazon Redshift feature on a cluster. The usage limit is \
-   identified by the returned usage limit identifier.\n"]
+   identified by the returned usage limit identifier."]
 
 module DeauthorizeDataShare : sig
   val error_to_string :
@@ -3427,7 +3418,7 @@ module DeauthorizeDataShare : sig
     result
 end
 [@@ocaml.doc
-  "From a datashare producer account, removes authorization from the specified datashare. \n"]
+  "From a datashare producer account, removes authorization from the specified datashare."]
 
 module DeleteAuthenticationProfile : sig
   val error_to_string :
@@ -3457,7 +3448,7 @@ module DeleteAuthenticationProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an authentication profile.\n"]
+[@@ocaml.doc "Deletes an authentication profile."]
 
 module DeleteCluster : sig
   val error_to_string :
@@ -3497,20 +3488,18 @@ end
 [@@ocaml.doc
   "Deletes a previously provisioned cluster without its final snapshot being created. A successful \
    response from the web service indicates that the request was received correctly. Use \
-   [DescribeClusters] to monitor the status of the deletion. The delete operation cannot be \
-   canceled or reverted once submitted. For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
+   {!module-DescribeClusters} to monitor the status of the deletion. The delete operation cannot \
+   be canceled or reverted once submitted. For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
    Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
   \ If you want to shut down the cluster and retain it for future use, set {i \
    SkipFinalClusterSnapshot} to [false] and specify a name for {i FinalClusterSnapshotIdentifier}. \
    You can later restore this snapshot to resume using the cluster. If a final cluster snapshot is \
    requested, the status of the cluster will be \"final-snapshot\" while the snapshot is being \
-   taken, then it's \"deleting\" once Amazon Redshift begins deleting the cluster. \n\
-  \ \n\
-  \   For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \  "]
+   taken, then it's \"deleting\" once Amazon Redshift begins deleting the cluster. \n\n\
+  \  For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
+   Clusters} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DeleteClusterParameterGroup : sig
   val error_to_string :
@@ -3540,9 +3529,7 @@ module DeleteClusterParameterGroup : sig
 end
 [@@ocaml.doc
   "Deletes a specified Amazon Redshift parameter group.\n\n\
-  \  You cannot delete a parameter group if it is associated with a cluster.\n\
-  \  \n\
-  \   "]
+  \  You cannot delete a parameter group if it is associated with a cluster."]
 
 module DeleteClusterSecurityGroup : sig
   val error_to_string :
@@ -3573,12 +3560,10 @@ end
 [@@ocaml.doc
   "Deletes an Amazon Redshift security group.\n\n\
   \  You cannot delete a security group that is associated with any clusters. You cannot delete \
-   the default security group.\n\
-  \  \n\
-  \     For information about managing security groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html}Amazon \
-   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \    "]
+   the default security group.\n\n\
+  \   For information about managing security groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html }Amazon \
+   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DeleteClusterSnapshot : sig
   val error_to_string :
@@ -3612,8 +3597,7 @@ end
   \ Unlike automated snapshots, manual snapshots are retained even after you delete your cluster. \
    Amazon Redshift does not delete your manual snapshots. You must delete manual snapshot \
    explicitly to avoid getting charged. If other accounts are authorized to access the snapshot, \
-   you must revoke all of the authorizations before you can delete the snapshot.\n\
-  \ "]
+   you must revoke all of the authorizations before you can delete the snapshot."]
 
 module DeleteClusterSubnetGroup : sig
   val error_to_string :
@@ -3644,7 +3628,7 @@ module DeleteClusterSubnetGroup : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified cluster subnet group.\n"]
+[@@ocaml.doc "Deletes the specified cluster subnet group."]
 
 module DeleteCustomDomainAssociation : sig
   val error_to_string :
@@ -3678,7 +3662,7 @@ module DeleteCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Contains information about deleting a custom domain association for a cluster.\n"]
+[@@ocaml.doc "Contains information about deleting a custom domain association for a cluster."]
 
 module DeleteEndpointAccess : sig
   val error_to_string :
@@ -3715,7 +3699,7 @@ module DeleteEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a Redshift-managed VPC endpoint.\n"]
+[@@ocaml.doc "Deletes a Redshift-managed VPC endpoint."]
 
 module DeleteEventSubscription : sig
   val error_to_string :
@@ -3743,7 +3727,7 @@ module DeleteEventSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Amazon Redshift event notification subscription.\n"]
+[@@ocaml.doc "Deletes an Amazon Redshift event notification subscription."]
 
 module DeleteHsmClientCertificate : sig
   val error_to_string :
@@ -3771,7 +3755,7 @@ module DeleteHsmClientCertificate : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified HSM client certificate.\n"]
+[@@ocaml.doc "Deletes the specified HSM client certificate."]
 
 module DeleteHsmConfiguration : sig
   val error_to_string :
@@ -3799,7 +3783,7 @@ module DeleteHsmConfiguration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified Amazon Redshift HSM configuration.\n"]
+[@@ocaml.doc "Deletes the specified Amazon Redshift HSM configuration."]
 
 module DeleteIntegration : sig
   val error_to_string :
@@ -3833,7 +3817,7 @@ module DeleteIntegration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a zero-ETL integration or S3 event integration with Amazon Redshift.\n"]
+[@@ocaml.doc "Deletes a zero-ETL integration or S3 event integration with Amazon Redshift."]
 
 module DeletePartner : sig
   val error_to_string :
@@ -3869,7 +3853,7 @@ module DeletePartner : sig
 end
 [@@ocaml.doc
   "Deletes a partner integration from a cluster. Data can still flow to the cluster until the \
-   integration is deleted at the partner's website.\n"]
+   integration is deleted at the partner's website."]
 
 module DeleteRedshiftIdcApplication : sig
   val error_to_string :
@@ -3903,7 +3887,7 @@ module DeleteRedshiftIdcApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes an Amazon Redshift IAM Identity Center application.\n"]
+[@@ocaml.doc "Deletes an Amazon Redshift IAM Identity Center application."]
 
 module DeleteResourcePolicy : sig
   val error_to_string :
@@ -3931,7 +3915,7 @@ module DeleteResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the resource policy for a specified resource.\n"]
+[@@ocaml.doc "Deletes the resource policy for a specified resource."]
 
 module DeleteScheduledAction : sig
   val error_to_string :
@@ -3959,7 +3943,7 @@ module DeleteScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a scheduled action. \n"]
+[@@ocaml.doc "Deletes a scheduled action."]
 
 module DeleteSnapshotCopyGrant : sig
   val error_to_string :
@@ -3987,7 +3971,7 @@ module DeleteSnapshotCopyGrant : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes the specified snapshot copy grant.\n"]
+[@@ocaml.doc "Deletes the specified snapshot copy grant."]
 
 module DeleteSnapshotSchedule : sig
   val error_to_string :
@@ -4015,7 +3999,7 @@ module DeleteSnapshotSchedule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a snapshot schedule.\n"]
+[@@ocaml.doc "Deletes a snapshot schedule."]
 
 module DeleteTags : sig
   val error_to_string :
@@ -4045,7 +4029,7 @@ module DeleteTags : sig
 end
 [@@ocaml.doc
   "Deletes tags from a resource. You must provide the ARN of the resource from which you want to \
-   delete the tag or tags.\n"]
+   delete the tag or tags."]
 
 module DeleteUsageLimit : sig
   val error_to_string :
@@ -4073,7 +4057,7 @@ module DeleteUsageLimit : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Deletes a usage limit from a cluster.\n"]
+[@@ocaml.doc "Deletes a usage limit from a cluster."]
 
 module DeregisterNamespace : sig
   val error_to_string :
@@ -4105,7 +4089,7 @@ module DeregisterNamespace : sig
     result
 end
 [@@ocaml.doc
-  "Deregisters a cluster or serverless namespace from the Amazon Web Services Glue Data Catalog.\n"]
+  "Deregisters a cluster or serverless namespace from the Amazon Web Services Glue Data Catalog."]
 
 module DescribeAccountAttributes : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4122,7 +4106,7 @@ module DescribeAccountAttributes : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of attributes attached to an account\n"]
+[@@ocaml.doc "Returns a list of attributes attached to an account"]
 
 module DescribeAuthenticationProfiles : sig
   val error_to_string :
@@ -4152,7 +4136,7 @@ module DescribeAuthenticationProfiles : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes an authentication profile.\n"]
+[@@ocaml.doc "Describes an authentication profile."]
 
 module DescribeClusterDbRevisions : sig
   val error_to_string :
@@ -4180,7 +4164,7 @@ module DescribeClusterDbRevisions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns an array of [ClusterDbRevision] objects.\n"]
+[@@ocaml.doc "Returns an array of {!Types.type-cluster_db_revision} objects."]
 
 module DescribeClusterParameterGroups : sig
   val error_to_string :
@@ -4213,18 +4197,15 @@ end
    the default parameter group. For each parameter group, the response includes the parameter \
    group name, description, and parameter group family name. You can optionally specify a name to \
    retrieve the description of a specific parameter group.\n\n\
-  \  For more information about parameters and parameter groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html}Amazon \
-   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ \n\
-  \  If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
+  \  For more information about parameters and parameter groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html }Amazon \
+   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
+  \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    parameter groups that match any combination of the specified keys and values. For example, if \
    you have [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all \
-   parameter groups that have any combination of those values are returned.\n\
-  \  \n\
-  \   If both tag keys and values are omitted from the request, parameter groups are returned \
-   regardless of whether they have tag keys or values associated with them.\n\
-  \   "]
+   parameter groups that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, parameter groups are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeClusterParameters : sig
   val error_to_string :
@@ -4255,12 +4236,10 @@ end
    description, data type, value, whether the parameter value is modifiable, and so on.\n\n\
   \ You can specify {i source} filter to retrieve parameters of only specific type. For example, \
    to retrieve parameters that were modified by a user action such as from \
-   [ModifyClusterParameterGroup], you can specify {i source} equal to {i user}.\n\
-  \ \n\
-  \   For more information about parameters and parameter groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html}Amazon \
-   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \  "]
+   {!module-ModifyClusterParameterGroup}, you can specify {i source} equal to {i user}.\n\n\
+  \  For more information about parameters and parameter groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html }Amazon \
+   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribeClusters : sig
   val error_to_string :
@@ -4291,17 +4270,15 @@ end
 [@@ocaml.doc
   "Returns properties of provisioned clusters including general cluster properties, cluster \
    database properties, maintenance and backup properties, and security and access properties. \
-   This operation supports pagination. For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
+   This operation supports pagination. For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
    Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
   \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    clusters that match any combination of the specified keys and values. For example, if you have \
    [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all clusters \
-   that have any combination of those values are returned.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, clusters are returned regardless of \
-   whether they have tag keys or values associated with them.\n\
-  \  "]
+   that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, clusters are returned regardless of \
+   whether they have tag keys or values associated with them."]
 
 module DescribeClusterSecurityGroups : sig
   val error_to_string :
@@ -4332,18 +4309,15 @@ end
 [@@ocaml.doc
   "Returns information about Amazon Redshift security groups. If the name of a security group is \
    specified, the response will contain only information about only that security group.\n\n\
-  \  For information about managing security groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html}Amazon \
-   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ \n\
-  \  If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
+  \  For information about managing security groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html }Amazon \
+   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
+  \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    security groups that match any combination of the specified keys and values. For example, if \
    you have [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all \
-   security groups that have any combination of those values are returned.\n\
-  \  \n\
-  \   If both tag keys and values are omitted from the request, security groups are returned \
-   regardless of whether they have tag keys or values associated with them.\n\
-  \   "]
+   security groups that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, security groups are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeClusterSnapshots : sig
   val error_to_string :
@@ -4387,11 +4361,9 @@ end
    [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all snapshots \
    that have any combination of those values are returned. Only snapshots that you own are \
    returned in the response; shared snapshots are not returned with the tag key and tag value \
-   request parameters.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, snapshots are returned regardless \
-   of whether they have tag keys or values associated with them.\n\
-  \  "]
+   request parameters.\n\n\
+  \ If both tag keys and values are omitted from the request, snapshots are returned regardless of \
+   whether they have tag keys or values associated with them."]
 
 module DescribeClusterSubnetGroups : sig
   val error_to_string :
@@ -4426,11 +4398,9 @@ end
   \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    subnet groups that match any combination of the specified keys and values. For example, if you \
    have [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all subnet \
-   groups that have any combination of those values are returned.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, subnet groups are returned \
-   regardless of whether they have tag keys or values associated with them.\n\
-  \  "]
+   groups that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, subnet groups are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeClusterTracks : sig
   val error_to_string :
@@ -4458,7 +4428,7 @@ module DescribeClusterTracks : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of all the available maintenance tracks.\n"]
+[@@ocaml.doc "Returns a list of all the available maintenance tracks."]
 
 module DescribeClusterVersions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4478,9 +4448,9 @@ end
 [@@ocaml.doc
   "Returns descriptions of the available Amazon Redshift cluster versions. You can call this \
    operation even before creating any clusters to learn more about the Amazon Redshift versions. \
-   For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n"]
+   For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
+   Clusters} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribeCustomDomainAssociations : sig
   val error_to_string :
@@ -4508,7 +4478,7 @@ module DescribeCustomDomainAssociations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Contains information about custom domain associations for a cluster.\n"]
+[@@ocaml.doc "Contains information about custom domain associations for a cluster."]
 
 module DescribeDataShares : sig
   val error_to_string :
@@ -4532,7 +4502,7 @@ module DescribeDataShares : sig
     result
 end
 [@@ocaml.doc
-  "Shows the status of any inbound or outbound datashares available in the specified account.\n"]
+  "Shows the status of any inbound or outbound datashares available in the specified account."]
 
 module DescribeDataSharesForConsumer : sig
   val error_to_string :
@@ -4557,7 +4527,7 @@ module DescribeDataSharesForConsumer : sig
 end
 [@@ocaml.doc
   "Returns a list of datashares where the account identifier being called is a consumer account \
-   identifier.\n"]
+   identifier."]
 
 module DescribeDataSharesForProducer : sig
   val error_to_string :
@@ -4582,7 +4552,7 @@ module DescribeDataSharesForProducer : sig
 end
 [@@ocaml.doc
   "Returns a list of datashares when the account identifier being called is a producer account \
-   identifier.\n"]
+   identifier."]
 
 module DescribeDefaultClusterParameters : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4601,10 +4571,9 @@ module DescribeDefaultClusterParameters : sig
 end
 [@@ocaml.doc
   "Returns a list of parameter settings for the specified parameter group family.\n\n\
-  \  For more information about parameters and parameter groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html}Amazon \
-   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For more information about parameters and parameter groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html }Amazon \
+   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribeEndpointAccess : sig
   val error_to_string :
@@ -4635,7 +4604,7 @@ module DescribeEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes a Redshift-managed VPC endpoint.\n"]
+[@@ocaml.doc "Describes a Redshift-managed VPC endpoint."]
 
 module DescribeEndpointAuthorization : sig
   val error_to_string :
@@ -4663,7 +4632,7 @@ module DescribeEndpointAuthorization : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes an endpoint authorization.\n"]
+[@@ocaml.doc "Describes an endpoint authorization."]
 
 module DescribeEventCategories : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4682,9 +4651,9 @@ module DescribeEventCategories : sig
 end
 [@@ocaml.doc
   "Displays a list of event categories for all event source types, or for a specified source type. \
-   For a list of the event categories and source types, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-event-notifications.html}Amazon \
-   Redshift Event Notifications}.\n"]
+   For a list of the event categories and source types, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-event-notifications.html }Amazon \
+   Redshift Event Notifications}."]
 
 module DescribeEvents : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4705,7 +4674,7 @@ end
   "Returns events related to clusters, security groups, snapshots, and parameter groups for the \
    past 14 days. Events specific to a particular cluster, security group, snapshot or parameter \
    group can be obtained by providing the name as a parameter. By default, the past hour of events \
-   are returned.\n"]
+   are returned."]
 
 module DescribeEventSubscriptions : sig
   val error_to_string :
@@ -4739,11 +4708,9 @@ end
   \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    event notification subscriptions that match any combination of the specified keys and values. \
    For example, if you have [owner] and [environment] for tag keys, and [admin] and [test] for tag \
-   values, all subscriptions that have any combination of those values are returned.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, subscriptions are returned \
-   regardless of whether they have tag keys or values associated with them.\n\
-  \  "]
+   values, all subscriptions that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, subscriptions are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeHsmClientCertificates : sig
   val error_to_string :
@@ -4778,11 +4745,9 @@ end
   \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    HSM client certificates that match any combination of the specified keys and values. For \
    example, if you have [owner] and [environment] for tag keys, and [admin] and [test] for tag \
-   values, all HSM client certificates that have any combination of those values are returned.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, HSM client certificates are \
-   returned regardless of whether they have tag keys or values associated with them.\n\
-  \  "]
+   values, all HSM client certificates that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, HSM client certificates are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeHsmConfigurations : sig
   val error_to_string :
@@ -4817,11 +4782,9 @@ end
   \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    HSM connections that match any combination of the specified keys and values. For example, if \
    you have [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all HSM \
-   connections that have any combination of those values are returned.\n\
-  \ \n\
-  \  If both tag keys and values are omitted from the request, HSM connections are returned \
-   regardless of whether they have tag keys or values associated with them.\n\
-  \  "]
+   connections that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, HSM connections are returned \
+   regardless of whether they have tag keys or values associated with them."]
 
 module DescribeInboundIntegrations : sig
   val error_to_string :
@@ -4852,7 +4815,7 @@ module DescribeInboundIntegrations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of inbound integrations.\n"]
+[@@ocaml.doc "Returns a list of inbound integrations."]
 
 module DescribeIntegrations : sig
   val error_to_string :
@@ -4880,7 +4843,7 @@ module DescribeIntegrations : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes one or more zero-ETL or S3 event integrations with Amazon Redshift.\n"]
+[@@ocaml.doc "Describes one or more zero-ETL or S3 event integrations with Amazon Redshift."]
 
 module DescribeLoggingStatus : sig
   val error_to_string :
@@ -4910,7 +4873,7 @@ module DescribeLoggingStatus : sig
 end
 [@@ocaml.doc
   "Describes whether information, such as queries and connection attempts, is being logged for the \
-   specified Amazon Redshift cluster.\n"]
+   specified Amazon Redshift cluster."]
 
 module DescribeNodeConfigurationOptions : sig
   val error_to_string :
@@ -4949,7 +4912,7 @@ module DescribeNodeConfigurationOptions : sig
 end
 [@@ocaml.doc
   "Returns properties of possible node configurations such as node type, number of nodes, and disk \
-   usage for the specified action type.\n"]
+   usage for the specified action type."]
 
 module DescribeOrderableClusterOptions : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -4972,9 +4935,9 @@ end
    specific Amazon Web Services Region that you can specify, and the node types you can request. \
    The node types differ by available storage, memory, CPU and price. With the cost involved you \
    might want to obtain a list of cluster options in the specific region and specify values when \
-   creating a cluster. For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n"]
+   creating a cluster. For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
+   Clusters} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribePartners : sig
   val error_to_string :
@@ -5005,7 +4968,7 @@ module DescribePartners : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns information about the partner integrations defined for a cluster.\n"]
+[@@ocaml.doc "Returns information about the partner integrations defined for a cluster."]
 
 module DescribeRedshiftIdcApplications : sig
   val error_to_string :
@@ -5039,7 +5002,7 @@ module DescribeRedshiftIdcApplications : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Lists the Amazon Redshift IAM Identity Center applications.\n"]
+[@@ocaml.doc "Lists the Amazon Redshift IAM Identity Center applications."]
 
 module DescribeReservedNodeExchangeStatus : sig
   val error_to_string :
@@ -5072,7 +5035,7 @@ module DescribeReservedNodeExchangeStatus : sig
 end
 [@@ocaml.doc
   "Returns exchange status details and associated metadata for a reserved-node exchange. Statuses \
-   include such values as in progress and requested.\n"]
+   include such values as in progress and requested."]
 
 module DescribeReservedNodeOfferings : sig
   val error_to_string :
@@ -5108,11 +5071,11 @@ end
    descriptions including the node type, the fixed and recurring costs of reserving the node and \
    duration the node will be reserved for you. These descriptions help you determine which reserve \
    node offering you want to purchase. You then use the unique offering ID in you call to \
-   [PurchaseReservedNodeOffering] to reserve one or more nodes for your Amazon Redshift cluster. \n\n\
-  \  For more information about reserved node offerings, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-instance.html}Purchasing \
-   Reserved Nodes} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+   {!module-PurchaseReservedNodeOffering} to reserve one or more nodes for your Amazon Redshift \
+   cluster. \n\n\
+  \  For more information about reserved node offerings, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-instance.html \
+   }Purchasing Reserved Nodes} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribeReservedNodes : sig
   val error_to_string :
@@ -5140,7 +5103,7 @@ module DescribeReservedNodes : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns the descriptions of the reserved nodes.\n"]
+[@@ocaml.doc "Returns the descriptions of the reserved nodes."]
 
 module DescribeResize : sig
   val error_to_string :
@@ -5173,12 +5136,11 @@ module DescribeResize : sig
 end
 [@@ocaml.doc
   "Returns information about the last resize operation for the specified cluster. If no resize \
-   operation has ever been initiated for the specified cluster, a [HTTP\n\
-  \                404] error is returned. If a resize operation was initiated and completed, the \
-   status of the resize remains as [SUCCEEDED] until the next resize. \n\n\
-  \ A resize operation can be requested using [ModifyCluster] and specifying a different number or \
-   type of nodes for the cluster. \n\
-  \ "]
+   operation has ever been initiated for the specified cluster, a [HTTP 404] error is returned. If \
+   a resize operation was initiated and completed, the status of the resize remains as [SUCCEEDED] \
+   until the next resize. \n\n\
+  \ A resize operation can be requested using {!module-ModifyCluster} and specifying a different \
+   number or type of nodes for the cluster."]
 
 module DescribeScheduledActions : sig
   val error_to_string :
@@ -5206,7 +5168,7 @@ module DescribeScheduledActions : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Describes properties of scheduled actions. \n"]
+[@@ocaml.doc "Describes properties of scheduled actions."]
 
 module DescribeSnapshotCopyGrants : sig
   val error_to_string :
@@ -5237,10 +5199,9 @@ end
 [@@ocaml.doc
   "Returns a list of snapshot copy grants owned by the Amazon Web Services account in the \
    destination region.\n\n\
-  \  For more information about managing snapshot copy grants, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html}Amazon \
-   Redshift Database Encryption} in the {i Amazon Redshift Cluster Management Guide}. \n\
-  \ "]
+  \  For more information about managing snapshot copy grants, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-db-encryption.html }Amazon \
+   Redshift Database Encryption} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module DescribeSnapshotSchedules : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -5257,7 +5218,7 @@ module DescribeSnapshotSchedules : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns a list of snapshot schedules. \n"]
+[@@ocaml.doc "Returns a list of snapshot schedules."]
 
 module DescribeStorage : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
@@ -5274,7 +5235,7 @@ module DescribeStorage : sig
       [> Smaws_Lib.Protocols.AwsQuery.error ] * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Returns account level backups storage size and provisional storage.\n"]
+[@@ocaml.doc "Returns account level backups storage size and provisional storage."]
 
 module DescribeTableRestoreStatus : sig
   val error_to_string :
@@ -5304,11 +5265,12 @@ module DescribeTableRestoreStatus : sig
 end
 [@@ocaml.doc
   "Lists the status of one or more table restore requests made using the \
-   [RestoreTableFromClusterSnapshot] API action. If you don't specify a value for the \
-   [TableRestoreRequestId] parameter, then [DescribeTableRestoreStatus] returns the status of all \
-   table restore requests ordered by the date and time of the request in ascending order. \
-   Otherwise [DescribeTableRestoreStatus] returns the status of the table specified by \
-   [TableRestoreRequestId].\n"]
+   {!module-RestoreTableFromClusterSnapshot} API action. If you don't specify a value for the \
+   {!Types.type-describe_table_restore_status_message.table_restore_request_id} parameter, then \
+   {!module-DescribeTableRestoreStatus} returns the status of all table restore requests ordered \
+   by the date and time of the request in ascending order. Otherwise \
+   {!module-DescribeTableRestoreStatus} returns the status of the table specified by \
+   {!Types.type-describe_table_restore_status_message.table_restore_request_id}."]
 
 module DescribeTags : sig
   val error_to_string :
@@ -5339,29 +5301,19 @@ end
 [@@ocaml.doc
   "Returns a list of tags. You can return tags from a specific resource by specifying an ARN, or \
    you can return all tags for a given type of resource, such as clusters, snapshots, and so on.\n\n\
-  \ The following are limitations for [DescribeTags]: \n\
+  \ The following are limitations for {!module-DescribeTags}: \n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  You cannot specify an ARN and a resource-type value together in the same request.\n\
-  \            \n\
-  \             }\n\
-  \        {-  You cannot use the [MaxRecords] and [Marker] parameters together with the ARN \
-   parameter.\n\
-  \            \n\
-  \             }\n\
-  \        {-  The [MaxRecords] parameter can be a range from 10 to 50 results to return in a \
-   request.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
+   {ul {- You cannot specify an ARN and a resource-type value together in the same request.} {- \
+   You cannot use the {!Types.type-describe_tags_message.max_records} and \
+   {!Types.type-describe_tags_message.marker} parameters together with the ARN parameter.} {- The \
+   {!Types.type-describe_tags_message.max_records} parameter can be a range from 10 to 50 results \
+   to return in a request.}}\n\
+  \ If you specify both tag keys and tag values in the same request, Amazon Redshift returns all \
    resources that match any combination of the specified keys and values. For example, if you have \
    [owner] and [environment] for tag keys, and [admin] and [test] for tag values, all resources \
-   that have any combination of those values are returned.\n\
-  \   \n\
-  \    If both tag keys and values are omitted from the request, resources are returned regardless \
-   of whether they have tag keys or values associated with them.\n\
-  \    "]
+   that have any combination of those values are returned.\n\n\
+  \ If both tag keys and values are omitted from the request, resources are returned regardless of \
+   whether they have tag keys or values associated with them."]
 
 module DescribeUsageLimits : sig
   val error_to_string :
@@ -5392,25 +5344,13 @@ end
 [@@ocaml.doc
   "Shows usage limits on a cluster. Results are filtered based on the combination of input usage \
    limit identifier, cluster identifier, and feature type parameters:\n\n\
-  \ {ul\n\
-  \       {-  If usage limit identifier, cluster identifier, and feature type are not provided, \
-   then all usage limit objects for the current account in the current region are returned.\n\
-  \           \n\
-  \            }\n\
-  \       {-  If usage limit identifier is provided, then the corresponding usage limit object is \
-   returned.\n\
-  \           \n\
-  \            }\n\
-  \       {-  If cluster identifier is provided, then all usage limit objects for the specified \
-   cluster are returned.\n\
-  \           \n\
-  \            }\n\
-  \       {-  If cluster identifier and feature type are provided, then all usage limit objects \
-   for the combination of cluster and feature are returned.\n\
-  \           \n\
-  \            }\n\
-  \       }\n\
-  \  "]
+  \ \n\
+   {ul {- If usage limit identifier, cluster identifier, and feature type are not provided, then \
+   all usage limit objects for the current account in the current region are returned.} {- If \
+   usage limit identifier is provided, then the corresponding usage limit object is returned.} {- \
+   If cluster identifier is provided, then all usage limit objects for the specified cluster are \
+   returned.} {- If cluster identifier and feature type are provided, then all usage limit objects \
+   for the combination of cluster and feature are returned.}}"]
 
 module DisableLogging : sig
   val error_to_string :
@@ -5443,7 +5383,7 @@ module DisableLogging : sig
 end
 [@@ocaml.doc
   "Stops logging information, such as queries and connection attempts, for the specified Amazon \
-   Redshift cluster.\n"]
+   Redshift cluster."]
 
 module DisableSnapshotCopy : sig
   val error_to_string :
@@ -5484,9 +5424,8 @@ end
   "Disables the automatic copying of snapshots from one region to another region for a specified \
    cluster.\n\n\
   \ If your cluster and its snapshots are encrypted using an encrypted symmetric key from Key \
-   Management Service, use [DeleteSnapshotCopyGrant] to delete the grant that grants Amazon \
-   Redshift permission to the key in the destination region. \n\
-  \ "]
+   Management Service, use {!module-DeleteSnapshotCopyGrant} to delete the grant that grants \
+   Amazon Redshift permission to the key in the destination region."]
 
 module DisassociateDataShareConsumer : sig
   val error_to_string :
@@ -5514,8 +5453,7 @@ module DisassociateDataShareConsumer : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc
-  "From a datashare consumer account, remove association for the specified datashare. \n"]
+[@@ocaml.doc "From a datashare consumer account, remove association for the specified datashare."]
 
 module EnableLogging : sig
   val error_to_string :
@@ -5560,7 +5498,7 @@ module EnableLogging : sig
 end
 [@@ocaml.doc
   "Starts logging information, such as queries and connection attempts, for the specified Amazon \
-   Redshift cluster.\n"]
+   Redshift cluster."]
 
 module EnableSnapshotCopy : sig
   val error_to_string :
@@ -5617,7 +5555,7 @@ module EnableSnapshotCopy : sig
 end
 [@@ocaml.doc
   "Enables the automatic copy of snapshots from one region to another region for a specified \
-   cluster.\n"]
+   cluster."]
 
 module FailoverPrimaryCompute : sig
   val error_to_string :
@@ -5653,7 +5591,7 @@ module FailoverPrimaryCompute : sig
 end
 [@@ocaml.doc
   "Fails over the primary compute unit of the specified Multi-AZ cluster to another Availability \
-   Zone.\n"]
+   Zone."]
 
 module GetClusterCredentials : sig
   val error_to_string :
@@ -5684,28 +5622,25 @@ end
 [@@ocaml.doc
   "Returns a database user name and temporary password with temporary authorization to log on to \
    an Amazon Redshift database. The action returns the database user name prefixed with [IAM:] if \
-   [AutoCreate] is [False] or [IAMA:] if [AutoCreate] is [True]. You can optionally specify one or \
-   more database user groups that the user will join at log on. By default, the temporary \
+   {!Types.type-get_cluster_credentials_message.auto_create} is [False] or [IAMA:] if \
+   {!Types.type-get_cluster_credentials_message.auto_create} is [True]. You can optionally specify \
+   one or more database user groups that the user will join at log on. By default, the temporary \
    credentials expire in 900 seconds. You can optionally specify a duration between 900 seconds \
-   (15 minutes) and 3600 seconds (60 minutes). For more information, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/generating-user-credentials.html}Using IAM \
+   (15 minutes) and 3600 seconds (60 minutes). For more information, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/generating-user-credentials.html }Using IAM \
    Authentication to Generate Database User Credentials} in the Amazon Redshift Cluster Management \
    Guide.\n\n\
   \ The Identity and Access Management (IAM) user or role that runs GetClusterCredentials must \
    have an IAM policy attached that allows access to all necessary actions and resources. For more \
-   information about permissions, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html#redshift-policy-resources.getclustercredentials-resources}Resource \
-   Policies for GetClusterCredentials} in the Amazon Redshift Cluster Management Guide.\n\
-  \ \n\
-  \  If the [DbGroups] parameter is specified, the IAM policy must allow the [redshift:JoinGroup] \
-   action with access to the listed [dbgroups]. \n\
-  \  \n\
-  \   In addition, if the [AutoCreate] parameter is set to [True], then the policy must include \
-   the [redshift:CreateClusterUser] permission.\n\
-  \   \n\
-  \    If the [DbName] parameter is specified, the IAM policy must allow access to the resource \
-   [dbname] for the specified database name. \n\
-  \    "]
+   information about permissions, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html#redshift-policy-resources.getclustercredentials-resources \
+   }Resource Policies for GetClusterCredentials} in the Amazon Redshift Cluster Management Guide.\n\n\
+  \ If the {!Types.type-get_cluster_credentials_message.db_groups} parameter is specified, the IAM \
+   policy must allow the [redshift:JoinGroup] action with access to the listed [dbgroups]. \n\n\
+  \ In addition, if the {!Types.type-get_cluster_credentials_message.auto_create} parameter is set \
+   to [True], then the policy must include the [redshift:CreateClusterUser] permission.\n\n\
+  \ If the {!Types.type-get_cluster_credentials_message.db_name} parameter is specified, the IAM \
+   policy must allow access to the resource [dbname] for the specified database name."]
 
 module GetClusterCredentialsWithIAM : sig
   val error_to_string :
@@ -5736,15 +5671,14 @@ end
 [@@ocaml.doc
   "Returns a database user name and temporary password with temporary authorization to log in to \
    an Amazon Redshift database. The database user is mapped 1:1 to the source Identity and Access \
-   Management (IAM) identity. For more information about IAM identities, see \
-   {{:https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html}IAM Identities (users, user groups, \
+   Management (IAM) identity. For more information about IAM identities, see {{: \
+   https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html }IAM Identities (users, user groups, \
    and roles)} in the Amazon Web Services Identity and Access Management User Guide.\n\n\
   \ The Identity and Access Management (IAM) identity that runs this operation must have an IAM \
    policy attached that allows access to all necessary actions and resources. For more information \
-   about permissions, see \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html}Using \
-   identity-based policies (IAM policies)} in the Amazon Redshift Cluster Management Guide. \n\
-  \ "]
+   about permissions, see {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access-control-identity-based.html \
+   }Using identity-based policies (IAM policies)} in the Amazon Redshift Cluster Management Guide."]
 
 module GetIdentityCenterAuthToken : sig
   val error_to_string :
@@ -5785,12 +5719,10 @@ end
    Amazon Redshift drivers can use for authentication.\n\n\
   \ The token is encrypted using Key Management Service (KMS) and can only be decrypted by the \
    specified Amazon Redshift clusters. The token contains the caller's Amazon Web Services IAM \
-   Identity Center identity information and is valid for a limited time period.\n\
-  \ \n\
-  \  This API is exclusively for use with Amazon Web Services IAM Identity Center enhanced \
+   Identity Center identity information and is valid for a limited time period.\n\n\
+  \ This API is exclusively for use with Amazon Web Services IAM Identity Center enhanced \
    credentials. If the caller is not using enhanced credentials with embedded Amazon Web Services \
-   IAM Identity Center identity, the API will return an error.\n\
-  \  "]
+   IAM Identity Center identity, the API will return an error."]
 
 module GetReservedNodeExchangeConfigurationOptions : sig
   val error_to_string :
@@ -5839,7 +5771,7 @@ end
 [@@ocaml.doc
   "Gets the configuration options for the reserved-node exchange. These options include \
    information about the source reserved node and target reserved node offering. Details include \
-   the node type, the price, the node count, and the offering type.\n"]
+   the node type, the price, the node count, and the offering type."]
 
 module GetReservedNodeExchangeOfferings : sig
   val error_to_string :
@@ -5881,7 +5813,7 @@ module GetReservedNodeExchangeOfferings : sig
 end
 [@@ocaml.doc
   "Returns an array of DC2 ReservedNodeOfferings that matches the payment type, term, and usage \
-   price of the given DC1 reserved node.\n"]
+   price of the given DC1 reserved node."]
 
 module GetResourcePolicy : sig
   val error_to_string :
@@ -5912,7 +5844,7 @@ module GetResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Get the resource policy for a specified resource.\n"]
+[@@ocaml.doc "Get the resource policy for a specified resource."]
 
 module ListRecommendations : sig
   val error_to_string :
@@ -5942,7 +5874,7 @@ module ListRecommendations : sig
 end
 [@@ocaml.doc
   "List the Amazon Redshift Advisor recommendations for one or multiple Amazon Redshift clusters \
-   in an Amazon Web Services account.\n"]
+   in an Amazon Web Services account."]
 
 module ModifyAquaConfiguration : sig
   val error_to_string :
@@ -5975,7 +5907,7 @@ module ModifyAquaConfiguration : sig
 end
 [@@ocaml.doc
   "This operation is retired. Calling this operation does not change AQUA configuration. Amazon \
-   Redshift automatically determines whether to use AQUA (Advanced Query Accelerator). \n"]
+   Redshift automatically determines whether to use AQUA (Advanced Query Accelerator)."]
 
 module ModifyAuthenticationProfile : sig
   val error_to_string :
@@ -6008,7 +5940,7 @@ module ModifyAuthenticationProfile : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies an authentication profile.\n"]
+[@@ocaml.doc "Modifies an authentication profile."]
 
 module ModifyCluster : sig
   val error_to_string :
@@ -6102,39 +6034,24 @@ end
   "Modifies the settings for a cluster.\n\n\
   \ You can also change node type and the number of nodes to scale up or down the cluster. When \
    resizing a cluster, you must specify both the number of nodes and the node type even if one of \
-   the parameters does not change.\n\
-  \ \n\
-  \  You can add another security or parameter group, or change the admin user password. Resetting \
+   the parameters does not change.\n\n\
+  \ You can add another security or parameter group, or change the admin user password. Resetting \
    a cluster password or modifying the security groups associated with a cluster do not need a \
    reboot. However, modifying a parameter group requires a reboot for parameters to take effect. \
-   For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \  \n\
-  \   VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you \
-   own in a Region from reaching or being reached from the internet through internet gateways and \
+   For more information about managing clusters, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html }Amazon Redshift \
+   Clusters} in the {i Amazon Redshift Cluster Management Guide}.\n\n\
+  \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
+   in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a subnet group for a provisioned cluster is in an account \
-   with VPC BPA turned on, the following capabilities are blocked:\n\
-  \   \n\
-  \    {ul\n\
-  \          {-  Creating a public cluster\n\
-  \              \n\
-  \               }\n\
-  \          {-  Restoring a public cluster\n\
-  \              \n\
-  \               }\n\
-  \          {-  Modifying a private cluster to be public\n\
-  \              \n\
-  \               }\n\
-  \          {-  Adding a subnet with VPC BPA turned on to the subnet group when there's at least \
-   one public cluster within the group\n\
-  \              \n\
-  \               }\n\
-  \          }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   "]
+   with VPC BPA turned on, the following capabilities are blocked:\n\n\
+  \ \n\
+   {ul {- Creating a public cluster} {- Restoring a public cluster} {- Modifying a private cluster \
+   to be public} {- Adding a subnet with VPC BPA turned on to the subnet group when there's at \
+   least one public cluster within the group}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
 module ModifyClusterDbRevision : sig
   val error_to_string :
@@ -6170,7 +6087,7 @@ module ModifyClusterDbRevision : sig
 end
 [@@ocaml.doc
   "Modifies the database revision of a cluster. The database revision is a unique revision of the \
-   database running in a cluster.\n"]
+   database running in a cluster."]
 
 module ModifyClusterIamRoles : sig
   val error_to_string :
@@ -6202,10 +6119,9 @@ end
   "Modifies the list of Identity and Access Management (IAM) roles that can be used by the cluster \
    to access other Amazon Web Services services.\n\n\
   \ The maximum number of IAM roles that you can associate is subject to a quota. For more \
-   information, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html}Quotas and \
-   limits} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+   information, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html }Quotas and \
+   limits} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module ModifyClusterMaintenance : sig
   val error_to_string :
@@ -6233,7 +6149,7 @@ module ModifyClusterMaintenance : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies the maintenance settings of a cluster.\n"]
+[@@ocaml.doc "Modifies the maintenance settings of a cluster."]
 
 module ModifyClusterParameterGroup : sig
   val error_to_string :
@@ -6264,10 +6180,9 @@ end
 [@@ocaml.doc
   "Modifies the parameters of a parameter group. For the parameters parameter, it can't contain \
    ASCII characters.\n\n\
-  \  For more information about parameters and parameter groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html}Amazon \
-   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For more information about parameters and parameter groups, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-parameter-groups.html }Amazon \
+   Redshift Parameter Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module ModifyClusterSnapshot : sig
   val error_to_string :
@@ -6300,8 +6215,7 @@ module ModifyClusterSnapshot : sig
 end
 [@@ocaml.doc
   "Modifies the settings for a snapshot.\n\n\
-  \ This exanmple modifies the manual retention period setting for a cluster snapshot.\n\
-  \ "]
+  \ This exanmple modifies the manual retention period setting for a cluster snapshot."]
 
 module ModifyClusterSnapshotSchedule : sig
   val error_to_string :
@@ -6332,7 +6246,7 @@ module ModifyClusterSnapshotSchedule : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies a snapshot schedule for a cluster.\n"]
+[@@ocaml.doc "Modifies a snapshot schedule for a cluster."]
 
 module ModifyClusterSubnetGroup : sig
   val error_to_string :
@@ -6378,27 +6292,14 @@ end
   \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
    in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a subnet group for a provisioned cluster is in an account \
-   with VPC BPA turned on, the following capabilities are blocked:\n\
+   with VPC BPA turned on, the following capabilities are blocked:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  Creating a public cluster\n\
-  \            \n\
-  \             }\n\
-  \        {-  Restoring a public cluster\n\
-  \            \n\
-  \             }\n\
-  \        {-  Modifying a private cluster to be public\n\
-  \            \n\
-  \             }\n\
-  \        {-  Adding a subnet with VPC BPA turned on to the subnet group when there's at least \
-   one public cluster within the group\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   "]
+   {ul {- Creating a public cluster} {- Restoring a public cluster} {- Modifying a private cluster \
+   to be public} {- Adding a subnet with VPC BPA turned on to the subnet group when there's at \
+   least one public cluster within the group}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}."]
 
 module ModifyCustomDomainAssociation : sig
   val error_to_string :
@@ -6432,7 +6333,7 @@ module ModifyCustomDomainAssociation : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Contains information for changing a custom domain association.\n"]
+[@@ocaml.doc "Contains information for changing a custom domain association."]
 
 module ModifyEndpointAccess : sig
   val error_to_string :
@@ -6472,7 +6373,7 @@ module ModifyEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies a Redshift-managed VPC endpoint.\n"]
+[@@ocaml.doc "Modifies a Redshift-managed VPC endpoint."]
 
 module ModifyEventSubscription : sig
   val error_to_string :
@@ -6521,7 +6422,7 @@ module ModifyEventSubscription : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies an existing Amazon Redshift event notification subscription.\n"]
+[@@ocaml.doc "Modifies an existing Amazon Redshift event notification subscription."]
 
 module ModifyIntegration : sig
   val error_to_string :
@@ -6558,7 +6459,7 @@ module ModifyIntegration : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies a zero-ETL integration or S3 event integration with Amazon Redshift.\n"]
+[@@ocaml.doc "Modifies a zero-ETL integration or S3 event integration with Amazon Redshift."]
 
 module ModifyLakehouseConfiguration : sig
   val error_to_string :
@@ -6604,7 +6505,7 @@ end
 [@@ocaml.doc
   "Modifies the lakehouse configuration for a cluster. This operation allows you to manage Amazon \
    Redshift federated permissions and Amazon Web Services IAM Identity Center trusted identity \
-   propagation.\n"]
+   propagation."]
 
 module ModifyRedshiftIdcApplication : sig
   val error_to_string :
@@ -6638,7 +6539,7 @@ module ModifyRedshiftIdcApplication : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Changes an existing Amazon Redshift IAM Identity Center application.\n"]
+[@@ocaml.doc "Changes an existing Amazon Redshift IAM Identity Center application."]
 
 module ModifyScheduledAction : sig
   val error_to_string :
@@ -6681,7 +6582,7 @@ module ModifyScheduledAction : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Modifies a scheduled action. \n"]
+[@@ocaml.doc "Modifies a scheduled action."]
 
 module ModifySnapshotCopyRetentionPeriod : sig
   val error_to_string :
@@ -6724,7 +6625,7 @@ end
    only changes the retention period of copied automated snapshots. The retention periods for both \
    new and existing copied automated snapshots are updated with the new retention period. You can \
    set the manual option to change only the retention periods of copied manual snapshots. If you \
-   set this option, only newly copied manual snapshots have the new retention period. \n"]
+   set this option, only newly copied manual snapshots have the new retention period."]
 
 module ModifySnapshotSchedule : sig
   val error_to_string :
@@ -6756,7 +6657,7 @@ module ModifySnapshotSchedule : sig
     result
 end
 [@@ocaml.doc
-  "Modifies a snapshot schedule. Any schedule associated with a cluster is modified asynchronously.\n"]
+  "Modifies a snapshot schedule. Any schedule associated with a cluster is modified asynchronously."]
 
 module ModifyUsageLimit : sig
   val error_to_string :
@@ -6789,7 +6690,7 @@ module ModifyUsageLimit : sig
 end
 [@@ocaml.doc
   "Modifies a usage limit in a cluster. You can't modify the feature type or period of a usage \
-   limit.\n"]
+   limit."]
 
 module PauseCluster : sig
   val error_to_string :
@@ -6820,7 +6721,7 @@ module PauseCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Pauses a cluster.\n"]
+[@@ocaml.doc "Pauses a cluster."]
 
 module PurchaseReservedNodeOffering : sig
   val error_to_string :
@@ -6857,13 +6758,12 @@ end
 [@@ocaml.doc
   "Allows you to purchase reserved nodes. Amazon Redshift offers a predefined set of reserved node \
    offerings. You can purchase one or more of the offerings. You can call the \
-   [DescribeReservedNodeOfferings] API to obtain the available reserved node offerings. You can \
-   call this API by providing a specific reserved node offering and the number of nodes you want \
-   to reserve. \n\n\
-  \  For more information about reserved node offerings, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-instance.html}Purchasing \
-   Reserved Nodes} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+   {!module-DescribeReservedNodeOfferings} API to obtain the available reserved node offerings. \
+   You can call this API by providing a specific reserved node offering and the number of nodes \
+   you want to reserve. \n\n\
+  \  For more information about reserved node offerings, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/purchase-reserved-node-instance.html \
+   }Purchasing Reserved Nodes} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module PutResourcePolicy : sig
   val error_to_string :
@@ -6897,7 +6797,7 @@ module PutResourcePolicy : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the resource policy for a specified resource.\n"]
+[@@ocaml.doc "Updates the resource policy for a specified resource."]
 
 module RebootCluster : sig
   val error_to_string :
@@ -6928,10 +6828,10 @@ end
 [@@ocaml.doc
   "Reboots a cluster. This action is taken as soon as possible. It results in a momentary outage \
    to the cluster, during which the cluster status is set to [rebooting]. A cluster event is \
-   created when the reboot is completed. Any pending cluster modifications (see [ModifyCluster]) \
-   are applied at this reboot. For more information about managing clusters, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html}Amazon Redshift \
-   Clusters} in the {i Amazon Redshift Cluster Management Guide}. \n"]
+   created when the reboot is completed. Any pending cluster modifications (see \
+   {!module-ModifyCluster}) are applied at this reboot. For more information about managing \
+   clusters, go to {{: https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html \
+   }Amazon Redshift Clusters} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module RegisterNamespace : sig
   val error_to_string :
@@ -6963,7 +6863,7 @@ module RegisterNamespace : sig
     result
 end
 [@@ocaml.doc
-  "Registers a cluster or serverless namespace to the Amazon Web Services Glue Data Catalog.\n"]
+  "Registers a cluster or serverless namespace to the Amazon Web Services Glue Data Catalog."]
 
 module RejectDataShare : sig
   val error_to_string :
@@ -6986,7 +6886,7 @@ module RejectDataShare : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "From a datashare consumer account, rejects the specified datashare.\n"]
+[@@ocaml.doc "From a datashare consumer account, rejects the specified datashare."]
 
 module ResetClusterParameterGroup : sig
   val error_to_string :
@@ -7018,7 +6918,7 @@ end
   "Sets one or more parameters of the specified parameter group to their default values and sets \
    the source values of the parameters to \"engine-default\". To reset the entire parameter group \
    specify the {i ResetAllParameters} parameter. For parameter changes to take effect you must \
-   reboot any associated clusters. \n"]
+   reboot any associated clusters."]
 
 module ResizeCluster : sig
   val error_to_string :
@@ -7092,44 +6992,13 @@ end
    type of nodes. The default behavior is to use the elastic resize method. With an elastic \
    resize, your cluster is available for read and write operations more quickly than with the \
    classic resize method. \n\n\
-  \ Elastic resize operations have the following restrictions:\n\
+  \ Elastic resize operations have the following restrictions:\n\n\
   \ \n\
-  \  {ul\n\
-  \        {-  You can only resize clusters of the following types:\n\
-  \            \n\
-  \             {ul\n\
-  \                   {-  dc2.large\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  dc2.8xlarge\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  rg.xlarge\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  rg.4xlarge\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  ra3.large\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  ra3.xlplus\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  ra3.4xlarge\n\
-  \                       \n\
-  \                        }\n\
-  \                   {-  ra3.16xlarge\n\
-  \                       \n\
-  \                        }\n\
-  \                   \n\
-  \         }\n\
-  \          }\n\
-  \        {-  The type of nodes that you add must match the node type for the cluster.\n\
-  \            \n\
-  \             }\n\
-  \        }\n\
-  \  "]
+   {ul {- You can only resize clusters of the following types:\n\n\
+  \ \n\
+   {ul {- dc2.large} {- dc2.8xlarge} {- rg.xlarge} {- rg.4xlarge} {- ra3.large} {- ra3.xlplus} {- \
+   ra3.4xlarge} {- ra3.16xlarge}}} {- The type of nodes that you add must match the node type for \
+   the cluster.}}"]
 
 module RestoreFromClusterSnapshot : sig
   val error_to_string :
@@ -7262,41 +7131,26 @@ end
   "Creates a new cluster from a snapshot. By default, Amazon Redshift creates the resulting \
    cluster with the same configuration as the original cluster from which the snapshot was \
    created, except that the new cluster is created with the default cluster security and parameter \
-   groups. After Amazon Redshift creates the cluster, you can use the [ModifyCluster] API to \
-   associate a different security group and different parameter group with the restored cluster. \
-   If you are using a DS node type, you can also choose to change to another DS node type of the \
-   same size during restore.\n\n\
+   groups. After Amazon Redshift creates the cluster, you can use the {!module-ModifyCluster} API \
+   to associate a different security group and different parameter group with the restored \
+   cluster. If you are using a DS node type, you can also choose to change to another DS node type \
+   of the same size during restore.\n\n\
   \ If you restore a cluster into a VPC, you must provide a cluster subnet group where you want \
-   the cluster restored.\n\
-  \ \n\
-  \  VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
+   the cluster restored.\n\n\
+  \ VPC Block Public Access (BPA) enables you to block resources in VPCs and subnets that you own \
    in a Region from reaching or being reached from the internet through internet gateways and \
    egress-only internet gateways. If a subnet group for a provisioned cluster is in an account \
-   with VPC BPA turned on, the following capabilities are blocked:\n\
-  \  \n\
-  \   {ul\n\
-  \         {-  Creating a public cluster\n\
-  \             \n\
-  \              }\n\
-  \         {-  Restoring a public cluster\n\
-  \             \n\
-  \              }\n\
-  \         {-  Modifying a private cluster to be public\n\
-  \             \n\
-  \              }\n\
-  \         {-  Adding a subnet with VPC BPA turned on to the subnet group when there's at least \
-   one public cluster within the group\n\
-  \             \n\
-  \              }\n\
-  \         }\n\
-  \   For more information about VPC BPA, see \
-   {{:https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html}Block public access \
-   to VPCs and subnets} in the {i Amazon VPC User Guide}.\n\
-  \   \n\
-  \     For more information about working with snapshots, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html}Amazon Redshift \
-   Snapshots} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \    "]
+   with VPC BPA turned on, the following capabilities are blocked:\n\n\
+  \ \n\
+   {ul {- Creating a public cluster} {- Restoring a public cluster} {- Modifying a private cluster \
+   to be public} {- Adding a subnet with VPC BPA turned on to the subnet group when there's at \
+   least one public cluster within the group}}\n\
+  \ For more information about VPC BPA, see {{: \
+   https://docs.aws.amazon.com/vpc/latest/userguide/security-vpc-bpa.html }Block public access to \
+   VPCs and subnets} in the {i Amazon VPC User Guide}.\n\n\
+  \  For more information about working with snapshots, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html }Amazon Redshift \
+   Snapshots} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module RestoreTableFromClusterSnapshot : sig
   val error_to_string :
@@ -7342,19 +7196,18 @@ end
 [@@ocaml.doc
   "Creates a new table from a table in an Amazon Redshift cluster snapshot. You must create the \
    new table within the Amazon Redshift cluster that the snapshot was taken from.\n\n\
-  \ You cannot use [RestoreTableFromClusterSnapshot] to restore a table with the same name as an \
-   existing table in an Amazon Redshift cluster. That is, you cannot overwrite an existing table \
-   in a cluster with a restored table. If you want to replace your original table with a new, \
-   restored table, then rename or drop your original table before you call \
-   [RestoreTableFromClusterSnapshot]. When you have renamed your original table, then you can pass \
-   the original name of the table as the [NewTableName] parameter value in the call to \
-   [RestoreTableFromClusterSnapshot]. This way, you can replace the original table with the table \
-   created from the snapshot.\n\
-  \ \n\
-  \  You can't use this operation to restore tables with \
-   {{:https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved}interleaved \
-   sort keys}.\n\
-  \  "]
+  \ You cannot use {!module-RestoreTableFromClusterSnapshot} to restore a table with the same name \
+   as an existing table in an Amazon Redshift cluster. That is, you cannot overwrite an existing \
+   table in a cluster with a restored table. If you want to replace your original table with a \
+   new, restored table, then rename or drop your original table before you call \
+   {!module-RestoreTableFromClusterSnapshot}. When you have renamed your original table, then you \
+   can pass the original name of the table as the \
+   {!Types.type-restore_table_from_cluster_snapshot_message.new_table_name} parameter value in the \
+   call to {!module-RestoreTableFromClusterSnapshot}. This way, you can replace the original table \
+   with the table created from the snapshot.\n\n\
+  \ You can't use this operation to restore tables with {{: \
+   https://docs.aws.amazon.com/redshift/latest/dg/t_Sorting_data.html#t_Sorting_data-interleaved \
+   }interleaved sort keys}."]
 
 module ResumeCluster : sig
   val error_to_string :
@@ -7388,7 +7241,7 @@ module ResumeCluster : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Resumes a paused cluster.\n"]
+[@@ocaml.doc "Resumes a paused cluster."]
 
 module RevokeClusterSecurityGroupIngress : sig
   val error_to_string :
@@ -7422,9 +7275,9 @@ end
 [@@ocaml.doc
   "Revokes an ingress rule in an Amazon Redshift security group for a previously authorized IP \
    range or Amazon EC2 security group. To add an ingress rule, see \
-   [AuthorizeClusterSecurityGroupIngress]. For information about managing security groups, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html}Amazon \
-   Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}. \n"]
+   {!module-AuthorizeClusterSecurityGroupIngress}. For information about managing security groups, \
+   go to {{: https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-security-groups.html \
+   }Amazon Redshift Cluster Security Groups} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module RevokeEndpointAccess : sig
   val error_to_string :
@@ -7467,7 +7320,7 @@ module RevokeEndpointAccess : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Revokes access to a cluster.\n"]
+[@@ocaml.doc "Revokes access to a cluster."]
 
 module RevokeSnapshotAccess : sig
   val error_to_string :
@@ -7505,10 +7358,9 @@ end
   "Removes the ability of the specified Amazon Web Services account to restore the specified \
    snapshot. If the account is currently restoring the snapshot, the restore will run to \
    completion.\n\n\
-  \  For more information about working with snapshots, go to \
-   {{:https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html}Amazon Redshift \
-   Snapshots} in the {i Amazon Redshift Cluster Management Guide}.\n\
-  \ "]
+  \  For more information about working with snapshots, go to {{: \
+   https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-snapshots.html }Amazon Redshift \
+   Snapshots} in the {i Amazon Redshift Cluster Management Guide}."]
 
 module RotateEncryptionKey : sig
   val error_to_string :
@@ -7542,9 +7394,9 @@ module RotateEncryptionKey : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Rotates the encryption keys for a cluster.\n"]
+[@@ocaml.doc "Rotates the encryption keys for a cluster."]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:serialization Serialization and Deserialization} *)
 module UpdatePartnerStatus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -7577,7 +7429,7 @@ module UpdatePartnerStatus : sig
       * Smaws_Lib.Response.metadata )
     result
 end
-[@@ocaml.doc "Updates the status of a partner integration.\n"]
+[@@ocaml.doc "Updates the status of a partner integration."]
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers
