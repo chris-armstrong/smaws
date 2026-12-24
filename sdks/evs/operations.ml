@@ -24,14 +24,14 @@ module AssociateEipToVlan = struct
 
   let request context (request : associate_eip_to_vlan_request) =
     let input = Json_serializers.associate_eip_to_vlan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.AssociateEipToVlan"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.AssociateEipToVlan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_eip_to_vlan_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_eip_to_vlan_request) =
     let input = Json_serializers.associate_eip_to_vlan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.AssociateEipToVlan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_eip_to_vlan_response_of_yojson
       ~error_deserializer
@@ -60,14 +60,14 @@ module CreateEntitlement = struct
 
   let request context (request : create_entitlement_request) =
     let input = Json_serializers.create_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.CreateEntitlement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.CreateEntitlement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_entitlement_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_entitlement_request) =
     let input = Json_serializers.create_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEntitlement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_entitlement_response_of_yojson
       ~error_deserializer
@@ -89,14 +89,14 @@ module CreateEnvironment = struct
 
   let request context (request : create_environment_request) =
     let input = Json_serializers.create_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.CreateEnvironment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.CreateEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_environment_request) =
     let input = Json_serializers.create_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_response_of_yojson
       ~error_deserializer
@@ -125,14 +125,14 @@ module CreateEnvironmentConnector = struct
 
   let request context (request : create_environment_connector_request) =
     let input = Json_serializers.create_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_connector_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_environment_connector_request) =
     let input = Json_serializers.create_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_connector_response_of_yojson
       ~error_deserializer
@@ -157,14 +157,14 @@ module CreateEnvironmentHost = struct
 
   let request context (request : create_environment_host_request) =
     let input = Json_serializers.create_environment_host_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_host_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_environment_host_request) =
     let input = Json_serializers.create_environment_host_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.CreateEnvironmentHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_environment_host_response_of_yojson
       ~error_deserializer
@@ -193,14 +193,14 @@ module DeleteEntitlement = struct
 
   let request context (request : delete_entitlement_request) =
     let input = Json_serializers.delete_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.DeleteEntitlement"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.DeleteEntitlement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_entitlement_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_entitlement_request) =
     let input = Json_serializers.delete_entitlement_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEntitlement" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_entitlement_response_of_yojson
       ~error_deserializer
@@ -226,14 +226,14 @@ module DeleteEnvironment = struct
 
   let request context (request : delete_environment_request) =
     let input = Json_serializers.delete_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.DeleteEnvironment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.DeleteEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_environment_request) =
     let input = Json_serializers.delete_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_response_of_yojson
       ~error_deserializer
@@ -262,14 +262,14 @@ module DeleteEnvironmentConnector = struct
 
   let request context (request : delete_environment_connector_request) =
     let input = Json_serializers.delete_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_connector_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_environment_connector_request) =
     let input = Json_serializers.delete_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_connector_response_of_yojson
       ~error_deserializer
@@ -295,14 +295,14 @@ module DeleteEnvironmentHost = struct
 
   let request context (request : delete_environment_host_request) =
     let input = Json_serializers.delete_environment_host_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_host_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_environment_host_request) =
     let input = Json_serializers.delete_environment_host_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DeleteEnvironmentHost" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_environment_host_response_of_yojson
       ~error_deserializer
@@ -331,14 +331,14 @@ module DisassociateEipFromVlan = struct
 
   let request context (request : disassociate_eip_from_vlan_request) =
     let input = Json_serializers.disassociate_eip_from_vlan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DisassociateEipFromVlan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_eip_from_vlan_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_eip_from_vlan_request) =
     let input = Json_serializers.disassociate_eip_from_vlan_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.DisassociateEipFromVlan" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_eip_from_vlan_response_of_yojson
       ~error_deserializer
@@ -367,13 +367,13 @@ module GetDepotUrl = struct
 
   let request context (request : get_depot_url_request) =
     let input = Json_serializers.get_depot_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.GetDepotUrl"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.GetDepotUrl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_depot_url_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_depot_url_request) =
     let input = Json_serializers.get_depot_url_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.GetDepotUrl" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_depot_url_response_of_yojson ~error_deserializer
 end
@@ -398,13 +398,13 @@ module GetEnvironment = struct
 
   let request context (request : get_environment_request) =
     let input = Json_serializers.get_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.GetEnvironment"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.GetEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_environment_request) =
     let input = Json_serializers.get_environment_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.GetEnvironment" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_environment_response_of_yojson ~error_deserializer
 end
@@ -429,13 +429,13 @@ module GetVersions = struct
 
   let request context (request : get_versions_request) =
     let input = Json_serializers.get_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.GetVersions"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.GetVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_versions_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_versions_request) =
     let input = Json_serializers.get_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.GetVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_versions_response_of_yojson ~error_deserializer
 end
@@ -460,14 +460,14 @@ module ListEnvironmentConnectors = struct
 
   let request context (request : list_environment_connectors_request) =
     let input = Json_serializers.list_environment_connectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentConnectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_connectors_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_environment_connectors_request) =
     let input = Json_serializers.list_environment_connectors_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentConnectors" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_connectors_response_of_yojson
       ~error_deserializer
@@ -493,14 +493,14 @@ module ListEnvironmentHosts = struct
 
   let request context (request : list_environment_hosts_request) =
     let input = Json_serializers.list_environment_hosts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentHosts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_hosts_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_environment_hosts_request) =
     let input = Json_serializers.list_environment_hosts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentHosts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_hosts_response_of_yojson
       ~error_deserializer
@@ -526,14 +526,14 @@ module ListEnvironmentVlans = struct
 
   let request context (request : list_environment_vlans_request) =
     let input = Json_serializers.list_environment_vlans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentVlans" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_vlans_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_environment_vlans_request) =
     let input = Json_serializers.list_environment_vlans_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironmentVlans" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environment_vlans_response_of_yojson
       ~error_deserializer
@@ -555,14 +555,14 @@ module ListEnvironments = struct
 
   let request context (request : list_environments_request) =
     let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.ListEnvironments"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.ListEnvironments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environments_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_environments_request) =
     let input = Json_serializers.list_environments_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListEnvironments" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_environments_response_of_yojson
       ~error_deserializer
@@ -585,14 +585,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.ListTagsForResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -618,14 +618,14 @@ module ListVmEntitlements = struct
 
   let request context (request : list_vm_entitlements_request) =
     let input = Json_serializers.list_vm_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.ListVmEntitlements"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.ListVmEntitlements" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_vm_entitlements_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_vm_entitlements_request) =
     let input = Json_serializers.list_vm_entitlements_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.ListVmEntitlements" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_vm_entitlements_response_of_yojson
       ~error_deserializer
@@ -658,13 +658,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -689,13 +689,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AmazonElasticVMwareService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AmazonElasticVMwareService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -723,14 +723,14 @@ module UpdateEnvironmentConnector = struct
 
   let request context (request : update_environment_connector_request) =
     let input = Json_serializers.update_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.UpdateEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_environment_connector_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_environment_connector_request) =
     let input = Json_serializers.update_environment_connector_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonElasticVMwareService.UpdateEnvironmentConnector" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_environment_connector_response_of_yojson
       ~error_deserializer

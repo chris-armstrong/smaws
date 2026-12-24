@@ -31,15 +31,15 @@ module GetRecords = struct
 
   let request context (request : get_records_input) =
     let input = Json_serializers.get_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"KeyspacesStreams.GetRecords" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_records_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.GetRecords" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_records_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_records_input) =
     let input = Json_serializers.get_records_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"KeyspacesStreams.GetRecords"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_records_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.GetRecords" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_records_output_of_yojson ~error_deserializer
 end
 
 module GetShardIterator = struct
@@ -72,13 +72,14 @@ module GetShardIterator = struct
 
   let request context (request : get_shard_iterator_input) =
     let input = Json_serializers.get_shard_iterator_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"KeyspacesStreams.GetShardIterator" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_shard_iterator_output_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.GetShardIterator" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_shard_iterator_output_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_shard_iterator_input) =
     let input = Json_serializers.get_shard_iterator_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"KeyspacesStreams.GetShardIterator" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_shard_iterator_output_of_yojson
       ~error_deserializer
@@ -114,14 +115,15 @@ module GetStream = struct
 
   let request context (request : get_stream_input) =
     let input = Json_serializers.get_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"KeyspacesStreams.GetStream" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.get_stream_output_of_yojson ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[] ~shape_name:"KeyspacesStreams.GetStream"
+      ~service ~context ~input ~output_deserializer:Json_deserializers.get_stream_output_of_yojson
+      ~error_deserializer
 
   let request_with_metadata context (request : get_stream_input) =
     let input = Json_serializers.get_stream_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"KeyspacesStreams.GetStream"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.get_stream_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.GetStream" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_stream_output_of_yojson ~error_deserializer
 end
 
 module ListStreams = struct
@@ -154,13 +156,13 @@ module ListStreams = struct
 
   let request context (request : list_streams_input) =
     let input = Json_serializers.list_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"KeyspacesStreams.ListStreams" ~service ~context
-      ~input ~output_deserializer:Json_deserializers.list_streams_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.ListStreams" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_streams_output_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_streams_input) =
     let input = Json_serializers.list_streams_input_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~shape_name:"KeyspacesStreams.ListStreams"
-      ~service ~context ~input ~output_deserializer:Json_deserializers.list_streams_output_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
+      ~shape_name:"KeyspacesStreams.ListStreams" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_streams_output_of_yojson ~error_deserializer
 end

@@ -4472,7 +4472,7 @@ module UpdateServiceAction : sig
 end
 [@@ocaml.doc "Updates a self-service action.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateTagOption : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -4506,6 +4506,10 @@ module UpdateTagOption : sig
     result
 end
 [@@ocaml.doc "Updates the specified TagOption.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -785,7 +785,7 @@ module XmlNamespaces : sig
 end
 [@@ocaml.doc ""]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module XmlTimestamps : sig
   val error_to_string : [ | Smaws_Lib.Protocols.AwsQuery.error ] -> string
 
@@ -804,6 +804,10 @@ end
 [@@ocaml.doc
   "This tests how timestamps are serialized, including using the default format of date-time and \
    various \\@timestampFormat trait values."]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

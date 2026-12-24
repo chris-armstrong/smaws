@@ -44,14 +44,14 @@ module AssociateCreatedArtifact = struct
 
   let request context (request : associate_created_artifact_request) =
     let input = Json_serializers.associate_created_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.AssociateCreatedArtifact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.AssociateCreatedArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_created_artifact_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_created_artifact_request) =
     let input = Json_serializers.associate_created_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.AssociateCreatedArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_created_artifact_result_of_yojson
       ~error_deserializer
@@ -103,14 +103,14 @@ module AssociateDiscoveredResource = struct
 
   let request context (request : associate_discovered_resource_request) =
     let input = Json_serializers.associate_discovered_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.AssociateDiscoveredResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.AssociateDiscoveredResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_discovered_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_discovered_resource_request) =
     let input = Json_serializers.associate_discovered_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.AssociateDiscoveredResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_discovered_resource_result_of_yojson
       ~error_deserializer
@@ -155,14 +155,14 @@ module AssociateSourceResource = struct
 
   let request context (request : associate_source_resource_request) =
     let input = Json_serializers.associate_source_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.AssociateSourceResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.AssociateSourceResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_source_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_source_resource_request) =
     let input = Json_serializers.associate_source_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.AssociateSourceResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_source_resource_result_of_yojson
       ~error_deserializer
@@ -207,14 +207,14 @@ module CreateProgressUpdateStream = struct
 
   let request context (request : create_progress_update_stream_request) =
     let input = Json_serializers.create_progress_update_stream_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.CreateProgressUpdateStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.CreateProgressUpdateStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_progress_update_stream_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_progress_update_stream_request) =
     let input = Json_serializers.create_progress_update_stream_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.CreateProgressUpdateStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_progress_update_stream_result_of_yojson
       ~error_deserializer
@@ -263,14 +263,14 @@ module DeleteProgressUpdateStream = struct
 
   let request context (request : delete_progress_update_stream_request) =
     let input = Json_serializers.delete_progress_update_stream_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DeleteProgressUpdateStream"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DeleteProgressUpdateStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_progress_update_stream_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_progress_update_stream_request) =
     let input = Json_serializers.delete_progress_update_stream_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DeleteProgressUpdateStream" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_progress_update_stream_result_of_yojson
       ~error_deserializer
@@ -316,14 +316,14 @@ module DescribeApplicationState = struct
 
   let request context (request : describe_application_state_request) =
     let input = Json_serializers.describe_application_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DescribeApplicationState"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DescribeApplicationState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_application_state_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_application_state_request) =
     let input = Json_serializers.describe_application_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DescribeApplicationState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_application_state_result_of_yojson
       ~error_deserializer
@@ -366,14 +366,14 @@ module DescribeMigrationTask = struct
 
   let request context (request : describe_migration_task_request) =
     let input = Json_serializers.describe_migration_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DescribeMigrationTask" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DescribeMigrationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_migration_task_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_migration_task_request) =
     let input = Json_serializers.describe_migration_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DescribeMigrationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_migration_task_result_of_yojson
       ~error_deserializer
@@ -422,14 +422,14 @@ module DisassociateCreatedArtifact = struct
 
   let request context (request : disassociate_created_artifact_request) =
     let input = Json_serializers.disassociate_created_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DisassociateCreatedArtifact"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DisassociateCreatedArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_created_artifact_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_created_artifact_request) =
     let input = Json_serializers.disassociate_created_artifact_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DisassociateCreatedArtifact" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_created_artifact_result_of_yojson
       ~error_deserializer
@@ -478,14 +478,14 @@ module DisassociateDiscoveredResource = struct
 
   let request context (request : disassociate_discovered_resource_request) =
     let input = Json_serializers.disassociate_discovered_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DisassociateDiscoveredResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DisassociateDiscoveredResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_discovered_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_discovered_resource_request) =
     let input = Json_serializers.disassociate_discovered_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DisassociateDiscoveredResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_discovered_resource_result_of_yojson
       ~error_deserializer
@@ -530,14 +530,14 @@ module DisassociateSourceResource = struct
 
   let request context (request : disassociate_source_resource_request) =
     let input = Json_serializers.disassociate_source_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.DisassociateSourceResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.DisassociateSourceResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_source_resource_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_source_resource_request) =
     let input = Json_serializers.disassociate_source_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.DisassociateSourceResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.disassociate_source_resource_result_of_yojson
       ~error_deserializer
@@ -586,13 +586,14 @@ module ImportMigrationTask = struct
 
   let request context (request : import_migration_task_request) =
     let input = Json_serializers.import_migration_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ImportMigrationTask" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.import_migration_task_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ImportMigrationTask" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.import_migration_task_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_migration_task_request) =
     let input = Json_serializers.import_migration_task_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ImportMigrationTask" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_migration_task_result_of_yojson
       ~error_deserializer
@@ -631,14 +632,14 @@ module ListApplicationStates = struct
 
   let request context (request : list_application_states_request) =
     let input = Json_serializers.list_application_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListApplicationStates" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListApplicationStates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_application_states_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_application_states_request) =
     let input = Json_serializers.list_application_states_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListApplicationStates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_application_states_result_of_yojson
       ~error_deserializer
@@ -681,14 +682,14 @@ module ListCreatedArtifacts = struct
 
   let request context (request : list_created_artifacts_request) =
     let input = Json_serializers.list_created_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListCreatedArtifacts" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListCreatedArtifacts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_created_artifacts_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_created_artifacts_request) =
     let input = Json_serializers.list_created_artifacts_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListCreatedArtifacts" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_created_artifacts_result_of_yojson
       ~error_deserializer
@@ -731,14 +732,14 @@ module ListDiscoveredResources = struct
 
   let request context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListDiscoveredResources"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_discovered_resources_request) =
     let input = Json_serializers.list_discovered_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListDiscoveredResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_discovered_resources_result_of_yojson
       ~error_deserializer
@@ -777,14 +778,14 @@ module ListMigrationTaskUpdates = struct
 
   let request context (request : list_migration_task_updates_request) =
     let input = Json_serializers.list_migration_task_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListMigrationTaskUpdates"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListMigrationTaskUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_migration_task_updates_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_migration_task_updates_request) =
     let input = Json_serializers.list_migration_task_updates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListMigrationTaskUpdates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_migration_task_updates_result_of_yojson
       ~error_deserializer
@@ -830,13 +831,14 @@ module ListMigrationTasks = struct
 
   let request context (request : list_migration_tasks_request) =
     let input = Json_serializers.list_migration_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListMigrationTasks" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_migration_tasks_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListMigrationTasks" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_migration_tasks_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_migration_tasks_request) =
     let input = Json_serializers.list_migration_tasks_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListMigrationTasks" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_migration_tasks_result_of_yojson
       ~error_deserializer
@@ -875,14 +877,14 @@ module ListProgressUpdateStreams = struct
 
   let request context (request : list_progress_update_streams_request) =
     let input = Json_serializers.list_progress_update_streams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListProgressUpdateStreams"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListProgressUpdateStreams" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_progress_update_streams_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_progress_update_streams_request) =
     let input = Json_serializers.list_progress_update_streams_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListProgressUpdateStreams" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_progress_update_streams_result_of_yojson
       ~error_deserializer
@@ -921,13 +923,14 @@ module ListSourceResources = struct
 
   let request context (request : list_source_resources_request) =
     let input = Json_serializers.list_source_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.ListSourceResources" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.list_source_resources_result_of_yojson
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.ListSourceResources" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.list_source_resources_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_source_resources_request) =
     let input = Json_serializers.list_source_resources_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.ListSourceResources" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_source_resources_result_of_yojson
       ~error_deserializer
@@ -979,14 +982,14 @@ module NotifyApplicationState = struct
 
   let request context (request : notify_application_state_request) =
     let input = Json_serializers.notify_application_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.NotifyApplicationState"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.NotifyApplicationState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.notify_application_state_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : notify_application_state_request) =
     let input = Json_serializers.notify_application_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.NotifyApplicationState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.notify_application_state_result_of_yojson
       ~error_deserializer
@@ -1035,14 +1038,14 @@ module NotifyMigrationTaskState = struct
 
   let request context (request : notify_migration_task_state_request) =
     let input = Json_serializers.notify_migration_task_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.NotifyMigrationTaskState"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.NotifyMigrationTaskState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.notify_migration_task_state_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : notify_migration_task_state_request) =
     let input = Json_serializers.notify_migration_task_state_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.NotifyMigrationTaskState" ~service ~context ~input
       ~output_deserializer:Json_deserializers.notify_migration_task_state_result_of_yojson
       ~error_deserializer
@@ -1091,14 +1094,14 @@ module PutResourceAttributes = struct
 
   let request context (request : put_resource_attributes_request) =
     let input = Json_serializers.put_resource_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSMigrationHub.PutResourceAttributes" ~service
-      ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSMigrationHub.PutResourceAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_attributes_result_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_attributes_request) =
     let input = Json_serializers.put_resource_attributes_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSMigrationHub.PutResourceAttributes" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_attributes_result_of_yojson
       ~error_deserializer

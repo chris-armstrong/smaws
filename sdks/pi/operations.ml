@@ -24,7 +24,7 @@ module CreatePerformanceAnalysisReport = struct
 
   let request context (request : create_performance_analysis_report_request) =
     let input = Json_serializers.create_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.CreatePerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_performance_analysis_report_response_of_yojson
@@ -32,7 +32,7 @@ module CreatePerformanceAnalysisReport = struct
 
   let request_with_metadata context (request : create_performance_analysis_report_request) =
     let input = Json_serializers.create_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.CreatePerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.create_performance_analysis_report_response_of_yojson
@@ -62,7 +62,7 @@ module DeletePerformanceAnalysisReport = struct
 
   let request context (request : delete_performance_analysis_report_request) =
     let input = Json_serializers.delete_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.DeletePerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_performance_analysis_report_response_of_yojson
@@ -70,7 +70,7 @@ module DeletePerformanceAnalysisReport = struct
 
   let request_with_metadata context (request : delete_performance_analysis_report_request) =
     let input = Json_serializers.delete_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.DeletePerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.delete_performance_analysis_report_response_of_yojson
@@ -100,14 +100,14 @@ module DescribeDimensionKeys = struct
 
   let request context (request : describe_dimension_keys_request) =
     let input = Json_serializers.describe_dimension_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.DescribeDimensionKeys" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dimension_keys_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_dimension_keys_request) =
     let input = Json_serializers.describe_dimension_keys_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.DescribeDimensionKeys" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dimension_keys_response_of_yojson
       ~error_deserializer
@@ -136,14 +136,14 @@ module GetDimensionKeyDetails = struct
 
   let request context (request : get_dimension_key_details_request) =
     let input = Json_serializers.get_dimension_key_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetDimensionKeyDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_dimension_key_details_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_dimension_key_details_request) =
     let input = Json_serializers.get_dimension_key_details_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetDimensionKeyDetails" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_dimension_key_details_response_of_yojson
       ~error_deserializer
@@ -172,7 +172,7 @@ module GetPerformanceAnalysisReport = struct
 
   let request context (request : get_performance_analysis_report_request) =
     let input = Json_serializers.get_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetPerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_performance_analysis_report_response_of_yojson
@@ -180,7 +180,7 @@ module GetPerformanceAnalysisReport = struct
 
   let request_with_metadata context (request : get_performance_analysis_report_request) =
     let input = Json_serializers.get_performance_analysis_report_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetPerformanceAnalysisReport" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_performance_analysis_report_response_of_yojson
@@ -210,14 +210,14 @@ module GetResourceMetadata = struct
 
   let request context (request : get_resource_metadata_request) =
     let input = Json_serializers.get_resource_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetResourceMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_metadata_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_metadata_request) =
     let input = Json_serializers.get_resource_metadata_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetResourceMetadata" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_metadata_response_of_yojson
       ~error_deserializer
@@ -246,14 +246,14 @@ module GetResourceMetrics = struct
 
   let request context (request : get_resource_metrics_request) =
     let input = Json_serializers.get_resource_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetResourceMetrics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_metrics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_resource_metrics_request) =
     let input = Json_serializers.get_resource_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.GetResourceMetrics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_resource_metrics_response_of_yojson
       ~error_deserializer
@@ -282,7 +282,7 @@ module ListAvailableResourceDimensions = struct
 
   let request context (request : list_available_resource_dimensions_request) =
     let input = Json_serializers.list_available_resource_dimensions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListAvailableResourceDimensions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_available_resource_dimensions_response_of_yojson
@@ -290,7 +290,7 @@ module ListAvailableResourceDimensions = struct
 
   let request_with_metadata context (request : list_available_resource_dimensions_request) =
     let input = Json_serializers.list_available_resource_dimensions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListAvailableResourceDimensions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_available_resource_dimensions_response_of_yojson
@@ -320,7 +320,7 @@ module ListAvailableResourceMetrics = struct
 
   let request context (request : list_available_resource_metrics_request) =
     let input = Json_serializers.list_available_resource_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListAvailableResourceMetrics" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_available_resource_metrics_response_of_yojson
@@ -328,7 +328,7 @@ module ListAvailableResourceMetrics = struct
 
   let request_with_metadata context (request : list_available_resource_metrics_request) =
     let input = Json_serializers.list_available_resource_metrics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListAvailableResourceMetrics" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_available_resource_metrics_response_of_yojson
@@ -360,7 +360,7 @@ module ListPerformanceAnalysisReportRecommendations = struct
     let input =
       Json_serializers.list_performance_analysis_report_recommendations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListPerformanceAnalysisReportRecommendations"
       ~service ~context ~input
       ~output_deserializer:
@@ -372,7 +372,7 @@ module ListPerformanceAnalysisReportRecommendations = struct
     let input =
       Json_serializers.list_performance_analysis_report_recommendations_request_to_yojson request
     in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListPerformanceAnalysisReportRecommendations"
       ~service ~context ~input
       ~output_deserializer:
@@ -403,7 +403,7 @@ module ListPerformanceAnalysisReports = struct
 
   let request context (request : list_performance_analysis_reports_request) =
     let input = Json_serializers.list_performance_analysis_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListPerformanceAnalysisReports" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_performance_analysis_reports_response_of_yojson
@@ -411,7 +411,7 @@ module ListPerformanceAnalysisReports = struct
 
   let request_with_metadata context (request : list_performance_analysis_reports_request) =
     let input = Json_serializers.list_performance_analysis_reports_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListPerformanceAnalysisReports" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.list_performance_analysis_reports_response_of_yojson
@@ -441,14 +441,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -477,13 +477,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PerformanceInsightsv20180227.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PerformanceInsightsv20180227.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -511,13 +511,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"PerformanceInsightsv20180227.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"PerformanceInsightsv20180227.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"PerformanceInsightsv20180227.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end

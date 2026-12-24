@@ -35,13 +35,13 @@ module CreateDataset = struct
 
   let request context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_dataset_request) =
     let input = Json_serializers.create_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_dataset_response_of_yojson ~error_deserializer
 end
@@ -84,14 +84,14 @@ module CreateInferenceScheduler = struct
 
   let request context (request : create_inference_scheduler_request) =
     let input = Json_serializers.create_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_inference_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_inference_scheduler_request) =
     let input = Json_serializers.create_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_inference_scheduler_response_of_yojson
       ~error_deserializer
@@ -135,13 +135,13 @@ module CreateLabel = struct
 
   let request context (request : create_label_request) =
     let input = Json_serializers.create_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.CreateLabel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.CreateLabel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_label_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_label_request) =
     let input = Json_serializers.create_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateLabel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_label_response_of_yojson ~error_deserializer
 end
@@ -180,14 +180,14 @@ module CreateLabelGroup = struct
 
   let request context (request : create_label_group_request) =
     let input = Json_serializers.create_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateLabelGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_label_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_label_group_request) =
     let input = Json_serializers.create_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateLabelGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_label_group_response_of_yojson
       ~error_deserializer
@@ -231,13 +231,13 @@ module CreateModel = struct
 
   let request context (request : create_model_request) =
     let input = Json_serializers.create_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.CreateModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.CreateModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_model_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_model_request) =
     let input = Json_serializers.create_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_model_response_of_yojson ~error_deserializer
 end
@@ -275,14 +275,14 @@ module CreateRetrainingScheduler = struct
 
   let request context (request : create_retraining_scheduler_request) =
     let input = Json_serializers.create_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_retraining_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_retraining_scheduler_request) =
     let input = Json_serializers.create_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.CreateRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.create_retraining_scheduler_response_of_yojson
       ~error_deserializer
@@ -321,14 +321,14 @@ module DeleteDataset = struct
 
   let request context (request : delete_dataset_request) =
     let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteDataset" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_dataset_request) =
     let input = Json_serializers.delete_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteDataset" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -367,14 +367,14 @@ module DeleteInferenceScheduler = struct
 
   let request context (request : delete_inference_scheduler_request) =
     let input = Json_serializers.delete_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_inference_scheduler_request) =
     let input = Json_serializers.delete_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -413,14 +413,14 @@ module DeleteLabel = struct
 
   let request context (request : delete_label_request) =
     let input = Json_serializers.delete_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteLabel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteLabel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_label_request) =
     let input = Json_serializers.delete_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteLabel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -459,14 +459,14 @@ module DeleteLabelGroup = struct
 
   let request context (request : delete_label_group_request) =
     let input = Json_serializers.delete_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteLabelGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_label_group_request) =
     let input = Json_serializers.delete_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteLabelGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -505,14 +505,14 @@ module DeleteModel = struct
 
   let request context (request : delete_model_request) =
     let input = Json_serializers.delete_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteModel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_model_request) =
     let input = Json_serializers.delete_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteModel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -551,14 +551,14 @@ module DeleteResourcePolicy = struct
 
   let request context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_resource_policy_request) =
     let input = Json_serializers.delete_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteResourcePolicy" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -597,14 +597,14 @@ module DeleteRetrainingScheduler = struct
 
   let request context (request : delete_retraining_scheduler_request) =
     let input = Json_serializers.delete_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_retraining_scheduler_request) =
     let input = Json_serializers.delete_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DeleteRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -640,14 +640,14 @@ module DescribeDataIngestionJob = struct
 
   let request context (request : describe_data_ingestion_job_request) =
     let input = Json_serializers.describe_data_ingestion_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeDataIngestionJob" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_data_ingestion_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_data_ingestion_job_request) =
     let input = Json_serializers.describe_data_ingestion_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeDataIngestionJob" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_data_ingestion_job_response_of_yojson
       ~error_deserializer
@@ -683,14 +683,14 @@ module DescribeDataset = struct
 
   let request context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_dataset_request) =
     let input = Json_serializers.describe_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_dataset_response_of_yojson
       ~error_deserializer
@@ -726,14 +726,14 @@ module DescribeInferenceScheduler = struct
 
   let request context (request : describe_inference_scheduler_request) =
     let input = Json_serializers.describe_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_inference_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_inference_scheduler_request) =
     let input = Json_serializers.describe_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_inference_scheduler_response_of_yojson
       ~error_deserializer
@@ -769,13 +769,13 @@ module DescribeLabel = struct
 
   let request context (request : describe_label_request) =
     let input = Json_serializers.describe_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeLabel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_label_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_label_request) =
     let input = Json_serializers.describe_label_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeLabel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_label_response_of_yojson ~error_deserializer
 end
@@ -810,14 +810,14 @@ module DescribeLabelGroup = struct
 
   let request context (request : describe_label_group_request) =
     let input = Json_serializers.describe_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeLabelGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_label_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_label_group_request) =
     let input = Json_serializers.describe_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeLabelGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_label_group_response_of_yojson
       ~error_deserializer
@@ -853,13 +853,13 @@ module DescribeModel = struct
 
   let request context (request : describe_model_request) =
     let input = Json_serializers.describe_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_model_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : describe_model_request) =
     let input = Json_serializers.describe_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeModel" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_model_response_of_yojson ~error_deserializer
 end
@@ -894,14 +894,14 @@ module DescribeModelVersion = struct
 
   let request context (request : describe_model_version_request) =
     let input = Json_serializers.describe_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeModelVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_model_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_model_version_request) =
     let input = Json_serializers.describe_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeModelVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_model_version_response_of_yojson
       ~error_deserializer
@@ -937,14 +937,14 @@ module DescribeResourcePolicy = struct
 
   let request context (request : describe_resource_policy_request) =
     let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeResourcePolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_resource_policy_request) =
     let input = Json_serializers.describe_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeResourcePolicy" ~service ~context
       ~input ~output_deserializer:Json_deserializers.describe_resource_policy_response_of_yojson
       ~error_deserializer
@@ -980,7 +980,7 @@ module DescribeRetrainingScheduler = struct
 
   let request context (request : describe_retraining_scheduler_request) =
     let input = Json_serializers.describe_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeRetrainingScheduler" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_retraining_scheduler_response_of_yojson
@@ -988,7 +988,7 @@ module DescribeRetrainingScheduler = struct
 
   let request_with_metadata context (request : describe_retraining_scheduler_request) =
     let input = Json_serializers.describe_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.DescribeRetrainingScheduler" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.describe_retraining_scheduler_response_of_yojson
@@ -1033,13 +1033,13 @@ module ImportDataset = struct
 
   let request context (request : import_dataset_request) =
     let input = Json_serializers.import_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ImportDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_dataset_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : import_dataset_request) =
     let input = Json_serializers.import_dataset_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ImportDataset" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_dataset_response_of_yojson ~error_deserializer
 end
@@ -1082,14 +1082,14 @@ module ImportModelVersion = struct
 
   let request context (request : import_model_version_request) =
     let input = Json_serializers.import_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ImportModelVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_model_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : import_model_version_request) =
     let input = Json_serializers.import_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ImportModelVersion" ~service ~context ~input
       ~output_deserializer:Json_deserializers.import_model_version_response_of_yojson
       ~error_deserializer
@@ -1121,14 +1121,14 @@ module ListDataIngestionJobs = struct
 
   let request context (request : list_data_ingestion_jobs_request) =
     let input = Json_serializers.list_data_ingestion_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListDataIngestionJobs" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_data_ingestion_jobs_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_data_ingestion_jobs_request) =
     let input = Json_serializers.list_data_ingestion_jobs_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListDataIngestionJobs" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_data_ingestion_jobs_response_of_yojson
       ~error_deserializer
@@ -1160,13 +1160,13 @@ module ListDatasets = struct
 
   let request context (request : list_datasets_request) =
     let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListDatasets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_datasets_request) =
     let input = Json_serializers.list_datasets_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListDatasets" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_datasets_response_of_yojson ~error_deserializer
 end
@@ -1201,14 +1201,14 @@ module ListInferenceEvents = struct
 
   let request context (request : list_inference_events_request) =
     let input = Json_serializers.list_inference_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_inference_events_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_inference_events_request) =
     let input = Json_serializers.list_inference_events_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceEvents" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_inference_events_response_of_yojson
       ~error_deserializer
@@ -1244,14 +1244,14 @@ module ListInferenceExecutions = struct
 
   let request context (request : list_inference_executions_request) =
     let input = Json_serializers.list_inference_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceExecutions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_inference_executions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_inference_executions_request) =
     let input = Json_serializers.list_inference_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceExecutions" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_inference_executions_response_of_yojson
       ~error_deserializer
@@ -1283,14 +1283,14 @@ module ListInferenceSchedulers = struct
 
   let request context (request : list_inference_schedulers_request) =
     let input = Json_serializers.list_inference_schedulers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceSchedulers" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_inference_schedulers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_inference_schedulers_request) =
     let input = Json_serializers.list_inference_schedulers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListInferenceSchedulers" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_inference_schedulers_response_of_yojson
       ~error_deserializer
@@ -1322,14 +1322,14 @@ module ListLabelGroups = struct
 
   let request context (request : list_label_groups_request) =
     let input = Json_serializers.list_label_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListLabelGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_label_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_label_groups_request) =
     let input = Json_serializers.list_label_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListLabelGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_label_groups_response_of_yojson
       ~error_deserializer
@@ -1361,13 +1361,13 @@ module ListLabels = struct
 
   let request context (request : list_labels_request) =
     let input = Json_serializers.list_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.ListLabels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.ListLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_labels_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_labels_request) =
     let input = Json_serializers.list_labels_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListLabels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_labels_response_of_yojson ~error_deserializer
 end
@@ -1402,14 +1402,14 @@ module ListModelVersions = struct
 
   let request context (request : list_model_versions_request) =
     let input = Json_serializers.list_model_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListModelVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_versions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_model_versions_request) =
     let input = Json_serializers.list_model_versions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListModelVersions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_model_versions_response_of_yojson
       ~error_deserializer
@@ -1441,13 +1441,13 @@ module ListModels = struct
 
   let request context (request : list_models_request) =
     let input = Json_serializers.list_models_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.ListModels"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.ListModels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_models_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_models_request) =
     let input = Json_serializers.list_models_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListModels" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_models_response_of_yojson ~error_deserializer
 end
@@ -1478,14 +1478,14 @@ module ListRetrainingSchedulers = struct
 
   let request context (request : list_retraining_schedulers_request) =
     let input = Json_serializers.list_retraining_schedulers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListRetrainingSchedulers" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_retraining_schedulers_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_retraining_schedulers_request) =
     let input = Json_serializers.list_retraining_schedulers_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListRetrainingSchedulers" ~service ~context
       ~input ~output_deserializer:Json_deserializers.list_retraining_schedulers_response_of_yojson
       ~error_deserializer
@@ -1521,14 +1521,14 @@ module ListSensorStatistics = struct
 
   let request context (request : list_sensor_statistics_request) =
     let input = Json_serializers.list_sensor_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListSensorStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sensor_statistics_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_sensor_statistics_request) =
     let input = Json_serializers.list_sensor_statistics_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListSensorStatistics" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_sensor_statistics_response_of_yojson
       ~error_deserializer
@@ -1564,14 +1564,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -1615,14 +1615,14 @@ module PutResourcePolicy = struct
 
   let request context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : put_resource_policy_request) =
     let input = Json_serializers.put_resource_policy_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.PutResourcePolicy" ~service ~context ~input
       ~output_deserializer:Json_deserializers.put_resource_policy_response_of_yojson
       ~error_deserializer
@@ -1666,14 +1666,14 @@ module StartDataIngestionJob = struct
 
   let request context (request : start_data_ingestion_job_request) =
     let input = Json_serializers.start_data_ingestion_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartDataIngestionJob" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_data_ingestion_job_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_data_ingestion_job_request) =
     let input = Json_serializers.start_data_ingestion_job_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartDataIngestionJob" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_data_ingestion_job_response_of_yojson
       ~error_deserializer
@@ -1712,14 +1712,14 @@ module StartInferenceScheduler = struct
 
   let request context (request : start_inference_scheduler_request) =
     let input = Json_serializers.start_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_inference_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_inference_scheduler_request) =
     let input = Json_serializers.start_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_inference_scheduler_response_of_yojson
       ~error_deserializer
@@ -1758,14 +1758,14 @@ module StartRetrainingScheduler = struct
 
   let request context (request : start_retraining_scheduler_request) =
     let input = Json_serializers.start_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_retraining_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : start_retraining_scheduler_request) =
     let input = Json_serializers.start_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StartRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.start_retraining_scheduler_response_of_yojson
       ~error_deserializer
@@ -1804,14 +1804,14 @@ module StopInferenceScheduler = struct
 
   let request context (request : stop_inference_scheduler_request) =
     let input = Json_serializers.stop_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StopInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.stop_inference_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_inference_scheduler_request) =
     let input = Json_serializers.stop_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StopInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.stop_inference_scheduler_response_of_yojson
       ~error_deserializer
@@ -1850,14 +1850,14 @@ module StopRetrainingScheduler = struct
 
   let request context (request : stop_retraining_scheduler_request) =
     let input = Json_serializers.stop_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StopRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.stop_retraining_scheduler_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : stop_retraining_scheduler_request) =
     let input = Json_serializers.stop_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.StopRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Json_deserializers.stop_retraining_scheduler_response_of_yojson
       ~error_deserializer
@@ -1898,13 +1898,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1939,13 +1939,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1983,14 +1983,14 @@ module UpdateActiveModelVersion = struct
 
   let request context (request : update_active_model_version_request) =
     let input = Json_serializers.update_active_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateActiveModelVersion" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_active_model_version_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_active_model_version_request) =
     let input = Json_serializers.update_active_model_version_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateActiveModelVersion" ~service ~context
       ~input ~output_deserializer:Json_deserializers.update_active_model_version_response_of_yojson
       ~error_deserializer
@@ -2029,14 +2029,14 @@ module UpdateInferenceScheduler = struct
 
   let request context (request : update_inference_scheduler_request) =
     let input = Json_serializers.update_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_inference_scheduler_request) =
     let input = Json_serializers.update_inference_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateInferenceScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2075,14 +2075,14 @@ module UpdateLabelGroup = struct
 
   let request context (request : update_label_group_request) =
     let input = Json_serializers.update_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateLabelGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_label_group_request) =
     let input = Json_serializers.update_label_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateLabelGroup" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2121,14 +2121,14 @@ module UpdateModel = struct
 
   let request context (request : update_model_request) =
     let input = Json_serializers.update_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateModel"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateModel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_model_request) =
     let input = Json_serializers.update_model_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateModel" ~service ~context ~input
       ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
@@ -2167,14 +2167,14 @@ module UpdateRetrainingScheduler = struct
 
   let request context (request : update_retraining_scheduler_request) =
     let input = Json_serializers.update_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_retraining_scheduler_request) =
     let input = Json_serializers.update_retraining_scheduler_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSLookoutEquipmentFrontendService.UpdateRetrainingScheduler" ~service ~context
       ~input ~output_deserializer:Smaws_Lib.Smithy_api.Json_deserializers.unit__of_yojson
       ~error_deserializer

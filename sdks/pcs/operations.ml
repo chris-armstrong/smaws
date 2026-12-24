@@ -34,13 +34,13 @@ module CreateCluster = struct
 
   let request context (request : create_cluster_request) =
     let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.CreateCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.CreateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_cluster_request) =
     let input = Json_serializers.create_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.CreateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_cluster_response_of_yojson ~error_deserializer
 end
@@ -82,14 +82,14 @@ module CreateComputeNodeGroup = struct
 
   let request context (request : create_compute_node_group_request) =
     let input = Json_serializers.create_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.CreateComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_compute_node_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_compute_node_group_request) =
     let input = Json_serializers.create_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.CreateComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_compute_node_group_response_of_yojson
       ~error_deserializer
@@ -132,13 +132,13 @@ module CreateQueue = struct
 
   let request context (request : create_queue_request) =
     let input = Json_serializers.create_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.CreateQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.CreateQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_queue_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : create_queue_request) =
     let input = Json_serializers.create_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.CreateQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_queue_response_of_yojson ~error_deserializer
 end
@@ -176,13 +176,13 @@ module DeleteCluster = struct
 
   let request context (request : delete_cluster_request) =
     let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.DeleteCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.DeleteCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_cluster_request) =
     let input = Json_serializers.delete_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.DeleteCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_cluster_response_of_yojson ~error_deserializer
 end
@@ -220,14 +220,14 @@ module DeleteComputeNodeGroup = struct
 
   let request context (request : delete_compute_node_group_request) =
     let input = Json_serializers.delete_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.DeleteComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_compute_node_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_compute_node_group_request) =
     let input = Json_serializers.delete_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.DeleteComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_compute_node_group_response_of_yojson
       ~error_deserializer
@@ -266,13 +266,13 @@ module DeleteQueue = struct
 
   let request context (request : delete_queue_request) =
     let input = Json_serializers.delete_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.DeleteQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.DeleteQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_queue_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : delete_queue_request) =
     let input = Json_serializers.delete_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.DeleteQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_queue_response_of_yojson ~error_deserializer
 end
@@ -310,13 +310,13 @@ module GetCluster = struct
 
   let request context (request : get_cluster_request) =
     let input = Json_serializers.get_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.GetCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.GetCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_cluster_request) =
     let input = Json_serializers.get_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.GetCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_cluster_response_of_yojson ~error_deserializer
 end
@@ -354,14 +354,14 @@ module GetComputeNodeGroup = struct
 
   let request context (request : get_compute_node_group_request) =
     let input = Json_serializers.get_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.GetComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compute_node_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_compute_node_group_request) =
     let input = Json_serializers.get_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.GetComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_compute_node_group_response_of_yojson
       ~error_deserializer
@@ -400,13 +400,13 @@ module GetQueue = struct
 
   let request context (request : get_queue_request) =
     let input = Json_serializers.get_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.GetQueue" ~service
-      ~context ~input ~output_deserializer:Json_deserializers.get_queue_response_of_yojson
-      ~error_deserializer
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.GetQueue" ~service ~context ~input
+      ~output_deserializer:Json_deserializers.get_queue_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_queue_request) =
     let input = Json_serializers.get_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.GetQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_queue_response_of_yojson ~error_deserializer
 end
@@ -444,13 +444,13 @@ module ListClusters = struct
 
   let request context (request : list_clusters_request) =
     let input = Json_serializers.list_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.ListClusters"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.ListClusters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_clusters_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_clusters_request) =
     let input = Json_serializers.list_clusters_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListClusters" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_clusters_response_of_yojson ~error_deserializer
 end
@@ -488,14 +488,14 @@ module ListComputeNodeGroups = struct
 
   let request context (request : list_compute_node_groups_request) =
     let input = Json_serializers.list_compute_node_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListComputeNodeGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_compute_node_groups_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_compute_node_groups_request) =
     let input = Json_serializers.list_compute_node_groups_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListComputeNodeGroups" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_compute_node_groups_response_of_yojson
       ~error_deserializer
@@ -534,13 +534,13 @@ module ListQueues = struct
 
   let request context (request : list_queues_request) =
     let input = Json_serializers.list_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.ListQueues"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.ListQueues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_queues_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : list_queues_request) =
     let input = Json_serializers.list_queues_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListQueues" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_queues_response_of_yojson ~error_deserializer
 end
@@ -562,14 +562,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -595,7 +595,7 @@ module RegisterComputeNodeGroupInstance = struct
 
   let request context (request : register_compute_node_group_instance_request) =
     let input = Json_serializers.register_compute_node_group_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.RegisterComputeNodeGroupInstance" ~service ~context
       ~input
       ~output_deserializer:
@@ -604,7 +604,7 @@ module RegisterComputeNodeGroupInstance = struct
 
   let request_with_metadata context (request : register_compute_node_group_instance_request) =
     let input = Json_serializers.register_compute_node_group_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.RegisterComputeNodeGroupInstance" ~service ~context
       ~input
       ~output_deserializer:
@@ -633,13 +633,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -661,13 +661,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -705,13 +705,13 @@ module UpdateCluster = struct
 
   let request context (request : update_cluster_request) =
     let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.UpdateCluster"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.UpdateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_cluster_request) =
     let input = Json_serializers.update_cluster_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.UpdateCluster" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_cluster_response_of_yojson ~error_deserializer
 end
@@ -753,14 +753,14 @@ module UpdateComputeNodeGroup = struct
 
   let request context (request : update_compute_node_group_request) =
     let input = Json_serializers.update_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.UpdateComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_compute_node_group_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_compute_node_group_request) =
     let input = Json_serializers.update_compute_node_group_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.UpdateComputeNodeGroup" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_compute_node_group_response_of_yojson
       ~error_deserializer
@@ -803,13 +803,13 @@ module UpdateQueue = struct
 
   let request context (request : update_queue_request) =
     let input = Json_serializers.update_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"AWSParallelComputingService.UpdateQueue"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"AWSParallelComputingService.UpdateQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_queue_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : update_queue_request) =
     let input = Json_serializers.update_queue_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AWSParallelComputingService.UpdateQueue" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_queue_response_of_yojson ~error_deserializer
 end

@@ -1703,7 +1703,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Removes specified tags from an AWS Partner Central Account resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateConnectionPreferences : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1742,6 +1742,10 @@ end
 [@@ocaml.doc
   "Updates the connection preferences for a partner account, modifying access settings and \
    exclusions.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

@@ -1580,7 +1580,7 @@ module UpdateProblem : sig
 end
 [@@ocaml.doc "Updates the visibility of the problem or specifies the problem as [RESOLVED].\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateWorkload : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1611,6 +1611,10 @@ module UpdateWorkload : sig
     result
 end
 [@@ocaml.doc "Adds a workload to a component. Each component can have at most five workloads.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

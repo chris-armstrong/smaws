@@ -11,13 +11,13 @@ module DatetimeOffsets = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DatetimeOffsets"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DatetimeOffsets"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:datetime_offsets_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DatetimeOffsets"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DatetimeOffsets"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:datetime_offsets_output_of_xml ~error_deserializer
 end
@@ -30,15 +30,15 @@ module EmptyInputAndEmptyOutput = struct
 
   let request context (request : empty_input_and_empty_output_input) =
     let fields = empty_input_and_empty_output_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EmptyInputAndEmptyOutput"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"EmptyInputAndEmptyOutput"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : empty_input_and_empty_output_input) =
     let fields = empty_input_and_empty_output_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EmptyInputAndEmptyOutput"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EmptyInputAndEmptyOutput" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:empty_input_and_empty_output_output_of_xml ~error_deserializer
 end
 
 module EndpointOperation = struct
@@ -49,14 +49,14 @@ module EndpointOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EndpointOperation"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"EndpointOperation"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EndpointOperation"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EndpointOperation" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -68,15 +68,17 @@ module EndpointWithHostLabelOperation = struct
 
   let request context (request : host_label_input) =
     let fields = host_label_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"EndpointWithHostLabelOperation"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"EndpointWithHostLabelOperation" ~xmlNamespace:"https://example.com/" ~service
+      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
 
   let request_with_metadata context (request : host_label_input) =
     let fields = host_label_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"EndpointWithHostLabelOperation"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"EndpointWithHostLabelOperation" ~xmlNamespace:"https://example.com/" ~service
+      ~context ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
 end
 
 module FlattenedXmlMap = struct
@@ -87,13 +89,13 @@ module FlattenedXmlMap = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"FlattenedXmlMap"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"FlattenedXmlMap"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:flattened_xml_map_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"FlattenedXmlMap"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"FlattenedXmlMap"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:flattened_xml_map_output_of_xml ~error_deserializer
 end
@@ -106,15 +108,15 @@ module FlattenedXmlMapWithXmlName = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"FlattenedXmlMapWithXmlName"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"FlattenedXmlMapWithXmlName"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:flattened_xml_map_with_xml_name_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"FlattenedXmlMapWithXmlName"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:flattened_xml_map_with_xml_name_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"FlattenedXmlMapWithXmlName" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:flattened_xml_map_with_xml_name_output_of_xml ~error_deserializer
 end
 
 module FlattenedXmlMapWithXmlNamespace = struct
@@ -125,15 +127,17 @@ module FlattenedXmlMapWithXmlNamespace = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"FlattenedXmlMapWithXmlNamespace"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"FlattenedXmlMapWithXmlNamespace" ~xmlNamespace:"https://example.com/" ~service
+      ~context ~fields ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml
+      ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"FlattenedXmlMapWithXmlNamespace"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"FlattenedXmlMapWithXmlNamespace" ~xmlNamespace:"https://example.com/" ~service
+      ~context ~fields ~output_deserializer:flattened_xml_map_with_xml_namespace_output_of_xml
+      ~error_deserializer
 end
 
 module FractionalSeconds = struct
@@ -144,14 +148,14 @@ module FractionalSeconds = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"FractionalSeconds"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"FractionalSeconds"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:fractional_seconds_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"FractionalSeconds"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"FractionalSeconds" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:fractional_seconds_output_of_xml ~error_deserializer
 end
 
@@ -189,14 +193,14 @@ module GreetingWithErrors = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"GreetingWithErrors"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"GreetingWithErrors"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:greeting_with_errors_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"GreetingWithErrors"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"GreetingWithErrors" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:greeting_with_errors_output_of_xml ~error_deserializer
 end
 
@@ -208,14 +212,14 @@ module HostWithPathOperation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"HostWithPathOperation"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"HostWithPathOperation"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"HostWithPathOperation"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"HostWithPathOperation" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -227,15 +231,15 @@ module IgnoresWrappingXmlName = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"IgnoresWrappingXmlName"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"IgnoresWrappingXmlName"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:ignores_wrapping_xml_name_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"IgnoresWrappingXmlName"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:ignores_wrapping_xml_name_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"IgnoresWrappingXmlName" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:ignores_wrapping_xml_name_output_of_xml ~error_deserializer
 end
 
 module NestedStructures = struct
@@ -246,14 +250,14 @@ module NestedStructures = struct
 
   let request context (request : nested_structures_input) =
     let fields = nested_structures_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"NestedStructures"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"NestedStructures"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : nested_structures_input) =
     let fields = nested_structures_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"NestedStructures"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"NestedStructures" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -265,14 +269,14 @@ module NoInputAndNoOutput = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"NoInputAndNoOutput"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"NoInputAndNoOutput"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"NoInputAndNoOutput"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"NoInputAndNoOutput" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -284,14 +288,14 @@ module NoInputAndOutput = struct
 
   let request context (request : no_input_and_output_input) =
     let fields = no_input_and_output_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"NoInputAndOutput"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"NoInputAndOutput"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:no_input_and_output_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : no_input_and_output_input) =
     let fields = no_input_and_output_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"NoInputAndOutput"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"NoInputAndOutput" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:no_input_and_output_output_of_xml ~error_deserializer
 end
 
@@ -303,15 +307,16 @@ module PutWithContentEncoding = struct
 
   let request context (request : put_with_content_encoding_input) =
     let fields = put_with_content_encoding_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"PutWithContentEncoding"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"PutWithContentEncoding"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : put_with_content_encoding_input) =
     let fields = put_with_content_encoding_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"PutWithContentEncoding"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"PutWithContentEncoding" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
 end
 
 module QueryIdempotencyTokenAutoFill = struct
@@ -322,15 +327,16 @@ module QueryIdempotencyTokenAutoFill = struct
 
   let request context (request : query_idempotency_token_auto_fill_input) =
     let fields = query_idempotency_token_auto_fill_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"QueryIdempotencyTokenAutoFill"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"QueryIdempotencyTokenAutoFill"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : query_idempotency_token_auto_fill_input) =
     let fields = query_idempotency_token_auto_fill_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"QueryIdempotencyTokenAutoFill"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"QueryIdempotencyTokenAutoFill" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
+      ~error_deserializer
 end
 
 module QueryLists = struct
@@ -341,13 +347,13 @@ module QueryLists = struct
 
   let request context (request : query_lists_input) =
     let fields = query_lists_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"QueryLists" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"QueryLists"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : query_lists_input) =
     let fields = query_lists_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"QueryLists"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"QueryLists"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -360,13 +366,13 @@ module QueryMaps = struct
 
   let request context (request : query_maps_input) =
     let fields = query_maps_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"QueryMaps" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"QueryMaps"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : query_maps_input) =
     let fields = query_maps_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"QueryMaps"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"QueryMaps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -379,13 +385,13 @@ module QueryTimestamps = struct
 
   let request context (request : query_timestamps_input) =
     let fields = query_timestamps_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"QueryTimestamps"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"QueryTimestamps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : query_timestamps_input) =
     let fields = query_timestamps_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"QueryTimestamps"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"QueryTimestamps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
@@ -398,14 +404,14 @@ module RecursiveXmlShapes = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RecursiveXmlShapes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RecursiveXmlShapes"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:recursive_xml_shapes_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RecursiveXmlShapes"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RecursiveXmlShapes" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:recursive_xml_shapes_output_of_xml ~error_deserializer
 end
 
@@ -417,14 +423,14 @@ module SimpleInputParams = struct
 
   let request context (request : simple_input_params_input) =
     let fields = simple_input_params_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SimpleInputParams"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SimpleInputParams"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 
   let request_with_metadata context (request : simple_input_params_input) =
     let fields = simple_input_params_input_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SimpleInputParams"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SimpleInputParams" ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml ~error_deserializer
 end
 
@@ -436,15 +442,15 @@ module SimpleScalarXmlProperties = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SimpleScalarXmlProperties"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SimpleScalarXmlProperties"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:simple_scalar_xml_properties_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SimpleScalarXmlProperties"
-      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
-      ~output_deserializer:simple_scalar_xml_properties_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SimpleScalarXmlProperties" ~xmlNamespace:"https://example.com/" ~service ~context
+      ~fields ~output_deserializer:simple_scalar_xml_properties_output_of_xml ~error_deserializer
 end
 
 module XmlBlobs = struct
@@ -455,12 +461,13 @@ module XmlBlobs = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlBlobs" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_blobs_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlBlobs"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_blobs_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlBlobs"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlBlobs"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_blobs_output_of_xml ~error_deserializer
 end
@@ -473,13 +480,13 @@ module XmlEmptyBlobs = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlEmptyBlobs"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlEmptyBlobs"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_blobs_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlEmptyBlobs"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlEmptyBlobs"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_blobs_output_of_xml ~error_deserializer
 end
@@ -492,13 +499,13 @@ module XmlEmptyLists = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlEmptyLists"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlEmptyLists"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_lists_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlEmptyLists"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlEmptyLists"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_lists_output_of_xml ~error_deserializer
 end
@@ -511,12 +518,13 @@ module XmlEmptyMaps = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlEmptyMaps" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlEmptyMaps"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlEmptyMaps"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlEmptyMaps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
 end
@@ -529,12 +537,13 @@ module XmlEnums = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlEnums" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_enums_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlEnums"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_enums_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlEnums"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlEnums"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_enums_output_of_xml ~error_deserializer
 end
@@ -547,12 +556,13 @@ module XmlIntEnums = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlIntEnums" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_int_enums_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlIntEnums"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_int_enums_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlIntEnums"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlIntEnums"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_int_enums_output_of_xml ~error_deserializer
 end
@@ -565,12 +575,13 @@ module XmlLists = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlLists" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_lists_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlLists"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_lists_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlLists"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlLists"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_lists_output_of_xml ~error_deserializer
 end
@@ -583,12 +594,13 @@ module XmlMaps = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlMaps" ~xmlNamespace:"https://example.com/"
-      ~service ~context ~fields ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlMaps"
+      ~xmlNamespace:"https://example.com/" ~service ~context ~fields
+      ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlMaps"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlMaps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_maps_output_of_xml ~error_deserializer
 end
@@ -601,13 +613,13 @@ module XmlMapsXmlName = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlMapsXmlName"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlMapsXmlName"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_maps_xml_name_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlMapsXmlName"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlMapsXmlName"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_maps_xml_name_output_of_xml ~error_deserializer
 end
@@ -620,13 +632,13 @@ module XmlNamespaces = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlNamespaces"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlNamespaces"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_namespaces_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlNamespaces"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlNamespaces"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_namespaces_output_of_xml ~error_deserializer
 end
@@ -639,13 +651,13 @@ module XmlTimestamps = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"XmlTimestamps"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"XmlTimestamps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_timestamps_output_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"XmlTimestamps"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"XmlTimestamps"
       ~xmlNamespace:"https://example.com/" ~service ~context ~fields
       ~output_deserializer:xml_timestamps_output_of_xml ~error_deserializer
 end

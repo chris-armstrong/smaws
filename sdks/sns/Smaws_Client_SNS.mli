@@ -2243,7 +2243,7 @@ end
    {{:https://docs.aws.amazon.com/sns/latest/dg/sns-tags.html}Amazon SNS Tags} in the {i Amazon \
    SNS Developer Guide}.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module VerifySMSSandboxPhoneNumber : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsQuery.error
@@ -2294,6 +2294,10 @@ end
    {{:https://docs.aws.amazon.com/sns/latest/dg/sns-sms-sandbox.html}SMS sandbox} in the {i Amazon \
    SNS Developer Guide}.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Query_serializers = Query_serializers
 module Query_deserializers = Query_deserializers

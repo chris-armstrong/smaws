@@ -907,7 +907,7 @@ end
    role in your account to access its data.\n\
   \  "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdatePreferences : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -944,6 +944,10 @@ end
   "Updates a set of preferences for an account in order to add account-specific preferences into \
    the service. These preferences impact how the savings associated with recommendations are \
    presented.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

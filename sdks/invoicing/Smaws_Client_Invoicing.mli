@@ -1127,7 +1127,7 @@ end
   "You can update the invoice unit configuration at any time, and Amazon Web Services will use the \
    latest configuration at the end of the month.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateProcurementPortalPreferenceStatus : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1176,6 +1176,10 @@ end
   \ Updates the status of a procurement portal preference, including the activation state of \
    e-invoice delivery and purchase order retrieval features.\n\
   \ "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

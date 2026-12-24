@@ -33,14 +33,14 @@ module GetDataAutomationStatus = struct
 
   let request context (request : get_data_automation_status_request) =
     let input = Json_serializers.get_data_automation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.GetDataAutomationStatus" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_data_automation_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_data_automation_status_request) =
     let input = Json_serializers.get_data_automation_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.GetDataAutomationStatus" ~service ~context
       ~input ~output_deserializer:Json_deserializers.get_data_automation_status_response_of_yojson
       ~error_deserializer
@@ -78,14 +78,14 @@ module InvokeDataAutomation = struct
 
   let request context (request : invoke_data_automation_request) =
     let input = Json_serializers.invoke_data_automation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.InvokeDataAutomation" ~service ~context
       ~input ~output_deserializer:Json_deserializers.invoke_data_automation_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : invoke_data_automation_request) =
     let input = Json_serializers.invoke_data_automation_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.InvokeDataAutomation" ~service ~context
       ~input ~output_deserializer:Json_deserializers.invoke_data_automation_response_of_yojson
       ~error_deserializer
@@ -123,14 +123,14 @@ module InvokeDataAutomationAsync = struct
 
   let request context (request : invoke_data_automation_async_request) =
     let input = Json_serializers.invoke_data_automation_async_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.InvokeDataAutomationAsync" ~service ~context
       ~input ~output_deserializer:Json_deserializers.invoke_data_automation_async_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : invoke_data_automation_async_request) =
     let input = Json_serializers.invoke_data_automation_async_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.InvokeDataAutomationAsync" ~service ~context
       ~input ~output_deserializer:Json_deserializers.invoke_data_automation_async_response_of_yojson
       ~error_deserializer
@@ -168,14 +168,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -218,13 +218,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -261,13 +261,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"AmazonBedrockKeystoneRuntimeService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end

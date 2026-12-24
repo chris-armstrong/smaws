@@ -156,7 +156,7 @@ module DescribeHomeRegionControls : sig
 end
 [@@ocaml.doc "This API permits filtering on the [ControlId] and [HomeRegion] fields.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module GetHomeRegion : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -198,6 +198,10 @@ end
    and Migration Hub. You must call [GetHomeRegion] at least once before you call any other AWS \
    Application Discovery Service and AWS Migration Hub APIs, to obtain the account's Migration Hub \
    home region.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

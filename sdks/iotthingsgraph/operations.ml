@@ -29,14 +29,14 @@ module AssociateEntityToThing = struct
 
   let request context (request : associate_entity_to_thing_request) =
     let input = Json_serializers.associate_entity_to_thing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.AssociateEntityToThing" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_entity_to_thing_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : associate_entity_to_thing_request) =
     let input = Json_serializers.associate_entity_to_thing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.AssociateEntityToThing" ~service ~context ~input
       ~output_deserializer:Json_deserializers.associate_entity_to_thing_response_of_yojson
       ~error_deserializer
@@ -74,14 +74,14 @@ module CreateFlowTemplate = struct
 
   let request context (request : create_flow_template_request) =
     let input = Json_serializers.create_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_flow_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_flow_template_request) =
     let input = Json_serializers.create_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_flow_template_response_of_yojson
       ~error_deserializer
@@ -119,14 +119,14 @@ module CreateSystemInstance = struct
 
   let request context (request : create_system_instance_request) =
     let input = Json_serializers.create_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_system_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_system_instance_request) =
     let input = Json_serializers.create_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_system_instance_response_of_yojson
       ~error_deserializer
@@ -161,14 +161,14 @@ module CreateSystemTemplate = struct
 
   let request context (request : create_system_template_request) =
     let input = Json_serializers.create_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_system_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : create_system_template_request) =
     let input = Json_serializers.create_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.CreateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.create_system_template_response_of_yojson
       ~error_deserializer
@@ -201,14 +201,14 @@ module DeleteFlowTemplate = struct
 
   let request context (request : delete_flow_template_request) =
     let input = Json_serializers.delete_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_flow_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_flow_template_request) =
     let input = Json_serializers.delete_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_flow_template_response_of_yojson
       ~error_deserializer
@@ -234,14 +234,14 @@ module DeleteNamespace = struct
 
   let request context (request : delete_namespace_request) =
     let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.DeleteNamespace"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.DeleteNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_namespace_request) =
     let input = Json_serializers.delete_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_namespace_response_of_yojson
       ~error_deserializer
@@ -274,14 +274,14 @@ module DeleteSystemInstance = struct
 
   let request context (request : delete_system_instance_request) =
     let input = Json_serializers.delete_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_system_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_system_instance_request) =
     let input = Json_serializers.delete_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_system_instance_response_of_yojson
       ~error_deserializer
@@ -314,14 +314,14 @@ module DeleteSystemTemplate = struct
 
   let request context (request : delete_system_template_request) =
     let input = Json_serializers.delete_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_system_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : delete_system_template_request) =
     let input = Json_serializers.delete_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeleteSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.delete_system_template_response_of_yojson
       ~error_deserializer
@@ -358,14 +358,14 @@ module DeploySystemInstance = struct
 
   let request context (request : deploy_system_instance_request) =
     let input = Json_serializers.deploy_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeploySystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deploy_system_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deploy_system_instance_request) =
     let input = Json_serializers.deploy_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeploySystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deploy_system_instance_response_of_yojson
       ~error_deserializer
@@ -399,14 +399,14 @@ module DeprecateFlowTemplate = struct
 
   let request context (request : deprecate_flow_template_request) =
     let input = Json_serializers.deprecate_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeprecateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deprecate_flow_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deprecate_flow_template_request) =
     let input = Json_serializers.deprecate_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeprecateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deprecate_flow_template_response_of_yojson
       ~error_deserializer
@@ -440,14 +440,14 @@ module DeprecateSystemTemplate = struct
 
   let request context (request : deprecate_system_template_request) =
     let input = Json_serializers.deprecate_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeprecateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deprecate_system_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : deprecate_system_template_request) =
     let input = Json_serializers.deprecate_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DeprecateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.deprecate_system_template_response_of_yojson
       ~error_deserializer
@@ -481,14 +481,14 @@ module DescribeNamespace = struct
 
   let request context (request : describe_namespace_request) =
     let input = Json_serializers.describe_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DescribeNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_namespace_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : describe_namespace_request) =
     let input = Json_serializers.describe_namespace_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DescribeNamespace" ~service ~context ~input
       ~output_deserializer:Json_deserializers.describe_namespace_response_of_yojson
       ~error_deserializer
@@ -522,14 +522,14 @@ module DissociateEntityFromThing = struct
 
   let request context (request : dissociate_entity_from_thing_request) =
     let input = Json_serializers.dissociate_entity_from_thing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DissociateEntityFromThing" ~service ~context ~input
       ~output_deserializer:Json_deserializers.dissociate_entity_from_thing_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : dissociate_entity_from_thing_request) =
     let input = Json_serializers.dissociate_entity_from_thing_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.DissociateEntityFromThing" ~service ~context ~input
       ~output_deserializer:Json_deserializers.dissociate_entity_from_thing_response_of_yojson
       ~error_deserializer
@@ -563,13 +563,13 @@ module GetEntities = struct
 
   let request context (request : get_entities_request) =
     let input = Json_serializers.get_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.GetEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.GetEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_entities_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : get_entities_request) =
     let input = Json_serializers.get_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_entities_response_of_yojson ~error_deserializer
 end
@@ -602,14 +602,14 @@ module GetFlowTemplate = struct
 
   let request context (request : get_flow_template_request) =
     let input = Json_serializers.get_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.GetFlowTemplate"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.GetFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_flow_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_flow_template_request) =
     let input = Json_serializers.get_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_flow_template_response_of_yojson
       ~error_deserializer
@@ -643,14 +643,14 @@ module GetFlowTemplateRevisions = struct
 
   let request context (request : get_flow_template_revisions_request) =
     let input = Json_serializers.get_flow_template_revisions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetFlowTemplateRevisions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_flow_template_revisions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_flow_template_revisions_request) =
     let input = Json_serializers.get_flow_template_revisions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetFlowTemplateRevisions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_flow_template_revisions_response_of_yojson
       ~error_deserializer
@@ -680,7 +680,7 @@ module GetNamespaceDeletionStatus = struct
 
   let request context (request : get_namespace_deletion_status_request) =
     let input = Json_serializers.get_namespace_deletion_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetNamespaceDeletionStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_namespace_deletion_status_response_of_yojson
@@ -688,7 +688,7 @@ module GetNamespaceDeletionStatus = struct
 
   let request_with_metadata context (request : get_namespace_deletion_status_request) =
     let input = Json_serializers.get_namespace_deletion_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetNamespaceDeletionStatus" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_namespace_deletion_status_response_of_yojson
@@ -723,14 +723,14 @@ module GetSystemInstance = struct
 
   let request context (request : get_system_instance_request) =
     let input = Json_serializers.get_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_system_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_system_instance_request) =
     let input = Json_serializers.get_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_system_instance_response_of_yojson
       ~error_deserializer
@@ -764,14 +764,14 @@ module GetSystemTemplate = struct
 
   let request context (request : get_system_template_request) =
     let input = Json_serializers.get_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_system_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_system_template_request) =
     let input = Json_serializers.get_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_system_template_response_of_yojson
       ~error_deserializer
@@ -805,7 +805,7 @@ module GetSystemTemplateRevisions = struct
 
   let request context (request : get_system_template_revisions_request) =
     let input = Json_serializers.get_system_template_revisions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemTemplateRevisions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_system_template_revisions_response_of_yojson
@@ -813,7 +813,7 @@ module GetSystemTemplateRevisions = struct
 
   let request_with_metadata context (request : get_system_template_revisions_request) =
     let input = Json_serializers.get_system_template_revisions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetSystemTemplateRevisions" ~service ~context
       ~input
       ~output_deserializer:Json_deserializers.get_system_template_revisions_response_of_yojson
@@ -848,14 +848,14 @@ module GetUploadStatus = struct
 
   let request context (request : get_upload_status_request) =
     let input = Json_serializers.get_upload_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.GetUploadStatus"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.GetUploadStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_upload_status_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : get_upload_status_request) =
     let input = Json_serializers.get_upload_status_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.GetUploadStatus" ~service ~context ~input
       ~output_deserializer:Json_deserializers.get_upload_status_response_of_yojson
       ~error_deserializer
@@ -889,14 +889,14 @@ module ListFlowExecutionMessages = struct
 
   let request context (request : list_flow_execution_messages_request) =
     let input = Json_serializers.list_flow_execution_messages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.ListFlowExecutionMessages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_flow_execution_messages_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_flow_execution_messages_request) =
     let input = Json_serializers.list_flow_execution_messages_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.ListFlowExecutionMessages" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_flow_execution_messages_response_of_yojson
       ~error_deserializer
@@ -931,14 +931,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_request) =
     let input = Json_serializers.list_tags_for_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.ListTagsForResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.list_tags_for_resource_response_of_yojson
       ~error_deserializer
@@ -968,13 +968,13 @@ module SearchEntities = struct
 
   let request context (request : search_entities_request) =
     let input = Json_serializers.search_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.SearchEntities"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.SearchEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_entities_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_entities_request) =
     let input = Json_serializers.search_entities_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchEntities" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_entities_response_of_yojson ~error_deserializer
 end
@@ -1007,14 +1007,14 @@ module SearchFlowExecutions = struct
 
   let request context (request : search_flow_executions_request) =
     let input = Json_serializers.search_flow_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchFlowExecutions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_flow_executions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_flow_executions_request) =
     let input = Json_serializers.search_flow_executions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchFlowExecutions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_flow_executions_response_of_yojson
       ~error_deserializer
@@ -1044,14 +1044,14 @@ module SearchFlowTemplates = struct
 
   let request context (request : search_flow_templates_request) =
     let input = Json_serializers.search_flow_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchFlowTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_flow_templates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_flow_templates_request) =
     let input = Json_serializers.search_flow_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchFlowTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_flow_templates_response_of_yojson
       ~error_deserializer
@@ -1081,14 +1081,14 @@ module SearchSystemInstances = struct
 
   let request context (request : search_system_instances_request) =
     let input = Json_serializers.search_system_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchSystemInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_system_instances_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_system_instances_request) =
     let input = Json_serializers.search_system_instances_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchSystemInstances" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_system_instances_response_of_yojson
       ~error_deserializer
@@ -1118,14 +1118,14 @@ module SearchSystemTemplates = struct
 
   let request context (request : search_system_templates_request) =
     let input = Json_serializers.search_system_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchSystemTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_system_templates_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : search_system_templates_request) =
     let input = Json_serializers.search_system_templates_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchSystemTemplates" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_system_templates_response_of_yojson
       ~error_deserializer
@@ -1159,13 +1159,13 @@ module SearchThings = struct
 
   let request context (request : search_things_request) =
     let input = Json_serializers.search_things_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.SearchThings"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.SearchThings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_things_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : search_things_request) =
     let input = Json_serializers.search_things_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.SearchThings" ~service ~context ~input
       ~output_deserializer:Json_deserializers.search_things_response_of_yojson ~error_deserializer
 end
@@ -1199,13 +1199,13 @@ module TagResource = struct
 
   let request context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.TagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : tag_resource_request) =
     let input = Json_serializers.tag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.TagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.tag_resource_response_of_yojson ~error_deserializer
 end
@@ -1241,14 +1241,14 @@ module UndeploySystemInstance = struct
 
   let request context (request : undeploy_system_instance_request) =
     let input = Json_serializers.undeploy_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UndeploySystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.undeploy_system_instance_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : undeploy_system_instance_request) =
     let input = Json_serializers.undeploy_system_instance_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UndeploySystemInstance" ~service ~context ~input
       ~output_deserializer:Json_deserializers.undeploy_system_instance_response_of_yojson
       ~error_deserializer
@@ -1283,13 +1283,13 @@ module UntagResource = struct
 
   let request context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request ~shape_name:"IotThingsGraphFrontEndService.UntagResource"
-      ~service ~context ~input
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
+      ~shape_name:"IotThingsGraphFrontEndService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 
   let request_with_metadata context (request : untag_resource_request) =
     let input = Json_serializers.untag_resource_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UntagResource" ~service ~context ~input
       ~output_deserializer:Json_deserializers.untag_resource_response_of_yojson ~error_deserializer
 end
@@ -1322,14 +1322,14 @@ module UpdateFlowTemplate = struct
 
   let request context (request : update_flow_template_request) =
     let input = Json_serializers.update_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UpdateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_flow_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_flow_template_request) =
     let input = Json_serializers.update_flow_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UpdateFlowTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_flow_template_response_of_yojson
       ~error_deserializer
@@ -1363,14 +1363,14 @@ module UpdateSystemTemplate = struct
 
   let request context (request : update_system_template_request) =
     let input = Json_serializers.update_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UpdateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_system_template_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : update_system_template_request) =
     let input = Json_serializers.update_system_template_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UpdateSystemTemplate" ~service ~context ~input
       ~output_deserializer:Json_deserializers.update_system_template_response_of_yojson
       ~error_deserializer
@@ -1400,14 +1400,14 @@ module UploadEntityDefinitions = struct
 
   let request context (request : upload_entity_definitions_request) =
     let input = Json_serializers.upload_entity_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request
+    Smaws_Lib.Protocols.AwsJson.request ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UploadEntityDefinitions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_entity_definitions_response_of_yojson
       ~error_deserializer
 
   let request_with_metadata context (request : upload_entity_definitions_request) =
     let input = Json_serializers.upload_entity_definitions_request_to_yojson request in
-    Smaws_Lib.Protocols.AwsJson.request_with_metadata
+    Smaws_Lib.Protocols.AwsJson.request_with_metadata ~endpoint_params:[]
       ~shape_name:"IotThingsGraphFrontEndService.UploadEntityDefinitions" ~service ~context ~input
       ~output_deserializer:Json_deserializers.upload_entity_definitions_response_of_yojson
       ~error_deserializer

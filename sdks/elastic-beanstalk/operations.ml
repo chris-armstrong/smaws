@@ -22,14 +22,15 @@ module AbortEnvironmentUpdate = struct
 
   let request context (request : abort_environment_update_message) =
     let fields = abort_environment_update_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AbortEnvironmentUpdate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"AbortEnvironmentUpdate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : abort_environment_update_message) =
     let fields = abort_environment_update_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AbortEnvironmentUpdate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AbortEnvironmentUpdate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -63,14 +64,15 @@ module ApplyEnvironmentManagedAction = struct
 
   let request context (request : apply_environment_managed_action_request) =
     let fields = apply_environment_managed_action_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ApplyEnvironmentManagedAction"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ApplyEnvironmentManagedAction"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:apply_environment_managed_action_result_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : apply_environment_managed_action_request) =
     let fields = apply_environment_managed_action_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ApplyEnvironmentManagedAction"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ApplyEnvironmentManagedAction"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:apply_environment_managed_action_result_of_xml
       ~error_deserializer
@@ -95,14 +97,16 @@ module AssociateEnvironmentOperationsRole = struct
 
   let request context (request : associate_environment_operations_role_message) =
     let fields = associate_environment_operations_role_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"AssociateEnvironmentOperationsRole"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"AssociateEnvironmentOperationsRole"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : associate_environment_operations_role_message) =
     let fields = associate_environment_operations_role_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"AssociateEnvironmentOperationsRole"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"AssociateEnvironmentOperationsRole"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -116,13 +120,14 @@ module CheckDNSAvailability = struct
 
   let request context (request : check_dns_availability_message) =
     let fields = check_dns_availability_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CheckDNSAvailability"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CheckDNSAvailability"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:check_dns_availability_result_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : check_dns_availability_message) =
     let fields = check_dns_availability_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CheckDNSAvailability"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CheckDNSAvailability"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:check_dns_availability_result_message_of_xml ~error_deserializer
 end
@@ -155,13 +160,14 @@ module ComposeEnvironments = struct
 
   let request context (request : compose_environments_message) =
     let fields = compose_environments_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ComposeEnvironments"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ComposeEnvironments"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_descriptions_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : compose_environments_message) =
     let fields = compose_environments_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ComposeEnvironments"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ComposeEnvironments"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_descriptions_message_of_xml ~error_deserializer
 end
@@ -185,13 +191,14 @@ module CreateApplication = struct
 
   let request context (request : create_application_message) =
     let fields = create_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateApplication"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_description_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_application_message) =
     let fields = create_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateApplication"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_description_message_of_xml ~error_deserializer
 end
@@ -251,14 +258,15 @@ module CreateApplicationVersion = struct
 
   let request context (request : create_application_version_message) =
     let fields = create_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_description_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : create_application_version_message) =
     let fields = create_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_description_message_of_xml
       ~error_deserializer
@@ -300,13 +308,14 @@ module CreateConfigurationTemplate = struct
 
   let request context (request : create_configuration_template_message) =
     let fields = create_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_configuration_template_message) =
     let fields = create_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_description_of_xml ~error_deserializer
 end
@@ -339,13 +348,14 @@ module CreateEnvironment = struct
 
   let request context (request : create_environment_message) =
     let fields = create_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_environment_message) =
     let fields = create_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 end
@@ -386,13 +396,14 @@ module CreatePlatformVersion = struct
 
   let request context (request : create_platform_version_request) =
     let fields = create_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreatePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreatePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:create_platform_version_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : create_platform_version_request) =
     let fields = create_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreatePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreatePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:create_platform_version_result_of_xml ~error_deserializer
 end
@@ -433,13 +444,14 @@ module CreateStorageLocation = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"CreateStorageLocation"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"CreateStorageLocation"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:create_storage_location_result_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"CreateStorageLocation"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"CreateStorageLocation"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:create_storage_location_result_message_of_xml ~error_deserializer
 end
@@ -463,14 +475,15 @@ module DeleteApplication = struct
 
   let request context (request : delete_application_message) =
     let fields = delete_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteApplication"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : delete_application_message) =
     let fields = delete_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteApplication"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -522,14 +535,15 @@ module DeleteApplicationVersion = struct
 
   let request context (request : delete_application_version_message) =
     let fields = delete_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : delete_application_version_message) =
     let fields = delete_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -554,14 +568,15 @@ module DeleteConfigurationTemplate = struct
 
   let request context (request : delete_configuration_template_message) =
     let fields = delete_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeleteConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : delete_configuration_template_message) =
     let fields = delete_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -575,14 +590,16 @@ module DeleteEnvironmentConfiguration = struct
 
   let request context (request : delete_environment_configuration_message) =
     let fields = delete_environment_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeleteEnvironmentConfiguration"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DeleteEnvironmentConfiguration"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : delete_environment_configuration_message) =
     let fields = delete_environment_configuration_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeleteEnvironmentConfiguration"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeleteEnvironmentConfiguration"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -634,13 +651,14 @@ module DeletePlatformVersion = struct
 
   let request context (request : delete_platform_version_request) =
     let fields = delete_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DeletePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DeletePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:delete_platform_version_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : delete_platform_version_request) =
     let fields = delete_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DeletePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DeletePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:delete_platform_version_result_of_xml ~error_deserializer
 end
@@ -664,13 +682,14 @@ module DescribeAccountAttributes = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeAccountAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeAccountAttributes"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_account_attributes_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeAccountAttributes"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeAccountAttributes"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_account_attributes_result_of_xml ~error_deserializer
 end
@@ -683,14 +702,15 @@ module DescribeApplicationVersions = struct
 
   let request context (request : describe_application_versions_message) =
     let fields = describe_application_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeApplicationVersions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeApplicationVersions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_descriptions_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : describe_application_versions_message) =
     let fields = describe_application_versions_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeApplicationVersions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeApplicationVersions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_descriptions_message_of_xml
       ~error_deserializer
@@ -704,13 +724,14 @@ module DescribeApplications = struct
 
   let request context (request : describe_applications_message) =
     let fields = describe_applications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeApplications"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeApplications"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_descriptions_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_applications_message) =
     let fields = describe_applications_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeApplications"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeApplications"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_descriptions_message_of_xml ~error_deserializer
 end
@@ -733,13 +754,14 @@ module DescribeConfigurationOptions = struct
 
   let request context (request : describe_configuration_options_message) =
     let fields = describe_configuration_options_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeConfigurationOptions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeConfigurationOptions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_options_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_configuration_options_message) =
     let fields = describe_configuration_options_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeConfigurationOptions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeConfigurationOptions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_options_description_of_xml ~error_deserializer
 end
@@ -762,13 +784,14 @@ module DescribeConfigurationSettings = struct
 
   let request context (request : describe_configuration_settings_message) =
     let fields = describe_configuration_settings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeConfigurationSettings"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeConfigurationSettings"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_descriptions_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_configuration_settings_message) =
     let fields = describe_configuration_settings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeConfigurationSettings"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeConfigurationSettings"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_descriptions_of_xml ~error_deserializer
 end
@@ -800,13 +823,14 @@ module DescribeEnvironmentHealth = struct
 
   let request context (request : describe_environment_health_request) =
     let fields = describe_environment_health_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEnvironmentHealth"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEnvironmentHealth"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_health_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_environment_health_request) =
     let fields = describe_environment_health_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEnvironmentHealth"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeEnvironmentHealth"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_health_result_of_xml ~error_deserializer
 end
@@ -830,7 +854,8 @@ module DescribeEnvironmentManagedActionHistory = struct
 
   let request context (request : describe_environment_managed_action_history_request) =
     let fields = describe_environment_managed_action_history_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEnvironmentManagedActionHistory"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeEnvironmentManagedActionHistory"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_managed_action_history_result_of_xml
       ~error_deserializer
@@ -838,7 +863,7 @@ module DescribeEnvironmentManagedActionHistory = struct
   let request_with_metadata context (request : describe_environment_managed_action_history_request)
       =
     let fields = describe_environment_managed_action_history_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"DescribeEnvironmentManagedActionHistory"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_managed_action_history_result_of_xml
@@ -864,14 +889,16 @@ module DescribeEnvironmentManagedActions = struct
 
   let request context (request : describe_environment_managed_actions_request) =
     let fields = describe_environment_managed_actions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEnvironmentManagedActions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DescribeEnvironmentManagedActions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_managed_actions_result_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : describe_environment_managed_actions_request) =
     let fields = describe_environment_managed_actions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEnvironmentManagedActions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeEnvironmentManagedActions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_environment_managed_actions_result_of_xml
       ~error_deserializer
@@ -896,14 +923,15 @@ module DescribeEnvironmentResources = struct
 
   let request context (request : describe_environment_resources_message) =
     let fields = describe_environment_resources_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEnvironmentResources"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEnvironmentResources"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_resource_descriptions_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : describe_environment_resources_message) =
     let fields = describe_environment_resources_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEnvironmentResources"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeEnvironmentResources"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_resource_descriptions_message_of_xml
       ~error_deserializer
@@ -917,13 +945,14 @@ module DescribeEnvironments = struct
 
   let request context (request : describe_environments_message) =
     let fields = describe_environments_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEnvironments"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEnvironments"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_descriptions_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_environments_message) =
     let fields = describe_environments_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEnvironments"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeEnvironments"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_descriptions_message_of_xml ~error_deserializer
 end
@@ -936,13 +965,13 @@ module DescribeEvents = struct
 
   let request context (request : describe_events_message) =
     let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:event_descriptions_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_events_message) =
     let fields = describe_events_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeEvents"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[] ~action:"DescribeEvents"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:event_descriptions_message_of_xml ~error_deserializer
 end
@@ -974,13 +1003,14 @@ module DescribeInstancesHealth = struct
 
   let request context (request : describe_instances_health_request) =
     let fields = describe_instances_health_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribeInstancesHealth"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribeInstancesHealth"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_instances_health_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_instances_health_request) =
     let fields = describe_instances_health_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribeInstancesHealth"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribeInstancesHealth"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_instances_health_result_of_xml ~error_deserializer
 end
@@ -1013,13 +1043,14 @@ module DescribePlatformVersion = struct
 
   let request context (request : describe_platform_version_request) =
     let fields = describe_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DescribePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"DescribePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_platform_version_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : describe_platform_version_request) =
     let fields = describe_platform_version_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"DescribePlatformVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"DescribePlatformVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:describe_platform_version_result_of_xml ~error_deserializer
 end
@@ -1043,14 +1074,15 @@ module DisassociateEnvironmentOperationsRole = struct
 
   let request context (request : disassociate_environment_operations_role_message) =
     let fields = disassociate_environment_operations_role_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"DisassociateEnvironmentOperationsRole"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"DisassociateEnvironmentOperationsRole"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : disassociate_environment_operations_role_message) =
     let fields = disassociate_environment_operations_role_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
       ~action:"DisassociateEnvironmentOperationsRole"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
@@ -1065,14 +1097,15 @@ module ListAvailableSolutionStacks = struct
 
   let request context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListAvailableSolutionStacks"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListAvailableSolutionStacks"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_available_solution_stacks_result_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : Smaws_Lib.Smithy_api.Types.unit_) =
     let fields = Smaws_Lib.Smithy_api.Query_serializers.unit__to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListAvailableSolutionStacks"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListAvailableSolutionStacks"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_available_solution_stacks_result_message_of_xml
       ~error_deserializer
@@ -1086,13 +1119,14 @@ module ListPlatformBranches = struct
 
   let request context (request : list_platform_branches_request) =
     let fields = list_platform_branches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListPlatformBranches"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListPlatformBranches"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_platform_branches_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_platform_branches_request) =
     let fields = list_platform_branches_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListPlatformBranches"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListPlatformBranches"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_platform_branches_result_of_xml ~error_deserializer
 end
@@ -1125,13 +1159,14 @@ module ListPlatformVersions = struct
 
   let request context (request : list_platform_versions_request) =
     let fields = list_platform_versions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListPlatformVersions"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListPlatformVersions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_platform_versions_result_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_platform_versions_request) =
     let fields = list_platform_versions_request_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListPlatformVersions"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListPlatformVersions"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:list_platform_versions_result_of_xml ~error_deserializer
 end
@@ -1172,13 +1207,14 @@ module ListTagsForResource = struct
 
   let request context (request : list_tags_for_resource_message) =
     let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ListTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ListTagsForResource"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:resource_tags_description_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : list_tags_for_resource_message) =
     let fields = list_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ListTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ListTagsForResource"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:resource_tags_description_message_of_xml ~error_deserializer
 end
@@ -1202,14 +1238,15 @@ module RebuildEnvironment = struct
 
   let request context (request : rebuild_environment_message) =
     let fields = rebuild_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RebuildEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RebuildEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : rebuild_environment_message) =
     let fields = rebuild_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RebuildEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RebuildEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -1223,14 +1260,15 @@ module RequestEnvironmentInfo = struct
 
   let request context (request : request_environment_info_message) =
     let fields = request_environment_info_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RequestEnvironmentInfo"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RequestEnvironmentInfo"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : request_environment_info_message) =
     let fields = request_environment_info_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RequestEnvironmentInfo"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RequestEnvironmentInfo"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -1244,14 +1282,15 @@ module RestartAppServer = struct
 
   let request context (request : restart_app_server_message) =
     let fields = restart_app_server_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RestartAppServer"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RestartAppServer"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : restart_app_server_message) =
     let fields = restart_app_server_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RestartAppServer"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RestartAppServer"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -1265,14 +1304,15 @@ module RetrieveEnvironmentInfo = struct
 
   let request context (request : retrieve_environment_info_message) =
     let fields = retrieve_environment_info_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"RetrieveEnvironmentInfo"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"RetrieveEnvironmentInfo"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:retrieve_environment_info_result_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : retrieve_environment_info_message) =
     let fields = retrieve_environment_info_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"RetrieveEnvironmentInfo"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"RetrieveEnvironmentInfo"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:retrieve_environment_info_result_message_of_xml
       ~error_deserializer
@@ -1286,14 +1326,15 @@ module SwapEnvironmentCNAMEs = struct
 
   let request context (request : swap_environment_cnam_es_message) =
     let fields = swap_environment_cnam_es_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"SwapEnvironmentCNAMEs"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"SwapEnvironmentCNAMEs"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : swap_environment_cnam_es_message) =
     let fields = swap_environment_cnam_es_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"SwapEnvironmentCNAMEs"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"SwapEnvironmentCNAMEs"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -1318,13 +1359,14 @@ module TerminateEnvironment = struct
 
   let request context (request : terminate_environment_message) =
     let fields = terminate_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"TerminateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"TerminateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : terminate_environment_message) =
     let fields = terminate_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"TerminateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"TerminateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 end
@@ -1337,13 +1379,14 @@ module UpdateApplication = struct
 
   let request context (request : update_application_message) =
     let fields = update_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateApplication"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_description_message_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_application_message) =
     let fields = update_application_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateApplication"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateApplication"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_description_message_of_xml ~error_deserializer
 end
@@ -1367,14 +1410,16 @@ module UpdateApplicationResourceLifecycle = struct
 
   let request context (request : update_application_resource_lifecycle_message) =
     let fields = update_application_resource_lifecycle_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateApplicationResourceLifecycle"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[]
+      ~action:"UpdateApplicationResourceLifecycle"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_resource_lifecycle_description_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : update_application_resource_lifecycle_message) =
     let fields = update_application_resource_lifecycle_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateApplicationResourceLifecycle"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateApplicationResourceLifecycle"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_resource_lifecycle_description_message_of_xml
       ~error_deserializer
@@ -1388,14 +1433,15 @@ module UpdateApplicationVersion = struct
 
   let request context (request : update_application_version_message) =
     let fields = update_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_description_message_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : update_application_version_message) =
     let fields = update_application_version_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateApplicationVersion"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateApplicationVersion"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:application_version_description_message_of_xml
       ~error_deserializer
@@ -1428,13 +1474,14 @@ module UpdateConfigurationTemplate = struct
 
   let request context (request : update_configuration_template_message) =
     let fields = update_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_configuration_template_message) =
     let fields = update_configuration_template_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateConfigurationTemplate"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateConfigurationTemplate"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_description_of_xml ~error_deserializer
 end
@@ -1466,13 +1513,14 @@ module UpdateEnvironment = struct
 
   let request context (request : update_environment_message) =
     let fields = update_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 
   let request_with_metadata context (request : update_environment_message) =
     let fields = update_environment_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateEnvironment"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateEnvironment"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:environment_description_of_xml ~error_deserializer
 end
@@ -1530,14 +1578,15 @@ module UpdateTagsForResource = struct
 
   let request context (request : update_tags_for_resource_message) =
     let fields = update_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"UpdateTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"UpdateTagsForResource"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : update_tags_for_resource_message) =
     let fields = update_tags_for_resource_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"UpdateTagsForResource"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"UpdateTagsForResource"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:Smaws_Lib.Smithy_api.Query_deserializers.unit__of_xml
       ~error_deserializer
@@ -1570,14 +1619,15 @@ module ValidateConfigurationSettings = struct
 
   let request context (request : validate_configuration_settings_message) =
     let fields = validate_configuration_settings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request ~action:"ValidateConfigurationSettings"
+    Smaws_Lib.Protocols.AwsQuery.request ~endpoint_params:[] ~action:"ValidateConfigurationSettings"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_validation_messages_of_xml
       ~error_deserializer
 
   let request_with_metadata context (request : validate_configuration_settings_message) =
     let fields = validate_configuration_settings_message_to_query [] request in
-    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~action:"ValidateConfigurationSettings"
+    Smaws_Lib.Protocols.AwsQuery.request_with_metadata ~endpoint_params:[]
+      ~action:"ValidateConfigurationSettings"
       ~xmlNamespace:"http://elasticbeanstalk.amazonaws.com/docs/2010-12-01/" ~service ~context
       ~fields ~output_deserializer:configuration_settings_validation_messages_of_xml
       ~error_deserializer

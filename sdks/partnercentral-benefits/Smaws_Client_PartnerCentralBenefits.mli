@@ -1032,7 +1032,7 @@ module UntagResource : sig
 end
 [@@ocaml.doc "Removes specified tags from a resource.\n"]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module UpdateBenefitApplication : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1073,6 +1073,10 @@ module UpdateBenefitApplication : sig
 end
 [@@ocaml.doc
   "Updates an existing benefit application with new information while maintaining revision control.\n"]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers

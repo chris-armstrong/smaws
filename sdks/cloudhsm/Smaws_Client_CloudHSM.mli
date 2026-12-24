@@ -1017,7 +1017,7 @@ end
    HSMs.\n\
   \   "]
 
-(** {1:Serialization and Deserialization} *)
+(** {1:service Service metadata and endpoint resolution} *)
 module RemoveTagsFromResource : sig
   val error_to_string :
     [ Smaws_Lib.Protocols.AwsJson.error
@@ -1063,6 +1063,10 @@ end
   \   To remove a tag, specify only the tag key to remove (not the value). To overwrite the value \
    for an existing tag, use [AddTagsToResource].\n\
   \   "]
+
+module Service_metadata = Service_metadata
+
+(** {1:Serialization and Deserialization} *)
 
 module Json_serializers = Json_serializers
 module Json_deserializers = Json_deserializers
