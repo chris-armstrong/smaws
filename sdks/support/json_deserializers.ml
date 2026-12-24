@@ -24,7 +24,7 @@ let string__of_yojson = string_of_yojson
 let boolean__of_yojson = bool_of_yojson
 
 let string_list_of_yojson tree path =
-  list_of_yojson (nullable_of_yojson string__of_yojson) tree path
+  sparse_list_of_yojson (nullable_of_yojson string__of_yojson) tree path
 
 let trusted_advisor_resource_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in

@@ -36,3 +36,8 @@
  (name uint64_test)
  (modules uint64_test)
  (libraries Smaws_Lib alcotest))
+
+(test
+ (name json_null_collections_test)
+ (modules json_null_collections_test)
+ (libraries Smaws_Lib alcotest yojson))

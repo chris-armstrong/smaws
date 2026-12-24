@@ -203,10 +203,18 @@ module DeserializeHelpers = struct
     | `String "-Infinity" -> Float.neg_infinity
     | _ -> raise (deserialize_wrong_type_error path "double")
 
-  let list_of_yojson parser (tree : t) path =
+  (* Lists are dense unless marked [@sparse]: clients discard the null entries of a dense list, and
+     keep those of a sparse one ([parser] receives them). *)
+  let sparse_list_of_yojson parser (tree : t) path =
     match tree with
     | `List x -> List.mapi (fun i e -> parser e (string_of_int i :: path)) x
     | _ -> raise (deserialize_wrong_type_error path "list")
+
+  let list_of_yojson parser (tree : t) path =
+    sparse_list_of_yojson
+      (fun e path -> match e with `Null -> None | _ -> Some (parser e path))
+      tree path
+    |> List.filter_map Fun.id
 
   let big_int_of_yojson (tree : t) path =
     match tree with
@@ -222,13 +230,22 @@ module DeserializeHelpers = struct
   let assoc_of_yojson (tree : t) path =
     match tree with `Assoc l -> l | _ -> raise (deserialize_wrong_type_error path "object")
 
-  let map_of_yojson key_converter value_converter (tree : t) path =
+  (* As for lists: entries with a null value are discarded unless the map is [@sparse]. *)
+  let sparse_map_of_yojson key_converter value_converter (tree : t) path =
     match tree with
     | `Assoc l ->
         List.map
           (fun (k, v) -> (key_converter (`String k) (k :: path), value_converter v (k :: path)))
           l
     | _ -> raise (deserialize_wrong_type_error path "map")
+
+  let map_of_yojson key_converter value_converter (tree : t) path =
+    let tree =
+      match tree with
+      | `Assoc l -> `Assoc (List.filter (function _, `Null -> false | _ -> true) l)
+      | _ -> tree
+    in
+    sparse_map_of_yojson key_converter value_converter tree path
 
   let json_of_yojson (tree : t) _path : CoreTypes.Document.t = Yojson.Safe.to_basic tree
 

@@ -51,17 +51,17 @@ let string_list_map_of_yojson tree path =
     path
 
 let sparse_string_map_of_yojson tree path =
-  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+  sparse_map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson)
     tree path
 
 let sparse_string_list_of_yojson tree path =
-  list_of_yojson
+  sparse_list_of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson)
     tree path
 
 let sparse_short_list_of_yojson tree path =
-  list_of_yojson
+  sparse_list_of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.short_of_yojson)
     tree path
 

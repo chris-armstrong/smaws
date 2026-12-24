@@ -585,7 +585,8 @@ module Deserialiser = struct
         Some
           (exp_fun_untyped "tree"
              (exp_fun_untyped "path"
-                (B.pexp_apply (exp_ident "map_of_yojson")
+                (B.pexp_apply
+                   (exp_ident (if is_sparse then "sparse_map_of_yojson" else "map_of_yojson"))
                    [
                      ( Nolabel,
                        B.pexp_ident
@@ -636,7 +637,8 @@ module Deserialiser = struct
         Some
           (exp_fun_untyped "tree"
              (exp_fun_untyped "path"
-                (B.pexp_apply (exp_ident "list_of_yojson")
+                (B.pexp_apply
+                   (exp_ident (if is_sparse then "sparse_list_of_yojson" else "list_of_yojson"))
                    [
                      (Nolabel, wrapped_type);
                      (Nolabel, exp_ident "tree");
