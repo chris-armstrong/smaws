@@ -17,7 +17,7 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
           Codegen.AwsProtocolQuery.Serialiser.generate ~structure_shapes ~namespace_resolver
             ~shape_resolver ()
         in
-        Ppxlib.Pprintast.structure oc (opens @ serialisers)
+        Codegen.Ppx_util.print_structure oc (opens @ serialisers)
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate serialisers: %s" (Printexc.to_string a);
         raise (Generate_failure ("", a)))
@@ -32,7 +32,7 @@ let generate ?protocol_override ~(service : Shape.serviceShapeDetails) ~operatio
         let serialisers =
           Codegen.AwsProtocolJson.Serialiser.generate ~structure_shapes ~namespace_resolver ()
         in
-        Ppxlib.Pprintast.structure oc (opens @ serialisers)
+        Codegen.Ppx_util.print_structure oc (opens @ serialisers)
       with _ as a ->
         Fmt.pf Fmt.stderr "Unable to generate serialisers: %s" (Printexc.to_string a);
         raise (Generate_failure ("", a)))
