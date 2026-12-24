@@ -18,7 +18,7 @@ Pipeline: Smithy JSON → parse → typed AST → code generation → OCaml sour
 |-----------|---------|-----------|
 | `api-models-aws/` | Smithy model inputs (git submodule, read-only) | `models/<svc>/service/<ver>/<svc>-<ver>.json` |
 | `smithy_ast/` | Typed Smithy AST | `Shape.ml` (shape types), `Trait.ml` (trait types), `Dependencies.ml` (topological sort), `Organize.ml` (partition ops/structures) |
-| `smaws_parse/` | Parsing layer | `Smithy.ml` (JSON→AST), `Json.ml`, `Html.ml` |
+| `smaws_parse/` | Parsing layer | `Smithy.ml` (JSON→AST), `Mixins.ml` (mixin flattening, before parsing), `Json.ml`, `Html.ml` |
 | `codegen/` | Low-level code generation primitives | `Types.ml`, `Builders.ml`, `Modules.ml`, `Shape_resolver.ml`, `Namespace_resolver.ml`, `SafeNames.ml` |
 | `sdkgen/` | Orchestrates generation for one service | `sdkgen.ml` (context type `t`, entry points), `gen_types.ml`, `gen_operations.ml`, `gen_builders.ml`, `gen_serialisers.ml`, `gen_deserialisers.ml`, `gen_module.ml` |
 | `bin/` | Generator executable | `AwsGenerator.ml` → `AwsGenerator.exe` |
