@@ -1,3 +1,6 @@
+module Log =
+  (val Logs.src_log (Logs.Src.create "Smaws_Lib.AwsJson" ~doc:"AWS JSON Protocol") : Logs.LOG)
+
 (* module type S = sig *)
 (*   type http *)
 (*   type json_type = Yojson.Basic.t *)
@@ -36,10 +39,10 @@
 (*   end *)
 (* end *)
 
-type json_type = Yojson.Basic.t
+type json_type = Yojson.Safe.t
 
-let json_to_string = Yojson.Basic.to_string
-let json_of_string = Yojson.Basic.from_string
+let json_to_string = Yojson.Safe.to_string
+let json_of_string = Yojson.Safe.from_string
 
 let normalize_error_name s =
   let without_uri = match String.index_opt s ':' with Some i -> String.sub s 0 i | None -> s in
@@ -87,7 +90,11 @@ module Errors = struct
   let default_deserializer tree path _type =
     let open Json.DeserializeHelpers in
     let obj = assoc_of_yojson tree path in
-    let message = option_of_yojson (value_for_key string_of_yojson "message") obj path in
+    let message =
+      match option_of_yojson (value_for_key string_of_yojson "message") obj path with
+      | Some _ as msg -> msg
+      | None -> option_of_yojson (value_for_key string_of_yojson "Message") obj path
+    in
     { message; _type }
 
   let default_handler (tree : Json.DeserializeHelpers.t) (path : string list)
@@ -146,24 +153,29 @@ let request_with_metadata (type http_t) ~(shape_name : string) ~(service : Servi
 
       let body_res =
         match body with
-        | Some body when not (String.equal (String.trim body) "") ->
-            Fmt.pr "Response body: %s" body;
-
-            body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name)
-        | _ -> `Assoc []
+        | Some body when not (String.equal (String.trim body) "") -> (
+            Log.debug (fun m -> m "Response body (%d bytes)" (String.length body));
+            try
+              Ok (body |> json_of_string ~fname:(Fmt.str "%s.%s" service.endpointPrefix shape_name))
+            with Yojson.Json_error msg -> Error (SyntaxError msg))
+        | _ -> Ok (`Assoc [])
       in
 
-      match response |> Http.Response.status with
-      | x when x >= 200 && x < 300 ->
-          (deserialize_res output_deserializer) body_res
-          |> Result.map (fun result -> { Response.response = result; metadata = { request_id } })
-          |> Result.map_error (fun e -> (`JsonParseError e, { Response.request_id }))
-      | _ -> (
-          let error_body = ensure_error_type ~headers:response_headers body_res in
-          let metadata = { Response.request_id } in
-          match (deserialize_res error_deserializer) error_body with
-          | Ok error -> Error (error, metadata)
-          | Error error -> Error (`JsonParseError error, metadata))
+      match body_res with
+      | Error syntax_error -> Error (`JsonParseError syntax_error, { Response.request_id })
+      | Ok body_res -> (
+          match response |> Http.Response.status with
+          | x when x >= 200 && x < 300 ->
+              (deserialize_res output_deserializer) body_res
+              |> Result.map (fun result ->
+                  { Response.response = result; metadata = { request_id } })
+              |> Result.map_error (fun e -> (`JsonParseError e, { Response.request_id }))
+          | _ -> (
+              let error_body = ensure_error_type ~headers:response_headers body_res in
+              let metadata = { Response.request_id } in
+              match (deserialize_res error_deserializer) error_body with
+              | Ok error -> Error (error, metadata)
+              | Error error -> Error (`JsonParseError error, metadata)))
     end
   | Error error -> Error (`HttpError error, { Response.request_id = None })
 
@@ -179,8 +191,10 @@ let request (type http_t) ~(shape_name : string) ~(service : Service.descriptor)
 let error_deserializer handler tree path =
   let _obj = Json.DeserializeHelpers.assoc_of_yojson tree path in
   let _type =
-    Json.DeserializeHelpers.value_for_key Json.DeserializeHelpers.string_of_yojson "__type" _obj
-      path
+    Json.DeserializeHelpers.option_of_yojson
+      (Json.DeserializeHelpers.value_for_key Json.DeserializeHelpers.string_of_yojson "__type")
+      _obj path
+    |> Option.value ~default:""
   in
   let typepair =
     match String.split_on_char '#' _type with

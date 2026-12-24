@@ -108,6 +108,19 @@ let to_int_overflow () =
     Alcotest.fail "expected Invalid_argument on negative"
   with Invalid_argument _ -> ()
 
+let of_string_overflow_and_int32 () =
+  (try
+     ignore (U.of_string "18446744073709551616");
+     Alcotest.fail "expected Invalid_argument on 2^64 overflow"
+   with Invalid_argument _ -> ());
+  (try
+     ignore (U.of_string "99999999999999999999999");
+     Alcotest.fail "expected Invalid_argument on huge overflow"
+   with Invalid_argument _ -> ());
+  Alcotest.(check string)
+    "of_int32 (-1l) zero-extends" "4294967295"
+    (U.to_string (U.of_int32 (-1l)))
+
 let () =
   Alcotest.run "UInt64"
     [
@@ -128,5 +141,9 @@ let () =
           ("get/set byte", `Quick, get_set_byte);
         ] );
       ("logic", [ ("shifts/logical", `Quick, shifts_and_logic) ]);
-      ("int_conv", [ ("to_int overflow / of_int negative", `Quick, to_int_overflow) ]);
+      ( "int_conv",
+        [
+          ("to_int overflow / of_int negative", `Quick, to_int_overflow);
+          ("of_string overflow / of_int32 unsigned", `Quick, of_string_overflow_and_int32);
+        ] );
     ]
