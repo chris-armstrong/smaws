@@ -73,7 +73,9 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          # Disabled: jobs are often cancelled after 15 minutes without being given
+          # a runner, which marks the whole run as failed.
+          # - macos-latest
         ocaml-compiler:
           - 5
     runs-on: ${{ matrix.os }}
