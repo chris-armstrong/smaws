@@ -344,12 +344,7 @@ let job_name_of_yojson = string_of_yojson
 let s3_uri_of_yojson = string_of_yojson
 
 let input_data_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3Uri" -> S3Uri (s3_uri_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "InputDataConfig" unknown)
@@ -364,12 +359,7 @@ let s3_configuration_of_yojson tree path =
     : s3_configuration)
 
 let output_data_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3Configuration" -> S3Configuration (s3_configuration_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "OutputDataConfig" unknown)

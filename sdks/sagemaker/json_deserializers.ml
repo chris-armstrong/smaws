@@ -130,12 +130,7 @@ let workspace_settings_of_yojson tree path =
     : workspace_settings)
 
 let workload_spec_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Inline" -> Inline (string__of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "WorkloadSpec" unknown)
@@ -1095,12 +1090,7 @@ let s3_file_system_config_of_yojson tree path =
     : s3_file_system_config)
 
 let custom_file_system_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3FileSystemConfig" -> S3FileSystemConfig (s3_file_system_config_of_yojson value_ path)
    | "FSxLustreFileSystemConfig" ->
@@ -1533,12 +1523,7 @@ let string_parameter_value_of_yojson = string_of_yojson
 let double_parameter_value_of_yojson = double_of_yojson
 
 let trial_component_parameter_value_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "NumberValue" -> NumberValue (double_parameter_value_of_yojson value_ path)
    | "StringValue" -> StringValue (string_parameter_value_of_yojson value_ path)
@@ -1977,12 +1962,7 @@ let s3_file_system_of_yojson tree path =
   ({ s3_uri = value_for_key s3_schema_uri_of_yojson "S3Uri" _list path } : s3_file_system)
 
 let custom_file_system_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3FileSystem" -> S3FileSystem (s3_file_system_of_yojson value_ path)
    | "FSxLustreFileSystem" -> FSxLustreFileSystem (f_sx_lustre_file_system_of_yojson value_ path)
@@ -4721,12 +4701,7 @@ let collection_type_of_yojson (tree : t) path =
     : collection_type)
 
 let collection_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "VectorConfig" -> VectorConfig (vector_config_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "CollectionConfig" unknown)
@@ -5917,12 +5892,7 @@ let cluster_fsx_open_zfs_config_of_yojson tree path =
     : cluster_fsx_open_zfs_config)
 
 let cluster_instance_storage_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "FsxOpenZfsConfig" -> FsxOpenZfsConfig (cluster_fsx_open_zfs_config_of_yojson value_ path)
    | "FsxLustreConfig" -> FsxLustreConfig (cluster_fsx_lustre_config_of_yojson value_ path)
@@ -9634,12 +9604,7 @@ let customized_metric_specification_of_yojson tree path =
     : customized_metric_specification)
 
 let metric_specification_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Customized" -> Customized (customized_metric_specification_of_yojson value_ path)
    | "Predefined" -> Predefined (predefined_metric_specification_of_yojson value_ path)
@@ -13271,12 +13236,7 @@ let scaling_policy_metric_of_yojson tree path =
     : scaling_policy_metric)
 
 let scaling_policy_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "TargetTracking" ->
        TargetTracking (target_tracking_scaling_policy_configuration_of_yojson value_ path)
@@ -20946,12 +20906,7 @@ let model_speculative_decoding_config_of_yojson tree path =
     : model_speculative_decoding_config)
 
 let optimization_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ModelSpeculativeDecodingConfig" ->
        ModelSpeculativeDecodingConfig (model_speculative_decoding_config_of_yojson value_ path)
@@ -24837,12 +24792,7 @@ let instance_metadata_of_yojson tree path =
     : instance_metadata)
 
 let event_metadata_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Instance" -> Instance (instance_metadata_of_yojson value_ path)
    | "InstanceGroupScaling" ->
@@ -25383,12 +25333,7 @@ let image_classification_job_config_of_yojson tree path =
     : image_classification_job_config)
 
 let auto_ml_problem_type_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "TextGenerationJobConfig" ->
        TextGenerationJobConfig (text_generation_job_config_of_yojson value_ path)
@@ -25436,12 +25381,7 @@ let auto_ml_job_artifacts_of_yojson tree path =
     : auto_ml_job_artifacts)
 
 let auto_ml_problem_type_resolved_attributes_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "TextGenerationResolvedAttributes" ->
        TextGenerationResolvedAttributes (text_generation_resolved_attributes_of_yojson value_ path)
@@ -25969,12 +25909,7 @@ let ai_workload_input_data_config_list_of_yojson tree path =
   list_of_yojson ai_workload_input_data_config_of_yojson tree path
 
 let ai_dataset_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "InputDataConfig" -> InputDataConfig (ai_workload_input_data_config_list_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AIDatasetConfig" unknown)
@@ -26015,12 +25950,7 @@ let ai_model_source_s3_of_yojson tree path =
     : ai_model_source_s3)
 
 let ai_model_source_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3" -> S3 (ai_model_source_s3_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AIModelSource" unknown)
@@ -26426,12 +26356,7 @@ let ai_benchmark_endpoint_of_yojson tree path =
     : ai_benchmark_endpoint)
 
 let ai_benchmark_target_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Endpoint" -> Endpoint (ai_benchmark_endpoint_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "AIBenchmarkTarget" unknown)

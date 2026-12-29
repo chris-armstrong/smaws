@@ -682,12 +682,7 @@ let aws_encryption_key_configuration_input_of_yojson tree path =
     : aws_encryption_key_configuration_input)
 
 let encryption_key_configuration_input_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "awsEncryptionKey" ->
        AwsEncryptionKey (aws_encryption_key_configuration_input_of_yojson value_ path)
@@ -1292,12 +1287,7 @@ let clone_to_refreshable_configuration_of_yojson tree path =
     : clone_to_refreshable_configuration)
 
 let source_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "cloneToRefreshable" ->
        CloneToRefreshable (clone_to_refreshable_configuration_of_yojson value_ path)
@@ -3859,12 +3849,7 @@ let aws_encryption_key_configuration_of_yojson tree path =
     : aws_encryption_key_configuration)
 
 let encryption_key_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "okvEncryptionKey" -> OkvEncryptionKey (okv_encryption_key_configuration_of_yojson value_ path)
    | "ociEncryptionKey" -> OciEncryptionKey (oci_encryption_key_configuration_of_yojson value_ path)

@@ -562,4 +562,9 @@ let parseShape name shape =
           { name; descriptor }))
 
 let parseShapes shapesModel = parseRecord parseShape shapesModel
-let parseModel baseModel = baseModel |> parseObject |> field "shapes" |> parseShapes
+
+let parseModel baseModel =
+  baseModel |> parseObject |> field "shapes"
+  |> Result.bind ~f:(fun shapes ->
+      Mixins.flatten shapes.tree |> Result.map ~f:(fun tree -> { shapes with tree }))
+  |> parseShapes

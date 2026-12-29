@@ -41,3 +41,8 @@
  (name json_null_collections_test)
  (modules json_null_collections_test)
  (libraries Smaws_Lib alcotest yojson))
+
+(test
+ (name json_test)
+ (modules json_test)
+ (libraries Smaws_Lib alcotest))

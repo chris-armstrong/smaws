@@ -39,6 +39,7 @@ module Log =
 (*   end *)
 (* end *)
 
+(* [Safe] so that 64-bit integers can be read; see [Json.SerializeHelpers]. *)
 type json_type = Yojson.Safe.t
 
 let json_to_string = Yojson.Safe.to_string
@@ -188,18 +189,18 @@ let request (type http_t) ~(shape_name : string) ~(service : Service.descriptor)
   |> Result.map (fun { Response.response; _ } -> response)
   |> Result.map_error (fun (error, _) -> error)
 
+(* The protocol requires servers to identify the error, but some responses (e.g. from a proxy)
+   don't. Report those under this name, so that the server's message isn't lost. *)
+let unknown_error_name = "UnknownError"
+
 let error_deserializer handler tree path =
-  let _obj = Json.DeserializeHelpers.assoc_of_yojson tree path in
-  let _type =
-    Json.DeserializeHelpers.option_of_yojson
-      (Json.DeserializeHelpers.value_for_key Json.DeserializeHelpers.string_of_yojson "__type")
-      _obj path
-    |> Option.value ~default:""
-  in
+  let obj = Json.DeserializeHelpers.assoc_of_yojson tree path in
+  let _type = match List.assoc_opt "__type" obj with Some (`String s) -> s | _ -> "" in
   let typepair =
     match String.split_on_char '#' _type with
-    | namespace :: name :: _ -> (namespace, name)
-    | _ -> ("", _type)
+    | namespace :: name :: _ when name <> "" -> (namespace, name)
+    | [ name ] when name <> "" -> ("", name)
+    | _ -> ("", unknown_error_name)
   in
 
   handler tree path typepair
