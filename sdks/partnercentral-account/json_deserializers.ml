@@ -68,12 +68,7 @@ let registrant_verification_response_of_yojson tree path =
     : registrant_verification_response)
 
 let verification_response_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "RegistrantVerificationResponse" ->
        RegistrantVerificationResponse (registrant_verification_response_of_yojson value_ path)
@@ -88,12 +83,7 @@ let registrant_verification_details_of_yojson tree path =
   (() : unit)
 
 let verification_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "RegistrantVerificationDetails" ->
        RegistrantVerificationDetails (registrant_verification_details_of_yojson value_ path)
@@ -165,12 +155,7 @@ let business_validation_error_of_yojson tree path =
     : business_validation_error)
 
 let validation_error_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "BusinessValidationError" ->
        BusinessValidationError (business_validation_error_of_yojson value_ path)
@@ -867,12 +852,7 @@ let account_summary_of_yojson tree path =
   ({ name = value_for_key unicode_string_of_yojson "Name" _list path } : account_summary)
 
 let participant_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Account" -> Account (account_summary_of_yojson value_ path)
    | "SellerProfile" -> SellerProfile (seller_profile_summary_of_yojson value_ path)

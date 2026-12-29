@@ -37,12 +37,7 @@ let ingress_analysis_of_yojson tree path =
     : ingress_analysis)
 
 let ingress_string_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Analysis" -> Analysis (ingress_analysis_of_yojson value_ path)
    | "Attribute" -> Attribute (ingress_string_email_attribute_of_yojson value_ path)
@@ -85,12 +80,7 @@ let ingress_ipv4_attribute_of_yojson (tree : t) path =
     : ingress_ipv4_attribute)
 
 let ingress_ip_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_ipv4_attribute_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "IngressIpToEvaluate" unknown)
@@ -127,12 +117,7 @@ let ingress_ipv6_attribute_of_yojson (tree : t) path =
     : ingress_ipv6_attribute)
 
 let ingress_ipv6_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_ipv6_attribute_of_yojson value_ path)
    | _ as unknown ->
@@ -160,12 +145,7 @@ let ingress_tls_attribute_of_yojson (tree : t) path =
     : ingress_tls_attribute)
 
 let ingress_tls_protocol_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (ingress_tls_attribute_of_yojson value_ path)
    | _ as unknown ->
@@ -224,12 +204,7 @@ let ingress_is_in_address_list_of_yojson tree path =
     : ingress_is_in_address_list)
 
 let ingress_boolean_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "IsInAddressList" -> IsInAddressList (ingress_is_in_address_list_of_yojson value_ path)
    | "Analysis" -> Analysis (ingress_analysis_of_yojson value_ path)
@@ -256,12 +231,7 @@ let ingress_boolean_expression_of_yojson tree path =
     : ingress_boolean_expression)
 
 let policy_condition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "BooleanExpression" -> BooleanExpression (ingress_boolean_expression_of_yojson value_ path)
    | "TlsExpression" -> TlsExpression (ingress_tls_protocol_expression_of_yojson value_ path)
@@ -375,12 +345,7 @@ let rule_is_in_address_list_of_yojson tree path =
     : rule_is_in_address_list)
 
 let rule_boolean_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "IsInAddressList" -> IsInAddressList (rule_is_in_address_list_of_yojson value_ path)
    | "Analysis" -> Analysis (analysis_of_yojson value_ path)
@@ -441,12 +406,7 @@ let rule_client_certificate_attribute_of_yojson (tree : t) path =
     : rule_client_certificate_attribute)
 
 let rule_string_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ClientCertificateAttribute" ->
        ClientCertificateAttribute (rule_client_certificate_attribute_of_yojson value_ path)
@@ -491,12 +451,7 @@ let rule_number_email_attribute_of_yojson (tree : t) path =
     : rule_number_email_attribute)
 
 let rule_number_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (rule_number_email_attribute_of_yojson value_ path)
    | _ as unknown ->
@@ -536,12 +491,7 @@ let rule_ip_email_attribute_of_yojson (tree : t) path =
     : rule_ip_email_attribute)
 
 let rule_ip_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (rule_ip_email_attribute_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "RuleIpToEvaluate" unknown)
@@ -579,12 +529,7 @@ let rule_verdict_attribute_of_yojson (tree : t) path =
     : rule_verdict_attribute)
 
 let rule_verdict_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Analysis" -> Analysis (analysis_of_yojson value_ path)
    | "Attribute" -> Attribute (rule_verdict_attribute_of_yojson value_ path)
@@ -653,12 +598,7 @@ let rule_dmarc_expression_of_yojson tree path =
     : rule_dmarc_expression)
 
 let rule_condition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "DmarcExpression" -> DmarcExpression (rule_dmarc_expression_of_yojson value_ path)
    | "VerdictExpression" -> VerdictExpression (rule_verdict_expression_of_yojson value_ path)
@@ -891,12 +831,7 @@ let invoke_lambda_action_of_yojson tree path =
     : invoke_lambda_action)
 
 let rule_action_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "InvokeLambda" -> InvokeLambda (invoke_lambda_action_of_yojson value_ path)
    | "Bounce" -> Bounce (bounce_action_of_yojson value_ path)
@@ -952,12 +887,7 @@ let no_authentication_of_yojson tree path =
   (() : unit)
 
 let relay_authentication_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "NoAuthentication" -> NoAuthentication (no_authentication_of_yojson value_ path)
    | "SecretArn" -> SecretArn (secret_arn_of_yojson value_ path)
@@ -1015,12 +945,7 @@ let tls_auth_configuration_of_yojson tree path =
     : tls_auth_configuration)
 
 let ingress_point_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "TlsAuthConfiguration" -> TlsAuthConfiguration (tls_auth_configuration_of_yojson value_ path)
    | "SecretArn" -> SecretArn (secret_arn_of_yojson value_ path)
@@ -1091,12 +1016,7 @@ let retention_period_of_yojson (tree : t) path =
     : retention_period)
 
 let archive_retention_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "RetentionPeriod" -> RetentionPeriod (retention_period_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ArchiveRetention" unknown)
@@ -1247,12 +1167,7 @@ let archive_string_email_attribute_of_yojson (tree : t) path =
     : archive_string_email_attribute)
 
 let archive_string_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (archive_string_email_attribute_of_yojson value_ path)
    | _ as unknown ->
@@ -1287,12 +1202,7 @@ let archive_boolean_email_attribute_of_yojson (tree : t) path =
     : archive_boolean_email_attribute)
 
 let archive_boolean_to_evaluate_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Attribute" -> Attribute (archive_boolean_email_attribute_of_yojson value_ path)
    | _ as unknown ->
@@ -1318,12 +1228,7 @@ let archive_boolean_expression_of_yojson tree path =
     : archive_boolean_expression)
 
 let archive_filter_condition_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "BooleanExpression" -> BooleanExpression (archive_boolean_expression_of_yojson value_ path)
    | "StringExpression" -> StringExpression (archive_string_expression_of_yojson value_ path)
@@ -1375,12 +1280,7 @@ let s3_export_destination_configuration_of_yojson tree path =
     : s3_export_destination_configuration)
 
 let export_destination_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "S3" -> S3 (s3_export_destination_configuration_of_yojson value_ path)
    | _ as unknown ->
@@ -1641,12 +1541,7 @@ let pagination_token_of_yojson = string_of_yojson
 let page_size_of_yojson = int_of_yojson
 
 let network_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "PrivateNetworkConfiguration" ->
        PrivateNetworkConfiguration (private_network_configuration_of_yojson value_ path)

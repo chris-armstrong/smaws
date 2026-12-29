@@ -1028,12 +1028,7 @@ let s3_object_source_of_yojson tree path =
     : s3_object_source)
 
 let template_version_source_input_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "s3" -> S3 (s3_object_source_of_yojson value_ path)
    | _ as unknown ->
@@ -2537,12 +2532,7 @@ let component_state_of_yojson tree path =
     : component_state)
 
 let deployment_state_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "component" -> Component (component_state_of_yojson value_ path)
    | "servicePipeline" -> ServicePipeline (service_pipeline_state_of_yojson value_ path)

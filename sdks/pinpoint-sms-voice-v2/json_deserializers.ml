@@ -2063,12 +2063,7 @@ let rcs_create_calendar_event_action_of_yojson tree path =
     : rcs_create_calendar_event_action)
 
 let rcs_suggested_action_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "CreateCalendarEvent" ->
        CreateCalendarEvent (rcs_create_calendar_event_action_of_yojson value_ path)
@@ -2154,12 +2149,7 @@ let rcs_carousel_of_yojson tree path =
     : rcs_carousel)
 
 let rcs_content_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Carousel" -> Carousel (rcs_carousel_of_yojson value_ path)
    | "RichCard" -> RichCard (rcs_standalone_card_of_yojson value_ path)
