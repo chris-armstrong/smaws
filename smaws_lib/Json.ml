@@ -4,6 +4,9 @@ type t = Yojson.Basic.t
 
 let of_string x = Yojson.Basic.from_string x
 
+(* [Yojson.Safe] rather than [Yojson.Basic] because Smithy longs are 64-bit and OCaml's [int] is
+   63-bit: [Basic] fails to parse a number outside the [int] range, whereas [Safe] keeps its digits
+   as [`Intlit]. Its non-standard extensions aren't used. *)
 module SerializeHelpers = struct
   type t = Yojson.Safe.t
 
@@ -13,6 +16,8 @@ module SerializeHelpers = struct
   let byte_to_yojson (x : int) : t = `Int x (* TODO: check number range *)
   let short_to_yojson (x : int) : t = `Int x (* TODO: check number range *)
 
+  (* The protocol requires a JSON number. [`Intlit] writes the digits unquoted, for values that
+     don't fit in [`Int]. *)
   let long_to_yojson (x : CoreTypes.Int64.t) : t =
     if x >= CoreTypes.Int64.of_int min_int && x <= CoreTypes.Int64.of_int max_int then
       `Int (CoreTypes.Int64.to_int x)
@@ -123,12 +128,14 @@ module DeserializeHelpers = struct
     | BytesDecodeError of string
     | CustomError of string
     | UnknownEnumValueError of string * string * string
+    | InvalidMemberError of jsonParseError
+        (** A member is present, but its value can't be read because of the wrapped error. This
+            keeps it distinct from [NoValueError], where the member itself is missing. *)
   [@@deriving show, eq]
 
   exception JsonDeserializeError of jsonParseError
-  exception Direct_no_value of string list
 
-  let jsonParseErrorToString error =
+  let rec jsonParseErrorToString error =
     match error with
     | SyntaxError error -> {js|Syntax Error: |js} ^ error
     | WrongTypeError (path, expected) ->
@@ -141,13 +148,12 @@ module DeserializeHelpers = struct
         Fmt.str "Unknown enum value '%s' at path %s for type %s" value path type_
     | BytesDecodeError path -> "Invalid base64 string at path " ^ path
     | CustomError error -> {js|Other parse error: |js} ^ error
+    | InvalidMemberError error -> "Invalid member: " ^ jsonParseErrorToString error
 
   let path_to_string path = path |> List.rev |> String.concat "."
 
   let deserialize_res converter ?(path = [ "$" ]) (tree : t) =
-    try Ok (converter tree path) with
-    | JsonDeserializeError error -> Error error
-    | Direct_no_value missing_path -> Error (NoValueError (path_to_string missing_path))
+    try Ok (converter tree path) with JsonDeserializeError error -> Error error
 
   let deserialize_wrong_type_error path expected =
     JsonDeserializeError (WrongTypeError (path_to_string path, expected))
@@ -316,11 +322,19 @@ module DeserializeHelpers = struct
       | _ -> raise (deserialize_wrong_type_error path "timestamp(http-date)"))
     |> Option.get_or_exn ~exn:(JsonDeserializeError (CustomError "invalid timestamp"))
 
+  (* Marks a missing value inside [converter]'s input as belonging to a member that is itself
+     present, so that [option_of_yojson] doesn't mistake that member for an absent one. *)
+  let convert_member converter value path =
+    try converter value path
+    with JsonDeserializeError (NoValueError _ as error) ->
+      raise (JsonDeserializeError (InvalidMemberError error))
+
   (* A structure member explicitly set to null is treated as absent. *)
   let value_for_key converter key (l : (string * t) list) path =
+    let path = key :: path in
     match List.assoc_opt key l with
-    | Some `Null | None -> raise (Direct_no_value (key :: path))
-    | Some value -> converter value (key :: path)
+    | Some `Null | None -> raise (JsonDeserializeError (NoValueError (path_to_string path)))
+    | Some value -> convert_member converter value path
 
   (* The set member of a union object. Clients must ignore a [__type] tag and
      members explicitly set to null. *)
@@ -331,8 +345,7 @@ module DeserializeHelpers = struct
 
   let option_of_yojson (converter : (string * t) list -> string list -> 'a)
       (tree : (string * t) list) path =
-    try Some (converter tree path)
-    with Direct_no_value missing_path when List.length missing_path = List.length path + 1 -> None
+    try Some (converter tree path) with JsonDeserializeError (NoValueError _) -> None
 
   let nullable_of_yojson (converter : t -> string list -> 'a) (tree : t) path : 'a Nullable.t =
     match tree with `Null -> Null | _ -> Value (converter tree path)

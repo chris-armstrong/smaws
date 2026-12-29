@@ -39,6 +39,7 @@ module Log =
 (*   end *)
 (* end *)
 
+(* [Safe] so that 64-bit integers can be read; see [Json.SerializeHelpers]. *)
 type json_type = Yojson.Safe.t
 
 let json_to_string = Yojson.Safe.to_string
