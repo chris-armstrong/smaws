@@ -16,19 +16,12 @@ let vehicle_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      attributes = option_of_yojson (value_for_key attributes_map_of_yojson "attributes") _list path;
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
-     decoder_manifest_arn =
-       value_for_key_or ~default:"" arn_of_yojson "decoderManifestArn" _list path;
-     model_manifest_arn = value_for_key_or ~default:"" arn_of_yojson "modelManifestArn" _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
+     decoder_manifest_arn = value_for_key arn_of_yojson "decoderManifestArn" _list path;
+     model_manifest_arn = value_for_key arn_of_yojson "modelManifestArn" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : vehicle_summary)
 
@@ -72,7 +65,7 @@ let positive_integer_of_yojson = int_of_yojson
 let time_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:0 positive_integer_of_yojson "value" _list path;
+     value = value_for_key positive_integer_of_yojson "value" _list path;
      unit_ = value_for_key time_unit_of_yojson "unit" _list path;
    }
     : time_period)
@@ -104,7 +97,7 @@ let state_template_association_of_yojson tree path =
      state_template_update_strategy =
        value_for_key state_template_update_strategy_of_yojson "stateTemplateUpdateStrategy" _list
          path;
-     identifier = value_for_key_or ~default:"" resource_identifier_of_yojson "identifier" _list path;
+     identifier = value_for_key resource_identifier_of_yojson "identifier" _list path;
    }
     : state_template_association)
 
@@ -136,7 +129,7 @@ let update_vehicle_request_item_of_yojson tree path =
        option_of_yojson (value_for_key arn_of_yojson "decoderManifestArn") _list path;
      model_manifest_arn =
        option_of_yojson (value_for_key arn_of_yojson "modelManifestArn") _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : update_vehicle_request_item)
 
@@ -196,14 +189,8 @@ let manifest_status_of_yojson (tree : t) path =
 let model_manifest_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      status = option_of_yojson (value_for_key manifest_status_of_yojson "status") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      signal_catalog_arn =
@@ -231,14 +218,11 @@ let fleet_summary_of_yojson tree path =
   ({
      last_modification_time =
        option_of_yojson (value_for_key timestamp_of_yojson "lastModificationTime") _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     id = value_for_key_or ~default:"" fleet_id_of_yojson "id" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     id = value_for_key fleet_id_of_yojson "id" _list path;
    }
     : fleet_summary)
 
@@ -252,14 +236,8 @@ let decoder_manifest_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key message_of_yojson "message") _list path;
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      status = option_of_yojson (value_for_key manifest_status_of_yojson "status") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      model_manifest_arn =
@@ -302,8 +280,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -322,10 +300,9 @@ let create_vehicle_request_item_of_yojson tree path =
          (value_for_key vehicle_association_behavior_of_yojson "associationBehavior")
          _list path;
      attributes = option_of_yojson (value_for_key attributes_map_of_yojson "attributes") _list path;
-     decoder_manifest_arn =
-       value_for_key_or ~default:"" arn_of_yojson "decoderManifestArn" _list path;
-     model_manifest_arn = value_for_key_or ~default:"" arn_of_yojson "modelManifestArn" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     decoder_manifest_arn = value_for_key arn_of_yojson "decoderManifestArn" _list path;
+     model_manifest_arn = value_for_key arn_of_yojson "modelManifestArn" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : create_vehicle_request_item)
 
@@ -362,14 +339,8 @@ let campaign_status_of_yojson (tree : t) path =
 let campaign_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      status = option_of_yojson (value_for_key campaign_status_of_yojson "status") _list path;
      target_arn = option_of_yojson (value_for_key arn_of_yojson "targetArn") _list path;
      signal_catalog_arn =
@@ -425,7 +396,7 @@ let vehicle_middleware_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      protocol_name = value_for_key vehicle_middleware_protocol_of_yojson "protocolName" _list path;
-     name = value_for_key_or ~default:"" vehicle_middleware_name_of_yojson "name" _list path;
+     name = value_for_key vehicle_middleware_name_of_yojson "name" _list path;
    }
     : vehicle_middleware)
 
@@ -445,11 +416,9 @@ let validation_exception_field_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
      name =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name"
-         _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "name" _list path;
    }
     : validation_exception_field)
 
@@ -465,7 +434,7 @@ let validation_exception_of_yojson tree path =
          _list path;
      reason =
        option_of_yojson (value_for_key validation_exception_reason_of_yojson "reason") _list path;
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : validation_exception)
 
@@ -499,7 +468,7 @@ let update_vehicle_request_of_yojson tree path =
        option_of_yojson (value_for_key arn_of_yojson "decoderManifestArn") _list path;
      model_manifest_arn =
        option_of_yojson (value_for_key arn_of_yojson "modelManifestArn") _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : update_vehicle_request)
 
@@ -513,25 +482,25 @@ let throttling_exception_of_yojson tree path =
          (value_for_key_or ~default:0 retry_after_seconds_of_yojson "retryAfterSeconds" _list path);
      service_code = option_of_yojson (value_for_key string__of_yojson "serviceCode") _list path;
      quota_code = option_of_yojson (value_for_key string__of_yojson "quotaCode") _list path;
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : throttling_exception)
 
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key_or ~default:"" string__of_yojson "resourceType" _list path;
-     resource_id = value_for_key_or ~default:"" string__of_yojson "resourceId" _list path;
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     resource_type = value_for_key string__of_yojson "resourceType" _list path;
+     resource_id = value_for_key string__of_yojson "resourceId" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : resource_not_found_exception)
 
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key_or ~default:"" string__of_yojson "resourceType" _list path;
-     resource_id = value_for_key_or ~default:"" string__of_yojson "resourceId" _list path;
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     resource_type = value_for_key string__of_yojson "resourceType" _list path;
+     resource_id = value_for_key string__of_yojson "resourceId" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : limit_exceeded_exception)
 
@@ -541,23 +510,22 @@ let internal_server_exception_of_yojson tree path =
      retry_after_seconds =
        Some
          (value_for_key_or ~default:0 retry_after_seconds_of_yojson "retryAfterSeconds" _list path);
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : internal_server_exception)
 
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_type = value_for_key_or ~default:"" string__of_yojson "resourceType" _list path;
-     resource = value_for_key_or ~default:"" string__of_yojson "resource" _list path;
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     resource_type = value_for_key string__of_yojson "resourceType" _list path;
+     resource = value_for_key string__of_yojson "resource" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
    }
     : conflict_exception)
 
 let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key_or ~default:"" string__of_yojson "message" _list path }
-    : access_denied_exception)
+  ({ message = value_for_key string__of_yojson "message" _list path } : access_denied_exception)
 
 let resource_unique_id_of_yojson = string_of_yojson
 
@@ -601,7 +569,7 @@ let update_state_template_request_of_yojson tree path =
          (value_for_key state_template_properties_of_yojson "stateTemplatePropertiesToAdd")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     identifier = value_for_key_or ~default:"" resource_identifier_of_yojson "identifier" _list path;
+     identifier = value_for_key resource_identifier_of_yojson "identifier" _list path;
    }
     : update_state_template_request)
 
@@ -629,8 +597,8 @@ let invalid_signals_exception_of_yojson tree path =
 let update_signal_catalog_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_signal_catalog_response)
 
@@ -641,8 +609,7 @@ let branch_of_yojson tree path =
      deprecation_message =
        option_of_yojson (value_for_key message_of_yojson "deprecationMessage") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : branch)
 
@@ -697,8 +664,7 @@ let sensor_of_yojson tree path =
      unit_ = option_of_yojson (value_for_key string__of_yojson "unit") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      data_type = value_for_key node_data_type_of_yojson "dataType" _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : sensor)
 
@@ -718,8 +684,7 @@ let actuator_of_yojson tree path =
      unit_ = option_of_yojson (value_for_key string__of_yojson "unit") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      data_type = value_for_key node_data_type_of_yojson "dataType" _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : actuator)
 
@@ -738,8 +703,7 @@ let attribute_of_yojson tree path =
      unit_ = option_of_yojson (value_for_key string__of_yojson "unit") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      data_type = value_for_key node_data_type_of_yojson "dataType" _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : attribute)
 
@@ -750,8 +714,7 @@ let custom_struct_of_yojson tree path =
      deprecation_message =
        option_of_yojson (value_for_key message_of_yojson "deprecationMessage") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : custom_struct)
 
@@ -776,8 +739,7 @@ let custom_property_of_yojson tree path =
      data_encoding =
        option_of_yojson (value_for_key node_data_encoding_of_yojson "dataEncoding") _list path;
      data_type = value_for_key node_data_type_of_yojson "dataType" _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" string__of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key string__of_yojson "fullyQualifiedName" _list path;
    }
     : custom_property)
 
@@ -804,7 +766,7 @@ let update_signal_catalog_request_of_yojson tree path =
      nodes_to_update = option_of_yojson (value_for_key nodes_of_yojson "nodesToUpdate") _list path;
      nodes_to_add = option_of_yojson (value_for_key nodes_of_yojson "nodesToAdd") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_signal_catalog_request)
 
@@ -820,8 +782,8 @@ let invalid_node_exception_of_yojson tree path =
 let update_model_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_model_manifest_response)
 
@@ -833,7 +795,7 @@ let update_model_manifest_request_of_yojson tree path =
        option_of_yojson (value_for_key node_paths_of_yojson "nodesToRemove") _list path;
      nodes_to_add = option_of_yojson (value_for_key node_paths_of_yojson "nodesToAdd") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_model_manifest_request)
 
@@ -849,15 +811,15 @@ let update_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path;
+     fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path;
    }
     : update_fleet_request)
 
 let update_decoder_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_decoder_manifest_response)
 
@@ -891,8 +853,8 @@ let can_signal_of_yojson tree path =
        option_of_yojson (value_for_key signal_value_type_of_yojson "signalValueType") _list path;
      name = option_of_yojson (value_for_key can_signal_name_of_yojson "name") _list path;
      length = value_for_key_or ~default:0 non_negative_integer_of_yojson "length" _list path;
-     factor = value_for_key_or ~default:0. double_of_yojson "factor" _list path;
-     offset = value_for_key_or ~default:0. double_of_yojson "offset" _list path;
+     factor = value_for_key double_of_yojson "factor" _list path;
+     offset = value_for_key double_of_yojson "offset" _list path;
      start_bit = value_for_key_or ~default:0 non_negative_integer_of_yojson "startBit" _list path;
      is_signed =
        value_for_key_or ~default:false
@@ -922,15 +884,14 @@ let obd_signal_of_yojson tree path =
        option_of_yojson (value_for_key obd_bitmask_length_of_yojson "bitMaskLength") _list path;
      bit_right_shift =
        Some (value_for_key_or ~default:0 non_negative_integer_of_yojson "bitRightShift" _list path);
-     byte_length = value_for_key_or ~default:0 obd_byte_length_of_yojson "byteLength" _list path;
+     byte_length = value_for_key obd_byte_length_of_yojson "byteLength" _list path;
      start_byte = value_for_key_or ~default:0 non_negative_integer_of_yojson "startByte" _list path;
-     offset = value_for_key_or ~default:0. double_of_yojson "offset" _list path;
-     scaling = value_for_key_or ~default:0. double_of_yojson "scaling" _list path;
+     offset = value_for_key double_of_yojson "offset" _list path;
+     scaling = value_for_key double_of_yojson "scaling" _list path;
      pid = value_for_key_or ~default:0 non_negative_integer_of_yojson "pid" _list path;
      service_mode =
        value_for_key_or ~default:0 non_negative_integer_of_yojson "serviceMode" _list path;
-     pid_response_length =
-       value_for_key_or ~default:0 positive_integer_of_yojson "pidResponseLength" _list path;
+     pid_response_length = value_for_key positive_integer_of_yojson "pidResponseLength" _list path;
    }
     : obd_signal)
 
@@ -1010,8 +971,7 @@ and structured_message_field_name_and_data_type_pair_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      data_type = value_for_key structured_message_of_yojson "dataType" _list path;
-     field_name =
-       value_for_key_or ~default:"" structure_message_name_of_yojson "fieldName" _list path;
+     field_name = value_for_key structure_message_name_of_yojson "fieldName" _list path;
    }
     : structured_message_field_name_and_data_type_pair)
 
@@ -1022,7 +982,7 @@ and structured_message_list_definition_of_yojson tree path =
        Some (value_for_key_or ~default:0 non_negative_integer_of_yojson "capacity" _list path);
      list_type = value_for_key structured_message_list_type_of_yojson "listType" _list path;
      member_type = value_for_key structured_message_of_yojson "memberType" _list path;
-     name = value_for_key_or ~default:"" structure_message_name_of_yojson "name" _list path;
+     name = value_for_key structure_message_name_of_yojson "name" _list path;
    }
     : structured_message_list_definition)
 
@@ -1030,7 +990,7 @@ let message_signal_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      structured_message = value_for_key structured_message_of_yojson "structuredMessage" _list path;
-     topic_name = value_for_key_or ~default:"" topic_name_of_yojson "topicName" _list path;
+     topic_name = value_for_key topic_name_of_yojson "topicName" _list path;
    }
     : message_signal)
 
@@ -1038,8 +998,7 @@ let custom_decoding_id_of_yojson = string_of_yojson
 
 let custom_decoding_signal_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ id = value_for_key_or ~default:"" custom_decoding_id_of_yojson "id" _list path }
-    : custom_decoding_signal)
+  ({ id = value_for_key custom_decoding_id_of_yojson "id" _list path } : custom_decoding_signal)
 
 let signal_decoder_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1052,10 +1011,10 @@ let signal_decoder_of_yojson tree path =
        option_of_yojson (value_for_key message_signal_of_yojson "messageSignal") _list path;
      obd_signal = option_of_yojson (value_for_key obd_signal_of_yojson "obdSignal") _list path;
      can_signal = option_of_yojson (value_for_key can_signal_of_yojson "canSignal") _list path;
-     interface_id = value_for_key_or ~default:"" interface_id_of_yojson "interfaceId" _list path;
+     interface_id = value_for_key interface_id_of_yojson "interfaceId" _list path;
      type_ = value_for_key signal_decoder_type_of_yojson "type" _list path;
      fully_qualified_name =
-       value_for_key_or ~default:"" fully_qualified_name_of_yojson "fullyQualifiedName" _list path;
+       value_for_key fully_qualified_name_of_yojson "fullyQualifiedName" _list path;
    }
     : signal_decoder)
 
@@ -1085,7 +1044,7 @@ let can_interface_of_yojson tree path =
        option_of_yojson (value_for_key protocol_version_of_yojson "protocolVersion") _list path;
      protocol_name =
        option_of_yojson (value_for_key protocol_name_of_yojson "protocolName") _list path;
-     name = value_for_key_or ~default:"" can_interface_name_of_yojson "name" _list path;
+     name = value_for_key can_interface_name_of_yojson "name" _list path;
    }
     : can_interface)
 
@@ -1116,7 +1075,7 @@ let obd_interface_of_yojson tree path =
      obd_standard = option_of_yojson (value_for_key obd_standard_of_yojson "obdStandard") _list path;
      request_message_id =
        value_for_key_or ~default:0 non_negative_integer_of_yojson "requestMessageId" _list path;
-     name = value_for_key_or ~default:"" obd_interface_name_of_yojson "name" _list path;
+     name = value_for_key obd_interface_name_of_yojson "name" _list path;
    }
     : obd_interface)
 
@@ -1124,11 +1083,7 @@ let custom_decoding_signal_interface_name_of_yojson = string_of_yojson
 
 let custom_decoding_interface_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     name =
-       value_for_key_or ~default:"" custom_decoding_signal_interface_name_of_yojson "name" _list
-         path;
-   }
+  ({ name = value_for_key custom_decoding_signal_interface_name_of_yojson "name" _list path }
     : custom_decoding_interface)
 
 let network_interface_of_yojson tree path =
@@ -1145,7 +1100,7 @@ let network_interface_of_yojson tree path =
      can_interface =
        option_of_yojson (value_for_key can_interface_of_yojson "canInterface") _list path;
      type_ = value_for_key network_interface_type_of_yojson "type" _list path;
-     interface_id = value_for_key_or ~default:"" interface_id_of_yojson "interfaceId" _list path;
+     interface_id = value_for_key interface_id_of_yojson "interfaceId" _list path;
    }
     : network_interface)
 
@@ -1190,7 +1145,7 @@ let update_decoder_manifest_request_of_yojson tree path =
      signal_decoders_to_add =
        option_of_yojson (value_for_key signal_decoders_of_yojson "signalDecodersToAdd") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : update_decoder_manifest_request)
 
@@ -1316,7 +1271,7 @@ let update_campaign_request_of_yojson tree path =
          (value_for_key data_extra_dimension_node_path_list_of_yojson "dataExtraDimensions")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" campaign_name_of_yojson "name" _list path;
+     name = value_for_key campaign_name_of_yojson "name" _list path;
    }
     : update_campaign_request)
 
@@ -1330,9 +1285,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -1353,10 +1307,9 @@ let timestream_resources_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      timestream_table_name =
-       value_for_key_or ~default:"" timestream_table_name_of_yojson "timestreamTableName" _list path;
+       value_for_key timestream_table_name_of_yojson "timestreamTableName" _list path;
      timestream_database_name =
-       value_for_key_or ~default:"" timestream_database_name_of_yojson "timestreamDatabaseName"
-         _list path;
+       value_for_key timestream_database_name_of_yojson "timestreamDatabaseName" _list path;
    }
     : timestream_resources)
 
@@ -1382,10 +1335,9 @@ let timestream_registration_response_of_yojson tree path =
      timestream_database_arn =
        option_of_yojson (value_for_key arn_of_yojson "timestreamDatabaseArn") _list path;
      timestream_table_name =
-       value_for_key_or ~default:"" timestream_table_name_of_yojson "timestreamTableName" _list path;
+       value_for_key timestream_table_name_of_yojson "timestreamTableName" _list path;
      timestream_database_name =
-       value_for_key_or ~default:"" timestream_database_name_of_yojson "timestreamDatabaseName"
-         _list path;
+       value_for_key timestream_database_name_of_yojson "timestreamDatabaseName" _list path;
    }
     : timestream_registration_response)
 
@@ -1394,10 +1346,9 @@ let iam_role_arn_of_yojson = string_of_yojson
 let timestream_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     execution_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "executionRoleArn" _list path;
+     execution_role_arn = value_for_key iam_role_arn_of_yojson "executionRoleArn" _list path;
      timestream_table_arn =
-       value_for_key_or ~default:"" timestream_table_arn_of_yojson "timestreamTableArn" _list path;
+       value_for_key timestream_table_arn_of_yojson "timestreamTableArn" _list path;
    }
     : timestream_config)
 
@@ -1405,13 +1356,13 @@ let time_based_signal_fetch_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      execution_frequency_ms =
-       value_for_key_or ~default:0L positive_long_of_yojson "executionFrequencyMs" _list path;
+       value_for_key positive_long_of_yojson "executionFrequencyMs" _list path;
    }
     : time_based_signal_fetch_config)
 
 let time_based_collection_scheme_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ period_ms = value_for_key_or ~default:0L collection_period_ms_of_yojson "periodMs" _list path }
+  ({ period_ms = value_for_key collection_period_ms_of_yojson "periodMs" _list path }
     : time_based_collection_scheme)
 
 let tag_resource_response_of_yojson tree path =
@@ -1421,9 +1372,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -1443,8 +1393,7 @@ let storage_minimum_time_to_live_unit_of_yojson (tree : t) path =
 let storage_minimum_time_to_live_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value =
-       value_for_key_or ~default:0 storage_minimum_time_to_live_value_of_yojson "value" _list path;
+     value = value_for_key storage_minimum_time_to_live_value_of_yojson "value" _list path;
      unit_ = value_for_key storage_minimum_time_to_live_unit_of_yojson "unit" _list path;
    }
     : storage_minimum_time_to_live)
@@ -1465,7 +1414,7 @@ let storage_maximum_size_unit_of_yojson (tree : t) path =
 let storage_maximum_size_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:0 storage_maximum_size_value_of_yojson "value" _list path;
+     value = value_for_key storage_maximum_size_value_of_yojson "value" _list path;
      unit_ = value_for_key storage_maximum_size_unit_of_yojson "unit" _list path;
    }
     : storage_maximum_size)
@@ -1533,7 +1482,7 @@ let signal_information_of_yojson tree path =
        option_of_yojson (value_for_key uint32_of_yojson "minimumSamplingIntervalMs") _list path;
      max_sample_count =
        option_of_yojson (value_for_key max_sample_count_of_yojson "maxSampleCount") _list path;
-     name = value_for_key_or ~default:"" wildcard_signal_name_of_yojson "name" _list path;
+     name = value_for_key wildcard_signal_name_of_yojson "name" _list path;
    }
     : signal_information)
 
@@ -1545,8 +1494,7 @@ let condition_based_signal_fetch_config_of_yojson tree path =
   ({
      trigger_mode = value_for_key trigger_mode_of_yojson "triggerMode" _list path;
      condition_expression =
-       value_for_key_or ~default:"" fetch_config_event_expression_of_yojson "conditionExpression"
-         _list path;
+       value_for_key fetch_config_event_expression_of_yojson "conditionExpression" _list path;
    }
     : condition_based_signal_fetch_config)
 
@@ -1564,15 +1512,14 @@ let event_expression_list_of_yojson tree path =
 let signal_fetch_information_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     actions = value_for_key_or ~default:[] event_expression_list_of_yojson "actions" _list path;
+     actions = value_for_key event_expression_list_of_yojson "actions" _list path;
      condition_language_version =
        option_of_yojson
          (value_for_key language_version_of_yojson "conditionLanguageVersion")
          _list path;
      signal_fetch_config =
        value_for_key signal_fetch_config_of_yojson "signalFetchConfig" _list path;
-     fully_qualified_name =
-       value_for_key_or ~default:"" node_path_of_yojson "fullyQualifiedName" _list path;
+     fully_qualified_name = value_for_key node_path_of_yojson "fullyQualifiedName" _list path;
    }
     : signal_fetch_information)
 
@@ -1601,30 +1548,20 @@ let s3_config_of_yojson tree path =
          (value_for_key storage_compression_format_of_yojson "storageCompressionFormat")
          _list path;
      data_format = option_of_yojson (value_for_key data_format_of_yojson "dataFormat") _list path;
-     bucket_arn = value_for_key_or ~default:"" s3_bucket_arn_of_yojson "bucketArn" _list path;
+     bucket_arn = value_for_key s3_bucket_arn_of_yojson "bucketArn" _list path;
    }
     : s3_config)
 
 let iam_resources_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ role_arn = value_for_key_or ~default:"" iam_role_arn_of_yojson "roleArn" _list path }
-    : iam_resources)
+  ({ role_arn = value_for_key iam_role_arn_of_yojson "roleArn" _list path } : iam_resources)
 
 let register_account_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
-     iam_resources =
-       value_for_key_or
-         ~default:({ role_arn = "" } : iam_resources)
-         iam_resources_of_yojson "iamResources" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
+     iam_resources = value_for_key iam_resources_of_yojson "iamResources" _list path;
      timestream_resources =
        option_of_yojson
          (value_for_key timestream_resources_of_yojson "timestreamResources")
@@ -1749,10 +1686,8 @@ let can_dbc_definition_of_yojson tree path =
   ({
      signals_map =
        option_of_yojson (value_for_key model_signals_map_of_yojson "signalsMap") _list path;
-     can_dbc_files =
-       value_for_key_or ~default:[] network_files_list_of_yojson "canDbcFiles" _list path;
-     network_interface =
-       value_for_key_or ~default:"" interface_id_of_yojson "networkInterface" _list path;
+     can_dbc_files = value_for_key network_files_list_of_yojson "canDbcFiles" _list path;
+     network_interface = value_for_key interface_id_of_yojson "networkInterface" _list path;
    }
     : can_dbc_definition)
 
@@ -1772,10 +1707,8 @@ let mqtt_topic_arn_of_yojson = string_of_yojson
 let mqtt_topic_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     execution_role_arn =
-       value_for_key_or ~default:"" iam_role_arn_of_yojson "executionRoleArn" _list path;
-     mqtt_topic_arn =
-       value_for_key_or ~default:"" mqtt_topic_arn_of_yojson "mqttTopicArn" _list path;
+     execution_role_arn = value_for_key iam_role_arn_of_yojson "executionRoleArn" _list path;
+     mqtt_topic_arn = value_for_key mqtt_topic_arn_of_yojson "mqttTopicArn" _list path;
    }
     : mqtt_topic_config)
 
@@ -1826,7 +1759,7 @@ let list_vehicles_in_fleet_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path;
+     fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path;
    }
     : list_vehicles_in_fleet_request)
 
@@ -1837,10 +1770,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
+  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
     : list_tags_for_resource_request)
 
 let list_state_templates_response_of_yojson tree path =
@@ -1894,7 +1824,7 @@ let list_signal_catalog_nodes_request_of_yojson tree path =
        option_of_yojson (value_for_key signal_node_type_of_yojson "signalNodeType") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : list_signal_catalog_nodes_request)
 
@@ -1932,7 +1862,7 @@ let list_model_manifest_nodes_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : list_model_manifest_nodes_request)
 
@@ -1968,7 +1898,7 @@ let list_fleets_for_vehicle_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : list_fleets_for_vehicle_request)
 
@@ -2007,7 +1937,7 @@ let list_decoder_manifest_signals_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : list_decoder_manifest_signals_request)
 
@@ -2025,7 +1955,7 @@ let list_decoder_manifest_network_interfaces_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : list_decoder_manifest_network_interfaces_request)
 
@@ -2061,7 +1991,7 @@ let get_vehicle_status_response_of_yojson tree path =
 let get_vehicle_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
    }
@@ -2074,21 +2004,15 @@ let iam_registration_response_of_yojson tree path =
        option_of_yojson (value_for_key error_message_of_yojson "errorMessage") _list path;
      registration_status =
        value_for_key registration_status_of_yojson "registrationStatus" _list path;
-     role_arn = value_for_key_or ~default:"" arn_of_yojson "roleArn" _list path;
+     role_arn = value_for_key arn_of_yojson "roleArn" _list path;
    }
     : iam_registration_response)
 
 let get_register_account_status_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      iam_registration_response =
        value_for_key iam_registration_response_of_yojson "iamRegistrationResponse" _list path;
      timestream_registration_response =
@@ -2097,7 +2021,7 @@ let get_register_account_status_response_of_yojson tree path =
          _list path;
      account_status = value_for_key registration_status_of_yojson "accountStatus" _list path;
      customer_account_id =
-       value_for_key_or ~default:"" customer_account_id_of_yojson "customerAccountId" _list path;
+       value_for_key customer_account_id_of_yojson "customerAccountId" _list path;
    }
     : get_register_account_status_response)
 
@@ -2151,10 +2075,7 @@ let batch_update_vehicle_response_of_yojson tree path =
 
 let batch_update_vehicle_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vehicles =
-       value_for_key_or ~default:[] update_vehicle_request_items_of_yojson "vehicles" _list path;
-   }
+  ({ vehicles = value_for_key update_vehicle_request_items_of_yojson "vehicles" _list path }
     : batch_update_vehicle_request)
 
 let batch_create_vehicle_response_of_yojson tree path =
@@ -2168,17 +2089,14 @@ let batch_create_vehicle_response_of_yojson tree path =
 
 let batch_create_vehicle_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vehicles =
-       value_for_key_or ~default:[] create_vehicle_request_items_of_yojson "vehicles" _list path;
-   }
+  ({ vehicles = value_for_key create_vehicle_request_items_of_yojson "vehicles" _list path }
     : batch_create_vehicle_request)
 
 let import_signal_catalog_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : import_signal_catalog_response)
 
@@ -2195,15 +2113,15 @@ let import_signal_catalog_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      vss = option_of_yojson (value_for_key formatted_vss_of_yojson "vss") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : import_signal_catalog_request)
 
 let import_decoder_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : import_decoder_manifest_response)
 
@@ -2211,9 +2129,8 @@ let import_decoder_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      network_file_definitions =
-       value_for_key_or ~default:[] network_file_definitions_of_yojson "networkFileDefinitions"
-         _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+       value_for_key network_file_definitions_of_yojson "networkFileDefinitions" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : import_decoder_manifest_request)
 
@@ -2239,7 +2156,7 @@ let get_vehicle_response_of_yojson tree path =
 
 let get_vehicle_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path }
+  ({ vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path }
     : get_vehicle_request)
 
 let get_state_template_response_of_yojson tree path =
@@ -2273,106 +2190,77 @@ let get_state_template_response_of_yojson tree path =
 
 let get_state_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" resource_identifier_of_yojson "identifier" _list path;
-   }
+  ({ identifier = value_for_key resource_identifier_of_yojson "identifier" _list path }
     : get_state_template_request)
 
 let get_signal_catalog_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      node_counts = option_of_yojson (value_for_key node_counts_of_yojson "nodeCounts") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : get_signal_catalog_response)
 
 let get_signal_catalog_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
-    : get_signal_catalog_request)
+  ({ name = value_for_key resource_name_of_yojson "name" _list path } : get_signal_catalog_request)
 
 let get_model_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      status = option_of_yojson (value_for_key manifest_status_of_yojson "status") _list path;
      signal_catalog_arn =
        option_of_yojson (value_for_key arn_of_yojson "signalCatalogArn") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : get_model_manifest_response)
 
 let get_model_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
-    : get_model_manifest_request)
+  ({ name = value_for_key resource_name_of_yojson "name" _list path } : get_model_manifest_request)
 
 let get_fleet_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     id = value_for_key_or ~default:"" fleet_id_of_yojson "id" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     id = value_for_key fleet_id_of_yojson "id" _list path;
    }
     : get_fleet_response)
 
 let get_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path }
-    : get_fleet_request)
+  ({ fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path } : get_fleet_request)
 
 let get_decoder_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message = option_of_yojson (value_for_key message_of_yojson "message") _list path;
-     last_modification_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "lastModificationTime" _list path;
-     creation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationTime" _list path;
+     last_modification_time = value_for_key timestamp_of_yojson "lastModificationTime" _list path;
+     creation_time = value_for_key timestamp_of_yojson "creationTime" _list path;
      status = option_of_yojson (value_for_key manifest_status_of_yojson "status") _list path;
      model_manifest_arn =
        option_of_yojson (value_for_key arn_of_yojson "modelManifestArn") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key string__of_yojson "name" _list path;
    }
     : get_decoder_manifest_response)
 
 let get_decoder_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
+  ({ name = value_for_key resource_name_of_yojson "name" _list path }
     : get_decoder_manifest_request)
 
 let diagnostics_mode_of_yojson (tree : t) path =
@@ -2403,7 +2291,7 @@ let condition_based_collection_scheme_of_yojson tree path =
      trigger_mode = option_of_yojson (value_for_key trigger_mode_of_yojson "triggerMode") _list path;
      minimum_trigger_interval_ms =
        option_of_yojson (value_for_key uint32_of_yojson "minimumTriggerIntervalMs") _list path;
-     expression = value_for_key_or ~default:"" event_expression_of_yojson "expression" _list path;
+     expression = value_for_key event_expression_of_yojson "expression" _list path;
    }
     : condition_based_collection_scheme)
 
@@ -2435,8 +2323,7 @@ let data_partition_storage_options_of_yojson tree path =
   ({
      minimum_time_to_live =
        value_for_key storage_minimum_time_to_live_of_yojson "minimumTimeToLive" _list path;
-     storage_location =
-       value_for_key_or ~default:"" storage_location_of_yojson "storageLocation" _list path;
+     storage_location = value_for_key storage_location_of_yojson "storageLocation" _list path;
      maximum_size = value_for_key storage_maximum_size_of_yojson "maximumSize" _list path;
    }
     : data_partition_storage_options)
@@ -2448,7 +2335,7 @@ let data_partition_upload_options_of_yojson tree path =
        option_of_yojson
          (value_for_key language_version_of_yojson "conditionLanguageVersion")
          _list path;
-     expression = value_for_key_or ~default:"" event_expression_of_yojson "expression" _list path;
+     expression = value_for_key event_expression_of_yojson "expression" _list path;
    }
     : data_partition_upload_options)
 
@@ -2461,7 +2348,7 @@ let data_partition_of_yojson tree path =
          _list path;
      storage_options =
        value_for_key data_partition_storage_options_of_yojson "storageOptions" _list path;
-     id = value_for_key_or ~default:"" data_partition_id_of_yojson "id" _list path;
+     id = value_for_key data_partition_id_of_yojson "id" _list path;
    }
     : data_partition)
 
@@ -2515,8 +2402,7 @@ let get_campaign_response_of_yojson tree path =
 
 let get_campaign_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" campaign_name_of_yojson "name" _list path }
-    : get_campaign_request)
+  ({ name = value_for_key campaign_name_of_yojson "name" _list path } : get_campaign_request)
 
 let disassociate_vehicle_fleet_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2525,22 +2411,22 @@ let disassociate_vehicle_fleet_response_of_yojson tree path =
 let disassociate_vehicle_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : disassociate_vehicle_fleet_request)
 
 let delete_vehicle_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : delete_vehicle_response)
 
 let delete_vehicle_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path }
+  ({ vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path }
     : delete_vehicle_request)
 
 let delete_state_template_response_of_yojson tree path =
@@ -2554,35 +2440,33 @@ let delete_state_template_response_of_yojson tree path =
 
 let delete_state_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     identifier = value_for_key_or ~default:"" resource_identifier_of_yojson "identifier" _list path;
-   }
+  ({ identifier = value_for_key resource_identifier_of_yojson "identifier" _list path }
     : delete_state_template_request)
 
 let delete_signal_catalog_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : delete_signal_catalog_response)
 
 let delete_signal_catalog_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
+  ({ name = value_for_key resource_name_of_yojson "name" _list path }
     : delete_signal_catalog_request)
 
 let delete_model_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : delete_model_manifest_response)
 
 let delete_model_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
+  ({ name = value_for_key resource_name_of_yojson "name" _list path }
     : delete_model_manifest_request)
 
 let delete_fleet_response_of_yojson tree path =
@@ -2595,20 +2479,19 @@ let delete_fleet_response_of_yojson tree path =
 
 let delete_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path }
-    : delete_fleet_request)
+  ({ fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path } : delete_fleet_request)
 
 let delete_decoder_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : delete_decoder_manifest_response)
 
 let delete_decoder_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path }
+  ({ name = value_for_key resource_name_of_yojson "name" _list path }
     : delete_decoder_manifest_request)
 
 let delete_campaign_response_of_yojson tree path =
@@ -2621,8 +2504,7 @@ let delete_campaign_response_of_yojson tree path =
 
 let delete_campaign_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" campaign_name_of_yojson "name" _list path }
-    : delete_campaign_request)
+  ({ name = value_for_key campaign_name_of_yojson "name" _list path } : delete_campaign_request)
 
 let create_vehicle_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2646,10 +2528,9 @@ let create_vehicle_request_of_yojson tree path =
          (value_for_key vehicle_association_behavior_of_yojson "associationBehavior")
          _list path;
      attributes = option_of_yojson (value_for_key attributes_map_of_yojson "attributes") _list path;
-     decoder_manifest_arn =
-       value_for_key_or ~default:"" arn_of_yojson "decoderManifestArn" _list path;
-     model_manifest_arn = value_for_key_or ~default:"" arn_of_yojson "modelManifestArn" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     decoder_manifest_arn = value_for_key arn_of_yojson "decoderManifestArn" _list path;
+     model_manifest_arn = value_for_key arn_of_yojson "modelManifestArn" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : create_vehicle_request)
 
@@ -2677,19 +2558,18 @@ let create_state_template_request_of_yojson tree path =
             "dataExtraDimensions")
          _list path;
      state_template_properties =
-       value_for_key_or ~default:[] state_template_properties_of_yojson "stateTemplateProperties"
-         _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
+       value_for_key state_template_properties_of_yojson "stateTemplateProperties" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_state_template_request)
 
 let create_signal_catalog_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_signal_catalog_response)
 
@@ -2699,15 +2579,15 @@ let create_signal_catalog_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
      nodes = option_of_yojson (value_for_key nodes_of_yojson "nodes") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_signal_catalog_request)
 
 let create_model_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_model_manifest_response)
 
@@ -2715,18 +2595,18 @@ let create_model_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
-     nodes = value_for_key_or ~default:[] list_of_strings_of_yojson "nodes" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
+     nodes = value_for_key list_of_strings_of_yojson "nodes" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_model_manifest_request)
 
 let create_fleet_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     id = value_for_key_or ~default:"" fleet_id_of_yojson "id" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     id = value_for_key fleet_id_of_yojson "id" _list path;
    }
     : create_fleet_response)
 
@@ -2734,17 +2614,17 @@ let create_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path;
+     fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path;
    }
     : create_fleet_request)
 
 let create_decoder_manifest_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     arn = value_for_key_or ~default:"" arn_of_yojson "arn" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     arn = value_for_key arn_of_yojson "arn" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_decoder_manifest_response)
 
@@ -2760,9 +2640,9 @@ let create_decoder_manifest_request_of_yojson tree path =
        option_of_yojson (value_for_key network_interfaces_of_yojson "networkInterfaces") _list path;
      signal_decoders =
        option_of_yojson (value_for_key signal_decoders_of_yojson "signalDecoders") _list path;
-     model_manifest_arn = value_for_key_or ~default:"" arn_of_yojson "modelManifestArn" _list path;
+     model_manifest_arn = value_for_key arn_of_yojson "modelManifestArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "name" _list path;
+     name = value_for_key resource_name_of_yojson "name" _list path;
    }
     : create_decoder_manifest_request)
 
@@ -2807,10 +2687,10 @@ let create_campaign_request_of_yojson tree path =
        option_of_yojson (value_for_key uint32_of_yojson "postTriggerCollectionDuration") _list path;
      expiry_time = option_of_yojson (value_for_key timestamp_of_yojson "expiryTime") _list path;
      start_time = option_of_yojson (value_for_key timestamp_of_yojson "startTime") _list path;
-     target_arn = value_for_key_or ~default:"" arn_of_yojson "targetArn" _list path;
-     signal_catalog_arn = value_for_key_or ~default:"" arn_of_yojson "signalCatalogArn" _list path;
+     target_arn = value_for_key arn_of_yojson "targetArn" _list path;
+     signal_catalog_arn = value_for_key arn_of_yojson "signalCatalogArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" campaign_name_of_yojson "name" _list path;
+     name = value_for_key campaign_name_of_yojson "name" _list path;
    }
     : create_campaign_request)
 
@@ -2821,7 +2701,7 @@ let associate_vehicle_fleet_response_of_yojson tree path =
 let associate_vehicle_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     fleet_id = value_for_key_or ~default:"" fleet_id_of_yojson "fleetId" _list path;
-     vehicle_name = value_for_key_or ~default:"" vehicle_name_of_yojson "vehicleName" _list path;
+     fleet_id = value_for_key fleet_id_of_yojson "fleetId" _list path;
+     vehicle_name = value_for_key vehicle_name_of_yojson "vehicleName" _list path;
    }
     : associate_vehicle_fleet_request)

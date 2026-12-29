@@ -1,6 +1,4 @@
-(** Values a client fills in for structure members left unset: [@default] values and the zero values
-    of client error correction
-    (https://smithy.io/2.0/spec/aggregate-types.html#client-error-correction).
+(** The [@default] values a client fills in for structure members absent from a response.
 
     Generated fields keep their types (members without [@required] stay [option]), so defaults only
     change what an absent member deserialises to. Serialisers deliberately never send a default for
@@ -121,60 +119,14 @@ let effective_default ~(structure : Shape.structureShapeDetails) (member : Shape
   in
   if ignored then None else default_value member.traits
 
-let rec zero_value ~shape_resolver ~namespace_resolver ~visiting target =
-  let open Shape in
-  Shape_resolver.find_shape_by_name ~name:target shape_resolver
-  |> Option.bind ~f:(fun shape ->
-      match shape with
-      | StringShape _ -> Some (const_str "")
-      | BooleanShape _ -> Some (construct "false")
-      | ByteShape _ | ShortShape _ | IntegerShape _ -> Some (int_const 0)
-      | LongShape _ -> Some (B.pexp_constant (Pconst_integer ("0", Some 'L')))
-      | FloatShape _ | DoubleShape _ -> Some (float_const 0.)
-      | BigIntegerShape _ -> Some (apply (core_types [ "BigInt"; "of_int" ]) [ int_const 0 ])
-      | BigDecimalShape _ ->
-          Some (apply (core_types [ "BigDecimal"; "of_string" ]) [ const_str "0" ])
-      | TimestampShape _ -> Some (timestamp_of_seconds 0.)
-      | BlobShape _ -> Some [%expr Stdlib.Bytes.empty]
-      | DocumentShape -> Some (B.pexp_variant "Null" None)
-      | ListShape _ | SetShape _ | MapShape _ -> Some empty_list
-      | UnitShape | StructureShape { members = []; _ } -> Some (construct "()")
-      | StructureShape structure when not (Set.mem visiting target) ->
-          structure_value ~shape_resolver ~namespace_resolver ~visiting:(Set.add visiting target)
-            target structure
-      (* Generated enums and unions have no unknown variant to fall back on. *)
-      | _ -> None)
-
-(** The value [member] takes when absent from a response: its effective default, or for a required
-    member (only reachable when a response omits it) its default or zero value. [None] means there
-    is nothing to fill in: an optional member stays [None], a required member without a zero value
-    is a deserialisation error. *)
-and absent_value ?(visiting = Set.empty (module String)) ~shape_resolver ~namespace_resolver
-    ~(structure : Shape.structureShapeDetails) (member : Shape.member) =
-  let member_literal json = literal ~shape_resolver ~namespace_resolver member.target json in
-  if not (Trait.hasTrait member.traits Trait.isRequiredTrait) then
-    effective_default ~structure member |> Option.bind ~f:member_literal
-  else if Trait.hasTrait member.traits Trait.isClientOptionalTrait then
-    zero_value ~shape_resolver ~namespace_resolver ~visiting member.target
-  else (
-    match Option.bind (default_value member.traits) ~f:member_literal with
-    | Some default -> Some default
-    | None -> zero_value ~shape_resolver ~namespace_resolver ~visiting member.target)
-
-(* A structure deserialised from an empty object, if every required member can be filled. *)
-and structure_value ~shape_resolver ~namespace_resolver ~visiting target
-    (structure : Shape.structureShapeDetails) =
-  List.map structure.members ~f:(fun member ->
-      let value = absent_value ~visiting ~shape_resolver ~namespace_resolver ~structure member in
-      let field =
-        if Trait.hasTrait member.traits Trait.isRequiredTrait then value
-        else
-          Some
-            (Option.value_map value ~default:(construct "None") ~f:(fun v ->
-                 construct "Some" ~arg:v))
-      in
-      Option.map field ~f:(fun field ->
-          (lident_noloc (SafeNames.safeMemberName member.name), field)))
-  |> Option.all
-  |> Option.map ~f:(fun fields ->
-      B.pexp_record fields None |> type_constraint ~namespace_resolver target)
+(** The value [member] takes when absent from a response. [None] means there is nothing to fill in:
+    an optional member stays [None] and a required member is a deserialisation error. A required
+    member has no other representation than its default, so it takes it even where
+    {!effective_default} ignores it. *)
+let absent_value ~shape_resolver ~namespace_resolver ~(structure : Shape.structureShapeDetails)
+    (member : Shape.member) =
+  let default =
+    if Trait.hasTrait member.traits Trait.isRequiredTrait then default_value member.traits
+    else effective_default ~structure member
+  in
+  Option.bind default ~f:(literal ~shape_resolver ~namespace_resolver member.target)

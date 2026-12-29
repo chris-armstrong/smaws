@@ -218,8 +218,7 @@ let update_vocabulary_request_of_yojson tree path =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFileUri") _list path;
      phrases = option_of_yojson (value_for_key phrases_of_yojson "Phrases") _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
+     vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path;
    }
     : update_vocabulary_request)
 
@@ -248,8 +247,7 @@ let update_vocabulary_filter_request_of_yojson tree path =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFilterFileUri") _list path;
      words = option_of_yojson (value_for_key words_of_yojson "Words") _list path;
      vocabulary_filter_name =
-       value_for_key_or ~default:"" vocabulary_filter_name_of_yojson "VocabularyFilterName" _list
-         path;
+       value_for_key vocabulary_filter_name_of_yojson "VocabularyFilterName" _list path;
    }
     : update_vocabulary_filter_request)
 
@@ -299,10 +297,9 @@ let update_medical_vocabulary_response_of_yojson tree path =
 let update_medical_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     vocabulary_file_uri = value_for_key_or ~default:"" uri_of_yojson "VocabularyFileUri" _list path;
+     vocabulary_file_uri = value_for_key uri_of_yojson "VocabularyFileUri" _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
+     vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path;
    }
     : update_medical_vocabulary_request)
 
@@ -389,7 +386,7 @@ let string_target_list_of_yojson tree path = list_of_yojson non_empty_string_of_
 let transcript_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     targets = value_for_key_or ~default:[] string_target_list_of_yojson "Targets" _list path;
+     targets = value_for_key string_target_list_of_yojson "Targets" _list path;
      negate = option_of_yojson (value_for_key boolean__of_yojson "Negate") _list path;
      participant_role =
        option_of_yojson (value_for_key participant_role_of_yojson "ParticipantRole") _list path;
@@ -425,8 +422,7 @@ let sentiment_filter_of_yojson tree path =
        option_of_yojson (value_for_key relative_time_range_of_yojson "RelativeTimeRange") _list path;
      absolute_time_range =
        option_of_yojson (value_for_key absolute_time_range_of_yojson "AbsoluteTimeRange") _list path;
-     sentiments =
-       value_for_key_or ~default:[] sentiment_value_list_of_yojson "Sentiments" _list path;
+     sentiments = value_for_key sentiment_value_list_of_yojson "Sentiments" _list path;
    }
     : sentiment_filter)
 
@@ -447,8 +443,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -491,8 +487,8 @@ let update_call_analytics_category_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      input_type = option_of_yojson (value_for_key input_type_of_yojson "InputType") _list path;
-     rules = value_for_key_or ~default:[] rule_list_of_yojson "Rules" _list path;
-     category_name = value_for_key_or ~default:"" category_name_of_yojson "CategoryName" _list path;
+     rules = value_for_key rule_list_of_yojson "Rules" _list path;
+     category_name = value_for_key category_name_of_yojson "CategoryName" _list path;
    }
     : update_call_analytics_category_request)
 
@@ -506,8 +502,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" transcribe_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key transcribe_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -630,7 +626,7 @@ let toxicity_detection_settings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      toxicity_categories =
-       value_for_key_or ~default:[] toxicity_categories_of_yojson "ToxicityCategories" _list path;
+       value_for_key toxicity_categories_of_yojson "ToxicityCategories" _list path;
    }
     : toxicity_detection_settings)
 
@@ -869,8 +865,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn = value_for_key_or ~default:"" transcribe_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key transcribe_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -935,10 +931,7 @@ let start_transcription_job_request_of_yojson tree path =
      output_key = option_of_yojson (value_for_key output_key_of_yojson "OutputKey") _list path;
      output_bucket_name =
        option_of_yojson (value_for_key output_bucket_name_of_yojson "OutputBucketName") _list path;
-     media =
-       value_for_key_or
-         ~default:({ redacted_media_file_uri = None; media_file_uri = None } : media)
-         media_of_yojson "Media" _list path;
+     media = value_for_key media_of_yojson "Media" _list path;
      media_format = option_of_yojson (value_for_key media_format_of_yojson "MediaFormat") _list path;
      media_sample_rate_hertz =
        option_of_yojson
@@ -947,8 +940,7 @@ let start_transcription_job_request_of_yojson tree path =
      language_code =
        option_of_yojson (value_for_key language_code_of_yojson "LanguageCode") _list path;
      transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "TranscriptionJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "TranscriptionJobName" _list path;
    }
     : start_transcription_job_request)
 
@@ -1069,12 +1061,8 @@ let start_medical_transcription_job_request_of_yojson tree path =
      output_encryption_kms_key_id =
        option_of_yojson (value_for_key kms_key_id_of_yojson "OutputEncryptionKMSKeyId") _list path;
      output_key = option_of_yojson (value_for_key output_key_of_yojson "OutputKey") _list path;
-     output_bucket_name =
-       value_for_key_or ~default:"" output_bucket_name_of_yojson "OutputBucketName" _list path;
-     media =
-       value_for_key_or
-         ~default:({ redacted_media_file_uri = None; media_file_uri = None } : media)
-         media_of_yojson "Media" _list path;
+     output_bucket_name = value_for_key output_bucket_name_of_yojson "OutputBucketName" _list path;
+     media = value_for_key media_of_yojson "Media" _list path;
      media_format = option_of_yojson (value_for_key media_format_of_yojson "MediaFormat") _list path;
      media_sample_rate_hertz =
        option_of_yojson
@@ -1082,8 +1070,7 @@ let start_medical_transcription_job_request_of_yojson tree path =
          _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      medical_transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalTranscriptionJobName"
-         _list path;
+       value_for_key transcription_job_name_of_yojson "MedicalTranscriptionJobName" _list path;
    }
     : start_medical_transcription_job_request)
 
@@ -1111,9 +1098,8 @@ let medical_scribe_language_code_of_yojson (tree : t) path =
 let medical_scribe_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     clinical_document_uri =
-       value_for_key_or ~default:"" uri_of_yojson "ClinicalDocumentUri" _list path;
-     transcript_file_uri = value_for_key_or ~default:"" uri_of_yojson "TranscriptFileUri" _list path;
+     clinical_document_uri = value_for_key uri_of_yojson "ClinicalDocumentUri" _list path;
+     transcript_file_uri = value_for_key uri_of_yojson "TranscriptFileUri" _list path;
    }
     : medical_scribe_output)
 
@@ -1280,37 +1266,19 @@ let start_medical_scribe_job_request_of_yojson tree path =
        option_of_yojson
          (value_for_key medical_scribe_channel_definitions_of_yojson "ChannelDefinitions")
          _list path;
-     settings =
-       value_for_key_or
-         ~default:
-           ({
-              clinical_note_generation_settings = None;
-              vocabulary_filter_method = None;
-              vocabulary_filter_name = None;
-              vocabulary_name = None;
-              channel_identification = None;
-              max_speaker_labels = None;
-              show_speaker_labels = None;
-            }
-             : medical_scribe_settings)
-         medical_scribe_settings_of_yojson "Settings" _list path;
+     settings = value_for_key medical_scribe_settings_of_yojson "Settings" _list path;
      data_access_role_arn =
-       value_for_key_or ~default:"" data_access_role_arn_of_yojson "DataAccessRoleArn" _list path;
+       value_for_key data_access_role_arn_of_yojson "DataAccessRoleArn" _list path;
      kms_encryption_context =
        option_of_yojson
          (value_for_key kms_encryption_context_map_of_yojson "KMSEncryptionContext")
          _list path;
      output_encryption_kms_key_id =
        option_of_yojson (value_for_key kms_key_id_of_yojson "OutputEncryptionKMSKeyId") _list path;
-     output_bucket_name =
-       value_for_key_or ~default:"" output_bucket_name_of_yojson "OutputBucketName" _list path;
-     media =
-       value_for_key_or
-         ~default:({ redacted_media_file_uri = None; media_file_uri = None } : media)
-         media_of_yojson "Media" _list path;
+     output_bucket_name = value_for_key output_bucket_name_of_yojson "OutputBucketName" _list path;
+     media = value_for_key media_of_yojson "Media" _list path;
      medical_scribe_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalScribeJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "MedicalScribeJobName" _list path;
    }
     : start_medical_scribe_job_request)
 
@@ -1377,7 +1345,7 @@ let summarization_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      generate_abstractive_summary =
-       value_for_key_or ~default:false boolean__of_yojson "GenerateAbstractiveSummary" _list path;
+       value_for_key boolean__of_yojson "GenerateAbstractiveSummary" _list path;
    }
     : summarization)
 
@@ -1495,13 +1463,9 @@ let start_call_analytics_job_request_of_yojson tree path =
      output_encryption_kms_key_id =
        option_of_yojson (value_for_key kms_key_id_of_yojson "OutputEncryptionKMSKeyId") _list path;
      output_location = option_of_yojson (value_for_key uri_of_yojson "OutputLocation") _list path;
-     media =
-       value_for_key_or
-         ~default:({ redacted_media_file_uri = None; media_file_uri = None } : media)
-         media_of_yojson "Media" _list path;
+     media = value_for_key media_of_yojson "Media" _list path;
      call_analytics_job_name =
-       value_for_key_or ~default:"" call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list
-         path;
+       value_for_key call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list path;
    }
     : start_call_analytics_job_request)
 
@@ -1588,7 +1552,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" transcribe_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key transcribe_arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_medical_vocabularies_response_of_yojson tree path =
@@ -1767,10 +1731,10 @@ let input_data_config_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      data_access_role_arn =
-       value_for_key_or ~default:"" data_access_role_arn_of_yojson "DataAccessRoleArn" _list path;
+       value_for_key data_access_role_arn_of_yojson "DataAccessRoleArn" _list path;
      tuning_data_s3_uri =
        option_of_yojson (value_for_key uri_of_yojson "TuningDataS3Uri") _list path;
-     s3_uri = value_for_key_or ~default:"" uri_of_yojson "S3Uri" _list path;
+     s3_uri = value_for_key uri_of_yojson "S3Uri" _list path;
    }
     : input_data_config)
 
@@ -1911,8 +1875,7 @@ let get_vocabulary_filter_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vocabulary_filter_name =
-       value_for_key_or ~default:"" vocabulary_filter_name_of_yojson "VocabularyFilterName" _list
-         path;
+       value_for_key vocabulary_filter_name_of_yojson "VocabularyFilterName" _list path;
    }
     : get_vocabulary_filter_request)
 
@@ -1935,10 +1898,7 @@ let get_vocabulary_response_of_yojson tree path =
 
 let get_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
-   }
+  ({ vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path }
     : get_vocabulary_request)
 
 let get_transcription_job_response_of_yojson tree path =
@@ -1953,8 +1913,7 @@ let get_transcription_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "TranscriptionJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "TranscriptionJobName" _list path;
    }
     : get_transcription_job_request)
 
@@ -1977,10 +1936,7 @@ let get_medical_vocabulary_response_of_yojson tree path =
 
 let get_medical_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
-   }
+  ({ vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path }
     : get_medical_vocabulary_request)
 
 let get_medical_transcription_job_response_of_yojson tree path =
@@ -1997,8 +1953,7 @@ let get_medical_transcription_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      medical_transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalTranscriptionJobName"
-         _list path;
+       value_for_key transcription_job_name_of_yojson "MedicalTranscriptionJobName" _list path;
    }
     : get_medical_transcription_job_request)
 
@@ -2014,8 +1969,7 @@ let get_medical_scribe_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      medical_scribe_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalScribeJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "MedicalScribeJobName" _list path;
    }
     : get_medical_scribe_job_request)
 
@@ -2031,8 +1985,7 @@ let get_call_analytics_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      call_analytics_job_name =
-       value_for_key_or ~default:"" call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list
-         path;
+       value_for_key call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list path;
    }
     : get_call_analytics_job_request)
 
@@ -2048,9 +2001,7 @@ let get_call_analytics_category_response_of_yojson tree path =
 
 let get_call_analytics_category_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     category_name = value_for_key_or ~default:"" category_name_of_yojson "CategoryName" _list path;
-   }
+  ({ category_name = value_for_key category_name_of_yojson "CategoryName" _list path }
     : get_call_analytics_category_request)
 
 let describe_language_model_response_of_yojson tree path =
@@ -2063,49 +2014,40 @@ let describe_language_model_response_of_yojson tree path =
 
 let describe_language_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
     : describe_language_model_request)
 
 let delete_vocabulary_filter_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      vocabulary_filter_name =
-       value_for_key_or ~default:"" vocabulary_filter_name_of_yojson "VocabularyFilterName" _list
-         path;
+       value_for_key vocabulary_filter_name_of_yojson "VocabularyFilterName" _list path;
    }
     : delete_vocabulary_filter_request)
 
 let delete_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
-   }
+  ({ vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path }
     : delete_vocabulary_request)
 
 let delete_transcription_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "TranscriptionJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "TranscriptionJobName" _list path;
    }
     : delete_transcription_job_request)
 
 let delete_medical_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
-   }
+  ({ vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path }
     : delete_medical_vocabulary_request)
 
 let delete_medical_transcription_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      medical_transcription_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalTranscriptionJobName"
-         _list path;
+       value_for_key transcription_job_name_of_yojson "MedicalTranscriptionJobName" _list path;
    }
     : delete_medical_transcription_job_request)
 
@@ -2113,14 +2055,13 @@ let delete_medical_scribe_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      medical_scribe_job_name =
-       value_for_key_or ~default:"" transcription_job_name_of_yojson "MedicalScribeJobName" _list
-         path;
+       value_for_key transcription_job_name_of_yojson "MedicalScribeJobName" _list path;
    }
     : delete_medical_scribe_job_request)
 
 let delete_language_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path }
+  ({ model_name = value_for_key model_name_of_yojson "ModelName" _list path }
     : delete_language_model_request)
 
 let delete_call_analytics_job_response_of_yojson tree path =
@@ -2131,8 +2072,7 @@ let delete_call_analytics_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      call_analytics_job_name =
-       value_for_key_or ~default:"" call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list
-         path;
+       value_for_key call_analytics_job_name_of_yojson "CallAnalyticsJobName" _list path;
    }
     : delete_call_analytics_job_request)
 
@@ -2142,9 +2082,7 @@ let delete_call_analytics_category_response_of_yojson tree path =
 
 let delete_call_analytics_category_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     category_name = value_for_key_or ~default:"" category_name_of_yojson "CategoryName" _list path;
-   }
+  ({ category_name = value_for_key category_name_of_yojson "CategoryName" _list path }
     : delete_call_analytics_category_request)
 
 let create_vocabulary_filter_response_of_yojson tree path =
@@ -2174,8 +2112,7 @@ let create_vocabulary_filter_request_of_yojson tree path =
      words = option_of_yojson (value_for_key words_of_yojson "Words") _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
      vocabulary_filter_name =
-       value_for_key_or ~default:"" vocabulary_filter_name_of_yojson "VocabularyFilterName" _list
-         path;
+       value_for_key vocabulary_filter_name_of_yojson "VocabularyFilterName" _list path;
    }
     : create_vocabulary_filter_request)
 
@@ -2207,8 +2144,7 @@ let create_vocabulary_request_of_yojson tree path =
        option_of_yojson (value_for_key uri_of_yojson "VocabularyFileUri") _list path;
      phrases = option_of_yojson (value_for_key phrases_of_yojson "Phrases") _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
+     vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path;
    }
     : create_vocabulary_request)
 
@@ -2232,10 +2168,9 @@ let create_medical_vocabulary_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     vocabulary_file_uri = value_for_key_or ~default:"" uri_of_yojson "VocabularyFileUri" _list path;
+     vocabulary_file_uri = value_for_key uri_of_yojson "VocabularyFileUri" _list path;
      language_code = value_for_key language_code_of_yojson "LanguageCode" _list path;
-     vocabulary_name =
-       value_for_key_or ~default:"" vocabulary_name_of_yojson "VocabularyName" _list path;
+     vocabulary_name = value_for_key vocabulary_name_of_yojson "VocabularyName" _list path;
    }
     : create_medical_vocabulary_request)
 
@@ -2257,13 +2192,8 @@ let create_language_model_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     input_data_config =
-       value_for_key_or
-         ~default:
-           ({ data_access_role_arn = ""; tuning_data_s3_uri = None; s3_uri = "" }
-             : input_data_config)
-         input_data_config_of_yojson "InputDataConfig" _list path;
-     model_name = value_for_key_or ~default:"" model_name_of_yojson "ModelName" _list path;
+     input_data_config = value_for_key input_data_config_of_yojson "InputDataConfig" _list path;
+     model_name = value_for_key model_name_of_yojson "ModelName" _list path;
      base_model_name = value_for_key base_model_name_of_yojson "BaseModelName" _list path;
      language_code = value_for_key clm_language_code_of_yojson "LanguageCode" _list path;
    }
@@ -2284,7 +2214,7 @@ let create_call_analytics_category_request_of_yojson tree path =
   ({
      input_type = option_of_yojson (value_for_key input_type_of_yojson "InputType") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
-     rules = value_for_key_or ~default:[] rule_list_of_yojson "Rules" _list path;
-     category_name = value_for_key_or ~default:"" category_name_of_yojson "CategoryName" _list path;
+     rules = value_for_key rule_list_of_yojson "Rules" _list path;
+     category_name = value_for_key category_name_of_yojson "CategoryName" _list path;
    }
     : create_call_analytics_category_request)

@@ -499,12 +499,23 @@ module Deserialiser = struct
                let key_name = SafeNames.safeMemberName mem.name in
                let key = lident_noloc key_name in
                let converter = B.pexp_ident (Location.mknoloc converter_name) in
+               let is_document =
+                 match Shape_resolver.find_shape_by_name ~name:mem.target shape_resolver with
+                 | Some Shape.DocumentShape -> true
+                 | _ -> false
+               in
                let field_value =
                  match
                    ( is_required,
                      Defaults.absent_value ~shape_resolver ~namespace_resolver ~structure:descriptor
                        mem )
                  with
+                 | true, None when is_document ->
+                     [%expr document_for_key [%e converter] [%e const_str mem.name] _list path]
+                 | true, Some default when is_document ->
+                     [%expr
+                       document_for_key ~default:[%e default] [%e converter] [%e const_str mem.name]
+                         _list path]
                  | true, None ->
                      [%expr value_for_key [%e converter] [%e const_str mem.name] _list path]
                  | false, None ->

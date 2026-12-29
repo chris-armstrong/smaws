@@ -49,7 +49,7 @@ let withdraw_byoip_cidr_response_of_yojson tree path =
 
 let withdraw_byoip_cidr_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cidr = value_for_key_or ~default:"" generic_string_of_yojson "Cidr" _list path }
+  ({ cidr = value_for_key generic_string_of_yojson "Cidr" _list path }
     : withdraw_byoip_cidr_request)
 
 let error_message_of_yojson = string_of_yojson
@@ -133,7 +133,7 @@ let update_listener_request_of_yojson tree path =
        option_of_yojson (value_for_key client_affinity_of_yojson "ClientAffinity") _list path;
      protocol = option_of_yojson (value_for_key protocol_of_yojson "Protocol") _list path;
      port_ranges = option_of_yojson (value_for_key port_ranges_of_yojson "PortRanges") _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : update_listener_request)
 
@@ -299,8 +299,7 @@ let update_endpoint_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key endpoint_configurations_of_yojson "EndpointConfigurations")
          _list path;
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
    }
     : update_endpoint_group_request)
 
@@ -329,8 +328,8 @@ let update_custom_routing_listener_response_of_yojson tree path =
 let update_custom_routing_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     port_ranges = value_for_key_or ~default:[] port_ranges_of_yojson "PortRanges" _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+     port_ranges = value_for_key port_ranges_of_yojson "PortRanges" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : update_custom_routing_listener_request)
 
@@ -416,8 +415,7 @@ let update_custom_routing_accelerator_request_of_yojson tree path =
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "IpAddressType") _list path;
      name = option_of_yojson (value_for_key generic_string_of_yojson "Name") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : update_custom_routing_accelerator_request)
 
@@ -452,8 +450,7 @@ let update_custom_routing_accelerator_attributes_request_of_yojson tree path =
        option_of_yojson (value_for_key generic_string_of_yojson "FlowLogsS3Bucket") _list path;
      flow_logs_enabled =
        option_of_yojson (value_for_key generic_boolean_of_yojson "FlowLogsEnabled") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : update_custom_routing_accelerator_attributes_request)
 
@@ -520,8 +517,7 @@ let update_cross_account_attachment_request_of_yojson tree path =
      add_principals =
        option_of_yojson (value_for_key principals_of_yojson "AddPrincipals") _list path;
      name = option_of_yojson (value_for_key attachment_name_of_yojson "Name") _list path;
-     attachment_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AttachmentArn" _list path;
+     attachment_arn = value_for_key generic_string_of_yojson "AttachmentArn" _list path;
    }
     : update_cross_account_attachment_request)
 
@@ -583,8 +579,7 @@ let update_accelerator_request_of_yojson tree path =
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "IpAddressType") _list path;
      name = option_of_yojson (value_for_key generic_string_of_yojson "Name") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : update_accelerator_request)
 
@@ -619,8 +614,7 @@ let update_accelerator_attributes_request_of_yojson tree path =
        option_of_yojson (value_for_key generic_string_of_yojson "FlowLogsS3Bucket") _list path;
      flow_logs_enabled =
        option_of_yojson (value_for_key generic_boolean_of_yojson "FlowLogsEnabled") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : update_accelerator_attributes_request)
 
@@ -635,8 +629,8 @@ let tag_keys_of_yojson tree path = list_of_yojson tag_key_of_yojson tree path
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_keys_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key tag_keys_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -645,8 +639,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -659,8 +653,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key tags_of_yojson "Tags" _list path;
+     resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -681,7 +675,7 @@ let endpoint_identifier_of_yojson tree path =
        option_of_yojson
          (value_for_key generic_boolean_of_yojson "ClientIPPreservationEnabled")
          _list path;
-     endpoint_id = value_for_key_or ~default:"" generic_string_of_yojson "EndpointId" _list path;
+     endpoint_id = value_for_key generic_string_of_yojson "EndpointId" _list path;
    }
     : endpoint_identifier)
 
@@ -691,10 +685,9 @@ let endpoint_identifiers_of_yojson tree path =
 let remove_endpoints_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
      endpoint_identifiers =
-       value_for_key_or ~default:[] endpoint_identifiers_of_yojson "EndpointIdentifiers" _list path;
+       value_for_key endpoint_identifiers_of_yojson "EndpointIdentifiers" _list path;
    }
     : remove_endpoints_request)
 
@@ -703,9 +696,8 @@ let endpoint_ids_of_yojson tree path = list_of_yojson generic_string_of_yojson t
 let remove_custom_routing_endpoints_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
-     endpoint_ids = value_for_key_or ~default:[] endpoint_ids_of_yojson "EndpointIds" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_ids = value_for_key endpoint_ids_of_yojson "EndpointIds" _list path;
    }
     : remove_custom_routing_endpoints_request)
 
@@ -722,8 +714,8 @@ let provision_byoip_cidr_response_of_yojson tree path =
 let cidr_authorization_context_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     signature = value_for_key_or ~default:"" generic_string_of_yojson "Signature" _list path;
-     message = value_for_key_or ~default:"" generic_string_of_yojson "Message" _list path;
+     signature = value_for_key generic_string_of_yojson "Signature" _list path;
+     message = value_for_key generic_string_of_yojson "Message" _list path;
    }
     : cidr_authorization_context)
 
@@ -731,10 +723,8 @@ let provision_byoip_cidr_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cidr_authorization_context =
-       value_for_key_or
-         ~default:({ signature = ""; message = "" } : cidr_authorization_context)
-         cidr_authorization_context_of_yojson "CidrAuthorizationContext" _list path;
-     cidr = value_for_key_or ~default:"" generic_string_of_yojson "Cidr" _list path;
+       value_for_key cidr_authorization_context_of_yojson "CidrAuthorizationContext" _list path;
+     cidr = value_for_key generic_string_of_yojson "Cidr" _list path;
    }
     : provision_byoip_cidr_request)
 
@@ -797,7 +787,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key resource_arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_listeners_response_of_yojson tree path =
@@ -813,8 +803,7 @@ let list_listeners_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : list_listeners_request)
 
@@ -839,7 +828,7 @@ let list_endpoint_groups_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : list_endpoint_groups_request)
 
@@ -860,8 +849,7 @@ let list_custom_routing_port_mappings_request_of_yojson tree path =
        option_of_yojson (value_for_key port_mappings_max_results_of_yojson "MaxResults") _list path;
      endpoint_group_arn =
        option_of_yojson (value_for_key generic_string_of_yojson "EndpointGroupArn") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : list_custom_routing_port_mappings_request)
 
@@ -912,9 +900,8 @@ let list_custom_routing_port_mappings_by_destination_request_of_yojson tree path
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results =
        option_of_yojson (value_for_key port_mappings_max_results_of_yojson "MaxResults") _list path;
-     destination_address =
-       value_for_key_or ~default:"" generic_string_of_yojson "DestinationAddress" _list path;
-     endpoint_id = value_for_key_or ~default:"" generic_string_of_yojson "EndpointId" _list path;
+     destination_address = value_for_key generic_string_of_yojson "DestinationAddress" _list path;
+     endpoint_id = value_for_key generic_string_of_yojson "EndpointId" _list path;
    }
     : list_custom_routing_port_mappings_by_destination_request)
 
@@ -935,8 +922,7 @@ let list_custom_routing_listeners_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : list_custom_routing_listeners_request)
 
@@ -999,7 +985,7 @@ let list_custom_routing_endpoint_groups_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : list_custom_routing_endpoint_groups_request)
 
@@ -1057,7 +1043,7 @@ let list_cross_account_resources_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key generic_string_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      resource_owner_aws_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "ResourceOwnerAwsAccountId" _list path;
+       value_for_key aws_account_id_of_yojson "ResourceOwnerAwsAccountId" _list path;
      accelerator_arn =
        option_of_yojson (value_for_key generic_string_of_yojson "AcceleratorArn") _list path;
    }
@@ -1144,7 +1130,7 @@ let describe_listener_response_of_yojson tree path =
 
 let describe_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path }
+  ({ listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path }
     : describe_listener_request)
 
 let describe_endpoint_group_response_of_yojson tree path =
@@ -1157,10 +1143,7 @@ let describe_endpoint_group_response_of_yojson tree path =
 
 let describe_endpoint_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
-   }
+  ({ endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path }
     : describe_endpoint_group_request)
 
 let describe_custom_routing_listener_response_of_yojson tree path =
@@ -1173,7 +1156,7 @@ let describe_custom_routing_listener_response_of_yojson tree path =
 
 let describe_custom_routing_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path }
+  ({ listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path }
     : describe_custom_routing_listener_request)
 
 let describe_custom_routing_endpoint_group_response_of_yojson tree path =
@@ -1188,10 +1171,7 @@ let describe_custom_routing_endpoint_group_response_of_yojson tree path =
 
 let describe_custom_routing_endpoint_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
-   }
+  ({ endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path }
     : describe_custom_routing_endpoint_group_request)
 
 let describe_custom_routing_accelerator_attributes_response_of_yojson tree path =
@@ -1206,10 +1186,7 @@ let describe_custom_routing_accelerator_attributes_response_of_yojson tree path 
 
 let describe_custom_routing_accelerator_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : describe_custom_routing_accelerator_attributes_request)
 
 let describe_custom_routing_accelerator_response_of_yojson tree path =
@@ -1224,10 +1201,7 @@ let describe_custom_routing_accelerator_response_of_yojson tree path =
 
 let describe_custom_routing_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : describe_custom_routing_accelerator_request)
 
 let describe_cross_account_attachment_response_of_yojson tree path =
@@ -1240,10 +1214,7 @@ let describe_cross_account_attachment_response_of_yojson tree path =
 
 let describe_cross_account_attachment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     attachment_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AttachmentArn" _list path;
-   }
+  ({ attachment_arn = value_for_key generic_string_of_yojson "AttachmentArn" _list path }
     : describe_cross_account_attachment_request)
 
 let describe_accelerator_attributes_response_of_yojson tree path =
@@ -1258,10 +1229,7 @@ let describe_accelerator_attributes_response_of_yojson tree path =
 
 let describe_accelerator_attributes_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : describe_accelerator_attributes_request)
 
 let describe_accelerator_response_of_yojson tree path =
@@ -1271,10 +1239,7 @@ let describe_accelerator_response_of_yojson tree path =
 
 let describe_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : describe_accelerator_request)
 
 let deprovision_byoip_cidr_response_of_yojson tree path =
@@ -1284,7 +1249,7 @@ let deprovision_byoip_cidr_response_of_yojson tree path =
 
 let deprovision_byoip_cidr_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cidr = value_for_key_or ~default:"" generic_string_of_yojson "Cidr" _list path }
+  ({ cidr = value_for_key generic_string_of_yojson "Cidr" _list path }
     : deprovision_byoip_cidr_request)
 
 let destination_addresses_of_yojson tree path = list_of_yojson ip_address_of_yojson tree path
@@ -1303,9 +1268,8 @@ let deny_custom_routing_traffic_request_of_yojson tree path =
        option_of_yojson
          (value_for_key destination_addresses_of_yojson "DestinationAddresses")
          _list path;
-     endpoint_id = value_for_key_or ~default:"" generic_string_of_yojson "EndpointId" _list path;
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_id = value_for_key generic_string_of_yojson "EndpointId" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
    }
     : deny_custom_routing_traffic_request)
 
@@ -1316,28 +1280,22 @@ let associated_endpoint_group_found_exception_of_yojson tree path =
 
 let delete_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path }
+  ({ listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path }
     : delete_listener_request)
 
 let delete_endpoint_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
-   }
+  ({ endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path }
     : delete_endpoint_group_request)
 
 let delete_custom_routing_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path }
+  ({ listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path }
     : delete_custom_routing_listener_request)
 
 let delete_custom_routing_endpoint_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
-   }
+  ({ endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path }
     : delete_custom_routing_endpoint_group_request)
 
 let associated_listener_found_exception_of_yojson tree path =
@@ -1352,26 +1310,17 @@ let accelerator_not_disabled_exception_of_yojson tree path =
 
 let delete_custom_routing_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : delete_custom_routing_accelerator_request)
 
 let delete_cross_account_attachment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     attachment_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AttachmentArn" _list path;
-   }
+  ({ attachment_arn = value_for_key generic_string_of_yojson "AttachmentArn" _list path }
     : delete_cross_account_attachment_request)
 
 let delete_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
-   }
+  ({ accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path }
     : delete_accelerator_request)
 
 let create_listener_response_of_yojson tree path =
@@ -1382,14 +1331,12 @@ let create_listener_response_of_yojson tree path =
 let create_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      client_affinity =
        option_of_yojson (value_for_key client_affinity_of_yojson "ClientAffinity") _list path;
      protocol = value_for_key protocol_of_yojson "Protocol" _list path;
-     port_ranges = value_for_key_or ~default:[] port_ranges_of_yojson "PortRanges" _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     port_ranges = value_for_key port_ranges_of_yojson "PortRanges" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : create_listener_request)
 
@@ -1411,8 +1358,7 @@ let create_endpoint_group_request_of_yojson tree path =
   ({
      port_overrides =
        option_of_yojson (value_for_key port_overrides_of_yojson "PortOverrides") _list path;
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      threshold_count =
        option_of_yojson (value_for_key threshold_count_of_yojson "ThresholdCount") _list path;
      health_check_interval_seconds =
@@ -1435,9 +1381,8 @@ let create_endpoint_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key endpoint_configurations_of_yojson "EndpointConfigurations")
          _list path;
-     endpoint_group_region =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupRegion" _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+     endpoint_group_region = value_for_key generic_string_of_yojson "EndpointGroupRegion" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : create_endpoint_group_request)
 
@@ -1452,11 +1397,9 @@ let create_custom_routing_listener_response_of_yojson tree path =
 let create_custom_routing_listener_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
-     port_ranges = value_for_key_or ~default:[] port_ranges_of_yojson "PortRanges" _list path;
-     accelerator_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "AcceleratorArn" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
+     port_ranges = value_for_key port_ranges_of_yojson "PortRanges" _list path;
+     accelerator_arn = value_for_key generic_string_of_yojson "AcceleratorArn" _list path;
    }
     : create_custom_routing_listener_request)
 
@@ -1473,10 +1416,9 @@ let create_custom_routing_endpoint_group_response_of_yojson tree path =
 let custom_routing_destination_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     protocols =
-       value_for_key_or ~default:[] custom_routing_protocols_of_yojson "Protocols" _list path;
-     to_port = value_for_key_or ~default:0 port_number_of_yojson "ToPort" _list path;
-     from_port = value_for_key_or ~default:0 port_number_of_yojson "FromPort" _list path;
+     protocols = value_for_key custom_routing_protocols_of_yojson "Protocols" _list path;
+     to_port = value_for_key port_number_of_yojson "ToPort" _list path;
+     from_port = value_for_key port_number_of_yojson "FromPort" _list path;
    }
     : custom_routing_destination_configuration)
 
@@ -1486,14 +1428,12 @@ let custom_routing_destination_configurations_of_yojson tree path =
 let create_custom_routing_endpoint_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      destination_configurations =
-       value_for_key_or ~default:[] custom_routing_destination_configurations_of_yojson
-         "DestinationConfigurations" _list path;
-     endpoint_group_region =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupRegion" _list path;
-     listener_arn = value_for_key_or ~default:"" generic_string_of_yojson "ListenerArn" _list path;
+       value_for_key custom_routing_destination_configurations_of_yojson "DestinationConfigurations"
+         _list path;
+     endpoint_group_region = value_for_key generic_string_of_yojson "EndpointGroupRegion" _list path;
+     listener_arn = value_for_key generic_string_of_yojson "ListenerArn" _list path;
    }
     : create_custom_routing_endpoint_group_request)
 
@@ -1511,13 +1451,12 @@ let create_custom_routing_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      enabled = option_of_yojson (value_for_key generic_boolean_of_yojson "Enabled") _list path;
      ip_addresses = option_of_yojson (value_for_key ip_addresses_of_yojson "IpAddresses") _list path;
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "IpAddressType") _list path;
-     name = value_for_key_or ~default:"" generic_string_of_yojson "Name" _list path;
+     name = value_for_key generic_string_of_yojson "Name" _list path;
    }
     : create_custom_routing_accelerator_request)
 
@@ -1533,11 +1472,10 @@ let create_cross_account_attachment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      resources = option_of_yojson (value_for_key resources_of_yojson "Resources") _list path;
      principals = option_of_yojson (value_for_key principals_of_yojson "Principals") _list path;
-     name = value_for_key_or ~default:"" attachment_name_of_yojson "Name" _list path;
+     name = value_for_key attachment_name_of_yojson "Name" _list path;
    }
     : create_cross_account_attachment_request)
 
@@ -1550,13 +1488,12 @@ let create_accelerator_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     idempotency_token =
-       value_for_key_or ~default:"" idempotency_token_of_yojson "IdempotencyToken" _list path;
+     idempotency_token = value_for_key idempotency_token_of_yojson "IdempotencyToken" _list path;
      enabled = option_of_yojson (value_for_key generic_boolean_of_yojson "Enabled") _list path;
      ip_addresses = option_of_yojson (value_for_key ip_addresses_of_yojson "IpAddresses") _list path;
      ip_address_type =
        option_of_yojson (value_for_key ip_address_type_of_yojson "IpAddressType") _list path;
-     name = value_for_key_or ~default:"" generic_string_of_yojson "Name" _list path;
+     name = value_for_key generic_string_of_yojson "Name" _list path;
    }
     : create_accelerator_request)
 
@@ -1573,9 +1510,8 @@ let allow_custom_routing_traffic_request_of_yojson tree path =
        option_of_yojson
          (value_for_key destination_addresses_of_yojson "DestinationAddresses")
          _list path;
-     endpoint_id = value_for_key_or ~default:"" generic_string_of_yojson "EndpointId" _list path;
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_id = value_for_key generic_string_of_yojson "EndpointId" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
    }
     : allow_custom_routing_traffic_request)
 
@@ -1586,7 +1522,7 @@ let advertise_byoip_cidr_response_of_yojson tree path =
 
 let advertise_byoip_cidr_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cidr = value_for_key_or ~default:"" generic_string_of_yojson "Cidr" _list path }
+  ({ cidr = value_for_key generic_string_of_yojson "Cidr" _list path }
     : advertise_byoip_cidr_request)
 
 let add_endpoints_response_of_yojson tree path =
@@ -1604,11 +1540,9 @@ let add_endpoints_response_of_yojson tree path =
 let add_endpoints_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
      endpoint_configurations =
-       value_for_key_or ~default:[] endpoint_configurations_of_yojson "EndpointConfigurations" _list
-         path;
+       value_for_key endpoint_configurations_of_yojson "EndpointConfigurations" _list path;
    }
     : add_endpoints_request)
 
@@ -1644,10 +1578,9 @@ let custom_routing_endpoint_configurations_of_yojson tree path =
 let add_custom_routing_endpoints_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     endpoint_group_arn =
-       value_for_key_or ~default:"" generic_string_of_yojson "EndpointGroupArn" _list path;
+     endpoint_group_arn = value_for_key generic_string_of_yojson "EndpointGroupArn" _list path;
      endpoint_configurations =
-       value_for_key_or ~default:[] custom_routing_endpoint_configurations_of_yojson
-         "EndpointConfigurations" _list path;
+       value_for_key custom_routing_endpoint_configurations_of_yojson "EndpointConfigurations" _list
+         path;
    }
     : add_custom_routing_endpoints_request)

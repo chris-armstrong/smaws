@@ -1892,8 +1892,11 @@ let test_migration_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      customer_node_endpoint_list =
-       Stdlib.Option.value (( ! ) r_customer_node_endpoint_list) ~default:[];
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CustomerNodeEndpointList"
+         (( ! ) r_customer_node_endpoint_list)
+         i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : test_migration_message)
 
@@ -1998,8 +2001,9 @@ let test_failover_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     node_group_id = Stdlib.Option.value (( ! ) r_node_group_id) ~default:"";
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     node_group_id = Smaws_Lib.Xml.Parse.required "NodeGroupId" (( ! ) r_node_group_id) i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : test_failover_message)
 
@@ -2266,8 +2270,11 @@ let start_migration_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      customer_node_endpoint_list =
-       Stdlib.Option.value (( ! ) r_customer_node_endpoint_list) ~default:[];
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CustomerNodeEndpointList"
+         (( ! ) r_customer_node_endpoint_list)
+         i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : start_migration_message)
 
@@ -3510,9 +3517,13 @@ let revoke_cache_security_group_ingress_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      ec2_security_group_owner_id =
-       Stdlib.Option.value (( ! ) r_ec2_security_group_owner_id) ~default:"";
-     ec2_security_group_name = Stdlib.Option.value (( ! ) r_ec2_security_group_name) ~default:"";
-     cache_security_group_name = Stdlib.Option.value (( ! ) r_cache_security_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "EC2SecurityGroupOwnerId"
+         (( ! ) r_ec2_security_group_owner_id)
+         i;
+     ec2_security_group_name =
+       Smaws_Lib.Xml.Parse.required "EC2SecurityGroupName" (( ! ) r_ec2_security_group_name) i;
+     cache_security_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSecurityGroupName" (( ! ) r_cache_security_group_name) i;
    }
     : revoke_cache_security_group_ingress_message)
 
@@ -3645,7 +3656,7 @@ let reset_cache_parameter_group_message_of_xml i =
      parameter_name_values = ( ! ) r_parameter_name_values;
      reset_all_parameters = ( ! ) r_reset_all_parameters;
      cache_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupName" (( ! ) r_cache_parameter_group_name) i;
    }
     : reset_cache_parameter_group_message)
 
@@ -4123,8 +4134,9 @@ let configure_shard_of_xml i =
   ({
      preferred_outpost_arns = ( ! ) r_preferred_outpost_arns;
      preferred_availability_zones = ( ! ) r_preferred_availability_zones;
-     new_replica_count = Stdlib.Option.value (( ! ) r_new_replica_count) ~default:0;
-     node_group_id = Stdlib.Option.value (( ! ) r_node_group_id) ~default:"";
+     new_replica_count =
+       Smaws_Lib.Xml.Parse.required "NewReplicaCount" (( ! ) r_new_replica_count) i;
+     node_group_id = Smaws_Lib.Xml.Parse.required "NodeGroupId" (( ! ) r_node_group_id) i;
    }
     : configure_shard)
 
@@ -4152,8 +4164,8 @@ let remove_tags_from_resource_message_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i;
    }
     : remove_tags_from_resource_message)
 
@@ -4255,9 +4267,12 @@ let regional_configuration_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     resharding_configuration = Stdlib.Option.value (( ! ) r_resharding_configuration) ~default:[];
-     replication_group_region = Stdlib.Option.value (( ! ) r_replication_group_region) ~default:"";
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     resharding_configuration =
+       Smaws_Lib.Xml.Parse.required "ReshardingConfiguration" (( ! ) r_resharding_configuration) i;
+     replication_group_region =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupRegion" (( ! ) r_replication_group_region) i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : regional_configuration)
 
@@ -4862,8 +4877,9 @@ let reboot_cache_cluster_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     cache_node_ids_to_reboot = Stdlib.Option.value (( ! ) r_cache_node_ids_to_reboot) ~default:[];
-     cache_cluster_id = Stdlib.Option.value (( ! ) r_cache_cluster_id) ~default:"";
+     cache_node_ids_to_reboot =
+       Smaws_Lib.Xml.Parse.required "CacheNodeIdsToReboot" (( ! ) r_cache_node_ids_to_reboot) i;
+     cache_cluster_id = Smaws_Lib.Xml.Parse.required "CacheClusterId" (( ! ) r_cache_cluster_id) i;
    }
     : reboot_cache_cluster_message)
 
@@ -5091,9 +5107,12 @@ let rebalance_slots_in_global_replication_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : rebalance_slots_in_global_replication_group_message)
 
@@ -5164,7 +5183,9 @@ let purchase_reserved_cache_nodes_offering_message_of_xml i =
      cache_node_count = ( ! ) r_cache_node_count;
      reserved_cache_node_id = ( ! ) r_reserved_cache_node_id;
      reserved_cache_nodes_offering_id =
-       Stdlib.Option.value (( ! ) r_reserved_cache_nodes_offering_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ReservedCacheNodesOfferingId"
+         (( ! ) r_reserved_cache_nodes_offering_id)
+         i;
    }
     : purchase_reserved_cache_nodes_offering_message)
 
@@ -5433,7 +5454,7 @@ let modify_user_message_of_xml i =
      passwords = ( ! ) r_passwords;
      append_access_string = ( ! ) r_append_access_string;
      access_string = ( ! ) r_access_string;
-     user_id = Stdlib.Option.value (( ! ) r_user_id) ~default:"";
+     user_id = Smaws_Lib.Xml.Parse.required "UserId" (( ! ) r_user_id) i;
    }
     : modify_user_message)
 
@@ -5471,7 +5492,7 @@ let modify_user_group_message_of_xml i =
      engine = ( ! ) r_engine;
      user_ids_to_remove = ( ! ) r_user_ids_to_remove;
      user_ids_to_add = ( ! ) r_user_ids_to_add;
-     user_group_id = Stdlib.Option.value (( ! ) r_user_group_id) ~default:"";
+     user_group_id = Smaws_Lib.Xml.Parse.required "UserGroupId" (( ! ) r_user_group_id) i;
    }
     : modify_user_group_message)
 
@@ -5632,7 +5653,8 @@ let modify_serverless_cache_request_of_xml i =
      remove_user_group = ( ! ) r_remove_user_group;
      cache_usage_limits = ( ! ) r_cache_usage_limits;
      description = ( ! ) r_description;
-     serverless_cache_name = Stdlib.Option.value (( ! ) r_serverless_cache_name) ~default:"";
+     serverless_cache_name =
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheName" (( ! ) r_serverless_cache_name) i;
    }
     : modify_serverless_cache_request)
 
@@ -5730,9 +5752,11 @@ let modify_replication_group_shard_configuration_message_of_xml i =
      node_groups_to_retain = ( ! ) r_node_groups_to_retain;
      node_groups_to_remove = ( ! ) r_node_groups_to_remove;
      resharding_configuration = ( ! ) r_resharding_configuration;
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
-     node_group_count = Stdlib.Option.value (( ! ) r_node_group_count) ~default:0;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
+     node_group_count = Smaws_Lib.Xml.Parse.required "NodeGroupCount" (( ! ) r_node_group_count) i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : modify_replication_group_shard_configuration_message)
 
@@ -6122,7 +6146,8 @@ let modify_replication_group_message_of_xml i =
      snapshotting_cluster_id = ( ! ) r_snapshotting_cluster_id;
      primary_cluster_id = ( ! ) r_primary_cluster_id;
      replication_group_description = ( ! ) r_replication_group_description;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : modify_replication_group_message)
 
@@ -6210,9 +6235,12 @@ let modify_global_replication_group_message_of_xml i =
      engine_version = ( ! ) r_engine_version;
      engine = ( ! ) r_engine;
      cache_node_type = ( ! ) r_cache_node_type;
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : modify_global_replication_group_message)
 
@@ -6323,7 +6351,8 @@ let modify_cache_subnet_group_message_of_xml i =
   ({
      subnet_ids = ( ! ) r_subnet_ids;
      cache_subnet_group_description = ( ! ) r_cache_subnet_group_description;
-     cache_subnet_group_name = Stdlib.Option.value (( ! ) r_cache_subnet_group_name) ~default:"";
+     cache_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSubnetGroupName" (( ! ) r_cache_subnet_group_name) i;
    }
     : modify_cache_subnet_group_message)
 
@@ -6376,9 +6405,10 @@ let modify_cache_parameter_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     parameter_name_values = Stdlib.Option.value (( ! ) r_parameter_name_values) ~default:[];
+     parameter_name_values =
+       Smaws_Lib.Xml.Parse.required "ParameterNameValues" (( ! ) r_parameter_name_values) i;
      cache_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupName" (( ! ) r_cache_parameter_group_name) i;
    }
     : modify_cache_parameter_group_message)
 
@@ -6618,7 +6648,7 @@ let modify_cache_cluster_message_of_xml i =
      az_mode = ( ! ) r_az_mode;
      cache_node_ids_to_remove = ( ! ) r_cache_node_ids_to_remove;
      num_cache_nodes = ( ! ) r_num_cache_nodes;
-     cache_cluster_id = Stdlib.Option.value (( ! ) r_cache_cluster_id) ~default:"";
+     cache_cluster_id = Smaws_Lib.Xml.Parse.required "CacheClusterId" (( ! ) r_cache_cluster_id) i;
    }
     : modify_cache_cluster_message)
 
@@ -6631,7 +6661,7 @@ let list_tags_for_resource_message_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"" }
+  ({ resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i }
     : list_tags_for_resource_message)
 
 let list_allowed_node_type_modifications_message_of_xml i =
@@ -6750,10 +6780,12 @@ let increase_replica_count_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      replica_configuration = ( ! ) r_replica_configuration;
      new_replica_count = ( ! ) r_new_replica_count;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : increase_replica_count_message)
 
@@ -6822,11 +6854,14 @@ let increase_node_groups_in_global_replication_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      regional_configurations = ( ! ) r_regional_configurations;
-     node_group_count = Stdlib.Option.value (( ! ) r_node_group_count) ~default:0;
+     node_group_count = Smaws_Lib.Xml.Parse.required "NodeGroupCount" (( ! ) r_node_group_count) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : increase_node_groups_in_global_replication_group_message)
 
@@ -6877,8 +6912,8 @@ let filter_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> filter_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     values = Stdlib.Option.value (( ! ) r_values) ~default:[];
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
+     values = Smaws_Lib.Xml.Parse.required "Values" (( ! ) r_values) i;
+     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
    }
     : filter)
 
@@ -6925,10 +6960,14 @@ let failover_global_replication_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      primary_replication_group_id =
-       Stdlib.Option.value (( ! ) r_primary_replication_group_id) ~default:"";
-     primary_region = Stdlib.Option.value (( ! ) r_primary_region) ~default:"";
+       Smaws_Lib.Xml.Parse.required "PrimaryReplicationGroupId"
+         (( ! ) r_primary_replication_group_id)
+         i;
+     primary_region = Smaws_Lib.Xml.Parse.required "PrimaryRegion" (( ! ) r_primary_region) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : failover_global_replication_group_message)
 
@@ -6964,9 +7003,11 @@ let export_serverless_cache_snapshot_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     s3_bucket_name = Stdlib.Option.value (( ! ) r_s3_bucket_name) ~default:"";
+     s3_bucket_name = Smaws_Lib.Xml.Parse.required "S3BucketName" (( ! ) r_s3_bucket_name) i;
      serverless_cache_snapshot_name =
-       Stdlib.Option.value (( ! ) r_serverless_cache_snapshot_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheSnapshotName"
+         (( ! ) r_serverless_cache_snapshot_name)
+         i;
    }
     : export_serverless_cache_snapshot_request)
 
@@ -7218,10 +7259,14 @@ let disassociate_global_replication_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     replication_group_region = Stdlib.Option.value (( ! ) r_replication_group_region) ~default:"";
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_region =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupRegion" (( ! ) r_replication_group_region) i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : disassociate_global_replication_group_message)
 
@@ -8009,7 +8054,9 @@ let describe_engine_default_parameters_message_of_xml i =
      marker = ( ! ) r_marker;
      max_records = ( ! ) r_max_records;
      cache_parameter_group_family =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_family) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupFamily"
+         (( ! ) r_cache_parameter_group_family)
+         i;
    }
     : describe_engine_default_parameters_message)
 
@@ -8157,7 +8204,7 @@ let describe_cache_parameters_message_of_xml i =
      max_records = ( ! ) r_max_records;
      source = ( ! ) r_source;
      cache_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupName" (( ! ) r_cache_parameter_group_name) i;
    }
     : describe_cache_parameters_message)
 
@@ -8504,7 +8551,7 @@ let delete_user_message_of_xml i =
           r_user_id :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "UserId" (fun i _ -> user_id_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ user_id = Stdlib.Option.value (( ! ) r_user_id) ~default:"" } : delete_user_message)
+  ({ user_id = Smaws_Lib.Xml.Parse.required "UserId" (( ! ) r_user_id) i } : delete_user_message)
 
 let delete_user_group_message_of_xml i =
   let r_user_group_id = ref None in
@@ -8515,7 +8562,7 @@ let delete_user_group_message_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "UserGroupId" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ user_group_id = Stdlib.Option.value (( ! ) r_user_group_id) ~default:"" }
+  ({ user_group_id = Smaws_Lib.Xml.Parse.required "UserGroupId" (( ! ) r_user_group_id) i }
     : delete_user_group_message)
 
 let default_user_associated_to_user_group_fault_of_xml i =
@@ -8550,7 +8597,7 @@ let delete_snapshot_message_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "SnapshotName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ snapshot_name = Stdlib.Option.value (( ! ) r_snapshot_name) ~default:"" }
+  ({ snapshot_name = Smaws_Lib.Xml.Parse.required "SnapshotName" (( ! ) r_snapshot_name) i }
     : delete_snapshot_message)
 
 let delete_serverless_cache_snapshot_response_of_xml i =
@@ -8580,7 +8627,9 @@ let delete_serverless_cache_snapshot_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      serverless_cache_snapshot_name =
-       Stdlib.Option.value (( ! ) r_serverless_cache_snapshot_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheSnapshotName"
+         (( ! ) r_serverless_cache_snapshot_name)
+         i;
    }
     : delete_serverless_cache_snapshot_request)
 
@@ -8618,7 +8667,8 @@ let delete_serverless_cache_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      final_snapshot_name = ( ! ) r_final_snapshot_name;
-     serverless_cache_name = Stdlib.Option.value (( ! ) r_serverless_cache_name) ~default:"";
+     serverless_cache_name =
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheName" (( ! ) r_serverless_cache_name) i;
    }
     : delete_serverless_cache_request)
 
@@ -8664,7 +8714,8 @@ let delete_replication_group_message_of_xml i =
   ({
      final_snapshot_identifier = ( ! ) r_final_snapshot_identifier;
      retain_primary_cluster = ( ! ) r_retain_primary_cluster;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : delete_replication_group_message)
 
@@ -8703,9 +8754,13 @@ let delete_global_replication_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      retain_primary_replication_group =
-       Stdlib.Option.value (( ! ) r_retain_primary_replication_group) ~default:false;
+       Smaws_Lib.Xml.Parse.required "RetainPrimaryReplicationGroup"
+         (( ! ) r_retain_primary_replication_group)
+         i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : delete_global_replication_group_message)
 
@@ -8720,7 +8775,10 @@ let delete_cache_subnet_group_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ cache_subnet_group_name = Stdlib.Option.value (( ! ) r_cache_subnet_group_name) ~default:"" }
+  ({
+     cache_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSubnetGroupName" (( ! ) r_cache_subnet_group_name) i;
+   }
     : delete_cache_subnet_group_message)
 
 let cache_subnet_group_in_use_of_xml i =
@@ -8748,7 +8806,8 @@ let delete_cache_security_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     cache_security_group_name = Stdlib.Option.value (( ! ) r_cache_security_group_name) ~default:"";
+     cache_security_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSecurityGroupName" (( ! ) r_cache_security_group_name) i;
    }
     : delete_cache_security_group_message)
 
@@ -8765,7 +8824,7 @@ let delete_cache_parameter_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      cache_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupName" (( ! ) r_cache_parameter_group_name) i;
    }
     : delete_cache_parameter_group_message)
 
@@ -8803,7 +8862,7 @@ let delete_cache_cluster_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      final_snapshot_identifier = ( ! ) r_final_snapshot_identifier;
-     cache_cluster_id = Stdlib.Option.value (( ! ) r_cache_cluster_id) ~default:"";
+     cache_cluster_id = Smaws_Lib.Xml.Parse.required "CacheClusterId" (( ! ) r_cache_cluster_id) i;
    }
     : delete_cache_cluster_message)
 
@@ -8871,11 +8930,13 @@ let decrease_replica_count_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      replicas_to_remove = ( ! ) r_replicas_to_remove;
      replica_configuration = ( ! ) r_replica_configuration;
      new_replica_count = ( ! ) r_new_replica_count;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : decrease_replica_count_message)
 
@@ -8946,12 +9007,15 @@ let decrease_node_groups_in_global_replication_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     apply_immediately = Stdlib.Option.value (( ! ) r_apply_immediately) ~default:false;
+     apply_immediately =
+       Smaws_Lib.Xml.Parse.required "ApplyImmediately" (( ! ) r_apply_immediately) i;
      global_node_groups_to_retain = ( ! ) r_global_node_groups_to_retain;
      global_node_groups_to_remove = ( ! ) r_global_node_groups_to_remove;
-     node_group_count = Stdlib.Option.value (( ! ) r_node_group_count) ~default:0;
+     node_group_count = Smaws_Lib.Xml.Parse.required "NodeGroupCount" (( ! ) r_node_group_count) i;
      global_replication_group_id =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupId"
+         (( ! ) r_global_replication_group_id)
+         i;
    }
     : decrease_node_groups_in_global_replication_group_message)
 
@@ -9022,11 +9086,11 @@ let create_user_message_of_xml i =
      authentication_mode = ( ! ) r_authentication_mode;
      tags = ( ! ) r_tags;
      no_password_required = ( ! ) r_no_password_required;
-     access_string = Stdlib.Option.value (( ! ) r_access_string) ~default:"";
+     access_string = Smaws_Lib.Xml.Parse.required "AccessString" (( ! ) r_access_string) i;
      passwords = ( ! ) r_passwords;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
-     user_id = Stdlib.Option.value (( ! ) r_user_id) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
+     user_id = Smaws_Lib.Xml.Parse.required "UserId" (( ! ) r_user_id) i;
    }
     : create_user_message)
 
@@ -9063,8 +9127,8 @@ let create_user_group_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      user_ids = ( ! ) r_user_ids;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
-     user_group_id = Stdlib.Option.value (( ! ) r_user_group_id) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
+     user_group_id = Smaws_Lib.Xml.Parse.required "UserGroupId" (( ! ) r_user_group_id) i;
    }
     : create_user_group_message)
 
@@ -9117,7 +9181,7 @@ let create_snapshot_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      kms_key_id = ( ! ) r_kms_key_id;
-     snapshot_name = Stdlib.Option.value (( ! ) r_snapshot_name) ~default:"";
+     snapshot_name = Smaws_Lib.Xml.Parse.required "SnapshotName" (( ! ) r_snapshot_name) i;
      cache_cluster_id = ( ! ) r_cache_cluster_id;
      replication_group_id = ( ! ) r_replication_group_id;
    }
@@ -9171,9 +9235,12 @@ let create_serverless_cache_snapshot_request_of_xml i =
   ({
      tags = ( ! ) r_tags;
      kms_key_id = ( ! ) r_kms_key_id;
-     serverless_cache_name = Stdlib.Option.value (( ! ) r_serverless_cache_name) ~default:"";
+     serverless_cache_name =
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheName" (( ! ) r_serverless_cache_name) i;
      serverless_cache_snapshot_name =
-       Stdlib.Option.value (( ! ) r_serverless_cache_snapshot_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheSnapshotName"
+         (( ! ) r_serverless_cache_snapshot_name)
+         i;
    }
     : create_serverless_cache_snapshot_request)
 
@@ -9318,9 +9385,10 @@ let create_serverless_cache_request_of_xml i =
      kms_key_id = ( ! ) r_kms_key_id;
      cache_usage_limits = ( ! ) r_cache_usage_limits;
      major_engine_version = ( ! ) r_major_engine_version;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
      description = ( ! ) r_description;
-     serverless_cache_name = Stdlib.Option.value (( ! ) r_serverless_cache_name) ~default:"";
+     serverless_cache_name =
+       Smaws_Lib.Xml.Parse.required "ServerlessCacheName" (( ! ) r_serverless_cache_name) i;
    }
     : create_serverless_cache_request)
 
@@ -9706,8 +9774,11 @@ let create_replication_group_message_of_xml i =
      primary_cluster_id = ( ! ) r_primary_cluster_id;
      global_replication_group_id = ( ! ) r_global_replication_group_id;
      replication_group_description =
-       Stdlib.Option.value (( ! ) r_replication_group_description) ~default:"";
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupDescription"
+         (( ! ) r_replication_group_description)
+         i;
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : create_replication_group_message)
 
@@ -9757,10 +9828,14 @@ let create_global_replication_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      primary_replication_group_id =
-       Stdlib.Option.value (( ! ) r_primary_replication_group_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "PrimaryReplicationGroupId"
+         (( ! ) r_primary_replication_group_id)
+         i;
      global_replication_group_description = ( ! ) r_global_replication_group_description;
      global_replication_group_id_suffix =
-       Stdlib.Option.value (( ! ) r_global_replication_group_id_suffix) ~default:"";
+       Smaws_Lib.Xml.Parse.required "GlobalReplicationGroupIdSuffix"
+         (( ! ) r_global_replication_group_id_suffix)
+         i;
    }
     : create_global_replication_group_message)
 
@@ -9816,10 +9891,13 @@ let create_cache_subnet_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     subnet_ids = Stdlib.Option.value (( ! ) r_subnet_ids) ~default:[];
+     subnet_ids = Smaws_Lib.Xml.Parse.required "SubnetIds" (( ! ) r_subnet_ids) i;
      cache_subnet_group_description =
-       Stdlib.Option.value (( ! ) r_cache_subnet_group_description) ~default:"";
-     cache_subnet_group_name = Stdlib.Option.value (( ! ) r_cache_subnet_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheSubnetGroupDescription"
+         (( ! ) r_cache_subnet_group_description)
+         i;
+     cache_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSubnetGroupName" (( ! ) r_cache_subnet_group_name) i;
    }
     : create_cache_subnet_group_message)
 
@@ -9889,8 +9967,9 @@ let create_cache_security_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
-     cache_security_group_name = Stdlib.Option.value (( ! ) r_cache_security_group_name) ~default:"";
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
+     cache_security_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSecurityGroupName" (( ! ) r_cache_security_group_name) i;
    }
     : create_cache_security_group_message)
 
@@ -9967,11 +10046,13 @@ let create_cache_parameter_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
      cache_parameter_group_family =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_family) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupFamily"
+         (( ! ) r_cache_parameter_group_family)
+         i;
      cache_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_cache_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "CacheParameterGroupName" (( ! ) r_cache_parameter_group_name) i;
    }
     : create_cache_parameter_group_message)
 
@@ -10292,7 +10373,7 @@ let create_cache_cluster_message_of_xml i =
      preferred_availability_zone = ( ! ) r_preferred_availability_zone;
      az_mode = ( ! ) r_az_mode;
      replication_group_id = ( ! ) r_replication_group_id;
-     cache_cluster_id = Stdlib.Option.value (( ! ) r_cache_cluster_id) ~default:"";
+     cache_cluster_id = Smaws_Lib.Xml.Parse.required "CacheClusterId" (( ! ) r_cache_cluster_id) i;
    }
     : create_cache_cluster_message)
 
@@ -10359,8 +10440,10 @@ let copy_snapshot_message_of_xml i =
      tags = ( ! ) r_tags;
      kms_key_id = ( ! ) r_kms_key_id;
      target_bucket = ( ! ) r_target_bucket;
-     target_snapshot_name = Stdlib.Option.value (( ! ) r_target_snapshot_name) ~default:"";
-     source_snapshot_name = Stdlib.Option.value (( ! ) r_source_snapshot_name) ~default:"";
+     target_snapshot_name =
+       Smaws_Lib.Xml.Parse.required "TargetSnapshotName" (( ! ) r_target_snapshot_name) i;
+     source_snapshot_name =
+       Smaws_Lib.Xml.Parse.required "SourceSnapshotName" (( ! ) r_source_snapshot_name) i;
    }
     : copy_snapshot_message)
 
@@ -10414,9 +10497,13 @@ let copy_serverless_cache_snapshot_request_of_xml i =
      tags = ( ! ) r_tags;
      kms_key_id = ( ! ) r_kms_key_id;
      target_serverless_cache_snapshot_name =
-       Stdlib.Option.value (( ! ) r_target_serverless_cache_snapshot_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetServerlessCacheSnapshotName"
+         (( ! ) r_target_serverless_cache_snapshot_name)
+         i;
      source_serverless_cache_snapshot_name =
-       Stdlib.Option.value (( ! ) r_source_serverless_cache_snapshot_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceServerlessCacheSnapshotName"
+         (( ! ) r_source_serverless_cache_snapshot_name)
+         i;
    }
     : copy_serverless_cache_snapshot_request)
 
@@ -10450,7 +10537,8 @@ let complete_migration_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      force = ( ! ) r_force;
-     replication_group_id = Stdlib.Option.value (( ! ) r_replication_group_id) ~default:"";
+     replication_group_id =
+       Smaws_Lib.Xml.Parse.required "ReplicationGroupId" (( ! ) r_replication_group_id) i;
    }
     : complete_migration_message)
 
@@ -10483,7 +10571,8 @@ let batch_stop_update_action_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     service_update_name = Stdlib.Option.value (( ! ) r_service_update_name) ~default:"";
+     service_update_name =
+       Smaws_Lib.Xml.Parse.required "ServiceUpdateName" (( ! ) r_service_update_name) i;
      cache_cluster_ids = ( ! ) r_cache_cluster_ids;
      replication_group_ids = ( ! ) r_replication_group_ids;
    }
@@ -10518,7 +10607,8 @@ let batch_apply_update_action_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     service_update_name = Stdlib.Option.value (( ! ) r_service_update_name) ~default:"";
+     service_update_name =
+       Smaws_Lib.Xml.Parse.required "ServiceUpdateName" (( ! ) r_service_update_name) i;
      cache_cluster_ids = ( ! ) r_cache_cluster_ids;
      replication_group_ids = ( ! ) r_replication_group_ids;
    }
@@ -10566,9 +10656,13 @@ let authorize_cache_security_group_ingress_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      ec2_security_group_owner_id =
-       Stdlib.Option.value (( ! ) r_ec2_security_group_owner_id) ~default:"";
-     ec2_security_group_name = Stdlib.Option.value (( ! ) r_ec2_security_group_name) ~default:"";
-     cache_security_group_name = Stdlib.Option.value (( ! ) r_cache_security_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "EC2SecurityGroupOwnerId"
+         (( ! ) r_ec2_security_group_owner_id)
+         i;
+     ec2_security_group_name =
+       Smaws_Lib.Xml.Parse.required "EC2SecurityGroupName" (( ! ) r_ec2_security_group_name) i;
+     cache_security_group_name =
+       Smaws_Lib.Xml.Parse.required "CacheSecurityGroupName" (( ! ) r_cache_security_group_name) i;
    }
     : authorize_cache_security_group_ingress_message)
 
@@ -10603,7 +10697,7 @@ let add_tags_to_resource_message_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i;
    }
     : add_tags_to_resource_message)

@@ -106,11 +106,10 @@ let validation_exception_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
      field_name =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "fieldName" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "fieldName" _list
+         path;
    }
     : validation_exception_detail)
 
@@ -125,8 +124,7 @@ let validation_exception_of_yojson tree path =
      reason =
        option_of_yojson (value_for_key validation_exception_reason_of_yojson "reason") _list path;
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
    }
     : validation_exception)
 
@@ -230,8 +228,7 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
    }
     : internal_server_exception)
 
@@ -239,8 +236,7 @@ let access_denied_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
    }
     : access_denied_exception)
 
@@ -278,12 +274,9 @@ let update_enrollment_status_request_of_yojson tree path =
 let time_period_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_ =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "end"
-         _list path;
+     end_ = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "end" _list path;
      start =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "start" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "start" _list path;
    }
     : time_period)
 
@@ -463,11 +456,10 @@ let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "resourceId" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "resourceId" _list
+         path;
      message =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "message" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "message" _list path;
    }
     : resource_not_found_exception)
 
@@ -1858,8 +1850,7 @@ let list_recommendation_summaries_request_of_yojson tree path =
      metrics = option_of_yojson (value_for_key summary_metrics_list_of_yojson "metrics") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      group_by =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "groupBy" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "groupBy" _list path;
      filter = option_of_yojson (value_for_key filter_of_yojson "filter") _list path;
    }
     : list_recommendation_summaries_request)
@@ -1970,10 +1961,7 @@ let list_efficiency_metrics_request_of_yojson tree path =
          _list path;
      order_by = option_of_yojson (value_for_key order_by_of_yojson "orderBy") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
-     time_period =
-       value_for_key_or
-         ~default:({ end_ = ""; start = "" } : time_period)
-         time_period_of_yojson "timePeriod" _list path;
+     time_period = value_for_key time_period_of_yojson "timePeriod" _list path;
      granularity = value_for_key granularity_type_of_yojson "granularity" _list path;
      group_by =
        option_of_yojson
@@ -2076,8 +2064,8 @@ let get_recommendation_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      recommendation_id =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "recommendationId" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "recommendationId"
+         _list path;
    }
     : get_recommendation_request)
 

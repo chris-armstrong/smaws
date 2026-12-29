@@ -152,10 +152,10 @@ let validate_configuration_settings_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     option_settings = Stdlib.Option.value (( ! ) r_option_settings) ~default:[];
+     option_settings = Smaws_Lib.Xml.Parse.required "OptionSettings" (( ! ) r_option_settings) i;
      environment_name = ( ! ) r_environment_name;
      template_name = ( ! ) r_template_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : validate_configuration_settings_message)
 
@@ -259,7 +259,7 @@ let update_tags_for_resource_message_of_xml i =
   ({
      tags_to_remove = ( ! ) r_tags_to_remove;
      tags_to_add = ( ! ) r_tags_to_add;
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
+     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
    }
     : update_tags_for_resource_message)
 
@@ -885,8 +885,8 @@ let update_configuration_template_message_of_xml i =
      options_to_remove = ( ! ) r_options_to_remove;
      option_settings = ( ! ) r_option_settings;
      description = ( ! ) r_description;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     template_name = Smaws_Lib.Xml.Parse.required "TemplateName" (( ! ) r_template_name) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : update_configuration_template_message)
 
@@ -1030,8 +1030,8 @@ let update_application_version_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      description = ( ! ) r_description;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     version_label = Smaws_Lib.Xml.Parse.required "VersionLabel" (( ! ) r_version_label) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : update_application_version_message)
 
@@ -1075,7 +1075,7 @@ let source_build_information_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     source_location = Stdlib.Option.value (( ! ) r_source_location) ~default:"";
+     source_location = Smaws_Lib.Xml.Parse.required "SourceLocation" (( ! ) r_source_location) i;
      source_repository =
        Smaws_Lib.Xml.Parse.required "SourceRepository" (( ! ) r_source_repository) i;
      source_type = Smaws_Lib.Xml.Parse.required "SourceType" (( ! ) r_source_type) i;
@@ -1250,7 +1250,7 @@ let max_count_rule_of_xml i =
   ({
      delete_source_from_s3 = ( ! ) r_delete_source_from_s3;
      max_count = ( ! ) r_max_count;
-     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
+     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
    }
     : max_count_rule)
 
@@ -1281,7 +1281,7 @@ let max_age_rule_of_xml i =
   ({
      delete_source_from_s3 = ( ! ) r_delete_source_from_s3;
      max_age_in_days = ( ! ) r_max_age_in_days;
-     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
+     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
    }
     : max_age_rule)
 
@@ -1350,12 +1350,8 @@ let update_application_resource_lifecycle_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      resource_lifecycle_config =
-       Stdlib.Option.value
-         (( ! ) r_resource_lifecycle_config)
-         ~default:
-           ({ version_lifecycle_config = None; service_role = None }
-             : application_resource_lifecycle_config);
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ResourceLifecycleConfig" (( ! ) r_resource_lifecycle_config) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : update_application_resource_lifecycle_message)
 
@@ -1404,7 +1400,7 @@ let update_application_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      description = ( ! ) r_description;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : update_application_message)
 
@@ -3298,7 +3294,7 @@ let list_tags_for_resource_message_of_xml i =
                  (fun i _ -> resource_arn_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
+  ({ resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i }
     : list_tags_for_resource_message)
 
 let list_platform_versions_result_of_xml i =
@@ -3914,7 +3910,9 @@ let disassociate_environment_operations_role_message_of_xml i =
                  (fun i _ -> environment_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"" }
+  ({
+     environment_name = Smaws_Lib.Xml.Parse.required "EnvironmentName" (( ! ) r_environment_name) i;
+   }
     : disassociate_environment_operations_role_message)
 
 let describe_platform_version_result_of_xml i =
@@ -4489,7 +4487,7 @@ let describe_configuration_settings_message_of_xml i =
   ({
      environment_name = ( ! ) r_environment_name;
      template_name = ( ! ) r_template_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : describe_configuration_settings_message)
 
@@ -4917,8 +4915,8 @@ let delete_environment_configuration_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     environment_name = Smaws_Lib.Xml.Parse.required "EnvironmentName" (( ! ) r_environment_name) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : delete_environment_configuration_message)
 
@@ -4941,8 +4939,8 @@ let delete_configuration_template_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     template_name = Smaws_Lib.Xml.Parse.required "TemplateName" (( ! ) r_template_name) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : delete_configuration_template_message)
 
@@ -4974,8 +4972,8 @@ let delete_application_version_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      delete_source_bundle = ( ! ) r_delete_source_bundle;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     version_label = Smaws_Lib.Xml.Parse.required "VersionLabel" (( ! ) r_version_label) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : delete_application_version_message)
 
@@ -5000,7 +4998,7 @@ let delete_application_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      terminate_env_by_force = ( ! ) r_terminate_env_by_force;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : delete_application_message)
 
@@ -5108,11 +5106,11 @@ let create_platform_version_request_of_xml i =
      option_settings = ( ! ) r_option_settings;
      environment_name = ( ! ) r_environment_name;
      platform_definition_bundle =
-       Stdlib.Option.value
+       Smaws_Lib.Xml.Parse.required "PlatformDefinitionBundle"
          (( ! ) r_platform_definition_bundle)
-         ~default:({ s3_key = None; s3_bucket = None } : s3_location);
-     platform_version = Stdlib.Option.value (( ! ) r_platform_version) ~default:"";
-     platform_name = Stdlib.Option.value (( ! ) r_platform_name) ~default:"";
+         i;
+     platform_version = Smaws_Lib.Xml.Parse.required "PlatformVersion" (( ! ) r_platform_version) i;
+     platform_name = Smaws_Lib.Xml.Parse.required "PlatformName" (( ! ) r_platform_name) i;
    }
     : create_platform_version_request)
 
@@ -5251,7 +5249,7 @@ let create_environment_message_of_xml i =
      description = ( ! ) r_description;
      group_name = ( ! ) r_group_name;
      environment_name = ( ! ) r_environment_name;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : create_environment_message)
 
@@ -5345,8 +5343,8 @@ let create_configuration_template_message_of_xml i =
      source_configuration = ( ! ) r_source_configuration;
      platform_arn = ( ! ) r_platform_arn;
      solution_stack_name = ( ! ) r_solution_stack_name;
-     template_name = Stdlib.Option.value (( ! ) r_template_name) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     template_name = Smaws_Lib.Xml.Parse.required "TemplateName" (( ! ) r_template_name) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : create_configuration_template_message)
 
@@ -5400,9 +5398,10 @@ let build_configuration_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      timeout_in_minutes = ( ! ) r_timeout_in_minutes;
-     image = Stdlib.Option.value (( ! ) r_image) ~default:"";
+     image = Smaws_Lib.Xml.Parse.required "Image" (( ! ) r_image) i;
      compute_type = ( ! ) r_compute_type;
-     code_build_service_role = Stdlib.Option.value (( ! ) r_code_build_service_role) ~default:"";
+     code_build_service_role =
+       Smaws_Lib.Xml.Parse.required "CodeBuildServiceRole" (( ! ) r_code_build_service_role) i;
      artifact_name = ( ! ) r_artifact_name;
    }
     : build_configuration)
@@ -5500,8 +5499,8 @@ let create_application_version_message_of_xml i =
      source_bundle = ( ! ) r_source_bundle;
      source_build_information = ( ! ) r_source_build_information;
      description = ( ! ) r_description;
-     version_label = Stdlib.Option.value (( ! ) r_version_label) ~default:"";
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     version_label = Smaws_Lib.Xml.Parse.required "VersionLabel" (( ! ) r_version_label) i;
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : create_application_version_message)
 
@@ -5556,7 +5555,7 @@ let create_application_message_of_xml i =
      tags = ( ! ) r_tags;
      resource_lifecycle_config = ( ! ) r_resource_lifecycle_config;
      description = ( ! ) r_description;
-     application_name = Stdlib.Option.value (( ! ) r_application_name) ~default:"";
+     application_name = Smaws_Lib.Xml.Parse.required "ApplicationName" (( ! ) r_application_name) i;
    }
     : create_application_message)
 
@@ -5629,7 +5628,7 @@ let check_dns_availability_message_of_xml i =
                  (fun i _ -> dns_cname_prefix_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ cname_prefix = Stdlib.Option.value (( ! ) r_cname_prefix) ~default:"" }
+  ({ cname_prefix = Smaws_Lib.Xml.Parse.required "CNAMEPrefix" (( ! ) r_cname_prefix) i }
     : check_dns_availability_message)
 
 let associate_environment_operations_role_message_of_xml i =
@@ -5651,8 +5650,8 @@ let associate_environment_operations_role_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     operations_role = Stdlib.Option.value (( ! ) r_operations_role) ~default:"";
-     environment_name = Stdlib.Option.value (( ! ) r_environment_name) ~default:"";
+     operations_role = Smaws_Lib.Xml.Parse.required "OperationsRole" (( ! ) r_operations_role) i;
+     environment_name = Smaws_Lib.Xml.Parse.required "EnvironmentName" (( ! ) r_environment_name) i;
    }
     : associate_environment_operations_role_message)
 
@@ -5713,7 +5712,7 @@ let apply_environment_managed_action_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     action_id = Stdlib.Option.value (( ! ) r_action_id) ~default:"";
+     action_id = Smaws_Lib.Xml.Parse.required "ActionId" (( ! ) r_action_id) i;
      environment_id = ( ! ) r_environment_id;
      environment_name = ( ! ) r_environment_name;
    }

@@ -340,7 +340,16 @@ module DeserializeHelpers = struct
   let value_for_key_or ~default converter key (l : (string * t) list) path =
     match List.assoc_opt key l with
     | Some `Null | None -> default
-    | Some value -> converter value (key :: path)
+    | Some value -> convert_member converter value (key :: path)
+
+  (* Like [value_for_key], for a required document member: null is itself a document, so only an
+     absent key counts as missing. *)
+  let document_for_key ?default converter key (l : (string * t) list) path =
+    let path = key :: path in
+    match (List.assoc_opt key l, default) with
+    | Some value, _ -> convert_member converter value path
+    | None, Some default -> default
+    | None, None -> raise (JsonDeserializeError (NoValueError (path_to_string path)))
 
   (* The set member of a union object. Clients must ignore a [__type] tag and
      members explicitly set to null. *)

@@ -38,8 +38,8 @@ let tag_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
+     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
+     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
    }
     : tag)
 
@@ -332,9 +332,10 @@ let get_web_identity_token_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     signing_algorithm = Stdlib.Option.value (( ! ) r_signing_algorithm) ~default:"";
+     signing_algorithm =
+       Smaws_Lib.Xml.Parse.required "SigningAlgorithm" (( ! ) r_signing_algorithm) i;
      duration_seconds = ( ! ) r_duration_seconds;
-     audience = Stdlib.Option.value (( ! ) r_audience) ~default:[];
+     audience = Smaws_Lib.Xml.Parse.required "Audience" (( ! ) r_audience) i;
    }
     : get_web_identity_token_request)
 
@@ -370,12 +371,11 @@ let credentials_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     expiration =
-       Stdlib.Option.value (( ! ) r_expiration)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     session_token = Stdlib.Option.value (( ! ) r_session_token) ~default:"";
-     secret_access_key = Stdlib.Option.value (( ! ) r_secret_access_key) ~default:"";
-     access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
+     expiration = Smaws_Lib.Xml.Parse.required "Expiration" (( ! ) r_expiration) i;
+     session_token = Smaws_Lib.Xml.Parse.required "SessionToken" (( ! ) r_session_token) i;
+     secret_access_key =
+       Smaws_Lib.Xml.Parse.required "SecretAccessKey" (( ! ) r_secret_access_key) i;
+     access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i;
    }
     : credentials)
 
@@ -441,8 +441,9 @@ let federated_user_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     federated_user_id = Stdlib.Option.value (( ! ) r_federated_user_id) ~default:"";
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     federated_user_id =
+       Smaws_Lib.Xml.Parse.required "FederatedUserId" (( ! ) r_federated_user_id) i;
    }
     : federated_user)
 
@@ -526,7 +527,7 @@ let get_federation_token_request_of_xml i =
      duration_seconds = ( ! ) r_duration_seconds;
      policy_arns = ( ! ) r_policy_arns;
      policy = ( ! ) r_policy;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
+     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
    }
     : get_federation_token_request)
 
@@ -574,7 +575,7 @@ let get_delegated_access_token_request_of_xml i =
                  (fun i _ -> trade_in_token_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ trade_in_token = Stdlib.Option.value (( ! ) r_trade_in_token) ~default:"" }
+  ({ trade_in_token = Smaws_Lib.Xml.Parse.required "TradeInToken" (( ! ) r_trade_in_token) i }
     : get_delegated_access_token_request)
 
 let expired_trade_in_token_exception_of_xml i =
@@ -635,7 +636,7 @@ let get_access_key_info_request_of_xml i =
                  (fun i _ -> access_key_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"" }
+  ({ access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i }
     : get_access_key_info_request)
 
 let expired_token_exception_of_xml i =
@@ -675,7 +676,7 @@ let decode_authorization_message_request_of_xml i =
                  (fun i _ -> encoded_message_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ encoded_message = Stdlib.Option.value (( ! ) r_encoded_message) ~default:"" }
+  ({ encoded_message = Smaws_Lib.Xml.Parse.required "EncodedMessage" (( ! ) r_encoded_message) i }
     : decode_authorization_message_request)
 
 let audience_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -696,8 +697,8 @@ let assumed_role_user_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     assumed_role_id = Stdlib.Option.value (( ! ) r_assumed_role_id) ~default:"";
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     assumed_role_id = Smaws_Lib.Xml.Parse.required "AssumedRoleId" (( ! ) r_assumed_role_id) i;
    }
     : assumed_role_user)
 
@@ -750,10 +751,8 @@ let assume_root_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      duration_seconds = ( ! ) r_duration_seconds;
-     task_policy_arn =
-       Stdlib.Option.value (( ! ) r_task_policy_arn)
-         ~default:({ arn = None } : policy_descriptor_type);
-     target_principal = Stdlib.Option.value (( ! ) r_target_principal) ~default:"";
+     task_policy_arn = Smaws_Lib.Xml.Parse.required "TaskPolicyArn" (( ! ) r_task_policy_arn) i;
+     target_principal = Smaws_Lib.Xml.Parse.required "TargetPrincipal" (( ! ) r_target_principal) i;
    }
     : assume_root_request)
 
@@ -889,9 +888,11 @@ let assume_role_with_web_identity_request_of_xml i =
      policy = ( ! ) r_policy;
      policy_arns = ( ! ) r_policy_arns;
      provider_id = ( ! ) r_provider_id;
-     web_identity_token = Stdlib.Option.value (( ! ) r_web_identity_token) ~default:"";
-     role_session_name = Stdlib.Option.value (( ! ) r_role_session_name) ~default:"";
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
+     web_identity_token =
+       Smaws_Lib.Xml.Parse.required "WebIdentityToken" (( ! ) r_web_identity_token) i;
+     role_session_name =
+       Smaws_Lib.Xml.Parse.required "RoleSessionName" (( ! ) r_role_session_name) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
    }
     : assume_role_with_web_identity_request)
 
@@ -1027,9 +1028,9 @@ let assume_role_with_saml_request_of_xml i =
      duration_seconds = ( ! ) r_duration_seconds;
      policy = ( ! ) r_policy;
      policy_arns = ( ! ) r_policy_arns;
-     saml_assertion = Stdlib.Option.value (( ! ) r_saml_assertion) ~default:"";
-     principal_arn = Stdlib.Option.value (( ! ) r_principal_arn) ~default:"";
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
+     saml_assertion = Smaws_Lib.Xml.Parse.required "SAMLAssertion" (( ! ) r_saml_assertion) i;
+     principal_arn = Smaws_Lib.Xml.Parse.required "PrincipalArn" (( ! ) r_principal_arn) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
    }
     : assume_role_with_saml_request)
 
@@ -1194,7 +1195,8 @@ let assume_role_request_of_xml i =
      duration_seconds = ( ! ) r_duration_seconds;
      policy = ( ! ) r_policy;
      policy_arns = ( ! ) r_policy_arns;
-     role_session_name = Stdlib.Option.value (( ! ) r_role_session_name) ~default:"";
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
+     role_session_name =
+       Smaws_Lib.Xml.Parse.required "RoleSessionName" (( ! ) r_role_session_name) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
    }
     : assume_role_request)

@@ -73,7 +73,7 @@ let tag_of_xml i =
       | "Key" ->
           r_key := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ value = ( ! ) r_value; key = Stdlib.Option.value (( ! ) r_key) ~default:"" } : tag)
+  ({ value = ( ! ) r_value; key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i } : tag)
 
 let tag_list_of_xml i = Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> tag_of_xml i) ()
 
@@ -197,9 +197,10 @@ let set_load_balancer_policies_of_listener_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
+     policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
      load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : set_load_balancer_policies_of_listener_input)
 
@@ -290,9 +291,10 @@ let set_load_balancer_policies_for_backend_server_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
-     instance_port = Stdlib.Option.value (( ! ) r_instance_port) ~default:0;
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
+     instance_port = Smaws_Lib.Xml.Parse.required "InstancePort" (( ! ) r_instance_port) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : set_load_balancer_policies_for_backend_server_input)
 
@@ -326,9 +328,11 @@ let set_load_balancer_listener_ssl_certificate_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     ssl_certificate_id = Stdlib.Option.value (( ! ) r_ssl_certificate_id) ~default:"";
+     ssl_certificate_id =
+       Smaws_Lib.Xml.Parse.required "SSLCertificateId" (( ! ) r_ssl_certificate_id) i;
      load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : set_load_balancer_listener_ssl_certificate_input)
 
@@ -381,8 +385,9 @@ let remove_tags_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     load_balancer_names = Stdlib.Option.value (( ! ) r_load_balancer_names) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     load_balancer_names =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerNames" (( ! ) r_load_balancer_names) i;
    }
     : remove_tags_input)
 
@@ -430,8 +435,10 @@ let remove_availability_zones_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     availability_zones = Stdlib.Option.value (( ! ) r_availability_zones) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     availability_zones =
+       Smaws_Lib.Xml.Parse.required "AvailabilityZones" (( ! ) r_availability_zones) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : remove_availability_zones_input)
 
@@ -500,8 +507,9 @@ let register_end_points_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     instances = Stdlib.Option.value (( ! ) r_instances) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     instances = Smaws_Lib.Xml.Parse.required "Instances" (( ! ) r_instances) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : register_end_points_input)
 
@@ -944,7 +952,8 @@ let connection_settings_of_xml i =
                  (fun i _ -> idle_timeout_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ idle_timeout = Stdlib.Option.value (( ! ) r_idle_timeout) ~default:0 } : connection_settings)
+  ({ idle_timeout = Smaws_Lib.Xml.Parse.required "IdleTimeout" (( ! ) r_idle_timeout) i }
+    : connection_settings)
 
 let additional_attribute_key_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 let additional_attribute_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -1074,18 +1083,9 @@ let modify_load_balancer_attributes_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      load_balancer_attributes =
-       Stdlib.Option.value
-         (( ! ) r_load_balancer_attributes)
-         ~default:
-           ({
-              additional_attributes = None;
-              connection_settings = None;
-              connection_draining = None;
-              access_log = None;
-              cross_zone_load_balancing = None;
-            }
-             : load_balancer_attributes);
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "LoadBalancerAttributes" (( ! ) r_load_balancer_attributes) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : modify_load_balancer_attributes_input)
 
@@ -1154,10 +1154,10 @@ let listener_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      ssl_certificate_id = ( ! ) r_ssl_certificate_id;
-     instance_port = Stdlib.Option.value (( ! ) r_instance_port) ~default:0;
+     instance_port = Smaws_Lib.Xml.Parse.required "InstancePort" (( ! ) r_instance_port) i;
      instance_protocol = ( ! ) r_instance_protocol;
      load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
-     protocol = Stdlib.Option.value (( ! ) r_protocol) ~default:"";
+     protocol = Smaws_Lib.Xml.Parse.required "Protocol" (( ! ) r_protocol) i;
    }
     : listener)
 
@@ -1263,11 +1263,13 @@ let health_check_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     healthy_threshold = Stdlib.Option.value (( ! ) r_healthy_threshold) ~default:0;
-     unhealthy_threshold = Stdlib.Option.value (( ! ) r_unhealthy_threshold) ~default:0;
-     timeout = Stdlib.Option.value (( ! ) r_timeout) ~default:0;
-     interval = Stdlib.Option.value (( ! ) r_interval) ~default:0;
-     target = Stdlib.Option.value (( ! ) r_target) ~default:"";
+     healthy_threshold =
+       Smaws_Lib.Xml.Parse.required "HealthyThreshold" (( ! ) r_healthy_threshold) i;
+     unhealthy_threshold =
+       Smaws_Lib.Xml.Parse.required "UnhealthyThreshold" (( ! ) r_unhealthy_threshold) i;
+     timeout = Smaws_Lib.Xml.Parse.required "Timeout" (( ! ) r_timeout) i;
+     interval = Smaws_Lib.Xml.Parse.required "Interval" (( ! ) r_interval) i;
+     target = Smaws_Lib.Xml.Parse.required "Target" (( ! ) r_target) i;
    }
     : health_check)
 
@@ -1572,8 +1574,10 @@ let add_availability_zones_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     availability_zones = Stdlib.Option.value (( ! ) r_availability_zones) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     availability_zones =
+       Smaws_Lib.Xml.Parse.required "AvailabilityZones" (( ! ) r_availability_zones) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : add_availability_zones_input)
 
@@ -1611,8 +1615,9 @@ let detach_load_balancer_from_subnets_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     subnets = Stdlib.Option.value (( ! ) r_subnets) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     subnets = Smaws_Lib.Xml.Parse.required "Subnets" (( ! ) r_subnets) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : detach_load_balancer_from_subnets_input)
 
@@ -1646,7 +1651,10 @@ let describe_tags_input_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ load_balancer_names = Stdlib.Option.value (( ! ) r_load_balancer_names) ~default:[] }
+  ({
+     load_balancer_names =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerNames" (( ! ) r_load_balancer_names) i;
+   }
     : describe_tags_input)
 
 let dependency_throttle_exception_of_xml i =
@@ -1815,7 +1823,10 @@ let describe_load_balancer_attributes_input_of_xml i =
                  (fun i _ -> access_point_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"" }
+  ({
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
+   }
     : describe_load_balancer_attributes_input)
 
 let describe_end_point_state_output_of_xml i =
@@ -1855,7 +1866,8 @@ let describe_end_point_state_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      instances = ( ! ) r_instances;
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : describe_end_point_state_input)
 
@@ -1925,8 +1937,9 @@ let deregister_end_points_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     instances = Stdlib.Option.value (( ! ) r_instances) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     instances = Smaws_Lib.Xml.Parse.required "Instances" (( ! ) r_instances) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : deregister_end_points_input)
 
@@ -1951,8 +1964,9 @@ let delete_load_balancer_policy_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : delete_load_balancer_policy_input)
 
@@ -1981,8 +1995,10 @@ let delete_load_balancer_listener_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     load_balancer_ports = Stdlib.Option.value (( ! ) r_load_balancer_ports) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     load_balancer_ports =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerPorts" (( ! ) r_load_balancer_ports) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : delete_load_balancer_listener_input)
 
@@ -1999,7 +2015,10 @@ let delete_access_point_input_of_xml i =
                  (fun i _ -> access_point_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"" }
+  ({
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
+   }
     : delete_access_point_input)
 
 let duplicate_policy_name_exception_of_xml i =
@@ -2055,9 +2074,10 @@ let create_load_balancer_policy_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      policy_attributes = ( ! ) r_policy_attributes;
-     policy_type_name = Stdlib.Option.value (( ! ) r_policy_type_name) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     policy_type_name = Smaws_Lib.Xml.Parse.required "PolicyTypeName" (( ! ) r_policy_type_name) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : create_load_balancer_policy_input)
 
@@ -2096,8 +2116,9 @@ let create_load_balancer_listener_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     listeners = Stdlib.Option.value (( ! ) r_listeners) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     listeners = Smaws_Lib.Xml.Parse.required "Listeners" (( ! ) r_listeners) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : create_load_balancer_listener_input)
 
@@ -2214,8 +2235,9 @@ let create_access_point_input_of_xml i =
      security_groups = ( ! ) r_security_groups;
      subnets = ( ! ) r_subnets;
      availability_zones = ( ! ) r_availability_zones;
-     listeners = Stdlib.Option.value (( ! ) r_listeners) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     listeners = Smaws_Lib.Xml.Parse.required "Listeners" (( ! ) r_listeners) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : create_access_point_input)
 
@@ -2249,8 +2271,9 @@ let create_lb_cookie_stickiness_policy_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      cookie_expiration_period = ( ! ) r_cookie_expiration_period;
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : create_lb_cookie_stickiness_policy_input)
 
@@ -2283,9 +2306,10 @@ let create_app_cookie_stickiness_policy_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     cookie_name = Stdlib.Option.value (( ! ) r_cookie_name) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     cookie_name = Smaws_Lib.Xml.Parse.required "CookieName" (( ! ) r_cookie_name) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : create_app_cookie_stickiness_policy_input)
 
@@ -2321,18 +2345,9 @@ let configure_health_check_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     health_check =
-       Stdlib.Option.value (( ! ) r_health_check)
-         ~default:
-           ({
-              healthy_threshold = 0;
-              unhealthy_threshold = 0;
-              timeout = 0;
-              interval = 0;
-              target = "";
-            }
-             : health_check);
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     health_check = Smaws_Lib.Xml.Parse.required "HealthCheck" (( ! ) r_health_check) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : configure_health_check_input)
 
@@ -2370,8 +2385,9 @@ let attach_load_balancer_to_subnets_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     subnets = Stdlib.Option.value (( ! ) r_subnets) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     subnets = Smaws_Lib.Xml.Parse.required "Subnets" (( ! ) r_subnets) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : attach_load_balancer_to_subnets_input)
 
@@ -2414,8 +2430,9 @@ let apply_security_groups_to_load_balancer_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     security_groups = Stdlib.Option.value (( ! ) r_security_groups) ~default:[];
-     load_balancer_name = Stdlib.Option.value (( ! ) r_load_balancer_name) ~default:"";
+     security_groups = Smaws_Lib.Xml.Parse.required "SecurityGroups" (( ! ) r_security_groups) i;
+     load_balancer_name =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
     : apply_security_groups_to_load_balancer_input)
 
@@ -2444,7 +2461,8 @@ let add_tags_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     load_balancer_names = Stdlib.Option.value (( ! ) r_load_balancer_names) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     load_balancer_names =
+       Smaws_Lib.Xml.Parse.required "LoadBalancerNames" (( ! ) r_load_balancer_names) i;
    }
     : add_tags_input)

@@ -36,10 +36,7 @@ let top_level_of_yojson tree path =
   ({
      dialog_map = Some (value_for_key_or ~default:[] dialog_map_of_yojson "dialogMap" _list path);
      dialog_list = Some (value_for_key_or ~default:[] dialog_list_of_yojson "dialogList" _list path);
-     dialog =
-       value_for_key_or
-         ~default:({ farewell = None; greeting = Some "hi"; language = None } : dialog)
-         dialog_of_yojson "dialog" _list path;
+     dialog = value_for_key dialog_of_yojson "dialog" _list path;
    }
     : top_level)
 
@@ -210,42 +207,38 @@ let operation_with_required_members_with_defaults_output_of_yojson tree path =
 let operation_with_required_members_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     required_map =
-       value_for_key_or ~default:[] required_string_map_of_yojson "requiredMap" _list path;
+     required_map = value_for_key required_string_map_of_yojson "requiredMap" _list path;
      required_double =
-       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson
-         "requiredDouble" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.double_of_yojson "requiredDouble" _list
+         path;
      required_float =
-       value_for_key_or ~default:0. Smaws_Lib.Smithy_api.Json_deserializers.float__of_yojson
-         "requiredFloat" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.float__of_yojson "requiredFloat" _list
+         path;
      required_long =
-       value_for_key_or ~default:0L Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson
-         "requiredLong" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.long_of_yojson "requiredLong" _list
+         path;
      required_integer =
-       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
-         "requiredInteger" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "requiredInteger"
+         _list path;
      required_short =
-       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.short_of_yojson
-         "requiredShort" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.short_of_yojson "requiredShort" _list
+         path;
      required_byte =
-       value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.byte_of_yojson
-         "requiredByte" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.byte_of_yojson "requiredByte" _list
+         path;
      required_blob =
-       value_for_key_or ~default:Stdlib.Bytes.empty
-         Smaws_Lib.Smithy_api.Json_deserializers.blob_of_yojson "requiredBlob" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.blob_of_yojson "requiredBlob" _list
+         path;
      required_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.timestamp_epoch_seconds_of_yojson
          "requiredTimestamp" _list path;
-     required_list =
-       value_for_key_or ~default:[] required_string_list_of_yojson "requiredList" _list path;
+     required_list = value_for_key required_string_list_of_yojson "requiredList" _list path;
      required_boolean =
-       value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
-         "requiredBoolean" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "requiredBoolean"
+         _list path;
      required_string =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "requiredString" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "requiredString"
+         _list path;
    }
     : operation_with_required_members_output)
 
@@ -254,27 +247,13 @@ let operation_with_nested_structure_output_of_yojson tree path =
   ({
      dialog_map = Some (value_for_key_or ~default:[] dialog_map_of_yojson "dialogMap" _list path);
      dialog_list = Some (value_for_key_or ~default:[] dialog_list_of_yojson "dialogList" _list path);
-     dialog =
-       value_for_key_or
-         ~default:({ farewell = None; greeting = Some "hi"; language = None } : dialog)
-         dialog_of_yojson "dialog" _list path;
+     dialog = value_for_key dialog_of_yojson "dialog" _list path;
    }
     : operation_with_nested_structure_output)
 
 let operation_with_nested_structure_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     top_level =
-       value_for_key_or
-         ~default:
-           ({
-              dialog_map = Some [];
-              dialog_list = Some [];
-              dialog = ({ farewell = None; greeting = Some "hi"; language = None } : dialog);
-            }
-             : top_level)
-         top_level_of_yojson "topLevel" _list path;
-   }
+  ({ top_level = value_for_key top_level_of_yojson "topLevel" _list path }
     : operation_with_nested_structure_input)
 
 let operation_with_defaults_output_of_yojson tree path =
@@ -645,8 +624,7 @@ let endpoint_with_host_label_operation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      label =
-       value_for_key_or ~default:"" Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
-         "label" _list path;
+       value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "label" _list path;
    }
     : endpoint_with_host_label_operation_input)
 

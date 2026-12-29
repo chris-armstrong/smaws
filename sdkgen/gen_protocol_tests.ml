@@ -47,6 +47,9 @@ let skipped_tests =
       "by design, an unset (None) member is omitted rather than sent with its @default value: \
        sending defaults the caller did not choose can overwrite server state in update-style \
        requests" );
+    ( (`Response, "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues"),
+      "by design, a @required member that is missing from a response and has no @default is a \
+       deserialisation error rather than being filled with a zero value" );
     ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
       "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
        to a second service of the namespace while smaws generates one service per namespace" );

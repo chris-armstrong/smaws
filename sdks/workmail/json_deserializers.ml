@@ -91,9 +91,8 @@ let update_user_request_of_yojson tree path =
      display_name =
        option_of_yojson (value_for_key user_attribute_of_yojson "DisplayName") _list path;
      role = option_of_yojson (value_for_key user_role_of_yojson "Role") _list path;
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_user_request)
 
@@ -169,9 +168,8 @@ let update_resource_request_of_yojson tree path =
      booking_options =
        option_of_yojson (value_for_key booking_options_of_yojson "BookingOptions") _list path;
      name = option_of_yojson (value_for_key resource_name_of_yojson "Name") _list path;
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_resource_request)
 
@@ -184,10 +182,9 @@ let email_address_of_yojson = string_of_yojson
 let update_primary_email_address_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     email = value_for_key_or ~default:"" email_address_of_yojson "Email" _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     email = value_for_key email_address_of_yojson "Email" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_primary_email_address_request)
 
@@ -255,12 +252,10 @@ let update_mobile_device_access_rule_request_of_yojson tree path =
        option_of_yojson
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
          _list path;
-     name = value_for_key_or ~default:"" mobile_device_access_rule_name_of_yojson "Name" _list path;
+     name = value_for_key mobile_device_access_rule_name_of_yojson "Name" _list path;
      mobile_device_access_rule_id =
-       value_for_key_or ~default:"" mobile_device_access_rule_id_of_yojson
-         "MobileDeviceAccessRuleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key mobile_device_access_rule_id_of_yojson "MobileDeviceAccessRuleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_mobile_device_access_rule_request)
 
@@ -273,10 +268,9 @@ let mailbox_quota_of_yojson = int_of_yojson
 let update_mailbox_quota_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mailbox_quota = value_for_key_or ~default:0 mailbox_quota_of_yojson "MailboxQuota" _list path;
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     mailbox_quota = value_for_key mailbox_quota_of_yojson "MailboxQuota" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_mailbox_quota_request)
 
@@ -336,7 +330,7 @@ let impersonation_rule_of_yojson tree path =
          _list path;
      name = option_of_yojson (value_for_key impersonation_rule_name_of_yojson "Name") _list path;
      impersonation_rule_id =
-       value_for_key_or ~default:"" impersonation_rule_id_of_yojson "ImpersonationRuleId" _list path;
+       value_for_key impersonation_rule_id_of_yojson "ImpersonationRuleId" _list path;
    }
     : impersonation_rule)
 
@@ -346,17 +340,16 @@ let impersonation_rule_list_of_yojson tree path =
 let update_impersonation_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rules = value_for_key_or ~default:[] impersonation_rule_list_of_yojson "Rules" _list path;
+     rules = value_for_key impersonation_rule_list_of_yojson "Rules" _list path;
      description =
        option_of_yojson
          (value_for_key impersonation_role_description_of_yojson "Description")
          _list path;
      type_ = value_for_key impersonation_role_type_of_yojson "Type" _list path;
-     name = value_for_key_or ~default:"" impersonation_role_name_of_yojson "Name" _list path;
+     name = value_for_key impersonation_role_name_of_yojson "Name" _list path;
      impersonation_role_id =
-       value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_impersonation_role_request)
 
@@ -371,9 +364,8 @@ let update_group_request_of_yojson tree path =
        option_of_yojson
          (value_for_key boolean_object_of_yojson "HiddenFromGlobalAddressList")
          _list path;
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_group_request)
 
@@ -386,10 +378,8 @@ let work_mail_domain_name_of_yojson = string_of_yojson
 let update_default_mail_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_name =
-       value_for_key_or ~default:"" work_mail_domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key work_mail_domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_default_mail_domain_request)
 
@@ -405,10 +395,9 @@ let password_of_yojson = string_of_yojson
 let ews_availability_provider_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     ews_password = value_for_key_or ~default:"" password_of_yojson "EwsPassword" _list path;
-     ews_username =
-       value_for_key_or ~default:"" external_user_name_of_yojson "EwsUsername" _list path;
-     ews_endpoint = value_for_key_or ~default:"" url_of_yojson "EwsEndpoint" _list path;
+     ews_password = value_for_key password_of_yojson "EwsPassword" _list path;
+     ews_username = value_for_key external_user_name_of_yojson "EwsUsername" _list path;
+     ews_endpoint = value_for_key url_of_yojson "EwsEndpoint" _list path;
    }
     : ews_availability_provider)
 
@@ -416,7 +405,7 @@ let lambda_arn_of_yojson = string_of_yojson
 
 let lambda_availability_provider_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ lambda_arn = value_for_key_or ~default:"" lambda_arn_of_yojson "LambdaArn" _list path }
+  ({ lambda_arn = value_for_key lambda_arn_of_yojson "LambdaArn" _list path }
     : lambda_availability_provider)
 
 let update_availability_configuration_request_of_yojson tree path =
@@ -428,9 +417,8 @@ let update_availability_configuration_request_of_yojson tree path =
          _list path;
      ews_provider =
        option_of_yojson (value_for_key ews_availability_provider_of_yojson "EwsProvider") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : update_availability_configuration_request)
 
@@ -445,9 +433,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -469,8 +456,7 @@ let test_availability_configuration_request_of_yojson tree path =
      ews_provider =
        option_of_yojson (value_for_key ews_availability_provider_of_yojson "EwsProvider") _list path;
      domain_name = option_of_yojson (value_for_key domain_name_of_yojson "DomainName") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : test_availability_configuration_request)
 
@@ -488,8 +474,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -498,9 +484,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -521,17 +506,14 @@ let s3_object_key_of_yojson = string_of_yojson
 let start_mailbox_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     s3_prefix = value_for_key_or ~default:"" s3_object_key_of_yojson "S3Prefix" _list path;
-     s3_bucket_name =
-       value_for_key_or ~default:"" s3_bucket_name_of_yojson "S3BucketName" _list path;
-     kms_key_arn = value_for_key_or ~default:"" kms_key_arn_of_yojson "KmsKeyArn" _list path;
-     role_arn = value_for_key_or ~default:"" role_arn_of_yojson "RoleArn" _list path;
+     s3_prefix = value_for_key s3_object_key_of_yojson "S3Prefix" _list path;
+     s3_bucket_name = value_for_key s3_bucket_name_of_yojson "S3BucketName" _list path;
+     kms_key_arn = value_for_key kms_key_arn_of_yojson "KmsKeyArn" _list path;
+     role_arn = value_for_key role_arn_of_yojson "RoleArn" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-     client_token =
-       value_for_key_or ~default:"" idempotency_client_token_of_yojson "ClientToken" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
+     client_token = value_for_key idempotency_client_token_of_yojson "ClientToken" _list path;
    }
     : start_mailbox_export_job_request)
 
@@ -549,10 +531,9 @@ let work_mail_identifier_of_yojson = string_of_yojson
 let reset_password_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     password = value_for_key_or ~default:"" password_of_yojson "Password" _list path;
-     user_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     password = value_for_key password_of_yojson "Password" _list path;
+     user_id = value_for_key work_mail_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : reset_password_request)
 
@@ -568,10 +549,9 @@ let register_to_work_mail_response_of_yojson tree path =
 let register_to_work_mail_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     email = value_for_key_or ~default:"" email_address_of_yojson "Email" _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     email = value_for_key email_address_of_yojson "Email" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : register_to_work_mail_request)
 
@@ -587,10 +567,8 @@ let register_mail_domain_response_of_yojson tree path =
 let register_mail_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_name =
-       value_for_key_or ~default:"" work_mail_domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key work_mail_domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
    }
@@ -643,14 +621,12 @@ let put_retention_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      folder_configurations =
-       value_for_key_or ~default:[] folder_configurations_of_yojson "FolderConfigurations" _list
-         path;
+       value_for_key folder_configurations_of_yojson "FolderConfigurations" _list path;
      description =
        option_of_yojson (value_for_key policy_description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" short_string_of_yojson "Name" _list path;
+     name = value_for_key short_string_of_yojson "Name" _list path;
      id = option_of_yojson (value_for_key short_string_of_yojson "Id") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_retention_policy_request)
 
@@ -668,10 +644,9 @@ let put_mobile_device_access_override_request_of_yojson tree path =
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
          _list path;
      effect_ = value_for_key mobile_device_access_rule_effect_of_yojson "Effect" _list path;
-     device_id = value_for_key_or ~default:"" device_id_of_yojson "DeviceId" _list path;
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     device_id = value_for_key device_id_of_yojson "DeviceId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_mobile_device_access_override_request)
 
@@ -694,12 +669,10 @@ let permission_values_of_yojson tree path = list_of_yojson permission_type_of_yo
 let put_mailbox_permissions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_values =
-       value_for_key_or ~default:[] permission_values_of_yojson "PermissionValues" _list path;
-     grantee_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GranteeId" _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     permission_values = value_for_key permission_values_of_yojson "PermissionValues" _list path;
+     grantee_id = value_for_key entity_identifier_of_yojson "GranteeId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_mailbox_permissions_request)
 
@@ -710,9 +683,8 @@ let put_inbound_dmarc_settings_response_of_yojson tree path =
 let put_inbound_dmarc_settings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     enforced = value_for_key_or ~default:false boolean_object_of_yojson "Enforced" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     enforced = value_for_key boolean_object_of_yojson "Enforced" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_inbound_dmarc_settings_request)
 
@@ -736,9 +708,8 @@ let application_arn_of_yojson = string_of_yojson
 let identity_center_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : identity_center_configuration)
 
@@ -773,13 +744,11 @@ let put_identity_provider_configuration_request_of_yojson tree path =
        value_for_key personal_access_token_configuration_of_yojson
          "PersonalAccessTokenConfiguration" _list path;
      identity_center_configuration =
-       value_for_key_or
-         ~default:({ application_arn = ""; instance_arn = "" } : identity_center_configuration)
-         identity_center_configuration_of_yojson "IdentityCenterConfiguration" _list path;
+       value_for_key identity_center_configuration_of_yojson "IdentityCenterConfiguration" _list
+         path;
      authentication_mode =
        value_for_key identity_provider_authentication_mode_of_yojson "AuthenticationMode" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_identity_provider_configuration_request)
 
@@ -792,10 +761,9 @@ let log_group_arn_of_yojson = string_of_yojson
 let put_email_monitoring_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     log_group_arn = value_for_key_or ~default:"" log_group_arn_of_yojson "LogGroupArn" _list path;
+     log_group_arn = value_for_key log_group_arn_of_yojson "LogGroupArn" _list path;
      role_arn = option_of_yojson (value_for_key role_arn_of_yojson "RoleArn") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : put_email_monitoring_configuration_request)
 
@@ -836,8 +804,7 @@ let put_access_control_rule_request_of_yojson tree path =
        option_of_yojson
          (value_for_key impersonation_role_id_list_of_yojson "ImpersonationRoleIds")
          _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      not_user_ids = option_of_yojson (value_for_key user_id_list_of_yojson "NotUserIds") _list path;
      user_ids = option_of_yojson (value_for_key user_id_list_of_yojson "UserIds") _list path;
      not_actions = option_of_yojson (value_for_key actions_list_of_yojson "NotActions") _list path;
@@ -845,11 +812,9 @@ let put_access_control_rule_request_of_yojson tree path =
      not_ip_ranges =
        option_of_yojson (value_for_key ip_range_list_of_yojson "NotIpRanges") _list path;
      ip_ranges = option_of_yojson (value_for_key ip_range_list_of_yojson "IpRanges") _list path;
-     description =
-       value_for_key_or ~default:"" access_control_rule_description_of_yojson "Description" _list
-         path;
+     description = value_for_key access_control_rule_description_of_yojson "Description" _list path;
      effect_ = value_for_key access_control_rule_effect_of_yojson "Effect" _list path;
-     name = value_for_key_or ~default:"" access_control_rule_name_of_yojson "Name" _list path;
+     name = value_for_key access_control_rule_name_of_yojson "Name" _list path;
    }
     : put_access_control_rule_request)
 
@@ -929,8 +894,7 @@ let list_users_request_of_yojson tree path =
      filters = option_of_yojson (value_for_key list_users_filters_of_yojson "Filters") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_users_request)
 
@@ -941,10 +905,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
-   }
+  ({ resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path }
     : list_tags_for_resource_request)
 
 let resource_description_of_yojson = string_of_yojson
@@ -991,8 +952,7 @@ let list_resources_request_of_yojson tree path =
        option_of_yojson (value_for_key list_resources_filters_of_yojson "Filters") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_resources_request)
 
@@ -1009,7 +969,7 @@ let delegate_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = value_for_key member_type_of_yojson "Type" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
+     id = value_for_key string__of_yojson "Id" _list path;
    }
     : delegate)
 
@@ -1029,9 +989,8 @@ let list_resource_delegates_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_resource_delegates_request)
 
@@ -1081,8 +1040,7 @@ let list_personal_access_tokens_request_of_yojson tree path =
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      user_id = option_of_yojson (value_for_key entity_identifier_of_yojson "UserId") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_personal_access_tokens_request)
 
@@ -1182,10 +1140,7 @@ let list_mobile_device_access_rules_response_of_yojson tree path =
 
 let list_mobile_device_access_rules_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : list_mobile_device_access_rules_request)
 
 let mobile_device_access_override_of_yojson tree path =
@@ -1227,8 +1182,7 @@ let list_mobile_device_access_overrides_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      device_id = option_of_yojson (value_for_key device_id_of_yojson "DeviceId") _list path;
      user_id = option_of_yojson (value_for_key entity_identifier_of_yojson "UserId") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_mobile_device_access_overrides_request)
 
@@ -1256,18 +1210,16 @@ let list_mail_domains_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_mail_domains_request)
 
 let permission_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_values =
-       value_for_key_or ~default:[] permission_values_of_yojson "PermissionValues" _list path;
+     permission_values = value_for_key permission_values_of_yojson "PermissionValues" _list path;
      grantee_type = value_for_key member_type_of_yojson "GranteeType" _list path;
-     grantee_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "GranteeId" _list path;
+     grantee_id = value_for_key work_mail_identifier_of_yojson "GranteeId" _list path;
    }
     : permission)
 
@@ -1286,9 +1238,8 @@ let list_mailbox_permissions_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_mailbox_permissions_request)
 
@@ -1339,8 +1290,7 @@ let list_mailbox_export_jobs_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_mailbox_export_jobs_request)
 
@@ -1374,8 +1324,7 @@ let list_impersonation_roles_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_impersonation_roles_request)
 
@@ -1416,9 +1365,8 @@ let list_groups_for_entity_request_of_yojson tree path =
        option_of_yojson
          (value_for_key list_groups_for_entity_filters_of_yojson "Filters")
          _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_groups_for_entity_request)
 
@@ -1460,8 +1408,7 @@ let list_groups_request_of_yojson tree path =
      filters = option_of_yojson (value_for_key list_groups_filters_of_yojson "Filters") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_groups_request)
 
@@ -1492,9 +1439,8 @@ let list_group_members_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_group_members_request)
 
@@ -1557,8 +1503,7 @@ let list_availability_configurations_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_availability_configurations_request)
 
@@ -1577,9 +1522,8 @@ let list_aliases_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
-     entity_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key work_mail_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : list_aliases_request)
 
@@ -1625,10 +1569,7 @@ let list_access_control_rules_response_of_yojson tree path =
 
 let list_access_control_rules_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : list_access_control_rules_request)
 
 let get_personal_access_token_metadata_response_of_yojson tree path =
@@ -1654,10 +1595,8 @@ let get_personal_access_token_metadata_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      personal_access_token_id =
-       value_for_key_or ~default:"" personal_access_token_id_of_yojson "PersonalAccessTokenId" _list
-         path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key personal_access_token_id_of_yojson "PersonalAccessTokenId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_personal_access_token_metadata_request)
 
@@ -1682,10 +1621,9 @@ let get_mobile_device_access_override_response_of_yojson tree path =
 let get_mobile_device_access_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     device_id = value_for_key_or ~default:"" device_id_of_yojson "DeviceId" _list path;
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     device_id = value_for_key device_id_of_yojson "DeviceId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_mobile_device_access_override_request)
 
@@ -1729,8 +1667,7 @@ let get_mobile_device_access_effect_request_of_yojson tree path =
          _list path;
      device_model = option_of_yojson (value_for_key device_model_of_yojson "DeviceModel") _list path;
      device_type = option_of_yojson (value_for_key device_type_of_yojson "DeviceType") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_mobile_device_access_effect_request)
 
@@ -1777,10 +1714,8 @@ let get_mail_domain_response_of_yojson tree path =
 let get_mail_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_name =
-       value_for_key_or ~default:"" work_mail_domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key work_mail_domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_mail_domain_request)
 
@@ -1799,9 +1734,8 @@ let get_mailbox_details_response_of_yojson tree path =
 let get_mailbox_details_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_mailbox_details_request)
 
@@ -1834,11 +1768,10 @@ let get_impersonation_role_effect_response_of_yojson tree path =
 let get_impersonation_role_effect_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_user = value_for_key_or ~default:"" entity_identifier_of_yojson "TargetUser" _list path;
+     target_user = value_for_key entity_identifier_of_yojson "TargetUser" _list path;
      impersonation_role_id =
-       value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_impersonation_role_effect_request)
 
@@ -1865,9 +1798,8 @@ let get_impersonation_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      impersonation_role_id =
-       value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_impersonation_role_request)
 
@@ -1886,10 +1818,7 @@ let get_default_retention_policy_response_of_yojson tree path =
 
 let get_default_retention_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : get_default_retention_policy_request)
 
 let access_control_rule_name_list_of_yojson tree path =
@@ -1917,10 +1846,9 @@ let get_access_control_effect_request_of_yojson tree path =
          (value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId")
          _list path;
      user_id = option_of_yojson (value_for_key work_mail_identifier_of_yojson "UserId") _list path;
-     action = value_for_key_or ~default:"" access_control_rule_action_of_yojson "Action" _list path;
-     ip_address = value_for_key_or ~default:"" ip_address_of_yojson "IpAddress" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     action = value_for_key access_control_rule_action_of_yojson "Action" _list path;
+     ip_address = value_for_key ip_address_of_yojson "IpAddress" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : get_access_control_effect_request)
 
@@ -1931,10 +1859,9 @@ let disassociate_member_from_group_response_of_yojson tree path =
 let disassociate_member_from_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     member_id = value_for_key_or ~default:"" entity_identifier_of_yojson "MemberId" _list path;
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     member_id = value_for_key entity_identifier_of_yojson "MemberId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : disassociate_member_from_group_request)
 
@@ -1945,10 +1872,9 @@ let disassociate_delegate_from_resource_response_of_yojson tree path =
 let disassociate_delegate_from_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : disassociate_delegate_from_resource_request)
 
@@ -1999,9 +1925,8 @@ let describe_user_response_of_yojson tree path =
 let describe_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : describe_user_request)
 
@@ -2031,9 +1956,8 @@ let describe_resource_response_of_yojson tree path =
 let describe_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : describe_resource_request)
 
@@ -2062,10 +1986,7 @@ let describe_organization_response_of_yojson tree path =
 
 let describe_organization_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : describe_organization_request)
 
 let mailbox_export_error_info_of_yojson = string_of_yojson
@@ -2095,9 +2016,8 @@ let describe_mailbox_export_job_response_of_yojson tree path =
 let describe_mailbox_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-     job_id = value_for_key_or ~default:"" mailbox_export_job_id_of_yojson "JobId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
+     job_id = value_for_key mailbox_export_job_id_of_yojson "JobId" _list path;
    }
     : describe_mailbox_export_job_request)
 
@@ -2108,10 +2028,7 @@ let describe_inbound_dmarc_settings_response_of_yojson tree path =
 
 let describe_inbound_dmarc_settings_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : describe_inbound_dmarc_settings_request)
 
 let describe_identity_provider_configuration_response_of_yojson tree path =
@@ -2135,10 +2052,7 @@ let describe_identity_provider_configuration_response_of_yojson tree path =
 
 let describe_identity_provider_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : describe_identity_provider_configuration_request)
 
 let describe_group_response_of_yojson tree path =
@@ -2160,9 +2074,8 @@ let describe_group_response_of_yojson tree path =
 let describe_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : describe_group_request)
 
@@ -2189,9 +2102,8 @@ let describe_entity_response_of_yojson tree path =
 let describe_entity_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     email = value_for_key_or ~default:"" email_address_of_yojson "Email" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     email = value_for_key email_address_of_yojson "Email" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : describe_entity_request)
 
@@ -2206,10 +2118,7 @@ let describe_email_monitoring_configuration_response_of_yojson tree path =
 
 let describe_email_monitoring_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : describe_email_monitoring_configuration_request)
 
 let invalid_custom_ses_configuration_exception_of_yojson tree path =
@@ -2224,10 +2133,8 @@ let deregister_mail_domain_response_of_yojson tree path =
 let deregister_mail_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_name =
-       value_for_key_or ~default:"" work_mail_domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key work_mail_domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : deregister_mail_domain_request)
 
@@ -2238,9 +2145,8 @@ let deregister_from_work_mail_response_of_yojson tree path =
 let deregister_from_work_mail_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : deregister_from_work_mail_request)
 
@@ -2251,9 +2157,8 @@ let delete_user_response_of_yojson tree path =
 let delete_user_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_user_request)
 
@@ -2264,9 +2169,8 @@ let delete_retention_policy_response_of_yojson tree path =
 let delete_retention_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     id = value_for_key_or ~default:"" short_string_of_yojson "Id" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     id = value_for_key short_string_of_yojson "Id" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_retention_policy_request)
 
@@ -2277,9 +2181,8 @@ let delete_resource_response_of_yojson tree path =
 let delete_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_resource_request)
 
@@ -2291,10 +2194,8 @@ let delete_personal_access_token_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      personal_access_token_id =
-       value_for_key_or ~default:"" personal_access_token_id_of_yojson "PersonalAccessTokenId" _list
-         path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key personal_access_token_id_of_yojson "PersonalAccessTokenId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_personal_access_token_request)
 
@@ -2317,8 +2218,7 @@ let delete_organization_request_of_yojson tree path =
      force_delete = option_of_yojson (value_for_key boolean__of_yojson "ForceDelete") _list path;
      delete_directory =
        value_for_key_or ~default:false boolean__of_yojson "DeleteDirectory" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
    }
@@ -2332,10 +2232,8 @@ let delete_mobile_device_access_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      mobile_device_access_rule_id =
-       value_for_key_or ~default:"" mobile_device_access_rule_id_of_yojson
-         "MobileDeviceAccessRuleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key mobile_device_access_rule_id_of_yojson "MobileDeviceAccessRuleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_mobile_device_access_rule_request)
 
@@ -2346,10 +2244,9 @@ let delete_mobile_device_access_override_response_of_yojson tree path =
 let delete_mobile_device_access_override_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     device_id = value_for_key_or ~default:"" device_id_of_yojson "DeviceId" _list path;
-     user_id = value_for_key_or ~default:"" entity_identifier_of_yojson "UserId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     device_id = value_for_key device_id_of_yojson "DeviceId" _list path;
+     user_id = value_for_key entity_identifier_of_yojson "UserId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_mobile_device_access_override_request)
 
@@ -2360,10 +2257,9 @@ let delete_mailbox_permissions_response_of_yojson tree path =
 let delete_mailbox_permissions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     grantee_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GranteeId" _list path;
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     grantee_id = value_for_key entity_identifier_of_yojson "GranteeId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_mailbox_permissions_request)
 
@@ -2375,9 +2271,8 @@ let delete_impersonation_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      impersonation_role_id =
-       value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_impersonation_role_request)
 
@@ -2387,10 +2282,7 @@ let delete_identity_provider_configuration_response_of_yojson tree path =
 
 let delete_identity_provider_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : delete_identity_provider_configuration_request)
 
 let delete_identity_center_application_response_of_yojson tree path =
@@ -2399,10 +2291,7 @@ let delete_identity_center_application_response_of_yojson tree path =
 
 let delete_identity_center_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-   }
+  ({ application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path }
     : delete_identity_center_application_request)
 
 let delete_group_response_of_yojson tree path =
@@ -2412,9 +2301,8 @@ let delete_group_response_of_yojson tree path =
 let delete_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_group_request)
 
@@ -2424,10 +2312,7 @@ let delete_email_monitoring_configuration_response_of_yojson tree path =
 
 let delete_email_monitoring_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-   }
+  ({ organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path }
     : delete_email_monitoring_configuration_request)
 
 let delete_availability_configuration_response_of_yojson tree path =
@@ -2437,9 +2322,8 @@ let delete_availability_configuration_response_of_yojson tree path =
 let delete_availability_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_availability_configuration_request)
 
@@ -2450,10 +2334,9 @@ let delete_alias_response_of_yojson tree path =
 let delete_alias_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     alias = value_for_key_or ~default:"" email_address_of_yojson "Alias" _list path;
-     entity_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     alias = value_for_key email_address_of_yojson "Alias" _list path;
+     entity_id = value_for_key work_mail_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_alias_request)
 
@@ -2464,9 +2347,8 @@ let delete_access_control_rule_response_of_yojson tree path =
 let delete_access_control_rule_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     name = value_for_key_or ~default:"" access_control_rule_name_of_yojson "Name" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     name = value_for_key access_control_rule_name_of_yojson "Name" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : delete_access_control_rule_request)
 
@@ -2493,10 +2375,9 @@ let create_user_request_of_yojson tree path =
      first_name = option_of_yojson (value_for_key user_attribute_of_yojson "FirstName") _list path;
      role = option_of_yojson (value_for_key user_role_of_yojson "Role") _list path;
      password = option_of_yojson (value_for_key password_of_yojson "Password") _list path;
-     display_name = value_for_key_or ~default:"" user_attribute_of_yojson "DisplayName" _list path;
-     name = value_for_key_or ~default:"" user_name_of_yojson "Name" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     display_name = value_for_key user_attribute_of_yojson "DisplayName" _list path;
+     name = value_for_key user_name_of_yojson "Name" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : create_user_request)
 
@@ -2513,9 +2394,8 @@ let create_resource_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
      type_ = value_for_key resource_type_of_yojson "Type" _list path;
-     name = value_for_key_or ~default:"" resource_name_of_yojson "Name" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     name = value_for_key resource_name_of_yojson "Name" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : create_resource_request)
 
@@ -2540,7 +2420,7 @@ let domain_of_yojson tree path =
   ({
      hosted_zone_id =
        option_of_yojson (value_for_key hosted_zone_id_of_yojson "HostedZoneId") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
+     domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
    }
     : domain)
 
@@ -2555,7 +2435,7 @@ let create_organization_request_of_yojson tree path =
      domains = option_of_yojson (value_for_key domains_of_yojson "Domains") _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
-     alias = value_for_key_or ~default:"" organization_name_of_yojson "Alias" _list path;
+     alias = value_for_key organization_name_of_yojson "Alias" _list path;
      directory_id = option_of_yojson (value_for_key directory_id_of_yojson "DirectoryId") _list path;
    }
     : create_organization_request)
@@ -2602,11 +2482,10 @@ let create_mobile_device_access_rule_request_of_yojson tree path =
        option_of_yojson
          (value_for_key mobile_device_access_rule_description_of_yojson "Description")
          _list path;
-     name = value_for_key_or ~default:"" mobile_device_access_rule_name_of_yojson "Name" _list path;
+     name = value_for_key mobile_device_access_rule_name_of_yojson "Name" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : create_mobile_device_access_rule_request)
 
@@ -2623,15 +2502,14 @@ let create_impersonation_role_response_of_yojson tree path =
 let create_impersonation_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rules = value_for_key_or ~default:[] impersonation_rule_list_of_yojson "Rules" _list path;
+     rules = value_for_key impersonation_rule_list_of_yojson "Rules" _list path;
      description =
        option_of_yojson
          (value_for_key impersonation_role_description_of_yojson "Description")
          _list path;
      type_ = value_for_key impersonation_role_type_of_yojson "Type" _list path;
-     name = value_for_key_or ~default:"" impersonation_role_name_of_yojson "Name" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     name = value_for_key impersonation_role_name_of_yojson "Name" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
    }
@@ -2652,9 +2530,8 @@ let create_identity_center_application_request_of_yojson tree path =
   ({
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
-     name =
-       value_for_key_or ~default:"" identity_center_application_name_of_yojson "Name" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
+     name = value_for_key identity_center_application_name_of_yojson "Name" _list path;
    }
     : create_identity_center_application_request)
 
@@ -2670,9 +2547,8 @@ let create_group_request_of_yojson tree path =
   ({
      hidden_from_global_address_list =
        option_of_yojson (value_for_key boolean__of_yojson "HiddenFromGlobalAddressList") _list path;
-     name = value_for_key_or ~default:"" group_name_of_yojson "Name" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     name = value_for_key group_name_of_yojson "Name" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : create_group_request)
 
@@ -2689,9 +2565,8 @@ let create_availability_configuration_request_of_yojson tree path =
          _list path;
      ews_provider =
        option_of_yojson (value_for_key ews_availability_provider_of_yojson "EwsProvider") _list path;
-     domain_name = value_for_key_or ~default:"" domain_name_of_yojson "DomainName" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;
    }
@@ -2704,10 +2579,9 @@ let create_alias_response_of_yojson tree path =
 let create_alias_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     alias = value_for_key_or ~default:"" email_address_of_yojson "Alias" _list path;
-     entity_id = value_for_key_or ~default:"" work_mail_identifier_of_yojson "EntityId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     alias = value_for_key email_address_of_yojson "Alias" _list path;
+     entity_id = value_for_key work_mail_identifier_of_yojson "EntityId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : create_alias_request)
 
@@ -2718,11 +2592,9 @@ let cancel_mailbox_export_job_response_of_yojson tree path =
 let cancel_mailbox_export_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
-     job_id = value_for_key_or ~default:"" mailbox_export_job_id_of_yojson "JobId" _list path;
-     client_token =
-       value_for_key_or ~default:"" idempotency_client_token_of_yojson "ClientToken" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
+     job_id = value_for_key mailbox_export_job_id_of_yojson "JobId" _list path;
+     client_token = value_for_key idempotency_client_token_of_yojson "ClientToken" _list path;
    }
     : cancel_mailbox_export_job_request)
 
@@ -2741,9 +2613,8 @@ let assume_impersonation_role_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      impersonation_role_id =
-       value_for_key_or ~default:"" impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+       value_for_key impersonation_role_id_of_yojson "ImpersonationRoleId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : assume_impersonation_role_request)
 
@@ -2754,10 +2625,9 @@ let associate_member_to_group_response_of_yojson tree path =
 let associate_member_to_group_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     member_id = value_for_key_or ~default:"" entity_identifier_of_yojson "MemberId" _list path;
-     group_id = value_for_key_or ~default:"" entity_identifier_of_yojson "GroupId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     member_id = value_for_key entity_identifier_of_yojson "MemberId" _list path;
+     group_id = value_for_key entity_identifier_of_yojson "GroupId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : associate_member_to_group_request)
 
@@ -2768,9 +2638,8 @@ let associate_delegate_to_resource_response_of_yojson tree path =
 let associate_delegate_to_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     entity_id = value_for_key_or ~default:"" entity_identifier_of_yojson "EntityId" _list path;
-     resource_id = value_for_key_or ~default:"" entity_identifier_of_yojson "ResourceId" _list path;
-     organization_id =
-       value_for_key_or ~default:"" organization_id_of_yojson "OrganizationId" _list path;
+     entity_id = value_for_key entity_identifier_of_yojson "EntityId" _list path;
+     resource_id = value_for_key entity_identifier_of_yojson "ResourceId" _list path;
+     organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : associate_delegate_to_resource_request)

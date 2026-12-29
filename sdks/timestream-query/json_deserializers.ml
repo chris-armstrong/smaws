@@ -24,7 +24,7 @@ let update_scheduled_query_request_of_yojson tree path =
   ({
      state = value_for_key scheduled_query_state_of_yojson "State" _list path;
      scheduled_query_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
+       value_for_key amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
    }
     : update_scheduled_query_request)
 
@@ -87,13 +87,13 @@ let query_tc_u_of_yojson = int_of_yojson
 
 let sns_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ topic_arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "TopicArn" _list path }
+  ({ topic_arn = value_for_key amazon_resource_name_of_yojson "TopicArn" _list path }
     : sns_configuration)
 
 let account_settings_notification_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     role_arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "RoleArn" _list path;
+     role_arn = value_for_key amazon_resource_name_of_yojson "RoleArn" _list path;
      sns_configuration =
        option_of_yojson (value_for_key sns_configuration_of_yojson "SnsConfiguration") _list path;
    }
@@ -166,8 +166,7 @@ let provisioned_capacity_request_of_yojson tree path =
          (value_for_key account_settings_notification_configuration_of_yojson
             "NotificationConfiguration")
          _list path;
-     target_query_tc_u =
-       value_for_key_or ~default:0 query_tc_u_of_yojson "TargetQueryTCU" _list path;
+     target_query_tc_u = value_for_key query_tc_u_of_yojson "TargetQueryTCU" _list path;
    }
     : provisioned_capacity_request)
 
@@ -204,9 +203,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -231,17 +229,7 @@ let scalar_type_of_yojson (tree : t) path =
 let rec column_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ =
-       value_for_key_or
-         ~default:
-           ({
-              row_column_info = None;
-              time_series_measure_value_column_info = None;
-              array_column_info = None;
-              scalar_type = None;
-            }
-             : type_)
-         type__of_yojson "Type" _list path;
+     type_ = value_for_key type__of_yojson "Type" _list path;
      name = option_of_yojson (value_for_key string__of_yojson "Name") _list path;
    }
     : column_info)
@@ -277,8 +265,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -287,9 +275,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -327,24 +314,13 @@ and datum_list_of_yojson tree path = list_of_yojson datum_of_yojson tree path
 
 and row_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ data = value_for_key_or ~default:[] datum_list_of_yojson "Data" _list path } : row)
+  ({ data = value_for_key datum_list_of_yojson "Data" _list path } : row)
 
 and time_series_data_point_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value =
-       value_for_key_or
-         ~default:
-           ({
-              null_value = None;
-              row_value = None;
-              array_value = None;
-              time_series_value = None;
-              scalar_value = None;
-            }
-             : datum)
-         datum_of_yojson "Value" _list path;
-     time = value_for_key_or ~default:"" timestamp_of_yojson "Time" _list path;
+     value = value_for_key datum_of_yojson "Value" _list path;
+     time = value_for_key timestamp_of_yojson "Time" _list path;
    }
     : time_series_data_point)
 
@@ -432,10 +408,10 @@ let query_response_of_yojson tree path =
          (value_for_key query_insights_response_of_yojson "QueryInsightsResponse")
          _list path;
      query_status = option_of_yojson (value_for_key query_status_of_yojson "QueryStatus") _list path;
-     column_info = value_for_key_or ~default:[] column_info_list_of_yojson "ColumnInfo" _list path;
-     rows = value_for_key_or ~default:[] row_list_of_yojson "Rows" _list path;
+     column_info = value_for_key column_info_list_of_yojson "ColumnInfo" _list path;
+     rows = value_for_key row_list_of_yojson "Rows" _list path;
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
-     query_id = value_for_key_or ~default:"" query_id_of_yojson "QueryId" _list path;
+     query_id = value_for_key query_id_of_yojson "QueryId" _list path;
    }
     : query_response)
 
@@ -465,7 +441,7 @@ let query_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key pagination_token_of_yojson "NextToken") _list path;
      client_token =
        option_of_yojson (value_for_key client_request_token_of_yojson "ClientToken") _list path;
-     query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
+     query_string = value_for_key query_string_of_yojson "QueryString" _list path;
    }
     : query_request)
 
@@ -488,18 +464,8 @@ let select_column_list_of_yojson tree path = list_of_yojson select_column_of_yoj
 let parameter_mapping_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ =
-       value_for_key_or
-         ~default:
-           ({
-              row_column_info = None;
-              time_series_measure_value_column_info = None;
-              array_column_info = None;
-              scalar_type = None;
-            }
-             : type_)
-         type__of_yojson "Type" _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     type_ = value_for_key type__of_yojson "Type" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : parameter_mapping)
 
@@ -509,10 +475,9 @@ let parameter_mapping_list_of_yojson tree path =
 let prepare_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     parameters =
-       value_for_key_or ~default:[] parameter_mapping_list_of_yojson "Parameters" _list path;
-     columns = value_for_key_or ~default:[] select_column_list_of_yojson "Columns" _list path;
-     query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
+     parameters = value_for_key parameter_mapping_list_of_yojson "Parameters" _list path;
+     columns = value_for_key select_column_list_of_yojson "Columns" _list path;
+     query_string = value_for_key query_string_of_yojson "QueryString" _list path;
    }
     : prepare_query_response)
 
@@ -521,7 +486,7 @@ let prepare_query_request_of_yojson tree path =
   ({
      validate_only =
        option_of_yojson (value_for_key nullable_boolean_of_yojson "ValidateOnly") _list path;
-     query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
+     query_string = value_for_key query_string_of_yojson "QueryString" _list path;
    }
     : prepare_query_request)
 
@@ -534,7 +499,7 @@ let list_tags_for_resource_response_of_yojson tree path =
        option_of_yojson
          (value_for_key next_tags_for_resource_results_token_of_yojson "NextToken")
          _list path;
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
    }
     : list_tags_for_resource_response)
 
@@ -551,8 +516,7 @@ let list_tags_for_resource_request_of_yojson tree path =
        option_of_yojson
          (value_for_key max_tags_for_resource_result_of_yojson "MaxResults")
          _list path;
-     resource_ar_n =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ResourceARN" _list path;
+     resource_ar_n = value_for_key amazon_resource_name_of_yojson "ResourceARN" _list path;
    }
     : list_tags_for_resource_request)
 
@@ -577,20 +541,13 @@ let s3_configuration_of_yojson tree path =
        option_of_yojson (value_for_key s3_encryption_option_of_yojson "EncryptionOption") _list path;
      object_key_prefix =
        option_of_yojson (value_for_key s3_object_key_prefix_of_yojson "ObjectKeyPrefix") _list path;
-     bucket_name = value_for_key_or ~default:"" s3_bucket_name_of_yojson "BucketName" _list path;
+     bucket_name = value_for_key s3_bucket_name_of_yojson "BucketName" _list path;
    }
     : s3_configuration)
 
 let error_report_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     s3_configuration =
-       value_for_key_or
-         ~default:
-           ({ encryption_option = None; object_key_prefix = None; bucket_name = "" }
-             : s3_configuration)
-         s3_configuration_of_yojson "S3Configuration" _list path;
-   }
+  ({ s3_configuration = value_for_key s3_configuration_of_yojson "S3Configuration" _list path }
     : error_report_configuration)
 
 let timestream_destination_of_yojson tree path =
@@ -643,8 +600,8 @@ let scheduled_query_of_yojson tree path =
        option_of_yojson (value_for_key time_of_yojson "PreviousInvocationTime") _list path;
      state = value_for_key scheduled_query_state_of_yojson "State" _list path;
      creation_time = option_of_yojson (value_for_key time_of_yojson "CreationTime") _list path;
-     name = value_for_key_or ~default:"" scheduled_query_name_of_yojson "Name" _list path;
-     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "Arn" _list path;
+     name = value_for_key scheduled_query_name_of_yojson "Name" _list path;
+     arn = value_for_key amazon_resource_name_of_yojson "Arn" _list path;
    }
     : scheduled_query)
 
@@ -658,8 +615,7 @@ let list_scheduled_queries_response_of_yojson tree path =
        option_of_yojson
          (value_for_key next_scheduled_queries_results_token_of_yojson "NextToken")
          _list path;
-     scheduled_queries =
-       value_for_key_or ~default:[] scheduled_query_list_of_yojson "ScheduledQueries" _list path;
+     scheduled_queries = value_for_key scheduled_query_list_of_yojson "ScheduledQueries" _list path;
    }
     : list_scheduled_queries_response)
 
@@ -704,12 +660,9 @@ let execute_scheduled_query_request_of_yojson tree path =
          (value_for_key scheduled_query_insights_of_yojson "QueryInsights")
          _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
-     invocation_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         time_of_yojson "InvocationTime" _list path;
+     invocation_time = value_for_key time_of_yojson "InvocationTime" _list path;
      scheduled_query_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
+       value_for_key amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
    }
     : execute_scheduled_query_request)
 
@@ -719,18 +672,13 @@ let schedule_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      schedule_expression =
-       value_for_key_or ~default:"" schedule_expression_of_yojson "ScheduleExpression" _list path;
+       value_for_key schedule_expression_of_yojson "ScheduleExpression" _list path;
    }
     : schedule_configuration)
 
 let notification_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     sns_configuration =
-       value_for_key_or
-         ~default:({ topic_arn = "" } : sns_configuration)
-         sns_configuration_of_yojson "SnsConfiguration" _list path;
-   }
+  ({ sns_configuration = value_for_key sns_configuration_of_yojson "SnsConfiguration" _list path }
     : notification_configuration)
 
 let schema_name_of_yojson = string_of_yojson
@@ -748,7 +696,7 @@ let dimension_mapping_of_yojson tree path =
   ({
      dimension_value_type =
        value_for_key dimension_value_type_of_yojson "DimensionValueType" _list path;
-     name = value_for_key_or ~default:"" schema_name_of_yojson "Name" _list path;
+     name = value_for_key schema_name_of_yojson "Name" _list path;
    }
     : dimension_mapping)
 
@@ -777,7 +725,7 @@ let multi_measure_attribute_mapping_of_yojson tree path =
        option_of_yojson
          (value_for_key schema_name_of_yojson "TargetMultiMeasureAttributeName")
          _list path;
-     source_column = value_for_key_or ~default:"" schema_name_of_yojson "SourceColumn" _list path;
+     source_column = value_for_key schema_name_of_yojson "SourceColumn" _list path;
    }
     : multi_measure_attribute_mapping)
 
@@ -788,8 +736,8 @@ let multi_measure_mappings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      multi_measure_attribute_mappings =
-       value_for_key_or ~default:[] multi_measure_attribute_mapping_list_of_yojson
-         "MultiMeasureAttributeMappings" _list path;
+       value_for_key multi_measure_attribute_mapping_list_of_yojson "MultiMeasureAttributeMappings"
+         _list path;
      target_multi_measure_name =
        option_of_yojson (value_for_key schema_name_of_yojson "TargetMultiMeasureName") _list path;
    }
@@ -841,10 +789,10 @@ let timestream_configuration_of_yojson tree path =
          (value_for_key multi_measure_mappings_of_yojson "MultiMeasureMappings")
          _list path;
      dimension_mappings =
-       value_for_key_or ~default:[] dimension_mapping_list_of_yojson "DimensionMappings" _list path;
-     time_column = value_for_key_or ~default:"" schema_name_of_yojson "TimeColumn" _list path;
-     table_name = value_for_key_or ~default:"" resource_name_of_yojson "TableName" _list path;
-     database_name = value_for_key_or ~default:"" resource_name_of_yojson "DatabaseName" _list path;
+       value_for_key dimension_mapping_list_of_yojson "DimensionMappings" _list path;
+     time_column = value_for_key schema_name_of_yojson "TimeColumn" _list path;
+     table_name = value_for_key resource_name_of_yojson "TableName" _list path;
+     database_name = value_for_key resource_name_of_yojson "DatabaseName" _list path;
    }
     : timestream_configuration)
 
@@ -852,19 +800,7 @@ let target_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      timestream_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              measure_name_column = None;
-              mixed_measure_mappings = None;
-              multi_measure_mappings = None;
-              dimension_mappings = [];
-              time_column = "";
-              table_name = "";
-              database_name = "";
-            }
-             : timestream_configuration)
-         timestream_configuration_of_yojson "TimestreamConfiguration" _list path;
+       value_for_key timestream_configuration_of_yojson "TimestreamConfiguration" _list path;
    }
     : target_configuration)
 
@@ -972,24 +908,18 @@ let scheduled_query_description_of_yojson tree path =
          (value_for_key target_configuration_of_yojson "TargetConfiguration")
          _list path;
      notification_configuration =
-       value_for_key_or
-         ~default:
-           ({ sns_configuration = ({ topic_arn = "" } : sns_configuration) }
-             : notification_configuration)
-         notification_configuration_of_yojson "NotificationConfiguration" _list path;
+       value_for_key notification_configuration_of_yojson "NotificationConfiguration" _list path;
      schedule_configuration =
-       value_for_key_or
-         ~default:({ schedule_expression = "" } : schedule_configuration)
-         schedule_configuration_of_yojson "ScheduleConfiguration" _list path;
+       value_for_key schedule_configuration_of_yojson "ScheduleConfiguration" _list path;
      next_invocation_time =
        option_of_yojson (value_for_key time_of_yojson "NextInvocationTime") _list path;
      previous_invocation_time =
        option_of_yojson (value_for_key time_of_yojson "PreviousInvocationTime") _list path;
      state = value_for_key scheduled_query_state_of_yojson "State" _list path;
      creation_time = option_of_yojson (value_for_key time_of_yojson "CreationTime") _list path;
-     query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
-     name = value_for_key_or ~default:"" scheduled_query_name_of_yojson "Name" _list path;
-     arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "Arn" _list path;
+     query_string = value_for_key query_string_of_yojson "QueryString" _list path;
+     name = value_for_key scheduled_query_name_of_yojson "Name" _list path;
+     arn = value_for_key amazon_resource_name_of_yojson "Arn" _list path;
    }
     : scheduled_query_description)
 
@@ -1005,7 +935,7 @@ let describe_scheduled_query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scheduled_query_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
+       value_for_key amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
    }
     : describe_scheduled_query_request)
 
@@ -1014,7 +944,7 @@ let endpoint_of_yojson tree path =
   ({
      cache_period_in_minutes =
        value_for_key_or ~default:0L long_of_yojson "CachePeriodInMinutes" _list path;
-     address = value_for_key_or ~default:"" string__of_yojson "Address" _list path;
+     address = value_for_key string__of_yojson "Address" _list path;
    }
     : endpoint)
 
@@ -1022,7 +952,7 @@ let endpoints_of_yojson tree path = list_of_yojson endpoint_of_yojson tree path
 
 let describe_endpoints_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ endpoints = value_for_key_or ~default:[] endpoints_of_yojson "Endpoints" _list path }
+  ({ endpoints = value_for_key endpoints_of_yojson "Endpoints" _list path }
     : describe_endpoints_response)
 
 let describe_endpoints_request_of_yojson tree path =
@@ -1049,50 +979,35 @@ let delete_scheduled_query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      scheduled_query_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
+       value_for_key amazon_resource_name_of_yojson "ScheduledQueryArn" _list path;
    }
     : delete_scheduled_query_request)
 
 let create_scheduled_query_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ arn = value_for_key_or ~default:"" amazon_resource_name_of_yojson "Arn" _list path }
+  ({ arn = value_for_key amazon_resource_name_of_yojson "Arn" _list path }
     : create_scheduled_query_response)
 
 let create_scheduled_query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      error_report_configuration =
-       value_for_key_or
-         ~default:
-           ({
-              s3_configuration =
-                ({ encryption_option = None; object_key_prefix = None; bucket_name = "" }
-                  : s3_configuration);
-            }
-             : error_report_configuration)
-         error_report_configuration_of_yojson "ErrorReportConfiguration" _list path;
+       value_for_key error_report_configuration_of_yojson "ErrorReportConfiguration" _list path;
      kms_key_id = option_of_yojson (value_for_key string_value2048_of_yojson "KmsKeyId") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
      scheduled_query_execution_role_arn =
-       value_for_key_or ~default:"" amazon_resource_name_of_yojson "ScheduledQueryExecutionRoleArn"
-         _list path;
+       value_for_key amazon_resource_name_of_yojson "ScheduledQueryExecutionRoleArn" _list path;
      client_token = option_of_yojson (value_for_key client_token_of_yojson "ClientToken") _list path;
      target_configuration =
        option_of_yojson
          (value_for_key target_configuration_of_yojson "TargetConfiguration")
          _list path;
      notification_configuration =
-       value_for_key_or
-         ~default:
-           ({ sns_configuration = ({ topic_arn = "" } : sns_configuration) }
-             : notification_configuration)
-         notification_configuration_of_yojson "NotificationConfiguration" _list path;
+       value_for_key notification_configuration_of_yojson "NotificationConfiguration" _list path;
      schedule_configuration =
-       value_for_key_or
-         ~default:({ schedule_expression = "" } : schedule_configuration)
-         schedule_configuration_of_yojson "ScheduleConfiguration" _list path;
-     query_string = value_for_key_or ~default:"" query_string_of_yojson "QueryString" _list path;
-     name = value_for_key_or ~default:"" scheduled_query_name_of_yojson "Name" _list path;
+       value_for_key schedule_configuration_of_yojson "ScheduleConfiguration" _list path;
+     query_string = value_for_key query_string_of_yojson "QueryString" _list path;
+     name = value_for_key scheduled_query_name_of_yojson "Name" _list path;
    }
     : create_scheduled_query_request)
 
@@ -1106,5 +1021,4 @@ let cancel_query_response_of_yojson tree path =
 
 let cancel_query_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ query_id = value_for_key_or ~default:"" query_id_of_yojson "QueryId" _list path }
-    : cancel_query_request)
+  ({ query_id = value_for_key query_id_of_yojson "QueryId" _list path } : cancel_query_request)

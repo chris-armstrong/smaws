@@ -88,8 +88,7 @@ let update_trusted_token_issuer_request_of_yojson tree path =
          _list path;
      name = option_of_yojson (value_for_key trusted_token_issuer_name_of_yojson "Name") _list path;
      trusted_token_issuer_arn =
-       value_for_key_or ~default:"" trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list
-         path;
+       value_for_key trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list path;
    }
     : update_trusted_token_issuer_request)
 
@@ -200,9 +199,8 @@ let update_permission_set_request_of_yojson tree path =
        option_of_yojson
          (value_for_key permission_set_description_of_yojson "Description")
          _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : update_permission_set_request)
 
@@ -238,7 +236,7 @@ let update_instance_request_of_yojson tree path =
        option_of_yojson
          (value_for_key encryption_configuration_of_yojson "EncryptionConfiguration")
          _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
      name = option_of_yojson (value_for_key name_type_of_yojson "Name") _list path;
    }
     : update_instance_request)
@@ -256,20 +254,15 @@ let access_control_attribute_value_source_list_of_yojson tree path =
 let access_control_attribute_value_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     source =
-       value_for_key_or ~default:[] access_control_attribute_value_source_list_of_yojson "Source"
-         _list path;
+     source = value_for_key access_control_attribute_value_source_list_of_yojson "Source" _list path;
    }
     : access_control_attribute_value)
 
 let access_control_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value =
-       value_for_key_or
-         ~default:({ source = [] } : access_control_attribute_value)
-         access_control_attribute_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" access_control_attribute_key_of_yojson "Key" _list path;
+     value = value_for_key access_control_attribute_value_of_yojson "Value" _list path;
+     key = value_for_key access_control_attribute_key_of_yojson "Key" _list path;
    }
     : access_control_attribute)
 
@@ -280,8 +273,7 @@ let instance_access_control_attribute_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      access_control_attributes =
-       value_for_key_or ~default:[] access_control_attribute_list_of_yojson
-         "AccessControlAttributes" _list path;
+       value_for_key access_control_attribute_list_of_yojson "AccessControlAttributes" _list path;
    }
     : instance_access_control_attribute_configuration)
 
@@ -289,12 +281,9 @@ let update_instance_access_control_attribute_configuration_request_of_yojson tre
   let _list = assoc_of_yojson tree path in
   ({
      instance_access_control_attribute_configuration =
-       value_for_key_or
-         ~default:
-           ({ access_control_attributes = [] } : instance_access_control_attribute_configuration)
-         instance_access_control_attribute_configuration_of_yojson
+       value_for_key instance_access_control_attribute_configuration_of_yojson
          "InstanceAccessControlAttributeConfiguration" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : update_instance_access_control_attribute_configuration_request)
 
@@ -353,8 +342,7 @@ let update_application_request_of_yojson tree path =
      status = option_of_yojson (value_for_key application_status_of_yojson "Status") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key application_name_type_of_yojson "Name") _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : update_application_request)
 
@@ -369,9 +357,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key taggable_resource_arn_of_yojson "ResourceArn" _list path;
      instance_arn = option_of_yojson (value_for_key instance_arn_of_yojson "InstanceArn") _list path;
    }
     : untag_resource_request)
@@ -413,11 +400,10 @@ let oidc_jwt_configuration_of_yojson tree path =
      jwks_retrieval_option =
        value_for_key jwks_retrieval_option_of_yojson "JwksRetrievalOption" _list path;
      identity_store_attribute_path =
-       value_for_key_or ~default:"" jmes_path_of_yojson "IdentityStoreAttributePath" _list path;
+       value_for_key jmes_path_of_yojson "IdentityStoreAttributePath" _list path;
      claim_attribute_path =
-       value_for_key_or ~default:"" claim_attribute_path_of_yojson "ClaimAttributePath" _list path;
-     issuer_url =
-       value_for_key_or ~default:"" trusted_token_issuer_url_of_yojson "IssuerUrl" _list path;
+       value_for_key claim_attribute_path_of_yojson "ClaimAttributePath" _list path;
+     issuer_url = value_for_key trusted_token_issuer_url_of_yojson "IssuerUrl" _list path;
    }
     : oidc_jwt_configuration)
 
@@ -458,8 +444,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -468,9 +454,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_arn = value_for_key taggable_resource_arn_of_yojson "ResourceArn" _list path;
      instance_arn = option_of_yojson (value_for_key instance_arn_of_yojson "InstanceArn") _list path;
    }
     : tag_resource_request)
@@ -506,7 +491,7 @@ let scope_details_of_yojson tree path =
   ({
      authorized_targets =
        option_of_yojson (value_for_key scope_targets_of_yojson "AuthorizedTargets") _list path;
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
+     scope = value_for_key scope_of_yojson "Scope" _list path;
    }
     : scope_details)
 
@@ -532,8 +517,8 @@ let region_name_of_yojson = string_of_yojson
 let remove_region_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     region_name = value_for_key_or ~default:"" region_name_of_yojson "RegionName" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     region_name = value_for_key region_name_of_yojson "RegionName" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : remove_region_request)
 
@@ -548,7 +533,7 @@ let customer_managed_policy_reference_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      path = option_of_yojson (value_for_key managed_policy_path_of_yojson "Path") _list path;
-     name = value_for_key_or ~default:"" managed_policy_name_of_yojson "Name" _list path;
+     name = value_for_key managed_policy_name_of_yojson "Name" _list path;
    }
     : customer_managed_policy_reference)
 
@@ -570,14 +555,9 @@ let put_permissions_boundary_to_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      permissions_boundary =
-       value_for_key_or
-         ~default:
-           ({ managed_policy_arn = None; customer_managed_policy_reference = None }
-             : permissions_boundary)
-         permissions_boundary_of_yojson "PermissionsBoundary" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key permissions_boundary_of_yojson "PermissionsBoundary" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : put_permissions_boundary_to_permission_set_request)
 
@@ -591,11 +571,9 @@ let put_inline_policy_to_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      inline_policy =
-       value_for_key_or ~default:"" permission_set_policy_document_of_yojson "InlinePolicy" _list
-         path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key permission_set_policy_document_of_yojson "InlinePolicy" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : put_inline_policy_to_permission_set_request)
 
@@ -611,8 +589,7 @@ let put_application_session_configuration_request_of_yojson tree path =
          (value_for_key user_background_session_application_status_of_yojson
             "UserBackgroundSessionApplicationStatus")
          _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : put_application_session_configuration_request)
 
@@ -627,8 +604,7 @@ let put_application_assignment_configuration_request_of_yojson tree path =
   ({
      assignment_required =
        value_for_key_or ~default:true assignment_required_of_yojson "AssignmentRequired" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : put_application_assignment_configuration_request)
 
@@ -674,9 +650,8 @@ let provision_permission_set_request_of_yojson tree path =
   ({
      target_type = value_for_key provision_target_type_of_yojson "TargetType" _list path;
      target_id = option_of_yojson (value_for_key target_id_of_yojson "TargetId") _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : provision_permission_set_request)
 
@@ -698,7 +673,7 @@ let list_trusted_token_issuers_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_trusted_token_issuers_request)
 
@@ -714,8 +689,7 @@ let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     resource_arn =
-       value_for_key_or ~default:"" taggable_resource_arn_of_yojson "ResourceArn" _list path;
+     resource_arn = value_for_key taggable_resource_arn_of_yojson "ResourceArn" _list path;
      instance_arn = option_of_yojson (value_for_key instance_arn_of_yojson "InstanceArn") _list path;
    }
     : list_tags_for_resource_request)
@@ -749,7 +723,7 @@ let list_regions_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_regions_request)
 
@@ -782,8 +756,8 @@ let list_permission_sets_provisioned_to_account_request_of_yojson tree path =
        option_of_yojson
          (value_for_key provisioning_status_of_yojson "ProvisioningStatus")
          _list path;
-     account_id = value_for_key_or ~default:"" account_id_of_yojson "AccountId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     account_id = value_for_key account_id_of_yojson "AccountId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_permission_sets_provisioned_to_account_request)
 
@@ -801,7 +775,7 @@ let list_permission_sets_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_permission_sets_request)
 
@@ -840,7 +814,7 @@ let list_permission_set_provisioning_status_request_of_yojson tree path =
      filter = option_of_yojson (value_for_key operation_status_filter_of_yojson "Filter") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_permission_set_provisioning_status_request)
 
@@ -873,9 +847,8 @@ let list_managed_policies_in_permission_set_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_managed_policies_in_permission_set_request)
 
@@ -947,9 +920,8 @@ let list_customer_managed_policy_references_in_permission_set_request_of_yojson 
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_customer_managed_policy_references_in_permission_set_request)
 
@@ -1033,7 +1005,7 @@ let list_applications_request_of_yojson tree path =
        option_of_yojson (value_for_key list_applications_filter_of_yojson "Filter") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_applications_request)
 
@@ -1092,8 +1064,7 @@ let application_provider_of_yojson tree path =
          (value_for_key federation_protocol_of_yojson "FederationProtocol")
          _list path;
      application_provider_arn =
-       value_for_key_or ~default:"" application_provider_arn_of_yojson "ApplicationProviderArn"
-         _list path;
+       value_for_key application_provider_arn_of_yojson "ApplicationProviderArn" _list path;
    }
     : application_provider)
 
@@ -1173,8 +1144,8 @@ let list_application_assignments_for_principal_request_of_yojson tree path =
          (value_for_key list_application_assignments_filter_of_yojson "Filter")
          _list path;
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_application_assignments_for_principal_request)
 
@@ -1182,9 +1153,8 @@ let application_assignment_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : application_assignment)
 
@@ -1207,8 +1177,7 @@ let list_application_assignments_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : list_application_assignments_request)
 
@@ -1231,9 +1200,8 @@ let list_accounts_for_provisioned_permission_set_request_of_yojson tree path =
        option_of_yojson
          (value_for_key provisioning_status_of_yojson "ProvisioningStatus")
          _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_accounts_for_provisioned_permission_set_request)
 
@@ -1278,8 +1246,8 @@ let list_account_assignments_for_principal_request_of_yojson tree path =
          (value_for_key list_account_assignments_filter_of_yojson "Filter")
          _list path;
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_account_assignments_for_principal_request)
 
@@ -1314,10 +1282,9 @@ let list_account_assignments_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     account_id = value_for_key_or ~default:"" target_id_of_yojson "AccountId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     account_id = value_for_key target_id_of_yojson "AccountId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_account_assignments_request)
 
@@ -1351,7 +1318,7 @@ let list_account_assignment_deletion_status_request_of_yojson tree path =
      filter = option_of_yojson (value_for_key operation_status_filter_of_yojson "Filter") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_account_assignment_deletion_status_request)
 
@@ -1373,7 +1340,7 @@ let list_account_assignment_creation_status_request_of_yojson tree path =
      filter = option_of_yojson (value_for_key operation_status_filter_of_yojson "Filter") _list path;
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : list_account_assignment_creation_status_request)
 
@@ -1390,9 +1357,8 @@ let get_permissions_boundary_for_permission_set_response_of_yojson tree path =
 let get_permissions_boundary_for_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : get_permissions_boundary_for_permission_set_request)
 
@@ -1409,9 +1375,8 @@ let get_inline_policy_for_permission_set_response_of_yojson tree path =
 let get_inline_policy_for_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : get_inline_policy_for_permission_set_request)
 
@@ -1428,10 +1393,7 @@ let get_application_session_configuration_response_of_yojson tree path =
 
 let get_application_session_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-   }
+  ({ application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path }
     : get_application_session_configuration_request)
 
 let get_application_assignment_configuration_response_of_yojson tree path =
@@ -1444,10 +1406,7 @@ let get_application_assignment_configuration_response_of_yojson tree path =
 
 let get_application_assignment_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-   }
+  ({ application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path }
     : get_application_assignment_configuration_request)
 
 let detach_managed_policy_from_permission_set_response_of_yojson tree path =
@@ -1457,11 +1416,9 @@ let detach_managed_policy_from_permission_set_response_of_yojson tree path =
 let detach_managed_policy_from_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     managed_policy_arn =
-       value_for_key_or ~default:"" managed_policy_arn_of_yojson "ManagedPolicyArn" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     managed_policy_arn = value_for_key managed_policy_arn_of_yojson "ManagedPolicyArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : detach_managed_policy_from_permission_set_request)
 
@@ -1473,12 +1430,10 @@ let detach_customer_managed_policy_reference_from_permission_set_request_of_yojs
   let _list = assoc_of_yojson tree path in
   ({
      customer_managed_policy_reference =
-       value_for_key_or
-         ~default:({ path = None; name = "" } : customer_managed_policy_reference)
-         customer_managed_policy_reference_of_yojson "CustomerManagedPolicyReference" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key customer_managed_policy_reference_of_yojson "CustomerManagedPolicyReference"
+         _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : detach_customer_managed_policy_reference_from_permission_set_request)
 
@@ -1506,8 +1461,7 @@ let describe_trusted_token_issuer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      trusted_token_issuer_arn =
-       value_for_key_or ~default:"" trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list
-         path;
+       value_for_key trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list path;
    }
     : describe_trusted_token_issuer_request)
 
@@ -1526,8 +1480,8 @@ let describe_region_response_of_yojson tree path =
 let describe_region_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     region_name = value_for_key_or ~default:"" region_name_of_yojson "RegionName" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     region_name = value_for_key region_name_of_yojson "RegionName" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : describe_region_request)
 
@@ -1546,8 +1500,8 @@ let describe_permission_set_provisioning_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      provision_permission_set_request_id =
-       value_for_key_or ~default:"" uu_id_of_yojson "ProvisionPermissionSetRequestId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key uu_id_of_yojson "ProvisionPermissionSetRequestId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : describe_permission_set_provisioning_status_request)
 
@@ -1581,9 +1535,8 @@ let describe_permission_set_response_of_yojson tree path =
 let describe_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : describe_permission_set_request)
 
@@ -1626,7 +1579,7 @@ let describe_instance_access_control_attribute_configuration_response_of_yojson 
 
 let describe_instance_access_control_attribute_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path }
+  ({ instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path }
     : describe_instance_access_control_attribute_configuration_request)
 
 let kms_key_status_of_yojson (tree : t) path =
@@ -1671,7 +1624,7 @@ let describe_instance_response_of_yojson tree path =
 
 let describe_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path }
+  ({ instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path }
     : describe_instance_request)
 
 let describe_application_provider_response_of_yojson tree path =
@@ -1687,8 +1640,7 @@ let describe_application_provider_response_of_yojson tree path =
          (value_for_key federation_protocol_of_yojson "FederationProtocol")
          _list path;
      application_provider_arn =
-       value_for_key_or ~default:"" application_provider_arn_of_yojson "ApplicationProviderArn"
-         _list path;
+       value_for_key application_provider_arn_of_yojson "ApplicationProviderArn" _list path;
    }
     : describe_application_provider_response)
 
@@ -1696,8 +1648,7 @@ let describe_application_provider_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      application_provider_arn =
-       value_for_key_or ~default:"" application_provider_arn_of_yojson "ApplicationProviderArn"
-         _list path;
+       value_for_key application_provider_arn_of_yojson "ApplicationProviderArn" _list path;
    }
     : describe_application_provider_request)
 
@@ -1716,9 +1667,8 @@ let describe_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : describe_application_assignment_request)
 
@@ -1748,10 +1698,7 @@ let describe_application_response_of_yojson tree path =
 
 let describe_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-   }
+  ({ application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path }
     : describe_application_request)
 
 let account_assignment_operation_status_of_yojson tree path =
@@ -1786,8 +1733,8 @@ let describe_account_assignment_deletion_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      account_assignment_deletion_request_id =
-       value_for_key_or ~default:"" uu_id_of_yojson "AccountAssignmentDeletionRequestId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key uu_id_of_yojson "AccountAssignmentDeletionRequestId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : describe_account_assignment_deletion_status_request)
 
@@ -1806,8 +1753,8 @@ let describe_account_assignment_creation_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      account_assignment_creation_request_id =
-       value_for_key_or ~default:"" uu_id_of_yojson "AccountAssignmentCreationRequestId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key uu_id_of_yojson "AccountAssignmentCreationRequestId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : describe_account_assignment_creation_status_request)
 
@@ -1819,8 +1766,7 @@ let delete_trusted_token_issuer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      trusted_token_issuer_arn =
-       value_for_key_or ~default:"" trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list
-         path;
+       value_for_key trusted_token_issuer_arn_of_yojson "TrustedTokenIssuerArn" _list path;
    }
     : delete_trusted_token_issuer_request)
 
@@ -1831,9 +1777,8 @@ let delete_permission_set_response_of_yojson tree path =
 let delete_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : delete_permission_set_request)
 
@@ -1844,9 +1789,8 @@ let delete_permissions_boundary_from_permission_set_response_of_yojson tree path
 let delete_permissions_boundary_from_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : delete_permissions_boundary_from_permission_set_request)
 
@@ -1856,7 +1800,7 @@ let delete_instance_access_control_attribute_configuration_response_of_yojson tr
 
 let delete_instance_access_control_attribute_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path }
+  ({ instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path }
     : delete_instance_access_control_attribute_configuration_request)
 
 let delete_instance_response_of_yojson tree path =
@@ -1865,7 +1809,7 @@ let delete_instance_response_of_yojson tree path =
 
 let delete_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path }
+  ({ instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path }
     : delete_instance_request)
 
 let delete_inline_policy_from_permission_set_response_of_yojson tree path =
@@ -1875,9 +1819,8 @@ let delete_inline_policy_from_permission_set_response_of_yojson tree path =
 let delete_inline_policy_from_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : delete_inline_policy_from_permission_set_request)
 
@@ -1889,9 +1832,8 @@ let delete_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : delete_application_assignment_request)
 
@@ -1901,10 +1843,7 @@ let delete_application_response_of_yojson tree path =
 
 let delete_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
-   }
+  ({ application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path }
     : delete_application_request)
 
 let delete_account_assignment_response_of_yojson tree path =
@@ -1921,13 +1860,12 @@ let delete_account_assignment_response_of_yojson tree path =
 let delete_account_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
      target_type = value_for_key target_type_of_yojson "TargetType" _list path;
-     target_id = value_for_key_or ~default:"" target_id_of_yojson "TargetId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     target_id = value_for_key target_id_of_yojson "TargetId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : delete_account_assignment_request)
 
@@ -1953,8 +1891,8 @@ let create_trusted_token_issuer_request_of_yojson tree path =
          _list path;
      trusted_token_issuer_type =
        value_for_key trusted_token_issuer_type_of_yojson "TrustedTokenIssuerType" _list path;
-     name = value_for_key_or ~default:"" trusted_token_issuer_name_of_yojson "Name" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     name = value_for_key trusted_token_issuer_name_of_yojson "Name" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : create_trusted_token_issuer_request)
 
@@ -1973,12 +1911,12 @@ let create_permission_set_request_of_yojson tree path =
      relay_state = option_of_yojson (value_for_key relay_state_of_yojson "RelayState") _list path;
      session_duration =
        option_of_yojson (value_for_key duration_of_yojson "SessionDuration") _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
      description =
        option_of_yojson
          (value_for_key permission_set_description_of_yojson "Description")
          _list path;
-     name = value_for_key_or ~default:"" permission_set_name_of_yojson "Name" _list path;
+     name = value_for_key permission_set_name_of_yojson "Name" _list path;
    }
     : create_permission_set_request)
 
@@ -1990,12 +1928,9 @@ let create_instance_access_control_attribute_configuration_request_of_yojson tre
   let _list = assoc_of_yojson tree path in
   ({
      instance_access_control_attribute_configuration =
-       value_for_key_or
-         ~default:
-           ({ access_control_attributes = [] } : instance_access_control_attribute_configuration)
-         instance_access_control_attribute_configuration_of_yojson
+       value_for_key instance_access_control_attribute_configuration_of_yojson
          "InstanceAccessControlAttributeConfiguration" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : create_instance_access_control_attribute_configuration_request)
 
@@ -2023,9 +1958,8 @@ let create_application_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : create_application_assignment_request)
 
@@ -2049,11 +1983,10 @@ let create_application_request_of_yojson tree path =
      portal_options =
        option_of_yojson (value_for_key portal_options_of_yojson "PortalOptions") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" application_name_type_of_yojson "Name" _list path;
+     name = value_for_key application_name_type_of_yojson "Name" _list path;
      application_provider_arn =
-       value_for_key_or ~default:"" application_provider_arn_of_yojson "ApplicationProviderArn"
-         _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key application_provider_arn_of_yojson "ApplicationProviderArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : create_application_request)
 
@@ -2071,13 +2004,12 @@ let create_account_assignment_response_of_yojson tree path =
 let create_account_assignment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     principal_id = value_for_key_or ~default:"" principal_id_of_yojson "PrincipalId" _list path;
+     principal_id = value_for_key principal_id_of_yojson "PrincipalId" _list path;
      principal_type = value_for_key principal_type_of_yojson "PrincipalType" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
      target_type = value_for_key target_type_of_yojson "TargetType" _list path;
-     target_id = value_for_key_or ~default:"" target_id_of_yojson "TargetId" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     target_id = value_for_key target_id_of_yojson "TargetId" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : create_account_assignment_request)
 
@@ -2088,11 +2020,9 @@ let attach_managed_policy_to_permission_set_response_of_yojson tree path =
 let attach_managed_policy_to_permission_set_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     managed_policy_arn =
-       value_for_key_or ~default:"" managed_policy_arn_of_yojson "ManagedPolicyArn" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     managed_policy_arn = value_for_key managed_policy_arn_of_yojson "ManagedPolicyArn" _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : attach_managed_policy_to_permission_set_request)
 
@@ -2104,12 +2034,10 @@ let attach_customer_managed_policy_reference_to_permission_set_request_of_yojson
   let _list = assoc_of_yojson tree path in
   ({
      customer_managed_policy_reference =
-       value_for_key_or
-         ~default:({ path = None; name = "" } : customer_managed_policy_reference)
-         customer_managed_policy_reference_of_yojson "CustomerManagedPolicyReference" _list path;
-     permission_set_arn =
-       value_for_key_or ~default:"" permission_set_arn_of_yojson "PermissionSetArn" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+       value_for_key customer_managed_policy_reference_of_yojson "CustomerManagedPolicyReference"
+         _list path;
+     permission_set_arn = value_for_key permission_set_arn_of_yojson "PermissionSetArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : attach_customer_managed_policy_reference_to_permission_set_request)
 
@@ -2121,8 +2049,8 @@ let add_region_response_of_yojson tree path =
 let add_region_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     region_name = value_for_key_or ~default:"" region_name_of_yojson "RegionName" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "InstanceArn" _list path;
+     region_name = value_for_key region_name_of_yojson "RegionName" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "InstanceArn" _list path;
    }
     : add_region_request)
 
@@ -2193,8 +2121,7 @@ let put_application_grant_request_of_yojson tree path =
   ({
      grant = value_for_key grant_of_yojson "Grant" _list path;
      grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : put_application_grant_request)
 
@@ -2211,10 +2138,7 @@ let actor_policy_document_of_yojson = json_of_yojson
 
 let iam_authentication_method_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     actor_policy =
-       value_for_key_or ~default:`Null actor_policy_document_of_yojson "ActorPolicy" _list path;
-   }
+  ({ actor_policy = document_for_key actor_policy_document_of_yojson "ActorPolicy" _list path }
     : iam_authentication_method)
 
 let authentication_method_of_yojson (tree : t) path =
@@ -2232,19 +2156,17 @@ let put_application_authentication_method_request_of_yojson tree path =
        value_for_key authentication_method_of_yojson "AuthenticationMethod" _list path;
      authentication_method_type =
        value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : put_application_authentication_method_request)
 
 let put_application_access_scope_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
      authorized_targets =
        option_of_yojson (value_for_key scope_targets_of_yojson "AuthorizedTargets") _list path;
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
+     scope = value_for_key scope_of_yojson "Scope" _list path;
    }
     : put_application_access_scope_request)
 
@@ -2262,7 +2184,7 @@ let list_application_grants_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     grants = value_for_key_or ~default:[] grants_of_yojson "Grants" _list path;
+     grants = value_for_key grants_of_yojson "Grants" _list path;
    }
     : list_application_grants_response)
 
@@ -2270,8 +2192,7 @@ let list_application_grants_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : list_application_grants_request)
 
@@ -2307,8 +2228,7 @@ let list_application_authentication_methods_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : list_application_authentication_methods_request)
 
@@ -2316,7 +2236,7 @@ let list_application_access_scopes_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
-     scopes = value_for_key_or ~default:[] scopes_of_yojson "Scopes" _list path;
+     scopes = value_for_key scopes_of_yojson "Scopes" _list path;
    }
     : list_application_access_scopes_response)
 
@@ -2325,8 +2245,7 @@ let list_application_access_scopes_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key token_of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : list_application_access_scopes_request)
 
@@ -2338,8 +2257,7 @@ let get_application_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : get_application_grant_request)
 
@@ -2358,8 +2276,7 @@ let get_application_authentication_method_request_of_yojson tree path =
   ({
      authentication_method_type =
        value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : get_application_authentication_method_request)
 
@@ -2368,16 +2285,15 @@ let get_application_access_scope_response_of_yojson tree path =
   ({
      authorized_targets =
        option_of_yojson (value_for_key scope_targets_of_yojson "AuthorizedTargets") _list path;
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
+     scope = value_for_key scope_of_yojson "Scope" _list path;
    }
     : get_application_access_scope_response)
 
 let get_application_access_scope_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     scope = value_for_key scope_of_yojson "Scope" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : get_application_access_scope_request)
 
@@ -2385,8 +2301,7 @@ let delete_application_grant_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      grant_type = value_for_key grant_type_of_yojson "GrantType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : delete_application_grant_request)
 
@@ -2395,16 +2310,14 @@ let delete_application_authentication_method_request_of_yojson tree path =
   ({
      authentication_method_type =
        value_for_key authentication_method_type_of_yojson "AuthenticationMethodType" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : delete_application_authentication_method_request)
 
 let delete_application_access_scope_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     scope = value_for_key_or ~default:"" scope_of_yojson "Scope" _list path;
-     application_arn =
-       value_for_key_or ~default:"" application_arn_of_yojson "ApplicationArn" _list path;
+     scope = value_for_key scope_of_yojson "Scope" _list path;
+     application_arn = value_for_key application_arn_of_yojson "ApplicationArn" _list path;
    }
     : delete_application_access_scope_request)

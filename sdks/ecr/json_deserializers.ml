@@ -79,8 +79,8 @@ let validate_pull_through_cache_rule_request_of_yojson tree path =
   ({
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
      ecr_repository_prefix =
-       value_for_key_or ~default:"" pull_through_cache_rule_repository_prefix_of_yojson
-         "ecrRepositoryPrefix" _list path;
+       value_for_key pull_through_cache_rule_repository_prefix_of_yojson "ecrRepositoryPrefix" _list
+         path;
    }
     : validate_pull_through_cache_rule_request)
 
@@ -141,14 +141,11 @@ let layer_part_blob_of_yojson = blob_of_yojson
 let upload_layer_part_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     layer_part_blob =
-       value_for_key_or ~default:Stdlib.Bytes.empty layer_part_blob_of_yojson "layerPartBlob" _list
-         path;
-     part_last_byte = value_for_key_or ~default:0L part_size_of_yojson "partLastByte" _list path;
-     part_first_byte = value_for_key_or ~default:0L part_size_of_yojson "partFirstByte" _list path;
-     upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     layer_part_blob = value_for_key layer_part_blob_of_yojson "layerPartBlob" _list path;
+     part_last_byte = value_for_key part_size_of_yojson "partLastByte" _list path;
+     part_first_byte = value_for_key part_size_of_yojson "partFirstByte" _list path;
+     upload_id = value_for_key upload_id_of_yojson "uploadId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : upload_layer_part_request)
@@ -219,8 +216,8 @@ let tag_value_of_yojson = string_of_yojson
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -253,8 +250,7 @@ let image_tag_mutability_exclusion_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      filter =
-       value_for_key_or ~default:"" image_tag_mutability_exclusion_filter_value_of_yojson "filter"
-         _list path;
+       value_for_key image_tag_mutability_exclusion_filter_value_of_yojson "filter" _list path;
      filter_type =
        value_for_key image_tag_mutability_exclusion_filter_type_of_yojson "filterType" _list path;
    }
@@ -366,7 +362,7 @@ let update_repository_creation_template_request_of_yojson tree path =
        option_of_yojson
          (value_for_key repository_template_description_of_yojson "description")
          _list path;
-     prefix = value_for_key_or ~default:"" prefix_of_yojson "prefix" _list path;
+     prefix = value_for_key prefix_of_yojson "prefix" _list path;
    }
     : update_repository_creation_template_request)
 
@@ -405,8 +401,8 @@ let update_pull_through_cache_rule_request_of_yojson tree path =
      credential_arn =
        option_of_yojson (value_for_key credential_arn_of_yojson "credentialArn") _list path;
      ecr_repository_prefix =
-       value_for_key_or ~default:"" pull_through_cache_rule_repository_prefix_of_yojson
-         "ecrRepositoryPrefix" _list path;
+       value_for_key pull_through_cache_rule_repository_prefix_of_yojson "ecrRepositoryPrefix" _list
+         path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : update_pull_through_cache_rule_request)
@@ -472,12 +468,8 @@ let update_image_storage_class_request_of_yojson tree path =
   ({
      target_storage_class =
        value_for_key target_storage_class_of_yojson "targetStorageClass" _list path;
-     image_id =
-       value_for_key_or
-         ~default:({ image_tag = None; image_digest = None } : image_identifier)
-         image_identifier_of_yojson "imageId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_id = value_for_key image_identifier_of_yojson "imageId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : update_image_storage_class_request)
@@ -502,8 +494,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -596,14 +588,14 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_request)
 
 let subject_identifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ image_digest = value_for_key_or ~default:"" image_digest_of_yojson "imageDigest" _list path }
+  ({ image_digest = value_for_key image_digest_of_yojson "imageDigest" _list path }
     : subject_identifier)
 
 let string__of_yojson = string_of_yojson
@@ -646,8 +638,7 @@ let start_lifecycle_policy_preview_request_of_yojson tree path =
        option_of_yojson
          (value_for_key lifecycle_policy_text_of_yojson "lifecyclePolicyText")
          _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : start_lifecycle_policy_preview_request)
@@ -705,12 +696,8 @@ let start_image_scan_response_of_yojson tree path =
 let start_image_scan_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     image_id =
-       value_for_key_or
-         ~default:({ image_tag = None; image_digest = None } : image_identifier)
-         image_identifier_of_yojson "imageId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_id = value_for_key image_identifier_of_yojson "imageId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : start_image_scan_request)
@@ -750,8 +737,7 @@ let signing_repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      filter_type = value_for_key signing_repository_filter_type_of_yojson "filterType" _list path;
-     filter =
-       value_for_key_or ~default:"" signing_repository_filter_value_of_yojson "filter" _list path;
+     filter = value_for_key signing_repository_filter_value_of_yojson "filter" _list path;
    }
     : signing_repository_filter)
 
@@ -766,7 +752,7 @@ let signing_rule_of_yojson tree path =
          (value_for_key signing_repository_filter_list_of_yojson "repositoryFilters")
          _list path;
      signing_profile_arn =
-       value_for_key_or ~default:"" signing_profile_arn_of_yojson "signingProfileArn" _list path;
+       value_for_key signing_profile_arn_of_yojson "signingProfileArn" _list path;
    }
     : signing_rule)
 
@@ -779,8 +765,7 @@ let signing_configuration_not_found_exception_of_yojson tree path =
 
 let signing_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rules = value_for_key_or ~default:[] signing_rule_list_of_yojson "rules" _list path }
-    : signing_configuration)
+  ({ rules = value_for_key signing_rule_list_of_yojson "rules" _list path } : signing_configuration)
 
 let severity_count_of_yojson = int_of_yojson
 let severity_of_yojson = string_of_yojson
@@ -802,10 +787,8 @@ let set_repository_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      force = option_of_yojson (value_for_key force_flag_of_yojson "force") _list path;
-     policy_text =
-       value_for_key_or ~default:"" repository_policy_text_of_yojson "policyText" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     policy_text = value_for_key repository_policy_text_of_yojson "policyText" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : set_repository_policy_request)
@@ -862,8 +845,7 @@ let scanning_repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      filter_type = value_for_key scanning_repository_filter_type_of_yojson "filterType" _list path;
-     filter =
-       value_for_key_or ~default:"" scanning_repository_filter_value_of_yojson "filter" _list path;
+     filter = value_for_key scanning_repository_filter_value_of_yojson "filter" _list path;
    }
     : scanning_repository_filter)
 
@@ -1073,7 +1055,7 @@ let repository_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      filter_type = value_for_key repository_filter_type_of_yojson "filterType" _list path;
-     filter = value_for_key_or ~default:"" repository_filter_value_of_yojson "filter" _list path;
+     filter = value_for_key repository_filter_value_of_yojson "filter" _list path;
    }
     : repository_filter)
 
@@ -1103,8 +1085,8 @@ let region_of_yojson = string_of_yojson
 let replication_destination_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     registry_id = value_for_key_or ~default:"" registry_id_of_yojson "registryId" _list path;
-     region = value_for_key_or ~default:"" region_of_yojson "region" _list path;
+     registry_id = value_for_key registry_id_of_yojson "registryId" _list path;
+     region = value_for_key region_of_yojson "region" _list path;
    }
     : replication_destination)
 
@@ -1118,8 +1100,7 @@ let replication_rule_of_yojson tree path =
        option_of_yojson
          (value_for_key repository_filter_list_of_yojson "repositoryFilters")
          _list path;
-     destinations =
-       value_for_key_or ~default:[] replication_destination_list_of_yojson "destinations" _list path;
+     destinations = value_for_key replication_destination_list_of_yojson "destinations" _list path;
    }
     : replication_rule)
 
@@ -1128,7 +1109,7 @@ let replication_error_of_yojson = string_of_yojson
 
 let replication_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ rules = value_for_key_or ~default:[] replication_rule_list_of_yojson "rules" _list path }
+  ({ rules = value_for_key replication_rule_list_of_yojson "rules" _list path }
     : replication_configuration)
 
 let recommendation_text_of_yojson = string_of_yojson
@@ -1158,8 +1139,7 @@ let registry_scanning_rule_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      repository_filters =
-       value_for_key_or ~default:[] scanning_repository_filter_list_of_yojson "repositoryFilters"
-         _list path;
+       value_for_key scanning_repository_filter_list_of_yojson "repositoryFilters" _list path;
      scan_frequency = value_for_key scan_frequency_of_yojson "scanFrequency" _list path;
    }
     : registry_scanning_rule)
@@ -1197,9 +1177,7 @@ let register_pull_time_update_exclusion_response_of_yojson tree path =
 
 let register_pull_time_update_exclusion_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     principal_arn = value_for_key_or ~default:"" principal_arn_of_yojson "principalArn" _list path;
-   }
+  ({ principal_arn = value_for_key principal_arn_of_yojson "principalArn" _list path }
     : register_pull_time_update_exclusion_request)
 
 let exclusion_already_exists_exception_of_yojson tree path =
@@ -1229,9 +1207,7 @@ let put_signing_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      signing_configuration =
-       value_for_key_or
-         ~default:({ rules = [] } : signing_configuration)
-         signing_configuration_of_yojson "signingConfiguration" _list path;
+       value_for_key signing_configuration_of_yojson "signingConfiguration" _list path;
    }
     : put_signing_configuration_request)
 
@@ -1249,9 +1225,7 @@ let put_replication_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      replication_configuration =
-       value_for_key_or
-         ~default:({ rules = [] } : replication_configuration)
-         replication_configuration_of_yojson "replicationConfiguration" _list path;
+       value_for_key replication_configuration_of_yojson "replicationConfiguration" _list path;
    }
     : put_replication_configuration_request)
 
@@ -1290,10 +1264,7 @@ let put_registry_policy_response_of_yojson tree path =
 
 let put_registry_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     policy_text =
-       value_for_key_or ~default:"" registry_policy_text_of_yojson "policyText" _list path;
-   }
+  ({ policy_text = value_for_key registry_policy_text_of_yojson "policyText" _list path }
     : put_registry_policy_request)
 
 let put_lifecycle_policy_response_of_yojson tree path =
@@ -1313,9 +1284,8 @@ let put_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      lifecycle_policy_text =
-       value_for_key_or ~default:"" lifecycle_policy_text_of_yojson "lifecyclePolicyText" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+       value_for_key lifecycle_policy_text_of_yojson "lifecyclePolicyText" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : put_lifecycle_policy_request)
@@ -1348,8 +1318,7 @@ let put_image_tag_mutability_request_of_yojson tree path =
          _list path;
      image_tag_mutability =
        value_for_key image_tag_mutability_of_yojson "imageTagMutability" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : put_image_tag_mutability_request)
@@ -1371,11 +1340,8 @@ let put_image_scanning_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      image_scanning_configuration =
-       value_for_key_or
-         ~default:({ scan_on_push = Some false } : image_scanning_configuration)
-         image_scanning_configuration_of_yojson "imageScanningConfiguration" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+       value_for_key image_scanning_configuration_of_yojson "imageScanningConfiguration" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : put_image_scanning_configuration_request)
@@ -1409,10 +1375,8 @@ let put_image_request_of_yojson tree path =
      image_tag = option_of_yojson (value_for_key image_tag_of_yojson "imageTag") _list path;
      image_manifest_media_type =
        option_of_yojson (value_for_key media_type_of_yojson "imageManifestMediaType") _list path;
-     image_manifest =
-       value_for_key_or ~default:"" image_manifest_of_yojson "imageManifest" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_manifest = value_for_key image_manifest_of_yojson "imageManifest" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : put_image_request)
@@ -1451,8 +1415,8 @@ let put_account_setting_response_of_yojson tree path =
 let put_account_setting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" account_setting_value_of_yojson "value" _list path;
-     name = value_for_key_or ~default:"" account_setting_name_of_yojson "name" _list path;
+     value = value_for_key account_setting_value_of_yojson "value" _list path;
+     name = value_for_key account_setting_name_of_yojson "name" _list path;
    }
     : put_account_setting_request)
 
@@ -1555,7 +1519,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_request)
 
 let list_pull_time_update_exclusions_response_of_yojson tree path =
@@ -1614,8 +1578,7 @@ let list_images_request_of_yojson tree path =
      filter = option_of_yojson (value_for_key list_images_filter_of_yojson "filter") _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : list_images_request)
@@ -1640,11 +1603,11 @@ let image_referrer_of_yojson tree path =
      artifact_status =
        option_of_yojson (value_for_key artifact_status_of_yojson "artifactStatus") _list path;
      annotations = option_of_yojson (value_for_key annotations_of_yojson "annotations") _list path;
-     size = value_for_key_or ~default:0L image_size_in_bytes_of_yojson "size" _list path;
+     size = value_for_key image_size_in_bytes_of_yojson "size" _list path;
      artifact_type =
        option_of_yojson (value_for_key artifact_type_of_yojson "artifactType") _list path;
-     media_type = value_for_key_or ~default:"" media_type_of_yojson "mediaType" _list path;
-     digest = value_for_key_or ~default:"" image_digest_of_yojson "digest" _list path;
+     media_type = value_for_key media_type_of_yojson "mediaType" _list path;
+     digest = value_for_key image_digest_of_yojson "digest" _list path;
    }
     : image_referrer)
 
@@ -1693,12 +1656,8 @@ let list_image_referrers_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      filter =
        option_of_yojson (value_for_key list_image_referrers_filter_of_yojson "filter") _list path;
-     subject_id =
-       value_for_key_or
-         ~default:({ image_digest = "" } : subject_identifier)
-         subject_identifier_of_yojson "subjectId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     subject_id = value_for_key subject_identifier_of_yojson "subjectId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : list_image_referrers_request)
@@ -1875,8 +1834,7 @@ let initiate_layer_upload_response_of_yojson tree path =
 let initiate_layer_upload_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : initiate_layer_upload_request)
@@ -1943,7 +1901,7 @@ let attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key attribute_value_of_yojson "value") _list path;
-     key = value_for_key_or ~default:"" attribute_key_of_yojson "key" _list path;
+     key = value_for_key attribute_key_of_yojson "key" _list path;
    }
     : attribute)
 
@@ -2145,8 +2103,7 @@ let get_repository_policy_response_of_yojson tree path =
 let get_repository_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : get_repository_policy_request)
@@ -2199,8 +2156,7 @@ let get_lifecycle_policy_response_of_yojson tree path =
 let get_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : get_lifecycle_policy_request)
@@ -2245,8 +2201,7 @@ let get_lifecycle_policy_preview_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      image_ids =
        option_of_yojson (value_for_key image_identifier_list_of_yojson "imageIds") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : get_lifecycle_policy_preview_request)
@@ -2262,9 +2217,8 @@ let get_download_url_for_layer_response_of_yojson tree path =
 let get_download_url_for_layer_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     layer_digest = value_for_key_or ~default:"" layer_digest_of_yojson "layerDigest" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     layer_digest = value_for_key layer_digest_of_yojson "layerDigest" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : get_download_url_for_layer_request)
@@ -2320,7 +2274,7 @@ let get_account_setting_response_of_yojson tree path =
 
 let get_account_setting_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" account_setting_name_of_yojson "name" _list path }
+  ({ name = value_for_key account_setting_name_of_yojson "name" _list path }
     : get_account_setting_request)
 
 let exclusion_not_found_exception_of_yojson tree path =
@@ -2440,8 +2394,7 @@ let describe_images_request_of_yojson tree path =
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
      image_ids =
        option_of_yojson (value_for_key image_identifier_list_of_yojson "imageIds") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : describe_images_request)
@@ -2464,12 +2417,8 @@ let describe_image_signing_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
-     image_id =
-       value_for_key_or
-         ~default:({ image_tag = None; image_digest = None } : image_identifier)
-         image_identifier_of_yojson "imageId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_id = value_for_key image_identifier_of_yojson "imageId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
    }
     : describe_image_signing_status_request)
 
@@ -2493,12 +2442,8 @@ let describe_image_scan_findings_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key max_results_of_yojson "maxResults") _list path;
      next_token = option_of_yojson (value_for_key next_token_of_yojson "nextToken") _list path;
-     image_id =
-       value_for_key_or
-         ~default:({ image_tag = None; image_digest = None } : image_identifier)
-         image_identifier_of_yojson "imageId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_id = value_for_key image_identifier_of_yojson "imageId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : describe_image_scan_findings_request)
@@ -2520,12 +2465,8 @@ let describe_image_replication_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
-     image_id =
-       value_for_key_or
-         ~default:({ image_tag = None; image_digest = None } : image_identifier)
-         image_identifier_of_yojson "imageId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_id = value_for_key image_identifier_of_yojson "imageId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
    }
     : describe_image_replication_status_request)
 
@@ -2539,9 +2480,7 @@ let deregister_pull_time_update_exclusion_response_of_yojson tree path =
 
 let deregister_pull_time_update_exclusion_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     principal_arn = value_for_key_or ~default:"" principal_arn_of_yojson "principalArn" _list path;
-   }
+  ({ principal_arn = value_for_key principal_arn_of_yojson "principalArn" _list path }
     : deregister_pull_time_update_exclusion_request)
 
 let delete_signing_configuration_response_of_yojson tree path =
@@ -2568,8 +2507,7 @@ let delete_repository_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      force = option_of_yojson (value_for_key force_flag_of_yojson "force") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : delete_repository_request)
@@ -2588,8 +2526,7 @@ let delete_repository_policy_response_of_yojson tree path =
 let delete_repository_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : delete_repository_policy_request)
@@ -2607,7 +2544,7 @@ let delete_repository_creation_template_response_of_yojson tree path =
 
 let delete_repository_creation_template_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ prefix = value_for_key_or ~default:"" prefix_of_yojson "prefix" _list path }
+  ({ prefix = value_for_key prefix_of_yojson "prefix" _list path }
     : delete_repository_creation_template_request)
 
 let delete_registry_policy_response_of_yojson tree path =
@@ -2652,8 +2589,8 @@ let delete_pull_through_cache_rule_request_of_yojson tree path =
   ({
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
      ecr_repository_prefix =
-       value_for_key_or ~default:"" pull_through_cache_rule_repository_prefix_of_yojson
-         "ecrRepositoryPrefix" _list path;
+       value_for_key pull_through_cache_rule_repository_prefix_of_yojson "ecrRepositoryPrefix" _list
+         path;
    }
     : delete_pull_through_cache_rule_request)
 
@@ -2675,8 +2612,7 @@ let delete_lifecycle_policy_response_of_yojson tree path =
 let delete_lifecycle_policy_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : delete_lifecycle_policy_request)
@@ -2707,8 +2643,7 @@ let create_repository_request_of_yojson tree path =
          (value_for_key image_tag_mutability_of_yojson "imageTagMutability")
          _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "tags") _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : create_repository_request)
@@ -2729,8 +2664,7 @@ let create_repository_creation_template_request_of_yojson tree path =
   ({
      custom_role_arn =
        option_of_yojson (value_for_key custom_role_arn_of_yojson "customRoleArn") _list path;
-     applied_for =
-       value_for_key_or ~default:[] rct_applied_for_list_of_yojson "appliedFor" _list path;
+     applied_for = value_for_key rct_applied_for_list_of_yojson "appliedFor" _list path;
      lifecycle_policy =
        option_of_yojson
          (value_for_key lifecycle_policy_text_for_repository_creation_template_of_yojson
@@ -2759,7 +2693,7 @@ let create_repository_creation_template_request_of_yojson tree path =
        option_of_yojson
          (value_for_key repository_template_description_of_yojson "description")
          _list path;
-     prefix = value_for_key_or ~default:"" prefix_of_yojson "prefix" _list path;
+     prefix = value_for_key prefix_of_yojson "prefix" _list path;
    }
     : create_repository_creation_template_request)
 
@@ -2804,11 +2738,10 @@ let create_pull_through_cache_rule_request_of_yojson tree path =
      upstream_registry =
        option_of_yojson (value_for_key upstream_registry_of_yojson "upstreamRegistry") _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
-     upstream_registry_url =
-       value_for_key_or ~default:"" url_of_yojson "upstreamRegistryUrl" _list path;
+     upstream_registry_url = value_for_key url_of_yojson "upstreamRegistryUrl" _list path;
      ecr_repository_prefix =
-       value_for_key_or ~default:"" pull_through_cache_rule_repository_prefix_of_yojson
-         "ecrRepositoryPrefix" _list path;
+       value_for_key pull_through_cache_rule_repository_prefix_of_yojson "ecrRepositoryPrefix" _list
+         path;
    }
     : create_pull_through_cache_rule_request)
 
@@ -2826,11 +2759,9 @@ let complete_layer_upload_response_of_yojson tree path =
 let complete_layer_upload_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     layer_digests =
-       value_for_key_or ~default:[] layer_digest_list_of_yojson "layerDigests" _list path;
-     upload_id = value_for_key_or ~default:"" upload_id_of_yojson "uploadId" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     layer_digests = value_for_key layer_digest_list_of_yojson "layerDigests" _list path;
+     upload_id = value_for_key upload_id_of_yojson "uploadId" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : complete_layer_upload_request)
@@ -2856,8 +2787,8 @@ let batch_get_repository_scanning_configuration_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      repository_names =
-       value_for_key_or ~default:[] scanning_configuration_repository_name_list_of_yojson
-         "repositoryNames" _list path;
+       value_for_key scanning_configuration_repository_name_list_of_yojson "repositoryNames" _list
+         path;
    }
     : batch_get_repository_scanning_configuration_request)
 
@@ -2874,9 +2805,8 @@ let batch_get_image_request_of_yojson tree path =
   ({
      accepted_media_types =
        option_of_yojson (value_for_key media_type_list_of_yojson "acceptedMediaTypes") _list path;
-     image_ids = value_for_key_or ~default:[] image_identifier_list_of_yojson "imageIds" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_ids = value_for_key image_identifier_list_of_yojson "imageIds" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : batch_get_image_request)
@@ -2893,9 +2823,8 @@ let batch_delete_image_response_of_yojson tree path =
 let batch_delete_image_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     image_ids = value_for_key_or ~default:[] image_identifier_list_of_yojson "imageIds" _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+     image_ids = value_for_key image_identifier_list_of_yojson "imageIds" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : batch_delete_image_request)
@@ -2912,10 +2841,8 @@ let batch_check_layer_availability_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      layer_digests =
-       value_for_key_or ~default:[] batched_operation_layer_digest_list_of_yojson "layerDigests"
-         _list path;
-     repository_name =
-       value_for_key_or ~default:"" repository_name_of_yojson "repositoryName" _list path;
+       value_for_key batched_operation_layer_digest_list_of_yojson "layerDigests" _list path;
+     repository_name = value_for_key repository_name_of_yojson "repositoryName" _list path;
      registry_id = option_of_yojson (value_for_key registry_id_of_yojson "registryId") _list path;
    }
     : batch_check_layer_availability_request)

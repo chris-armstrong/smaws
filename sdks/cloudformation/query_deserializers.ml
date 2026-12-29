@@ -312,9 +312,11 @@ let update_termination_protection_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
      enable_termination_protection =
-       Stdlib.Option.value (( ! ) r_enable_termination_protection) ~default:false;
+       Smaws_Lib.Xml.Parse.required "EnableTerminationProtection"
+         (( ! ) r_enable_termination_protection)
+         i;
    }
     : update_termination_protection_input)
 
@@ -394,8 +396,8 @@ let tag_of_xml i =
           r_key := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
+     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
+     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
    }
     : tag)
 
@@ -834,7 +836,7 @@ let update_stack_set_input_of_xml i =
      template_ur_l = ( ! ) r_template_ur_l;
      template_body = ( ! ) r_template_body;
      description = ( ! ) r_description;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : update_stack_set_input)
 
@@ -1015,10 +1017,10 @@ let update_stack_instances_input_of_xml i =
      operation_id = ( ! ) r_operation_id;
      operation_preferences = ( ! ) r_operation_preferences;
      parameter_overrides = ( ! ) r_parameter_overrides;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
+     regions = Smaws_Lib.Xml.Parse.required "Regions" (( ! ) r_regions) i;
      deployment_targets = ( ! ) r_deployment_targets;
      accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : update_stack_instances_input)
 
@@ -1040,8 +1042,8 @@ let rollback_trigger_of_xml i =
           r_arn := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> arn_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     type_ = Stdlib.Option.value (( ! ) r_type_) ~default:"";
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
+     type_ = Smaws_Lib.Xml.Parse.required "Type" (( ! ) r_type_) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
    }
     : rollback_trigger)
 
@@ -1310,7 +1312,7 @@ let update_stack_input_of_xml i =
      use_previous_template = ( ! ) r_use_previous_template;
      template_ur_l = ( ! ) r_template_ur_l;
      template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : update_stack_input)
 
@@ -1413,9 +1415,10 @@ let resource_definition_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
+     resource_identifier =
+       Smaws_Lib.Xml.Parse.required "ResourceIdentifier" (( ! ) r_resource_identifier) i;
      logical_resource_id = ( ! ) r_logical_resource_id;
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
    }
     : resource_definition)
 
@@ -1529,7 +1532,8 @@ let update_generated_template_input_of_xml i =
      remove_resources = ( ! ) r_remove_resources;
      add_resources = ( ! ) r_add_resources;
      new_generated_template_name = ( ! ) r_new_generated_template_name;
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
+     generated_template_name =
+       Smaws_Lib.Xml.Parse.required "GeneratedTemplateName" (( ! ) r_generated_template_name) i;
    }
     : update_generated_template_input)
 
@@ -2315,8 +2319,8 @@ let stop_stack_set_operation_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     operation_id = Smaws_Lib.Xml.Parse.required "OperationId" (( ! ) r_operation_id) i;
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : stop_stack_set_operation_input)
 
@@ -2828,13 +2832,11 @@ let stack_of_xml i =
      rollback_configuration = ( ! ) r_rollback_configuration;
      last_updated_time = ( ! ) r_last_updated_time;
      deletion_time = ( ! ) r_deletion_time;
-     creation_time =
-       Stdlib.Option.value (( ! ) r_creation_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     creation_time = Smaws_Lib.Xml.Parse.required "CreationTime" (( ! ) r_creation_time) i;
      parameters = ( ! ) r_parameters;
      description = ( ! ) r_description;
      change_set_id = ( ! ) r_change_set_id;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
      stack_id = ( ! ) r_stack_id;
    }
     : stack)
@@ -2970,11 +2972,9 @@ let stack_summary_of_xml i =
      stack_status = Smaws_Lib.Xml.Parse.required "StackStatus" (( ! ) r_stack_status) i;
      deletion_time = ( ! ) r_deletion_time;
      last_updated_time = ( ! ) r_last_updated_time;
-     creation_time =
-       Stdlib.Option.value (( ! ) r_creation_time)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     creation_time = Smaws_Lib.Xml.Parse.required "CreationTime" (( ! ) r_creation_time) i;
      template_description = ( ! ) r_template_description;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
      stack_id = ( ! ) r_stack_id;
    }
     : stack_summary)
@@ -3964,12 +3964,11 @@ let stack_resource_of_xml i =
      description = ( ! ) r_description;
      resource_status_reason = ( ! ) r_resource_status_reason;
      resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
-     timestamp =
-       Stdlib.Option.value (( ! ) r_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
      physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
      stack_id = ( ! ) r_stack_id;
      stack_name = ( ! ) r_stack_name;
    }
@@ -4082,11 +4081,11 @@ let stack_resource_summary_of_xml i =
      resource_status_reason = ( ! ) r_resource_status_reason;
      resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
      last_updated_timestamp =
-       Stdlib.Option.value (( ! ) r_last_updated_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+       Smaws_Lib.Xml.Parse.required "LastUpdatedTimestamp" (( ! ) r_last_updated_timestamp) i;
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
      physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
    }
     : stack_resource_summary)
 
@@ -4107,8 +4106,8 @@ let physical_resource_id_context_key_value_pair_of_xml i =
           r_key := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> key_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
+     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
+     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
    }
     : physical_resource_id_context_key_value_pair)
 
@@ -4164,9 +4163,9 @@ let property_difference_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      difference_type = Smaws_Lib.Xml.Parse.required "DifferenceType" (( ! ) r_difference_type) i;
-     actual_value = Stdlib.Option.value (( ! ) r_actual_value) ~default:"";
-     expected_value = Stdlib.Option.value (( ! ) r_expected_value) ~default:"";
-     property_path = Stdlib.Option.value (( ! ) r_property_path) ~default:"";
+     actual_value = Smaws_Lib.Xml.Parse.required "ActualValue" (( ! ) r_actual_value) i;
+     expected_value = Smaws_Lib.Xml.Parse.required "ExpectedValue" (( ! ) r_expected_value) i;
+     property_path = Smaws_Lib.Xml.Parse.required "PropertyPath" (( ! ) r_property_path) i;
    }
     : property_difference)
 
@@ -4281,9 +4280,7 @@ let stack_resource_drift_of_xml i =
   ({
      drift_status_reason = ( ! ) r_drift_status_reason;
      module_info = ( ! ) r_module_info;
-     timestamp =
-       Stdlib.Option.value (( ! ) r_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
      stack_resource_drift_status =
        Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
          (( ! ) r_stack_resource_drift_status)
@@ -4291,11 +4288,12 @@ let stack_resource_drift_of_xml i =
      property_differences = ( ! ) r_property_differences;
      actual_properties = ( ! ) r_actual_properties;
      expected_properties = ( ! ) r_expected_properties;
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
      physical_resource_id_context = ( ! ) r_physical_resource_id_context;
      physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_id = Smaws_Lib.Xml.Parse.required "StackId" (( ! ) r_stack_id) i;
    }
     : stack_resource_drift)
 
@@ -4409,11 +4407,11 @@ let stack_resource_detail_of_xml i =
      resource_status_reason = ( ! ) r_resource_status_reason;
      resource_status = Smaws_Lib.Xml.Parse.required "ResourceStatus" (( ! ) r_resource_status) i;
      last_updated_timestamp =
-       Stdlib.Option.value (( ! ) r_last_updated_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+       Smaws_Lib.Xml.Parse.required "LastUpdatedTimestamp" (( ! ) r_last_updated_timestamp) i;
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
      physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
      stack_id = ( ! ) r_stack_id;
      stack_name = ( ! ) r_stack_name;
    }
@@ -4577,8 +4575,9 @@ let resource_location_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : resource_location)
 
@@ -4601,12 +4600,8 @@ let resource_mapping_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     destination =
-       Stdlib.Option.value (( ! ) r_destination)
-         ~default:({ logical_resource_id = ""; stack_name = "" } : resource_location);
-     source =
-       Stdlib.Option.value (( ! ) r_source)
-         ~default:({ logical_resource_id = ""; stack_name = "" } : resource_location);
+     destination = Smaws_Lib.Xml.Parse.required "Destination" (( ! ) r_destination) i;
+     source = Smaws_Lib.Xml.Parse.required "Source" (( ! ) r_source) i;
    }
     : resource_mapping)
 
@@ -4935,19 +4930,18 @@ let stack_instance_resource_drifts_summary_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "StackId" (fun i _ -> stack_id_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     timestamp =
-       Stdlib.Option.value (( ! ) r_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
      stack_resource_drift_status =
        Smaws_Lib.Xml.Parse.required "StackResourceDriftStatus"
          (( ! ) r_stack_resource_drift_status)
          i;
      property_differences = ( ! ) r_property_differences;
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
      physical_resource_id_context = ( ! ) r_physical_resource_id_context;
      physical_resource_id = ( ! ) r_physical_resource_id;
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_id = Smaws_Lib.Xml.Parse.required "StackId" (( ! ) r_stack_id) i;
    }
     : stack_instance_resource_drifts_summary)
 
@@ -5291,16 +5285,14 @@ let stack_event_of_xml i =
      resource_properties = ( ! ) r_resource_properties;
      resource_status_reason = ( ! ) r_resource_status_reason;
      resource_status = ( ! ) r_resource_status;
-     timestamp =
-       Stdlib.Option.value (( ! ) r_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
      resource_type = ( ! ) r_resource_type;
      physical_resource_id = ( ! ) r_physical_resource_id;
      logical_resource_id = ( ! ) r_logical_resource_id;
      operation_id = ( ! ) r_operation_id;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
-     event_id = Stdlib.Option.value (( ! ) r_event_id) ~default:"";
-     stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
+     event_id = Smaws_Lib.Xml.Parse.required "EventId" (( ! ) r_event_id) i;
+     stack_id = Smaws_Lib.Xml.Parse.required "StackId" (( ! ) r_stack_id) i;
    }
     : stack_event)
 
@@ -5396,9 +5388,10 @@ let signal_resource_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     unique_id = Stdlib.Option.value (( ! ) r_unique_id) ~default:"";
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     unique_id = Smaws_Lib.Xml.Parse.required "UniqueId" (( ! ) r_unique_id) i;
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : signal_resource_input)
 
@@ -5487,7 +5480,7 @@ let set_type_configuration_input_of_xml i =
      type_ = ( ! ) r_type_;
      type_name = ( ! ) r_type_name;
      configuration_alias = ( ! ) r_configuration_alias;
-     configuration = Stdlib.Option.value (( ! ) r_configuration) ~default:"";
+     configuration = Smaws_Lib.Xml.Parse.required "Configuration" (( ! ) r_configuration) i;
      type_arn = ( ! ) r_type_arn;
    }
     : set_type_configuration_input)
@@ -5519,7 +5512,7 @@ let set_stack_policy_input_of_xml i =
   ({
      stack_policy_ur_l = ( ! ) r_stack_policy_ur_l;
      stack_policy_body = ( ! ) r_stack_policy_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : set_stack_policy_input)
 
@@ -5645,8 +5638,9 @@ let scanned_resource_identifier_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     resource_identifier =
+       Smaws_Lib.Xml.Parse.required "ResourceIdentifier" (( ! ) r_resource_identifier) i;
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
    }
     : scanned_resource_identifier)
 
@@ -5720,7 +5714,7 @@ let rollback_stack_input_of_xml i =
      retain_except_on_create = ( ! ) r_retain_except_on_create;
      client_request_token = ( ! ) r_client_request_token;
      role_ar_n = ( ! ) r_role_ar_n;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : rollback_stack_input)
 
@@ -5778,9 +5772,11 @@ let resource_to_import_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:[];
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     resource_type = Stdlib.Option.value (( ! ) r_resource_type) ~default:"";
+     resource_identifier =
+       Smaws_Lib.Xml.Parse.required "ResourceIdentifier" (( ! ) r_resource_identifier) i;
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     resource_type = Smaws_Lib.Xml.Parse.required "ResourceType" (( ! ) r_resource_type) i;
    }
     : resource_to_import)
 
@@ -6597,8 +6593,8 @@ let logging_config_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "LogRoleArn" (fun i _ -> role_ar_n2_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     log_group_name = Stdlib.Option.value (( ! ) r_log_group_name) ~default:"";
-     log_role_arn = Stdlib.Option.value (( ! ) r_log_role_arn) ~default:"";
+     log_group_name = Smaws_Lib.Xml.Parse.required "LogGroupName" (( ! ) r_log_group_name) i;
+     log_role_arn = Smaws_Lib.Xml.Parse.required "LogRoleArn" (( ! ) r_log_role_arn) i;
    }
     : logging_config)
 
@@ -6654,8 +6650,9 @@ let register_type_input_of_xml i =
      client_request_token = ( ! ) r_client_request_token;
      execution_role_arn = ( ! ) r_execution_role_arn;
      logging_config = ( ! ) r_logging_config;
-     schema_handler_package = Stdlib.Option.value (( ! ) r_schema_handler_package) ~default:"";
-     type_name = Stdlib.Option.value (( ! ) r_type_name) ~default:"";
+     schema_handler_package =
+       Smaws_Lib.Xml.Parse.required "SchemaHandlerPackage" (( ! ) r_schema_handler_package) i;
+     type_name = Smaws_Lib.Xml.Parse.required "TypeName" (( ! ) r_type_name) i;
      type_ = ( ! ) r_type_;
    }
     : register_type_input)
@@ -6810,7 +6807,7 @@ let record_handler_progress_input_of_xml i =
      status_message = ( ! ) r_status_message;
      current_operation_status = ( ! ) r_current_operation_status;
      operation_status = Smaws_Lib.Xml.Parse.required "OperationStatus" (( ! ) r_operation_status) i;
-     bearer_token = Stdlib.Option.value (( ! ) r_bearer_token) ~default:"";
+     bearer_token = Smaws_Lib.Xml.Parse.required "BearerToken" (( ! ) r_bearer_token) i;
    }
     : record_handler_progress_input)
 
@@ -7718,7 +7715,7 @@ let list_stack_set_operations_input_of_xml i =
      call_as = ( ! ) r_call_as;
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : list_stack_set_operations_input)
 
@@ -7794,8 +7791,8 @@ let list_stack_set_operation_results_input_of_xml i =
      call_as = ( ! ) r_call_as;
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     operation_id = Smaws_Lib.Xml.Parse.required "OperationId" (( ! ) r_operation_id) i;
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : list_stack_set_operation_results_input)
 
@@ -7853,7 +7850,7 @@ let list_stack_set_auto_deployment_targets_input_of_xml i =
      call_as = ( ! ) r_call_as;
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : list_stack_set_auto_deployment_targets_input)
 
@@ -7896,7 +7893,7 @@ let list_stack_resources_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : list_stack_resources_input)
 
@@ -7922,7 +7919,8 @@ let list_stack_refactors_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_refactor_summaries = Stdlib.Option.value (( ! ) r_stack_refactor_summaries) ~default:[];
+     stack_refactor_summaries =
+       Smaws_Lib.Xml.Parse.required "StackRefactorSummaries" (( ! ) r_stack_refactor_summaries) i;
    }
     : list_stack_refactors_output)
 
@@ -7981,7 +7979,8 @@ let list_stack_refactor_actions_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_refactor_actions = Stdlib.Option.value (( ! ) r_stack_refactor_actions) ~default:[];
+     stack_refactor_actions =
+       Smaws_Lib.Xml.Parse.required "StackRefactorActions" (( ! ) r_stack_refactor_actions) i;
    }
     : list_stack_refactor_actions_output)
 
@@ -8012,7 +8011,8 @@ let list_stack_refactor_actions_input_of_xml i =
   ({
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"";
+     stack_refactor_id =
+       Smaws_Lib.Xml.Parse.required "StackRefactorId" (( ! ) r_stack_refactor_id) i;
    }
     : list_stack_refactor_actions_input)
 
@@ -8104,7 +8104,7 @@ let list_stack_instances_input_of_xml i =
      filters = ( ! ) r_filters;
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : list_stack_instances_input)
 
@@ -8200,13 +8200,15 @@ let list_stack_instance_resource_drifts_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_instance_region = Stdlib.Option.value (( ! ) r_stack_instance_region) ~default:"";
-     stack_instance_account = Stdlib.Option.value (( ! ) r_stack_instance_account) ~default:"";
+     operation_id = Smaws_Lib.Xml.Parse.required "OperationId" (( ! ) r_operation_id) i;
+     stack_instance_region =
+       Smaws_Lib.Xml.Parse.required "StackInstanceRegion" (( ! ) r_stack_instance_region) i;
+     stack_instance_account =
+       Smaws_Lib.Xml.Parse.required "StackInstanceAccount" (( ! ) r_stack_instance_account) i;
      stack_instance_resource_drift_statuses = ( ! ) r_stack_instance_resource_drift_statuses;
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : list_stack_instance_resource_drifts_input)
 
@@ -8347,7 +8349,7 @@ let list_resource_scan_resources_input_of_xml i =
      tag_key = ( ! ) r_tag_key;
      resource_type_prefix = ( ! ) r_resource_type_prefix;
      resource_identifier = ( ! ) r_resource_identifier;
-     resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"";
+     resource_scan_id = Smaws_Lib.Xml.Parse.required "ResourceScanId" (( ! ) r_resource_scan_id) i;
    }
     : list_resource_scan_resources_input)
 
@@ -8413,8 +8415,8 @@ let list_resource_scan_related_resources_input_of_xml i =
   ({
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
-     resources = Stdlib.Option.value (( ! ) r_resources) ~default:[];
-     resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"";
+     resources = Smaws_Lib.Xml.Parse.required "Resources" (( ! ) r_resources) i;
+     resource_scan_id = Smaws_Lib.Xml.Parse.required "ResourceScanId" (( ! ) r_resource_scan_id) i;
    }
     : list_resource_scan_related_resources_input)
 
@@ -8458,7 +8460,7 @@ let list_imports_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     export_name = Stdlib.Option.value (( ! ) r_export_name) ~default:"";
+     export_name = Smaws_Lib.Xml.Parse.required "ExportName" (( ! ) r_export_name) i;
    }
     : list_imports_input)
 
@@ -8994,7 +8996,7 @@ let list_change_sets_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : list_change_sets_input)
 
@@ -9100,7 +9102,7 @@ let import_stacks_to_stack_set_input_of_xml i =
      organizational_unit_ids = ( ! ) r_organizational_unit_ids;
      stack_ids_url = ( ! ) r_stack_ids_url;
      stack_ids = ( ! ) r_stack_ids;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : import_stacks_to_stack_set_input)
 
@@ -9157,8 +9159,8 @@ let hook_target_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      action = Smaws_Lib.Xml.Parse.required "Action" (( ! ) r_action) i;
-     target_id = Stdlib.Option.value (( ! ) r_target_id) ~default:"";
-     target_type_name = Stdlib.Option.value (( ! ) r_target_type_name) ~default:"";
+     target_id = Smaws_Lib.Xml.Parse.required "TargetId" (( ! ) r_target_id) i;
+     target_type_name = Smaws_Lib.Xml.Parse.required "TargetTypeName" (( ! ) r_target_type_name) i;
      target_type = Smaws_Lib.Xml.Parse.required "TargetType" (( ! ) r_target_type) i;
    }
     : hook_target)
@@ -9416,7 +9418,8 @@ let get_stack_policy_input_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"" } : get_stack_policy_input)
+  ({ stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i }
+    : get_stack_policy_input)
 
 let annotation_name_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
 
@@ -9680,7 +9683,8 @@ let get_generated_template_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
+     generated_template_name =
+       Smaws_Lib.Xml.Parse.required "GeneratedTemplateName" (( ! ) r_generated_template_name) i;
      format = ( ! ) r_format;
    }
     : get_generated_template_input)
@@ -9699,7 +9703,10 @@ let execute_stack_refactor_input_of_xml i =
                  (fun i _ -> stack_refactor_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
+  ({
+     stack_refactor_id =
+       Smaws_Lib.Xml.Parse.required "StackRefactorId" (( ! ) r_stack_refactor_id) i;
+   }
     : execute_stack_refactor_input)
 
 let execute_change_set_output_of_xml i = ()
@@ -9751,7 +9758,7 @@ let execute_change_set_input_of_xml i =
      disable_rollback = ( ! ) r_disable_rollback;
      client_request_token = ( ! ) r_client_request_token;
      stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
+     change_set_name = Smaws_Lib.Xml.Parse.required "ChangeSetName" (( ! ) r_change_set_name) i;
    }
     : execute_change_set_input)
 
@@ -9863,7 +9870,7 @@ let detect_stack_set_drift_input_of_xml i =
      call_as = ( ! ) r_call_as;
      operation_id = ( ! ) r_operation_id;
      operation_preferences = ( ! ) r_operation_preferences;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : detect_stack_set_drift_input)
 
@@ -9903,8 +9910,9 @@ let detect_stack_resource_drift_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : detect_stack_resource_drift_input)
 
@@ -9919,7 +9927,10 @@ let detect_stack_drift_output_of_xml i =
                  (fun i _ -> stack_drift_detection_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"" }
+  ({
+     stack_drift_detection_id =
+       Smaws_Lib.Xml.Parse.required "StackDriftDetectionId" (( ! ) r_stack_drift_detection_id) i;
+   }
     : detect_stack_drift_output)
 
 let detect_stack_drift_input_of_xml i =
@@ -9945,7 +9956,7 @@ let detect_stack_drift_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      logical_resource_ids = ( ! ) r_logical_resource_ids;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : detect_stack_drift_input)
 
@@ -9998,7 +10009,10 @@ let describe_type_registration_input_of_xml i =
                  (fun i _ -> registration_token_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ registration_token = Stdlib.Option.value (( ! ) r_registration_token) ~default:"" }
+  ({
+     registration_token =
+       Smaws_Lib.Xml.Parse.required "RegistrationToken" (( ! ) r_registration_token) i;
+   }
     : describe_type_registration_input)
 
 let configuration_schema_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -10375,8 +10389,8 @@ let describe_stack_set_operation_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     operation_id = Stdlib.Option.value (( ! ) r_operation_id) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     operation_id = Smaws_Lib.Xml.Parse.required "OperationId" (( ! ) r_operation_id) i;
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : describe_stack_set_operation_input)
 
@@ -10397,7 +10411,7 @@ let describe_stack_set_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : describe_stack_set_input)
 
@@ -10478,8 +10492,9 @@ let describe_stack_resource_input_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "StackName" (fun i _ -> stack_name_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     logical_resource_id = Stdlib.Option.value (( ! ) r_logical_resource_id) ~default:"";
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     logical_resource_id =
+       Smaws_Lib.Xml.Parse.required "LogicalResourceId" (( ! ) r_logical_resource_id) i;
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : describe_stack_resource_input)
 
@@ -10504,7 +10519,8 @@ let describe_stack_resource_drifts_output_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_resource_drifts = Stdlib.Option.value (( ! ) r_stack_resource_drifts) ~default:[];
+     stack_resource_drifts =
+       Smaws_Lib.Xml.Parse.required "StackResourceDrifts" (( ! ) r_stack_resource_drifts) i;
    }
     : describe_stack_resource_drifts_output)
 
@@ -10546,7 +10562,7 @@ let describe_stack_resource_drifts_input_of_xml i =
      max_results = ( ! ) r_max_results;
      next_token = ( ! ) r_next_token;
      stack_resource_drift_status_filters = ( ! ) r_stack_resource_drift_status_filters;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : describe_stack_resource_drifts_input)
 
@@ -10635,7 +10651,10 @@ let describe_stack_refactor_input_of_xml i =
                  (fun i _ -> stack_refactor_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
+  ({
+     stack_refactor_id =
+       Smaws_Lib.Xml.Parse.required "StackRefactorId" (( ! ) r_stack_refactor_id) i;
+   }
     : describe_stack_refactor_input)
 
 let describe_stack_instance_output_of_xml i =
@@ -10683,9 +10702,11 @@ let describe_stack_instance_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     stack_instance_region = Stdlib.Option.value (( ! ) r_stack_instance_region) ~default:"";
-     stack_instance_account = Stdlib.Option.value (( ! ) r_stack_instance_account) ~default:"";
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_instance_region =
+       Smaws_Lib.Xml.Parse.required "StackInstanceRegion" (( ! ) r_stack_instance_region) i;
+     stack_instance_account =
+       Smaws_Lib.Xml.Parse.required "StackInstanceAccount" (( ! ) r_stack_instance_account) i;
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : describe_stack_instance_input)
 
@@ -10727,7 +10748,7 @@ let describe_stack_events_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      next_token = ( ! ) r_next_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : describe_stack_events_input)
 
@@ -10792,15 +10813,14 @@ let describe_stack_drift_detection_status_output_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "StackId" (fun i _ -> stack_id_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     timestamp =
-       Stdlib.Option.value (( ! ) r_timestamp)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     timestamp = Smaws_Lib.Xml.Parse.required "Timestamp" (( ! ) r_timestamp) i;
      drifted_stack_resource_count = ( ! ) r_drifted_stack_resource_count;
      detection_status_reason = ( ! ) r_detection_status_reason;
      detection_status = Smaws_Lib.Xml.Parse.required "DetectionStatus" (( ! ) r_detection_status) i;
      stack_drift_status = ( ! ) r_stack_drift_status;
-     stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"";
-     stack_id = Stdlib.Option.value (( ! ) r_stack_id) ~default:"";
+     stack_drift_detection_id =
+       Smaws_Lib.Xml.Parse.required "StackDriftDetectionId" (( ! ) r_stack_drift_detection_id) i;
+     stack_id = Smaws_Lib.Xml.Parse.required "StackId" (( ! ) r_stack_id) i;
    }
     : describe_stack_drift_detection_status_output)
 
@@ -10815,7 +10835,10 @@ let describe_stack_drift_detection_status_input_of_xml i =
                  (fun i _ -> stack_drift_detection_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_drift_detection_id = Stdlib.Option.value (( ! ) r_stack_drift_detection_id) ~default:"" }
+  ({
+     stack_drift_detection_id =
+       Smaws_Lib.Xml.Parse.required "StackDriftDetectionId" (( ! ) r_stack_drift_detection_id) i;
+   }
     : describe_stack_drift_detection_status_input)
 
 let describe_resource_scan_output_of_xml i =
@@ -10930,7 +10953,7 @@ let describe_resource_scan_input_of_xml i =
                  (fun i _ -> resource_scan_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_scan_id = Stdlib.Option.value (( ! ) r_resource_scan_id) ~default:"" }
+  ({ resource_scan_id = Smaws_Lib.Xml.Parse.required "ResourceScanId" (( ! ) r_resource_scan_id) i }
     : describe_resource_scan_input)
 
 let describe_publisher_output_of_xml i =
@@ -11130,7 +11153,10 @@ let describe_generated_template_input_of_xml i =
                  (fun i _ -> generated_template_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"" }
+  ({
+     generated_template_name =
+       Smaws_Lib.Xml.Parse.required "GeneratedTemplateName" (( ! ) r_generated_template_name) i;
+   }
     : describe_generated_template_input)
 
 let describe_events_output_of_xml i =
@@ -11502,7 +11528,7 @@ let describe_change_set_input_of_xml i =
      include_property_values = ( ! ) r_include_property_values;
      next_token = ( ! ) r_next_token;
      stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
+     change_set_name = Smaws_Lib.Xml.Parse.required "ChangeSetName" (( ! ) r_change_set_name) i;
    }
     : describe_change_set_input)
 
@@ -11734,7 +11760,7 @@ let describe_change_set_hooks_input_of_xml i =
      logical_resource_id = ( ! ) r_logical_resource_id;
      next_token = ( ! ) r_next_token;
      stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
+     change_set_name = Smaws_Lib.Xml.Parse.required "ChangeSetName" (( ! ) r_change_set_name) i;
    }
     : describe_change_set_hooks_input)
 
@@ -11842,7 +11868,7 @@ let delete_stack_set_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      call_as = ( ! ) r_call_as;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : delete_stack_set_input)
 
@@ -11931,12 +11957,12 @@ let delete_stack_instances_input_of_xml i =
   ({
      call_as = ( ! ) r_call_as;
      operation_id = ( ! ) r_operation_id;
-     retain_stacks = Stdlib.Option.value (( ! ) r_retain_stacks) ~default:false;
+     retain_stacks = Smaws_Lib.Xml.Parse.required "RetainStacks" (( ! ) r_retain_stacks) i;
      operation_preferences = ( ! ) r_operation_preferences;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
+     regions = Smaws_Lib.Xml.Parse.required "Regions" (( ! ) r_regions) i;
      deployment_targets = ( ! ) r_deployment_targets;
      accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : delete_stack_instances_input)
 
@@ -11998,7 +12024,7 @@ let delete_stack_input_of_xml i =
      client_request_token = ( ! ) r_client_request_token;
      role_ar_n = ( ! ) r_role_ar_n;
      retain_resources = ( ! ) r_retain_resources;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : delete_stack_input)
 
@@ -12013,7 +12039,10 @@ let delete_generated_template_input_of_xml i =
                  (fun i _ -> generated_template_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"" }
+  ({
+     generated_template_name =
+       Smaws_Lib.Xml.Parse.required "GeneratedTemplateName" (( ! ) r_generated_template_name) i;
+   }
     : delete_generated_template_input)
 
 let concurrent_resources_limit_exceeded_exception_of_xml i =
@@ -12049,7 +12078,7 @@ let delete_change_set_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      stack_name = ( ! ) r_stack_name;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
+     change_set_name = Smaws_Lib.Xml.Parse.required "ChangeSetName" (( ! ) r_change_set_name) i;
    }
     : delete_change_set_input)
 
@@ -12241,7 +12270,7 @@ let create_stack_set_input_of_xml i =
      template_ur_l = ( ! ) r_template_ur_l;
      template_body = ( ! ) r_template_body;
      description = ( ! ) r_description;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : create_stack_set_input)
 
@@ -12256,7 +12285,10 @@ let create_stack_refactor_output_of_xml i =
                  (fun i _ -> stack_refactor_id_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ stack_refactor_id = Stdlib.Option.value (( ! ) r_stack_refactor_id) ~default:"" }
+  ({
+     stack_refactor_id =
+       Smaws_Lib.Xml.Parse.required "StackRefactorId" (( ! ) r_stack_refactor_id) i;
+   }
     : create_stack_refactor_output)
 
 let create_stack_refactor_input_of_xml i =
@@ -12299,7 +12331,8 @@ let create_stack_refactor_input_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     stack_definitions = Stdlib.Option.value (( ! ) r_stack_definitions) ~default:[];
+     stack_definitions =
+       Smaws_Lib.Xml.Parse.required "StackDefinitions" (( ! ) r_stack_definitions) i;
      resource_mappings = ( ! ) r_resource_mappings;
      enable_stack_creation = ( ! ) r_enable_stack_creation;
      description = ( ! ) r_description;
@@ -12411,10 +12444,10 @@ let create_stack_instances_input_of_xml i =
      operation_id = ( ! ) r_operation_id;
      operation_preferences = ( ! ) r_operation_preferences;
      parameter_overrides = ( ! ) r_parameter_overrides;
-     regions = Stdlib.Option.value (( ! ) r_regions) ~default:[];
+     regions = Smaws_Lib.Xml.Parse.required "Regions" (( ! ) r_regions) i;
      deployment_targets = ( ! ) r_deployment_targets;
      accounts = ( ! ) r_accounts;
-     stack_set_name = Stdlib.Option.value (( ! ) r_stack_set_name) ~default:"";
+     stack_set_name = Smaws_Lib.Xml.Parse.required "StackSetName" (( ! ) r_stack_set_name) i;
    }
     : create_stack_instances_input)
 
@@ -12606,7 +12639,7 @@ let create_stack_input_of_xml i =
      parameters = ( ! ) r_parameters;
      template_ur_l = ( ! ) r_template_ur_l;
      template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : create_stack_input)
 
@@ -12660,7 +12693,8 @@ let create_generated_template_input_of_xml i =
   ({
      template_configuration = ( ! ) r_template_configuration;
      stack_name = ( ! ) r_stack_name;
-     generated_template_name = Stdlib.Option.value (( ! ) r_generated_template_name) ~default:"";
+     generated_template_name =
+       Smaws_Lib.Xml.Parse.required "GeneratedTemplateName" (( ! ) r_generated_template_name) i;
      resources = ( ! ) r_resources;
    }
     : create_generated_template_input)
@@ -12890,7 +12924,7 @@ let create_change_set_input_of_xml i =
      change_set_type = ( ! ) r_change_set_type;
      description = ( ! ) r_description;
      client_token = ( ! ) r_client_token;
-     change_set_name = Stdlib.Option.value (( ! ) r_change_set_name) ~default:"";
+     change_set_name = Smaws_Lib.Xml.Parse.required "ChangeSetName" (( ! ) r_change_set_name) i;
      tags = ( ! ) r_tags;
      notification_ar_ns = ( ! ) r_notification_ar_ns;
      rollback_configuration = ( ! ) r_rollback_configuration;
@@ -12901,7 +12935,7 @@ let create_change_set_input_of_xml i =
      use_previous_template = ( ! ) r_use_previous_template;
      template_ur_l = ( ! ) r_template_ur_l;
      template_body = ( ! ) r_template_body;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : create_change_set_input)
 
@@ -12944,7 +12978,7 @@ let continue_update_rollback_input_of_xml i =
      client_request_token = ( ! ) r_client_request_token;
      resources_to_skip = ( ! ) r_resources_to_skip;
      role_ar_n = ( ! ) r_role_ar_n;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : continue_update_rollback_input)
 
@@ -12966,7 +13000,7 @@ let cancel_update_stack_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      client_request_token = ( ! ) r_client_request_token;
-     stack_name = Stdlib.Option.value (( ! ) r_stack_name) ~default:"";
+     stack_name = Smaws_Lib.Xml.Parse.required "StackName" (( ! ) r_stack_name) i;
    }
     : cancel_update_stack_input)
 
@@ -13064,7 +13098,9 @@ let batch_describe_type_configurations_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      type_configuration_identifiers =
-       Stdlib.Option.value (( ! ) r_type_configuration_identifiers) ~default:[];
+       Smaws_Lib.Xml.Parse.required "TypeConfigurationIdentifiers"
+         (( ! ) r_type_configuration_identifiers)
+         i;
    }
     : batch_describe_type_configurations_input)
 

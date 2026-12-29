@@ -28,7 +28,7 @@ let update_long_term_pricing_request_of_yojson tree path =
          _list path;
      replacement_job = option_of_yojson (value_for_key job_id_of_yojson "ReplacementJob") _list path;
      long_term_pricing_id =
-       value_for_key_or ~default:"" long_term_pricing_id_of_yojson "LongTermPricingId" _list path;
+       value_for_key long_term_pricing_id_of_yojson "LongTermPricingId" _list path;
    }
     : update_long_term_pricing_request)
 
@@ -59,7 +59,7 @@ let update_job_shipment_state_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      shipment_state = value_for_key shipment_state_of_yojson "ShipmentState" _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
+     job_id = value_for_key job_id_of_yojson "JobId" _list path;
    }
     : update_job_shipment_state_request)
 
@@ -197,7 +197,7 @@ let ec2_ami_resource_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      snowball_ami_id = option_of_yojson (value_for_key string__of_yojson "SnowballAmiId") _list path;
-     ami_id = value_for_key_or ~default:"" ami_id_of_yojson "AmiId" _list path;
+     ami_id = value_for_key ami_id_of_yojson "AmiId" _list path;
    }
     : ec2_ami_resource)
 
@@ -369,7 +369,7 @@ let update_job_request_of_yojson tree path =
      notification =
        option_of_yojson (value_for_key notification_of_yojson "Notification") _list path;
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
+     job_id = value_for_key job_id_of_yojson "JobId" _list path;
    }
     : update_job_request)
 
@@ -416,7 +416,7 @@ let update_cluster_request_of_yojson tree path =
      resources = option_of_yojson (value_for_key job_resource_of_yojson "Resources") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
    }
     : update_cluster_request)
 
@@ -602,8 +602,7 @@ let list_service_versions_result_of_yojson tree path =
          (value_for_key dependent_service_list_of_yojson "DependentServices")
          _list path;
      service_name = value_for_key service_name_of_yojson "ServiceName" _list path;
-     service_versions =
-       value_for_key_or ~default:[] service_version_list_of_yojson "ServiceVersions" _list path;
+     service_versions = value_for_key service_version_list_of_yojson "ServiceVersions" _list path;
    }
     : list_service_versions_result)
 
@@ -828,7 +827,7 @@ let list_cluster_jobs_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key list_limit_of_yojson "MaxResults") _list path;
-     cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path;
+     cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path;
    }
     : list_cluster_jobs_request)
 
@@ -948,8 +947,7 @@ let get_software_updates_result_of_yojson tree path =
 
 let get_software_updates_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : get_software_updates_request)
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path } : get_software_updates_request)
 
 let get_snowball_usage_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -971,8 +969,7 @@ let get_job_unlock_code_result_of_yojson tree path =
 
 let get_job_unlock_code_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : get_job_unlock_code_request)
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path } : get_job_unlock_code_request)
 
 let get_job_manifest_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -981,8 +978,7 @@ let get_job_manifest_result_of_yojson tree path =
 
 let get_job_manifest_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : get_job_manifest_request)
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path } : get_job_manifest_request)
 
 let describe_return_shipping_label_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -997,7 +993,7 @@ let describe_return_shipping_label_result_of_yojson tree path =
 
 let describe_return_shipping_label_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path }
     : describe_return_shipping_label_request)
 
 let conflict_exception_of_yojson tree path =
@@ -1020,8 +1016,7 @@ let describe_job_result_of_yojson tree path =
 
 let describe_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : describe_job_request)
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path } : describe_job_request)
 
 let cluster_metadata_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1063,7 +1058,7 @@ let describe_cluster_result_of_yojson tree path =
 
 let describe_cluster_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
     : describe_cluster_request)
 
 let describe_addresses_result_of_yojson tree path =
@@ -1089,7 +1084,7 @@ let describe_address_result_of_yojson tree path =
 
 let describe_address_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ address_id = value_for_key_or ~default:"" address_id_of_yojson "AddressId" _list path }
+  ({ address_id = value_for_key address_id_of_yojson "AddressId" _list path }
     : describe_address_request)
 
 let create_return_shipping_label_result_of_yojson tree path =
@@ -1102,7 +1097,7 @@ let create_return_shipping_label_request_of_yojson tree path =
   ({
      shipping_option =
        option_of_yojson (value_for_key shipping_option_of_yojson "ShippingOption") _list path;
-     job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path;
+     job_id = value_for_key job_id_of_yojson "JobId" _list path;
    }
     : create_return_shipping_label_request)
 
@@ -1216,7 +1211,7 @@ let create_cluster_request_of_yojson tree path =
      snowball_type = value_for_key snowball_type_of_yojson "SnowballType" _list path;
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
      kms_key_ar_n = option_of_yojson (value_for_key kms_key_ar_n_of_yojson "KmsKeyARN") _list path;
-     address_id = value_for_key_or ~default:"" address_id_of_yojson "AddressId" _list path;
+     address_id = value_for_key address_id_of_yojson "AddressId" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      on_device_service_configuration =
        option_of_yojson
@@ -1234,31 +1229,7 @@ let create_address_result_of_yojson tree path =
 
 let create_address_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     address =
-       value_for_key_or
-         ~default:
-           ({
-              type_ = None;
-              is_restricted = Some false;
-              phone_number = None;
-              postal_code = None;
-              country = None;
-              landmark = None;
-              prefecture_or_district = None;
-              state_or_province = None;
-              city = None;
-              street3 = None;
-              street2 = None;
-              street1 = None;
-              company = None;
-              name = None;
-              address_id = None;
-            }
-             : address)
-         address_of_yojson "Address" _list path;
-   }
-    : create_address_request)
+  ({ address = value_for_key address_of_yojson "Address" _list path } : create_address_request)
 
 let cancel_job_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1266,8 +1237,7 @@ let cancel_job_result_of_yojson tree path =
 
 let cancel_job_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ job_id = value_for_key_or ~default:"" job_id_of_yojson "JobId" _list path }
-    : cancel_job_request)
+  ({ job_id = value_for_key job_id_of_yojson "JobId" _list path } : cancel_job_request)
 
 let cancel_cluster_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1275,5 +1245,5 @@ let cancel_cluster_result_of_yojson tree path =
 
 let cancel_cluster_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ cluster_id = value_for_key_or ~default:"" cluster_id_of_yojson "ClusterId" _list path }
+  ({ cluster_id = value_for_key cluster_id_of_yojson "ClusterId" _list path }
     : cancel_cluster_request)

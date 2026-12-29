@@ -62,8 +62,8 @@ let tag_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Key" (fun i _ -> tag_key_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     value = Stdlib.Option.value (( ! ) r_value) ~default:"";
-     key = Stdlib.Option.value (( ! ) r_key) ~default:"";
+     value = Smaws_Lib.Xml.Parse.required "Value" (( ! ) r_value) i;
+     key = Smaws_Lib.Xml.Parse.required "Key" (( ! ) r_key) i;
    }
     : tag)
 
@@ -134,13 +134,11 @@ let user_of_xml i =
      tags = ( ! ) r_tags;
      permissions_boundary = ( ! ) r_permissions_boundary;
      password_last_used = ( ! ) r_password_last_used;
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     user_id = Stdlib.Option.value (( ! ) r_user_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
-     path = Stdlib.Option.value (( ! ) r_path) ~default:"";
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     user_id = Smaws_Lib.Xml.Parse.required "UserId" (( ! ) r_user_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
+     path = Smaws_Lib.Xml.Parse.required "Path" (( ! ) r_path) i;
    }
     : user)
 
@@ -192,7 +190,7 @@ let virtual_mfa_device_of_xml i =
      user = ( ! ) r_user;
      qr_code_pn_g = ( ! ) r_qr_code_pn_g;
      base32_string_seed = ( ! ) r_base32_string_seed;
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
    }
     : virtual_mfa_device)
 
@@ -523,10 +521,12 @@ let server_certificate_metadata_of_xml i =
   ({
      expiration = ( ! ) r_expiration;
      upload_date = ( ! ) r_upload_date;
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     server_certificate_id = Stdlib.Option.value (( ! ) r_server_certificate_id) ~default:"";
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
-     path = Stdlib.Option.value (( ! ) r_path) ~default:"";
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     server_certificate_id =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateId" (( ! ) r_server_certificate_id) i;
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
+     path = Smaws_Lib.Xml.Parse.required "Path" (( ! ) r_path) i;
    }
     : server_certificate_metadata)
 
@@ -651,13 +651,11 @@ let role_of_xml i =
      max_session_duration = ( ! ) r_max_session_duration;
      description = ( ! ) r_description;
      assume_role_policy_document = ( ! ) r_assume_role_policy_document;
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     role_id = Stdlib.Option.value (( ! ) r_role_id) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
-     path = Stdlib.Option.value (( ! ) r_path) ~default:"";
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     role_id = Smaws_Lib.Xml.Parse.required "RoleId" (( ! ) r_role_id) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
+     path = Smaws_Lib.Xml.Parse.required "Path" (( ! ) r_path) i;
    }
     : role)
 
@@ -717,14 +715,14 @@ let instance_profile_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     roles = Stdlib.Option.value (( ! ) r_roles) ~default:[];
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     instance_profile_id = Stdlib.Option.value (( ! ) r_instance_profile_id) ~default:"";
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
-     path = Stdlib.Option.value (( ! ) r_path) ~default:"";
+     roles = Smaws_Lib.Xml.Parse.required "Roles" (( ! ) r_roles) i;
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     instance_profile_id =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileId" (( ! ) r_instance_profile_id) i;
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
+     path = Smaws_Lib.Xml.Parse.required "Path" (( ! ) r_path) i;
    }
     : instance_profile)
 
@@ -1125,7 +1123,7 @@ let policy_granting_service_access_of_xml i =
      entity_type = ( ! ) r_entity_type;
      policy_arn = ( ! ) r_policy_arn;
      policy_type = Smaws_Lib.Xml.Parse.required "PolicyType" (( ! ) r_policy_type) i;
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
    }
     : policy_granting_service_access)
 
@@ -1241,11 +1239,9 @@ let mfa_device_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     enable_date =
-       Stdlib.Option.value (( ! ) r_enable_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     enable_date = Smaws_Lib.Xml.Parse.required "EnableDate" (( ! ) r_enable_date) i;
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : mfa_device)
 
@@ -1344,13 +1340,11 @@ let group_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Path" (fun i _ -> path_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
-     group_id = Stdlib.Option.value (( ! ) r_group_id) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
-     path = Stdlib.Option.value (( ! ) r_path) ~default:"";
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
+     group_id = Smaws_Lib.Xml.Parse.required "GroupId" (( ! ) r_group_id) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
+     path = Smaws_Lib.Xml.Parse.required "Path" (( ! ) r_path) i;
    }
     : group)
 
@@ -1479,10 +1473,10 @@ let entity_info_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      path = ( ! ) r_path;
-     id = Stdlib.Option.value (( ! ) r_id) ~default:"";
+     id = Smaws_Lib.Xml.Parse.required "Id" (( ! ) r_id) i;
      type_ = Smaws_Lib.Xml.Parse.required "Type" (( ! ) r_type_) i;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
+     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
    }
     : entity_info)
 
@@ -1785,9 +1779,9 @@ let signing_certificate_of_xml i =
   ({
      upload_date = ( ! ) r_upload_date;
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     certificate_body = Stdlib.Option.value (( ! ) r_certificate_body) ~default:"";
-     certificate_id = Stdlib.Option.value (( ! ) r_certificate_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     certificate_body = Smaws_Lib.Xml.Parse.required "CertificateBody" (( ! ) r_certificate_body) i;
+     certificate_id = Smaws_Lib.Xml.Parse.required "CertificateId" (( ! ) r_certificate_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : signing_certificate)
 
@@ -1898,7 +1892,7 @@ let upload_signing_certificate_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     certificate_body = Stdlib.Option.value (( ! ) r_certificate_body) ~default:"";
+     certificate_body = Smaws_Lib.Xml.Parse.required "CertificateBody" (( ! ) r_certificate_body) i;
      user_name = ( ! ) r_user_name;
    }
     : upload_signing_certificate_request)
@@ -2080,9 +2074,10 @@ let upload_server_certificate_request_of_xml i =
   ({
      tags = ( ! ) r_tags;
      certificate_chain = ( ! ) r_certificate_chain;
-     private_key = Stdlib.Option.value (( ! ) r_private_key) ~default:"";
-     certificate_body = Stdlib.Option.value (( ! ) r_certificate_body) ~default:"";
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
+     private_key = Smaws_Lib.Xml.Parse.required "PrivateKey" (( ! ) r_private_key) i;
+     certificate_body = Smaws_Lib.Xml.Parse.required "CertificateBody" (( ! ) r_certificate_body) i;
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
      path = ( ! ) r_path;
    }
     : upload_server_certificate_request)
@@ -2159,10 +2154,11 @@ let ssh_public_key_of_xml i =
   ({
      upload_date = ( ! ) r_upload_date;
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     ssh_public_key_body = Stdlib.Option.value (( ! ) r_ssh_public_key_body) ~default:"";
-     fingerprint = Stdlib.Option.value (( ! ) r_fingerprint) ~default:"";
-     ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_body =
+       Smaws_Lib.Xml.Parse.required "SSHPublicKeyBody" (( ! ) r_ssh_public_key_body) i;
+     fingerprint = Smaws_Lib.Xml.Parse.required "Fingerprint" (( ! ) r_fingerprint) i;
+     ssh_public_key_id = Smaws_Lib.Xml.Parse.required "SSHPublicKeyId" (( ! ) r_ssh_public_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : ssh_public_key)
 
@@ -2198,8 +2194,9 @@ let upload_ssh_public_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     ssh_public_key_body = Stdlib.Option.value (( ! ) r_ssh_public_key_body) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_body =
+       Smaws_Lib.Xml.Parse.required "SSHPublicKeyBody" (( ! ) r_ssh_public_key_body) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : upload_ssh_public_key_request)
 
@@ -2268,7 +2265,7 @@ let update_user_request_of_xml i =
   ({
      new_user_name = ( ! ) r_new_user_name;
      new_path = ( ! ) r_new_path;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : update_user_request)
 
@@ -2310,7 +2307,7 @@ let update_signing_certificate_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     certificate_id = Stdlib.Option.value (( ! ) r_certificate_id) ~default:"";
+     certificate_id = Smaws_Lib.Xml.Parse.required "CertificateId" (( ! ) r_certificate_id) i;
      user_name = ( ! ) r_user_name;
    }
     : update_signing_certificate_request)
@@ -2341,7 +2338,9 @@ let update_service_specific_credential_request_of_xml i =
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
      service_specific_credential_id =
-       Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServiceSpecificCredentialId"
+         (( ! ) r_service_specific_credential_id)
+         i;
      user_name = ( ! ) r_user_name;
    }
     : update_service_specific_credential_request)
@@ -2372,7 +2371,8 @@ let update_server_certificate_request_of_xml i =
   ({
      new_server_certificate_name = ( ! ) r_new_server_certificate_name;
      new_path = ( ! ) r_new_path;
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
    }
     : update_server_certificate_request)
 
@@ -2401,8 +2401,8 @@ let update_ssh_public_key_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_id = Smaws_Lib.Xml.Parse.required "SSHPublicKeyId" (( ! ) r_ssh_public_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : update_ssh_public_key_request)
 
@@ -2471,7 +2471,8 @@ let update_saml_provider_request_of_xml i =
      remove_private_key = ( ! ) r_remove_private_key;
      add_private_key = ( ! ) r_add_private_key;
      assertion_encryption_mode = ( ! ) r_assertion_encryption_mode;
-     saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"";
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
      saml_metadata_document = ( ! ) r_saml_metadata_document;
    }
     : update_saml_provider_request)
@@ -2507,7 +2508,7 @@ let update_role_request_of_xml i =
   ({
      max_session_duration = ( ! ) r_max_session_duration;
      description = ( ! ) r_description;
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : update_role_request)
 
@@ -2539,8 +2540,8 @@ let update_role_description_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : update_role_description_request)
 
@@ -2580,9 +2581,11 @@ let update_open_id_connect_provider_thumbprint_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     thumbprint_list = Stdlib.Option.value (( ! ) r_thumbprint_list) ~default:[];
+     thumbprint_list = Smaws_Lib.Xml.Parse.required "ThumbprintList" (( ! ) r_thumbprint_list) i;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : update_open_id_connect_provider_thumbprint_request)
 
@@ -2615,7 +2618,7 @@ let update_login_profile_request_of_xml i =
   ({
      password_reset_required = ( ! ) r_password_reset_required;
      password = ( ! ) r_password;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : update_login_profile_request)
 
@@ -2658,7 +2661,7 @@ let update_group_request_of_xml i =
   ({
      new_group_name = ( ! ) r_new_group_name;
      new_path = ( ! ) r_new_path;
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : update_group_request)
 
@@ -2679,7 +2682,8 @@ let update_delegation_request_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      notes = ( ! ) r_notes;
-     delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"";
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
    }
     : update_delegation_request_request)
 
@@ -2702,8 +2706,8 @@ let update_assume_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : update_assume_role_policy_request)
 
@@ -2835,7 +2839,7 @@ let update_access_key_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
+     access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i;
      user_name = ( ! ) r_user_name;
    }
     : update_access_key_request)
@@ -2862,8 +2866,8 @@ let untag_user_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : untag_user_request)
 
@@ -2889,8 +2893,9 @@ let untag_server_certificate_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
    }
     : untag_server_certificate_request)
 
@@ -2916,8 +2921,9 @@ let untag_saml_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
    }
     : untag_saml_provider_request)
 
@@ -2943,8 +2949,8 @@ let untag_role_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : untag_role_request)
 
@@ -2967,8 +2973,8 @@ let untag_policy_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : untag_policy_request)
 
@@ -2995,9 +3001,11 @@ let untag_open_id_connect_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : untag_open_id_connect_provider_request)
 
@@ -3023,8 +3031,8 @@ let untag_mfa_device_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
    }
     : untag_mfa_device_request)
 
@@ -3050,8 +3058,9 @@ let untag_instance_profile_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : untag_instance_profile_request)
 
@@ -3121,8 +3130,8 @@ let tag_user_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : tag_user_request)
 
@@ -3146,8 +3155,9 @@ let tag_server_certificate_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
    }
     : tag_server_certificate_request)
 
@@ -3171,8 +3181,9 @@ let tag_saml_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
    }
     : tag_saml_provider_request)
 
@@ -3196,8 +3207,8 @@ let tag_role_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : tag_role_request)
 
@@ -3218,8 +3229,8 @@ let tag_policy_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : tag_policy_request)
 
@@ -3243,9 +3254,11 @@ let tag_open_id_connect_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : tag_open_id_connect_provider_request)
 
@@ -3269,8 +3282,8 @@ let tag_mfa_device_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
    }
     : tag_mfa_device_request)
 
@@ -3294,8 +3307,9 @@ let tag_instance_profile_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : tag_instance_profile_request)
 
@@ -3582,10 +3596,11 @@ let simulate_principal_policy_request_of_xml i =
      resource_owner = ( ! ) r_resource_owner;
      resource_policy = ( ! ) r_resource_policy;
      resource_arns = ( ! ) r_resource_arns;
-     action_names = Stdlib.Option.value (( ! ) r_action_names) ~default:[];
+     action_names = Smaws_Lib.Xml.Parse.required "ActionNames" (( ! ) r_action_names) i;
      permissions_boundary_policy_input_list = ( ! ) r_permissions_boundary_policy_input_list;
      policy_input_list = ( ! ) r_policy_input_list;
-     policy_source_arn = Stdlib.Option.value (( ! ) r_policy_source_arn) ~default:"";
+     policy_source_arn =
+       Smaws_Lib.Xml.Parse.required "PolicySourceArn" (( ! ) r_policy_source_arn) i;
    }
     : simulate_principal_policy_request)
 
@@ -3743,7 +3758,8 @@ let resource_specific_result_of_xml i =
      matched_statements = ( ! ) r_matched_statements;
      eval_resource_decision =
        Smaws_Lib.Xml.Parse.required "EvalResourceDecision" (( ! ) r_eval_resource_decision) i;
-     eval_resource_name = Stdlib.Option.value (( ! ) r_eval_resource_name) ~default:"";
+     eval_resource_name =
+       Smaws_Lib.Xml.Parse.required "EvalResourceName" (( ! ) r_eval_resource_name) i;
    }
     : resource_specific_result)
 
@@ -3858,7 +3874,7 @@ let evaluation_result_of_xml i =
      matched_statements = ( ! ) r_matched_statements;
      eval_decision = Smaws_Lib.Xml.Parse.required "EvalDecision" (( ! ) r_eval_decision) i;
      eval_resource_name = ( ! ) r_eval_resource_name;
-     eval_action_name = Stdlib.Option.value (( ! ) r_eval_action_name) ~default:"";
+     eval_action_name = Smaws_Lib.Xml.Parse.required "EvalActionName" (( ! ) r_eval_action_name) i;
    }
     : evaluation_result)
 
@@ -4016,9 +4032,10 @@ let simulate_custom_policy_request_of_xml i =
      resource_owner = ( ! ) r_resource_owner;
      resource_policy = ( ! ) r_resource_policy;
      resource_arns = ( ! ) r_resource_arns;
-     action_names = Stdlib.Option.value (( ! ) r_action_names) ~default:[];
+     action_names = Smaws_Lib.Xml.Parse.required "ActionNames" (( ! ) r_action_names) i;
      permissions_boundary_policy_input_list = ( ! ) r_permissions_boundary_policy_input_list;
-     policy_input_list = Stdlib.Option.value (( ! ) r_policy_input_list) ~default:[];
+     policy_input_list =
+       Smaws_Lib.Xml.Parse.required "PolicyInputList" (( ! ) r_policy_input_list) i;
    }
     : simulate_custom_policy_request)
 
@@ -4057,8 +4074,8 @@ let set_default_policy_version_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     version_id = Stdlib.Option.value (( ! ) r_version_id) ~default:"";
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     version_id = Smaws_Lib.Xml.Parse.required "VersionId" (( ! ) r_version_id) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : set_default_policy_version_request)
 
@@ -4132,9 +4149,10 @@ let service_last_accessed_of_xml i =
      total_authenticated_entities = ( ! ) r_total_authenticated_entities;
      last_authenticated_region = ( ! ) r_last_authenticated_region;
      last_authenticated_entity = ( ! ) r_last_authenticated_entity;
-     service_namespace = Stdlib.Option.value (( ! ) r_service_namespace) ~default:"";
+     service_namespace =
+       Smaws_Lib.Xml.Parse.required "ServiceNamespace" (( ! ) r_service_namespace) i;
      last_authenticated = ( ! ) r_last_authenticated;
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
    }
     : service_last_accessed)
 
@@ -4207,17 +4225,17 @@ let service_specific_credential_metadata_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
      service_specific_credential_id =
-       Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServiceSpecificCredentialId"
+         (( ! ) r_service_specific_credential_id)
+         i;
      expiration_date = ( ! ) r_expiration_date;
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
      service_credential_alias = ( ! ) r_service_credential_alias;
      service_user_name = ( ! ) r_service_user_name;
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : service_specific_credential_metadata)
 
@@ -4309,18 +4327,18 @@ let service_specific_credential_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
      service_specific_credential_id =
-       Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServiceSpecificCredentialId"
+         (( ! ) r_service_specific_credential_id)
+         i;
      service_credential_secret = ( ! ) r_service_credential_secret;
      service_credential_alias = ( ! ) r_service_credential_alias;
      service_password = ( ! ) r_service_password;
      service_user_name = ( ! ) r_service_user_name;
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
      expiration_date = ( ! ) r_expiration_date;
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
    }
     : service_specific_credential)
 
@@ -4389,20 +4407,11 @@ let server_certificate_of_xml i =
   ({
      tags = ( ! ) r_tags;
      certificate_chain = ( ! ) r_certificate_chain;
-     certificate_body = Stdlib.Option.value (( ! ) r_certificate_body) ~default:"";
+     certificate_body = Smaws_Lib.Xml.Parse.required "CertificateBody" (( ! ) r_certificate_body) i;
      server_certificate_metadata =
-       Stdlib.Option.value
+       Smaws_Lib.Xml.Parse.required "ServerCertificateMetadata"
          (( ! ) r_server_certificate_metadata)
-         ~default:
-           ({
-              expiration = None;
-              upload_date = None;
-              arn = "";
-              server_certificate_id = "";
-              server_certificate_name = "";
-              path = "";
-            }
-             : server_certificate_metadata);
+         i;
    }
     : server_certificate)
 
@@ -4417,7 +4426,10 @@ let send_delegation_token_request_of_xml i =
                  (fun i _ -> delegation_request_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"" }
+  ({
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
+   }
     : send_delegation_token_request)
 
 let ssh_public_key_metadata_of_xml i =
@@ -4449,12 +4461,10 @@ let ssh_public_key_metadata_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     upload_date =
-       Stdlib.Option.value (( ! ) r_upload_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+     upload_date = Smaws_Lib.Xml.Parse.required "UploadDate" (( ! ) r_upload_date) i;
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_id = Smaws_Lib.Xml.Parse.required "SSHPublicKeyId" (( ! ) r_ssh_public_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : ssh_public_key_metadata)
 
@@ -4550,10 +4560,12 @@ let resync_mfa_device_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     authentication_code2 = Stdlib.Option.value (( ! ) r_authentication_code2) ~default:"";
-     authentication_code1 = Stdlib.Option.value (( ! ) r_authentication_code1) ~default:"";
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     authentication_code2 =
+       Smaws_Lib.Xml.Parse.required "AuthenticationCode2" (( ! ) r_authentication_code2) i;
+     authentication_code1 =
+       Smaws_Lib.Xml.Parse.required "AuthenticationCode1" (( ! ) r_authentication_code1) i;
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : resync_mfa_device_request)
 
@@ -4605,7 +4617,9 @@ let reset_service_specific_credential_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      service_specific_credential_id =
-       Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServiceSpecificCredentialId"
+         (( ! ) r_service_specific_credential_id)
+         i;
      user_name = ( ! ) r_user_name;
    }
     : reset_service_specific_credential_request)
@@ -4660,8 +4674,8 @@ let remove_user_from_group_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : remove_user_from_group_request)
 
@@ -4684,8 +4698,9 @@ let remove_role_from_instance_profile_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : remove_role_from_instance_profile_request)
 
@@ -4709,9 +4724,11 @@ let remove_client_id_from_open_id_connect_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     client_i_d = Stdlib.Option.value (( ! ) r_client_i_d) ~default:"";
+     client_i_d = Smaws_Lib.Xml.Parse.required "ClientID" (( ! ) r_client_i_d) i;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : remove_client_id_from_open_id_connect_provider_request)
 
@@ -4732,7 +4749,8 @@ let reject_delegation_request_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      notes = ( ! ) r_notes;
-     delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"";
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
    }
     : reject_delegation_request_request)
 
@@ -4765,9 +4783,9 @@ let put_user_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : put_user_policy_request)
 
@@ -4790,8 +4808,9 @@ let put_user_permissions_boundary_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     permissions_boundary = Stdlib.Option.value (( ! ) r_permissions_boundary) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     permissions_boundary =
+       Smaws_Lib.Xml.Parse.required "PermissionsBoundary" (( ! ) r_permissions_boundary) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : put_user_permissions_boundary_request)
 
@@ -4835,9 +4854,9 @@ let put_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : put_role_policy_request)
 
@@ -4860,8 +4879,9 @@ let put_role_permissions_boundary_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     permissions_boundary = Stdlib.Option.value (( ! ) r_permissions_boundary) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     permissions_boundary =
+       Smaws_Lib.Xml.Parse.required "PermissionsBoundary" (( ! ) r_permissions_boundary) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : put_role_permissions_boundary_request)
 
@@ -4892,9 +4912,9 @@ let put_group_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : put_group_policy_request)
 
@@ -5266,10 +5286,8 @@ let login_profile_of_xml i =
   ({
      password_reset_required =
        Some (Stdlib.Option.value (( ! ) r_password_reset_required) ~default:false);
-     create_date =
-       Stdlib.Option.value (( ! ) r_create_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : login_profile)
 
@@ -5305,7 +5323,8 @@ let list_virtual_mfa_devices_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     virtual_mfa_devices = Stdlib.Option.value (( ! ) r_virtual_mfa_devices) ~default:[];
+     virtual_mfa_devices =
+       Smaws_Lib.Xml.Parse.required "VirtualMFADevices" (( ! ) r_virtual_mfa_devices) i;
    }
     : list_virtual_mfa_devices_response)
 
@@ -5368,7 +5387,7 @@ let list_users_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     users = Stdlib.Option.value (( ! ) r_users) ~default:[];
+     users = Smaws_Lib.Xml.Parse.required "Users" (( ! ) r_users) i;
    }
     : list_users_response)
 
@@ -5426,7 +5445,7 @@ let list_user_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_user_tags_response)
 
@@ -5455,7 +5474,7 @@ let list_user_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : list_user_tags_request)
 
@@ -5491,7 +5510,7 @@ let list_user_policies_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
+     policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_user_policies_response)
 
@@ -5520,7 +5539,7 @@ let list_user_policies_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : list_user_policies_request)
 
@@ -5556,7 +5575,7 @@ let list_signing_certificates_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     certificates = Stdlib.Option.value (( ! ) r_certificates) ~default:[];
+     certificates = Smaws_Lib.Xml.Parse.required "Certificates" (( ! ) r_certificates) i;
    }
     : list_signing_certificates_response)
 
@@ -5697,7 +5716,9 @@ let list_server_certificates_response_of_xml i =
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      server_certificate_metadata_list =
-       Stdlib.Option.value (( ! ) r_server_certificate_metadata_list) ~default:[];
+       Smaws_Lib.Xml.Parse.required "ServerCertificateMetadataList"
+         (( ! ) r_server_certificate_metadata_list)
+         i;
    }
     : list_server_certificates_response)
 
@@ -5755,7 +5776,7 @@ let list_server_certificate_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_server_certificate_tags_response)
 
@@ -5785,7 +5806,8 @@ let list_server_certificate_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"";
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
    }
     : list_server_certificate_tags_request)
 
@@ -5897,7 +5919,7 @@ let list_saml_provider_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_saml_provider_tags_response)
 
@@ -5927,7 +5949,8 @@ let list_saml_provider_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"";
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
    }
     : list_saml_provider_tags_request)
 
@@ -5960,7 +5983,7 @@ let list_roles_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     roles = Stdlib.Option.value (( ! ) r_roles) ~default:[];
+     roles = Smaws_Lib.Xml.Parse.required "Roles" (( ! ) r_roles) i;
    }
     : list_roles_response)
 
@@ -6018,7 +6041,7 @@ let list_role_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_role_tags_response)
 
@@ -6047,7 +6070,7 @@ let list_role_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : list_role_tags_request)
 
@@ -6083,7 +6106,7 @@ let list_role_policies_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
+     policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_role_policies_response)
 
@@ -6112,7 +6135,7 @@ let list_role_policies_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : list_role_policies_request)
 
@@ -6173,7 +6196,7 @@ let list_policy_versions_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : list_policy_versions_request)
 
@@ -6206,7 +6229,7 @@ let list_policy_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_policy_tags_response)
 
@@ -6232,7 +6255,7 @@ let list_policy_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : list_policy_tags_request)
 
@@ -6357,7 +6380,9 @@ let list_policies_granting_service_access_response_of_xml i =
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policies_granting_service_access =
-       Stdlib.Option.value (( ! ) r_policies_granting_service_access) ~default:[];
+       Smaws_Lib.Xml.Parse.required "PoliciesGrantingServiceAccess"
+         (( ! ) r_policies_granting_service_access)
+         i;
    }
     : list_policies_granting_service_access_response)
 
@@ -6385,8 +6410,9 @@ let list_policies_granting_service_access_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Marker" (fun i _ -> marker_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     service_namespaces = Stdlib.Option.value (( ! ) r_service_namespaces) ~default:[];
-     arn = Stdlib.Option.value (( ! ) r_arn) ~default:"";
+     service_namespaces =
+       Smaws_Lib.Xml.Parse.required "ServiceNamespaces" (( ! ) r_service_namespaces) i;
+     arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i;
      marker = ( ! ) r_marker;
    }
     : list_policies_granting_service_access_request)
@@ -6489,7 +6515,7 @@ let list_open_id_connect_provider_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_open_id_connect_provider_tags_response)
 
@@ -6520,7 +6546,9 @@ let list_open_id_connect_provider_tags_request_of_xml i =
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : list_open_id_connect_provider_tags_request)
 
@@ -6554,7 +6582,7 @@ let list_mfa_devices_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     mfa_devices = Stdlib.Option.value (( ! ) r_mfa_devices) ~default:[];
+     mfa_devices = Smaws_Lib.Xml.Parse.required "MFADevices" (( ! ) r_mfa_devices) i;
    }
     : list_mfa_devices_response)
 
@@ -6612,7 +6640,7 @@ let list_mfa_device_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_mfa_device_tags_response)
 
@@ -6642,7 +6670,7 @@ let list_mfa_device_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
    }
     : list_mfa_device_tags_request)
 
@@ -6678,7 +6706,8 @@ let list_instance_profiles_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     instance_profiles = Stdlib.Option.value (( ! ) r_instance_profiles) ~default:[];
+     instance_profiles =
+       Smaws_Lib.Xml.Parse.required "InstanceProfiles" (( ! ) r_instance_profiles) i;
    }
     : list_instance_profiles_response)
 
@@ -6739,7 +6768,8 @@ let list_instance_profiles_for_role_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     instance_profiles = Stdlib.Option.value (( ! ) r_instance_profiles) ~default:[];
+     instance_profiles =
+       Smaws_Lib.Xml.Parse.required "InstanceProfiles" (( ! ) r_instance_profiles) i;
    }
     : list_instance_profiles_for_role_response)
 
@@ -6768,7 +6798,7 @@ let list_instance_profiles_for_role_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : list_instance_profiles_for_role_request)
 
@@ -6801,7 +6831,7 @@ let list_instance_profile_tags_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_instance_profile_tags_response)
 
@@ -6831,7 +6861,8 @@ let list_instance_profile_tags_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : list_instance_profile_tags_request)
 
@@ -6864,7 +6895,7 @@ let list_groups_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     groups = Stdlib.Option.value (( ! ) r_groups) ~default:[];
+     groups = Smaws_Lib.Xml.Parse.required "Groups" (( ! ) r_groups) i;
    }
     : list_groups_response)
 
@@ -6922,7 +6953,7 @@ let list_groups_for_user_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     groups = Stdlib.Option.value (( ! ) r_groups) ~default:[];
+     groups = Smaws_Lib.Xml.Parse.required "Groups" (( ! ) r_groups) i;
    }
     : list_groups_for_user_response)
 
@@ -6951,7 +6982,7 @@ let list_groups_for_user_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : list_groups_for_user_request)
 
@@ -6987,7 +7018,7 @@ let list_group_policies_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     policy_names = Stdlib.Option.value (( ! ) r_policy_names) ~default:[];
+     policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_group_policies_response)
 
@@ -7016,7 +7047,7 @@ let list_group_policies_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : list_group_policies_request)
 
@@ -7124,7 +7155,7 @@ let list_entities_for_policy_request_of_xml i =
      policy_usage_filter = ( ! ) r_policy_usage_filter;
      path_prefix = ( ! ) r_path_prefix;
      entity_filter = ( ! ) r_entity_filter;
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : list_entities_for_policy_request)
 
@@ -7254,7 +7285,7 @@ let list_attached_user_policies_request_of_xml i =
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
      path_prefix = ( ! ) r_path_prefix;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : list_attached_user_policies_request)
 
@@ -7328,7 +7359,7 @@ let list_attached_role_policies_request_of_xml i =
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
      path_prefix = ( ! ) r_path_prefix;
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : list_attached_role_policies_request)
 
@@ -7402,7 +7433,7 @@ let list_attached_group_policies_request_of_xml i =
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
      path_prefix = ( ! ) r_path_prefix;
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : list_attached_group_policies_request)
 
@@ -7438,7 +7469,7 @@ let list_account_aliases_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     account_aliases = Stdlib.Option.value (( ! ) r_account_aliases) ~default:[];
+     account_aliases = Smaws_Lib.Xml.Parse.required "AccountAliases" (( ! ) r_account_aliases) i;
    }
     : list_account_aliases_response)
 
@@ -7491,7 +7522,8 @@ let list_access_keys_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     access_key_metadata = Stdlib.Option.value (( ! ) r_access_key_metadata) ~default:[];
+     access_key_metadata =
+       Smaws_Lib.Xml.Parse.required "AccessKeyMetadata" (( ! ) r_access_key_metadata) i;
    }
     : list_access_keys_response)
 
@@ -7540,23 +7572,7 @@ let get_user_response_of_xml i =
       | "User" ->
           r_user := Some (Smaws_Lib.Xml.Parse.Read.sequence i "User" (fun i _ -> user_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     user =
-       Stdlib.Option.value (( ! ) r_user)
-         ~default:
-           ({
-              tags = None;
-              permissions_boundary = None;
-              password_last_used = None;
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              user_id = "";
-              user_name = "";
-              path = "";
-            }
-             : user);
-   }
-    : get_user_response)
+  ({ user = Smaws_Lib.Xml.Parse.required "User" (( ! ) r_user) i } : get_user_response)
 
 let get_user_request_of_xml i =
   let r_user_name = ref None in
@@ -7598,9 +7614,9 @@ let get_user_policy_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : get_user_policy_response)
 
@@ -7623,8 +7639,8 @@ let get_user_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : get_user_policy_request)
 
@@ -7693,7 +7709,7 @@ let get_service_linked_role_deletion_status_request_of_xml i =
                  (fun i _ -> deletion_task_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ deletion_task_id = Stdlib.Option.value (( ! ) r_deletion_task_id) ~default:"" }
+  ({ deletion_task_id = Smaws_Lib.Xml.Parse.required "DeletionTaskId" (( ! ) r_deletion_task_id) i }
     : get_service_linked_role_deletion_status_request)
 
 let error_details_of_xml i =
@@ -7710,8 +7726,8 @@ let error_details_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "Message" (fun i _ -> string_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     code = Stdlib.Option.value (( ! ) r_code) ~default:"";
-     message = Stdlib.Option.value (( ! ) r_message) ~default:"";
+     code = Smaws_Lib.Xml.Parse.required "Code" (( ! ) r_code) i;
+     message = Smaws_Lib.Xml.Parse.required "Message" (( ! ) r_message) i;
    }
     : error_details)
 
@@ -7782,13 +7798,12 @@ let get_service_last_accessed_details_with_entities_response_of_xml i =
      error = ( ! ) r_error;
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     entity_details_list = Stdlib.Option.value (( ! ) r_entity_details_list) ~default:[];
+     entity_details_list =
+       Smaws_Lib.Xml.Parse.required "EntityDetailsList" (( ! ) r_entity_details_list) i;
      job_completion_date =
-       Stdlib.Option.value (( ! ) r_job_completion_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+       Smaws_Lib.Xml.Parse.required "JobCompletionDate" (( ! ) r_job_completion_date) i;
      job_creation_date =
-       Stdlib.Option.value (( ! ) r_job_creation_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+       Smaws_Lib.Xml.Parse.required "JobCreationDate" (( ! ) r_job_creation_date) i;
      job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
    }
     : get_service_last_accessed_details_with_entities_response)
@@ -7823,8 +7838,9 @@ let get_service_last_accessed_details_with_entities_request_of_xml i =
   ({
      marker = ( ! ) r_marker;
      max_items = ( ! ) r_max_items;
-     service_namespace = Stdlib.Option.value (( ! ) r_service_namespace) ~default:"";
-     job_id = Stdlib.Option.value (( ! ) r_job_id) ~default:"";
+     service_namespace =
+       Smaws_Lib.Xml.Parse.required "ServiceNamespace" (( ! ) r_service_namespace) i;
+     job_id = Smaws_Lib.Xml.Parse.required "JobId" (( ! ) r_job_id) i;
    }
     : get_service_last_accessed_details_with_entities_request)
 
@@ -7912,12 +7928,11 @@ let get_service_last_accessed_details_response_of_xml i =
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      job_completion_date =
-       Stdlib.Option.value (( ! ) r_job_completion_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     services_last_accessed = Stdlib.Option.value (( ! ) r_services_last_accessed) ~default:[];
+       Smaws_Lib.Xml.Parse.required "JobCompletionDate" (( ! ) r_job_completion_date) i;
+     services_last_accessed =
+       Smaws_Lib.Xml.Parse.required "ServicesLastAccessed" (( ! ) r_services_last_accessed) i;
      job_creation_date =
-       Stdlib.Option.value (( ! ) r_job_creation_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+       Smaws_Lib.Xml.Parse.required "JobCreationDate" (( ! ) r_job_creation_date) i;
      job_type = ( ! ) r_job_type;
      job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
    }
@@ -7945,7 +7960,7 @@ let get_service_last_accessed_details_request_of_xml i =
   ({
      marker = ( ! ) r_marker;
      max_items = ( ! ) r_max_items;
-     job_id = Stdlib.Option.value (( ! ) r_job_id) ~default:"";
+     job_id = Smaws_Lib.Xml.Parse.required "JobId" (( ! ) r_job_id) i;
    }
     : get_service_last_accessed_details_request)
 
@@ -7962,24 +7977,7 @@ let get_server_certificate_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      server_certificate =
-       Stdlib.Option.value (( ! ) r_server_certificate)
-         ~default:
-           ({
-              tags = None;
-              certificate_chain = None;
-              certificate_body = "";
-              server_certificate_metadata =
-                ({
-                   expiration = None;
-                   upload_date = None;
-                   arn = "";
-                   server_certificate_id = "";
-                   server_certificate_name = "";
-                   path = "";
-                 }
-                  : server_certificate_metadata);
-            }
-             : server_certificate);
+       Smaws_Lib.Xml.Parse.required "ServerCertificate" (( ! ) r_server_certificate) i;
    }
     : get_server_certificate_response)
 
@@ -7994,7 +7992,10 @@ let get_server_certificate_request_of_xml i =
                  (fun i _ -> server_certificate_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"" }
+  ({
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
+   }
     : get_server_certificate_request)
 
 let get_ssh_public_key_response_of_xml i =
@@ -8038,8 +8039,8 @@ let get_ssh_public_key_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      encoding = Smaws_Lib.Xml.Parse.required "Encoding" (( ! ) r_encoding) i;
-     ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_id = Smaws_Lib.Xml.Parse.required "SSHPublicKeyId" (( ! ) r_ssh_public_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : get_ssh_public_key_request)
 
@@ -8127,7 +8128,10 @@ let get_saml_provider_request_of_xml i =
                  (fun i _ -> arn_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"" }
+  ({
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
+   }
     : get_saml_provider_request)
 
 let get_role_response_of_xml i =
@@ -8137,26 +8141,7 @@ let get_role_response_of_xml i =
       | "Role" ->
           r_role := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Role" (fun i _ -> role_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     role =
-       Stdlib.Option.value (( ! ) r_role)
-         ~default:
-           ({
-              role_last_used = None;
-              tags = None;
-              permissions_boundary = None;
-              max_session_duration = None;
-              description = None;
-              assume_role_policy_document = None;
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              role_id = "";
-              role_name = "";
-              path = "";
-            }
-             : role);
-   }
-    : get_role_response)
+  ({ role = Smaws_Lib.Xml.Parse.required "Role" (( ! ) r_role) i } : get_role_response)
 
 let get_role_request_of_xml i =
   let r_role_name = ref None in
@@ -8169,7 +8154,7 @@ let get_role_request_of_xml i =
                  (fun i _ -> role_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"" } : get_role_request)
+  ({ role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i } : get_role_request)
 
 let get_role_policy_response_of_xml i =
   let r_policy_document = ref None in
@@ -8198,9 +8183,9 @@ let get_role_policy_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : get_role_policy_response)
 
@@ -8223,8 +8208,8 @@ let get_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : get_role_policy_request)
 
@@ -8257,8 +8242,8 @@ let get_policy_version_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     version_id = Stdlib.Option.value (( ! ) r_version_id) ~default:"";
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     version_id = Smaws_Lib.Xml.Parse.required "VersionId" (( ! ) r_version_id) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : get_policy_version_request)
 
@@ -8280,7 +8265,8 @@ let get_policy_request_of_xml i =
           r_policy_arn :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"" } : get_policy_request)
+  ({ policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i }
+    : get_policy_request)
 
 let get_outbound_web_identity_federation_info_response_of_xml i =
   let r_jwt_vending_enabled = ref None in
@@ -8378,8 +8364,9 @@ let access_detail_of_xml i =
      last_authenticated_time = ( ! ) r_last_authenticated_time;
      entity_path = ( ! ) r_entity_path;
      region = ( ! ) r_region;
-     service_namespace = Stdlib.Option.value (( ! ) r_service_namespace) ~default:"";
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
+     service_namespace =
+       Smaws_Lib.Xml.Parse.required "ServiceNamespace" (( ! ) r_service_namespace) i;
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
    }
     : access_detail)
 
@@ -8473,8 +8460,7 @@ let get_organizations_access_report_response_of_xml i =
      number_of_services_accessible = ( ! ) r_number_of_services_accessible;
      job_completion_date = ( ! ) r_job_completion_date;
      job_creation_date =
-       Stdlib.Option.value (( ! ) r_job_creation_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+       Smaws_Lib.Xml.Parse.required "JobCreationDate" (( ! ) r_job_creation_date) i;
      job_status = Smaws_Lib.Xml.Parse.required "JobStatus" (( ! ) r_job_status) i;
    }
     : get_organizations_access_report_response)
@@ -8508,7 +8494,7 @@ let get_organizations_access_report_request_of_xml i =
      sort_key = ( ! ) r_sort_key;
      marker = ( ! ) r_marker;
      max_items = ( ! ) r_max_items;
-     job_id = Stdlib.Option.value (( ! ) r_job_id) ~default:"";
+     job_id = Smaws_Lib.Xml.Parse.required "JobId" (( ! ) r_job_id) i;
    }
     : get_organizations_access_report_request)
 
@@ -8579,7 +8565,9 @@ let get_open_id_connect_provider_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : get_open_id_connect_provider_request)
 
@@ -8648,7 +8636,7 @@ let get_mfa_device_response_of_xml i =
   ({
      certifications = ( ! ) r_certifications;
      enable_date = ( ! ) r_enable_date;
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
      user_name = ( ! ) r_user_name;
    }
     : get_mfa_device_response)
@@ -8673,7 +8661,7 @@ let get_mfa_device_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      user_name = ( ! ) r_user_name;
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
    }
     : get_mfa_device_request)
 
@@ -8688,17 +8676,7 @@ let get_login_profile_response_of_xml i =
                  (fun i _ -> login_profile_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     login_profile =
-       Stdlib.Option.value (( ! ) r_login_profile)
-         ~default:
-           ({
-              password_reset_required = Some false;
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              user_name = "";
-            }
-             : login_profile);
-   }
+  ({ login_profile = Smaws_Lib.Xml.Parse.required "LoginProfile" (( ! ) r_login_profile) i }
     : get_login_profile_response)
 
 let get_login_profile_request_of_xml i =
@@ -8726,19 +8704,7 @@ let get_instance_profile_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     instance_profile =
-       Stdlib.Option.value (( ! ) r_instance_profile)
-         ~default:
-           ({
-              tags = None;
-              roles = [];
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              instance_profile_id = "";
-              instance_profile_name = "";
-              path = "";
-            }
-             : instance_profile);
+     instance_profile = Smaws_Lib.Xml.Parse.required "InstanceProfile" (( ! ) r_instance_profile) i;
    }
     : get_instance_profile_response)
 
@@ -8753,7 +8719,10 @@ let get_instance_profile_request_of_xml i =
                  (fun i _ -> instance_profile_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"" }
+  ({
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
+   }
     : get_instance_profile_request)
 
 let get_human_readable_summary_response_of_xml i =
@@ -8798,7 +8767,10 @@ let get_human_readable_summary_request_of_xml i =
           r_entity_arn :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "EntityArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ locale = ( ! ) r_locale; entity_arn = Stdlib.Option.value (( ! ) r_entity_arn) ~default:"" }
+  ({
+     locale = ( ! ) r_locale;
+     entity_arn = Smaws_Lib.Xml.Parse.required "EntityArn" (( ! ) r_entity_arn) i;
+   }
     : get_human_readable_summary_request)
 
 let get_group_response_of_xml i =
@@ -8835,18 +8807,8 @@ let get_group_response_of_xml i =
   ({
      marker = ( ! ) r_marker;
      is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
-     users = Stdlib.Option.value (( ! ) r_users) ~default:[];
-     group =
-       Stdlib.Option.value (( ! ) r_group)
-         ~default:
-           ({
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              group_id = "";
-              group_name = "";
-              path = "";
-            }
-             : group);
+     users = Smaws_Lib.Xml.Parse.required "Users" (( ! ) r_users) i;
+     group = Smaws_Lib.Xml.Parse.required "Group" (( ! ) r_group) i;
    }
     : get_group_response)
 
@@ -8875,7 +8837,7 @@ let get_group_request_of_xml i =
   ({
      max_items = ( ! ) r_max_items;
      marker = ( ! ) r_marker;
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : get_group_request)
 
@@ -8906,9 +8868,9 @@ let get_group_policy_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : get_group_policy_response)
 
@@ -8931,8 +8893,8 @@ let get_group_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : get_group_policy_request)
 
@@ -8990,7 +8952,8 @@ let get_delegation_request_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      delegation_permission_check = ( ! ) r_delegation_permission_check;
-     delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"";
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
    }
     : get_delegation_request_request)
 
@@ -9090,7 +9053,8 @@ let get_context_keys_for_principal_policy_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      policy_input_list = ( ! ) r_policy_input_list;
-     policy_source_arn = Stdlib.Option.value (( ! ) r_policy_source_arn) ~default:"";
+     policy_source_arn =
+       Smaws_Lib.Xml.Parse.required "PolicySourceArn" (( ! ) r_policy_source_arn) i;
    }
     : get_context_keys_for_principal_policy_request)
 
@@ -9124,7 +9088,10 @@ let get_context_keys_for_custom_policy_request_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ policy_input_list = Stdlib.Option.value (( ! ) r_policy_input_list) ~default:[] }
+  ({
+     policy_input_list =
+       Smaws_Lib.Xml.Parse.required "PolicyInputList" (( ! ) r_policy_input_list) i;
+   }
     : get_context_keys_for_custom_policy_request)
 
 let get_account_summary_response_of_xml i =
@@ -9165,24 +9132,7 @@ let get_account_password_policy_response_of_xml i =
                  (fun i _ -> password_policy_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     password_policy =
-       Stdlib.Option.value (( ! ) r_password_policy)
-         ~default:
-           ({
-              hard_expiry = None;
-              password_reuse_prevention = None;
-              max_password_age = None;
-              expire_passwords = Some false;
-              allow_users_to_change_password = Some false;
-              require_lowercase_characters = Some false;
-              require_uppercase_characters = Some false;
-              require_numbers = Some false;
-              require_symbols = Some false;
-              minimum_password_length = None;
-            }
-             : password_policy);
-   }
+  ({ password_policy = Smaws_Lib.Xml.Parse.required "PasswordPolicy" (( ! ) r_password_policy) i }
     : get_account_password_policy_response)
 
 let get_account_authorization_details_response_of_xml i =
@@ -9307,8 +9257,8 @@ let access_key_last_used_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     region = Stdlib.Option.value (( ! ) r_region) ~default:"";
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
+     region = Smaws_Lib.Xml.Parse.required "Region" (( ! ) r_region) i;
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
      last_used_date = ( ! ) r_last_used_date;
    }
     : access_key_last_used)
@@ -9345,7 +9295,7 @@ let get_access_key_last_used_request_of_xml i =
                  (fun i _ -> access_key_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"" }
+  ({ access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i }
     : get_access_key_last_used_request)
 
 let generate_service_last_accessed_details_response_of_xml i =
@@ -9373,7 +9323,7 @@ let generate_service_last_accessed_details_request_of_xml i =
           r_arn :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Arn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ granularity = ( ! ) r_granularity; arn = Stdlib.Option.value (( ! ) r_arn) ~default:"" }
+  ({ granularity = ( ! ) r_granularity; arn = Smaws_Lib.Xml.Parse.required "Arn" (( ! ) r_arn) i }
     : generate_service_last_accessed_details_request)
 
 let generate_organizations_access_report_response_of_xml i =
@@ -9407,7 +9357,7 @@ let generate_organizations_access_report_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      organizations_policy_id = ( ! ) r_organizations_policy_id;
-     entity_path = Stdlib.Option.value (( ! ) r_entity_path) ~default:"";
+     entity_path = Smaws_Lib.Xml.Parse.required "EntityPath" (( ! ) r_entity_path) i;
    }
     : generate_organizations_access_report_request)
 
@@ -9560,10 +9510,12 @@ let enable_mfa_device_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     authentication_code2 = Stdlib.Option.value (( ! ) r_authentication_code2) ~default:"";
-     authentication_code1 = Stdlib.Option.value (( ! ) r_authentication_code1) ~default:"";
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     authentication_code2 =
+       Smaws_Lib.Xml.Parse.required "AuthenticationCode2" (( ! ) r_authentication_code2) i;
+     authentication_code1 =
+       Smaws_Lib.Xml.Parse.required "AuthenticationCode1" (( ! ) r_authentication_code1) i;
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : enable_mfa_device_request)
 
@@ -9635,8 +9587,8 @@ let detach_user_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : detach_user_policy_request)
 
@@ -9656,8 +9608,8 @@ let detach_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : detach_role_policy_request)
 
@@ -9677,8 +9629,8 @@ let detach_group_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : detach_group_policy_request)
 
@@ -9693,7 +9645,7 @@ let delete_virtual_mfa_device_request_of_xml i =
                  (fun i _ -> serial_number_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"" }
+  ({ serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i }
     : delete_virtual_mfa_device_request)
 
 let delete_conflict_exception_of_xml i =
@@ -9720,7 +9672,8 @@ let delete_user_request_of_xml i =
                  (fun i _ -> existing_user_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"" } : delete_user_request)
+  ({ user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i }
+    : delete_user_request)
 
 let delete_user_policy_request_of_xml i =
   let r_policy_name = ref None in
@@ -9741,8 +9694,8 @@ let delete_user_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : delete_user_policy_request)
 
@@ -9757,7 +9710,7 @@ let delete_user_permissions_boundary_request_of_xml i =
                  (fun i _ -> user_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"" }
+  ({ user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i }
     : delete_user_permissions_boundary_request)
 
 let delete_signing_certificate_request_of_xml i =
@@ -9779,7 +9732,7 @@ let delete_signing_certificate_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     certificate_id = Stdlib.Option.value (( ! ) r_certificate_id) ~default:"";
+     certificate_id = Smaws_Lib.Xml.Parse.required "CertificateId" (( ! ) r_certificate_id) i;
      user_name = ( ! ) r_user_name;
    }
     : delete_signing_certificate_request)
@@ -9805,7 +9758,9 @@ let delete_service_specific_credential_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      service_specific_credential_id =
-       Stdlib.Option.value (( ! ) r_service_specific_credential_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ServiceSpecificCredentialId"
+         (( ! ) r_service_specific_credential_id)
+         i;
      user_name = ( ! ) r_user_name;
    }
     : delete_service_specific_credential_request)
@@ -9821,7 +9776,7 @@ let delete_service_linked_role_response_of_xml i =
                  (fun i _ -> deletion_task_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ deletion_task_id = Stdlib.Option.value (( ! ) r_deletion_task_id) ~default:"" }
+  ({ deletion_task_id = Smaws_Lib.Xml.Parse.required "DeletionTaskId" (( ! ) r_deletion_task_id) i }
     : delete_service_linked_role_response)
 
 let delete_service_linked_role_request_of_xml i =
@@ -9835,7 +9790,7 @@ let delete_service_linked_role_request_of_xml i =
                  (fun i _ -> role_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"" }
+  ({ role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i }
     : delete_service_linked_role_request)
 
 let delete_server_certificate_request_of_xml i =
@@ -9849,7 +9804,10 @@ let delete_server_certificate_request_of_xml i =
                  (fun i _ -> server_certificate_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ server_certificate_name = Stdlib.Option.value (( ! ) r_server_certificate_name) ~default:"" }
+  ({
+     server_certificate_name =
+       Smaws_Lib.Xml.Parse.required "ServerCertificateName" (( ! ) r_server_certificate_name) i;
+   }
     : delete_server_certificate_request)
 
 let delete_ssh_public_key_request_of_xml i =
@@ -9871,8 +9829,8 @@ let delete_ssh_public_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     ssh_public_key_id = Stdlib.Option.value (( ! ) r_ssh_public_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     ssh_public_key_id = Smaws_Lib.Xml.Parse.required "SSHPublicKeyId" (( ! ) r_ssh_public_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : delete_ssh_public_key_request)
 
@@ -9887,7 +9845,10 @@ let delete_saml_provider_request_of_xml i =
                  (fun i _ -> arn_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ saml_provider_arn = Stdlib.Option.value (( ! ) r_saml_provider_arn) ~default:"" }
+  ({
+     saml_provider_arn =
+       Smaws_Lib.Xml.Parse.required "SAMLProviderArn" (( ! ) r_saml_provider_arn) i;
+   }
     : delete_saml_provider_request)
 
 let delete_role_request_of_xml i =
@@ -9901,7 +9862,8 @@ let delete_role_request_of_xml i =
                  (fun i _ -> role_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"" } : delete_role_request)
+  ({ role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i }
+    : delete_role_request)
 
 let delete_role_policy_request_of_xml i =
   let r_policy_name = ref None in
@@ -9922,8 +9884,8 @@ let delete_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : delete_role_policy_request)
 
@@ -9938,7 +9900,7 @@ let delete_role_permissions_boundary_request_of_xml i =
                  (fun i _ -> role_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"" }
+  ({ role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i }
     : delete_role_permissions_boundary_request)
 
 let delete_policy_version_request_of_xml i =
@@ -9957,8 +9919,8 @@ let delete_policy_version_request_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     version_id = Stdlib.Option.value (( ! ) r_version_id) ~default:"";
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     version_id = Smaws_Lib.Xml.Parse.required "VersionId" (( ! ) r_version_id) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : delete_policy_version_request)
 
@@ -9970,7 +9932,8 @@ let delete_policy_request_of_xml i =
           r_policy_arn :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "PolicyArn" (fun i _ -> arn_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"" } : delete_policy_request)
+  ({ policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i }
+    : delete_policy_request)
 
 let delete_open_id_connect_provider_request_of_xml i =
   let r_open_id_connect_provider_arn = ref None in
@@ -9985,7 +9948,9 @@ let delete_open_id_connect_provider_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : delete_open_id_connect_provider_request)
 
@@ -10013,7 +9978,10 @@ let delete_instance_profile_request_of_xml i =
                  (fun i _ -> instance_profile_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"" }
+  ({
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
+   }
     : delete_instance_profile_request)
 
 let delete_group_request_of_xml i =
@@ -10027,7 +9995,8 @@ let delete_group_request_of_xml i =
                  (fun i _ -> group_name_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"" } : delete_group_request)
+  ({ group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i }
+    : delete_group_request)
 
 let delete_group_policy_request_of_xml i =
   let r_policy_name = ref None in
@@ -10048,8 +10017,8 @@ let delete_group_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : delete_group_policy_request)
 
@@ -10064,7 +10033,7 @@ let delete_account_alias_request_of_xml i =
                  (fun i _ -> account_alias_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ account_alias = Stdlib.Option.value (( ! ) r_account_alias) ~default:"" }
+  ({ account_alias = Smaws_Lib.Xml.Parse.required "AccountAlias" (( ! ) r_account_alias) i }
     : delete_account_alias_request)
 
 let delete_access_key_request_of_xml i =
@@ -10086,7 +10055,7 @@ let delete_access_key_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
+     access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i;
      user_name = ( ! ) r_user_name;
    }
     : delete_access_key_request)
@@ -10110,7 +10079,7 @@ let deactivate_mfa_device_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     serial_number = Stdlib.Option.value (( ! ) r_serial_number) ~default:"";
+     serial_number = Smaws_Lib.Xml.Parse.required "SerialNumber" (( ! ) r_serial_number) i;
      user_name = ( ! ) r_user_name;
    }
     : deactivate_mfa_device_request)
@@ -10128,17 +10097,7 @@ let create_virtual_mfa_device_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      virtual_mfa_device =
-       Stdlib.Option.value (( ! ) r_virtual_mfa_device)
-         ~default:
-           ({
-              tags = None;
-              enable_date = None;
-              user = None;
-              qr_code_pn_g = None;
-              base32_string_seed = None;
-              serial_number = "";
-            }
-             : virtual_mfa_device);
+       Smaws_Lib.Xml.Parse.required "VirtualMFADevice" (( ! ) r_virtual_mfa_device) i;
    }
     : create_virtual_mfa_device_response)
 
@@ -10168,7 +10127,8 @@ let create_virtual_mfa_device_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     virtual_mfa_device_name = Stdlib.Option.value (( ! ) r_virtual_mfa_device_name) ~default:"";
+     virtual_mfa_device_name =
+       Smaws_Lib.Xml.Parse.required "VirtualMFADeviceName" (( ! ) r_virtual_mfa_device_name) i;
      path = ( ! ) r_path;
    }
     : create_virtual_mfa_device_request)
@@ -10216,7 +10176,7 @@ let create_user_request_of_xml i =
   ({
      tags = ( ! ) r_tags;
      permissions_boundary = ( ! ) r_permissions_boundary;
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
      path = ( ! ) r_path;
    }
     : create_user_request)
@@ -10263,8 +10223,8 @@ let create_service_specific_credential_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      credential_age_days = ( ! ) r_credential_age_days;
-     service_name = Stdlib.Option.value (( ! ) r_service_name) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     service_name = Smaws_Lib.Xml.Parse.required "ServiceName" (( ! ) r_service_name) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : create_service_specific_credential_request)
 
@@ -10306,7 +10266,7 @@ let create_service_linked_role_request_of_xml i =
   ({
      custom_suffix = ( ! ) r_custom_suffix;
      description = ( ! ) r_description;
-     aws_service_name = Stdlib.Option.value (( ! ) r_aws_service_name) ~default:"";
+     aws_service_name = Smaws_Lib.Xml.Parse.required "AWSServiceName" (( ! ) r_aws_service_name) i;
    }
     : create_service_linked_role_request)
 
@@ -10378,8 +10338,9 @@ let create_saml_provider_request_of_xml i =
      add_private_key = ( ! ) r_add_private_key;
      assertion_encryption_mode = ( ! ) r_assertion_encryption_mode;
      tags = ( ! ) r_tags;
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
-     saml_metadata_document = Stdlib.Option.value (( ! ) r_saml_metadata_document) ~default:"";
+     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
+     saml_metadata_document =
+       Smaws_Lib.Xml.Parse.required "SAMLMetadataDocument" (( ! ) r_saml_metadata_document) i;
    }
     : create_saml_provider_request)
 
@@ -10390,26 +10351,7 @@ let create_role_response_of_xml i =
       | "Role" ->
           r_role := Some (Smaws_Lib.Xml.Parse.Read.sequence i "Role" (fun i _ -> role_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     role =
-       Stdlib.Option.value (( ! ) r_role)
-         ~default:
-           ({
-              role_last_used = None;
-              tags = None;
-              permissions_boundary = None;
-              max_session_duration = None;
-              description = None;
-              assume_role_policy_document = None;
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              role_id = "";
-              role_name = "";
-              path = "";
-            }
-             : role);
-   }
-    : create_role_response)
+  ({ role = Smaws_Lib.Xml.Parse.required "Role" (( ! ) r_role) i } : create_role_response)
 
 let create_role_request_of_xml i =
   let r_tags = ref None in
@@ -10477,8 +10419,10 @@ let create_role_request_of_xml i =
      max_session_duration = ( ! ) r_max_session_duration;
      description = ( ! ) r_description;
      assume_role_policy_document =
-       Stdlib.Option.value (( ! ) r_assume_role_policy_document) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "AssumeRolePolicyDocument"
+         (( ! ) r_assume_role_policy_document)
+         i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
      path = ( ! ) r_path;
    }
     : create_role_request)
@@ -10521,8 +10465,8 @@ let create_policy_version_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      set_as_default = ( ! ) r_set_as_default;
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
    }
     : create_policy_version_request)
 
@@ -10578,9 +10522,9 @@ let create_policy_request_of_xml i =
   ({
      tags = ( ! ) r_tags;
      description = ( ! ) r_description;
-     policy_document = Stdlib.Option.value (( ! ) r_policy_document) ~default:"";
+     policy_document = Smaws_Lib.Xml.Parse.required "PolicyDocument" (( ! ) r_policy_document) i;
      path = ( ! ) r_path;
-     policy_name = Stdlib.Option.value (( ! ) r_policy_name) ~default:"";
+     policy_name = Smaws_Lib.Xml.Parse.required "PolicyName" (( ! ) r_policy_name) i;
    }
     : create_policy_request)
 
@@ -10650,7 +10594,7 @@ let create_open_id_connect_provider_request_of_xml i =
      tags = ( ! ) r_tags;
      thumbprint_list = ( ! ) r_thumbprint_list;
      client_id_list = ( ! ) r_client_id_list;
-     url = Stdlib.Option.value (( ! ) r_url) ~default:"";
+     url = Smaws_Lib.Xml.Parse.required "Url" (( ! ) r_url) i;
    }
     : create_open_id_connect_provider_request)
 
@@ -10665,17 +10609,7 @@ let create_login_profile_response_of_xml i =
                  (fun i _ -> login_profile_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     login_profile =
-       Stdlib.Option.value (( ! ) r_login_profile)
-         ~default:
-           ({
-              password_reset_required = Some false;
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              user_name = "";
-            }
-             : login_profile);
-   }
+  ({ login_profile = Smaws_Lib.Xml.Parse.required "LoginProfile" (( ! ) r_login_profile) i }
     : create_login_profile_response)
 
 let create_login_profile_request_of_xml i =
@@ -10723,19 +10657,7 @@ let create_instance_profile_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     instance_profile =
-       Stdlib.Option.value (( ! ) r_instance_profile)
-         ~default:
-           ({
-              tags = None;
-              roles = [];
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              instance_profile_id = "";
-              instance_profile_name = "";
-              path = "";
-            }
-             : instance_profile);
+     instance_profile = Smaws_Lib.Xml.Parse.required "InstanceProfile" (( ! ) r_instance_profile) i;
    }
     : create_instance_profile_response)
 
@@ -10766,7 +10688,8 @@ let create_instance_profile_request_of_xml i =
   ({
      tags = ( ! ) r_tags;
      path = ( ! ) r_path;
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : create_instance_profile_request)
 
@@ -10778,20 +10701,7 @@ let create_group_response_of_xml i =
           r_group :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Group" (fun i _ -> group_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     group =
-       Stdlib.Option.value (( ! ) r_group)
-         ~default:
-           ({
-              create_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-              arn = "";
-              group_id = "";
-              group_name = "";
-              path = "";
-            }
-             : group);
-   }
-    : create_group_response)
+  ({ group = Smaws_Lib.Xml.Parse.required "Group" (( ! ) r_group) i } : create_group_response)
 
 let create_group_request_of_xml i =
   let r_group_name = ref None in
@@ -10808,7 +10718,10 @@ let create_group_request_of_xml i =
           r_path :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Path" (fun i _ -> path_type_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:""; path = ( ! ) r_path }
+  ({
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
+     path = ( ! ) r_path;
+   }
     : create_group_request)
 
 let create_delegation_request_response_of_xml i =
@@ -10916,15 +10829,15 @@ let create_delegation_request_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      only_send_by_owner = ( ! ) r_only_send_by_owner;
-     session_duration = Stdlib.Option.value (( ! ) r_session_duration) ~default:0;
-     notification_channel = Stdlib.Option.value (( ! ) r_notification_channel) ~default:"";
+     session_duration = Smaws_Lib.Xml.Parse.required "SessionDuration" (( ! ) r_session_duration) i;
+     notification_channel =
+       Smaws_Lib.Xml.Parse.required "NotificationChannel" (( ! ) r_notification_channel) i;
      redirect_url = ( ! ) r_redirect_url;
-     requestor_workflow_id = Stdlib.Option.value (( ! ) r_requestor_workflow_id) ~default:"";
+     requestor_workflow_id =
+       Smaws_Lib.Xml.Parse.required "RequestorWorkflowId" (( ! ) r_requestor_workflow_id) i;
      request_message = ( ! ) r_request_message;
-     permissions =
-       Stdlib.Option.value (( ! ) r_permissions)
-         ~default:({ parameters = None; policy_template_arn = None } : delegation_permission);
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
+     permissions = Smaws_Lib.Xml.Parse.required "Permissions" (( ! ) r_permissions) i;
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
      owner_account_id = ( ! ) r_owner_account_id;
    }
     : create_delegation_request_request)
@@ -10940,7 +10853,7 @@ let create_account_alias_request_of_xml i =
                  (fun i _ -> account_alias_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ account_alias = Stdlib.Option.value (( ! ) r_account_alias) ~default:"" }
+  ({ account_alias = Smaws_Lib.Xml.Parse.required "AccountAlias" (( ! ) r_account_alias) i }
     : create_account_alias_request)
 
 let access_key_of_xml i =
@@ -10980,10 +10893,11 @@ let access_key_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      create_date = ( ! ) r_create_date;
-     secret_access_key = Stdlib.Option.value (( ! ) r_secret_access_key) ~default:"";
+     secret_access_key =
+       Smaws_Lib.Xml.Parse.required "SecretAccessKey" (( ! ) r_secret_access_key) i;
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     access_key_id = Stdlib.Option.value (( ! ) r_access_key_id) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     access_key_id = Smaws_Lib.Xml.Parse.required "AccessKeyId" (( ! ) r_access_key_id) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : access_key)
 
@@ -11031,8 +10945,8 @@ let change_password_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     new_password = Stdlib.Option.value (( ! ) r_new_password) ~default:"";
-     old_password = Stdlib.Option.value (( ! ) r_old_password) ~default:"";
+     new_password = Smaws_Lib.Xml.Parse.required "NewPassword" (( ! ) r_new_password) i;
+     old_password = Smaws_Lib.Xml.Parse.required "OldPassword" (( ! ) r_old_password) i;
    }
     : change_password_request)
 
@@ -11052,8 +10966,8 @@ let attach_user_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
     : attach_user_policy_request)
 
@@ -11073,8 +10987,8 @@ let attach_role_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
    }
     : attach_role_policy_request)
 
@@ -11094,8 +11008,8 @@ let attach_group_policy_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     policy_arn = Stdlib.Option.value (( ! ) r_policy_arn) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     policy_arn = Smaws_Lib.Xml.Parse.required "PolicyArn" (( ! ) r_policy_arn) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : attach_group_policy_request)
 
@@ -11110,7 +11024,10 @@ let associate_delegation_request_request_of_xml i =
                  (fun i _ -> delegation_request_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"" }
+  ({
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
+   }
     : associate_delegation_request_request)
 
 let add_user_to_group_request_of_xml i =
@@ -11132,8 +11049,8 @@ let add_user_to_group_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     user_name = Stdlib.Option.value (( ! ) r_user_name) ~default:"";
-     group_name = Stdlib.Option.value (( ! ) r_group_name) ~default:"";
+     user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
+     group_name = Smaws_Lib.Xml.Parse.required "GroupName" (( ! ) r_group_name) i;
    }
     : add_user_to_group_request)
 
@@ -11156,8 +11073,9 @@ let add_role_to_instance_profile_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     role_name = Stdlib.Option.value (( ! ) r_role_name) ~default:"";
-     instance_profile_name = Stdlib.Option.value (( ! ) r_instance_profile_name) ~default:"";
+     role_name = Smaws_Lib.Xml.Parse.required "RoleName" (( ! ) r_role_name) i;
+     instance_profile_name =
+       Smaws_Lib.Xml.Parse.required "InstanceProfileName" (( ! ) r_instance_profile_name) i;
    }
     : add_role_to_instance_profile_request)
 
@@ -11181,9 +11099,11 @@ let add_client_id_to_open_id_connect_provider_request_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     client_i_d = Stdlib.Option.value (( ! ) r_client_i_d) ~default:"";
+     client_i_d = Smaws_Lib.Xml.Parse.required "ClientID" (( ! ) r_client_i_d) i;
      open_id_connect_provider_arn =
-       Stdlib.Option.value (( ! ) r_open_id_connect_provider_arn) ~default:"";
+       Smaws_Lib.Xml.Parse.required "OpenIDConnectProviderArn"
+         (( ! ) r_open_id_connect_provider_arn)
+         i;
    }
     : add_client_id_to_open_id_connect_provider_request)
 
@@ -11198,5 +11118,8 @@ let accept_delegation_request_request_of_xml i =
                  (fun i _ -> delegation_request_id_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ delegation_request_id = Stdlib.Option.value (( ! ) r_delegation_request_id) ~default:"" }
+  ({
+     delegation_request_id =
+       Smaws_Lib.Xml.Parse.required "DelegationRequestId" (( ! ) r_delegation_request_id) i;
+   }
     : accept_delegation_request_request)

@@ -48,10 +48,9 @@ let tag_key_list_for_untag_of_yojson tree path = list_of_yojson tag_key_of_yojso
 let untag_resources_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_for_untag_of_yojson "TagKeys" _list path;
+     tag_keys = value_for_key tag_key_list_for_untag_of_yojson "TagKeys" _list path;
      resource_arn_list =
-       value_for_key_or ~default:[] resource_arn_list_for_tag_untag_of_yojson "ResourceARNList"
-         _list path;
+       value_for_key resource_arn_list_for_tag_untag_of_yojson "ResourceARNList" _list path;
    }
     : untag_resources_input)
 
@@ -104,18 +103,17 @@ let tag_map_of_yojson tree path = map_of_yojson tag_key_of_yojson tag_value_of_y
 let tag_resources_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_map_of_yojson "Tags" _list path;
+     tags = value_for_key tag_map_of_yojson "Tags" _list path;
      resource_arn_list =
-       value_for_key_or ~default:[] resource_arn_list_for_tag_untag_of_yojson "ResourceARNList"
-         _list path;
+       value_for_key resource_arn_list_for_tag_untag_of_yojson "ResourceARNList" _list path;
    }
     : tag_resources_input)
 
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -165,7 +163,7 @@ let s3_bucket_of_yojson = string_of_yojson
 
 let start_report_creation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ s3_bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "S3Bucket" _list path }
+  ({ s3_bucket = value_for_key s3_bucket_of_yojson "S3Bucket" _list path }
     : start_report_creation_input)
 
 let constraint_violation_exception_of_yojson tree path =
@@ -286,7 +284,7 @@ let get_tag_values_output_of_yojson tree path =
 let get_tag_values_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
      pagination_token =
        option_of_yojson (value_for_key pagination_token_of_yojson "PaginationToken") _list path;
    }

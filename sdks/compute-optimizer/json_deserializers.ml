@@ -414,8 +414,7 @@ let error_message_of_yojson = string_of_yojson
 
 let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ message = value_for_key_or ~default:"" error_message_of_yojson "message" _list path }
-    : throttling_exception)
+  ({ message = value_for_key error_message_of_yojson "message" _list path } : throttling_exception)
 
 let service_unavailable_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2691,17 +2690,11 @@ let get_rds_database_recommendation_projected_metrics_request_of_yojson tree pat
        option_of_yojson
          (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
          _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
+     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
+     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path;
+     resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path;
    }
     : get_rds_database_recommendation_projected_metrics_request)
 
@@ -2898,7 +2891,7 @@ let get_effective_recommendation_preferences_response_of_yojson tree path =
 
 let get_effective_recommendation_preferences_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" resource_arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key resource_arn_of_yojson "resourceArn" _list path }
     : get_effective_recommendation_preferences_request)
 
 let ecs_service_metric_name_of_yojson (tree : t) path =
@@ -3245,17 +3238,11 @@ let get_ecs_service_recommendation_projected_metrics_response_of_yojson tree pat
 let get_ecs_service_recommendation_projected_metrics_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
+     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
+     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     service_arn = value_for_key_or ~default:"" service_arn_of_yojson "serviceArn" _list path;
+     service_arn = value_for_key service_arn_of_yojson "serviceArn" _list path;
    }
     : get_ecs_service_recommendation_projected_metrics_request)
 
@@ -3277,17 +3264,11 @@ let get_ec2_recommendation_projected_metrics_request_of_yojson tree path =
        option_of_yojson
          (value_for_key recommendation_preferences_of_yojson "recommendationPreferences")
          _list path;
-     end_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "endTime" _list path;
-     start_time =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTime" _list path;
+     end_time = value_for_key timestamp_of_yojson "endTime" _list path;
+     start_time = value_for_key timestamp_of_yojson "startTime" _list path;
      period = value_for_key_or ~default:0 period_of_yojson "period" _list path;
      stat = value_for_key metric_statistic_of_yojson "stat" _list path;
-     instance_arn = value_for_key_or ~default:"" instance_arn_of_yojson "instanceArn" _list path;
+     instance_arn = value_for_key instance_arn_of_yojson "instanceArn" _list path;
    }
     : get_ec2_recommendation_projected_metrics_request)
 
@@ -4281,9 +4262,7 @@ let export_rds_database_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_rdsdb_fields_of_yojson "fieldsToExport")
@@ -4312,9 +4291,7 @@ let export_license_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_license_fields_of_yojson "fieldsToExport")
@@ -4345,9 +4322,7 @@ let export_lambda_function_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_lambda_function_fields_of_yojson "fieldsToExport")
@@ -4378,9 +4353,7 @@ let export_idle_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson (value_for_key exportable_idle_fields_of_yojson "fieldsToExport") _list path;
      filters =
@@ -4407,9 +4380,7 @@ let export_ecs_service_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_ecs_service_fields_of_yojson "fieldsToExport")
@@ -4444,9 +4415,7 @@ let export_ec2_instance_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_instance_fields_of_yojson "fieldsToExport")
@@ -4474,9 +4443,7 @@ let export_ebs_volume_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_volume_fields_of_yojson "fieldsToExport")
@@ -4508,9 +4475,7 @@ let export_auto_scaling_group_recommendations_request_of_yojson tree path =
          _list path;
      file_format = option_of_yojson (value_for_key file_format_of_yojson "fileFormat") _list path;
      s3_destination_config =
-       value_for_key_or
-         ~default:({ key_prefix = None; bucket = None } : s3_destination_config)
-         s3_destination_config_of_yojson "s3DestinationConfig" _list path;
+       value_for_key s3_destination_config_of_yojson "s3DestinationConfig" _list path;
      fields_to_export =
        option_of_yojson
          (value_for_key exportable_auto_scaling_group_fields_of_yojson "fieldsToExport")
@@ -4549,8 +4514,8 @@ let delete_recommendation_preferences_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      recommendation_preference_names =
-       value_for_key_or ~default:[] recommendation_preference_names_of_yojson
-         "recommendationPreferenceNames" _list path;
+       value_for_key recommendation_preference_names_of_yojson "recommendationPreferenceNames" _list
+         path;
      scope = option_of_yojson (value_for_key scope_of_yojson "scope") _list path;
      resource_type = value_for_key resource_type_of_yojson "resourceType" _list path;
    }

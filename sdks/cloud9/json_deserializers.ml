@@ -31,8 +31,7 @@ let update_environment_request_of_yojson tree path =
      description =
        option_of_yojson (value_for_key environment_description_of_yojson "description") _list path;
      name = option_of_yojson (value_for_key environment_name_of_yojson "name") _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
    }
     : update_environment_request)
 
@@ -53,10 +52,9 @@ let environment_member_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      last_access = option_of_yojson (value_for_key timestamp_of_yojson "lastAccess") _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-     user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
-     user_id = value_for_key_or ~default:"" string__of_yojson "userId" _list path;
+     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
+     user_arn = value_for_key user_arn_of_yojson "userArn" _list path;
+     user_id = value_for_key string__of_yojson "userId" _list path;
      permissions = value_for_key permissions_of_yojson "permissions" _list path;
    }
     : environment_member)
@@ -82,9 +80,8 @@ let update_environment_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      permissions = value_for_key member_permissions_of_yojson "permissions" _list path;
-     user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     user_arn = value_for_key user_arn_of_yojson "userArn" _list path;
+     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
    }
     : update_environment_membership_request)
 
@@ -164,8 +161,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_ar_n = value_for_key_or ~default:"" environment_arn_of_yojson "ResourceARN" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_ar_n = value_for_key environment_arn_of_yojson "ResourceARN" _list path;
    }
     : untag_resource_request)
 
@@ -187,8 +184,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" tag_value_of_yojson "Value" _list path;
-     key = value_for_key_or ~default:"" tag_key_of_yojson "Key" _list path;
+     value = value_for_key tag_value_of_yojson "Value" _list path;
+     key = value_for_key tag_key_of_yojson "Key" _list path;
    }
     : tag)
 
@@ -197,8 +194,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
-     resource_ar_n = value_for_key_or ~default:"" environment_arn_of_yojson "ResourceARN" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
+     resource_ar_n = value_for_key environment_arn_of_yojson "ResourceARN" _list path;
    }
     : tag_resource_request)
 
@@ -233,9 +230,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     resource_ar_n = value_for_key_or ~default:"" environment_arn_of_yojson "ResourceARN" _list path;
-   }
+  ({ resource_ar_n = value_for_key environment_arn_of_yojson "ResourceARN" _list path }
     : list_tags_for_resource_request)
 
 let environment_id_list_of_yojson tree path = list_of_yojson environment_id_of_yojson tree path
@@ -328,8 +323,8 @@ let environment_of_yojson tree path =
          _list path;
      lifecycle =
        option_of_yojson (value_for_key environment_lifecycle_of_yojson "lifecycle") _list path;
-     owner_arn = value_for_key_or ~default:"" string__of_yojson "ownerArn" _list path;
-     arn = value_for_key_or ~default:"" string__of_yojson "arn" _list path;
+     owner_arn = value_for_key string__of_yojson "ownerArn" _list path;
+     arn = value_for_key string__of_yojson "arn" _list path;
      connection_type =
        option_of_yojson (value_for_key connection_type_of_yojson "connectionType") _list path;
      type_ = value_for_key environment_type_of_yojson "type" _list path;
@@ -357,25 +352,21 @@ let describe_environments_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      environment_ids =
-       value_for_key_or ~default:[] bounded_environment_id_list_of_yojson "environmentIds" _list
-         path;
+       value_for_key bounded_environment_id_list_of_yojson "environmentIds" _list path;
    }
     : describe_environments_request)
 
 let describe_environment_status_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     message = value_for_key_or ~default:"" string__of_yojson "message" _list path;
+     message = value_for_key string__of_yojson "message" _list path;
      status = value_for_key environment_status_of_yojson "status" _list path;
    }
     : describe_environment_status_result)
 
 let describe_environment_status_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-   }
+  ({ environment_id = value_for_key environment_id_of_yojson "environmentId" _list path }
     : describe_environment_status_request)
 
 let describe_environment_memberships_result_of_yojson tree path =
@@ -406,10 +397,7 @@ let delete_environment_result_of_yojson tree path =
 
 let delete_environment_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
-   }
+  ({ environment_id = value_for_key environment_id_of_yojson "environmentId" _list path }
     : delete_environment_request)
 
 let delete_environment_membership_result_of_yojson tree path =
@@ -419,9 +407,8 @@ let delete_environment_membership_result_of_yojson tree path =
 let delete_environment_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     user_arn = value_for_key user_arn_of_yojson "userArn" _list path;
+     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
    }
     : delete_environment_membership_request)
 
@@ -434,9 +421,8 @@ let create_environment_membership_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      permissions = value_for_key member_permissions_of_yojson "permissions" _list path;
-     user_arn = value_for_key_or ~default:"" user_arn_of_yojson "userArn" _list path;
-     environment_id =
-       value_for_key_or ~default:"" environment_id_of_yojson "environmentId" _list path;
+     user_arn = value_for_key user_arn_of_yojson "userArn" _list path;
+     environment_id = value_for_key environment_id_of_yojson "environmentId" _list path;
    }
     : create_environment_membership_request)
 
@@ -463,15 +449,15 @@ let create_environment_ec2_request_of_yojson tree path =
        option_of_yojson
          (value_for_key automatic_stop_time_minutes_of_yojson "automaticStopTimeMinutes")
          _list path;
-     image_id = value_for_key_or ~default:"" image_id_of_yojson "imageId" _list path;
+     image_id = value_for_key image_id_of_yojson "imageId" _list path;
      subnet_id = option_of_yojson (value_for_key subnet_id_of_yojson "subnetId") _list path;
-     instance_type = value_for_key_or ~default:"" instance_type_of_yojson "instanceType" _list path;
+     instance_type = value_for_key instance_type_of_yojson "instanceType" _list path;
      client_request_token =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "clientRequestToken")
          _list path;
      description =
        option_of_yojson (value_for_key environment_description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" environment_name_of_yojson "name" _list path;
+     name = value_for_key environment_name_of_yojson "name" _list path;
    }
     : create_environment_ec2_request)

@@ -1491,7 +1491,7 @@ let additional_storage_volume_of_xml i =
      max_allocated_storage = ( ! ) r_max_allocated_storage;
      iop_s = ( ! ) r_iop_s;
      allocated_storage = ( ! ) r_allocated_storage;
-     volume_name = Stdlib.Option.value (( ! ) r_volume_name) ~default:"";
+     volume_name = Smaws_Lib.Xml.Parse.required "VolumeName" (( ! ) r_volume_name) i;
    }
     : additional_storage_volume)
 
@@ -2860,7 +2860,10 @@ let switchover_read_replica_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"" }
+  ({
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
+   }
     : switchover_read_replica_message)
 
 let invalid_db_instance_state_fault_of_xml i =
@@ -3176,8 +3179,11 @@ let switchover_global_cluster_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      target_db_cluster_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_cluster_identifier) ~default:"";
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDbClusterIdentifier"
+         (( ! ) r_target_db_cluster_identifier)
+         i;
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : switchover_global_cluster_message)
 
@@ -3445,7 +3451,9 @@ let switchover_blue_green_deployment_request_of_xml i =
   ({
      switchover_timeout = ( ! ) r_switchover_timeout;
      blue_green_deployment_identifier =
-       Stdlib.Option.value (( ! ) r_blue_green_deployment_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "BlueGreenDeploymentIdentifier"
+         (( ! ) r_blue_green_deployment_identifier)
+         i;
    }
     : switchover_blue_green_deployment_request)
 
@@ -3514,13 +3522,11 @@ let supported_engine_lifecycle_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      lifecycle_support_end_date =
-       Stdlib.Option.value
-         (( ! ) r_lifecycle_support_end_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+       Smaws_Lib.Xml.Parse.required "LifecycleSupportEndDate" (( ! ) r_lifecycle_support_end_date) i;
      lifecycle_support_start_date =
-       Stdlib.Option.value
+       Smaws_Lib.Xml.Parse.required "LifecycleSupportStartDate"
          (( ! ) r_lifecycle_support_start_date)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
+         i;
      lifecycle_support_name =
        Smaws_Lib.Xml.Parse.required "LifecycleSupportName" (( ! ) r_lifecycle_support_name) i;
    }
@@ -3689,7 +3695,8 @@ let stop_db_instance_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      db_snapshot_identifier = ( ! ) r_db_snapshot_identifier;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : stop_db_instance_message)
 
@@ -4027,7 +4034,10 @@ let stop_db_instance_automated_backups_replication_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ source_db_instance_arn = Stdlib.Option.value (( ! ) r_source_db_instance_arn) ~default:"" }
+  ({
+     source_db_instance_arn =
+       Smaws_Lib.Xml.Parse.required "SourceDBInstanceArn" (( ! ) r_source_db_instance_arn) i;
+   }
     : stop_db_instance_automated_backups_replication_message)
 
 let snapshot_quota_exceeded_fault_of_xml i =
@@ -5292,7 +5302,10 @@ let stop_db_cluster_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"" }
+  ({
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+   }
     : stop_db_cluster_message)
 
 let invalid_db_shard_group_state_fault_of_xml i =
@@ -5356,7 +5369,7 @@ let stop_activity_stream_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      apply_immediately = ( ! ) r_apply_immediately;
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
+     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
    }
     : stop_activity_stream_request)
 
@@ -5425,11 +5438,12 @@ let start_export_task_message_of_xml i =
   ({
      export_only = ( ! ) r_export_only;
      s3_prefix = ( ! ) r_s3_prefix;
-     kms_key_id = Stdlib.Option.value (( ! ) r_kms_key_id) ~default:"";
-     iam_role_arn = Stdlib.Option.value (( ! ) r_iam_role_arn) ~default:"";
-     s3_bucket_name = Stdlib.Option.value (( ! ) r_s3_bucket_name) ~default:"";
-     source_arn = Stdlib.Option.value (( ! ) r_source_arn) ~default:"";
-     export_task_identifier = Stdlib.Option.value (( ! ) r_export_task_identifier) ~default:"";
+     kms_key_id = Smaws_Lib.Xml.Parse.required "KmsKeyId" (( ! ) r_kms_key_id) i;
+     iam_role_arn = Smaws_Lib.Xml.Parse.required "IamRoleArn" (( ! ) r_iam_role_arn) i;
+     s3_bucket_name = Smaws_Lib.Xml.Parse.required "S3BucketName" (( ! ) r_s3_bucket_name) i;
+     source_arn = Smaws_Lib.Xml.Parse.required "SourceArn" (( ! ) r_source_arn) i;
+     export_task_identifier =
+       Smaws_Lib.Xml.Parse.required "ExportTaskIdentifier" (( ! ) r_export_task_identifier) i;
    }
     : start_export_task_message)
 
@@ -5708,7 +5722,10 @@ let start_db_instance_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"" }
+  ({
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
+   }
     : start_db_instance_message)
 
 let start_db_instance_automated_backups_replication_result_of_xml i =
@@ -5769,7 +5786,8 @@ let start_db_instance_automated_backups_replication_message_of_xml i =
      pre_signed_url = ( ! ) r_pre_signed_url;
      kms_key_id = ( ! ) r_kms_key_id;
      backup_retention_period = ( ! ) r_backup_retention_period;
-     source_db_instance_arn = Stdlib.Option.value (( ! ) r_source_db_instance_arn) ~default:"";
+     source_db_instance_arn =
+       Smaws_Lib.Xml.Parse.required "SourceDBInstanceArn" (( ! ) r_source_db_instance_arn) i;
    }
     : start_db_instance_automated_backups_replication_message)
 
@@ -5899,7 +5917,10 @@ let start_db_cluster_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"" }
+  ({
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+   }
     : start_db_cluster_message)
 
 let start_activity_stream_response_of_xml i =
@@ -6002,9 +6023,9 @@ let start_activity_stream_request_of_xml i =
   ({
      engine_native_audit_fields_included = ( ! ) r_engine_native_audit_fields_included;
      apply_immediately = ( ! ) r_apply_immediately;
-     kms_key_id = Stdlib.Option.value (( ! ) r_kms_key_id) ~default:"";
+     kms_key_id = Smaws_Lib.Xml.Parse.required "KmsKeyId" (( ! ) r_kms_key_id) i;
      mode = Smaws_Lib.Xml.Parse.required "Mode" (( ! ) r_mode) i;
-     resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"";
+     resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i;
    }
     : start_activity_stream_request)
 
@@ -6582,7 +6603,8 @@ let revoke_db_security_group_ingress_message_of_xml i =
      ec2_security_group_id = ( ! ) r_ec2_security_group_id;
      ec2_security_group_name = ( ! ) r_ec2_security_group_name;
      cidri_p = ( ! ) r_cidri_p;
-     db_security_group_name = Stdlib.Option.value (( ! ) r_db_security_group_name) ~default:"";
+     db_security_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSecurityGroupName" (( ! ) r_db_security_group_name) i;
    }
     : revoke_db_security_group_ingress_message)
 
@@ -7085,7 +7107,9 @@ let restore_db_instance_to_point_in_time_message_of_xml i =
      use_latest_restorable_time = ( ! ) r_use_latest_restorable_time;
      restore_time = ( ! ) r_restore_time;
      target_db_instance_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_instance_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBInstanceIdentifier"
+         (( ! ) r_target_db_instance_identifier)
+         i;
      source_db_instance_identifier = ( ! ) r_source_db_instance_identifier;
    }
     : restore_db_instance_to_point_in_time_message)
@@ -7707,11 +7731,13 @@ let restore_db_instance_from_s3_message_of_xml i =
      performance_insights_kms_key_id = ( ! ) r_performance_insights_kms_key_id;
      enable_performance_insights = ( ! ) r_enable_performance_insights;
      database_insights_mode = ( ! ) r_database_insights_mode;
-     s3_ingestion_role_arn = Stdlib.Option.value (( ! ) r_s3_ingestion_role_arn) ~default:"";
+     s3_ingestion_role_arn =
+       Smaws_Lib.Xml.Parse.required "S3IngestionRoleArn" (( ! ) r_s3_ingestion_role_arn) i;
      s3_prefix = ( ! ) r_s3_prefix;
-     s3_bucket_name = Stdlib.Option.value (( ! ) r_s3_bucket_name) ~default:"";
-     source_engine_version = Stdlib.Option.value (( ! ) r_source_engine_version) ~default:"";
-     source_engine = Stdlib.Option.value (( ! ) r_source_engine) ~default:"";
+     s3_bucket_name = Smaws_Lib.Xml.Parse.required "S3BucketName" (( ! ) r_s3_bucket_name) i;
+     source_engine_version =
+       Smaws_Lib.Xml.Parse.required "SourceEngineVersion" (( ! ) r_source_engine_version) i;
+     source_engine = Smaws_Lib.Xml.Parse.required "SourceEngine" (( ! ) r_source_engine) i;
      enable_iam_database_authentication = ( ! ) r_enable_iam_database_authentication;
      monitoring_role_arn = ( ! ) r_monitoring_role_arn;
      monitoring_interval = ( ! ) r_monitoring_interval;
@@ -7739,10 +7765,12 @@ let restore_db_instance_from_s3_message_of_xml i =
      db_security_groups = ( ! ) r_db_security_groups;
      master_user_password = ( ! ) r_master_user_password;
      master_username = ( ! ) r_master_username;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
-     db_instance_class = Stdlib.Option.value (( ! ) r_db_instance_class) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
+     db_instance_class =
+       Smaws_Lib.Xml.Parse.required "DBInstanceClass" (( ! ) r_db_instance_class) i;
      allocated_storage = ( ! ) r_allocated_storage;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
      db_name = ( ! ) r_db_name;
    }
     : restore_db_instance_from_s3_message)
@@ -8186,7 +8214,8 @@ let restore_db_instance_from_db_snapshot_message_of_xml i =
      port = ( ! ) r_port;
      db_instance_class = ( ! ) r_db_instance_class;
      db_snapshot_identifier = ( ! ) r_db_snapshot_identifier;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : restore_db_instance_from_db_snapshot_message)
 
@@ -8567,7 +8596,8 @@ let restore_db_cluster_to_point_in_time_message_of_xml i =
      restore_to_time = ( ! ) r_restore_to_time;
      source_db_cluster_identifier = ( ! ) r_source_db_cluster_identifier;
      restore_type = ( ! ) r_restore_type;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : restore_db_cluster_to_point_in_time_message)
 
@@ -9023,9 +9053,11 @@ let restore_db_cluster_from_snapshot_message_of_xml i =
      db_subnet_group_name = ( ! ) r_db_subnet_group_name;
      port = ( ! ) r_port;
      engine_version = ( ! ) r_engine_version;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
-     snapshot_identifier = Stdlib.Option.value (( ! ) r_snapshot_identifier) ~default:"";
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
+     snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "SnapshotIdentifier" (( ! ) r_snapshot_identifier) i;
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
      availability_zones = ( ! ) r_availability_zones;
    }
     : restore_db_cluster_from_snapshot_message)
@@ -9350,11 +9382,13 @@ let restore_db_cluster_from_s3_message_of_xml i =
      deletion_protection = ( ! ) r_deletion_protection;
      enable_cloudwatch_logs_exports = ( ! ) r_enable_cloudwatch_logs_exports;
      backtrack_window = ( ! ) r_backtrack_window;
-     s3_ingestion_role_arn = Stdlib.Option.value (( ! ) r_s3_ingestion_role_arn) ~default:"";
+     s3_ingestion_role_arn =
+       Smaws_Lib.Xml.Parse.required "S3IngestionRoleArn" (( ! ) r_s3_ingestion_role_arn) i;
      s3_prefix = ( ! ) r_s3_prefix;
-     s3_bucket_name = Stdlib.Option.value (( ! ) r_s3_bucket_name) ~default:"";
-     source_engine_version = Stdlib.Option.value (( ! ) r_source_engine_version) ~default:"";
-     source_engine = Stdlib.Option.value (( ! ) r_source_engine) ~default:"";
+     s3_bucket_name = Smaws_Lib.Xml.Parse.required "S3BucketName" (( ! ) r_s3_bucket_name) i;
+     source_engine_version =
+       Smaws_Lib.Xml.Parse.required "SourceEngineVersion" (( ! ) r_source_engine_version) i;
+     source_engine = Smaws_Lib.Xml.Parse.required "SourceEngine" (( ! ) r_source_engine) i;
      enable_iam_database_authentication = ( ! ) r_enable_iam_database_authentication;
      kms_key_id = ( ! ) r_kms_key_id;
      storage_encrypted = ( ! ) r_storage_encrypted;
@@ -9363,14 +9397,15 @@ let restore_db_cluster_from_s3_message_of_xml i =
      preferred_backup_window = ( ! ) r_preferred_backup_window;
      option_group_name = ( ! ) r_option_group_name;
      master_user_password = ( ! ) r_master_user_password;
-     master_username = Stdlib.Option.value (( ! ) r_master_username) ~default:"";
+     master_username = Smaws_Lib.Xml.Parse.required "MasterUsername" (( ! ) r_master_username) i;
      port = ( ! ) r_port;
      engine_version = ( ! ) r_engine_version;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
      db_subnet_group_name = ( ! ) r_db_subnet_group_name;
      vpc_security_group_ids = ( ! ) r_vpc_security_group_ids;
      db_cluster_parameter_group_name = ( ! ) r_db_cluster_parameter_group_name;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
      database_name = ( ! ) r_database_name;
      character_set_name = ( ! ) r_character_set_name;
      backup_retention_period = ( ! ) r_backup_retention_period;
@@ -9619,7 +9654,8 @@ let reset_db_parameter_group_message_of_xml i =
   ({
      parameters = ( ! ) r_parameters;
      reset_all_parameters = ( ! ) r_reset_all_parameters;
-     db_parameter_group_name = Stdlib.Option.value (( ! ) r_db_parameter_group_name) ~default:"";
+     db_parameter_group_name =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupName" (( ! ) r_db_parameter_group_name) i;
    }
     : reset_db_parameter_group_message)
 
@@ -9682,7 +9718,9 @@ let reset_db_cluster_parameter_group_message_of_xml i =
      parameters = ( ! ) r_parameters;
      reset_all_parameters = ( ! ) r_reset_all_parameters;
      db_cluster_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_db_cluster_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterParameterGroupName"
+         (( ! ) r_db_cluster_parameter_group_name)
+         i;
    }
     : reset_db_cluster_parameter_group_message)
 
@@ -10076,8 +10114,8 @@ let remove_tags_from_resource_message_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tag_keys = Stdlib.Option.value (( ! ) r_tag_keys) ~default:[];
-     resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"";
+     tag_keys = Smaws_Lib.Xml.Parse.required "TagKeys" (( ! ) r_tag_keys) i;
+     resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i;
    }
     : remove_tags_from_resource_message)
 
@@ -10300,8 +10338,10 @@ let remove_source_identifier_from_subscription_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     source_identifier = Stdlib.Option.value (( ! ) r_source_identifier) ~default:"";
-     subscription_name = Stdlib.Option.value (( ! ) r_subscription_name) ~default:"";
+     source_identifier =
+       Smaws_Lib.Xml.Parse.required "SourceIdentifier" (( ! ) r_source_identifier) i;
+     subscription_name =
+       Smaws_Lib.Xml.Parse.required "SubscriptionName" (( ! ) r_subscription_name) i;
    }
     : remove_source_identifier_from_subscription_message)
 
@@ -10327,9 +10367,10 @@ let remove_role_from_db_instance_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     feature_name = Stdlib.Option.value (( ! ) r_feature_name) ~default:"";
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     feature_name = Smaws_Lib.Xml.Parse.required "FeatureName" (( ! ) r_feature_name) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : remove_role_from_db_instance_message)
 
@@ -10369,8 +10410,9 @@ let remove_role_from_db_cluster_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      feature_name = ( ! ) r_feature_name;
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : remove_role_from_db_cluster_message)
 
@@ -10420,8 +10462,10 @@ let remove_from_global_cluster_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DbClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : remove_from_global_cluster_message)
 
@@ -10484,7 +10528,7 @@ let register_db_proxy_targets_request_of_xml i =
      db_cluster_identifiers = ( ! ) r_db_cluster_identifiers;
      db_instance_identifiers = ( ! ) r_db_instance_identifiers;
      target_group_name = ( ! ) r_target_group_name;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : register_db_proxy_targets_request)
 
@@ -10553,8 +10597,8 @@ let recommended_action_update_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "ActionId" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     status = Stdlib.Option.value (( ! ) r_status) ~default:"";
-     action_id = Stdlib.Option.value (( ! ) r_action_id) ~default:"";
+     status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
+     action_id = Smaws_Lib.Xml.Parse.required "ActionId" (( ! ) r_action_id) i;
    }
     : recommended_action_update)
 
@@ -10859,7 +10903,8 @@ let reboot_db_shard_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     db_shard_group_identifier = Stdlib.Option.value (( ! ) r_db_shard_group_identifier) ~default:"";
+     db_shard_group_identifier =
+       Smaws_Lib.Xml.Parse.required "DBShardGroupIdentifier" (( ! ) r_db_shard_group_identifier) i;
    }
     : reboot_db_shard_group_message)
 
@@ -11001,7 +11046,8 @@ let reboot_db_instance_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      force_failover = ( ! ) r_force_failover;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : reboot_db_instance_message)
 
@@ -11027,7 +11073,10 @@ let reboot_db_cluster_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"" }
+  ({
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+   }
     : reboot_db_cluster_message)
 
 let purchase_reserved_db_instances_offering_result_of_xml i =
@@ -11084,7 +11133,9 @@ let purchase_reserved_db_instances_offering_message_of_xml i =
      db_instance_count = ( ! ) r_db_instance_count;
      reserved_db_instance_id = ( ! ) r_reserved_db_instance_id;
      reserved_db_instances_offering_id =
-       Stdlib.Option.value (( ! ) r_reserved_db_instances_offering_id) ~default:"";
+       Smaws_Lib.Xml.Parse.required "ReservedDBInstancesOfferingId"
+         (( ! ) r_reserved_db_instances_offering_id)
+         i;
    }
     : purchase_reserved_db_instances_offering_message)
 
@@ -11143,7 +11194,8 @@ let promote_read_replica_message_of_xml i =
      tag_specifications = ( ! ) r_tag_specifications;
      preferred_backup_window = ( ! ) r_preferred_backup_window;
      backup_retention_period = ( ! ) r_backup_retention_period;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : promote_read_replica_message)
 
@@ -11169,7 +11221,10 @@ let promote_read_replica_db_cluster_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"" }
+  ({
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+   }
     : promote_read_replica_db_cluster_message)
 
 let potentially_sensitive_option_setting_value_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -12413,7 +12468,7 @@ let option_configuration_of_xml i =
      db_security_group_memberships = ( ! ) r_db_security_group_memberships;
      option_version = ( ! ) r_option_version;
      port = ( ! ) r_port;
-     option_name = Stdlib.Option.value (( ! ) r_option_name) ~default:"";
+     option_name = Smaws_Lib.Xml.Parse.required "OptionName" (( ! ) r_option_name) i;
    }
     : option_configuration)
 
@@ -12501,8 +12556,9 @@ let modify_tenant_database_message_of_xml i =
      manage_master_user_password = ( ! ) r_manage_master_user_password;
      new_tenant_db_name = ( ! ) r_new_tenant_db_name;
      master_user_password = ( ! ) r_master_user_password;
-     tenant_db_name = Stdlib.Option.value (( ! ) r_tenant_db_name) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     tenant_db_name = Smaws_Lib.Xml.Parse.required "TenantDBName" (( ! ) r_tenant_db_name) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : modify_tenant_database_message)
 
@@ -12560,7 +12616,8 @@ let modify_option_group_message_of_xml i =
      apply_immediately = ( ! ) r_apply_immediately;
      options_to_remove = ( ! ) r_options_to_remove;
      options_to_include = ( ! ) r_options_to_include;
-     option_group_name = Stdlib.Option.value (( ! ) r_option_group_name) ~default:"";
+     option_group_name =
+       Smaws_Lib.Xml.Parse.required "OptionGroupName" (( ! ) r_option_group_name) i;
    }
     : modify_option_group_message)
 
@@ -12619,7 +12676,8 @@ let modify_integration_message_of_xml i =
      description = ( ! ) r_description;
      data_filter = ( ! ) r_data_filter;
      integration_name = ( ! ) r_integration_name;
-     integration_identifier = Stdlib.Option.value (( ! ) r_integration_identifier) ~default:"";
+     integration_identifier =
+       Smaws_Lib.Xml.Parse.required "IntegrationIdentifier" (( ! ) r_integration_identifier) i;
    }
     : modify_integration_message)
 
@@ -12687,7 +12745,7 @@ let integration_error_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      error_message = ( ! ) r_error_message;
-     error_code = Stdlib.Option.value (( ! ) r_error_code) ~default:"";
+     error_code = Smaws_Lib.Xml.Parse.required "ErrorCode" (( ! ) r_error_code) i;
    }
     : integration_error)
 
@@ -12879,7 +12937,8 @@ let modify_global_cluster_message_of_xml i =
      engine_version = ( ! ) r_engine_version;
      deletion_protection = ( ! ) r_deletion_protection;
      new_global_cluster_identifier = ( ! ) r_new_global_cluster_identifier;
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : modify_global_cluster_message)
 
@@ -12952,7 +13011,8 @@ let modify_event_subscription_message_of_xml i =
      event_categories = ( ! ) r_event_categories;
      source_type = ( ! ) r_source_type;
      sns_topic_arn = ( ! ) r_sns_topic_arn;
-     subscription_name = Stdlib.Option.value (( ! ) r_subscription_name) ~default:"";
+     subscription_name =
+       Smaws_Lib.Xml.Parse.required "SubscriptionName" (( ! ) r_subscription_name) i;
    }
     : modify_event_subscription_message)
 
@@ -13012,9 +13072,10 @@ let modify_db_subnet_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     subnet_ids = Stdlib.Option.value (( ! ) r_subnet_ids) ~default:[];
+     subnet_ids = Smaws_Lib.Xml.Parse.required "SubnetIds" (( ! ) r_subnet_ids) i;
      db_subnet_group_description = ( ! ) r_db_subnet_group_description;
-     db_subnet_group_name = Stdlib.Option.value (( ! ) r_db_subnet_group_name) ~default:"";
+     db_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSubnetGroupName" (( ! ) r_db_subnet_group_name) i;
    }
     : modify_db_subnet_group_message)
 
@@ -13417,7 +13478,8 @@ let modify_db_snapshot_message_of_xml i =
   ({
      option_group_name = ( ! ) r_option_group_name;
      engine_version = ( ! ) r_engine_version;
-     db_snapshot_identifier = Stdlib.Option.value (( ! ) r_db_snapshot_identifier) ~default:"";
+     db_snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "DBSnapshotIdentifier" (( ! ) r_db_snapshot_identifier) i;
    }
     : modify_db_snapshot_message)
 
@@ -13533,8 +13595,9 @@ let modify_db_snapshot_attribute_message_of_xml i =
   ({
      values_to_remove = ( ! ) r_values_to_remove;
      values_to_add = ( ! ) r_values_to_add;
-     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
-     db_snapshot_identifier = Stdlib.Option.value (( ! ) r_db_snapshot_identifier) ~default:"";
+     attribute_name = Smaws_Lib.Xml.Parse.required "AttributeName" (( ! ) r_attribute_name) i;
+     db_snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "DBSnapshotIdentifier" (( ! ) r_db_snapshot_identifier) i;
    }
     : modify_db_snapshot_attribute_message)
 
@@ -13575,7 +13638,8 @@ let modify_db_shard_group_message_of_xml i =
      compute_redundancy = ( ! ) r_compute_redundancy;
      min_ac_u = ( ! ) r_min_ac_u;
      max_ac_u = ( ! ) r_max_ac_u;
-     db_shard_group_identifier = Stdlib.Option.value (( ! ) r_db_shard_group_identifier) ~default:"";
+     db_shard_group_identifier =
+       Smaws_Lib.Xml.Parse.required "DBShardGroupIdentifier" (( ! ) r_db_shard_group_identifier) i;
    }
     : modify_db_shard_group_message)
 
@@ -13626,7 +13690,8 @@ let modify_db_recommendation_message_of_xml i =
      recommended_action_updates = ( ! ) r_recommended_action_updates;
      status = ( ! ) r_status;
      locale = ( ! ) r_locale;
-     recommendation_id = Stdlib.Option.value (( ! ) r_recommendation_id) ~default:"";
+     recommendation_id =
+       Smaws_Lib.Xml.Parse.required "RecommendationId" (( ! ) r_recommendation_id) i;
    }
     : modify_db_recommendation_message)
 
@@ -13922,8 +13987,9 @@ let modify_db_proxy_target_group_request_of_xml i =
   ({
      new_name = ( ! ) r_new_name;
      connection_pool_config = ( ! ) r_connection_pool_config;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
-     target_group_name = Stdlib.Option.value (( ! ) r_target_group_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
+     target_group_name =
+       Smaws_Lib.Xml.Parse.required "TargetGroupName" (( ! ) r_target_group_name) i;
    }
     : modify_db_proxy_target_group_request)
 
@@ -14207,7 +14273,7 @@ let modify_db_proxy_request_of_xml i =
      auth = ( ! ) r_auth;
      default_auth_scheme = ( ! ) r_default_auth_scheme;
      new_db_proxy_name = ( ! ) r_new_db_proxy_name;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : modify_db_proxy_request)
 
@@ -14383,7 +14449,8 @@ let modify_db_proxy_endpoint_request_of_xml i =
   ({
      vpc_security_group_ids = ( ! ) r_vpc_security_group_ids;
      new_db_proxy_endpoint_name = ( ! ) r_new_db_proxy_endpoint_name;
-     db_proxy_endpoint_name = Stdlib.Option.value (( ! ) r_db_proxy_endpoint_name) ~default:"";
+     db_proxy_endpoint_name =
+       Smaws_Lib.Xml.Parse.required "DBProxyEndpointName" (( ! ) r_db_proxy_endpoint_name) i;
    }
     : modify_db_proxy_endpoint_request)
 
@@ -14449,8 +14516,9 @@ let modify_db_parameter_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     parameters = Stdlib.Option.value (( ! ) r_parameters) ~default:[];
-     db_parameter_group_name = Stdlib.Option.value (( ! ) r_db_parameter_group_name) ~default:"";
+     parameters = Smaws_Lib.Xml.Parse.required "Parameters" (( ! ) r_parameters) i;
+     db_parameter_group_name =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupName" (( ! ) r_db_parameter_group_name) i;
    }
     : modify_db_parameter_group_message)
 
@@ -14554,7 +14622,7 @@ let modify_additional_storage_volume_of_xml i =
      max_allocated_storage = ( ! ) r_max_allocated_storage;
      iop_s = ( ! ) r_iop_s;
      allocated_storage = ( ! ) r_allocated_storage;
-     volume_name = Stdlib.Option.value (( ! ) r_volume_name) ~default:"";
+     volume_name = Smaws_Lib.Xml.Parse.required "VolumeName" (( ! ) r_volume_name) i;
    }
     : modify_additional_storage_volume)
 
@@ -15147,7 +15215,8 @@ let modify_db_instance_message_of_xml i =
      db_subnet_group_name = ( ! ) r_db_subnet_group_name;
      db_instance_class = ( ! ) r_db_instance_class;
      allocated_storage = ( ! ) r_allocated_storage;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : modify_db_instance_message)
 
@@ -15274,9 +15343,11 @@ let modify_db_cluster_snapshot_attribute_message_of_xml i =
   ({
      values_to_remove = ( ! ) r_values_to_remove;
      values_to_add = ( ! ) r_values_to_add;
-     attribute_name = Stdlib.Option.value (( ! ) r_attribute_name) ~default:"";
+     attribute_name = Smaws_Lib.Xml.Parse.required "AttributeName" (( ! ) r_attribute_name) i;
      db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterSnapshotIdentifier"
+         (( ! ) r_db_cluster_snapshot_identifier)
+         i;
    }
     : modify_db_cluster_snapshot_attribute_message)
 
@@ -15314,9 +15385,11 @@ let modify_db_cluster_parameter_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     parameters = Stdlib.Option.value (( ! ) r_parameters) ~default:[];
+     parameters = Smaws_Lib.Xml.Parse.required "Parameters" (( ! ) r_parameters) i;
      db_cluster_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_db_cluster_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterParameterGroupName"
+         (( ! ) r_db_cluster_parameter_group_name)
+         i;
    }
     : modify_db_cluster_parameter_group_message)
 
@@ -15736,7 +15809,8 @@ let modify_db_cluster_message_of_xml i =
      backup_retention_period = ( ! ) r_backup_retention_period;
      apply_immediately = ( ! ) r_apply_immediately;
      new_db_cluster_identifier = ( ! ) r_new_db_cluster_identifier;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : modify_db_cluster_message)
 
@@ -15779,7 +15853,9 @@ let modify_db_cluster_endpoint_message_of_xml i =
      static_members = ( ! ) r_static_members;
      endpoint_type = ( ! ) r_endpoint_type;
      db_cluster_endpoint_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_endpoint_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterEndpointIdentifier"
+         (( ! ) r_db_cluster_endpoint_identifier)
+         i;
    }
     : modify_db_cluster_endpoint_message)
 
@@ -15938,8 +16014,8 @@ let modify_custom_db_engine_version_message_of_xml i =
   ({
      status = ( ! ) r_status;
      description = ( ! ) r_description;
-     engine_version = Stdlib.Option.value (( ! ) r_engine_version) ~default:"";
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine_version = Smaws_Lib.Xml.Parse.required "EngineVersion" (( ! ) r_engine_version) i;
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
    }
     : modify_custom_db_engine_version_message)
 
@@ -16370,7 +16446,8 @@ let modify_current_db_cluster_capacity_message_of_xml i =
      timeout_action = ( ! ) r_timeout_action;
      seconds_before_timeout = ( ! ) r_seconds_before_timeout;
      capacity = ( ! ) r_capacity;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : modify_current_db_cluster_capacity_message)
 
@@ -16681,8 +16758,8 @@ let filter_of_xml i =
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Name" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     values = Stdlib.Option.value (( ! ) r_values) ~default:[];
-     name = Stdlib.Option.value (( ! ) r_name) ~default:"";
+     values = Smaws_Lib.Xml.Parse.required "Values" (( ! ) r_values) i;
+     name = Smaws_Lib.Xml.Parse.required "Name" (( ! ) r_name) i;
    }
     : filter)
 
@@ -16708,7 +16785,7 @@ let list_tags_for_resource_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      filters = ( ! ) r_filters;
-     resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"";
+     resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i;
    }
     : list_tags_for_resource_message)
 
@@ -16908,8 +16985,11 @@ let failover_global_cluster_message_of_xml i =
      switchover = ( ! ) r_switchover;
      allow_data_loss = ( ! ) r_allow_data_loss;
      target_db_cluster_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_cluster_identifier) ~default:"";
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDbClusterIdentifier"
+         (( ! ) r_target_db_cluster_identifier)
+         i;
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : failover_global_cluster_message)
 
@@ -16945,7 +17025,8 @@ let failover_db_cluster_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      target_db_instance_identifier = ( ! ) r_target_db_instance_identifier;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : failover_db_cluster_message)
 
@@ -17199,7 +17280,7 @@ let enable_http_endpoint_request_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
+  ({ resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i }
     : enable_http_endpoint_request)
 
 let ec2_image_properties_not_supported_fault_of_xml i =
@@ -17244,8 +17325,9 @@ let download_db_log_file_portion_message_of_xml i =
   ({
      number_of_lines = ( ! ) r_number_of_lines;
      marker = ( ! ) r_marker;
-     log_file_name = Stdlib.Option.value (( ! ) r_log_file_name) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     log_file_name = Smaws_Lib.Xml.Parse.required "LogFileName" (( ! ) r_log_file_name) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : download_db_log_file_portion_message)
 
@@ -17334,7 +17416,7 @@ let disable_http_endpoint_request_of_xml i =
             Some
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceArn" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ resource_arn = Stdlib.Option.value (( ! ) r_resource_arn) ~default:"" }
+  ({ resource_arn = Smaws_Lib.Xml.Parse.required "ResourceArn" (( ! ) r_resource_arn) i }
     : disable_http_endpoint_request)
 
 let describe_valid_db_instance_modifications_result_of_xml i =
@@ -17363,7 +17445,10 @@ let describe_valid_db_instance_modifications_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"" }
+  ({
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
+   }
     : describe_valid_db_instance_modifications_message)
 
 let describe_tenant_databases_message_of_xml i =
@@ -17813,7 +17898,7 @@ let describe_orderable_db_instance_options_message_of_xml i =
      license_model = ( ! ) r_license_model;
      db_instance_class = ( ! ) r_db_instance_class;
      engine_version = ( ! ) r_engine_version;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
    }
     : describe_orderable_db_instance_options_message)
 
@@ -17910,7 +17995,7 @@ let describe_option_group_options_message_of_xml i =
      max_records = ( ! ) r_max_records;
      filters = ( ! ) r_filters;
      major_engine_version = ( ! ) r_major_engine_version;
-     engine_name = Stdlib.Option.value (( ! ) r_engine_name) ~default:"";
+     engine_name = Smaws_Lib.Xml.Parse.required "EngineName" (( ! ) r_engine_name) i;
    }
     : describe_option_group_options_message)
 
@@ -18258,7 +18343,8 @@ let describe_engine_default_parameters_message_of_xml i =
      marker = ( ! ) r_marker;
      max_records = ( ! ) r_max_records;
      filters = ( ! ) r_filters;
-     db_parameter_group_family = Stdlib.Option.value (( ! ) r_db_parameter_group_family) ~default:"";
+     db_parameter_group_family =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupFamily" (( ! ) r_db_parameter_group_family) i;
    }
     : describe_engine_default_parameters_message)
 
@@ -18311,7 +18397,8 @@ let describe_engine_default_cluster_parameters_message_of_xml i =
      marker = ( ! ) r_marker;
      max_records = ( ! ) r_max_records;
      filters = ( ! ) r_filters;
-     db_parameter_group_family = Stdlib.Option.value (( ! ) r_db_parameter_group_family) ~default:"";
+     db_parameter_group_family =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupFamily" (( ! ) r_db_parameter_group_family) i;
    }
     : describe_engine_default_cluster_parameters_message)
 
@@ -18724,7 +18811,10 @@ let describe_db_snapshot_attributes_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_snapshot_identifier = Stdlib.Option.value (( ! ) r_db_snapshot_identifier) ~default:"" }
+  ({
+     db_snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "DBSnapshotIdentifier" (( ! ) r_db_snapshot_identifier) i;
+   }
     : describe_db_snapshot_attributes_message)
 
 let db_shard_groups_list_of_xml i =
@@ -18993,7 +19083,7 @@ let describe_db_proxy_targets_request_of_xml i =
      marker = ( ! ) r_marker;
      filters = ( ! ) r_filters;
      target_group_name = ( ! ) r_target_group_name;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : describe_db_proxy_targets_request)
 
@@ -19074,7 +19164,7 @@ let describe_db_proxy_target_groups_request_of_xml i =
      marker = ( ! ) r_marker;
      filters = ( ! ) r_filters;
      target_group_name = ( ! ) r_target_group_name;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : describe_db_proxy_target_groups_request)
 
@@ -19249,7 +19339,8 @@ let describe_db_parameters_message_of_xml i =
      max_records = ( ! ) r_max_records;
      filters = ( ! ) r_filters;
      source = ( ! ) r_source;
-     db_parameter_group_name = Stdlib.Option.value (( ! ) r_db_parameter_group_name) ~default:"";
+     db_parameter_group_name =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupName" (( ! ) r_db_parameter_group_name) i;
    }
     : describe_db_parameters_message)
 
@@ -19584,7 +19675,8 @@ let describe_db_log_files_message_of_xml i =
      file_size = ( ! ) r_file_size;
      file_last_written = ( ! ) r_file_last_written;
      filename_contains = ( ! ) r_filename_contains;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : describe_db_log_files_message)
 
@@ -20311,7 +20403,9 @@ let describe_db_cluster_snapshot_attributes_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterSnapshotIdentifier"
+         (( ! ) r_db_cluster_snapshot_identifier)
+         i;
    }
     : describe_db_cluster_snapshot_attributes_message)
 
@@ -20356,7 +20450,9 @@ let describe_db_cluster_parameters_message_of_xml i =
      filters = ( ! ) r_filters;
      source = ( ! ) r_source;
      db_cluster_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_db_cluster_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterParameterGroupName"
+         (( ! ) r_db_cluster_parameter_group_name)
+         i;
    }
     : describe_db_cluster_parameters_message)
 
@@ -20609,7 +20705,8 @@ let describe_db_cluster_backtracks_message_of_xml i =
      max_records = ( ! ) r_max_records;
      filters = ( ! ) r_filters;
      backtrack_identifier = ( ! ) r_backtrack_identifier;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : describe_db_cluster_backtracks_message)
 
@@ -21242,7 +21339,7 @@ let deregister_db_proxy_targets_request_of_xml i =
      db_cluster_identifiers = ( ! ) r_db_cluster_identifiers;
      db_instance_identifiers = ( ! ) r_db_instance_identifiers;
      target_group_name = ( ! ) r_target_group_name;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : deregister_db_proxy_targets_request)
 
@@ -21294,8 +21391,9 @@ let delete_tenant_database_message_of_xml i =
   ({
      final_db_snapshot_identifier = ( ! ) r_final_db_snapshot_identifier;
      skip_final_snapshot = ( ! ) r_skip_final_snapshot;
-     tenant_db_name = Stdlib.Option.value (( ! ) r_tenant_db_name) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     tenant_db_name = Smaws_Lib.Xml.Parse.required "TenantDBName" (( ! ) r_tenant_db_name) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : delete_tenant_database_message)
 
@@ -21310,7 +21408,10 @@ let delete_option_group_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ option_group_name = Stdlib.Option.value (( ! ) r_option_group_name) ~default:"" }
+  ({
+     option_group_name =
+       Smaws_Lib.Xml.Parse.required "OptionGroupName" (( ! ) r_option_group_name) i;
+   }
     : delete_option_group_message)
 
 let delete_integration_message_of_xml i =
@@ -21324,7 +21425,10 @@ let delete_integration_message_of_xml i =
                  (fun i _ -> integration_identifier_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ integration_identifier = Stdlib.Option.value (( ! ) r_integration_identifier) ~default:"" }
+  ({
+     integration_identifier =
+       Smaws_Lib.Xml.Parse.required "IntegrationIdentifier" (( ! ) r_integration_identifier) i;
+   }
     : delete_integration_message)
 
 let delete_global_cluster_result_of_xml i =
@@ -21352,7 +21456,8 @@ let delete_global_cluster_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : delete_global_cluster_message)
 
@@ -21380,7 +21485,10 @@ let delete_event_subscription_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ subscription_name = Stdlib.Option.value (( ! ) r_subscription_name) ~default:"" }
+  ({
+     subscription_name =
+       Smaws_Lib.Xml.Parse.required "SubscriptionName" (( ! ) r_subscription_name) i;
+   }
     : delete_event_subscription_message)
 
 let delete_db_subnet_group_message_of_xml i =
@@ -21394,7 +21502,10 @@ let delete_db_subnet_group_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_subnet_group_name = Stdlib.Option.value (( ! ) r_db_subnet_group_name) ~default:"" }
+  ({
+     db_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSubnetGroupName" (( ! ) r_db_subnet_group_name) i;
+   }
     : delete_db_subnet_group_message)
 
 let delete_db_snapshot_result_of_xml i =
@@ -21421,7 +21532,10 @@ let delete_db_snapshot_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_snapshot_identifier = Stdlib.Option.value (( ! ) r_db_snapshot_identifier) ~default:"" }
+  ({
+     db_snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "DBSnapshotIdentifier" (( ! ) r_db_snapshot_identifier) i;
+   }
     : delete_db_snapshot_message)
 
 let delete_db_shard_group_message_of_xml i =
@@ -21436,7 +21550,8 @@ let delete_db_shard_group_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     db_shard_group_identifier = Stdlib.Option.value (( ! ) r_db_shard_group_identifier) ~default:"";
+     db_shard_group_identifier =
+       Smaws_Lib.Xml.Parse.required "DBShardGroupIdentifier" (( ! ) r_db_shard_group_identifier) i;
    }
     : delete_db_shard_group_message)
 
@@ -21451,7 +21566,10 @@ let delete_db_security_group_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_security_group_name = Stdlib.Option.value (( ! ) r_db_security_group_name) ~default:"" }
+  ({
+     db_security_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSecurityGroupName" (( ! ) r_db_security_group_name) i;
+   }
     : delete_db_security_group_message)
 
 let delete_db_proxy_response_of_xml i =
@@ -21475,7 +21593,7 @@ let delete_db_proxy_request_of_xml i =
                  (fun i _ -> db_proxy_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"" }
+  ({ db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i }
     : delete_db_proxy_request)
 
 let delete_db_proxy_endpoint_response_of_xml i =
@@ -21502,7 +21620,10 @@ let delete_db_proxy_endpoint_request_of_xml i =
                  (fun i _ -> db_proxy_endpoint_name_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_proxy_endpoint_name = Stdlib.Option.value (( ! ) r_db_proxy_endpoint_name) ~default:"" }
+  ({
+     db_proxy_endpoint_name =
+       Smaws_Lib.Xml.Parse.required "DBProxyEndpointName" (( ! ) r_db_proxy_endpoint_name) i;
+   }
     : delete_db_proxy_endpoint_request)
 
 let delete_db_parameter_group_message_of_xml i =
@@ -21516,7 +21637,10 @@ let delete_db_parameter_group_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_parameter_group_name = Stdlib.Option.value (( ! ) r_db_parameter_group_name) ~default:"" }
+  ({
+     db_parameter_group_name =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupName" (( ! ) r_db_parameter_group_name) i;
+   }
     : delete_db_parameter_group_message)
 
 let delete_db_instance_result_of_xml i =
@@ -21574,7 +21698,8 @@ let delete_db_instance_message_of_xml i =
      delete_automated_backups = ( ! ) r_delete_automated_backups;
      final_db_snapshot_identifier = ( ! ) r_final_db_snapshot_identifier;
      skip_final_snapshot = ( ! ) r_skip_final_snapshot;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : delete_db_instance_message)
 
@@ -21641,7 +21766,9 @@ let delete_db_cluster_snapshot_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterSnapshotIdentifier"
+         (( ! ) r_db_cluster_snapshot_identifier)
+         i;
    }
     : delete_db_cluster_snapshot_message)
 
@@ -21669,7 +21796,9 @@ let delete_db_cluster_parameter_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      db_cluster_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_db_cluster_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterParameterGroupName"
+         (( ! ) r_db_cluster_parameter_group_name)
+         i;
    }
     : delete_db_cluster_parameter_group_message)
 
@@ -21715,7 +21844,8 @@ let delete_db_cluster_message_of_xml i =
      delete_automated_backups = ( ! ) r_delete_automated_backups;
      final_db_snapshot_identifier = ( ! ) r_final_db_snapshot_identifier;
      skip_final_snapshot = ( ! ) r_skip_final_snapshot;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : delete_db_cluster_message)
 
@@ -21732,7 +21862,9 @@ let delete_db_cluster_endpoint_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      db_cluster_endpoint_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_endpoint_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterEndpointIdentifier"
+         (( ! ) r_db_cluster_endpoint_identifier)
+         i;
    }
     : delete_db_cluster_endpoint_message)
 
@@ -21761,7 +21893,10 @@ let delete_db_cluster_automated_backup_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ db_cluster_resource_id = Stdlib.Option.value (( ! ) r_db_cluster_resource_id) ~default:"" }
+  ({
+     db_cluster_resource_id =
+       Smaws_Lib.Xml.Parse.required "DbClusterResourceId" (( ! ) r_db_cluster_resource_id) i;
+   }
     : delete_db_cluster_automated_backup_message)
 
 let db_cluster_snapshot_already_exists_fault_of_xml i =
@@ -21809,8 +21944,8 @@ let delete_custom_db_engine_version_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     engine_version = Stdlib.Option.value (( ! ) r_engine_version) ~default:"";
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine_version = Smaws_Lib.Xml.Parse.required "EngineVersion" (( ! ) r_engine_version) i;
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
    }
     : delete_custom_db_engine_version_message)
 
@@ -21850,7 +21985,9 @@ let delete_blue_green_deployment_request_of_xml i =
   ({
      delete_target = ( ! ) r_delete_target;
      blue_green_deployment_identifier =
-       Stdlib.Option.value (( ! ) r_blue_green_deployment_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "BlueGreenDeploymentIdentifier"
+         (( ! ) r_blue_green_deployment_identifier)
+         i;
    }
     : delete_blue_green_deployment_request)
 
@@ -22198,9 +22335,10 @@ let create_tenant_database_message_of_xml i =
      nchar_character_set_name = ( ! ) r_nchar_character_set_name;
      character_set_name = ( ! ) r_character_set_name;
      master_user_password = ( ! ) r_master_user_password;
-     master_username = Stdlib.Option.value (( ! ) r_master_username) ~default:"";
-     tenant_db_name = Stdlib.Option.value (( ! ) r_tenant_db_name) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     master_username = Smaws_Lib.Xml.Parse.required "MasterUsername" (( ! ) r_master_username) i;
+     tenant_db_name = Smaws_Lib.Xml.Parse.required "TenantDBName" (( ! ) r_tenant_db_name) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : create_tenant_database_message)
 
@@ -22258,10 +22396,13 @@ let create_option_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     option_group_description = Stdlib.Option.value (( ! ) r_option_group_description) ~default:"";
-     major_engine_version = Stdlib.Option.value (( ! ) r_major_engine_version) ~default:"";
-     engine_name = Stdlib.Option.value (( ! ) r_engine_name) ~default:"";
-     option_group_name = Stdlib.Option.value (( ! ) r_option_group_name) ~default:"";
+     option_group_description =
+       Smaws_Lib.Xml.Parse.required "OptionGroupDescription" (( ! ) r_option_group_description) i;
+     major_engine_version =
+       Smaws_Lib.Xml.Parse.required "MajorEngineVersion" (( ! ) r_major_engine_version) i;
+     engine_name = Smaws_Lib.Xml.Parse.required "EngineName" (( ! ) r_engine_name) i;
+     option_group_name =
+       Smaws_Lib.Xml.Parse.required "OptionGroupName" (( ! ) r_option_group_name) i;
    }
     : create_option_group_message)
 
@@ -22346,9 +22487,9 @@ let create_integration_message_of_xml i =
      tags = ( ! ) r_tags;
      additional_encryption_context = ( ! ) r_additional_encryption_context;
      kms_key_id = ( ! ) r_kms_key_id;
-     integration_name = Stdlib.Option.value (( ! ) r_integration_name) ~default:"";
-     target_arn = Stdlib.Option.value (( ! ) r_target_arn) ~default:"";
-     source_arn = Stdlib.Option.value (( ! ) r_source_arn) ~default:"";
+     integration_name = Smaws_Lib.Xml.Parse.required "IntegrationName" (( ! ) r_integration_name) i;
+     target_arn = Smaws_Lib.Xml.Parse.required "TargetArn" (( ! ) r_target_arn) i;
+     source_arn = Smaws_Lib.Xml.Parse.required "SourceArn" (( ! ) r_source_arn) i;
    }
     : create_integration_message)
 
@@ -22446,7 +22587,8 @@ let create_global_cluster_message_of_xml i =
      engine_version = ( ! ) r_engine_version;
      engine = ( ! ) r_engine;
      source_db_cluster_identifier = ( ! ) r_source_db_cluster_identifier;
-     global_cluster_identifier = Stdlib.Option.value (( ! ) r_global_cluster_identifier) ~default:"";
+     global_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "GlobalClusterIdentifier" (( ! ) r_global_cluster_identifier) i;
    }
     : create_global_cluster_message)
 
@@ -22531,8 +22673,9 @@ let create_event_subscription_message_of_xml i =
      source_ids = ( ! ) r_source_ids;
      event_categories = ( ! ) r_event_categories;
      source_type = ( ! ) r_source_type;
-     sns_topic_arn = Stdlib.Option.value (( ! ) r_sns_topic_arn) ~default:"";
-     subscription_name = Stdlib.Option.value (( ! ) r_subscription_name) ~default:"";
+     sns_topic_arn = Smaws_Lib.Xml.Parse.required "SnsTopicArn" (( ! ) r_sns_topic_arn) i;
+     subscription_name =
+       Smaws_Lib.Xml.Parse.required "SubscriptionName" (( ! ) r_subscription_name) i;
    }
     : create_event_subscription_message)
 
@@ -22588,10 +22731,13 @@ let create_db_subnet_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     subnet_ids = Stdlib.Option.value (( ! ) r_subnet_ids) ~default:[];
+     subnet_ids = Smaws_Lib.Xml.Parse.required "SubnetIds" (( ! ) r_subnet_ids) i;
      db_subnet_group_description =
-       Stdlib.Option.value (( ! ) r_db_subnet_group_description) ~default:"";
-     db_subnet_group_name = Stdlib.Option.value (( ! ) r_db_subnet_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBSubnetGroupDescription"
+         (( ! ) r_db_subnet_group_description)
+         i;
+     db_subnet_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSubnetGroupName" (( ! ) r_db_subnet_group_name) i;
    }
     : create_db_subnet_group_message)
 
@@ -22637,8 +22783,10 @@ let create_db_snapshot_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
-     db_snapshot_identifier = Stdlib.Option.value (( ! ) r_db_snapshot_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
+     db_snapshot_identifier =
+       Smaws_Lib.Xml.Parse.required "DBSnapshotIdentifier" (( ! ) r_db_snapshot_identifier) i;
    }
     : create_db_snapshot_message)
 
@@ -22709,10 +22857,12 @@ let create_db_shard_group_message_of_xml i =
      tags = ( ! ) r_tags;
      publicly_accessible = ( ! ) r_publicly_accessible;
      min_ac_u = ( ! ) r_min_ac_u;
-     max_ac_u = Stdlib.Option.value (( ! ) r_max_ac_u) ~default:0.;
+     max_ac_u = Smaws_Lib.Xml.Parse.required "MaxACU" (( ! ) r_max_ac_u) i;
      compute_redundancy = ( ! ) r_compute_redundancy;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
-     db_shard_group_identifier = Stdlib.Option.value (( ! ) r_db_shard_group_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
+     db_shard_group_identifier =
+       Smaws_Lib.Xml.Parse.required "DBShardGroupIdentifier" (( ! ) r_db_shard_group_identifier) i;
    }
     : create_db_shard_group_message)
 
@@ -22759,8 +22909,11 @@ let create_db_security_group_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      db_security_group_description =
-       Stdlib.Option.value (( ! ) r_db_security_group_description) ~default:"";
-     db_security_group_name = Stdlib.Option.value (( ! ) r_db_security_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBSecurityGroupDescription"
+         (( ! ) r_db_security_group_description)
+         i;
+     db_security_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSecurityGroupName" (( ! ) r_db_security_group_name) i;
    }
     : create_db_security_group_message)
 
@@ -22891,12 +23044,12 @@ let create_db_proxy_request_of_xml i =
      idle_client_timeout = ( ! ) r_idle_client_timeout;
      require_tl_s = ( ! ) r_require_tl_s;
      vpc_security_group_ids = ( ! ) r_vpc_security_group_ids;
-     vpc_subnet_ids = Stdlib.Option.value (( ! ) r_vpc_subnet_ids) ~default:[];
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
+     vpc_subnet_ids = Smaws_Lib.Xml.Parse.required "VpcSubnetIds" (( ! ) r_vpc_subnet_ids) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
      auth = ( ! ) r_auth;
      default_auth_scheme = ( ! ) r_default_auth_scheme;
      engine_family = Smaws_Lib.Xml.Parse.required "EngineFamily" (( ! ) r_engine_family) i;
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : create_db_proxy_request)
 
@@ -22983,9 +23136,10 @@ let create_db_proxy_endpoint_request_of_xml i =
      tags = ( ! ) r_tags;
      target_role = ( ! ) r_target_role;
      vpc_security_group_ids = ( ! ) r_vpc_security_group_ids;
-     vpc_subnet_ids = Stdlib.Option.value (( ! ) r_vpc_subnet_ids) ~default:[];
-     db_proxy_endpoint_name = Stdlib.Option.value (( ! ) r_db_proxy_endpoint_name) ~default:"";
-     db_proxy_name = Stdlib.Option.value (( ! ) r_db_proxy_name) ~default:"";
+     vpc_subnet_ids = Smaws_Lib.Xml.Parse.required "VpcSubnetIds" (( ! ) r_vpc_subnet_ids) i;
+     db_proxy_endpoint_name =
+       Smaws_Lib.Xml.Parse.required "DBProxyEndpointName" (( ! ) r_db_proxy_endpoint_name) i;
+     db_proxy_name = Smaws_Lib.Xml.Parse.required "DBProxyName" (( ! ) r_db_proxy_name) i;
    }
     : create_db_proxy_endpoint_request)
 
@@ -23036,9 +23190,11 @@ let create_db_parameter_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
-     db_parameter_group_family = Stdlib.Option.value (( ! ) r_db_parameter_group_family) ~default:"";
-     db_parameter_group_name = Stdlib.Option.value (( ! ) r_db_parameter_group_name) ~default:"";
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
+     db_parameter_group_family =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupFamily" (( ! ) r_db_parameter_group_family) i;
+     db_parameter_group_name =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupName" (( ! ) r_db_parameter_group_name) i;
    }
     : create_db_parameter_group_message)
 
@@ -23508,7 +23664,8 @@ let create_db_instance_read_replica_message_of_xml i =
      availability_zone = ( ! ) r_availability_zone;
      db_instance_class = ( ! ) r_db_instance_class;
      source_db_instance_identifier = ( ! ) r_source_db_instance_identifier;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : create_db_instance_read_replica_message)
 
@@ -24097,10 +24254,12 @@ let create_db_instance_message_of_xml i =
      db_security_groups = ( ! ) r_db_security_groups;
      master_user_password = ( ! ) r_master_user_password;
      master_username = ( ! ) r_master_username;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
-     db_instance_class = Stdlib.Option.value (( ! ) r_db_instance_class) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
+     db_instance_class =
+       Smaws_Lib.Xml.Parse.required "DBInstanceClass" (( ! ) r_db_instance_class) i;
      allocated_storage = ( ! ) r_allocated_storage;
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
      db_name = ( ! ) r_db_name;
    }
     : create_db_instance_message)
@@ -24147,9 +24306,12 @@ let create_db_cluster_snapshot_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
      db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterSnapshotIdentifier"
+         (( ! ) r_db_cluster_snapshot_identifier)
+         i;
    }
     : create_db_cluster_snapshot_message)
 
@@ -24212,10 +24374,13 @@ let create_db_cluster_parameter_group_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      tags = ( ! ) r_tags;
-     description = Stdlib.Option.value (( ! ) r_description) ~default:"";
-     db_parameter_group_family = Stdlib.Option.value (( ! ) r_db_parameter_group_family) ~default:"";
+     description = Smaws_Lib.Xml.Parse.required "Description" (( ! ) r_description) i;
+     db_parameter_group_family =
+       Smaws_Lib.Xml.Parse.required "DBParameterGroupFamily" (( ! ) r_db_parameter_group_family) i;
      db_cluster_parameter_group_name =
-       Stdlib.Option.value (( ! ) r_db_cluster_parameter_group_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterParameterGroupName"
+         (( ! ) r_db_cluster_parameter_group_name)
+         i;
    }
     : create_db_cluster_parameter_group_message)
 
@@ -24732,11 +24897,12 @@ let create_db_cluster_message_of_xml i =
      master_username = ( ! ) r_master_username;
      port = ( ! ) r_port;
      engine_version = ( ! ) r_engine_version;
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
      db_subnet_group_name = ( ! ) r_db_subnet_group_name;
      vpc_security_group_ids = ( ! ) r_vpc_security_group_ids;
      db_cluster_parameter_group_name = ( ! ) r_db_cluster_parameter_group_name;
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
      database_name = ( ! ) r_database_name;
      character_set_name = ( ! ) r_character_set_name;
      backup_retention_period = ( ! ) r_backup_retention_period;
@@ -24803,10 +24969,13 @@ let create_db_cluster_endpoint_message_of_xml i =
      tags = ( ! ) r_tags;
      excluded_members = ( ! ) r_excluded_members;
      static_members = ( ! ) r_static_members;
-     endpoint_type = Stdlib.Option.value (( ! ) r_endpoint_type) ~default:"";
+     endpoint_type = Smaws_Lib.Xml.Parse.required "EndpointType" (( ! ) r_endpoint_type) i;
      db_cluster_endpoint_identifier =
-       Stdlib.Option.value (( ! ) r_db_cluster_endpoint_identifier) ~default:"";
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "DBClusterEndpointIdentifier"
+         (( ! ) r_db_cluster_endpoint_identifier)
+         i;
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : create_db_cluster_endpoint_message)
 
@@ -24924,8 +25093,8 @@ let create_custom_db_engine_version_message_of_xml i =
      database_installation_files = ( ! ) r_database_installation_files;
      database_installation_files_s3_prefix = ( ! ) r_database_installation_files_s3_prefix;
      database_installation_files_s3_bucket_name = ( ! ) r_database_installation_files_s3_bucket_name;
-     engine_version = Stdlib.Option.value (( ! ) r_engine_version) ~default:"";
-     engine = Stdlib.Option.value (( ! ) r_engine) ~default:"";
+     engine_version = Smaws_Lib.Xml.Parse.required "EngineVersion" (( ! ) r_engine_version) i;
+     engine = Smaws_Lib.Xml.Parse.required "Engine" (( ! ) r_engine) i;
    }
     : create_custom_db_engine_version_message)
 
@@ -25068,9 +25237,9 @@ let create_blue_green_deployment_request_of_xml i =
      target_db_cluster_parameter_group_name = ( ! ) r_target_db_cluster_parameter_group_name;
      target_db_parameter_group_name = ( ! ) r_target_db_parameter_group_name;
      target_engine_version = ( ! ) r_target_engine_version;
-     source = Stdlib.Option.value (( ! ) r_source) ~default:"";
+     source = Smaws_Lib.Xml.Parse.required "Source" (( ! ) r_source) i;
      blue_green_deployment_name =
-       Stdlib.Option.value (( ! ) r_blue_green_deployment_name) ~default:"";
+       Smaws_Lib.Xml.Parse.required "BlueGreenDeploymentName" (( ! ) r_blue_green_deployment_name) i;
    }
     : create_blue_green_deployment_request)
 
@@ -25142,11 +25311,17 @@ let copy_option_group_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      target_option_group_description =
-       Stdlib.Option.value (( ! ) r_target_option_group_description) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetOptionGroupDescription"
+         (( ! ) r_target_option_group_description)
+         i;
      target_option_group_identifier =
-       Stdlib.Option.value (( ! ) r_target_option_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetOptionGroupIdentifier"
+         (( ! ) r_target_option_group_identifier)
+         i;
      source_option_group_identifier =
-       Stdlib.Option.value (( ! ) r_source_option_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceOptionGroupIdentifier"
+         (( ! ) r_source_option_group_identifier)
+         i;
    }
     : copy_option_group_message)
 
@@ -25266,9 +25441,13 @@ let copy_db_snapshot_message_of_xml i =
      tags = ( ! ) r_tags;
      kms_key_id = ( ! ) r_kms_key_id;
      target_db_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBSnapshotIdentifier"
+         (( ! ) r_target_db_snapshot_identifier)
+         i;
      source_db_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_source_db_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceDBSnapshotIdentifier"
+         (( ! ) r_source_db_snapshot_identifier)
+         i;
    }
     : copy_db_snapshot_message)
 
@@ -25327,11 +25506,17 @@ let copy_db_parameter_group_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      target_db_parameter_group_description =
-       Stdlib.Option.value (( ! ) r_target_db_parameter_group_description) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBParameterGroupDescription"
+         (( ! ) r_target_db_parameter_group_description)
+         i;
      target_db_parameter_group_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_parameter_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBParameterGroupIdentifier"
+         (( ! ) r_target_db_parameter_group_identifier)
+         i;
      source_db_parameter_group_identifier =
-       Stdlib.Option.value (( ! ) r_source_db_parameter_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceDBParameterGroupIdentifier"
+         (( ! ) r_source_db_parameter_group_identifier)
+         i;
    }
     : copy_db_parameter_group_message)
 
@@ -25406,9 +25591,13 @@ let copy_db_cluster_snapshot_message_of_xml i =
      pre_signed_url = ( ! ) r_pre_signed_url;
      kms_key_id = ( ! ) r_kms_key_id;
      target_db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBClusterSnapshotIdentifier"
+         (( ! ) r_target_db_cluster_snapshot_identifier)
+         i;
      source_db_cluster_snapshot_identifier =
-       Stdlib.Option.value (( ! ) r_source_db_cluster_snapshot_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceDBClusterSnapshotIdentifier"
+         (( ! ) r_source_db_cluster_snapshot_identifier)
+         i;
    }
     : copy_db_cluster_snapshot_message)
 
@@ -25468,11 +25657,17 @@ let copy_db_cluster_parameter_group_message_of_xml i =
   ({
      tags = ( ! ) r_tags;
      target_db_cluster_parameter_group_description =
-       Stdlib.Option.value (( ! ) r_target_db_cluster_parameter_group_description) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBClusterParameterGroupDescription"
+         (( ! ) r_target_db_cluster_parameter_group_description)
+         i;
      target_db_cluster_parameter_group_identifier =
-       Stdlib.Option.value (( ! ) r_target_db_cluster_parameter_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "TargetDBClusterParameterGroupIdentifier"
+         (( ! ) r_target_db_cluster_parameter_group_identifier)
+         i;
      source_db_cluster_parameter_group_identifier =
-       Stdlib.Option.value (( ! ) r_source_db_cluster_parameter_group_identifier) ~default:"";
+       Smaws_Lib.Xml.Parse.required "SourceDBClusterParameterGroupIdentifier"
+         (( ! ) r_source_db_cluster_parameter_group_identifier)
+         i;
    }
     : copy_db_cluster_parameter_group_message)
 
@@ -25487,7 +25682,10 @@ let cancel_export_task_message_of_xml i =
                  (fun i _ -> string__of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ export_task_identifier = Stdlib.Option.value (( ! ) r_export_task_identifier) ~default:"" }
+  ({
+     export_task_identifier =
+       Smaws_Lib.Xml.Parse.required "ExportTaskIdentifier" (( ! ) r_export_task_identifier) i;
+   }
     : cancel_export_task_message)
 
 let backtrack_db_cluster_message_of_xml i =
@@ -25526,10 +25724,9 @@ let backtrack_db_cluster_message_of_xml i =
      use_earliest_time_on_point_in_time_unavailable =
        ( ! ) r_use_earliest_time_on_point_in_time_unavailable;
      force = ( ! ) r_force;
-     backtrack_to =
-       Stdlib.Option.value (( ! ) r_backtrack_to)
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.));
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     backtrack_to = Smaws_Lib.Xml.Parse.required "BacktrackTo" (( ! ) r_backtrack_to) i;
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : backtrack_db_cluster_message)
 
@@ -25594,7 +25791,8 @@ let authorize_db_security_group_ingress_message_of_xml i =
      ec2_security_group_id = ( ! ) r_ec2_security_group_id;
      ec2_security_group_name = ( ! ) r_ec2_security_group_name;
      cidri_p = ( ! ) r_cidri_p;
-     db_security_group_name = Stdlib.Option.value (( ! ) r_db_security_group_name) ~default:"";
+     db_security_group_name =
+       Smaws_Lib.Xml.Parse.required "DBSecurityGroupName" (( ! ) r_db_security_group_name) i;
    }
     : authorize_db_security_group_ingress_message)
 
@@ -25660,9 +25858,10 @@ let apply_pending_maintenance_action_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     opt_in_type = Stdlib.Option.value (( ! ) r_opt_in_type) ~default:"";
-     apply_action = Stdlib.Option.value (( ! ) r_apply_action) ~default:"";
-     resource_identifier = Stdlib.Option.value (( ! ) r_resource_identifier) ~default:"";
+     opt_in_type = Smaws_Lib.Xml.Parse.required "OptInType" (( ! ) r_opt_in_type) i;
+     apply_action = Smaws_Lib.Xml.Parse.required "ApplyAction" (( ! ) r_apply_action) i;
+     resource_identifier =
+       Smaws_Lib.Xml.Parse.required "ResourceIdentifier" (( ! ) r_resource_identifier) i;
    }
     : apply_pending_maintenance_action_message)
 
@@ -25684,8 +25883,8 @@ let add_tags_to_resource_message_of_xml i =
               (Smaws_Lib.Xml.Parse.Read.sequence i "ResourceName" (fun i _ -> string__of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     tags = Stdlib.Option.value (( ! ) r_tags) ~default:[];
-     resource_name = Stdlib.Option.value (( ! ) r_resource_name) ~default:"";
+     tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
+     resource_name = Smaws_Lib.Xml.Parse.required "ResourceName" (( ! ) r_resource_name) i;
    }
     : add_tags_to_resource_message)
 
@@ -25723,8 +25922,10 @@ let add_source_identifier_to_subscription_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     source_identifier = Stdlib.Option.value (( ! ) r_source_identifier) ~default:"";
-     subscription_name = Stdlib.Option.value (( ! ) r_subscription_name) ~default:"";
+     source_identifier =
+       Smaws_Lib.Xml.Parse.required "SourceIdentifier" (( ! ) r_source_identifier) i;
+     subscription_name =
+       Smaws_Lib.Xml.Parse.required "SubscriptionName" (( ! ) r_subscription_name) i;
    }
     : add_source_identifier_to_subscription_message)
 
@@ -25750,9 +25951,10 @@ let add_role_to_db_instance_message_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     feature_name = Stdlib.Option.value (( ! ) r_feature_name) ~default:"";
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
-     db_instance_identifier = Stdlib.Option.value (( ! ) r_db_instance_identifier) ~default:"";
+     feature_name = Smaws_Lib.Xml.Parse.required "FeatureName" (( ! ) r_feature_name) i;
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
+     db_instance_identifier =
+       Smaws_Lib.Xml.Parse.required "DBInstanceIdentifier" (( ! ) r_db_instance_identifier) i;
    }
     : add_role_to_db_instance_message)
 
@@ -25779,7 +25981,8 @@ let add_role_to_db_cluster_message_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      feature_name = ( ! ) r_feature_name;
-     role_arn = Stdlib.Option.value (( ! ) r_role_arn) ~default:"";
-     db_cluster_identifier = Stdlib.Option.value (( ! ) r_db_cluster_identifier) ~default:"";
+     role_arn = Smaws_Lib.Xml.Parse.required "RoleArn" (( ! ) r_role_arn) i;
+     db_cluster_identifier =
+       Smaws_Lib.Xml.Parse.required "DBClusterIdentifier" (( ! ) r_db_cluster_identifier) i;
    }
     : add_role_to_db_cluster_message)

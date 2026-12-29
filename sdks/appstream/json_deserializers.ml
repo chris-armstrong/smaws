@@ -59,8 +59,8 @@ let user_stack_association_of_yojson tree path =
        option_of_yojson (value_for_key boolean__of_yojson "SendEmailNotification") _list path;
      authentication_type =
        value_for_key authentication_type_of_yojson "AuthenticationType" _list path;
-     user_name = value_for_key_or ~default:"" username_of_yojson "UserName" _list path;
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
+     user_name = value_for_key username_of_yojson "UserName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
    }
     : user_stack_association)
 
@@ -232,7 +232,7 @@ let url_redirection_config_of_yojson tree path =
        option_of_yojson (value_for_key url_pattern_list_of_yojson "DeniedUrls") _list path;
      allowed_urls =
        option_of_yojson (value_for_key url_pattern_list_of_yojson "AllowedUrls") _list path;
-     enabled = value_for_key_or ~default:false boolean_object_of_yojson "Enabled" _list path;
+     enabled = value_for_key boolean_object_of_yojson "Enabled" _list path;
    }
     : url_redirection_config)
 
@@ -308,7 +308,7 @@ let s3_location_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      s3_key = option_of_yojson (value_for_key s3_key_of_yojson "S3Key") _list path;
-     s3_bucket = value_for_key_or ~default:"" s3_bucket_of_yojson "S3Bucket" _list path;
+     s3_bucket = value_for_key s3_bucket_of_yojson "S3Bucket" _list path;
    }
     : s3_location)
 
@@ -339,7 +339,7 @@ let update_theme_for_stack_request_of_yojson tree path =
      title_text = option_of_yojson (value_for_key theme_title_text_of_yojson "TitleText") _list path;
      footer_links =
        option_of_yojson (value_for_key theme_footer_links_of_yojson "FooterLinks") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : update_theme_for_stack_request)
 
@@ -541,8 +541,7 @@ let agent_access_config_of_yojson tree path =
          _list path;
      s3_bucket_arn =
        option_of_yojson (value_for_key s3_bucket_arn_of_yojson "S3BucketArn") _list path;
-     settings =
-       value_for_key_or ~default:[] agent_access_setting_list_of_yojson "Settings" _list path;
+     settings = value_for_key agent_access_setting_list_of_yojson "Settings" _list path;
    }
     : agent_access_config)
 
@@ -581,7 +580,7 @@ let stack_of_yojson tree path =
      created_time = option_of_yojson (value_for_key timestamp_of_yojson "CreatedTime") _list path;
      display_name = option_of_yojson (value_for_key string__of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
      arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
    }
     : stack)
@@ -622,7 +621,7 @@ let application_settings_of_yojson tree path =
   ({
      settings_group =
        option_of_yojson (value_for_key settings_group_of_yojson "SettingsGroup") _list path;
-     enabled = value_for_key_or ~default:false boolean__of_yojson "Enabled" _list path;
+     enabled = value_for_key boolean__of_yojson "Enabled" _list path;
    }
     : application_settings)
 
@@ -683,7 +682,7 @@ let update_stack_request_of_yojson tree path =
        option_of_yojson
          (value_for_key storage_connector_list_of_yojson "StorageConnectors")
          _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
    }
@@ -722,13 +721,9 @@ let image_permissions_of_yojson tree path =
 let update_image_permissions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     image_permissions =
-       value_for_key_or
-         ~default:({ allow_image_builder = None; allow_fleet = None } : image_permissions)
-         image_permissions_of_yojson "ImagePermissions" _list path;
-     shared_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "SharedAccountId" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     image_permissions = value_for_key image_permissions_of_yojson "ImagePermissions" _list path;
+     shared_account_id = value_for_key aws_account_id_of_yojson "SharedAccountId" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : update_image_permissions_request)
 
@@ -766,7 +761,7 @@ let compute_capacity_status_of_yojson tree path =
      available = option_of_yojson (value_for_key integer_of_yojson "Available") _list path;
      in_use = option_of_yojson (value_for_key integer_of_yojson "InUse") _list path;
      running = option_of_yojson (value_for_key integer_of_yojson "Running") _list path;
-     desired = value_for_key_or ~default:0 integer_of_yojson "Desired" _list path;
+     desired = value_for_key integer_of_yojson "Desired" _list path;
    }
     : compute_capacity_status)
 
@@ -914,31 +909,15 @@ let fleet_of_yojson tree path =
      max_user_duration_in_seconds =
        option_of_yojson (value_for_key integer_of_yojson "MaxUserDurationInSeconds") _list path;
      compute_capacity_status =
-       value_for_key_or
-         ~default:
-           ({
-              drain_mode_unused_user_sessions = None;
-              drain_mode_active_user_sessions = None;
-              draining = None;
-              actual_user_sessions = None;
-              active_user_sessions = None;
-              available_user_sessions = None;
-              desired_user_sessions = None;
-              available = None;
-              in_use = None;
-              running = None;
-              desired = 0;
-            }
-             : compute_capacity_status)
-         compute_capacity_status_of_yojson "ComputeCapacityStatus" _list path;
+       value_for_key compute_capacity_status_of_yojson "ComputeCapacityStatus" _list path;
      fleet_type = option_of_yojson (value_for_key fleet_type_of_yojson "FleetType") _list path;
-     instance_type = value_for_key_or ~default:"" string__of_yojson "InstanceType" _list path;
+     instance_type = value_for_key string__of_yojson "InstanceType" _list path;
      image_arn = option_of_yojson (value_for_key arn_of_yojson "ImageArn") _list path;
      image_name = option_of_yojson (value_for_key string__of_yojson "ImageName") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      display_name = option_of_yojson (value_for_key string__of_yojson "DisplayName") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "Arn" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
+     arn = value_for_key arn_of_yojson "Arn" _list path;
    }
     : fleet)
 
@@ -1041,8 +1020,8 @@ let app_visibility_of_yojson (tree : t) path =
 let entitlement_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = value_for_key_or ~default:"" string__of_yojson "Value" _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     value = value_for_key string__of_yojson "Value" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : entitlement_attribute)
 
@@ -1055,12 +1034,11 @@ let entitlement_of_yojson tree path =
      last_modified_time =
        option_of_yojson (value_for_key timestamp_of_yojson "LastModifiedTime") _list path;
      created_time = option_of_yojson (value_for_key timestamp_of_yojson "CreatedTime") _list path;
-     attributes =
-       value_for_key_or ~default:[] entitlement_attribute_list_of_yojson "Attributes" _list path;
+     attributes = value_for_key entitlement_attribute_list_of_yojson "Attributes" _list path;
      app_visibility = value_for_key app_visibility_of_yojson "AppVisibility" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : entitlement)
 
@@ -1077,8 +1055,8 @@ let update_entitlement_request_of_yojson tree path =
      app_visibility =
        option_of_yojson (value_for_key app_visibility_of_yojson "AppVisibility") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : update_entitlement_request)
 
@@ -1096,9 +1074,8 @@ let account_password_of_yojson = string_of_yojson
 let service_account_credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     account_password =
-       value_for_key_or ~default:"" account_password_of_yojson "AccountPassword" _list path;
-     account_name = value_for_key_or ~default:"" account_name_of_yojson "AccountName" _list path;
+     account_password = value_for_key account_password_of_yojson "AccountPassword" _list path;
+     account_name = value_for_key account_name_of_yojson "AccountName" _list path;
    }
     : service_account_credentials)
 
@@ -1140,8 +1117,7 @@ let directory_config_of_yojson tree path =
          (value_for_key organizational_unit_distinguished_names_list_of_yojson
             "OrganizationalUnitDistinguishedNames")
          _list path;
-     directory_name =
-       value_for_key_or ~default:"" directory_name_of_yojson "DirectoryName" _list path;
+     directory_name = value_for_key directory_name_of_yojson "DirectoryName" _list path;
    }
     : directory_config)
 
@@ -1169,8 +1145,7 @@ let update_directory_config_request_of_yojson tree path =
          (value_for_key organizational_unit_distinguished_names_list_of_yojson
             "OrganizationalUnitDistinguishedNames")
          _list path;
-     directory_name =
-       value_for_key_or ~default:"" directory_name_of_yojson "DirectoryName" _list path;
+     directory_name = value_for_key directory_name_of_yojson "DirectoryName" _list path;
    }
     : update_directory_config_request)
 
@@ -1238,7 +1213,7 @@ let update_application_request_of_yojson tree path =
        option_of_yojson (value_for_key s3_location_of_yojson "IconS3Location") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : update_application_request)
 
@@ -1311,21 +1286,18 @@ let app_block_builder_of_yojson tree path =
        option_of_yojson (value_for_key resource_errors_of_yojson "AppBlockBuilderErrors") _list path;
      created_time = option_of_yojson (value_for_key timestamp_of_yojson "CreatedTime") _list path;
      state = value_for_key app_block_builder_state_of_yojson "State" _list path;
-     vpc_config =
-       value_for_key_or
-         ~default:({ security_group_ids = None; subnet_ids = None } : vpc_config)
-         vpc_config_of_yojson "VpcConfig" _list path;
+     vpc_config = value_for_key vpc_config_of_yojson "VpcConfig" _list path;
      iam_role_arn = option_of_yojson (value_for_key arn_of_yojson "IamRoleArn") _list path;
      enable_default_internet_access =
        option_of_yojson
          (value_for_key boolean_object_of_yojson "EnableDefaultInternetAccess")
          _list path;
-     instance_type = value_for_key_or ~default:"" string__of_yojson "InstanceType" _list path;
+     instance_type = value_for_key string__of_yojson "InstanceType" _list path;
      platform = value_for_key app_block_builder_platform_type_of_yojson "Platform" _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      display_name = option_of_yojson (value_for_key string__of_yojson "DisplayName") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "Arn" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
+     arn = value_for_key arn_of_yojson "Arn" _list path;
    }
     : app_block_builder)
 
@@ -1372,7 +1344,7 @@ let update_app_block_builder_request_of_yojson tree path =
      platform = option_of_yojson (value_for_key platform_type_of_yojson "Platform") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : update_app_block_builder_request)
 
@@ -1386,8 +1358,8 @@ let tag_key_list_of_yojson tree path = list_of_yojson tag_key_of_yojson tree pat
 let untag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
+     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
    }
     : untag_resource_request)
 
@@ -1402,8 +1374,8 @@ let tag_resource_response_of_yojson tree path =
 let tag_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] tags_of_yojson "Tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path;
+     tags = value_for_key tags_of_yojson "Tags" _list path;
+     resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path;
    }
     : tag_resource_request)
 
@@ -1517,7 +1489,7 @@ let image_builder_of_yojson tree path =
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
      image_arn = option_of_yojson (value_for_key arn_of_yojson "ImageArn") _list path;
      arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : image_builder)
 
@@ -1531,8 +1503,7 @@ let stop_image_builder_result_of_yojson tree path =
 
 let stop_image_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : stop_image_builder_request)
+  ({ name = value_for_key string__of_yojson "Name" _list path } : stop_image_builder_request)
 
 let stop_fleet_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1540,7 +1511,7 @@ let stop_fleet_result_of_yojson tree path =
 
 let stop_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path } : stop_fleet_request)
+  ({ name = value_for_key string__of_yojson "Name" _list path } : stop_fleet_request)
 
 let stop_app_block_builder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1552,8 +1523,7 @@ let stop_app_block_builder_result_of_yojson tree path =
 
 let stop_app_block_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : stop_app_block_builder_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : stop_app_block_builder_request)
 
 let start_software_deployment_to_image_builder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1564,7 +1534,7 @@ let start_software_deployment_to_image_builder_request_of_yojson tree path =
   ({
      retry_failed_deployments =
        option_of_yojson (value_for_key boolean__of_yojson "RetryFailedDeployments") _list path;
-     image_builder_name = value_for_key_or ~default:"" name_of_yojson "ImageBuilderName" _list path;
+     image_builder_name = value_for_key name_of_yojson "ImageBuilderName" _list path;
    }
     : start_software_deployment_to_image_builder_request)
 
@@ -1583,7 +1553,7 @@ let start_image_builder_request_of_yojson tree path =
        option_of_yojson
          (value_for_key appstream_agent_version_of_yojson "AppstreamAgentVersion")
          _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : start_image_builder_request)
 
@@ -1593,8 +1563,7 @@ let start_fleet_result_of_yojson tree path =
 
 let start_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : start_fleet_request)
+  ({ name = value_for_key string__of_yojson "Name" _list path } : start_fleet_request)
 
 let start_app_block_builder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1606,8 +1575,7 @@ let start_app_block_builder_result_of_yojson tree path =
 
 let start_app_block_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : start_app_block_builder_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : start_app_block_builder_request)
 
 let stack_list_of_yojson tree path = list_of_yojson stack_of_yojson tree path
 
@@ -1653,12 +1621,8 @@ let software_associations_list_of_yojson tree path =
 let shared_image_permissions_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     image_permissions =
-       value_for_key_or
-         ~default:({ allow_image_builder = None; allow_fleet = None } : image_permissions)
-         image_permissions_of_yojson "imagePermissions" _list path;
-     shared_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "sharedAccountId" _list path;
+     image_permissions = value_for_key image_permissions_of_yojson "imagePermissions" _list path;
+     shared_account_id = value_for_key aws_account_id_of_yojson "sharedAccountId" _list path;
    }
     : shared_image_permissions)
 
@@ -1719,10 +1683,10 @@ let session_of_yojson tree path =
          (value_for_key session_connection_state_of_yojson "ConnectionState")
          _list path;
      state = value_for_key session_state_of_yojson "State" _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
-     user_id = value_for_key_or ~default:"" user_id_of_yojson "UserId" _list path;
-     id = value_for_key_or ~default:"" string__of_yojson "Id" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
+     user_id = value_for_key user_id_of_yojson "UserId" _list path;
+     id = value_for_key string__of_yojson "Id" _list path;
    }
     : session)
 
@@ -1731,15 +1695,11 @@ let session_list_of_yojson tree path = list_of_yojson session_of_yojson tree pat
 let script_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     timeout_in_seconds =
-       value_for_key_or ~default:0 integer_of_yojson "TimeoutInSeconds" _list path;
+     timeout_in_seconds = value_for_key integer_of_yojson "TimeoutInSeconds" _list path;
      executable_parameters =
        option_of_yojson (value_for_key string__of_yojson "ExecutableParameters") _list path;
-     executable_path = value_for_key_or ~default:"" string__of_yojson "ExecutablePath" _list path;
-     script_s3_location =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : s3_location)
-         s3_location_of_yojson "ScriptS3Location" _list path;
+     executable_path = value_for_key string__of_yojson "ExecutablePath" _list path;
+     script_s3_location = value_for_key s3_location_of_yojson "ScriptS3Location" _list path;
    }
     : script_details)
 
@@ -1768,7 +1728,7 @@ let list_tags_for_resource_response_of_yojson tree path =
 
 let list_tags_for_resource_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "ResourceArn" _list path }
+  ({ resource_arn = value_for_key arn_of_yojson "ResourceArn" _list path }
     : list_tags_for_resource_request)
 
 let ami_name_of_yojson = string_of_yojson
@@ -1796,13 +1756,10 @@ let export_image_task_of_yojson tree path =
      state = option_of_yojson (value_for_key export_image_task_state_of_yojson "State") _list path;
      ami_description =
        option_of_yojson (value_for_key description_of_yojson "AmiDescription") _list path;
-     created_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "CreatedDate" _list path;
-     ami_name = value_for_key_or ~default:"" ami_name_of_yojson "AmiName" _list path;
-     image_arn = value_for_key_or ~default:"" arn_of_yojson "ImageArn" _list path;
-     task_id = value_for_key_or ~default:"" uui_d_of_yojson "TaskId" _list path;
+     created_date = value_for_key timestamp_of_yojson "CreatedDate" _list path;
+     ami_name = value_for_key ami_name_of_yojson "AmiName" _list path;
+     image_arn = value_for_key arn_of_yojson "ImageArn" _list path;
+     task_id = value_for_key uui_d_of_yojson "TaskId" _list path;
    }
     : export_image_task)
 
@@ -1824,8 +1781,8 @@ let filter_values_of_yojson tree path = list_of_yojson filter_value_of_yojson tr
 let filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     values = value_for_key_or ~default:[] filter_values_of_yojson "Values" _list path;
-     name = value_for_key_or ~default:"" filter_name_of_yojson "Name" _list path;
+     values = value_for_key filter_values_of_yojson "Values" _list path;
+     name = value_for_key filter_name_of_yojson "Name" _list path;
    }
     : filter)
 
@@ -1843,10 +1800,7 @@ let list_export_image_tasks_request_of_yojson tree path =
 
 let entitled_application_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     application_identifier =
-       value_for_key_or ~default:"" string__of_yojson "ApplicationIdentifier" _list path;
-   }
+  ({ application_identifier = value_for_key string__of_yojson "ApplicationIdentifier" _list path }
     : entitled_application)
 
 let entitled_application_list_of_yojson tree path =
@@ -1868,8 +1822,8 @@ let list_entitled_applications_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key integer_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     entitlement_name = value_for_key_or ~default:"" name_of_yojson "EntitlementName" _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     entitlement_name = value_for_key name_of_yojson "EntitlementName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : list_entitled_applications_request)
 
@@ -1885,7 +1839,7 @@ let list_associated_stacks_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
    }
     : list_associated_stacks_request)
 
@@ -1901,7 +1855,7 @@ let list_associated_fleets_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
    }
     : list_associated_fleets_request)
 
@@ -1924,8 +1878,7 @@ let expire_session_result_of_yojson tree path =
 
 let expire_session_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ session_id = value_for_key_or ~default:"" string__of_yojson "SessionId" _list path }
-    : expire_session_request)
+  ({ session_id = value_for_key string__of_yojson "SessionId" _list path } : expire_session_request)
 
 let enable_user_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -1936,7 +1889,7 @@ let enable_user_request_of_yojson tree path =
   ({
      authentication_type =
        value_for_key authentication_type_of_yojson "AuthenticationType" _list path;
-     user_name = value_for_key_or ~default:"" username_of_yojson "UserName" _list path;
+     user_name = value_for_key username_of_yojson "UserName" _list path;
    }
     : enable_user_request)
 
@@ -1946,7 +1899,7 @@ let drain_session_instance_result_of_yojson tree path =
 
 let drain_session_instance_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ session_id = value_for_key_or ~default:"" string__of_yojson "SessionId" _list path }
+  ({ session_id = value_for_key string__of_yojson "SessionId" _list path }
     : drain_session_instance_request)
 
 let disassociate_software_from_image_builder_result_of_yojson tree path =
@@ -1956,8 +1909,8 @@ let disassociate_software_from_image_builder_result_of_yojson tree path =
 let disassociate_software_from_image_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     software_names = value_for_key_or ~default:[] string_list_of_yojson "SoftwareNames" _list path;
-     image_builder_name = value_for_key_or ~default:"" name_of_yojson "ImageBuilderName" _list path;
+     software_names = value_for_key string_list_of_yojson "SoftwareNames" _list path;
+     image_builder_name = value_for_key name_of_yojson "ImageBuilderName" _list path;
    }
     : disassociate_software_from_image_builder_request)
 
@@ -1968,8 +1921,8 @@ let disassociate_fleet_result_of_yojson tree path =
 let disassociate_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
    }
     : disassociate_fleet_request)
 
@@ -1980,10 +1933,9 @@ let disassociate_application_from_entitlement_result_of_yojson tree path =
 let disassociate_application_from_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_identifier =
-       value_for_key_or ~default:"" string__of_yojson "ApplicationIdentifier" _list path;
-     entitlement_name = value_for_key_or ~default:"" name_of_yojson "EntitlementName" _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     application_identifier = value_for_key string__of_yojson "ApplicationIdentifier" _list path;
+     entitlement_name = value_for_key name_of_yojson "EntitlementName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : disassociate_application_from_entitlement_request)
 
@@ -1994,8 +1946,8 @@ let disassociate_application_fleet_result_of_yojson tree path =
 let disassociate_application_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_arn = value_for_key_or ~default:"" arn_of_yojson "ApplicationArn" _list path;
-     fleet_name = value_for_key_or ~default:"" name_of_yojson "FleetName" _list path;
+     application_arn = value_for_key arn_of_yojson "ApplicationArn" _list path;
+     fleet_name = value_for_key name_of_yojson "FleetName" _list path;
    }
     : disassociate_application_fleet_request)
 
@@ -2006,9 +1958,8 @@ let disassociate_app_block_builder_app_block_result_of_yojson tree path =
 let disassociate_app_block_builder_app_block_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     app_block_builder_name =
-       value_for_key_or ~default:"" name_of_yojson "AppBlockBuilderName" _list path;
-     app_block_arn = value_for_key_or ~default:"" arn_of_yojson "AppBlockArn" _list path;
+     app_block_builder_name = value_for_key name_of_yojson "AppBlockBuilderName" _list path;
+     app_block_arn = value_for_key arn_of_yojson "AppBlockArn" _list path;
    }
     : disassociate_app_block_builder_app_block_request)
 
@@ -2021,7 +1972,7 @@ let disable_user_request_of_yojson tree path =
   ({
      authentication_type =
        value_for_key authentication_type_of_yojson "AuthenticationType" _list path;
-     user_name = value_for_key_or ~default:"" username_of_yojson "UserName" _list path;
+     user_name = value_for_key username_of_yojson "UserName" _list path;
    }
     : disable_user_request)
 
@@ -2094,7 +2045,7 @@ let describe_theme_for_stack_result_of_yojson tree path =
 
 let describe_theme_for_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path }
+  ({ stack_name = value_for_key name_of_yojson "StackName" _list path }
     : describe_theme_for_stack_request)
 
 let describe_stacks_result_of_yojson tree path =
@@ -2131,8 +2082,7 @@ let describe_software_associations_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key integer_of_yojson "MaxResults") _list path;
-     associated_resource =
-       value_for_key_or ~default:"" arn_of_yojson "AssociatedResource" _list path;
+     associated_resource = value_for_key arn_of_yojson "AssociatedResource" _list path;
    }
     : describe_software_associations_request)
 
@@ -2155,8 +2105,8 @@ let describe_sessions_request_of_yojson tree path =
      limit = option_of_yojson (value_for_key integer_of_yojson "Limit") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      user_id = option_of_yojson (value_for_key user_id_of_yojson "UserId") _list path;
-     fleet_name = value_for_key_or ~default:"" name_of_yojson "FleetName" _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     fleet_name = value_for_key name_of_yojson "FleetName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : describe_sessions_request)
 
@@ -2277,7 +2227,7 @@ let image_of_yojson tree path =
      display_name = option_of_yojson (value_for_key string__of_yojson "DisplayName") _list path;
      base_image_arn = option_of_yojson (value_for_key arn_of_yojson "BaseImageArn") _list path;
      arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : image)
 
@@ -2331,7 +2281,7 @@ let describe_image_permissions_request_of_yojson tree path =
          (value_for_key aws_account_id_list_of_yojson "SharedAwsAccountIds")
          _list path;
      max_results = option_of_yojson (value_for_key max_results_of_yojson "MaxResults") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : describe_image_permissions_request)
 
@@ -2389,7 +2339,7 @@ let describe_entitlements_request_of_yojson tree path =
   ({
      max_results = option_of_yojson (value_for_key integer_of_yojson "MaxResults") _list path;
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "Name") _list path;
    }
     : describe_entitlements_request)
@@ -2422,20 +2372,15 @@ let describe_directory_configs_request_of_yojson tree path =
 let admin_app_license_usage_record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     user_id = value_for_key_or ~default:"" string__of_yojson "UserId" _list path;
-     license_type = value_for_key_or ~default:"" string__of_yojson "LicenseType" _list path;
+     user_id = value_for_key string__of_yojson "UserId" _list path;
+     license_type = value_for_key string__of_yojson "LicenseType" _list path;
      subscription_last_used_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "SubscriptionLastUsedDate" _list path;
+       value_for_key timestamp_of_yojson "SubscriptionLastUsedDate" _list path;
      subscription_first_used_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "SubscriptionFirstUsedDate" _list path;
-     owner_aws_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "OwnerAWSAccountId" _list path;
-     billing_period = value_for_key_or ~default:"" string__of_yojson "BillingPeriod" _list path;
-     user_arn = value_for_key_or ~default:"" string__of_yojson "UserArn" _list path;
+       value_for_key timestamp_of_yojson "SubscriptionFirstUsedDate" _list path;
+     owner_aws_account_id = value_for_key aws_account_id_of_yojson "OwnerAWSAccountId" _list path;
+     billing_period = value_for_key string__of_yojson "BillingPeriod" _list path;
+     user_arn = value_for_key string__of_yojson "UserArn" _list path;
    }
     : admin_app_license_usage_record)
 
@@ -2458,7 +2403,7 @@ let describe_app_license_usage_request_of_yojson tree path =
   ({
      next_token = option_of_yojson (value_for_key string__of_yojson "NextToken") _list path;
      max_results = option_of_yojson (value_for_key integer_of_yojson "MaxResults") _list path;
-     billing_period = value_for_key_or ~default:"" string__of_yojson "BillingPeriod" _list path;
+     billing_period = value_for_key string__of_yojson "BillingPeriod" _list path;
    }
     : describe_app_license_usage_request)
 
@@ -2483,8 +2428,8 @@ let describe_applications_request_of_yojson tree path =
 let application_fleet_association_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_arn = value_for_key_or ~default:"" arn_of_yojson "ApplicationArn" _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
+     application_arn = value_for_key arn_of_yojson "ApplicationArn" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
    }
     : application_fleet_association)
 
@@ -2547,8 +2492,8 @@ let app_block_of_yojson tree path =
        option_of_yojson (value_for_key s3_location_of_yojson "SourceS3Location") _list path;
      display_name = option_of_yojson (value_for_key string__of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key string__of_yojson "Description") _list path;
-     arn = value_for_key_or ~default:"" arn_of_yojson "Arn" _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     arn = value_for_key arn_of_yojson "Arn" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : app_block)
 
@@ -2597,9 +2542,8 @@ let describe_app_block_builders_request_of_yojson tree path =
 let app_block_builder_app_block_association_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     app_block_builder_name =
-       value_for_key_or ~default:"" name_of_yojson "AppBlockBuilderName" _list path;
-     app_block_arn = value_for_key_or ~default:"" arn_of_yojson "AppBlockArn" _list path;
+     app_block_builder_name = value_for_key name_of_yojson "AppBlockBuilderName" _list path;
+     app_block_arn = value_for_key arn_of_yojson "AppBlockArn" _list path;
    }
     : app_block_builder_app_block_association)
 
@@ -2638,7 +2582,7 @@ let delete_user_request_of_yojson tree path =
   ({
      authentication_type =
        value_for_key authentication_type_of_yojson "AuthenticationType" _list path;
-     user_name = value_for_key_or ~default:"" username_of_yojson "UserName" _list path;
+     user_name = value_for_key username_of_yojson "UserName" _list path;
    }
     : delete_user_request)
 
@@ -2656,7 +2600,7 @@ let delete_theme_for_stack_result_of_yojson tree path =
 
 let delete_theme_for_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path }
+  ({ stack_name = value_for_key name_of_yojson "StackName" _list path }
     : delete_theme_for_stack_request)
 
 let delete_stack_result_of_yojson tree path =
@@ -2665,8 +2609,7 @@ let delete_stack_result_of_yojson tree path =
 
 let delete_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : delete_stack_request)
+  ({ name = value_for_key string__of_yojson "Name" _list path } : delete_stack_request)
 
 let delete_image_permissions_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2675,9 +2618,8 @@ let delete_image_permissions_result_of_yojson tree path =
 let delete_image_permissions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     shared_account_id =
-       value_for_key_or ~default:"" aws_account_id_of_yojson "SharedAccountId" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     shared_account_id = value_for_key aws_account_id_of_yojson "SharedAccountId" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : delete_image_permissions_request)
 
@@ -2691,8 +2633,7 @@ let delete_image_builder_result_of_yojson tree path =
 
 let delete_image_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : delete_image_builder_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : delete_image_builder_request)
 
 let delete_image_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2701,7 +2642,7 @@ let delete_image_result_of_yojson tree path =
 
 let delete_image_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path } : delete_image_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : delete_image_request)
 
 let delete_fleet_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2709,8 +2650,7 @@ let delete_fleet_result_of_yojson tree path =
 
 let delete_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" string__of_yojson "Name" _list path }
-    : delete_fleet_request)
+  ({ name = value_for_key string__of_yojson "Name" _list path } : delete_fleet_request)
 
 let delete_entitlement_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2719,8 +2659,8 @@ let delete_entitlement_result_of_yojson tree path =
 let delete_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : delete_entitlement_request)
 
@@ -2730,10 +2670,7 @@ let delete_directory_config_result_of_yojson tree path =
 
 let delete_directory_config_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     directory_name =
-       value_for_key_or ~default:"" directory_name_of_yojson "DirectoryName" _list path;
-   }
+  ({ directory_name = value_for_key directory_name_of_yojson "DirectoryName" _list path }
     : delete_directory_config_request)
 
 let delete_application_result_of_yojson tree path =
@@ -2742,8 +2679,7 @@ let delete_application_result_of_yojson tree path =
 
 let delete_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : delete_application_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : delete_application_request)
 
 let delete_app_block_builder_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2751,8 +2687,7 @@ let delete_app_block_builder_result_of_yojson tree path =
 
 let delete_app_block_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : delete_app_block_builder_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : delete_app_block_builder_request)
 
 let delete_app_block_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2760,8 +2695,7 @@ let delete_app_block_result_of_yojson tree path =
 
 let delete_app_block_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "Name" _list path }
-    : delete_app_block_request)
+  ({ name = value_for_key name_of_yojson "Name" _list path } : delete_app_block_request)
 
 let create_user_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2787,7 +2721,7 @@ let create_user_request_of_yojson tree path =
        option_of_yojson (value_for_key user_attribute_value_of_yojson "FirstName") _list path;
      message_action =
        option_of_yojson (value_for_key message_action_of_yojson "MessageAction") _list path;
-     user_name = value_for_key_or ~default:"" username_of_yojson "UserName" _list path;
+     user_name = value_for_key username_of_yojson "UserName" _list path;
    }
     : create_user_request)
 
@@ -2822,9 +2756,8 @@ let create_updated_image_request_of_yojson tree path =
        option_of_yojson (value_for_key display_name_of_yojson "newImageDisplayName") _list path;
      new_image_description =
        option_of_yojson (value_for_key description_of_yojson "newImageDescription") _list path;
-     new_image_name = value_for_key_or ~default:"" name_of_yojson "newImageName" _list path;
-     existing_image_name =
-       value_for_key_or ~default:"" name_of_yojson "existingImageName" _list path;
+     new_image_name = value_for_key name_of_yojson "newImageName" _list path;
+     existing_image_name = value_for_key name_of_yojson "existingImageName" _list path;
    }
     : create_updated_image_request)
 
@@ -2836,19 +2769,14 @@ let create_theme_for_stack_result_of_yojson tree path =
 let create_theme_for_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     favicon_s3_location =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : s3_location)
-         s3_location_of_yojson "FaviconS3Location" _list path;
+     favicon_s3_location = value_for_key s3_location_of_yojson "FaviconS3Location" _list path;
      organization_logo_s3_location =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : s3_location)
-         s3_location_of_yojson "OrganizationLogoS3Location" _list path;
+       value_for_key s3_location_of_yojson "OrganizationLogoS3Location" _list path;
      theme_styling = value_for_key theme_styling_of_yojson "ThemeStyling" _list path;
-     title_text = value_for_key_or ~default:"" theme_title_text_of_yojson "TitleText" _list path;
+     title_text = value_for_key theme_title_text_of_yojson "TitleText" _list path;
      footer_links =
        option_of_yojson (value_for_key theme_footer_links_of_yojson "FooterLinks") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : create_theme_for_stack_request)
 
@@ -2869,9 +2797,9 @@ let create_streaming_url_request_of_yojson tree path =
        option_of_yojson (value_for_key string__of_yojson "SessionContext") _list path;
      validity = option_of_yojson (value_for_key long_of_yojson "Validity") _list path;
      application_id = option_of_yojson (value_for_key string__of_yojson "ApplicationId") _list path;
-     user_id = value_for_key_or ~default:"" streaming_url_user_id_of_yojson "UserId" _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
+     user_id = value_for_key streaming_url_user_id_of_yojson "UserId" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
    }
     : create_streaming_url_request)
 
@@ -2914,7 +2842,7 @@ let create_stack_request_of_yojson tree path =
          _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_stack_request)
 
@@ -2957,11 +2885,10 @@ let application_config_of_yojson tree path =
        option_of_yojson (value_for_key file_path_of_yojson "AbsoluteManifestPath") _list path;
      absolute_icon_path =
        option_of_yojson (value_for_key file_path_of_yojson "AbsoluteIconPath") _list path;
-     absolute_app_path =
-       value_for_key_or ~default:"" file_path_of_yojson "AbsoluteAppPath" _list path;
+     absolute_app_path = value_for_key file_path_of_yojson "AbsoluteAppPath" _list path;
      display_name =
        option_of_yojson (value_for_key app_display_name_of_yojson "DisplayName") _list path;
-     name = value_for_key_or ~default:"" app_name_of_yojson "Name" _list path;
+     name = value_for_key app_name_of_yojson "Name" _list path;
    }
     : application_config)
 
@@ -2991,7 +2918,7 @@ let create_imported_image_request_of_yojson tree path =
        option_of_yojson (value_for_key workspace_image_id_of_yojson "WorkspaceImageId") _list path;
      source_ami_id =
        option_of_yojson (value_for_key photon_ami_id_of_yojson "SourceAmiId") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_imported_image_request)
 
@@ -3007,7 +2934,7 @@ let create_image_builder_streaming_url_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      validity = option_of_yojson (value_for_key long_of_yojson "Validity") _list path;
-     name = value_for_key_or ~default:"" string__of_yojson "Name" _list path;
+     name = value_for_key string__of_yojson "Name" _list path;
    }
     : create_image_builder_streaming_url_request)
 
@@ -3047,10 +2974,10 @@ let create_image_builder_request_of_yojson tree path =
      vpc_config = option_of_yojson (value_for_key vpc_config_of_yojson "VpcConfig") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     instance_type = value_for_key_or ~default:"" string__of_yojson "InstanceType" _list path;
+     instance_type = value_for_key string__of_yojson "InstanceType" _list path;
      image_arn = option_of_yojson (value_for_key arn_of_yojson "ImageArn") _list path;
      image_name = option_of_yojson (value_for_key string__of_yojson "ImageName") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_image_builder_request)
 
@@ -3100,10 +3027,10 @@ let create_fleet_request_of_yojson tree path =
      compute_capacity =
        option_of_yojson (value_for_key compute_capacity_of_yojson "ComputeCapacity") _list path;
      fleet_type = option_of_yojson (value_for_key fleet_type_of_yojson "FleetType") _list path;
-     instance_type = value_for_key_or ~default:"" string__of_yojson "InstanceType" _list path;
+     instance_type = value_for_key string__of_yojson "InstanceType" _list path;
      image_arn = option_of_yojson (value_for_key arn_of_yojson "ImageArn") _list path;
      image_name = option_of_yojson (value_for_key name_of_yojson "ImageName") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_fleet_request)
 
@@ -3122,9 +3049,9 @@ let create_export_image_task_request_of_yojson tree path =
        option_of_yojson (value_for_key description_of_yojson "AmiDescription") _list path;
      tag_specifications =
        option_of_yojson (value_for_key tags_of_yojson "TagSpecifications") _list path;
-     iam_role_arn = value_for_key_or ~default:"" arn_of_yojson "IamRoleArn" _list path;
-     ami_name = value_for_key_or ~default:"" ami_name_of_yojson "AmiName" _list path;
-     image_name = value_for_key_or ~default:"" name_of_yojson "ImageName" _list path;
+     iam_role_arn = value_for_key arn_of_yojson "IamRoleArn" _list path;
+     ami_name = value_for_key ami_name_of_yojson "AmiName" _list path;
+     image_name = value_for_key name_of_yojson "ImageName" _list path;
    }
     : create_export_image_task_request)
 
@@ -3141,12 +3068,11 @@ let create_entitlement_result_of_yojson tree path =
 let create_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attributes =
-       value_for_key_or ~default:[] entitlement_attribute_list_of_yojson "Attributes" _list path;
+     attributes = value_for_key entitlement_attribute_list_of_yojson "Attributes" _list path;
      app_visibility = value_for_key app_visibility_of_yojson "AppVisibility" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_entitlement_request)
 
@@ -3170,10 +3096,9 @@ let create_directory_config_request_of_yojson tree path =
          (value_for_key service_account_credentials_of_yojson "ServiceAccountCredentials")
          _list path;
      organizational_unit_distinguished_names =
-       value_for_key_or ~default:[] organizational_unit_distinguished_names_list_of_yojson
+       value_for_key organizational_unit_distinguished_names_list_of_yojson
          "OrganizationalUnitDistinguishedNames" _list path;
-     directory_name =
-       value_for_key_or ~default:"" directory_name_of_yojson "DirectoryName" _list path;
+     directory_name = value_for_key directory_name_of_yojson "DirectoryName" _list path;
    }
     : create_directory_config_request)
 
@@ -3186,22 +3111,18 @@ let create_application_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
-     app_block_arn = value_for_key_or ~default:"" arn_of_yojson "AppBlockArn" _list path;
-     instance_families =
-       value_for_key_or ~default:[] string_list_of_yojson "InstanceFamilies" _list path;
-     platforms = value_for_key_or ~default:[] platforms_of_yojson "Platforms" _list path;
+     app_block_arn = value_for_key arn_of_yojson "AppBlockArn" _list path;
+     instance_families = value_for_key string_list_of_yojson "InstanceFamilies" _list path;
+     platforms = value_for_key platforms_of_yojson "Platforms" _list path;
      launch_parameters =
        option_of_yojson (value_for_key string__of_yojson "LaunchParameters") _list path;
      working_directory =
        option_of_yojson (value_for_key string__of_yojson "WorkingDirectory") _list path;
-     launch_path = value_for_key_or ~default:"" string__of_yojson "LaunchPath" _list path;
-     icon_s3_location =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : s3_location)
-         s3_location_of_yojson "IconS3Location" _list path;
+     launch_path = value_for_key string__of_yojson "LaunchPath" _list path;
+     icon_s3_location = value_for_key s3_location_of_yojson "IconS3Location" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_application_request)
 
@@ -3217,8 +3138,7 @@ let create_app_block_builder_streaming_url_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      validity = option_of_yojson (value_for_key long_of_yojson "Validity") _list path;
-     app_block_builder_name =
-       value_for_key_or ~default:"" name_of_yojson "AppBlockBuilderName" _list path;
+     app_block_builder_name = value_for_key name_of_yojson "AppBlockBuilderName" _list path;
    }
     : create_app_block_builder_streaming_url_request)
 
@@ -3242,16 +3162,13 @@ let create_app_block_builder_request_of_yojson tree path =
        option_of_yojson
          (value_for_key boolean_object_of_yojson "EnableDefaultInternetAccess")
          _list path;
-     vpc_config =
-       value_for_key_or
-         ~default:({ security_group_ids = None; subnet_ids = None } : vpc_config)
-         vpc_config_of_yojson "VpcConfig" _list path;
-     instance_type = value_for_key_or ~default:"" string__of_yojson "InstanceType" _list path;
+     vpc_config = value_for_key vpc_config_of_yojson "VpcConfig" _list path;
+     instance_type = value_for_key string__of_yojson "InstanceType" _list path;
      platform = value_for_key app_block_builder_platform_type_of_yojson "Platform" _list path;
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_app_block_builder_request)
 
@@ -3270,13 +3187,10 @@ let create_app_block_request_of_yojson tree path =
      tags = option_of_yojson (value_for_key tags_of_yojson "Tags") _list path;
      setup_script_details =
        option_of_yojson (value_for_key script_details_of_yojson "SetupScriptDetails") _list path;
-     source_s3_location =
-       value_for_key_or
-         ~default:({ s3_key = None; s3_bucket = "" } : s3_location)
-         s3_location_of_yojson "SourceS3Location" _list path;
+     source_s3_location = value_for_key s3_location_of_yojson "SourceS3Location" _list path;
      display_name = option_of_yojson (value_for_key display_name_of_yojson "DisplayName") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "Description") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "Name" _list path;
+     name = value_for_key name_of_yojson "Name" _list path;
    }
     : create_app_block_request)
 
@@ -3295,11 +3209,9 @@ let copy_image_request_of_yojson tree path =
        option_of_yojson
          (value_for_key description_of_yojson "DestinationImageDescription")
          _list path;
-     destination_region =
-       value_for_key_or ~default:"" region_name_of_yojson "DestinationRegion" _list path;
-     destination_image_name =
-       value_for_key_or ~default:"" name_of_yojson "DestinationImageName" _list path;
-     source_image_name = value_for_key_or ~default:"" name_of_yojson "SourceImageName" _list path;
+     destination_region = value_for_key region_name_of_yojson "DestinationRegion" _list path;
+     destination_image_name = value_for_key name_of_yojson "DestinationImageName" _list path;
+     source_image_name = value_for_key name_of_yojson "SourceImageName" _list path;
    }
     : copy_image_request)
 
@@ -3317,8 +3229,7 @@ let batch_disassociate_user_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_stack_associations =
-       value_for_key_or ~default:[] user_stack_association_list_of_yojson "UserStackAssociations"
-         _list path;
+       value_for_key user_stack_association_list_of_yojson "UserStackAssociations" _list path;
    }
     : batch_disassociate_user_stack_request)
 
@@ -3336,8 +3247,7 @@ let batch_associate_user_stack_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      user_stack_associations =
-       value_for_key_or ~default:[] user_stack_association_list_of_yojson "UserStackAssociations"
-         _list path;
+       value_for_key user_stack_association_list_of_yojson "UserStackAssociations" _list path;
    }
     : batch_associate_user_stack_request)
 
@@ -3348,8 +3258,8 @@ let associate_software_to_image_builder_result_of_yojson tree path =
 let associate_software_to_image_builder_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     software_names = value_for_key_or ~default:[] string_list_of_yojson "SoftwareNames" _list path;
-     image_builder_name = value_for_key_or ~default:"" name_of_yojson "ImageBuilderName" _list path;
+     software_names = value_for_key string_list_of_yojson "SoftwareNames" _list path;
+     image_builder_name = value_for_key name_of_yojson "ImageBuilderName" _list path;
    }
     : associate_software_to_image_builder_request)
 
@@ -3360,8 +3270,8 @@ let associate_fleet_result_of_yojson tree path =
 let associate_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     stack_name = value_for_key_or ~default:"" string__of_yojson "StackName" _list path;
-     fleet_name = value_for_key_or ~default:"" string__of_yojson "FleetName" _list path;
+     stack_name = value_for_key string__of_yojson "StackName" _list path;
+     fleet_name = value_for_key string__of_yojson "FleetName" _list path;
    }
     : associate_fleet_request)
 
@@ -3372,10 +3282,9 @@ let associate_application_to_entitlement_result_of_yojson tree path =
 let associate_application_to_entitlement_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_identifier =
-       value_for_key_or ~default:"" string__of_yojson "ApplicationIdentifier" _list path;
-     entitlement_name = value_for_key_or ~default:"" name_of_yojson "EntitlementName" _list path;
-     stack_name = value_for_key_or ~default:"" name_of_yojson "StackName" _list path;
+     application_identifier = value_for_key string__of_yojson "ApplicationIdentifier" _list path;
+     entitlement_name = value_for_key name_of_yojson "EntitlementName" _list path;
+     stack_name = value_for_key name_of_yojson "StackName" _list path;
    }
     : associate_application_to_entitlement_request)
 
@@ -3392,8 +3301,8 @@ let associate_application_fleet_result_of_yojson tree path =
 let associate_application_fleet_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     application_arn = value_for_key_or ~default:"" arn_of_yojson "ApplicationArn" _list path;
-     fleet_name = value_for_key_or ~default:"" name_of_yojson "FleetName" _list path;
+     application_arn = value_for_key arn_of_yojson "ApplicationArn" _list path;
+     fleet_name = value_for_key name_of_yojson "FleetName" _list path;
    }
     : associate_application_fleet_request)
 
@@ -3411,8 +3320,7 @@ let associate_app_block_builder_app_block_result_of_yojson tree path =
 let associate_app_block_builder_app_block_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     app_block_builder_name =
-       value_for_key_or ~default:"" name_of_yojson "AppBlockBuilderName" _list path;
-     app_block_arn = value_for_key_or ~default:"" arn_of_yojson "AppBlockArn" _list path;
+     app_block_builder_name = value_for_key name_of_yojson "AppBlockBuilderName" _list path;
+     app_block_arn = value_for_key arn_of_yojson "AppBlockArn" _list path;
    }
     : associate_app_block_builder_app_block_request)

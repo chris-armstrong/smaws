@@ -695,9 +695,9 @@ module Deserialiser = struct
                (B.pexp_match (exp_ident "tag") (cases @ [ wildcard_case ]))) );
       ]
 
-  (* (field_name, !r_field) record fields. A missing element takes the member's default or, if
-     required, its error-correction value (see [Defaults.absent_value]); a required member with
-     neither goes through Xml.Parse.required so it raises rather than silently producing None. *)
+  (* (field_name, !r_field) record fields. A missing element takes the member's default (see
+     [Defaults.absent_value]); a required member without one goes through Xml.Parse.required so it
+     raises rather than silently producing None. *)
   let structure_record_fields ~namespace_resolver ~shape_resolver
       (structure : Shape.structureShapeDetails) =
     List.map structure.members ~f:(fun (mem : Shape.member) ->

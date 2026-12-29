@@ -37,6 +37,35 @@ let required_member () =
   check "present without its required member" {|{"Item":{}}|}
     (Error (InvalidMemberError (NoValueError "$.Item.Id")))
 
+let with_default ~default converter key tree path =
+  value_for_key_or ~default converter key (assoc_of_yojson tree path) path
+
+let default_member () =
+  let check = check Alcotest.string (with_default ~default:"d" item_of_yojson "Item") in
+  check "absent" "{}" (Ok "d");
+  check "null" {|{"Item":null}|} (Ok "d");
+  check "present" {|{"Item":{"Id":"a"}}|} (Ok "a");
+  check "present without its required member" {|{"Item":{}}|}
+    (Error (InvalidMemberError (NoValueError "$.Item.Id")));
+  Alcotest.check
+    Alcotest.(result (option string) error)
+    "inside an optional parent" (Error (InvalidMemberError (NoValueError "$.Outer.Item.Id")))
+    (deserialize_res
+       (optional (with_default ~default:"d" item_of_yojson "Item") "Outer")
+       (parse {|{"Outer":{"Item":{}}}|}))
+
+let document_member () =
+  let document = Alcotest.testable (Fmt.of_to_string Yojson.Basic.to_string) Yojson.Basic.equal in
+  let read ?default tree path =
+    document_for_key ?default json_of_yojson "Doc" (assoc_of_yojson tree path) path
+  in
+  check document (read ?default:None) "null" {|{"Doc":null}|} (Ok `Null);
+  check document (read ?default:None) "present" {|{"Doc":{"a":[null]}}|}
+    (Ok (`Assoc [ ("a", `List [ `Null ]) ]));
+  check document (read ?default:None) "absent" "{}" (Error (NoValueError "$.Doc"));
+  check document (read ~default:(`Bool true)) "absent with a default" "{}" (Ok (`Bool true));
+  check document (read ~default:(`Bool true)) "null with a default" {|{"Doc":null}|} (Ok `Null)
+
 let nested_member () =
   check
     Alcotest.(option (list string))
@@ -76,6 +105,8 @@ let () =
         [
           ("optional", `Quick, optional_member);
           ("required", `Quick, required_member);
+          ("default", `Quick, default_member);
+          ("required document", `Quick, document_member);
           ("nested", `Quick, nested_member);
         ] );
       ("numbers", [ ("long limits", `Quick, long_limits) ]);

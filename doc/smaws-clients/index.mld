@@ -169,26 +169,14 @@ Two awsJson 1.0 protocol conformance tests expect the opposite and are skipped f
   the model gives it a default, in which case it is [Some default]. Defaults are not applied to
   members the model marks as client-optional or as having had their default added after
   publication.
-- A {i required} member that is absent is {b error-corrected} instead of failing the whole
-  response, as the Smithy specification allows
+- A {i required} member that is absent (or explicitly [null]) takes its default if the model has
+  one. Otherwise the whole response fails with a deserialisation error that names the member. The
+  Smithy specification suggests filling in a zero value instead
   ({{:https://smithy.io/2.0/spec/aggregate-types.html#client-error-correction}client error
-  correction}). It is filled with its default if the model has one, otherwise with a zero
-  value: [false], [0], [""], empty bytes, the Unix epoch for timestamps, [[]] for lists and
-  maps, [`Null] for documents. A required structure is filled the same way, field by field,
-  when that is possible.
-- Required enum and union members cannot be corrected, because the generated variants have no
-  "unknown" case, so their absence is still a deserialisation error. For the same reason, an
-  enum value the SDK does not know about (for instance one AWS added after the SDK was
+  correction}), but such a response would look valid while holding values the service never sent.
+- A {i required} document member that is explicitly [null] is read as the document [`Null].
+- An enum value the SDK does not know about (for instance one AWS added after the SDK was
   generated) makes the response fail to deserialise.
-
-{b Consequence:} a corrected response looks valid. A misbehaving service that omits a required
-member produces zero values rather than an error: for example, credentials with an empty secret
-and a 1970 expiry. Nothing in the response records that a value was filled in, so be wary of
-zero values in fields that should never be empty.
-
-This matches the AWS SDK for Rust, which applies the same error correction to every response.
-Unlike smaws, that SDK gives enums and unions an unknown variant, so it can correct those as
-well.
 
 {2 Error Handling}
 

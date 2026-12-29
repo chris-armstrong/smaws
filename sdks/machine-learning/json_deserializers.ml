@@ -22,7 +22,7 @@ let update_ml_model_input_of_yojson tree path =
      score_threshold =
        option_of_yojson (value_for_key score_threshold_of_yojson "ScoreThreshold") _list path;
      ml_model_name = option_of_yojson (value_for_key entity_name_of_yojson "MLModelName") _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
    }
     : update_ml_model_input)
 
@@ -63,9 +63,8 @@ let update_evaluation_output_of_yojson tree path =
 let update_evaluation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     evaluation_name =
-       value_for_key_or ~default:"" entity_name_of_yojson "EvaluationName" _list path;
-     evaluation_id = value_for_key_or ~default:"" entity_id_of_yojson "EvaluationId" _list path;
+     evaluation_name = value_for_key entity_name_of_yojson "EvaluationName" _list path;
+     evaluation_id = value_for_key entity_id_of_yojson "EvaluationId" _list path;
    }
     : update_evaluation_input)
 
@@ -79,9 +78,8 @@ let update_data_source_output_of_yojson tree path =
 let update_data_source_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     data_source_name =
-       value_for_key_or ~default:"" entity_name_of_yojson "DataSourceName" _list path;
-     data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path;
+     data_source_name = value_for_key entity_name_of_yojson "DataSourceName" _list path;
+     data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path;
    }
     : update_data_source_input)
 
@@ -96,10 +94,8 @@ let update_batch_prediction_output_of_yojson tree path =
 let update_batch_prediction_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     batch_prediction_name =
-       value_for_key_or ~default:"" entity_name_of_yojson "BatchPredictionName" _list path;
-     batch_prediction_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "BatchPredictionId" _list path;
+     batch_prediction_name = value_for_key entity_name_of_yojson "BatchPredictionName" _list path;
+     batch_prediction_id = value_for_key entity_id_of_yojson "BatchPredictionId" _list path;
    }
     : update_batch_prediction_input)
 
@@ -167,7 +163,7 @@ let s3_data_spec_of_yojson tree path =
      data_schema = option_of_yojson (value_for_key data_schema_of_yojson "DataSchema") _list path;
      data_rearrangement =
        option_of_yojson (value_for_key data_rearrangement_of_yojson "DataRearrangement") _list path;
-     data_location_s3 = value_for_key_or ~default:"" s3_url_of_yojson "DataLocationS3" _list path;
+     data_location_s3 = value_for_key s3_url_of_yojson "DataLocationS3" _list path;
    }
     : s3_data_spec)
 
@@ -180,10 +176,8 @@ let redshift_database_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cluster_identifier =
-       value_for_key_or ~default:"" redshift_cluster_identifier_of_yojson "ClusterIdentifier" _list
-         path;
-     database_name =
-       value_for_key_or ~default:"" redshift_database_name_of_yojson "DatabaseName" _list path;
+       value_for_key redshift_cluster_identifier_of_yojson "ClusterIdentifier" _list path;
+     database_name = value_for_key redshift_database_name_of_yojson "DatabaseName" _list path;
    }
     : redshift_database)
 
@@ -210,10 +204,8 @@ let redshift_database_password_of_yojson = string_of_yojson
 let redshift_database_credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     password =
-       value_for_key_or ~default:"" redshift_database_password_of_yojson "Password" _list path;
-     username =
-       value_for_key_or ~default:"" redshift_database_username_of_yojson "Username" _list path;
+     password = value_for_key redshift_database_password_of_yojson "Password" _list path;
+     username = value_for_key redshift_database_username_of_yojson "Username" _list path;
    }
     : redshift_database_credentials)
 
@@ -224,18 +216,13 @@ let redshift_data_spec_of_yojson tree path =
      data_schema = option_of_yojson (value_for_key data_schema_of_yojson "DataSchema") _list path;
      data_rearrangement =
        option_of_yojson (value_for_key data_rearrangement_of_yojson "DataRearrangement") _list path;
-     s3_staging_location =
-       value_for_key_or ~default:"" s3_url_of_yojson "S3StagingLocation" _list path;
+     s3_staging_location = value_for_key s3_url_of_yojson "S3StagingLocation" _list path;
      database_credentials =
-       value_for_key_or
-         ~default:({ password = ""; username = "" } : redshift_database_credentials)
-         redshift_database_credentials_of_yojson "DatabaseCredentials" _list path;
+       value_for_key redshift_database_credentials_of_yojson "DatabaseCredentials" _list path;
      select_sql_query =
-       value_for_key_or ~default:"" redshift_select_sql_query_of_yojson "SelectSqlQuery" _list path;
+       value_for_key redshift_select_sql_query_of_yojson "SelectSqlQuery" _list path;
      database_information =
-       value_for_key_or
-         ~default:({ cluster_identifier = ""; database_name = "" } : redshift_database)
-         redshift_database_of_yojson "DatabaseInformation" _list path;
+       value_for_key redshift_database_of_yojson "DatabaseInformation" _list path;
    }
     : redshift_data_spec)
 
@@ -280,11 +267,9 @@ let rds_database_name_of_yojson = string_of_yojson
 let rds_database_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     database_name =
-       value_for_key_or ~default:"" rds_database_name_of_yojson "DatabaseName" _list path;
+     database_name = value_for_key rds_database_name_of_yojson "DatabaseName" _list path;
      instance_identifier =
-       value_for_key_or ~default:"" rds_instance_identifier_of_yojson "InstanceIdentifier" _list
-         path;
+       value_for_key rds_instance_identifier_of_yojson "InstanceIdentifier" _list path;
    }
     : rds_database)
 
@@ -317,8 +302,8 @@ let rds_database_password_of_yojson = string_of_yojson
 let rds_database_credentials_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     password = value_for_key_or ~default:"" rds_database_password_of_yojson "Password" _list path;
-     username = value_for_key_or ~default:"" rds_database_username_of_yojson "Username" _list path;
+     password = value_for_key rds_database_password_of_yojson "Password" _list path;
+     username = value_for_key rds_database_username_of_yojson "Username" _list path;
    }
     : rds_database_credentials)
 
@@ -332,27 +317,19 @@ let rds_data_spec_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      security_group_ids =
-       value_for_key_or ~default:[] edp_security_group_ids_of_yojson "SecurityGroupIds" _list path;
-     subnet_id = value_for_key_or ~default:"" edp_subnet_id_of_yojson "SubnetId" _list path;
-     service_role = value_for_key_or ~default:"" edp_service_role_of_yojson "ServiceRole" _list path;
-     resource_role =
-       value_for_key_or ~default:"" edp_resource_role_of_yojson "ResourceRole" _list path;
+       value_for_key edp_security_group_ids_of_yojson "SecurityGroupIds" _list path;
+     subnet_id = value_for_key edp_subnet_id_of_yojson "SubnetId" _list path;
+     service_role = value_for_key edp_service_role_of_yojson "ServiceRole" _list path;
+     resource_role = value_for_key edp_resource_role_of_yojson "ResourceRole" _list path;
      data_schema_uri = option_of_yojson (value_for_key s3_url_of_yojson "DataSchemaUri") _list path;
      data_schema = option_of_yojson (value_for_key data_schema_of_yojson "DataSchema") _list path;
      data_rearrangement =
        option_of_yojson (value_for_key data_rearrangement_of_yojson "DataRearrangement") _list path;
-     s3_staging_location =
-       value_for_key_or ~default:"" s3_url_of_yojson "S3StagingLocation" _list path;
+     s3_staging_location = value_for_key s3_url_of_yojson "S3StagingLocation" _list path;
      database_credentials =
-       value_for_key_or
-         ~default:({ password = ""; username = "" } : rds_database_credentials)
-         rds_database_credentials_of_yojson "DatabaseCredentials" _list path;
-     select_sql_query =
-       value_for_key_or ~default:"" rds_select_sql_query_of_yojson "SelectSqlQuery" _list path;
-     database_information =
-       value_for_key_or
-         ~default:({ database_name = ""; instance_identifier = "" } : rds_database)
-         rds_database_of_yojson "DatabaseInformation" _list path;
+       value_for_key rds_database_credentials_of_yojson "DatabaseCredentials" _list path;
+     select_sql_query = value_for_key rds_select_sql_query_of_yojson "SelectSqlQuery" _list path;
+     database_information = value_for_key rds_database_of_yojson "DatabaseInformation" _list path;
    }
     : rds_data_spec)
 
@@ -399,9 +376,9 @@ let predict_output_of_yojson tree path =
 let predict_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     predict_endpoint = value_for_key_or ~default:"" vip_ur_l_of_yojson "PredictEndpoint" _list path;
-     record = value_for_key_or ~default:[] record_of_yojson "Record" _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+     predict_endpoint = value_for_key vip_ur_l_of_yojson "PredictEndpoint" _list path;
+     record = value_for_key record_of_yojson "Record" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
    }
     : predict_input)
 
@@ -582,7 +559,7 @@ let get_ml_model_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      verbose = option_of_yojson (value_for_key verbose_of_yojson "Verbose") _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
    }
     : get_ml_model_input)
 
@@ -616,7 +593,7 @@ let get_evaluation_output_of_yojson tree path =
 
 let get_evaluation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ evaluation_id = value_for_key_or ~default:"" entity_id_of_yojson "EvaluationId" _list path }
+  ({ evaluation_id = value_for_key entity_id_of_yojson "EvaluationId" _list path }
     : get_evaluation_input)
 
 let compute_statistics_of_yojson = bool_of_yojson
@@ -662,7 +639,7 @@ let get_data_source_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      verbose = option_of_yojson (value_for_key verbose_of_yojson "Verbose") _list path;
-     data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path;
+     data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path;
    }
     : get_data_source_input)
 
@@ -698,10 +675,7 @@ let get_batch_prediction_output_of_yojson tree path =
 
 let get_batch_prediction_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     batch_prediction_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "BatchPredictionId" _list path;
-   }
+  ({ batch_prediction_id = value_for_key entity_id_of_yojson "BatchPredictionId" _list path }
     : get_batch_prediction_input)
 
 let evaluation_of_yojson tree path =
@@ -763,7 +737,7 @@ let describe_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
-     resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
+     resource_id = value_for_key entity_id_of_yojson "ResourceId" _list path;
    }
     : describe_tags_input)
 
@@ -991,8 +965,8 @@ let delete_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
-     resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
-     tag_keys = value_for_key_or ~default:[] tag_key_list_of_yojson "TagKeys" _list path;
+     resource_id = value_for_key entity_id_of_yojson "ResourceId" _list path;
+     tag_keys = value_for_key tag_key_list_of_yojson "TagKeys" _list path;
    }
     : delete_tags_input)
 
@@ -1009,7 +983,7 @@ let delete_realtime_endpoint_output_of_yojson tree path =
 
 let delete_realtime_endpoint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path }
+  ({ ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path }
     : delete_realtime_endpoint_input)
 
 let delete_ml_model_output_of_yojson tree path =
@@ -1019,7 +993,7 @@ let delete_ml_model_output_of_yojson tree path =
 
 let delete_ml_model_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path }
+  ({ ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path }
     : delete_ml_model_input)
 
 let delete_evaluation_output_of_yojson tree path =
@@ -1031,7 +1005,7 @@ let delete_evaluation_output_of_yojson tree path =
 
 let delete_evaluation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ evaluation_id = value_for_key_or ~default:"" entity_id_of_yojson "EvaluationId" _list path }
+  ({ evaluation_id = value_for_key entity_id_of_yojson "EvaluationId" _list path }
     : delete_evaluation_input)
 
 let delete_data_source_output_of_yojson tree path =
@@ -1043,7 +1017,7 @@ let delete_data_source_output_of_yojson tree path =
 
 let delete_data_source_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path }
+  ({ data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path }
     : delete_data_source_input)
 
 let delete_batch_prediction_output_of_yojson tree path =
@@ -1056,10 +1030,7 @@ let delete_batch_prediction_output_of_yojson tree path =
 
 let delete_batch_prediction_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({
-     batch_prediction_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "BatchPredictionId" _list path;
-   }
+  ({ batch_prediction_id = value_for_key entity_id_of_yojson "BatchPredictionId" _list path }
     : delete_batch_prediction_input)
 
 let create_realtime_endpoint_output_of_yojson tree path =
@@ -1075,7 +1046,7 @@ let create_realtime_endpoint_output_of_yojson tree path =
 
 let create_realtime_endpoint_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path }
+  ({ ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path }
     : create_realtime_endpoint_input)
 
 let create_ml_model_output_of_yojson tree path =
@@ -1088,13 +1059,12 @@ let create_ml_model_input_of_yojson tree path =
   ({
      recipe_uri = option_of_yojson (value_for_key s3_url_of_yojson "RecipeUri") _list path;
      recipe = option_of_yojson (value_for_key recipe_of_yojson "Recipe") _list path;
-     training_data_source_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "TrainingDataSourceId" _list path;
+     training_data_source_id = value_for_key entity_id_of_yojson "TrainingDataSourceId" _list path;
      parameters =
        option_of_yojson (value_for_key training_parameters_of_yojson "Parameters") _list path;
      ml_model_type = value_for_key ml_model_type_of_yojson "MLModelType" _list path;
      ml_model_name = option_of_yojson (value_for_key entity_name_of_yojson "MLModelName") _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
    }
     : create_ml_model_input)
 
@@ -1109,11 +1079,11 @@ let create_evaluation_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      evaluation_data_source_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "EvaluationDataSourceId" _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+       value_for_key entity_id_of_yojson "EvaluationDataSourceId" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
      evaluation_name =
        option_of_yojson (value_for_key entity_name_of_yojson "EvaluationName") _list path;
-     evaluation_id = value_for_key_or ~default:"" entity_id_of_yojson "EvaluationId" _list path;
+     evaluation_id = value_for_key entity_id_of_yojson "EvaluationId" _list path;
    }
     : create_evaluation_input)
 
@@ -1129,20 +1099,10 @@ let create_data_source_from_s3_input_of_yojson tree path =
   ({
      compute_statistics =
        option_of_yojson (value_for_key compute_statistics_of_yojson "ComputeStatistics") _list path;
-     data_spec =
-       value_for_key_or
-         ~default:
-           ({
-              data_schema_location_s3 = None;
-              data_schema = None;
-              data_rearrangement = None;
-              data_location_s3 = "";
-            }
-             : s3_data_spec)
-         s3_data_spec_of_yojson "DataSpec" _list path;
+     data_spec = value_for_key s3_data_spec_of_yojson "DataSpec" _list path;
      data_source_name =
        option_of_yojson (value_for_key entity_name_of_yojson "DataSourceName") _list path;
-     data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path;
+     data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path;
    }
     : create_data_source_from_s3_input)
 
@@ -1158,26 +1118,11 @@ let create_data_source_from_redshift_input_of_yojson tree path =
   ({
      compute_statistics =
        option_of_yojson (value_for_key compute_statistics_of_yojson "ComputeStatistics") _list path;
-     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
-     data_spec =
-       value_for_key_or
-         ~default:
-           ({
-              data_schema_uri = None;
-              data_schema = None;
-              data_rearrangement = None;
-              s3_staging_location = "";
-              database_credentials =
-                ({ password = ""; username = "" } : redshift_database_credentials);
-              select_sql_query = "";
-              database_information =
-                ({ cluster_identifier = ""; database_name = "" } : redshift_database);
-            }
-             : redshift_data_spec)
-         redshift_data_spec_of_yojson "DataSpec" _list path;
+     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     data_spec = value_for_key redshift_data_spec_of_yojson "DataSpec" _list path;
      data_source_name =
        option_of_yojson (value_for_key entity_name_of_yojson "DataSourceName") _list path;
-     data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path;
+     data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path;
    }
     : create_data_source_from_redshift_input)
 
@@ -1193,29 +1138,11 @@ let create_data_source_from_rds_input_of_yojson tree path =
   ({
      compute_statistics =
        option_of_yojson (value_for_key compute_statistics_of_yojson "ComputeStatistics") _list path;
-     role_ar_n = value_for_key_or ~default:"" role_ar_n_of_yojson "RoleARN" _list path;
-     rds_data =
-       value_for_key_or
-         ~default:
-           ({
-              security_group_ids = [];
-              subnet_id = "";
-              service_role = "";
-              resource_role = "";
-              data_schema_uri = None;
-              data_schema = None;
-              data_rearrangement = None;
-              s3_staging_location = "";
-              database_credentials = ({ password = ""; username = "" } : rds_database_credentials);
-              select_sql_query = "";
-              database_information =
-                ({ database_name = ""; instance_identifier = "" } : rds_database);
-            }
-             : rds_data_spec)
-         rds_data_spec_of_yojson "RDSData" _list path;
+     role_ar_n = value_for_key role_ar_n_of_yojson "RoleARN" _list path;
+     rds_data = value_for_key rds_data_spec_of_yojson "RDSData" _list path;
      data_source_name =
        option_of_yojson (value_for_key entity_name_of_yojson "DataSourceName") _list path;
-     data_source_id = value_for_key_or ~default:"" entity_id_of_yojson "DataSourceId" _list path;
+     data_source_id = value_for_key entity_id_of_yojson "DataSourceId" _list path;
    }
     : create_data_source_from_rds_input)
 
@@ -1230,14 +1157,13 @@ let create_batch_prediction_output_of_yojson tree path =
 let create_batch_prediction_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     output_uri = value_for_key_or ~default:"" s3_url_of_yojson "OutputUri" _list path;
+     output_uri = value_for_key s3_url_of_yojson "OutputUri" _list path;
      batch_prediction_data_source_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "BatchPredictionDataSourceId" _list path;
-     ml_model_id = value_for_key_or ~default:"" entity_id_of_yojson "MLModelId" _list path;
+       value_for_key entity_id_of_yojson "BatchPredictionDataSourceId" _list path;
+     ml_model_id = value_for_key entity_id_of_yojson "MLModelId" _list path;
      batch_prediction_name =
        option_of_yojson (value_for_key entity_name_of_yojson "BatchPredictionName") _list path;
-     batch_prediction_id =
-       value_for_key_or ~default:"" entity_id_of_yojson "BatchPredictionId" _list path;
+     batch_prediction_id = value_for_key entity_id_of_yojson "BatchPredictionId" _list path;
    }
     : create_batch_prediction_input)
 
@@ -1254,7 +1180,7 @@ let add_tags_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      resource_type = value_for_key taggable_resource_type_of_yojson "ResourceType" _list path;
-     resource_id = value_for_key_or ~default:"" entity_id_of_yojson "ResourceId" _list path;
-     tags = value_for_key_or ~default:[] tag_list_of_yojson "Tags" _list path;
+     resource_id = value_for_key entity_id_of_yojson "ResourceId" _list path;
+     tags = value_for_key tag_list_of_yojson "Tags" _list path;
    }
     : add_tags_input)

@@ -7,8 +7,8 @@ let version_of_yojson = string_of_yojson
 let workflow_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     version = value_for_key version_of_yojson "version" _list path;
+     name = value_for_key name_of_yojson "name" _list path;
    }
     : workflow_type)
 
@@ -29,16 +29,10 @@ let workflow_type_info_of_yojson tree path =
   ({
      deprecation_date =
        option_of_yojson (value_for_key timestamp_of_yojson "deprecationDate") _list path;
-     creation_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationDate" _list path;
+     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      status = value_for_key registration_status_of_yojson "status" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
    }
     : workflow_type_info)
 
@@ -52,8 +46,7 @@ let workflow_type_infos_of_yojson tree path =
   ({
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     type_infos =
-       value_for_key_or ~default:[] workflow_type_info_list_of_yojson "typeInfos" _list path;
+     type_infos = value_for_key workflow_type_info_list_of_yojson "typeInfos" _list path;
    }
     : workflow_type_infos)
 
@@ -63,7 +56,7 @@ let workflow_type_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      version = option_of_yojson (value_for_key version_optional_of_yojson "version") _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     name = value_for_key name_of_yojson "name" _list path;
    }
     : workflow_type_filter)
 
@@ -71,7 +64,7 @@ let duration_in_seconds_optional_of_yojson = string_of_yojson
 
 let task_list_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" name_of_yojson "name" _list path } : task_list)
+  ({ name = value_for_key name_of_yojson "name" _list path } : task_list)
 
 let task_priority_of_yojson = string_of_yojson
 
@@ -112,19 +105,7 @@ let workflow_type_configuration_of_yojson tree path =
 let workflow_type_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration =
-       value_for_key_or
-         ~default:
-           ({
-              default_lambda_role = None;
-              default_child_policy = None;
-              default_task_priority = None;
-              default_task_list = None;
-              default_execution_start_to_close_timeout = None;
-              default_task_start_to_close_timeout = None;
-            }
-             : workflow_type_configuration)
-         workflow_type_configuration_of_yojson "configuration" _list path;
+     configuration = value_for_key workflow_type_configuration_of_yojson "configuration" _list path;
      type_info = value_for_key workflow_type_info_of_yojson "typeInfo" _list path;
    }
     : workflow_type_detail)
@@ -183,8 +164,8 @@ let tag_list_of_yojson tree path = list_of_yojson tag_of_yojson tree path
 let workflow_execution_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     run_id = value_for_key_or ~default:"" workflow_run_id_of_yojson "runId" _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     run_id = value_for_key workflow_run_id_of_yojson "runId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : workflow_execution)
 
@@ -205,16 +186,10 @@ let workflow_execution_started_event_attributes_of_yojson tree path =
          (value_for_key workflow_run_id_optional_of_yojson "continuedExecutionRunId")
          _list path;
      tag_list = option_of_yojson (value_for_key tag_list_of_yojson "tagList") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
      child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
      task_start_to_close_timeout =
        option_of_yojson
@@ -240,7 +215,7 @@ let workflow_execution_signaled_event_attributes_of_yojson tree path =
          (value_for_key workflow_execution_of_yojson "externalWorkflowExecution")
          _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     signal_name = value_for_key_or ~default:"" signal_name_of_yojson "signalName" _list path;
+     signal_name = value_for_key signal_name_of_yojson "signalName" _list path;
    }
     : workflow_execution_signaled_event_attributes)
 
@@ -298,18 +273,9 @@ let workflow_execution_info_of_yojson tree path =
      execution_status = value_for_key execution_status_of_yojson "executionStatus" _list path;
      close_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "closeTimestamp") _list path;
-     start_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "startTimestamp" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "execution" _list path;
+     start_timestamp = value_for_key timestamp_of_yojson "startTimestamp" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     execution = value_for_key workflow_execution_of_yojson "execution" _list path;
    }
     : workflow_execution_info)
 
@@ -322,14 +288,13 @@ let workflow_execution_infos_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
      execution_infos =
-       value_for_key_or ~default:[] workflow_execution_info_list_of_yojson "executionInfos" _list
-         path;
+       value_for_key workflow_execution_info_list_of_yojson "executionInfos" _list path;
    }
     : workflow_execution_infos)
 
 let workflow_execution_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path }
+  ({ workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path }
     : workflow_execution_filter)
 
 let failure_reason_of_yojson = string_of_yojson
@@ -353,16 +318,11 @@ let workflow_execution_configuration_of_yojson tree path =
      child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
      execution_start_to_close_timeout =
-       value_for_key_or ~default:"" duration_in_seconds_of_yojson "executionStartToCloseTimeout"
-         _list path;
+       value_for_key duration_in_seconds_of_yojson "executionStartToCloseTimeout" _list path;
      task_start_to_close_timeout =
-       value_for_key_or ~default:"" duration_in_seconds_of_yojson "taskStartToCloseTimeout" _list
-         path;
+       value_for_key duration_in_seconds_of_yojson "taskStartToCloseTimeout" _list path;
    }
     : workflow_execution_configuration)
 
@@ -373,18 +333,7 @@ let workflow_execution_detail_of_yojson tree path =
        option_of_yojson (value_for_key data_of_yojson "latestExecutionContext") _list path;
      latest_activity_task_timestamp =
        option_of_yojson (value_for_key timestamp_of_yojson "latestActivityTaskTimestamp") _list path;
-     open_counts =
-       value_for_key_or
-         ~default:
-           ({
-              open_lambda_functions = Some 0;
-              open_child_workflow_executions = 0;
-              open_timers = 0;
-              open_decision_tasks = 0;
-              open_activity_tasks = 0;
-            }
-             : workflow_execution_open_counts)
-         workflow_execution_open_counts_of_yojson "openCounts" _list path;
+     open_counts = value_for_key workflow_execution_open_counts_of_yojson "openCounts" _list path;
      execution_configuration =
        value_for_key workflow_execution_configuration_of_yojson "executionConfiguration" _list path;
      execution_info = value_for_key workflow_execution_info_of_yojson "executionInfo" _list path;
@@ -405,10 +354,7 @@ let workflow_execution_continued_as_new_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      lambda_role = option_of_yojson (value_for_key arn_of_yojson "lambdaRole") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
      tag_list = option_of_yojson (value_for_key tag_list_of_yojson "tagList") _list path;
      child_policy = value_for_key child_policy_of_yojson "childPolicy" _list path;
      task_start_to_close_timeout =
@@ -417,16 +363,12 @@ let workflow_execution_continued_as_new_event_attributes_of_yojson tree path =
          _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
      execution_start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "executionStartToCloseTimeout")
          _list path;
-     new_execution_run_id =
-       value_for_key_or ~default:"" workflow_run_id_of_yojson "newExecutionRunId" _list path;
+     new_execution_run_id = value_for_key workflow_run_id_of_yojson "newExecutionRunId" _list path;
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
@@ -490,8 +432,8 @@ let resource_tag_key_list_of_yojson tree path = list_of_yojson resource_tag_key_
 let untag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tag_keys = value_for_key_or ~default:[] resource_tag_key_list_of_yojson "tagKeys" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
+     tag_keys = value_for_key resource_tag_key_list_of_yojson "tagKeys" _list path;
+     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
    }
     : untag_resource_input)
 
@@ -515,11 +457,8 @@ let domain_name_of_yojson = string_of_yojson
 let undeprecate_workflow_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : undeprecate_workflow_type_input)
 
@@ -530,8 +469,7 @@ let type_already_exists_fault_of_yojson tree path =
 
 let undeprecate_domain_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path }
-    : undeprecate_domain_input)
+  ({ name = value_for_key domain_name_of_yojson "name" _list path } : undeprecate_domain_input)
 
 let domain_already_exists_fault_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -541,19 +479,16 @@ let domain_already_exists_fault_of_yojson tree path =
 let activity_type_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
+     version = value_for_key version_of_yojson "version" _list path;
+     name = value_for_key name_of_yojson "name" _list path;
    }
     : activity_type)
 
 let undeprecate_activity_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : undeprecate_activity_type_input)
 
@@ -580,9 +515,9 @@ let timer_started_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      start_to_fire_timeout =
-       value_for_key_or ~default:"" duration_in_seconds_of_yojson "startToFireTimeout" _list path;
+       value_for_key duration_in_seconds_of_yojson "startToFireTimeout" _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : timer_started_event_attributes)
 
@@ -590,7 +525,7 @@ let timer_fired_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : timer_fired_event_attributes)
 
@@ -600,7 +535,7 @@ let timer_canceled_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : timer_canceled_event_attributes)
 
@@ -611,8 +546,8 @@ let terminate_workflow_execution_input_of_yojson tree path =
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key terminate_reason_of_yojson "reason") _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : terminate_workflow_execution_input)
 
@@ -623,7 +558,7 @@ let resource_tag_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      value = option_of_yojson (value_for_key resource_tag_value_of_yojson "value") _list path;
-     key = value_for_key_or ~default:"" resource_tag_key_of_yojson "key" _list path;
+     key = value_for_key resource_tag_key_of_yojson "key" _list path;
    }
     : resource_tag)
 
@@ -632,14 +567,14 @@ let resource_tag_list_of_yojson tree path = list_of_yojson resource_tag_of_yojso
 let tag_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     tags = value_for_key_or ~default:[] resource_tag_list_of_yojson "tags" _list path;
-     resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path;
+     tags = value_for_key resource_tag_list_of_yojson "tags" _list path;
+     resource_arn = value_for_key arn_of_yojson "resourceArn" _list path;
    }
     : tag_resource_input)
 
 let tag_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ tag = value_for_key_or ~default:"" tag_of_yojson "tag" _list path } : tag_filter)
+  ({ tag = value_for_key tag_of_yojson "tag" _list path } : tag_filter)
 
 let start_workflow_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -659,12 +594,9 @@ let start_workflow_execution_input_of_yojson tree path =
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
      task_list = option_of_yojson (value_for_key task_list_of_yojson "taskList") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : start_workflow_execution_input)
 
@@ -695,7 +627,7 @@ let start_timer_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key start_timer_failed_cause_of_yojson "cause" _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : start_timer_failed_event_attributes)
 
@@ -703,9 +635,9 @@ let start_timer_decision_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      start_to_fire_timeout =
-       value_for_key_or ~default:"" duration_in_seconds_of_yojson "startToFireTimeout" _list path;
+       value_for_key duration_in_seconds_of_yojson "startToFireTimeout" _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : start_timer_decision_attributes)
 
@@ -747,21 +679,15 @@ let start_child_workflow_execution_initiated_event_attributes_of_yojson tree pat
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
      execution_start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "executionStartToCloseTimeout")
          _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : start_child_workflow_execution_initiated_event_attributes)
 
@@ -795,12 +721,9 @@ let start_child_workflow_execution_failed_event_attributes_of_yojson tree path =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
      cause = value_for_key start_child_workflow_execution_failed_cause_of_yojson "cause" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
    }
     : start_child_workflow_execution_failed_event_attributes)
 
@@ -823,11 +746,8 @@ let start_child_workflow_execution_decision_attributes_of_yojson tree path =
          _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
    }
     : start_child_workflow_execution_decision_attributes)
 
@@ -837,10 +757,10 @@ let signal_workflow_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     signal_name = value_for_key_or ~default:"" signal_name_of_yojson "signalName" _list path;
+     signal_name = value_for_key signal_name_of_yojson "signalName" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : signal_workflow_execution_input)
 
@@ -890,17 +810,14 @@ let schedule_activity_task_decision_attributes_of_yojson tree path =
          _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
    }
     : schedule_activity_task_decision_attributes)
 
 let request_cancel_activity_task_decision_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path }
+  ({ activity_id = value_for_key activity_id_of_yojson "activityId" _list path }
     : request_cancel_activity_task_decision_attributes)
 
 let complete_workflow_execution_decision_attributes_of_yojson tree path =
@@ -950,13 +867,13 @@ let record_marker_decision_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
-     marker_name = value_for_key_or ~default:"" marker_name_of_yojson "markerName" _list path;
+     marker_name = value_for_key marker_name_of_yojson "markerName" _list path;
    }
     : record_marker_decision_attributes)
 
 let cancel_timer_decision_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path }
+  ({ timer_id = value_for_key timer_id_of_yojson "timerId" _list path }
     : cancel_timer_decision_attributes)
 
 let signal_external_workflow_execution_decision_attributes_of_yojson tree path =
@@ -964,9 +881,9 @@ let signal_external_workflow_execution_decision_attributes_of_yojson tree path =
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     signal_name = value_for_key_or ~default:"" signal_name_of_yojson "signalName" _list path;
+     signal_name = value_for_key signal_name_of_yojson "signalName" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : signal_external_workflow_execution_decision_attributes)
 
@@ -975,7 +892,7 @@ let request_cancel_external_workflow_execution_decision_attributes_of_yojson tre
   ({
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : request_cancel_external_workflow_execution_decision_attributes)
 
@@ -992,8 +909,8 @@ let schedule_lambda_function_decision_attributes_of_yojson tree path =
          _list path;
      input = option_of_yojson (value_for_key function_input_of_yojson "input") _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     name = value_for_key_or ~default:"" function_name_of_yojson "name" _list path;
-     id = value_for_key_or ~default:"" function_id_of_yojson "id" _list path;
+     name = value_for_key function_name_of_yojson "name" _list path;
+     id = value_for_key function_id_of_yojson "id" _list path;
    }
     : schedule_lambda_function_decision_attributes)
 
@@ -1079,7 +996,7 @@ let respond_decision_task_completed_input_of_yojson tree path =
      execution_context =
        option_of_yojson (value_for_key data_of_yojson "executionContext") _list path;
      decisions = option_of_yojson (value_for_key decision_list_of_yojson "decisions") _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : respond_decision_task_completed_input)
 
@@ -1088,7 +1005,7 @@ let respond_activity_task_failed_input_of_yojson tree path =
   ({
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : respond_activity_task_failed_input)
 
@@ -1096,7 +1013,7 @@ let respond_activity_task_completed_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : respond_activity_task_completed_input)
 
@@ -1104,7 +1021,7 @@ let respond_activity_task_canceled_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : respond_activity_task_canceled_input)
 
@@ -1112,8 +1029,8 @@ let request_cancel_workflow_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : request_cancel_workflow_execution_input)
 
@@ -1137,9 +1054,9 @@ let register_workflow_type_input_of_yojson tree path =
          (value_for_key duration_in_seconds_optional_of_yojson "defaultTaskStartToCloseTimeout")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     version = value_for_key version_of_yojson "version" _list path;
+     name = value_for_key name_of_yojson "name" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : register_workflow_type_input)
 
@@ -1150,10 +1067,9 @@ let register_domain_input_of_yojson tree path =
   ({
      tags = option_of_yojson (value_for_key resource_tag_list_of_yojson "tags") _list path;
      workflow_execution_retention_period_in_days =
-       value_for_key_or ~default:"" duration_in_days_of_yojson
-         "workflowExecutionRetentionPeriodInDays" _list path;
+       value_for_key duration_in_days_of_yojson "workflowExecutionRetentionPeriodInDays" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path;
+     name = value_for_key domain_name_of_yojson "name" _list path;
    }
     : register_domain_input)
 
@@ -1181,9 +1097,9 @@ let register_activity_type_input_of_yojson tree path =
          (value_for_key duration_in_seconds_optional_of_yojson "defaultTaskStartToCloseTimeout")
          _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
-     version = value_for_key_or ~default:"" version_of_yojson "version" _list path;
-     name = value_for_key_or ~default:"" name_of_yojson "name" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     version = value_for_key version_of_yojson "version" _list path;
+     name = value_for_key name_of_yojson "name" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : register_activity_type_input)
 
@@ -1201,7 +1117,7 @@ let record_activity_task_heartbeat_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      details = option_of_yojson (value_for_key limited_data_of_yojson "details") _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : record_activity_task_heartbeat_input)
 
@@ -1371,10 +1287,7 @@ let decision_task_scheduled_event_attributes_of_yojson tree path =
          _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
    }
     : decision_task_scheduled_event_attributes)
 
@@ -1436,10 +1349,7 @@ let activity_task_scheduled_event_attributes_of_yojson tree path =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      task_priority =
        option_of_yojson (value_for_key task_priority_of_yojson "taskPriority") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
      start_to_close_timeout =
        option_of_yojson
          (value_for_key duration_in_seconds_optional_of_yojson "startToCloseTimeout")
@@ -1454,11 +1364,8 @@ let activity_task_scheduled_event_attributes_of_yojson tree path =
          _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
    }
     : activity_task_scheduled_event_attributes)
 
@@ -1531,7 +1438,7 @@ let activity_task_canceled_event_attributes_of_yojson tree path =
 let activity_task_cancel_requested_event_attributes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
    }
@@ -1543,7 +1450,7 @@ let marker_recorded_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
-     marker_name = value_for_key_or ~default:"" marker_name_of_yojson "markerName" _list path;
+     marker_name = value_for_key marker_name_of_yojson "markerName" _list path;
    }
     : marker_recorded_event_attributes)
 
@@ -1562,7 +1469,7 @@ let record_marker_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key record_marker_failed_cause_of_yojson "cause" _list path;
-     marker_name = value_for_key_or ~default:"" marker_name_of_yojson "markerName" _list path;
+     marker_name = value_for_key marker_name_of_yojson "markerName" _list path;
    }
     : record_marker_failed_event_attributes)
 
@@ -1571,14 +1478,8 @@ let child_workflow_execution_started_event_attributes_of_yojson tree path =
   ({
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_started_event_attributes)
 
@@ -1589,14 +1490,8 @@ let child_workflow_execution_completed_event_attributes_of_yojson tree path =
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      result_ = option_of_yojson (value_for_key data_of_yojson "result") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_completed_event_attributes)
 
@@ -1608,14 +1503,8 @@ let child_workflow_execution_failed_event_attributes_of_yojson tree path =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
      reason = option_of_yojson (value_for_key failure_reason_of_yojson "reason") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_failed_event_attributes)
 
@@ -1626,14 +1515,8 @@ let child_workflow_execution_timed_out_event_attributes_of_yojson tree path =
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      timeout_type = value_for_key workflow_execution_timeout_type_of_yojson "timeoutType" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_timed_out_event_attributes)
 
@@ -1644,14 +1527,8 @@ let child_workflow_execution_canceled_event_attributes_of_yojson tree path =
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
      details = option_of_yojson (value_for_key data_of_yojson "details") _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_canceled_event_attributes)
 
@@ -1661,14 +1538,8 @@ let child_workflow_execution_terminated_event_attributes_of_yojson tree path =
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : child_workflow_execution_terminated_event_attributes)
 
@@ -1679,9 +1550,9 @@ let signal_external_workflow_execution_initiated_event_attributes_of_yojson tree
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     signal_name = value_for_key_or ~default:"" signal_name_of_yojson "signalName" _list path;
+     signal_name = value_for_key signal_name_of_yojson "signalName" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : signal_external_workflow_execution_initiated_event_attributes)
 
@@ -1690,10 +1561,7 @@ let external_workflow_execution_signaled_event_attributes_of_yojson tree path =
   ({
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : external_workflow_execution_signaled_event_attributes)
 
@@ -1722,7 +1590,7 @@ let signal_external_workflow_execution_failed_event_attributes_of_yojson tree pa
      cause =
        value_for_key signal_external_workflow_execution_failed_cause_of_yojson "cause" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : signal_external_workflow_execution_failed_event_attributes)
 
@@ -1731,10 +1599,7 @@ let external_workflow_execution_cancel_requested_event_attributes_of_yojson tree
   ({
      initiated_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "initiatedEventId" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
    }
     : external_workflow_execution_cancel_requested_event_attributes)
 
@@ -1745,7 +1610,7 @@ let request_cancel_external_workflow_execution_initiated_event_attributes_of_yoj
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : request_cancel_external_workflow_execution_initiated_event_attributes)
 
@@ -1777,7 +1642,7 @@ let request_cancel_external_workflow_execution_failed_event_attributes_of_yojson
        value_for_key request_cancel_external_workflow_execution_failed_cause_of_yojson "cause" _list
          path;
      run_id = option_of_yojson (value_for_key workflow_run_id_optional_of_yojson "runId") _list path;
-     workflow_id = value_for_key_or ~default:"" workflow_id_of_yojson "workflowId" _list path;
+     workflow_id = value_for_key workflow_id_of_yojson "workflowId" _list path;
    }
     : request_cancel_external_workflow_execution_failed_event_attributes)
 
@@ -1808,11 +1673,8 @@ let schedule_activity_task_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key schedule_activity_task_failed_cause_of_yojson "cause" _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
    }
     : schedule_activity_task_failed_event_attributes)
 
@@ -1833,7 +1695,7 @@ let request_cancel_activity_task_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key request_cancel_activity_task_failed_cause_of_yojson "cause" _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
    }
     : request_cancel_activity_task_failed_event_attributes)
 
@@ -1853,7 +1715,7 @@ let cancel_timer_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key cancel_timer_failed_cause_of_yojson "cause" _list path;
-     timer_id = value_for_key_or ~default:"" timer_id_of_yojson "timerId" _list path;
+     timer_id = value_for_key timer_id_of_yojson "timerId" _list path;
    }
     : cancel_timer_failed_event_attributes)
 
@@ -1868,8 +1730,8 @@ let lambda_function_scheduled_event_attributes_of_yojson tree path =
          _list path;
      input = option_of_yojson (value_for_key function_input_of_yojson "input") _list path;
      control = option_of_yojson (value_for_key data_of_yojson "control") _list path;
-     name = value_for_key_or ~default:"" function_name_of_yojson "name" _list path;
-     id = value_for_key_or ~default:"" function_id_of_yojson "id" _list path;
+     name = value_for_key function_name_of_yojson "name" _list path;
+     id = value_for_key function_id_of_yojson "id" _list path;
    }
     : lambda_function_scheduled_event_attributes)
 
@@ -1942,8 +1804,8 @@ let schedule_lambda_function_failed_event_attributes_of_yojson tree path =
      decision_task_completed_event_id =
        value_for_key_or ~default:0L event_id_of_yojson "decisionTaskCompletedEventId" _list path;
      cause = value_for_key schedule_lambda_function_failed_cause_of_yojson "cause" _list path;
-     name = value_for_key_or ~default:"" function_name_of_yojson "name" _list path;
-     id = value_for_key_or ~default:"" function_id_of_yojson "id" _list path;
+     name = value_for_key function_name_of_yojson "name" _list path;
+     id = value_for_key function_id_of_yojson "id" _list path;
    }
     : schedule_lambda_function_failed_event_attributes)
 
@@ -2219,10 +2081,7 @@ let history_event_of_yojson tree path =
          _list path;
      event_id = value_for_key_or ~default:0L event_id_of_yojson "eventId" _list path;
      event_type = value_for_key event_type_of_yojson "eventType" _list path;
-     event_timestamp =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "eventTimestamp" _list path;
+     event_timestamp = value_for_key timestamp_of_yojson "eventTimestamp" _list path;
    }
     : history_event)
 
@@ -2235,17 +2094,11 @@ let decision_task_of_yojson tree path =
        Some (value_for_key_or ~default:0L event_id_of_yojson "previousStartedEventId" _list path);
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     events = value_for_key_or ~default:[] history_event_list_of_yojson "events" _list path;
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     events = value_for_key history_event_list_of_yojson "events" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : decision_task)
 
@@ -2266,11 +2119,8 @@ let poll_for_decision_task_input_of_yojson tree path =
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
      identity = option_of_yojson (value_for_key identity_of_yojson "identity") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : poll_for_decision_task_input)
 
@@ -2278,17 +2128,11 @@ let activity_task_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      input = option_of_yojson (value_for_key data_of_yojson "input") _list path;
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
-     workflow_execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "workflowExecution" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
+     workflow_execution = value_for_key workflow_execution_of_yojson "workflowExecution" _list path;
      started_event_id = value_for_key_or ~default:0L event_id_of_yojson "startedEventId" _list path;
-     activity_id = value_for_key_or ~default:"" activity_id_of_yojson "activityId" _list path;
-     task_token = value_for_key_or ~default:"" task_token_of_yojson "taskToken" _list path;
+     activity_id = value_for_key activity_id_of_yojson "activityId" _list path;
+     task_token = value_for_key task_token_of_yojson "taskToken" _list path;
    }
     : activity_task)
 
@@ -2296,11 +2140,8 @@ let poll_for_activity_task_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      identity = option_of_yojson (value_for_key identity_of_yojson "identity") _list path;
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : poll_for_activity_task_input)
 
@@ -2316,7 +2157,7 @@ let list_workflow_types_input_of_yojson tree path =
      registration_status =
        value_for_key registration_status_of_yojson "registrationStatus" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : list_workflow_types_input)
 
@@ -2327,17 +2168,14 @@ let list_tags_for_resource_output_of_yojson tree path =
 
 let list_tags_for_resource_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ resource_arn = value_for_key_or ~default:"" arn_of_yojson "resourceArn" _list path }
+  ({ resource_arn = value_for_key arn_of_yojson "resourceArn" _list path }
     : list_tags_for_resource_input)
 
 let execution_time_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      latest_date = option_of_yojson (value_for_key timestamp_of_yojson "latestDate") _list path;
-     oldest_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "oldestDate" _list path;
+     oldest_date = value_for_key timestamp_of_yojson "oldestDate" _list path;
    }
     : execution_time_filter)
 
@@ -2357,16 +2195,8 @@ let list_open_workflow_executions_input_of_yojson tree path =
      tag_filter = option_of_yojson (value_for_key tag_filter_of_yojson "tagFilter") _list path;
      type_filter =
        option_of_yojson (value_for_key workflow_type_filter_of_yojson "typeFilter") _list path;
-     start_time_filter =
-       value_for_key_or
-         ~default:
-           ({
-              latest_date = None;
-              oldest_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-            }
-             : execution_time_filter)
-         execution_time_filter_of_yojson "startTimeFilter" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     start_time_filter = value_for_key execution_time_filter_of_yojson "startTimeFilter" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : list_open_workflow_executions_input)
 
@@ -2376,7 +2206,7 @@ let domain_info_of_yojson tree path =
      arn = option_of_yojson (value_for_key arn_of_yojson "arn") _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      status = value_for_key registration_status_of_yojson "status" _list path;
-     name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path;
+     name = value_for_key domain_name_of_yojson "name" _list path;
    }
     : domain_info)
 
@@ -2387,7 +2217,7 @@ let domain_infos_of_yojson tree path =
   ({
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     domain_infos = value_for_key_or ~default:[] domain_info_list_of_yojson "domainInfos" _list path;
+     domain_infos = value_for_key domain_info_list_of_yojson "domainInfos" _list path;
    }
     : domain_infos)
 
@@ -2431,7 +2261,7 @@ let list_closed_workflow_executions_input_of_yojson tree path =
        option_of_yojson (value_for_key execution_time_filter_of_yojson "closeTimeFilter") _list path;
      start_time_filter =
        option_of_yojson (value_for_key execution_time_filter_of_yojson "startTimeFilter") _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : list_closed_workflow_executions_input)
 
@@ -2440,16 +2270,10 @@ let activity_type_info_of_yojson tree path =
   ({
      deprecation_date =
        option_of_yojson (value_for_key timestamp_of_yojson "deprecationDate") _list path;
-     creation_date =
-       value_for_key_or
-         ~default:(Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.))
-         timestamp_of_yojson "creationDate" _list path;
+     creation_date = value_for_key timestamp_of_yojson "creationDate" _list path;
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      status = value_for_key registration_status_of_yojson "status" _list path;
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
    }
     : activity_type_info)
 
@@ -2461,8 +2285,7 @@ let activity_type_infos_of_yojson tree path =
   ({
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     type_infos =
-       value_for_key_or ~default:[] activity_type_info_list_of_yojson "typeInfos" _list path;
+     type_infos = value_for_key activity_type_info_list_of_yojson "typeInfos" _list path;
    }
     : activity_type_infos)
 
@@ -2478,7 +2301,7 @@ let list_activity_types_input_of_yojson tree path =
      registration_status =
        value_for_key registration_status_of_yojson "registrationStatus" _list path;
      name = option_of_yojson (value_for_key name_of_yojson "name") _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : list_activity_types_input)
 
@@ -2487,7 +2310,7 @@ let history_of_yojson tree path =
   ({
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     events = value_for_key_or ~default:[] history_event_list_of_yojson "events" _list path;
+     events = value_for_key history_event_list_of_yojson "events" _list path;
    }
     : history)
 
@@ -2500,33 +2323,24 @@ let get_workflow_execution_history_input_of_yojson tree path =
        option_of_yojson (value_for_key page_size_of_yojson "maximumPageSize") _list path;
      next_page_token =
        option_of_yojson (value_for_key page_token_of_yojson "nextPageToken") _list path;
-     execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "execution" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     execution = value_for_key workflow_execution_of_yojson "execution" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : get_workflow_execution_history_input)
 
 let describe_workflow_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : describe_workflow_type_input)
 
 let describe_workflow_execution_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     execution =
-       value_for_key_or
-         ~default:({ run_id = ""; workflow_id = "" } : workflow_execution)
-         workflow_execution_of_yojson "execution" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     execution = value_for_key workflow_execution_of_yojson "execution" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : describe_workflow_execution_input)
 
@@ -2534,26 +2348,21 @@ let domain_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      workflow_execution_retention_period_in_days =
-       value_for_key_or ~default:"" duration_in_days_of_yojson
-         "workflowExecutionRetentionPeriodInDays" _list path;
+       value_for_key duration_in_days_of_yojson "workflowExecutionRetentionPeriodInDays" _list path;
    }
     : domain_configuration)
 
 let domain_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration =
-       value_for_key_or
-         ~default:({ workflow_execution_retention_period_in_days = "" } : domain_configuration)
-         domain_configuration_of_yojson "configuration" _list path;
+     configuration = value_for_key domain_configuration_of_yojson "configuration" _list path;
      domain_info = value_for_key domain_info_of_yojson "domainInfo" _list path;
    }
     : domain_detail)
 
 let describe_domain_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path }
-    : describe_domain_input)
+  ({ name = value_for_key domain_name_of_yojson "name" _list path } : describe_domain_input)
 
 let activity_type_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -2584,19 +2393,7 @@ let activity_type_configuration_of_yojson tree path =
 let activity_type_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     configuration =
-       value_for_key_or
-         ~default:
-           ({
-              default_task_schedule_to_close_timeout = None;
-              default_task_schedule_to_start_timeout = None;
-              default_task_priority = None;
-              default_task_list = None;
-              default_task_heartbeat_timeout = None;
-              default_task_start_to_close_timeout = None;
-            }
-             : activity_type_configuration)
-         activity_type_configuration_of_yojson "configuration" _list path;
+     configuration = value_for_key activity_type_configuration_of_yojson "configuration" _list path;
      type_info = value_for_key activity_type_info_of_yojson "typeInfo" _list path;
    }
     : activity_type_detail)
@@ -2604,22 +2401,16 @@ let activity_type_detail_of_yojson tree path =
 let describe_activity_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : describe_activity_type_input)
 
 let deprecate_workflow_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : deprecate_workflow_type_input)
 
@@ -2630,39 +2421,29 @@ let domain_deprecated_fault_of_yojson tree path =
 
 let deprecate_domain_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ name = value_for_key_or ~default:"" domain_name_of_yojson "name" _list path }
-    : deprecate_domain_input)
+  ({ name = value_for_key domain_name_of_yojson "name" _list path } : deprecate_domain_input)
 
 let deprecate_activity_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : deprecate_activity_type_input)
 
 let delete_workflow_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     workflow_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : workflow_type)
-         workflow_type_of_yojson "workflowType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     workflow_type = value_for_key workflow_type_of_yojson "workflowType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : delete_workflow_type_input)
 
 let delete_activity_type_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     activity_type =
-       value_for_key_or
-         ~default:({ version = ""; name = "" } : activity_type)
-         activity_type_of_yojson "activityType" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     activity_type = value_for_key activity_type_of_yojson "activityType" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : delete_activity_type_input)
 
@@ -2677,22 +2458,16 @@ let pending_task_count_of_yojson tree path =
 let count_pending_decision_tasks_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : count_pending_decision_tasks_input)
 
 let count_pending_activity_tasks_input_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     task_list =
-       value_for_key_or
-         ~default:({ name = "" } : task_list)
-         task_list_of_yojson "taskList" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     task_list = value_for_key task_list_of_yojson "taskList" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : count_pending_activity_tasks_input)
 
@@ -2706,16 +2481,8 @@ let count_open_workflow_executions_input_of_yojson tree path =
      tag_filter = option_of_yojson (value_for_key tag_filter_of_yojson "tagFilter") _list path;
      type_filter =
        option_of_yojson (value_for_key workflow_type_filter_of_yojson "typeFilter") _list path;
-     start_time_filter =
-       value_for_key_or
-         ~default:
-           ({
-              latest_date = None;
-              oldest_date = Stdlib.Option.get (Smaws_Lib.CoreTypes.Timestamp.of_float_s 0.);
-            }
-             : execution_time_filter)
-         execution_time_filter_of_yojson "startTimeFilter" _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     start_time_filter = value_for_key execution_time_filter_of_yojson "startTimeFilter" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : count_open_workflow_executions_input)
 
@@ -2735,6 +2502,6 @@ let count_closed_workflow_executions_input_of_yojson tree path =
        option_of_yojson (value_for_key execution_time_filter_of_yojson "closeTimeFilter") _list path;
      start_time_filter =
        option_of_yojson (value_for_key execution_time_filter_of_yojson "startTimeFilter") _list path;
-     domain = value_for_key_or ~default:"" domain_name_of_yojson "domain" _list path;
+     domain = value_for_key domain_name_of_yojson "domain" _list path;
    }
     : count_closed_workflow_executions_input)
