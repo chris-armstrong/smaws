@@ -40,16 +40,16 @@ let unit_expr = B.pexp_construct (Location.mknoloc Ppxlib.(Lident "()")) None
 let skipped_tests =
   [
     ( (`Request, "AwsJson10ClientPopulatesDefaultValuesInInput"),
-      "by design, an unset (None) member is omitted rather than sent with its @default value: \
-       sending defaults the caller did not choose can overwrite server state in update-style \
-       requests" );
+      "smaws deliberately does not send a member that is left as None, even if it has a @default. \
+       Sending the default could overwrite a setting on the server that the caller didn't mean to \
+       change" );
     ( (`Request, "AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing"),
-      "by design, an unset (None) member is omitted rather than sent with its @default value: \
-       sending defaults the caller did not choose can overwrite server state in update-style \
-       requests" );
+      "smaws deliberately does not send a member that is left as None, even if it has a @default. \
+       Sending the default could overwrite a setting on the server that the caller didn't mean to \
+       change" );
     ( (`Response, "AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues"),
-      "by design, a @required member that is missing from a response and has no @default is a \
-       deserialisation error rather than being filled with a zero value" );
+      "smaws deliberately raises an error when a response leaves out a @required member that has \
+       no @default. This test expects an empty value such as 0 or an empty string instead" );
     ( (`Request, "QueryCompatibleAwsJson10CborSendsQueryModeHeader"),
       "awsQueryCompatible (x-amzn-query-mode header) is not implemented, and the operation belongs \
        to a second service of the namespace while smaws generates one service per namespace" );

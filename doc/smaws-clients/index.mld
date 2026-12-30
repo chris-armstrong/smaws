@@ -42,7 +42,7 @@ Calling a service operation consists of:
 
 {2 Limitations}
 
-- {b Service Documentation}: the AWS documentation of services, operations and types is included, with cross-references between them
+- {b Service Documentation}: the generated code includes the AWS documentation for services, operations and types, with links between them
 - {b Authentication}: only environment variables or the [~/.aws/credentials] file (non-SSO). It does not support authentication methods suitable for use on EC2/ECS/Lambda such as EC2/ECS Metadata Secret retrieval. SSO authentication retrieval is not currently supported.
 - {b Middleware}: no middleware support (e.g. to link in tracers, loggers)
 - {b Helpers}: additional SDK helpers, such as DynamoDB DocumentClient, are not available
@@ -152,31 +152,33 @@ let (let+) r b = Result.bind r b
 
 {2:missing-values Optional fields, defaults and missing values}
 
-Smithy models mark structure members as required or optional, and may give them a default
-value. The generated types follow the {i required} marking only: required members are plain
-fields, every other member is an [option], whether or not it has a default.
+This section explains what happens when a field is left out of a request or a response.
+
+In the AWS service models, a field can be required or optional, and it can have a default value. In
+the generated types, a required field is a plain field. Every other field is an [option], even if it
+has a default.
 
 {3 Requests}
 
-[None] always means "not sent". A member you leave as [None] is omitted from the request, even
-when the model declares a default for it. The SDK never sends a value you did not choose:
-some update-style operations carry defaults, and sending them would overwrite server state.
-Two awsJson 1.0 protocol conformance tests expect the opposite and are skipped for this reason.
+A field you leave as [None] is not sent, even if it has a default. The SDK never sends a value that
+you didn't choose. Some update operations have defaults on their fields, and sending them could
+overwrite settings that you didn't mean to change.
 
 {3 Responses}
 
-- An optional member that is absent from a response (or explicitly [null]) is [None], unless
-  the model gives it a default, in which case it is [Some default]. Defaults are not applied to
-  members the model marks as client-optional or as having had their default added after
-  publication.
-- A {i required} member that is absent (or explicitly [null]) takes its default if the model has
-  one. Otherwise the whole response fails with a deserialisation error that names the member. The
-  Smithy specification suggests filling in a zero value instead
+Here, "missing" means that the service left the field out or set it to [null].
+
+- A missing {i optional} field is [Some default] if it has a default, and [None] otherwise. The SDK
+  ignores the default, and returns [None], if the model marks the field as client-optional or says
+  that the default was added after the API was first published.
+- A missing {i required} field gets its default if it has one. Otherwise the whole response fails with
+  an error that names the field. Smithy recommends using a zero value such as [0] or [""] instead
   ({{:https://smithy.io/2.0/spec/aggregate-types.html#client-error-correction}client error
-  correction}), but such a response would look valid while holding values the service never sent.
-- A {i required} document member that is explicitly [null] is read as the document [`Null].
-- An enum value the SDK does not know about (for instance one AWS added after the SDK was
-  generated) makes the response fail to deserialise.
+  correction}). The SDK doesn't do this, because you couldn't tell a made-up value from a real one.
+- Some fields hold a {i document}, which can be any JSON value, including [null]. A required document
+  field set to [null] is read as [`Null].
+- If a response contains an enum value that the SDK doesn't know, the whole response fails. This can
+  happen if AWS adds a value after the SDK was generated.
 
 {2 Error Handling}
 

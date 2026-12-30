@@ -1,10 +1,16 @@
-(** The [@default] values a client fills in for structure members absent from a response.
+(** This module generates code for initialising the default values of Smithy types based on the
+    usage of the [@default] attribute.
 
-    Generated fields keep their types (members without [@required] stay [option]), so defaults only
-    change what an absent member deserialises to. Serialisers deliberately never send a default for
-    an unset member: [None] means "not sent", since sending defaults the caller did not choose can
-    overwrite server state in update-style requests. Every expression built here is a constant of
-    the member's OCaml type. *)
+    It covers:
+    - turning a default from the model into an OCaml value of the right type ({!literal})
+    - deciding which value, if any, to use when a response leaves a member out ({!absent_value})
+
+    Defaults are only used when reading responses. They are never added to requests: a member the
+    caller leaves as [None] is not sent. Sending its default could overwrite a setting on the server
+    that the caller didn't mean to change.
+
+    Defaults don't change the generated types. A member is an [option] unless it is [@required],
+    even if it has a default. *)
 
 open Base
 open Ppx_util
@@ -62,8 +68,9 @@ let enum_constructor ~namespace_resolver name (s : Shape.enumShapeDetails) (json
   |> Option.map ~f:(fun (m : Shape.member) ->
       construct (SafeNames.safeConstructorName m.name) |> type_constraint ~namespace_resolver name)
 
-(** The OCaml constant for the default value [json] of a member targeting [target], or [None] when
-    it cannot be expressed (the member is then treated as having no default). *)
+(** Generates the OCaml value for [json], the default of a member whose type is the shape [target].
+    Returns [None] if the default can't be written as an OCaml value of that type. The member is
+    then treated as if it had no default. *)
 let literal ~shape_resolver ~namespace_resolver target (json : Yojson.Safe.t) =
   let open Shape in
   Shape_resolver.find_shape_by_name ~name:target shape_resolver
@@ -106,11 +113,13 @@ let default_value (traits : Trait.t list option) =
   |> List.find_map ~f:(function Trait.DefaultTrait v -> Some v | _ -> None)
   |> Option.bind ~f:(function `Null -> None | v -> Some v)
 
-(** The default a client fills in for an optional member absent from a response. Clients ignore
-    [@default] on [@clientOptional] members and on top-level members of [@input] structures, which
-    they treat as nullable. Members whose default was added after publication ([@addedDefault]) are
-    also treated as nullable, as Smithy's [NullableIndex.CheckMode.CLIENT_ZERO_VALUE_V1] does: their
-    wire form and deserialised value stay what they were before the default existed. *)
+(** The default to use when a response leaves out an optional member. The default is ignored, and
+    the member is read as [None], when:
+    - the member is marked [@clientOptional]
+    - the member belongs to an [@input] structure
+    - the member is marked [@addedDefault], meaning that its default was added after the API was
+      first published. Ignoring it keeps the behaviour from before the default was added, as
+      Smithy's own [CLIENT_ZERO_VALUE_V1] mode does. *)
 let effective_default ~(structure : Shape.structureShapeDetails) (member : Shape.member) =
   let ignored =
     Trait.hasTrait structure.traits Trait.isInputTrait
@@ -119,10 +128,12 @@ let effective_default ~(structure : Shape.structureShapeDetails) (member : Shape
   in
   if ignored then None else default_value member.traits
 
-(** The value [member] takes when absent from a response. [None] means there is nothing to fill in:
-    an optional member stays [None] and a required member is a deserialisation error. A required
-    member has no other representation than its default, so it takes it even where
-    {!effective_default} ignores it. *)
+(** Generates the value to use when a response leaves out [member]. Returns [None] if there is no
+    default to use. In that case the generated code reads an optional member as [None], and raises
+    an error for a required one.
+
+    A required member always uses its default, even in the cases that {!effective_default} ignores,
+    because its type has no [None] to fall back on. *)
 let absent_value ~shape_resolver ~namespace_resolver ~(structure : Shape.structureShapeDetails)
     (member : Shape.member) =
   let default =

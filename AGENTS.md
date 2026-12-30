@@ -77,7 +77,7 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 | Protocol | Generation | Runtime impl | Covers |
 |----------|-----------|--------------|--------|
-| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. Passes smithy `aws.protocoltests.json10` suite, except `awsQueryCompatible` and three tests skipped by design: two expect unset members to be sent with their `@default`, one expects missing `@required` members to be filled with zero values. Absent response members get their `@default` (`codegen/Defaults.ml`) |
+| AwsJson 1.0 | Done | `smaws_lib/protocols_impl/AwsJson.ml` | All modelled services using this protocol are generated. Passes smithy `aws.protocoltests.json10` suite, except `awsQueryCompatible` and three tests that are skipped on purpose (see [Defaults and missing members](#defaults-and-missing-members)) |
 | AwsJson 1.1 | Done | same | All modelled services using AwsJson 1.0/1.1 are generated (168 total). Passes smithy `aws.protocoltests.json` suite. Pending: request compression |
 | AwsQuery | Done (core) | `smaws_lib/protocols_impl/AwsQuery.ml` | All modelled services using this protocol are generated (CloudFormation, IAM, SNS, …). Passes smithy `aws.protocoltests.query` suite. Pending: idempotency-token auto-fill, request compression |
 | restJson 1 | Not started | — | ~224 services |
@@ -88,56 +88,57 @@ There is no separate lint step — `dune build` catches type errors and `dune fm
 
 ## Defaults and missing members
 
-Decided deliberately; read before changing `codegen/Defaults.ml` or member optionality. The
-user-facing description is in `doc/smaws-clients/index.mld` ("Optional fields, defaults and
-missing values").
+This section explains what smaws does when a member is left out of a request or a response, and why.
+Read it before changing `codegen/Defaults.ml` or which members are optional. The version for users
+is in `doc/smaws-clients/index.mld` ("Optional fields, defaults and missing values").
 
-- **Types:** generated field types follow `@required` only (required → plain field, otherwise
-  `option`). `@default` does not make a member non-optional, since that would break every SDK's
-  record construction.
-- **Serialisers never send defaults.** `None` is omitted, even with a `@default`, because sending
-  defaults the caller didn't choose can overwrite server state in update-style operations
-  (several AWS models put defaults on such shapes). Consequently
+- **Types:** a `@required` member is a plain field. Every other member is an `option`, even if it has
+  a `@default`. Making members with defaults non-optional would break existing code that builds
+  these records.
+- **Requests:** defaults are never sent. A member left as `None` is left out of the request, even if
+  it has a `@default`. Some AWS update operations have defaults on their members, and sending them
+  could overwrite settings that the caller didn't mean to change. Two conformance tests expect
+  defaults to be sent, so they are skipped in `sdkgen/gen_protocol_tests.ml`:
   `AwsJson10ClientPopulatesDefaultValuesInInput` and
-  `AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing` are skipped in
-  `sdkgen/gen_protocol_tests.ml`.
-- **Deserialisers:**
-  - An absent or null optional member with an effective default becomes `Some default`.
-    `@clientOptional`, `@addedDefault` and members of `@input` structures have no effective
-    default.
-  - An absent or null `@required` member takes its `@default` if the model has one, whatever the
-    other traits. Without one it is a deserialisation error naming the member (`NoValueError`), and
-    the whole response fails. Smithy's client error correction, which would fill in a zero value
-    (`""`, `0`, `[]`…), is a SHOULD that smaws doesn't follow: a corrected response looks valid and
-    nothing records which members were filled. `AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues`
-    is skipped for this reason.
-  - An explicit null in a `@required` document member is the document `` `Null ``, not a missing
-    member. An optional document member reads null as `None`.
-- **Known gap:** enums and unions have no unknown variant, unlike smithy-rs, so an unrecognised enum
-  value fails deserialisation. Adding an unknown variant was considered and deferred, because it
-  changes every exhaustive match over these types.
+  `AwsJson10ClientPopulatesNestedDefaultValuesWhenMissing`.
+- **Responses:** in this list, "missing" means left out or set to null.
+  - A missing optional member is read as `Some default` if it has a `@default`, and as `None`
+    otherwise. The default is ignored if the member is marked `@clientOptional` or `@addedDefault`,
+    or belongs to an `@input` structure.
+  - A missing `@required` member gets its `@default` if it has one, whatever its other traits.
+    Otherwise the whole response fails with an error that names the member (`NoValueError`).
+  - Smithy recommends, but doesn't require, using a zero value (`""`, `0`, `[]`…) for a missing
+    required member. It calls this "client error correction". smaws doesn't do it, because the
+    caller couldn't tell a made-up value from a real one. The conformance test for it is skipped:
+    `AwsJson10ClientErrorCorrectsWhenServerFailsToSerializeRequiredValues`.
+  - Documents are an exception, because null is a valid document. A `@required` document member set
+    to null is read as `` `Null ``. An optional one is still read as `None`.
+- **Known gap:** if a response contains an enum value that smaws doesn't know, the whole response
+  fails. The Rust SDK has an "unknown" case for enums and unions. We decided not to add one for now,
+  because it would affect all code that matches on these types.
 - **Compared with the AWS SDK for Rust (smithy-rs):**
-  - *Types:* there, a member with a `@default` is a plain, non-`Option` field, and `@addedDefault`
-    members are no exception. `build()` fills the default whenever the member is unset, both for
-    requests the user builds and for responses (`BuilderGenerator.kt`).
-  - *Requests:* the user can't express "unset". Numbers and booleans equal to their default are
-    not sent (`SerializerUtil.kt`, `ignoreDefaultsForNumbersAndBools`). Other types (strings,
-    enums, lists…) are sent with their default value. `@required`, `@clientOptional`,
-    `@addedDefault` and `@input` members, and values inside collections, are always sent.
-  - *Responses:* missing `@required` members without a default are filled with zero values
-    (`ErrorCorrection.kt`); smaws raises an error.
-  - *Overall:* default filling matches smaws (except `@addedDefault`, which Rust fills), and
-    Rust sends more defaults than smaws on requests. In both SDKs, a filled default read from a
-    response and passed back into a request is sent as an explicit value.
+  - *Types:* a member with a `@default` is a plain field, not an `Option`. This includes
+    `@addedDefault` members. `build()` fills in the default if the member isn't set, for both
+    requests and responses (`BuilderGenerator.kt`).
+  - *Requests:* the caller can't leave a member with a default unset. Numbers and booleans that equal
+    their default are not sent (`SerializerUtil.kt`, `ignoreDefaultsForNumbersAndBools`). Other types
+    (strings, enums, lists…) are sent, even if they equal their default. `@required`,
+    `@clientOptional`, `@addedDefault` and `@input` members, and values inside collections, are
+    always sent.
+  - *Responses:* defaults are filled in as in smaws, but also for `@addedDefault` members. A missing
+    `@required` member with no default gets a zero value (`ErrorCorrection.kt`), where smaws raises
+    an error.
+  - *Both SDKs:* if the caller copies a filled-in default from a response into a request, it is sent
+    like any other value.
 - **Compared with the AWS SDK for Go v2 (smithy-go):**
-  - *Types:* nullability mode `CLIENT_ZERO_VALUE_V1_NO_INPUT` "for API stability"
-    (`GoPointableIndex.java`). Almost every member, required ones included, is a pointer.
-  - *Behaviour:* no error correction (an absent member stays `nil`), defaults are neither filled
-    nor sent, and `nil` means not sent. The protocol tests for defaults and error correction are
-    skipped (`ProtocolUtils.java`: "We don't populate default values if none are sent by the
-    server").
-  - *Relative to smaws:* Go tolerates missing required members, where smaws raises an error, and
-    matches smaws on requests.
+  - *Types:* almost every member is a pointer, including required ones. Smithy calls this mode
+    `CLIENT_ZERO_VALUE_V1_NO_INPUT`, and the Go SDK uses it "for API stability"
+    (`GoPointableIndex.java`).
+  - *Requests:* the same as smaws. Defaults are not sent, and `nil` means "not sent".
+  - *Responses:* a missing member is `nil`, even if it is required or has a default. smaws fills in
+    defaults, and raises an error for a missing required member without one. The Go SDK skips the
+    conformance tests for this (`ProtocolUtils.java`: "We don't populate default values if none are
+    sent by the server").
 
 ## Adding a new SDK
 
