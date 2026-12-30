@@ -701,12 +701,7 @@ let ebs_volume_of_yojson tree path =
     : ebs_volume)
 
 let resource_details_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "ebsVolume" -> EbsVolume (ebs_volume_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ResourceDetails" unknown)

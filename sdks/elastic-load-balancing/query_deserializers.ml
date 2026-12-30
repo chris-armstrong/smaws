@@ -198,8 +198,7 @@ let set_load_balancer_policies_of_listener_input_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
-     load_balancer_port =
-       Smaws_Lib.Xml.Parse.required "LoadBalancerPort" (( ! ) r_load_balancer_port) i;
+     load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
      load_balancer_name =
        Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
@@ -331,8 +330,7 @@ let set_load_balancer_listener_ssl_certificate_input_of_xml i =
   ({
      ssl_certificate_id =
        Smaws_Lib.Xml.Parse.required "SSLCertificateId" (( ! ) r_ssl_certificate_id) i;
-     load_balancer_port =
-       Smaws_Lib.Xml.Parse.required "LoadBalancerPort" (( ! ) r_load_balancer_port) i;
+     load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
      load_balancer_name =
        Smaws_Lib.Xml.Parse.required "LoadBalancerName" (( ! ) r_load_balancer_name) i;
    }
@@ -862,8 +860,7 @@ let cross_zone_load_balancing_of_xml i =
                  (fun i _ -> cross_zone_load_balancing_enabled_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i }
-    : cross_zone_load_balancing)
+  ({ enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false } : cross_zone_load_balancing)
 
 let access_log_enabled_of_xml i =
   Smaws_Lib.Protocols.AwsQuery.Deserialize.bool_of_string (Smaws_Lib.Xml.Parse.Read.data i)
@@ -910,7 +907,7 @@ let access_log_of_xml i =
      s3_bucket_prefix = ( ! ) r_s3_bucket_prefix;
      emit_interval = ( ! ) r_emit_interval;
      s3_bucket_name = ( ! ) r_s3_bucket_name;
-     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
+     enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false;
    }
     : access_log)
 
@@ -938,10 +935,7 @@ let connection_draining_of_xml i =
                  (fun i _ -> connection_draining_enabled_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({
-     timeout = ( ! ) r_timeout;
-     enabled = Smaws_Lib.Xml.Parse.required "Enabled" (( ! ) r_enabled) i;
-   }
+  ({ timeout = ( ! ) r_timeout; enabled = Stdlib.Option.value (( ! ) r_enabled) ~default:false }
     : connection_draining)
 
 let idle_timeout_of_xml i =
@@ -1162,8 +1156,7 @@ let listener_of_xml i =
      ssl_certificate_id = ( ! ) r_ssl_certificate_id;
      instance_port = Smaws_Lib.Xml.Parse.required "InstancePort" (( ! ) r_instance_port) i;
      instance_protocol = ( ! ) r_instance_protocol;
-     load_balancer_port =
-       Smaws_Lib.Xml.Parse.required "LoadBalancerPort" (( ! ) r_load_balancer_port) i;
+     load_balancer_port = Stdlib.Option.value (( ! ) r_load_balancer_port) ~default:0;
      protocol = Smaws_Lib.Xml.Parse.required "Protocol" (( ! ) r_protocol) i;
    }
     : listener)

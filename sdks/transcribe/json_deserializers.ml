@@ -427,12 +427,7 @@ let sentiment_filter_of_yojson tree path =
     : sentiment_filter)
 
 let rule_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "SentimentFilter" -> SentimentFilter (sentiment_filter_of_yojson value_ path)
    | "TranscriptFilter" -> TranscriptFilter (transcript_filter_of_yojson value_ path)
@@ -1176,7 +1171,8 @@ let medical_scribe_channel_definition_of_yojson tree path =
   ({
      participant_role =
        value_for_key medical_scribe_participant_role_of_yojson "ParticipantRole" _list path;
-     channel_id = value_for_key medical_scribe_channel_id_of_yojson "ChannelId" _list path;
+     channel_id =
+       value_for_key_or ~default:0 medical_scribe_channel_id_of_yojson "ChannelId" _list path;
    }
     : medical_scribe_channel_definition)
 
@@ -1388,7 +1384,7 @@ let channel_definition_of_yojson tree path =
   ({
      participant_role =
        option_of_yojson (value_for_key participant_role_of_yojson "ParticipantRole") _list path;
-     channel_id = option_of_yojson (value_for_key channel_id_of_yojson "ChannelId") _list path;
+     channel_id = Some (value_for_key_or ~default:0 channel_id_of_yojson "ChannelId" _list path);
    }
     : channel_definition)
 

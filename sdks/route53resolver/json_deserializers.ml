@@ -1069,7 +1069,10 @@ let boolean__of_yojson = bool_of_yojson
 
 let put_resolver_rule_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ return_value = option_of_yojson (value_for_key boolean__of_yojson "ReturnValue") _list path }
+  ({
+     return_value =
+       Some (value_for_key_or ~default:false boolean__of_yojson "ReturnValue" _list path);
+   }
     : put_resolver_rule_policy_response)
 
 let resolver_rule_policy_of_yojson = string_of_yojson
@@ -1085,7 +1088,10 @@ let put_resolver_rule_policy_request_of_yojson tree path =
 
 let put_resolver_query_log_config_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ return_value = option_of_yojson (value_for_key boolean__of_yojson "ReturnValue") _list path }
+  ({
+     return_value =
+       Some (value_for_key_or ~default:false boolean__of_yojson "ReturnValue" _list path);
+   }
     : put_resolver_query_log_config_policy_response)
 
 let resolver_query_log_config_policy_of_yojson = string_of_yojson
@@ -1102,7 +1108,10 @@ let put_resolver_query_log_config_policy_request_of_yojson tree path =
 
 let put_firewall_rule_group_policy_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ return_value = option_of_yojson (value_for_key boolean__of_yojson "ReturnValue") _list path }
+  ({
+     return_value =
+       Some (value_for_key_or ~default:false boolean__of_yojson "ReturnValue" _list path);
+   }
     : put_firewall_rule_group_policy_response)
 
 let firewall_rule_group_policy_of_yojson = string_of_yojson
@@ -1261,7 +1270,7 @@ let resolver_query_log_config_of_yojson tree path =
        option_of_yojson (value_for_key resolver_query_log_config_name_of_yojson "Name") _list path;
      arn = option_of_yojson (value_for_key arn_of_yojson "Arn") _list path;
      association_count =
-       option_of_yojson (value_for_key count_of_yojson "AssociationCount") _list path;
+       Some (value_for_key_or ~default:0 count_of_yojson "AssociationCount" _list path);
      share_status = option_of_yojson (value_for_key share_status_of_yojson "ShareStatus") _list path;
      status =
        option_of_yojson
@@ -1283,8 +1292,8 @@ let list_resolver_query_log_configs_response_of_yojson tree path =
          (value_for_key resolver_query_log_config_list_of_yojson "ResolverQueryLogConfigs")
          _list path;
      total_filtered_count =
-       option_of_yojson (value_for_key count_of_yojson "TotalFilteredCount") _list path;
-     total_count = option_of_yojson (value_for_key count_of_yojson "TotalCount") _list path;
+       Some (value_for_key_or ~default:0 count_of_yojson "TotalFilteredCount" _list path);
+     total_count = Some (value_for_key_or ~default:0 count_of_yojson "TotalCount" _list path);
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
     : list_resolver_query_log_configs_response)
@@ -1365,8 +1374,8 @@ let list_resolver_query_log_config_associations_response_of_yojson tree path =
             "ResolverQueryLogConfigAssociations")
          _list path;
      total_filtered_count =
-       option_of_yojson (value_for_key count_of_yojson "TotalFilteredCount") _list path;
-     total_count = option_of_yojson (value_for_key count_of_yojson "TotalCount") _list path;
+       Some (value_for_key_or ~default:0 count_of_yojson "TotalFilteredCount" _list path);
+     total_count = Some (value_for_key_or ~default:0 count_of_yojson "TotalCount" _list path);
      next_token = option_of_yojson (value_for_key next_token_of_yojson "NextToken") _list path;
    }
     : list_resolver_query_log_config_associations_response)

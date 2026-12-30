@@ -534,7 +534,7 @@ let float__of_yojson = float_of_yojson
 let count_percent_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     percentage = value_for_key float__of_yojson "Percentage" _list path;
+     percentage = value_for_key_or ~default:0. float__of_yojson "Percentage" _list path;
      count = value_for_key integer_of_yojson "Count" _list path;
    }
     : count_percent)
@@ -609,7 +609,7 @@ let sensor_statistics_summary_of_yojson tree path =
        option_of_yojson (value_for_key count_percent_of_yojson "InvalidValues") _list path;
      missing_values =
        option_of_yojson (value_for_key count_percent_of_yojson "MissingValues") _list path;
-     data_exists = option_of_yojson (value_for_key boolean__of_yojson "DataExists") _list path;
+     data_exists = Some (value_for_key_or ~default:false boolean__of_yojson "DataExists" _list path);
      sensor_name = option_of_yojson (value_for_key sensor_name_of_yojson "SensorName") _list path;
      component_name =
        option_of_yojson (value_for_key component_name_of_yojson "ComponentName") _list path;

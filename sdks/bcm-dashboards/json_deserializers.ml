@@ -77,7 +77,11 @@ let group_definition_type_of_yojson (tree : t) path =
 let group_definition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     type_ = option_of_yojson (value_for_key group_definition_type_of_yojson "type") _list path;
+     type_ =
+       Some
+         (value_for_key_or
+            ~default:(DIMENSION : group_definition_type)
+            group_definition_type_of_yojson "type" _list path);
      key = value_for_key Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson "key" _list path;
    }
     : group_definition)
@@ -242,12 +246,7 @@ let reservation_utilization_query_of_yojson tree path =
     : reservation_utilization_query)
 
 let query_parameters_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "reservationUtilization" ->
        ReservationUtilization (reservation_utilization_query_of_yojson value_ path)
@@ -283,12 +282,7 @@ let table_display_config_struct_of_yojson tree path =
   (() : unit)
 
 let display_config_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "table" -> Table (table_display_config_struct_of_yojson value_ path)
    | "graph" -> Graph (graph_display_config_map_of_yojson value_ path)
@@ -310,11 +304,11 @@ let widget_of_yojson tree path =
   ({
      configs = value_for_key widget_config_list_of_yojson "configs" _list path;
      horizontal_offset =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson "horizontalOffset")
-         _list path;
-     height = option_of_yojson (value_for_key widget_height_of_yojson "height") _list path;
-     width = option_of_yojson (value_for_key widget_width_of_yojson "width") _list path;
+       Some
+         (value_for_key_or ~default:0 Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson
+            "horizontalOffset" _list path);
+     height = Some (value_for_key_or ~default:7 widget_height_of_yojson "height" _list path);
+     width = Some (value_for_key_or ~default:4 widget_width_of_yojson "width" _list path);
      description = option_of_yojson (value_for_key description_of_yojson "description") _list path;
      title = value_for_key widget_title_of_yojson "title" _list path;
      id = option_of_yojson (value_for_key widget_id_of_yojson "id") _list path;

@@ -2141,8 +2141,8 @@ let port_info_of_yojson tree path =
      ipv6_cidrs = option_of_yojson (value_for_key string_list_of_yojson "ipv6Cidrs") _list path;
      cidrs = option_of_yojson (value_for_key string_list_of_yojson "cidrs") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : port_info)
 
@@ -3468,8 +3468,8 @@ let instance_port_info_of_yojson tree path =
        option_of_yojson (value_for_key port_access_type_of_yojson "accessType") _list path;
      access_from = option_of_yojson (value_for_key string__of_yojson "accessFrom") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : instance_port_info)
 
@@ -3572,8 +3572,8 @@ let instance_port_state_of_yojson tree path =
      cidrs = option_of_yojson (value_for_key string_list_of_yojson "cidrs") _list path;
      state = option_of_yojson (value_for_key port_state_of_yojson "state") _list path;
      protocol = option_of_yojson (value_for_key network_protocol_of_yojson "protocol") _list path;
-     to_port = option_of_yojson (value_for_key port_of_yojson "toPort") _list path;
-     from_port = option_of_yojson (value_for_key port_of_yojson "fromPort") _list path;
+     to_port = Some (value_for_key_or ~default:0 port_of_yojson "toPort" _list path);
+     from_port = Some (value_for_key_or ~default:0 port_of_yojson "fromPort" _list path);
    }
     : instance_port_state)
 
@@ -4430,9 +4430,9 @@ let certificate_of_yojson tree path =
      key_algorithm =
        option_of_yojson (value_for_key key_algorithm_of_yojson "keyAlgorithm") _list path;
      in_use_resource_count =
-       option_of_yojson
-         (value_for_key in_use_resource_count_of_yojson "inUseResourceCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 in_use_resource_count_of_yojson "inUseResourceCount" _list
+            path);
      request_failure_reason =
        option_of_yojson
          (value_for_key request_failure_reason_of_yojson "requestFailureReason")
@@ -5470,7 +5470,7 @@ let create_load_balancer_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_name_of_yojson "certificateName") _list path;
      health_check_path =
        option_of_yojson (value_for_key string__of_yojson "healthCheckPath") _list path;
-     instance_port = value_for_key port_of_yojson "instancePort" _list path;
+     instance_port = value_for_key_or ~default:0 port_of_yojson "instancePort" _list path;
      load_balancer_name = value_for_key resource_name_of_yojson "loadBalancerName" _list path;
    }
     : create_load_balancer_request)

@@ -132,13 +132,15 @@ let booking_options_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      auto_decline_conflicting_requests =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "AutoDeclineConflictingRequests")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AutoDeclineConflictingRequests" _list
+            path);
      auto_decline_recurring_requests =
-       option_of_yojson (value_for_key boolean__of_yojson "AutoDeclineRecurringRequests") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "AutoDeclineRecurringRequests" _list
+            path);
      auto_accept_requests =
-       option_of_yojson (value_for_key boolean__of_yojson "AutoAcceptRequests") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AutoAcceptRequests" _list path);
    }
     : booking_options)
 
@@ -440,7 +442,7 @@ let test_availability_configuration_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      failure_reason = option_of_yojson (value_for_key string__of_yojson "FailureReason") _list path;
-     test_passed = option_of_yojson (value_for_key boolean__of_yojson "TestPassed") _list path;
+     test_passed = Some (value_for_key_or ~default:false boolean__of_yojson "TestPassed" _list path);
    }
     : test_availability_configuration_response)
 
@@ -1187,7 +1189,8 @@ let list_mobile_device_access_overrides_request_of_yojson tree path =
 let mail_domain_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     default_domain = option_of_yojson (value_for_key boolean__of_yojson "DefaultDomain") _list path;
+     default_domain =
+       Some (value_for_key_or ~default:false boolean__of_yojson "DefaultDomain" _list path);
      domain_name = option_of_yojson (value_for_key domain_name_of_yojson "DomainName") _list path;
    }
     : mail_domain_summary)
@@ -1261,7 +1264,7 @@ let mailbox_export_job_of_yojson tree path =
      start_time = option_of_yojson (value_for_key timestamp_of_yojson "StartTime") _list path;
      state = option_of_yojson (value_for_key mailbox_export_job_state_of_yojson "State") _list path;
      estimated_progress =
-       option_of_yojson (value_for_key percentage_of_yojson "EstimatedProgress") _list path;
+       Some (value_for_key_or ~default:0 percentage_of_yojson "EstimatedProgress" _list path);
      s3_path = option_of_yojson (value_for_key s3_object_key_of_yojson "S3Path") _list path;
      s3_bucket_name =
        option_of_yojson (value_for_key s3_bucket_name_of_yojson "S3BucketName") _list path;
@@ -1701,8 +1704,9 @@ let get_mail_domain_response_of_yojson tree path =
        option_of_yojson
          (value_for_key dns_record_verification_status_of_yojson "OwnershipVerificationStatus")
          _list path;
-     is_default = option_of_yojson (value_for_key boolean__of_yojson "IsDefault") _list path;
-     is_test_domain = option_of_yojson (value_for_key boolean__of_yojson "IsTestDomain") _list path;
+     is_default = Some (value_for_key_or ~default:false boolean__of_yojson "IsDefault" _list path);
+     is_test_domain =
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsTestDomain" _list path);
      records = option_of_yojson (value_for_key dns_records_of_yojson "Records") _list path;
    }
     : get_mail_domain_response)
@@ -1720,7 +1724,8 @@ let mailbox_size_of_yojson = double_of_yojson
 let get_mailbox_details_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     mailbox_size = option_of_yojson (value_for_key mailbox_size_of_yojson "MailboxSize") _list path;
+     mailbox_size =
+       Some (value_for_key_or ~default:0. mailbox_size_of_yojson "MailboxSize" _list path);
      mailbox_quota =
        option_of_yojson (value_for_key mailbox_quota_of_yojson "MailboxQuota") _list path;
    }
@@ -1896,7 +1901,9 @@ let describe_user_response_of_yojson tree path =
      telephone = option_of_yojson (value_for_key user_attribute_of_yojson "Telephone") _list path;
      initials = option_of_yojson (value_for_key user_attribute_of_yojson "Initials") _list path;
      hidden_from_global_address_list =
-       option_of_yojson (value_for_key boolean__of_yojson "HiddenFromGlobalAddressList") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "HiddenFromGlobalAddressList" _list
+            path);
      last_name = option_of_yojson (value_for_key user_attribute_of_yojson "LastName") _list path;
      first_name = option_of_yojson (value_for_key user_attribute_of_yojson "FirstName") _list path;
      mailbox_deprovisioned_date =
@@ -1929,7 +1936,9 @@ let describe_resource_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      hidden_from_global_address_list =
-       option_of_yojson (value_for_key boolean__of_yojson "HiddenFromGlobalAddressList") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "HiddenFromGlobalAddressList" _list
+            path);
      description =
        option_of_yojson (value_for_key resource_description_of_yojson "Description") _list path;
      disabled_date = option_of_yojson (value_for_key timestamp_of_yojson "DisabledDate") _list path;
@@ -1956,7 +1965,8 @@ let describe_organization_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      interoperability_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "InteroperabilityEnabled") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "InteroperabilityEnabled" _list path);
      migration_admin =
        option_of_yojson (value_for_key work_mail_identifier_of_yojson "MigrationAdmin") _list path;
      ar_n = option_of_yojson (value_for_key amazon_resource_name_of_yojson "ARN") _list path;
@@ -1990,7 +2000,7 @@ let describe_mailbox_export_job_response_of_yojson tree path =
        option_of_yojson (value_for_key mailbox_export_error_info_of_yojson "ErrorInfo") _list path;
      state = option_of_yojson (value_for_key mailbox_export_job_state_of_yojson "State") _list path;
      estimated_progress =
-       option_of_yojson (value_for_key percentage_of_yojson "EstimatedProgress") _list path;
+       Some (value_for_key_or ~default:0 percentage_of_yojson "EstimatedProgress" _list path);
      s3_path = option_of_yojson (value_for_key s3_object_key_of_yojson "S3Path") _list path;
      s3_prefix = option_of_yojson (value_for_key s3_object_key_of_yojson "S3Prefix") _list path;
      s3_bucket_name =
@@ -2013,7 +2023,7 @@ let describe_mailbox_export_job_request_of_yojson tree path =
 
 let describe_inbound_dmarc_settings_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enforced = option_of_yojson (value_for_key boolean__of_yojson "Enforced") _list path }
+  ({ enforced = Some (value_for_key_or ~default:false boolean__of_yojson "Enforced" _list path) }
     : describe_inbound_dmarc_settings_response)
 
 let describe_inbound_dmarc_settings_request_of_yojson tree path =
@@ -2049,7 +2059,9 @@ let describe_group_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      hidden_from_global_address_list =
-       option_of_yojson (value_for_key boolean__of_yojson "HiddenFromGlobalAddressList") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "HiddenFromGlobalAddressList" _list
+            path);
      disabled_date = option_of_yojson (value_for_key timestamp_of_yojson "DisabledDate") _list path;
      enabled_date = option_of_yojson (value_for_key timestamp_of_yojson "EnabledDate") _list path;
      state = option_of_yojson (value_for_key entity_state_of_yojson "State") _list path;
@@ -2204,7 +2216,8 @@ let delete_organization_request_of_yojson tree path =
          (value_for_key boolean__of_yojson "DeleteIdentityCenterApplication")
          _list path;
      force_delete = option_of_yojson (value_for_key boolean__of_yojson "ForceDelete") _list path;
-     delete_directory = value_for_key boolean__of_yojson "DeleteDirectory" _list path;
+     delete_directory =
+       value_for_key_or ~default:false boolean__of_yojson "DeleteDirectory" _list path;
      organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
      client_token =
        option_of_yojson (value_for_key idempotency_client_token_of_yojson "ClientToken") _list path;

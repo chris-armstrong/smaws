@@ -335,11 +335,11 @@ let query_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      cumulative_bytes_metered =
-       option_of_yojson (value_for_key long_of_yojson "CumulativeBytesMetered") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "CumulativeBytesMetered" _list path);
      cumulative_bytes_scanned =
-       option_of_yojson (value_for_key long_of_yojson "CumulativeBytesScanned") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "CumulativeBytesScanned" _list path);
      progress_percentage =
-       option_of_yojson (value_for_key double_of_yojson "ProgressPercentage") _list path;
+       Some (value_for_key_or ~default:0. double_of_yojson "ProgressPercentage" _list path);
    }
     : query_status)
 
@@ -353,7 +353,7 @@ let query_spatial_coverage_max_of_yojson tree path =
        option_of_yojson (value_for_key partition_key_list_of_yojson "PartitionKey") _list path;
      table_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "TableArn") _list path;
-     value = option_of_yojson (value_for_key double_of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:0. double_of_yojson "Value" _list path);
    }
     : query_spatial_coverage_max)
 
@@ -367,7 +367,7 @@ let query_temporal_range_max_of_yojson tree path =
   ({
      table_arn =
        option_of_yojson (value_for_key amazon_resource_name_of_yojson "TableArn") _list path;
-     value = option_of_yojson (value_for_key long_of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:0L long_of_yojson "Value" _list path);
    }
     : query_temporal_range_max)
 
@@ -810,14 +810,15 @@ let execution_stats_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      query_result_rows =
-       option_of_yojson (value_for_key long_of_yojson "QueryResultRows") _list path;
-     records_ingested = option_of_yojson (value_for_key long_of_yojson "RecordsIngested") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "QueryResultRows" _list path);
+     records_ingested =
+       Some (value_for_key_or ~default:0L long_of_yojson "RecordsIngested" _list path);
      cumulative_bytes_scanned =
-       option_of_yojson (value_for_key long_of_yojson "CumulativeBytesScanned") _list path;
-     bytes_metered = option_of_yojson (value_for_key long_of_yojson "BytesMetered") _list path;
-     data_writes = option_of_yojson (value_for_key long_of_yojson "DataWrites") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "CumulativeBytesScanned" _list path);
+     bytes_metered = Some (value_for_key_or ~default:0L long_of_yojson "BytesMetered" _list path);
+     data_writes = Some (value_for_key_or ~default:0L long_of_yojson "DataWrites" _list path);
      execution_time_in_millis =
-       option_of_yojson (value_for_key long_of_yojson "ExecutionTimeInMillis") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ExecutionTimeInMillis" _list path);
    }
     : execution_stats)
 
@@ -941,7 +942,8 @@ let describe_scheduled_query_request_of_yojson tree path =
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cache_period_in_minutes = value_for_key long_of_yojson "CachePeriodInMinutes" _list path;
+     cache_period_in_minutes =
+       value_for_key_or ~default:0L long_of_yojson "CachePeriodInMinutes" _list path;
      address = value_for_key string__of_yojson "Address" _list path;
    }
     : endpoint)

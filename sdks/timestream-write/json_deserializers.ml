@@ -6,9 +6,10 @@ let integer_of_yojson = int_of_yojson
 let records_ingested_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     magnetic_store = option_of_yojson (value_for_key integer_of_yojson "MagneticStore") _list path;
-     memory_store = option_of_yojson (value_for_key integer_of_yojson "MemoryStore") _list path;
-     total = option_of_yojson (value_for_key integer_of_yojson "Total") _list path;
+     magnetic_store =
+       Some (value_for_key_or ~default:0 integer_of_yojson "MagneticStore" _list path);
+     memory_store = Some (value_for_key_or ~default:0 integer_of_yojson "MemoryStore" _list path);
+     total = Some (value_for_key_or ~default:0 integer_of_yojson "Total" _list path);
    }
     : records_ingested)
 
@@ -139,7 +140,8 @@ let rejected_record_of_yojson tree path =
      existing_version =
        option_of_yojson (value_for_key record_version_of_yojson "ExistingVersion") _list path;
      reason = option_of_yojson (value_for_key error_message_of_yojson "Reason") _list path;
-     record_index = option_of_yojson (value_for_key record_index_of_yojson "RecordIndex") _list path;
+     record_index =
+       Some (value_for_key_or ~default:0 record_index_of_yojson "RecordIndex" _list path);
    }
     : rejected_record)
 
@@ -340,7 +342,7 @@ let database_of_yojson tree path =
        option_of_yojson (value_for_key date_of_yojson "LastUpdatedTime") _list path;
      creation_time = option_of_yojson (value_for_key date_of_yojson "CreationTime") _list path;
      kms_key_id = option_of_yojson (value_for_key string_value2048_of_yojson "KmsKeyId") _list path;
-     table_count = option_of_yojson (value_for_key long_of_yojson "TableCount") _list path;
+     table_count = Some (value_for_key_or ~default:0L long_of_yojson "TableCount" _list path);
      database_name =
        option_of_yojson (value_for_key resource_name_of_yojson "DatabaseName") _list path;
      arn = option_of_yojson (value_for_key string__of_yojson "Arn") _list path;
@@ -536,7 +538,8 @@ let describe_table_request_of_yojson tree path =
 let endpoint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cache_period_in_minutes = value_for_key long_of_yojson "CachePeriodInMinutes" _list path;
+     cache_period_in_minutes =
+       value_for_key_or ~default:0L long_of_yojson "CachePeriodInMinutes" _list path;
      address = value_for_key string__of_yojson "Address" _list path;
    }
     : endpoint)
@@ -610,14 +613,15 @@ let data_source_configuration_of_yojson tree path =
 let batch_load_progress_report_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     bytes_metered = option_of_yojson (value_for_key long_of_yojson "BytesMetered") _list path;
-     file_failures = option_of_yojson (value_for_key long_of_yojson "FileFailures") _list path;
+     bytes_metered = Some (value_for_key_or ~default:0L long_of_yojson "BytesMetered" _list path);
+     file_failures = Some (value_for_key_or ~default:0L long_of_yojson "FileFailures" _list path);
      record_ingestion_failures =
-       option_of_yojson (value_for_key long_of_yojson "RecordIngestionFailures") _list path;
-     parse_failures = option_of_yojson (value_for_key long_of_yojson "ParseFailures") _list path;
-     records_ingested = option_of_yojson (value_for_key long_of_yojson "RecordsIngested") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "RecordIngestionFailures" _list path);
+     parse_failures = Some (value_for_key_or ~default:0L long_of_yojson "ParseFailures" _list path);
+     records_ingested =
+       Some (value_for_key_or ~default:0L long_of_yojson "RecordsIngested" _list path);
      records_processed =
-       option_of_yojson (value_for_key long_of_yojson "RecordsProcessed") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "RecordsProcessed" _list path);
    }
     : batch_load_progress_report)
 
@@ -764,7 +768,7 @@ let batch_load_task_description_of_yojson tree path =
        option_of_yojson (value_for_key date_of_yojson "LastUpdatedTime") _list path;
      creation_time = option_of_yojson (value_for_key date_of_yojson "CreationTime") _list path;
      record_version =
-       option_of_yojson (value_for_key record_version_of_yojson "RecordVersion") _list path;
+       Some (value_for_key_or ~default:0L record_version_of_yojson "RecordVersion" _list path);
      task_status =
        option_of_yojson (value_for_key batch_load_status_of_yojson "TaskStatus") _list path;
      target_table_name =

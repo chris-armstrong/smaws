@@ -14,7 +14,7 @@ let watchlist_summary_of_yojson tree path =
      updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
      created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
      default_watchlist =
-       option_of_yojson (value_for_key boolean__of_yojson "DefaultWatchlist") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DefaultWatchlist" _list path);
      description =
        option_of_yojson (value_for_key watchlist_description_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key watchlist_name_of_yojson "Name") _list path;
@@ -36,7 +36,7 @@ let watchlist_of_yojson tree path =
      updated_at = option_of_yojson (value_for_key timestamp_of_yojson "UpdatedAt") _list path;
      created_at = option_of_yojson (value_for_key timestamp_of_yojson "CreatedAt") _list path;
      default_watchlist =
-       option_of_yojson (value_for_key boolean__of_yojson "DefaultWatchlist") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DefaultWatchlist" _list path);
      description =
        option_of_yojson (value_for_key watchlist_description_of_yojson "Description") _list path;
      name = option_of_yojson (value_for_key watchlist_name_of_yojson "Name") _list path;

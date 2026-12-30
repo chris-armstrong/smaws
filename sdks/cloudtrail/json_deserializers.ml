@@ -936,7 +936,7 @@ let search_sample_queries_search_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      relevance =
-       option_of_yojson (value_for_key sample_query_relevance_of_yojson "Relevance") _list path;
+       Some (value_for_key_or ~default:0. sample_query_relevance_of_yojson "Relevance" _list path);
      sq_l = option_of_yojson (value_for_key sample_query_sq_l_of_yojson "SQL") _list path;
      description =
        option_of_yojson (value_for_key sample_query_description_of_yojson "Description") _list path;

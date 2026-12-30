@@ -239,7 +239,7 @@ let long_of_yojson = long_of_yojson
 let contributor_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key long_of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:0L long_of_yojson "Value" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "Name") _list path;
    }
     : contributor)
@@ -288,10 +288,10 @@ let summarized_counter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = option_of_yojson (value_for_key string__of_yojson "Unit") _list path;
-     n = option_of_yojson (value_for_key integer_of_yojson "N") _list path;
-     sum = option_of_yojson (value_for_key double_of_yojson "Sum") _list path;
-     average = option_of_yojson (value_for_key double_of_yojson "Average") _list path;
-     max = option_of_yojson (value_for_key double_of_yojson "Max") _list path;
+     n = Some (value_for_key_or ~default:0 integer_of_yojson "N" _list path);
+     sum = Some (value_for_key_or ~default:0. double_of_yojson "Sum" _list path);
+     average = Some (value_for_key_or ~default:0. double_of_yojson "Average" _list path);
+     max = Some (value_for_key_or ~default:0. double_of_yojson "Max" _list path);
      name = option_of_yojson (value_for_key string__of_yojson "Name") _list path;
    }
     : summarized_counter)
@@ -325,7 +325,7 @@ let subscription_state_of_yojson (tree : t) path =
 let limit_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     max = option_of_yojson (value_for_key long_of_yojson "Max") _list path;
+     max = Some (value_for_key_or ~default:0L long_of_yojson "Max" _list path);
      type_ = option_of_yojson (value_for_key string__of_yojson "Type") _list path;
    }
     : limit)
@@ -342,7 +342,7 @@ let protection_limits_of_yojson tree path =
 
 let protection_group_arbitrary_pattern_limits_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ max_members = value_for_key long_of_yojson "MaxMembers" _list path }
+  ({ max_members = value_for_key_or ~default:0L long_of_yojson "MaxMembers" _list path }
     : protection_group_arbitrary_pattern_limits)
 
 let protection_group_pattern_type_limits_of_yojson tree path =
@@ -359,7 +359,8 @@ let protection_group_limits_of_yojson tree path =
   ({
      pattern_type_limits =
        value_for_key protection_group_pattern_type_limits_of_yojson "PatternTypeLimits" _list path;
-     max_protection_groups = value_for_key long_of_yojson "MaxProtectionGroups" _list path;
+     max_protection_groups =
+       value_for_key_or ~default:0L long_of_yojson "MaxProtectionGroups" _list path;
    }
     : protection_group_limits)
 
@@ -399,9 +400,9 @@ let subscription_of_yojson tree path =
      limits = option_of_yojson (value_for_key limits_of_yojson "Limits") _list path;
      auto_renew = option_of_yojson (value_for_key auto_renew_of_yojson "AutoRenew") _list path;
      time_commitment_in_seconds =
-       option_of_yojson
-         (value_for_key duration_in_seconds_of_yojson "TimeCommitmentInSeconds")
-         _list path;
+       Some
+         (value_for_key_or ~default:0L duration_in_seconds_of_yojson "TimeCommitmentInSeconds" _list
+            path);
      end_time = option_of_yojson (value_for_key timestamp_of_yojson "EndTime") _list path;
      start_time = option_of_yojson (value_for_key timestamp_of_yojson "StartTime") _list path;
    }
@@ -703,7 +704,7 @@ let limit_number_of_yojson = long_of_yojson
 let limits_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     limit = option_of_yojson (value_for_key limit_number_of_yojson "Limit") _list path;
+     limit = Some (value_for_key_or ~default:0L limit_number_of_yojson "Limit" _list path);
      type_ = option_of_yojson (value_for_key limit_type_of_yojson "Type") _list path;
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
@@ -861,7 +862,8 @@ let describe_drt_access_request_of_yojson tree path =
 
 let attack_volume_statistics_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ max = value_for_key double_of_yojson "Max" _list path } : attack_volume_statistics)
+  ({ max = value_for_key_or ~default:0. double_of_yojson "Max" _list path }
+    : attack_volume_statistics)
 
 let attack_volume_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
@@ -884,7 +886,7 @@ let attack_volume_of_yojson tree path =
 let attack_statistics_data_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attack_count = value_for_key long_of_yojson "AttackCount" _list path;
+     attack_count = value_for_key_or ~default:0L long_of_yojson "AttackCount" _list path;
      attack_volume =
        option_of_yojson (value_for_key attack_volume_of_yojson "AttackVolume") _list path;
    }
@@ -935,7 +937,7 @@ let attack_property_identifier_of_yojson (tree : t) path =
 let attack_property_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     total = option_of_yojson (value_for_key long_of_yojson "Total") _list path;
+     total = Some (value_for_key_or ~default:0L long_of_yojson "Total" _list path);
      unit_ = option_of_yojson (value_for_key unit__of_yojson "Unit") _list path;
      top_contributors =
        option_of_yojson (value_for_key top_contributors_of_yojson "TopContributors") _list path;

@@ -66,7 +66,7 @@ let boolean_type_of_yojson = bool_of_yojson
 let email_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary = option_of_yojson (value_for_key boolean_type_of_yojson "Primary") _list path;
+     primary = Some (value_for_key_or ~default:false boolean_type_of_yojson "Primary" _list path);
      type_ = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Type") _list path;
      value = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Value") _list path;
    }
@@ -77,7 +77,7 @@ let emails_of_yojson tree path = list_of_yojson email_of_yojson tree path
 let address_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary = option_of_yojson (value_for_key boolean_type_of_yojson "Primary") _list path;
+     primary = Some (value_for_key_or ~default:false boolean_type_of_yojson "Primary" _list path);
      type_ = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Type") _list path;
      formatted =
        option_of_yojson (value_for_key sensitive_string_type_of_yojson "Formatted") _list path;
@@ -97,7 +97,7 @@ let addresses_of_yojson tree path = list_of_yojson address_of_yojson tree path
 let phone_number_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary = option_of_yojson (value_for_key boolean_type_of_yojson "Primary") _list path;
+     primary = Some (value_for_key_or ~default:false boolean_type_of_yojson "Primary" _list path);
      type_ = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Type") _list path;
      value = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Value") _list path;
    }
@@ -117,7 +117,7 @@ let user_status_of_yojson (tree : t) path =
 let photo_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary = option_of_yojson (value_for_key boolean_type_of_yojson "Primary") _list path;
+     primary = Some (value_for_key_or ~default:false boolean_type_of_yojson "Primary" _list path);
      display = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Display") _list path;
      type_ = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Type") _list path;
      value = value_for_key sensitive_string_type_of_yojson "Value" _list path;
@@ -129,7 +129,7 @@ let photos_of_yojson tree path = list_of_yojson photo_of_yojson tree path
 let role_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     primary = option_of_yojson (value_for_key boolean_type_of_yojson "Primary") _list path;
+     primary = Some (value_for_key_or ~default:false boolean_type_of_yojson "Primary" _list path);
      type_ = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Type") _list path;
      value = option_of_yojson (value_for_key sensitive_string_type_of_yojson "Value") _list path;
    }
@@ -295,7 +295,7 @@ let update_group_request_of_yojson tree path =
 let unique_attribute_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     attribute_value = value_for_key attribute_value_of_yojson "AttributeValue" _list path;
+     attribute_value = document_for_key attribute_value_of_yojson "AttributeValue" _list path;
      attribute_path = value_for_key attribute_path_of_yojson "AttributePath" _list path;
    }
     : unique_attribute)
@@ -317,7 +317,8 @@ let throttling_exception_of_yojson tree path =
      reason =
        option_of_yojson (value_for_key throttling_exception_reason_of_yojson "Reason") _list path;
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
      message = option_of_yojson (value_for_key exception_message_of_yojson "Message") _list path;
    }
@@ -326,12 +327,7 @@ let throttling_exception_of_yojson tree path =
 let next_token_of_yojson = string_of_yojson
 
 let member_id_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UserId" -> UserId (resource_id_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "MemberId" unknown)
@@ -466,7 +462,7 @@ let group_membership_existence_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      membership_exists =
-       option_of_yojson (value_for_key boolean_type_of_yojson "MembershipExists") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "MembershipExists" _list path);
      member_id = option_of_yojson (value_for_key member_id_of_yojson "MemberId") _list path;
      group_id = option_of_yojson (value_for_key resource_id_of_yojson "GroupId") _list path;
    }
@@ -495,7 +491,8 @@ let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
      message = option_of_yojson (value_for_key exception_message_of_yojson "Message") _list path;
    }
@@ -510,12 +507,7 @@ let get_user_id_response_of_yojson tree path =
     : get_user_id_response)
 
 let alternate_identifier_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "UniqueAttribute" -> UniqueAttribute (unique_attribute_of_yojson value_ path)
    | "ExternalId" -> ExternalId (external_id_of_yojson value_ path)

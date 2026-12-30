@@ -19,7 +19,10 @@ let boolean__of_yojson = bool_of_yojson
 
 let organization_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ enable_integration = value_for_key boolean__of_yojson "EnableIntegration" _list path }
+  ({
+     enable_integration =
+       value_for_key_or ~default:false boolean__of_yojson "EnableIntegration" _list path;
+   }
     : organization_configuration)
 
 let box_boolean_of_yojson = bool_of_yojson

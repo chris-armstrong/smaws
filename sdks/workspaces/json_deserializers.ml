@@ -222,7 +222,10 @@ let pools_running_mode_of_yojson (tree : t) path =
 let workspaces_pool_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     running_mode = value_for_key pools_running_mode_of_yojson "RunningMode" _list path;
+     running_mode =
+       value_for_key_or
+         ~default:(AUTO_STOP : pools_running_mode)
+         pools_running_mode_of_yojson "RunningMode" _list path;
      timeout_settings =
        option_of_yojson (value_for_key timeout_settings_of_yojson "TimeoutSettings") _list path;
      application_settings =
@@ -1739,12 +1742,7 @@ let ec2_import_task_id_of_yojson = string_of_yojson
 let image_build_version_arn_of_yojson = string_of_yojson
 
 let image_source_identifier_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "Ec2ImageId" -> Ec2ImageId (ec2_image_id_of_yojson value_ path)
    | "ImageBuildVersionArn" -> ImageBuildVersionArn (image_build_version_arn_of_yojson value_ path)

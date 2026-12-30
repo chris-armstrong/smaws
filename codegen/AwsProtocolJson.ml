@@ -436,12 +436,7 @@ module Deserialiser = struct
     let type_name = B.ptyp_constr (lident_noloc type_name_s) [] in
     let forecode =
       [%expr
-        let _list = assoc_of_yojson tree path in
-        let key, value_ =
-          match _list with
-          | (key, value_) :: _ -> (key, value_)
-          | _ -> raise (deserialize_wrong_type_error path "union")
-        in
+        let key, value_ = union_member_of_yojson tree path in
         ([%e match_exp] : [%t type_name])]
     in
     exp_fun "tree" "t" (exp_fun_untyped "path" forecode)
@@ -489,7 +484,7 @@ module Deserialiser = struct
       (exp_fun_untyped "path"
          (B.pexp_constraint typed_match_exp (B.ptyp_constr (lident_noloc type_name_s) [])))
 
-  let structure_func_body name (descriptor : Shape.structureShapeDetails)
+  let structure_func_body name (descriptor : Shape.structureShapeDetails) ~shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let type_name = Types.type_name ~is_exception_type:false name in
     let member_exp =
@@ -503,30 +498,40 @@ module Deserialiser = struct
                in
                let key_name = SafeNames.safeMemberName mem.name in
                let key = lident_noloc key_name in
-               let base_field_expr =
-                 B.pexp_apply
-                   (B.pexp_ident (lident_noloc "value_for_key"))
-                   [
-                     (Nolabel, B.pexp_ident (Location.mknoloc converter_name));
-                     (Nolabel, const_str mem.name);
-                   ]
+               let converter = B.pexp_ident (Location.mknoloc converter_name) in
+               let is_document =
+                 match Shape_resolver.find_shape_by_name ~name:mem.target shape_resolver with
+                 | Some Shape.DocumentShape -> true
+                 | _ -> false
                in
-
                let field_value =
-                 if is_required then
-                   B.pexp_apply base_field_expr
-                     [
-                       (Nolabel, B.pexp_ident (lident_noloc "_list"));
-                       (Nolabel, B.pexp_ident (lident_noloc "path"));
-                     ]
-                 else
-                   B.pexp_apply
-                     (B.pexp_ident (lident_noloc "option_of_yojson"))
-                     [
-                       (Nolabel, base_field_expr);
-                       (Nolabel, B.pexp_ident (lident_noloc "_list"));
-                       (Nolabel, B.pexp_ident (lident_noloc "path"));
-                     ]
+                 match
+                   ( is_required,
+                     Defaults.absent_value ~shape_resolver ~namespace_resolver ~structure:descriptor
+                       mem )
+                 with
+                 | true, None when is_document ->
+                     [%expr document_for_key [%e converter] [%e const_str mem.name] _list path]
+                 | true, Some default when is_document ->
+                     [%expr
+                       document_for_key ~default:[%e default] [%e converter] [%e const_str mem.name]
+                         _list path]
+                 | true, None ->
+                     [%expr value_for_key [%e converter] [%e const_str mem.name] _list path]
+                 | false, None ->
+                     [%expr
+                       option_of_yojson
+                         (value_for_key [%e converter] [%e const_str mem.name])
+                         _list path]
+                 | true, Some default ->
+                     [%expr
+                       value_for_key_or ~default:[%e default] [%e converter] [%e const_str mem.name]
+                         _list path]
+                 | false, Some default ->
+                     [%expr
+                       Some
+                         (value_for_key_or ~default:[%e default] [%e converter]
+                            [%e const_str mem.name] _list path)]
                in
                (key, field_value)))
           None
@@ -544,11 +549,12 @@ module Deserialiser = struct
     in
     exp_fun_untyped "tree" (exp_fun_untyped "path" code)
 
-  let generate_func_body (shapeWithTarget : Dependencies.shapeWithTarget)
+  let generate_func_body (shapeWithTarget : Dependencies.shapeWithTarget) ~shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let exp_func name = Some (exp_ident name) in
     match shapeWithTarget.descriptor with
-    | StructureShape x -> Some (structure_func_body shapeWithTarget.name x ~namespace_resolver ())
+    | StructureShape x ->
+        Some (structure_func_body shapeWithTarget.name x ~shape_resolver ~namespace_resolver ())
     | StringShape x -> exp_func "string_of_yojson"
     | IntegerShape x -> exp_func "int_of_yojson"
     | ByteShape x -> exp_func "byte_of_yojson"
@@ -585,7 +591,8 @@ module Deserialiser = struct
         Some
           (exp_fun_untyped "tree"
              (exp_fun_untyped "path"
-                (B.pexp_apply (exp_ident "map_of_yojson")
+                (B.pexp_apply
+                   (exp_ident (if is_sparse then "sparse_map_of_yojson" else "map_of_yojson"))
                    [
                      ( Nolabel,
                        B.pexp_ident
@@ -636,7 +643,8 @@ module Deserialiser = struct
         Some
           (exp_fun_untyped "tree"
              (exp_fun_untyped "path"
-                (B.pexp_apply (exp_ident "list_of_yojson")
+                (B.pexp_apply
+                   (exp_ident (if is_sparse then "sparse_list_of_yojson" else "list_of_yojson"))
                    [
                      (Nolabel, wrapped_type);
                      (Nolabel, exp_ident "tree");
@@ -645,7 +653,7 @@ module Deserialiser = struct
     | OperationShape x -> None
     | ResourceShape -> None
 
-  let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list)
+  let generate ~(structure_shapes : Ast.Dependencies.shapeWithTarget list) ~shape_resolver
       ~(namespace_resolver : Namespace_resolver.Namespace_resolver.t) () =
     let open Trait in
     structure_shapes
@@ -658,7 +666,7 @@ module Deserialiser = struct
           in
           deserialiser_func_str shapeWithTarget.name
         in
-        let func_body = generate_func_body shapeWithTarget ~namespace_resolver () in
+        let func_body = generate_func_body shapeWithTarget ~shape_resolver ~namespace_resolver () in
         let shape =
           Option.value_map func_body ~default:[] ~f:(fun func_body ->
               [
@@ -679,7 +687,9 @@ module Deserialiser = struct
                       in
                       deserialiser_func_str shapeWithTarget.name
                     in
-                    let func_body = generate_func_body shapeWithTarget ~namespace_resolver () in
+                    let func_body =
+                      generate_func_body shapeWithTarget ~shape_resolver ~namespace_resolver ()
+                    in
                     match func_body with
                     | Some body ->
                         Some

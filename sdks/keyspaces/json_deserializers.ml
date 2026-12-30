@@ -182,13 +182,13 @@ let double_object_of_yojson = double_of_yojson
 let target_tracking_scaling_policy_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     target_value = value_for_key double_object_of_yojson "targetValue" _list path;
+     target_value = value_for_key_or ~default:0. double_object_of_yojson "targetValue" _list path;
      scale_out_cooldown =
-       option_of_yojson (value_for_key integer_object_of_yojson "scaleOutCooldown") _list path;
+       Some (value_for_key_or ~default:0 integer_object_of_yojson "scaleOutCooldown" _list path);
      scale_in_cooldown =
-       option_of_yojson (value_for_key integer_object_of_yojson "scaleInCooldown") _list path;
+       Some (value_for_key_or ~default:0 integer_object_of_yojson "scaleInCooldown" _list path);
      disable_scale_in =
-       option_of_yojson (value_for_key boolean_object_of_yojson "disableScaleIn") _list path;
+       Some (value_for_key_or ~default:false boolean_object_of_yojson "disableScaleIn" _list path);
    }
     : target_tracking_scaling_policy_configuration)
 
@@ -213,7 +213,8 @@ let auto_scaling_settings_of_yojson tree path =
      minimum_units =
        option_of_yojson (value_for_key capacity_units_of_yojson "minimumUnits") _list path;
      auto_scaling_disabled =
-       option_of_yojson (value_for_key boolean_object_of_yojson "autoScalingDisabled") _list path;
+       Some
+         (value_for_key_or ~default:false boolean_object_of_yojson "autoScalingDisabled" _list path);
    }
     : auto_scaling_settings)
 
@@ -748,7 +749,7 @@ let get_type_response_of_yojson tree path =
   ({
      keyspace_arn = value_for_key ar_n_of_yojson "keyspaceArn" _list path;
      max_nesting_depth =
-       option_of_yojson (value_for_key depth_of_yojson "maxNestingDepth") _list path;
+       Some (value_for_key_or ~default:0 depth_of_yojson "maxNestingDepth" _list path);
      direct_parent_types =
        option_of_yojson (value_for_key type_name_list_of_yojson "directParentTypes") _list path;
      direct_referring_tables =

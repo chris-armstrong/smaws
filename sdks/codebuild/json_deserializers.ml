@@ -728,7 +728,8 @@ let project_badge_of_yojson tree path =
   ({
      badge_request_url =
        option_of_yojson (value_for_key string__of_yojson "badgeRequestUrl") _list path;
-     badge_enabled = option_of_yojson (value_for_key boolean__of_yojson "badgeEnabled") _list path;
+     badge_enabled =
+       Some (value_for_key_or ~default:false boolean__of_yojson "badgeEnabled" _list path);
    }
     : project_badge)
 
@@ -1491,7 +1492,8 @@ let build_of_yojson tree path =
        option_of_yojson (value_for_key network_interface_of_yojson "networkInterface") _list path;
      vpc_config = option_of_yojson (value_for_key vpc_config_of_yojson "vpcConfig") _list path;
      initiator = option_of_yojson (value_for_key string__of_yojson "initiator") _list path;
-     build_complete = option_of_yojson (value_for_key boolean__of_yojson "buildComplete") _list path;
+     build_complete =
+       Some (value_for_key_or ~default:false boolean__of_yojson "buildComplete" _list path);
      queued_timeout_in_minutes =
        option_of_yojson (value_for_key wrapper_int_of_yojson "queuedTimeoutInMinutes") _list path;
      timeout_in_minutes =
@@ -1609,7 +1611,8 @@ let build_group_of_yojson tree path =
        option_of_yojson (value_for_key build_summaries_of_yojson "priorBuildSummaryList") _list path;
      current_build_summary =
        option_of_yojson (value_for_key build_summary_of_yojson "currentBuildSummary") _list path;
-     ignore_failure = option_of_yojson (value_for_key boolean__of_yojson "ignoreFailure") _list path;
+     ignore_failure =
+       Some (value_for_key_or ~default:false boolean__of_yojson "ignoreFailure" _list path);
      depends_on = option_of_yojson (value_for_key identifiers_of_yojson "dependsOn") _list path;
      identifier = option_of_yojson (value_for_key string__of_yojson "identifier") _list path;
    }
@@ -1639,7 +1642,7 @@ let build_batch_of_yojson tree path =
        option_of_yojson (value_for_key non_empty_string_of_yojson "encryptionKey") _list path;
      vpc_config = option_of_yojson (value_for_key vpc_config_of_yojson "vpcConfig") _list path;
      initiator = option_of_yojson (value_for_key string__of_yojson "initiator") _list path;
-     complete = option_of_yojson (value_for_key boolean__of_yojson "complete") _list path;
+     complete = Some (value_for_key_or ~default:false boolean__of_yojson "complete" _list path);
      queued_timeout_in_minutes =
        option_of_yojson (value_for_key wrapper_int_of_yojson "queuedTimeoutInMinutes") _list path;
      build_timeout_in_minutes =

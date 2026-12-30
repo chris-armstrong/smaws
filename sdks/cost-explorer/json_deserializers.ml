@@ -585,8 +585,8 @@ let generic_double_of_yojson = double_of_yojson
 let total_impact_filter_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     end_value = option_of_yojson (value_for_key generic_double_of_yojson "EndValue") _list path;
-     start_value = value_for_key generic_double_of_yojson "StartValue" _list path;
+     end_value = Some (value_for_key_or ~default:0. generic_double_of_yojson "EndValue" _list path);
+     start_value = value_for_key_or ~default:0. generic_double_of_yojson "StartValue" _list path;
      numeric_operator = value_for_key numeric_operator_of_yojson "NumericOperator" _list path;
    }
     : total_impact_filter)
@@ -771,7 +771,9 @@ let target_instance_of_yojson tree path =
      resource_details =
        option_of_yojson (value_for_key resource_details_of_yojson "ResourceDetails") _list path;
      default_target_instance =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "DefaultTargetInstance") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "DefaultTargetInstance" _list
+            path);
      currency_code =
        option_of_yojson (value_for_key generic_string_of_yojson "CurrencyCode") _list path;
      estimated_monthly_savings =
@@ -1468,7 +1470,9 @@ let savings_plans_coverages_of_yojson tree path =
 
 let root_cause_impact_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ contribution = value_for_key generic_double_of_yojson "Contribution" _list path }
+  ({
+     contribution = value_for_key_or ~default:0. generic_double_of_yojson "Contribution" _list path;
+   }
     : root_cause_impact)
 
 let root_cause_of_yojson tree path =
@@ -1639,7 +1643,8 @@ let recommendation_target_of_yojson (tree : t) path =
 let rightsizing_recommendation_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     benefits_considered = value_for_key generic_boolean_of_yojson "BenefitsConsidered" _list path;
+     benefits_considered =
+       value_for_key_or ~default:false generic_boolean_of_yojson "BenefitsConsidered" _list path;
      recommendation_target =
        value_for_key recommendation_target_of_yojson "RecommendationTarget" _list path;
    }
@@ -1678,7 +1683,7 @@ let estimated_of_yojson = bool_of_yojson
 let result_by_time_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     estimated = option_of_yojson (value_for_key estimated_of_yojson "Estimated") _list path;
+     estimated = Some (value_for_key_or ~default:false estimated_of_yojson "Estimated" _list path);
      groups = option_of_yojson (value_for_key groups_of_yojson "Groups") _list path;
      total = option_of_yojson (value_for_key metrics_of_yojson "Total") _list path;
      time_period = option_of_yojson (value_for_key date_interval_of_yojson "TimePeriod") _list path;
@@ -1718,9 +1723,11 @@ let ec2_instance_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      tenancy = option_of_yojson (value_for_key generic_string_of_yojson "Tenancy") _list path;
      platform = option_of_yojson (value_for_key generic_string_of_yojson "Platform") _list path;
      availability_zone =
@@ -1738,9 +1745,11 @@ let rds_instance_details_of_yojson tree path =
      deployment_model =
        option_of_yojson (value_for_key generic_string_of_yojson "DeploymentModel") _list path;
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      license_model =
        option_of_yojson (value_for_key generic_string_of_yojson "LicenseModel") _list path;
      deployment_option =
@@ -1760,9 +1769,11 @@ let redshift_instance_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      region = option_of_yojson (value_for_key generic_string_of_yojson "Region") _list path;
      node_type = option_of_yojson (value_for_key generic_string_of_yojson "NodeType") _list path;
      family = option_of_yojson (value_for_key generic_string_of_yojson "Family") _list path;
@@ -1773,9 +1784,11 @@ let elasti_cache_instance_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      product_description =
        option_of_yojson (value_for_key generic_string_of_yojson "ProductDescription") _list path;
      region = option_of_yojson (value_for_key generic_string_of_yojson "Region") _list path;
@@ -1788,9 +1801,11 @@ let es_instance_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      region = option_of_yojson (value_for_key generic_string_of_yojson "Region") _list path;
      instance_size =
        option_of_yojson (value_for_key generic_string_of_yojson "InstanceSize") _list path;
@@ -1803,9 +1818,11 @@ let memory_db_instance_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      size_flex_eligible =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "SizeFlexEligible") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "SizeFlexEligible" _list path);
      current_generation =
-       option_of_yojson (value_for_key generic_boolean_of_yojson "CurrentGeneration") _list path;
+       Some
+         (value_for_key_or ~default:false generic_boolean_of_yojson "CurrentGeneration" _list path);
      region = option_of_yojson (value_for_key generic_string_of_yojson "Region") _list path;
      node_type = option_of_yojson (value_for_key generic_string_of_yojson "NodeType") _list path;
      family = option_of_yojson (value_for_key generic_string_of_yojson "Family") _list path;
@@ -2406,7 +2423,7 @@ let cost_category_reference_of_yojson tree path =
          (value_for_key cost_category_processing_status_list_of_yojson "ProcessingStatus")
          _list path;
      number_of_rules =
-       option_of_yojson (value_for_key non_negative_integer_of_yojson "NumberOfRules") _list path;
+       Some (value_for_key_or ~default:0 non_negative_integer_of_yojson "NumberOfRules" _list path);
      effective_end =
        option_of_yojson (value_for_key zoned_date_time_of_yojson "EffectiveEnd") _list path;
      effective_start =
@@ -2618,8 +2635,8 @@ let impact_of_yojson tree path =
          (value_for_key nullable_non_negative_double_of_yojson "TotalActualSpend")
          _list path;
      total_impact =
-       option_of_yojson (value_for_key generic_double_of_yojson "TotalImpact") _list path;
-     max_impact = value_for_key generic_double_of_yojson "MaxImpact" _list path;
+       Some (value_for_key_or ~default:0. generic_double_of_yojson "TotalImpact" _list path);
+     max_impact = value_for_key_or ~default:0. generic_double_of_yojson "MaxImpact" _list path;
    }
     : impact)
 
@@ -3372,7 +3389,7 @@ let get_approximate_usage_records_response_of_yojson tree path =
      lookback_period =
        option_of_yojson (value_for_key date_interval_of_yojson "LookbackPeriod") _list path;
      total_records =
-       option_of_yojson (value_for_key non_negative_long_of_yojson "TotalRecords") _list path;
+       Some (value_for_key_or ~default:0L non_negative_long_of_yojson "TotalRecords" _list path);
      services =
        option_of_yojson
          (value_for_key approximate_usage_records_per_service_of_yojson "Services")
@@ -3448,9 +3465,9 @@ let anomaly_monitor_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      dimensional_value_count =
-       option_of_yojson
-         (value_for_key non_negative_integer_of_yojson "DimensionalValueCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 non_negative_integer_of_yojson "DimensionalValueCount" _list
+            path);
      monitor_specification =
        option_of_yojson (value_for_key expression_of_yojson "MonitorSpecification") _list path;
      monitor_dimension =
@@ -3492,8 +3509,8 @@ let get_anomaly_monitors_request_of_yojson tree path =
 let anomaly_score_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     current_score = value_for_key generic_double_of_yojson "CurrentScore" _list path;
-     max_score = value_for_key generic_double_of_yojson "MaxScore" _list path;
+     current_score = value_for_key_or ~default:0. generic_double_of_yojson "CurrentScore" _list path;
+     max_score = value_for_key_or ~default:0. generic_double_of_yojson "MaxScore" _list path;
    }
     : anomaly_score)
 

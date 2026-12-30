@@ -173,7 +173,7 @@ let verify_response_of_yojson tree path =
          (value_for_key signing_algorithm_spec_of_yojson "SigningAlgorithm")
          _list path;
      signature_valid =
-       option_of_yojson (value_for_key boolean_type_of_yojson "SignatureValid") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "SignatureValid" _list path);
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
    }
     : verify_response)
@@ -226,7 +226,7 @@ let verify_mac_response_of_yojson tree path =
   ({
      mac_algorithm =
        option_of_yojson (value_for_key mac_algorithm_spec_of_yojson "MacAlgorithm") _list path;
-     mac_valid = option_of_yojson (value_for_key boolean_type_of_yojson "MacValid") _list path;
+     mac_valid = Some (value_for_key_or ~default:false boolean_type_of_yojson "MacValid" _list path);
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
    }
     : verify_mac_response)
@@ -807,7 +807,7 @@ let key_metadata_of_yojson tree path =
      key_usage = option_of_yojson (value_for_key key_usage_type_of_yojson "KeyUsage") _list path;
      description =
        option_of_yojson (value_for_key description_type_of_yojson "Description") _list path;
-     enabled = option_of_yojson (value_for_key boolean_type_of_yojson "Enabled") _list path;
+     enabled = Some (value_for_key_or ~default:false boolean_type_of_yojson "Enabled" _list path);
      creation_date = option_of_yojson (value_for_key date_type_of_yojson "CreationDate") _list path;
      arn = option_of_yojson (value_for_key arn_type_of_yojson "Arn") _list path;
      key_id = value_for_key key_id_type_of_yojson "KeyId" _list path;
@@ -1034,7 +1034,8 @@ let marker_type_of_yojson = string_of_yojson
 let list_grants_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      grants = option_of_yojson (value_for_key grant_list_of_yojson "Grants") _list path;
    }
@@ -1059,7 +1060,8 @@ let list_retirable_grants_request_of_yojson tree path =
 let list_resource_tags_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      tags = option_of_yojson (value_for_key tag_list_of_yojson "Tags") _list path;
    }
@@ -1087,7 +1089,8 @@ let key_list_of_yojson tree path = list_of_yojson key_list_entry_of_yojson tree 
 let list_keys_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      keys = option_of_yojson (value_for_key key_list_of_yojson "Keys") _list path;
    }
@@ -1159,7 +1162,8 @@ let rotations_list_of_yojson tree path = list_of_yojson rotations_list_entry_of_
 let list_key_rotations_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      rotations = option_of_yojson (value_for_key rotations_list_of_yojson "Rotations") _list path;
    }
@@ -1192,7 +1196,8 @@ let policy_name_list_of_yojson tree path = list_of_yojson policy_name_type_of_yo
 let list_key_policies_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      policy_names =
        option_of_yojson (value_for_key policy_name_list_of_yojson "PolicyNames") _list path;
@@ -1241,7 +1246,8 @@ let alias_list_of_yojson tree path = list_of_yojson alias_list_entry_of_yojson t
 let list_aliases_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      aliases = option_of_yojson (value_for_key alias_list_of_yojson "Aliases") _list path;
    }
@@ -1395,7 +1401,7 @@ let get_key_rotation_status_response_of_yojson tree path =
          _list path;
      key_id = option_of_yojson (value_for_key key_id_type_of_yojson "KeyId") _list path;
      key_rotation_enabled =
-       option_of_yojson (value_for_key boolean_type_of_yojson "KeyRotationEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "KeyRotationEnabled" _list path);
    }
     : get_key_rotation_status_response)
 
@@ -1883,7 +1889,8 @@ let custom_key_stores_list_of_yojson tree path =
 let describe_custom_key_stores_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     truncated = option_of_yojson (value_for_key boolean_type_of_yojson "Truncated") _list path;
+     truncated =
+       Some (value_for_key_or ~default:false boolean_type_of_yojson "Truncated" _list path);
      next_marker = option_of_yojson (value_for_key marker_type_of_yojson "NextMarker") _list path;
      custom_key_stores =
        option_of_yojson

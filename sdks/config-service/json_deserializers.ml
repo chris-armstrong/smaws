@@ -1256,7 +1256,7 @@ let remediation_configuration_of_yojson tree path =
          _list path;
      execution_controls =
        option_of_yojson (value_for_key execution_controls_of_yojson "ExecutionControls") _list path;
-     automatic = option_of_yojson (value_for_key boolean__of_yojson "Automatic") _list path;
+     automatic = Some (value_for_key_or ~default:false boolean__of_yojson "Automatic" _list path);
      resource_type = option_of_yojson (value_for_key string__of_yojson "ResourceType") _list path;
      parameters =
        option_of_yojson (value_for_key remediation_parameters_of_yojson "Parameters") _list path;
@@ -1853,11 +1853,11 @@ let recording_group_of_yojson tree path =
      resource_types =
        option_of_yojson (value_for_key resource_type_list_of_yojson "resourceTypes") _list path;
      include_global_resource_types =
-       option_of_yojson
-         (value_for_key include_global_resource_types_of_yojson "includeGlobalResourceTypes")
-         _list path;
+       Some
+         (value_for_key_or ~default:false include_global_resource_types_of_yojson
+            "includeGlobalResourceTypes" _list path);
      all_supported =
-       option_of_yojson (value_for_key all_supported_of_yojson "allSupported") _list path;
+       Some (value_for_key_or ~default:false all_supported_of_yojson "allSupported" _list path);
    }
     : recording_group)
 
@@ -1949,7 +1949,7 @@ let account_aggregation_source_of_yojson tree path =
      aws_regions =
        option_of_yojson (value_for_key aggregator_region_list_of_yojson "AwsRegions") _list path;
      all_aws_regions =
-       option_of_yojson (value_for_key boolean__of_yojson "AllAwsRegions") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AllAwsRegions" _list path);
      account_ids =
        value_for_key account_aggregation_source_account_list_of_yojson "AccountIds" _list path;
    }
@@ -1962,7 +1962,7 @@ let organization_aggregation_source_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      all_aws_regions =
-       option_of_yojson (value_for_key boolean__of_yojson "AllAwsRegions") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "AllAwsRegions" _list path);
      aws_regions =
        option_of_yojson (value_for_key aggregator_region_list_of_yojson "AwsRegions") _list path;
      role_arn = value_for_key string__of_yojson "RoleArn" _list path;
@@ -2157,7 +2157,7 @@ let custom_policy_details_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      enable_debug_log_delivery =
-       option_of_yojson (value_for_key boolean__of_yojson "EnableDebugLogDelivery") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "EnableDebugLogDelivery" _list path);
      policy_text = value_for_key policy_text_of_yojson "PolicyText" _list path;
      policy_runtime = value_for_key policy_runtime_of_yojson "PolicyRuntime" _list path;
    }
@@ -2958,7 +2958,7 @@ let long_of_yojson = long_of_yojson
 let resource_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     count = option_of_yojson (value_for_key long_of_yojson "count") _list path;
+     count = Some (value_for_key_or ~default:0L long_of_yojson "count" _list path);
      resource_type =
        option_of_yojson (value_for_key resource_type_of_yojson "resourceType") _list path;
    }
@@ -2973,7 +2973,7 @@ let get_discovered_resource_counts_response_of_yojson tree path =
      resource_counts =
        option_of_yojson (value_for_key resource_counts_of_yojson "resourceCounts") _list path;
      total_discovered_resources =
-       option_of_yojson (value_for_key long_of_yojson "totalDiscoveredResources") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "totalDiscoveredResources" _list path);
    }
     : get_discovered_resource_counts_response)
 
@@ -3180,8 +3180,9 @@ let integer_of_yojson = int_of_yojson
 let compliance_contributor_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     cap_exceeded = option_of_yojson (value_for_key boolean__of_yojson "CapExceeded") _list path;
-     capped_count = option_of_yojson (value_for_key integer_of_yojson "CappedCount") _list path;
+     cap_exceeded =
+       Some (value_for_key_or ~default:false boolean__of_yojson "CapExceeded" _list path);
+     capped_count = Some (value_for_key_or ~default:0 integer_of_yojson "CappedCount" _list path);
    }
     : compliance_contributor_count)
 
@@ -3341,7 +3342,7 @@ let get_aggregate_resource_config_request_of_yojson tree path =
 let grouped_resource_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resource_count = value_for_key long_of_yojson "ResourceCount" _list path;
+     resource_count = value_for_key_or ~default:0L long_of_yojson "ResourceCount" _list path;
      group_name = value_for_key string_with_char_limit256_of_yojson "GroupName" _list path;
    }
     : grouped_resource_count)
@@ -3359,7 +3360,8 @@ let get_aggregate_discovered_resource_counts_response_of_yojson tree path =
          _list path;
      group_by_key =
        option_of_yojson (value_for_key string_with_char_limit256_of_yojson "GroupByKey") _list path;
-     total_discovered_resources = value_for_key long_of_yojson "TotalDiscoveredResources" _list path;
+     total_discovered_resources =
+       value_for_key_or ~default:0L long_of_yojson "TotalDiscoveredResources" _list path;
    }
     : get_aggregate_discovered_resource_counts_response)
 
@@ -3405,11 +3407,12 @@ let aggregate_conformance_pack_compliance_count_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      non_compliant_conformance_pack_count =
-       option_of_yojson
-         (value_for_key integer_of_yojson "NonCompliantConformancePackCount")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "NonCompliantConformancePackCount" _list
+            path);
      compliant_conformance_pack_count =
-       option_of_yojson (value_for_key integer_of_yojson "CompliantConformancePackCount") _list path;
+       Some
+         (value_for_key_or ~default:0 integer_of_yojson "CompliantConformancePackCount" _list path);
    }
     : aggregate_conformance_pack_compliance_count)
 
@@ -4401,7 +4404,7 @@ let configuration_recorder_status_of_yojson tree path =
      last_error_code = option_of_yojson (value_for_key string__of_yojson "lastErrorCode") _list path;
      last_status =
        option_of_yojson (value_for_key recorder_status_of_yojson "lastStatus") _list path;
-     recording = option_of_yojson (value_for_key boolean__of_yojson "recording") _list path;
+     recording = Some (value_for_key_or ~default:false boolean__of_yojson "recording" _list path);
      last_stop_time = option_of_yojson (value_for_key date_of_yojson "lastStopTime") _list path;
      last_start_time = option_of_yojson (value_for_key date_of_yojson "lastStartTime") _list path;
      name = option_of_yojson (value_for_key string__of_yojson "name") _list path;
@@ -4609,7 +4612,7 @@ let config_rule_evaluation_status_of_yojson tree path =
      last_debug_log_delivery_status =
        option_of_yojson (value_for_key string__of_yojson "LastDebugLogDeliveryStatus") _list path;
      first_evaluation_started =
-       option_of_yojson (value_for_key boolean__of_yojson "FirstEvaluationStarted") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "FirstEvaluationStarted" _list path);
      last_error_message =
        option_of_yojson (value_for_key string__of_yojson "LastErrorMessage") _list path;
      last_error_code = option_of_yojson (value_for_key string__of_yojson "LastErrorCode") _list path;
@@ -4775,11 +4778,11 @@ let aggregate_conformance_pack_compliance_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      total_rule_count =
-       option_of_yojson (value_for_key integer_of_yojson "TotalRuleCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "TotalRuleCount" _list path);
      non_compliant_rule_count =
-       option_of_yojson (value_for_key integer_of_yojson "NonCompliantRuleCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "NonCompliantRuleCount" _list path);
      compliant_rule_count =
-       option_of_yojson (value_for_key integer_of_yojson "CompliantRuleCount") _list path;
+       Some (value_for_key_or ~default:0 integer_of_yojson "CompliantRuleCount" _list path);
      compliance_type =
        option_of_yojson
          (value_for_key conformance_pack_compliance_type_of_yojson "ComplianceType")

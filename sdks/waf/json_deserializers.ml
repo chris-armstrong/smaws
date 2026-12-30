@@ -455,7 +455,7 @@ let size_of_yojson = long_of_yojson
 let size_constraint_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     size = value_for_key size_of_yojson "Size" _list path;
+     size = value_for_key_or ~default:0L size_of_yojson "Size" _list path;
      comparison_operator =
        value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
      text_transformation =
@@ -1206,7 +1206,7 @@ let sampled_http_request_of_yojson tree path =
        option_of_yojson (value_for_key resource_id_of_yojson "RuleWithinRuleGroup") _list path;
      action = option_of_yojson (value_for_key action_of_yojson "Action") _list path;
      timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
-     weight = value_for_key sample_weight_of_yojson "Weight" _list path;
+     weight = value_for_key_or ~default:0L sample_weight_of_yojson "Weight" _list path;
      request = value_for_key http_request_of_yojson "Request" _list path;
    }
     : sampled_http_request)
@@ -1770,7 +1770,7 @@ let get_sampled_requests_response_of_yojson tree path =
   ({
      time_window = option_of_yojson (value_for_key time_window_of_yojson "TimeWindow") _list path;
      population_size =
-       option_of_yojson (value_for_key population_size_of_yojson "PopulationSize") _list path;
+       Some (value_for_key_or ~default:0L population_size_of_yojson "PopulationSize" _list path);
      sampled_requests =
        option_of_yojson (value_for_key sampled_http_requests_of_yojson "SampledRequests") _list path;
    }

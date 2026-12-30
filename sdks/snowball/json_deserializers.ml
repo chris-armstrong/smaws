@@ -7,7 +7,7 @@ let wireless_connection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      is_wifi_enabled =
-       option_of_yojson (value_for_key boolean__of_yojson "IsWifiEnabled") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsWifiEnabled" _list path);
    }
     : wireless_connection)
 
@@ -104,7 +104,7 @@ let notification_of_yojson tree path =
        option_of_yojson
          (value_for_key sns_topic_ar_n_of_yojson "DevicePickupSnsTopicARN")
          _list path;
-     notify_all = option_of_yojson (value_for_key boolean__of_yojson "NotifyAll") _list path;
+     notify_all = Some (value_for_key_or ~default:false boolean__of_yojson "NotifyAll" _list path);
      job_states_to_notify =
        option_of_yojson (value_for_key job_state_list_of_yojson "JobStatesToNotify") _list path;
      sns_topic_ar_n =
@@ -230,7 +230,7 @@ let nfs_on_device_service_configuration_of_yojson tree path =
   ({
      storage_unit = option_of_yojson (value_for_key storage_unit_of_yojson "StorageUnit") _list path;
      storage_limit =
-       option_of_yojson (value_for_key storage_limit_of_yojson "StorageLimit") _list path;
+       Some (value_for_key_or ~default:0 storage_limit_of_yojson "StorageLimit" _list path);
    }
     : nfs_on_device_service_configuration)
 
@@ -239,7 +239,7 @@ let tgw_on_device_service_configuration_of_yojson tree path =
   ({
      storage_unit = option_of_yojson (value_for_key storage_unit_of_yojson "StorageUnit") _list path;
      storage_limit =
-       option_of_yojson (value_for_key storage_limit_of_yojson "StorageLimit") _list path;
+       Some (value_for_key_or ~default:0 storage_limit_of_yojson "StorageLimit" _list path);
    }
     : tgw_on_device_service_configuration)
 
@@ -639,7 +639,8 @@ let address_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key address_type_of_yojson "Type") _list path;
-     is_restricted = option_of_yojson (value_for_key boolean__of_yojson "IsRestricted") _list path;
+     is_restricted =
+       Some (value_for_key_or ~default:false boolean__of_yojson "IsRestricted" _list path);
      phone_number = option_of_yojson (value_for_key string__of_yojson "PhoneNumber") _list path;
      postal_code = option_of_yojson (value_for_key string__of_yojson "PostalCode") _list path;
      country = option_of_yojson (value_for_key string__of_yojson "Country") _list path;
@@ -713,7 +714,7 @@ let job_list_entry_of_yojson tree path =
      snowball_type =
        option_of_yojson (value_for_key snowball_type_of_yojson "SnowballType") _list path;
      job_type = option_of_yojson (value_for_key job_type_of_yojson "JobType") _list path;
-     is_master = option_of_yojson (value_for_key boolean__of_yojson "IsMaster") _list path;
+     is_master = Some (value_for_key_or ~default:false boolean__of_yojson "IsMaster" _list path);
      job_state = option_of_yojson (value_for_key job_state_of_yojson "JobState") _list path;
      job_id = option_of_yojson (value_for_key string__of_yojson "JobId") _list path;
    }
@@ -835,12 +836,12 @@ let kms_key_ar_n_of_yojson = string_of_yojson
 let data_transfer_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     total_objects = option_of_yojson (value_for_key long_of_yojson "TotalObjects") _list path;
-     total_bytes = option_of_yojson (value_for_key long_of_yojson "TotalBytes") _list path;
+     total_objects = Some (value_for_key_or ~default:0L long_of_yojson "TotalObjects" _list path);
+     total_bytes = Some (value_for_key_or ~default:0L long_of_yojson "TotalBytes" _list path);
      objects_transferred =
-       option_of_yojson (value_for_key long_of_yojson "ObjectsTransferred") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "ObjectsTransferred" _list path);
      bytes_transferred =
-       option_of_yojson (value_for_key long_of_yojson "BytesTransferred") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "BytesTransferred" _list path);
    }
     : data_transfer)
 

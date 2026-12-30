@@ -32,7 +32,7 @@ let error_code_of_yojson = int_of_yojson
 let resource_not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key error_code_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 error_code_of_yojson "code" _list path);
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
     : resource_not_found_exception)
@@ -40,7 +40,7 @@ let resource_not_found_exception_of_yojson tree path =
 let invalid_input_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key error_code_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 error_code_of_yojson "code" _list path);
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
     : invalid_input_exception)
@@ -48,7 +48,7 @@ let invalid_input_exception_of_yojson tree path =
 let internal_server_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key error_code_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 error_code_of_yojson "code" _list path);
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
     : internal_server_exception)
@@ -256,7 +256,7 @@ let realtime_endpoint_info_of_yojson tree path =
      endpoint_url = option_of_yojson (value_for_key vip_ur_l_of_yojson "EndpointUrl") _list path;
      created_at = option_of_yojson (value_for_key epoch_time_of_yojson "CreatedAt") _list path;
      peak_requests_per_second =
-       option_of_yojson (value_for_key integer_type_of_yojson "PeakRequestsPerSecond") _list path;
+       Some (value_for_key_or ~default:0 integer_type_of_yojson "PeakRequestsPerSecond" _list path);
    }
     : realtime_endpoint_info)
 
@@ -385,7 +385,7 @@ let predict_input_of_yojson tree path =
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key error_code_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 error_code_of_yojson "code" _list path);
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
     : limit_exceeded_exception)
@@ -510,7 +510,7 @@ let invalid_tag_exception_of_yojson tree path =
 let idempotent_parameter_mismatch_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key error_code_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 error_code_of_yojson "code" _list path);
      message = option_of_yojson (value_for_key error_message_of_yojson "message") _list path;
    }
     : idempotent_parameter_mismatch_exception)
@@ -607,7 +607,9 @@ let get_data_source_output_of_yojson tree path =
      finished_at = option_of_yojson (value_for_key epoch_time_of_yojson "FinishedAt") _list path;
      compute_time = option_of_yojson (value_for_key long_type_of_yojson "ComputeTime") _list path;
      compute_statistics =
-       option_of_yojson (value_for_key compute_statistics_of_yojson "ComputeStatistics") _list path;
+       Some
+         (value_for_key_or ~default:false compute_statistics_of_yojson "ComputeStatistics" _list
+            path);
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
      rds_metadata = option_of_yojson (value_for_key rds_metadata_of_yojson "RDSMetadata") _list path;
      redshift_metadata =
@@ -804,7 +806,9 @@ let data_source_of_yojson tree path =
      finished_at = option_of_yojson (value_for_key epoch_time_of_yojson "FinishedAt") _list path;
      compute_time = option_of_yojson (value_for_key long_type_of_yojson "ComputeTime") _list path;
      compute_statistics =
-       option_of_yojson (value_for_key compute_statistics_of_yojson "ComputeStatistics") _list path;
+       Some
+         (value_for_key_or ~default:false compute_statistics_of_yojson "ComputeStatistics" _list
+            path);
      role_ar_n = option_of_yojson (value_for_key role_ar_n_of_yojson "RoleARN") _list path;
      rds_metadata = option_of_yojson (value_for_key rds_metadata_of_yojson "RDSMetadata") _list path;
      redshift_metadata =

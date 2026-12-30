@@ -9,7 +9,8 @@ let throttling_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      retry_after_seconds =
-       option_of_yojson (value_for_key retry_after_seconds_of_yojson "RetryAfterSeconds") _list path;
+       Some
+         (value_for_key_or ~default:0 retry_after_seconds_of_yojson "RetryAfterSeconds" _list path);
      message = value_for_key error_message_of_yojson "Message" _list path;
    }
     : throttling_exception)

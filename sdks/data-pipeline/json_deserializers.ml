@@ -76,7 +76,7 @@ let validation_errors_of_yojson tree path = list_of_yojson validation_error_of_y
 let validate_pipeline_definition_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     errored = value_for_key boolean__of_yojson "errored" _list path;
+     errored = value_for_key_or ~default:false boolean__of_yojson "errored" _list path;
      validation_warnings =
        option_of_yojson
          (value_for_key validation_warnings_of_yojson "validationWarnings")
@@ -248,7 +248,7 @@ let selector_list_of_yojson tree path = list_of_yojson selector_of_yojson tree p
 
 let report_task_runner_heartbeat_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ terminate = value_for_key boolean__of_yojson "terminate" _list path }
+  ({ terminate = value_for_key_or ~default:false boolean__of_yojson "terminate" _list path }
     : report_task_runner_heartbeat_output)
 
 let report_task_runner_heartbeat_input_of_yojson tree path =
@@ -262,7 +262,7 @@ let report_task_runner_heartbeat_input_of_yojson tree path =
 
 let report_task_progress_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ canceled = value_for_key boolean__of_yojson "canceled" _list path }
+  ({ canceled = value_for_key_or ~default:false boolean__of_yojson "canceled" _list path }
     : report_task_progress_output)
 
 let report_task_progress_input_of_yojson tree path =
@@ -289,7 +289,7 @@ let query_objects_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      has_more_results =
-       option_of_yojson (value_for_key boolean__of_yojson "hasMoreResults") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "hasMoreResults" _list path);
      marker = option_of_yojson (value_for_key string__of_yojson "marker") _list path;
      ids = option_of_yojson (value_for_key id_list_of_yojson "ids") _list path;
    }
@@ -314,7 +314,7 @@ let query_objects_input_of_yojson tree path =
 let put_pipeline_definition_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     errored = value_for_key boolean__of_yojson "errored" _list path;
+     errored = value_for_key_or ~default:false boolean__of_yojson "errored" _list path;
      validation_warnings =
        option_of_yojson
          (value_for_key validation_warnings_of_yojson "validationWarnings")
@@ -379,7 +379,7 @@ let list_pipelines_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      has_more_results =
-       option_of_yojson (value_for_key boolean__of_yojson "hasMoreResults") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "hasMoreResults" _list path);
      marker = option_of_yojson (value_for_key string__of_yojson "marker") _list path;
      pipeline_id_list = value_for_key pipeline_list_of_yojson "pipelineIdList" _list path;
    }
@@ -443,7 +443,7 @@ let describe_objects_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      has_more_results =
-       option_of_yojson (value_for_key boolean__of_yojson "hasMoreResults") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "hasMoreResults" _list path);
      marker = option_of_yojson (value_for_key string__of_yojson "marker") _list path;
      pipeline_objects = value_for_key pipeline_object_list_of_yojson "pipelineObjects" _list path;
    }

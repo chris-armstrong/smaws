@@ -43,8 +43,10 @@ let work_docs_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key data_source_inclusions_exclusions_strings_of_yojson "InclusionPatterns")
          _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
-     crawl_comments = option_of_yojson (value_for_key boolean__of_yojson "CrawlComments") _list path;
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
+     crawl_comments =
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlComments" _list path);
      organization_id = value_for_key organization_id_of_yojson "OrganizationId" _list path;
    }
     : work_docs_configuration)
@@ -523,10 +525,11 @@ let relevance_of_yojson tree path =
 let search_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     sortable = option_of_yojson (value_for_key boolean__of_yojson "Sortable") _list path;
-     displayable = option_of_yojson (value_for_key boolean__of_yojson "Displayable") _list path;
-     searchable = option_of_yojson (value_for_key boolean__of_yojson "Searchable") _list path;
-     facetable = option_of_yojson (value_for_key boolean__of_yojson "Facetable") _list path;
+     sortable = Some (value_for_key_or ~default:false boolean__of_yojson "Sortable" _list path);
+     displayable =
+       Some (value_for_key_or ~default:false boolean__of_yojson "Displayable" _list path);
+     searchable = Some (value_for_key_or ~default:false boolean__of_yojson "Searchable" _list path);
+     facetable = Some (value_for_key_or ~default:false boolean__of_yojson "Facetable" _list path);
    }
     : search)
 
@@ -714,7 +717,7 @@ let content_source_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      direct_put_content =
-       option_of_yojson (value_for_key boolean__of_yojson "DirectPutContent") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DirectPutContent" _list path);
      faq_ids = option_of_yojson (value_for_key faq_ids_list_of_yojson "FaqIds") _list path;
      data_source_ids =
        option_of_yojson (value_for_key data_source_id_list_of_yojson "DataSourceIds") _list path;
@@ -840,7 +843,7 @@ let share_point_configuration_of_yojson tree path =
      ssl_certificate_s3_path =
        option_of_yojson (value_for_key s3_path_of_yojson "SslCertificateS3Path") _list path;
      disable_local_groups =
-       option_of_yojson (value_for_key boolean__of_yojson "DisableLocalGroups") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DisableLocalGroups" _list path);
      document_title_field_name =
        option_of_yojson
          (value_for_key data_source_field_name_of_yojson "DocumentTitleFieldName")
@@ -861,9 +864,10 @@ let share_point_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key data_source_inclusions_exclusions_strings_of_yojson "InclusionPatterns")
          _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      urls = value_for_key share_point_url_list_of_yojson "Urls" _list path;
      share_point_version =
@@ -1149,7 +1153,7 @@ let salesforce_configuration_of_yojson tree path =
             "StandardObjectAttachmentConfiguration")
          _list path;
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
      chatter_feed_configuration =
        option_of_yojson
          (value_for_key salesforce_chatter_feed_configuration_of_yojson "ChatterFeedConfiguration")
@@ -1187,7 +1191,7 @@ let one_drive_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      disable_local_groups =
-       option_of_yojson (value_for_key boolean__of_yojson "DisableLocalGroups") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DisableLocalGroups" _list path);
      field_mappings =
        option_of_yojson
          (value_for_key data_source_to_index_field_mapping_list_of_yojson "FieldMappings")
@@ -1248,7 +1252,7 @@ let service_now_knowledge_article_configuration_of_yojson tree path =
             "IncludeAttachmentFilePatterns")
          _list path;
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
    }
     : service_now_knowledge_article_configuration)
 
@@ -1276,7 +1280,7 @@ let service_now_service_catalog_configuration_of_yojson tree path =
             "IncludeAttachmentFilePatterns")
          _list path;
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
    }
     : service_now_service_catalog_configuration)
 
@@ -1371,9 +1375,9 @@ let confluence_space_configuration_of_yojson tree path =
      include_spaces =
        option_of_yojson (value_for_key confluence_space_list_of_yojson "IncludeSpaces") _list path;
      crawl_archived_spaces =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlArchivedSpaces") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlArchivedSpaces" _list path);
      crawl_personal_spaces =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlPersonalSpaces") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlPersonalSpaces" _list path);
    }
     : confluence_space_configuration)
 
@@ -1519,7 +1523,7 @@ let confluence_attachment_configuration_of_yojson tree path =
             "AttachmentFieldMappings")
          _list path;
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
    }
     : confluence_attachment_configuration)
 
@@ -1696,10 +1700,11 @@ let slack_configuration_of_yojson tree path =
        option_of_yojson (value_for_key look_back_period_of_yojson "LookBackPeriod") _list path;
      since_crawl_date = value_for_key since_crawl_date_of_yojson "SinceCrawlDate" _list path;
      exclude_archived =
-       option_of_yojson (value_for_key boolean__of_yojson "ExcludeArchived") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "ExcludeArchived" _list path);
      crawl_bot_message =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlBotMessage") _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlBotMessage" _list path);
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
      slack_entity_list = value_for_key slack_entity_list_of_yojson "SlackEntityList" _list path;
      vpc_configuration =
        option_of_yojson
@@ -1744,10 +1749,12 @@ let box_configuration_of_yojson tree path =
          (value_for_key data_source_to_index_field_mapping_list_of_yojson "FileFieldMappings")
          _list path;
      crawl_web_links =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlWebLinks") _list path;
-     crawl_tasks = option_of_yojson (value_for_key boolean__of_yojson "CrawlTasks") _list path;
-     crawl_comments = option_of_yojson (value_for_key boolean__of_yojson "CrawlComments") _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlWebLinks" _list path);
+     crawl_tasks = Some (value_for_key_or ~default:false boolean__of_yojson "CrawlTasks" _list path);
+     crawl_comments =
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlComments" _list path);
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      enterprise_id = value_for_key enterprise_id_of_yojson "EnterpriseId" _list path;
    }
@@ -1786,11 +1793,11 @@ let quip_configuration_of_yojson tree path =
          _list path;
      folder_ids = option_of_yojson (value_for_key folder_id_list_of_yojson "FolderIds") _list path;
      crawl_attachments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlAttachments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlAttachments" _list path);
      crawl_chat_rooms =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlChatRooms") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlChatRooms" _list path);
      crawl_file_comments =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlFileComments") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlFileComments" _list path);
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      domain = value_for_key domain_of_yojson "Domain" _list path;
    }
@@ -1856,7 +1863,8 @@ let jira_configuration_of_yojson tree path =
      status = option_of_yojson (value_for_key jira_status_of_yojson "Status") _list path;
      issue_type = option_of_yojson (value_for_key issue_type_of_yojson "IssueType") _list path;
      project = option_of_yojson (value_for_key project_of_yojson "Project") _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      jira_account_url = value_for_key jira_account_url_of_yojson "JiraAccountUrl" _list path;
    }
@@ -1894,20 +1902,24 @@ let git_hub_document_crawl_properties_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      crawl_pull_request_comment_attachment =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "CrawlPullRequestCommentAttachment")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "CrawlPullRequestCommentAttachment"
+            _list path);
      crawl_pull_request_comment =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlPullRequestComment") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "CrawlPullRequestComment" _list path);
      crawl_pull_request =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlPullRequest") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlPullRequest" _list path);
      crawl_issue_comment_attachment =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlIssueCommentAttachment") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "CrawlIssueCommentAttachment" _list
+            path);
      crawl_issue_comment =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlIssueComment") _list path;
-     crawl_issue = option_of_yojson (value_for_key boolean__of_yojson "CrawlIssue") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlIssueComment" _list path);
+     crawl_issue = Some (value_for_key_or ~default:false boolean__of_yojson "CrawlIssue" _list path);
      crawl_repository_documents =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlRepositoryDocuments") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "CrawlRepositoryDocuments" _list path);
    }
     : git_hub_document_crawl_properties)
 
@@ -1984,7 +1996,8 @@ let git_hub_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key git_hub_document_crawl_properties_of_yojson "GitHubDocumentCrawlProperties")
          _list path;
-     use_change_log = option_of_yojson (value_for_key boolean__of_yojson "UseChangeLog") _list path;
+     use_change_log =
+       Some (value_for_key_or ~default:false boolean__of_yojson "UseChangeLog" _list path);
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      type_ = option_of_yojson (value_for_key type__of_yojson "Type") _list path;
      on_premise_configuration =
@@ -2041,9 +2054,10 @@ let alfresco_configuration_of_yojson tree path =
          _list path;
      entity_filter =
        option_of_yojson (value_for_key entity_filter_of_yojson "EntityFilter") _list path;
-     crawl_comments = option_of_yojson (value_for_key boolean__of_yojson "CrawlComments") _list path;
+     crawl_comments =
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlComments" _list path);
      crawl_system_folders =
-       option_of_yojson (value_for_key boolean__of_yojson "CrawlSystemFolders") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "CrawlSystemFolders" _list path);
      ssl_certificate_s3_path = value_for_key s3_path_of_yojson "SslCertificateS3Path" _list path;
      secret_arn = value_for_key secret_arn_of_yojson "SecretArn" _list path;
      site_id = value_for_key site_id_of_yojson "SiteId" _list path;
@@ -2193,9 +2207,9 @@ let document_attribute_target_of_yojson tree path =
          (value_for_key document_attribute_value_of_yojson "TargetDocumentAttributeValue")
          _list path;
      target_document_attribute_value_deletion =
-       option_of_yojson
-         (value_for_key boolean__of_yojson "TargetDocumentAttributeValueDeletion")
-         _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "TargetDocumentAttributeValueDeletion"
+            _list path);
      target_document_attribute_key =
        option_of_yojson
          (value_for_key document_attribute_key_of_yojson "TargetDocumentAttributeKey")
@@ -2207,7 +2221,8 @@ let inline_custom_document_enrichment_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      document_content_deletion =
-       option_of_yojson (value_for_key boolean__of_yojson "DocumentContentDeletion") _list path;
+       Some
+         (value_for_key_or ~default:false boolean__of_yojson "DocumentContentDeletion" _list path);
      target =
        option_of_yojson (value_for_key document_attribute_target_of_yojson "Target") _list path;
      condition =
@@ -2418,7 +2433,7 @@ let highlight_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      type_ = option_of_yojson (value_for_key highlight_type_of_yojson "Type") _list path;
-     top_answer = option_of_yojson (value_for_key boolean__of_yojson "TopAnswer") _list path;
+     top_answer = Some (value_for_key_or ~default:false boolean__of_yojson "TopAnswer" _list path);
      end_offset = value_for_key integer_of_yojson "EndOffset" _list path;
      begin_offset = value_for_key integer_of_yojson "BeginOffset" _list path;
    }
@@ -2440,9 +2455,11 @@ let indexed_text_bytes_of_yojson = long_of_yojson
 let text_document_statistics_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     indexed_text_bytes = value_for_key indexed_text_bytes_of_yojson "IndexedTextBytes" _list path;
+     indexed_text_bytes =
+       value_for_key_or ~default:0L indexed_text_bytes_of_yojson "IndexedTextBytes" _list path;
      indexed_text_documents_count =
-       value_for_key indexed_text_documents_count_of_yojson "IndexedTextDocumentsCount" _list path;
+       value_for_key_or ~default:0 indexed_text_documents_count_of_yojson
+         "IndexedTextDocumentsCount" _list path;
    }
     : text_document_statistics)
 
@@ -2473,9 +2490,10 @@ let tag_resource_request_of_yojson tree path =
 let table_cell_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     header = option_of_yojson (value_for_key boolean__of_yojson "Header") _list path;
-     highlighted = option_of_yojson (value_for_key boolean__of_yojson "Highlighted") _list path;
-     top_answer = option_of_yojson (value_for_key boolean__of_yojson "TopAnswer") _list path;
+     header = Some (value_for_key_or ~default:false boolean__of_yojson "Header" _list path);
+     highlighted =
+       Some (value_for_key_or ~default:false boolean__of_yojson "Highlighted" _list path);
+     top_answer = Some (value_for_key_or ~default:false boolean__of_yojson "TopAnswer" _list path);
      value = option_of_yojson (value_for_key string__of_yojson "Value") _list path;
    }
     : table_cell)
@@ -2684,7 +2702,8 @@ let spell_correction_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      include_query_spell_check_suggestions =
-       value_for_key boolean__of_yojson "IncludeQuerySpellCheckSuggestions" _list path;
+       value_for_key_or ~default:false boolean__of_yojson "IncludeQuerySpellCheckSuggestions" _list
+         path;
    }
     : spell_correction_configuration)
 
@@ -3122,9 +3141,9 @@ let rec facet_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_results =
-       option_of_yojson
-         (value_for_key top_document_attribute_value_count_pairs_size_of_yojson "MaxResults")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 top_document_attribute_value_count_pairs_size_of_yojson
+            "MaxResults" _list path);
      facets = option_of_yojson (value_for_key facet_list_of_yojson "Facets") _list path;
      document_attribute_key =
        option_of_yojson
@@ -3163,7 +3182,7 @@ let collapse_configuration_of_yojson tree path =
        option_of_yojson
          (value_for_key expand_configuration_of_yojson "ExpandConfiguration")
          _list path;
-     expand = option_of_yojson (value_for_key boolean__of_yojson "Expand") _list path;
+     expand = Some (value_for_key_or ~default:false boolean__of_yojson "Expand" _list path);
      missing_attribute_key_strategy =
        option_of_yojson
          (value_for_key missing_attribute_key_strategy_of_yojson "MissingAttributeKeyStrategy")
@@ -3963,8 +3982,8 @@ let faq_statistics_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      indexed_question_answers_count =
-       value_for_key indexed_question_answers_count_of_yojson "IndexedQuestionAnswersCount" _list
-         path;
+       value_for_key_or ~default:0 indexed_question_answers_count_of_yojson
+         "IndexedQuestionAnswersCount" _list path;
    }
     : faq_statistics)
 

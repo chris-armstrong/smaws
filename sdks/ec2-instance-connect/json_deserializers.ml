@@ -42,7 +42,7 @@ let request_id_of_yojson = string_of_yojson
 let send_serial_console_ssh_public_key_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     success = option_of_yojson (value_for_key success_of_yojson "Success") _list path;
+     success = Some (value_for_key_or ~default:false success_of_yojson "Success" _list path);
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
    }
     : send_serial_console_ssh_public_key_response)
@@ -92,7 +92,7 @@ let auth_exception_of_yojson tree path =
 let send_ssh_public_key_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     success = option_of_yojson (value_for_key success_of_yojson "Success") _list path;
+     success = Some (value_for_key_or ~default:false success_of_yojson "Success" _list path);
      request_id = option_of_yojson (value_for_key request_id_of_yojson "RequestId") _list path;
    }
     : send_ssh_public_key_response)

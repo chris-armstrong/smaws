@@ -1010,7 +1010,8 @@ let inspector_service_attributes_of_yojson tree path =
      rules_package_arn = option_of_yojson (value_for_key arn_of_yojson "rulesPackageArn") _list path;
      assessment_run_arn =
        option_of_yojson (value_for_key arn_of_yojson "assessmentRunArn") _list path;
-     schema_version = value_for_key numeric_version_of_yojson "schemaVersion" _list path;
+     schema_version =
+       value_for_key_or ~default:0 numeric_version_of_yojson "schemaVersion" _list path;
    }
     : inspector_service_attributes)
 
@@ -1154,7 +1155,8 @@ let asset_attributes_of_yojson tree path =
      auto_scaling_group =
        option_of_yojson (value_for_key auto_scaling_group_of_yojson "autoScalingGroup") _list path;
      agent_id = option_of_yojson (value_for_key agent_id_of_yojson "agentId") _list path;
-     schema_version = value_for_key numeric_version_of_yojson "schemaVersion" _list path;
+     schema_version =
+       value_for_key_or ~default:0 numeric_version_of_yojson "schemaVersion" _list path;
    }
     : asset_attributes)
 
@@ -1169,9 +1171,10 @@ let finding_of_yojson tree path =
      attributes = value_for_key attribute_list_of_yojson "attributes" _list path;
      indicator_of_compromise =
        option_of_yojson (value_for_key bool__of_yojson "indicatorOfCompromise") _list path;
-     confidence = option_of_yojson (value_for_key ioc_confidence_of_yojson "confidence") _list path;
+     confidence =
+       Some (value_for_key_or ~default:0 ioc_confidence_of_yojson "confidence" _list path);
      numeric_severity =
-       option_of_yojson (value_for_key numeric_severity_of_yojson "numericSeverity") _list path;
+       Some (value_for_key_or ~default:0. numeric_severity_of_yojson "numericSeverity" _list path);
      severity = option_of_yojson (value_for_key severity_of_yojson "severity") _list path;
      recommendation = option_of_yojson (value_for_key text_of_yojson "recommendation") _list path;
      description = option_of_yojson (value_for_key text_of_yojson "description") _list path;
@@ -1186,7 +1189,7 @@ let finding_of_yojson tree path =
          _list path;
      service = option_of_yojson (value_for_key service_name_of_yojson "service") _list path;
      schema_version =
-       option_of_yojson (value_for_key numeric_version_of_yojson "schemaVersion") _list path;
+       Some (value_for_key_or ~default:0 numeric_version_of_yojson "schemaVersion" _list path);
      arn = value_for_key arn_of_yojson "arn" _list path;
    }
     : finding)

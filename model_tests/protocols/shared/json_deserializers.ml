@@ -2,12 +2,7 @@ open Smaws_Lib.Json.DeserializeHelpers
 open Types
 
 let foo_union_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "integer" -> Integer (Smaws_Lib.Smithy_api.Json_deserializers.integer_of_yojson value_ path)
    | "string" -> String (Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson value_ path)
@@ -51,17 +46,17 @@ let string_list_map_of_yojson tree path =
     path
 
 let sparse_string_map_of_yojson tree path =
-  map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
+  sparse_map_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson)
     tree path
 
 let sparse_string_list_of_yojson tree path =
-  list_of_yojson
+  sparse_list_of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.string__of_yojson)
     tree path
 
 let sparse_short_list_of_yojson tree path =
-  list_of_yojson
+  sparse_list_of_yojson
     (nullable_of_yojson Smaws_Lib.Smithy_api.Json_deserializers.short_of_yojson)
     tree path
 

@@ -8,12 +8,7 @@ let connection_bandwidth_of_yojson = string_of_yojson
 let direct_connect_gateway_attach_point_of_yojson = string_of_yojson
 
 let attach_point_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "arn" -> Arn (amazon_resource_name_of_yojson value_ path)
    | "directConnectGateway" ->
@@ -26,12 +21,7 @@ let cloud_service_provider_of_yojson = string_of_yojson
 let last_mile_provider_of_yojson = string_of_yojson
 
 let provider_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "lastMileProvider" -> LastMileProvider (last_mile_provider_of_yojson value_ path)
    | "cloudServiceProvider" -> CloudServiceProvider (cloud_service_provider_of_yojson value_ path)
@@ -174,12 +164,7 @@ let remote_account_identifier_type_of_yojson (tree : t) path =
     : remote_account_identifier_type)
 
 let remote_account_identifier_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "identifier" -> Identifier (remote_owner_account_of_yojson value_ path)
    | _ as unknown ->

@@ -60,7 +60,8 @@ let notification_of_yojson tree path =
        option_of_yojson (value_for_key notification_state_of_yojson "NotificationState") _list path;
      threshold_type =
        option_of_yojson (value_for_key threshold_type_of_yojson "ThresholdType") _list path;
-     threshold = value_for_key notification_threshold_of_yojson "Threshold" _list path;
+     threshold =
+       value_for_key_or ~default:0. notification_threshold_of_yojson "Threshold" _list path;
      comparison_operator =
        value_for_key comparison_operator_of_yojson "ComparisonOperator" _list path;
      notification_type = value_for_key notification_type_of_yojson "NotificationType" _list path;
@@ -490,7 +491,8 @@ let action_threshold_of_yojson tree path =
   ({
      action_threshold_type = value_for_key threshold_type_of_yojson "ActionThresholdType" _list path;
      action_threshold_value =
-       value_for_key notification_threshold_of_yojson "ActionThresholdValue" _list path;
+       value_for_key_or ~default:0. notification_threshold_of_yojson "ActionThresholdValue" _list
+         path;
    }
     : action_threshold)
 

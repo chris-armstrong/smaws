@@ -13,10 +13,12 @@ let long_of_yojson = long_of_yojson
 let trusted_advisor_resources_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     resources_suppressed = value_for_key long_of_yojson "resourcesSuppressed" _list path;
-     resources_ignored = value_for_key long_of_yojson "resourcesIgnored" _list path;
-     resources_flagged = value_for_key long_of_yojson "resourcesFlagged" _list path;
-     resources_processed = value_for_key long_of_yojson "resourcesProcessed" _list path;
+     resources_suppressed =
+       value_for_key_or ~default:0L long_of_yojson "resourcesSuppressed" _list path;
+     resources_ignored = value_for_key_or ~default:0L long_of_yojson "resourcesIgnored" _list path;
+     resources_flagged = value_for_key_or ~default:0L long_of_yojson "resourcesFlagged" _list path;
+     resources_processed =
+       value_for_key_or ~default:0L long_of_yojson "resourcesProcessed" _list path;
    }
     : trusted_advisor_resources_summary)
 
@@ -24,13 +26,14 @@ let string__of_yojson = string_of_yojson
 let boolean__of_yojson = bool_of_yojson
 
 let string_list_of_yojson tree path =
-  list_of_yojson (nullable_of_yojson string__of_yojson) tree path
+  sparse_list_of_yojson (nullable_of_yojson string__of_yojson) tree path
 
 let trusted_advisor_resource_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      metadata = value_for_key string_list_of_yojson "metadata" _list path;
-     is_suppressed = option_of_yojson (value_for_key boolean__of_yojson "isSuppressed") _list path;
+     is_suppressed =
+       Some (value_for_key_or ~default:false boolean__of_yojson "isSuppressed" _list path);
      resource_id = value_for_key string__of_yojson "resourceId" _list path;
      region = option_of_yojson (value_for_key string__of_yojson "region") _list path;
      status = value_for_key string__of_yojson "status" _list path;
@@ -46,8 +49,9 @@ let trusted_advisor_cost_optimizing_summary_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      estimated_percent_monthly_savings =
-       value_for_key double_of_yojson "estimatedPercentMonthlySavings" _list path;
-     estimated_monthly_savings = value_for_key double_of_yojson "estimatedMonthlySavings" _list path;
+       value_for_key_or ~default:0. double_of_yojson "estimatedPercentMonthlySavings" _list path;
+     estimated_monthly_savings =
+       value_for_key_or ~default:0. double_of_yojson "estimatedMonthlySavings" _list path;
    }
     : trusted_advisor_cost_optimizing_summary)
 
@@ -70,7 +74,7 @@ let trusted_advisor_check_summary_of_yojson tree path =
      resources_summary =
        value_for_key trusted_advisor_resources_summary_of_yojson "resourcesSummary" _list path;
      has_flagged_resources =
-       option_of_yojson (value_for_key boolean__of_yojson "hasFlaggedResources") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "hasFlaggedResources" _list path);
      status = value_for_key string__of_yojson "status" _list path;
      timestamp = value_for_key string__of_yojson "timestamp" _list path;
      check_id = value_for_key string__of_yojson "checkId" _list path;
@@ -100,7 +104,7 @@ let trusted_advisor_check_refresh_status_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      millis_until_next_refreshable =
-       value_for_key long_of_yojson "millisUntilNextRefreshable" _list path;
+       value_for_key_or ~default:0L long_of_yojson "millisUntilNextRefreshable" _list path;
      status = value_for_key string__of_yojson "status" _list path;
      check_id = value_for_key string__of_yojson "checkId" _list path;
    }
@@ -615,7 +619,7 @@ let attachment_limit_exceeded_of_yojson tree path =
 
 let add_communication_to_case_response_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ result_ = option_of_yojson (value_for_key result__of_yojson "result") _list path }
+  ({ result_ = Some (value_for_key_or ~default:false result__of_yojson "result" _list path) }
     : add_communication_to_case_response)
 
 let add_communication_to_case_request_of_yojson tree path =

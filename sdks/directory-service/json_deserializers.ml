@@ -232,7 +232,8 @@ let radius_settings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      use_same_username =
-       option_of_yojson (value_for_key use_same_username_of_yojson "UseSameUsername") _list path;
+       Some
+         (value_for_key_or ~default:false use_same_username_of_yojson "UseSameUsername" _list path);
      display_label =
        option_of_yojson (value_for_key radius_display_label_of_yojson "DisplayLabel") _list path;
      authentication_protocol =
@@ -242,7 +243,7 @@ let radius_settings_of_yojson tree path =
      shared_secret =
        option_of_yojson (value_for_key radius_shared_secret_of_yojson "SharedSecret") _list path;
      radius_retries =
-       option_of_yojson (value_for_key radius_retries_of_yojson "RadiusRetries") _list path;
+       Some (value_for_key_or ~default:0 radius_retries_of_yojson "RadiusRetries" _list path);
      radius_timeout =
        option_of_yojson (value_for_key radius_timeout_of_yojson "RadiusTimeout") _list path;
      radius_port = option_of_yojson (value_for_key port_number_of_yojson "RadiusPort") _list path;
@@ -657,7 +658,7 @@ let start_schema_extension_request_of_yojson tree path =
      description = value_for_key description_of_yojson "Description" _list path;
      ldif_content = value_for_key ldif_content_of_yojson "LdifContent" _list path;
      create_snapshot_before_schema_extension =
-       value_for_key create_snapshot_before_schema_extension_of_yojson
+       value_for_key_or ~default:false create_snapshot_before_schema_extension_of_yojson
          "CreateSnapshotBeforeSchemaExtension" _list path;
      directory_id = value_for_key directory_id_of_yojson "DirectoryId" _list path;
    }
@@ -752,9 +753,9 @@ let snapshot_limits_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      manual_snapshots_limit_reached =
-       option_of_yojson
-         (value_for_key manual_snapshots_limit_reached_of_yojson "ManualSnapshotsLimitReached")
-         _list path;
+       Some
+         (value_for_key_or ~default:false manual_snapshots_limit_reached_of_yojson
+            "ManualSnapshotsLimitReached" _list path);
      manual_snapshots_current_count =
        option_of_yojson (value_for_key limit_of_yojson "ManualSnapshotsCurrentCount") _list path;
      manual_snapshots_limit =
@@ -1713,10 +1714,9 @@ let directory_limits_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      connected_directories_limit_reached =
-       option_of_yojson
-         (value_for_key connected_directories_limit_reached_of_yojson
-            "ConnectedDirectoriesLimitReached")
-         _list path;
+       Some
+         (value_for_key_or ~default:false connected_directories_limit_reached_of_yojson
+            "ConnectedDirectoriesLimitReached" _list path);
      connected_directories_current_count =
        option_of_yojson
          (value_for_key limit_of_yojson "ConnectedDirectoriesCurrentCount")
@@ -1724,10 +1724,9 @@ let directory_limits_of_yojson tree path =
      connected_directories_limit =
        option_of_yojson (value_for_key limit_of_yojson "ConnectedDirectoriesLimit") _list path;
      cloud_only_microsoft_ad_limit_reached =
-       option_of_yojson
-         (value_for_key cloud_only_directories_limit_reached_of_yojson
-            "CloudOnlyMicrosoftADLimitReached")
-         _list path;
+       Some
+         (value_for_key_or ~default:false cloud_only_directories_limit_reached_of_yojson
+            "CloudOnlyMicrosoftADLimitReached" _list path);
      cloud_only_microsoft_ad_current_count =
        option_of_yojson
          (value_for_key limit_of_yojson "CloudOnlyMicrosoftADCurrentCount")
@@ -1735,10 +1734,9 @@ let directory_limits_of_yojson tree path =
      cloud_only_microsoft_ad_limit =
        option_of_yojson (value_for_key limit_of_yojson "CloudOnlyMicrosoftADLimit") _list path;
      cloud_only_directories_limit_reached =
-       option_of_yojson
-         (value_for_key cloud_only_directories_limit_reached_of_yojson
-            "CloudOnlyDirectoriesLimitReached")
-         _list path;
+       Some
+         (value_for_key_or ~default:false cloud_only_directories_limit_reached_of_yojson
+            "CloudOnlyDirectoriesLimitReached" _list path);
      cloud_only_directories_current_count =
        option_of_yojson
          (value_for_key limit_of_yojson "CloudOnlyDirectoriesCurrentCount")
@@ -2286,7 +2284,8 @@ let directory_description_of_yojson tree path =
          (value_for_key desired_number_of_domain_controllers_of_yojson
             "DesiredNumberOfDomainControllers")
          _list path;
-     sso_enabled = option_of_yojson (value_for_key sso_enabled_of_yojson "SsoEnabled") _list path;
+     sso_enabled =
+       Some (value_for_key_or ~default:false sso_enabled_of_yojson "SsoEnabled" _list path);
      stage_reason = option_of_yojson (value_for_key stage_reason_of_yojson "StageReason") _list path;
      radius_status =
        option_of_yojson (value_for_key radius_status_of_yojson "RadiusStatus") _list path;

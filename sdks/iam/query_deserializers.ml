@@ -1065,7 +1065,7 @@ let policy_of_xml i =
      update_date = ( ! ) r_update_date;
      create_date = ( ! ) r_create_date;
      description = ( ! ) r_description;
-     is_attachable = ( ! ) r_is_attachable;
+     is_attachable = Some (Stdlib.Option.value (( ! ) r_is_attachable) ~default:false);
      permissions_boundary_usage_count = ( ! ) r_permissions_boundary_usage_count;
      attachment_count = ( ! ) r_attachment_count;
      default_version_id = ( ! ) r_default_version_id;
@@ -1167,7 +1167,7 @@ let policy_version_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      create_date = ( ! ) r_create_date;
-     is_default_version = ( ! ) r_is_default_version;
+     is_default_version = Some (Stdlib.Option.value (( ! ) r_is_default_version) ~default:false);
      version_id = ( ! ) r_version_id;
      document = ( ! ) r_document;
    }
@@ -1699,7 +1699,7 @@ let delegation_request_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      updated_time = ( ! ) r_updated_time;
-     only_send_by_owner = ( ! ) r_only_send_by_owner;
+     only_send_by_owner = Some (Stdlib.Option.value (( ! ) r_only_send_by_owner) ~default:false);
      rejection_reason = ( ! ) r_rejection_reason;
      notes = ( ! ) r_notes;
      redirect_url = ( ! ) r_redirect_url;
@@ -3347,7 +3347,11 @@ let position_of_xml i =
           r_line :=
             Some (Smaws_Lib.Xml.Parse.Read.sequence i "Line" (fun i _ -> line_number_of_xml i) ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ column = ( ! ) r_column; line = ( ! ) r_line } : position)
+  ({
+     column = Some (Stdlib.Option.value (( ! ) r_column) ~default:0);
+     line = Some (Stdlib.Option.value (( ! ) r_line) ~default:0);
+   }
+    : position)
 
 let statement_of_xml i =
   let r_end_position = ref None in
@@ -3636,7 +3640,11 @@ let organizations_decision_detail_of_xml i =
                  (fun i _ -> boolean_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ allowed_by_organizations = ( ! ) r_allowed_by_organizations } : organizations_decision_detail)
+  ({
+     allowed_by_organizations =
+       Some (Stdlib.Option.value (( ! ) r_allowed_by_organizations) ~default:false);
+   }
+    : organizations_decision_detail)
 
 let permissions_boundary_decision_detail_of_xml i =
   let r_allowed_by_permissions_boundary = ref None in
@@ -3649,7 +3657,10 @@ let permissions_boundary_decision_detail_of_xml i =
                  (fun i _ -> boolean_type_of_xml i)
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ allowed_by_permissions_boundary = ( ! ) r_allowed_by_permissions_boundary }
+  ({
+     allowed_by_permissions_boundary =
+       Some (Stdlib.Option.value (( ! ) r_allowed_by_permissions_boundary) ~default:false);
+   }
     : permissions_boundary_decision_detail)
 
 let eval_decision_source_type_of_xml i = Smaws_Lib.Xml.Parse.Read.data i
@@ -3901,7 +3912,7 @@ let simulate_policy_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      evaluation_results = ( ! ) r_evaluation_results;
    }
     : simulate_policy_response)
@@ -5065,12 +5076,15 @@ let password_policy_of_xml i =
      hard_expiry = ( ! ) r_hard_expiry;
      password_reuse_prevention = ( ! ) r_password_reuse_prevention;
      max_password_age = ( ! ) r_max_password_age;
-     expire_passwords = ( ! ) r_expire_passwords;
-     allow_users_to_change_password = ( ! ) r_allow_users_to_change_password;
-     require_lowercase_characters = ( ! ) r_require_lowercase_characters;
-     require_uppercase_characters = ( ! ) r_require_uppercase_characters;
-     require_numbers = ( ! ) r_require_numbers;
-     require_symbols = ( ! ) r_require_symbols;
+     expire_passwords = Some (Stdlib.Option.value (( ! ) r_expire_passwords) ~default:false);
+     allow_users_to_change_password =
+       Some (Stdlib.Option.value (( ! ) r_allow_users_to_change_password) ~default:false);
+     require_lowercase_characters =
+       Some (Stdlib.Option.value (( ! ) r_require_lowercase_characters) ~default:false);
+     require_uppercase_characters =
+       Some (Stdlib.Option.value (( ! ) r_require_uppercase_characters) ~default:false);
+     require_numbers = Some (Stdlib.Option.value (( ! ) r_require_numbers) ~default:false);
+     require_symbols = Some (Stdlib.Option.value (( ! ) r_require_symbols) ~default:false);
      minimum_password_length = ( ! ) r_minimum_password_length;
    }
     : password_policy)
@@ -5231,7 +5245,7 @@ let managed_policy_detail_of_xml i =
      update_date = ( ! ) r_update_date;
      create_date = ( ! ) r_create_date;
      description = ( ! ) r_description;
-     is_attachable = ( ! ) r_is_attachable;
+     is_attachable = Some (Stdlib.Option.value (( ! ) r_is_attachable) ~default:false);
      permissions_boundary_usage_count = ( ! ) r_permissions_boundary_usage_count;
      attachment_count = ( ! ) r_attachment_count;
      default_version_id = ( ! ) r_default_version_id;
@@ -5270,7 +5284,8 @@ let login_profile_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     password_reset_required = ( ! ) r_password_reset_required;
+     password_reset_required =
+       Some (Stdlib.Option.value (( ! ) r_password_reset_required) ~default:false);
      create_date = Smaws_Lib.Xml.Parse.required "CreateDate" (( ! ) r_create_date) i;
      user_name = Smaws_Lib.Xml.Parse.required "UserName" (( ! ) r_user_name) i;
    }
@@ -5307,7 +5322,7 @@ let list_virtual_mfa_devices_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      virtual_mfa_devices =
        Smaws_Lib.Xml.Parse.required "VirtualMFADevices" (( ! ) r_virtual_mfa_devices) i;
    }
@@ -5371,7 +5386,7 @@ let list_users_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      users = Smaws_Lib.Xml.Parse.required "Users" (( ! ) r_users) i;
    }
     : list_users_response)
@@ -5429,7 +5444,7 @@ let list_user_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_user_tags_response)
@@ -5494,7 +5509,7 @@ let list_user_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_user_policies_response)
@@ -5559,7 +5574,7 @@ let list_signing_certificates_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      certificates = Smaws_Lib.Xml.Parse.required "Certificates" (( ! ) r_certificates) i;
    }
     : list_signing_certificates_response)
@@ -5619,7 +5634,7 @@ let list_service_specific_credentials_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      marker = ( ! ) r_marker;
      service_specific_credentials = ( ! ) r_service_specific_credentials;
    }
@@ -5699,7 +5714,7 @@ let list_server_certificates_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      server_certificate_metadata_list =
        Smaws_Lib.Xml.Parse.required "ServerCertificateMetadataList"
          (( ! ) r_server_certificate_metadata_list)
@@ -5760,7 +5775,7 @@ let list_server_certificate_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_server_certificate_tags_response)
@@ -5827,7 +5842,7 @@ let list_ssh_public_keys_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      ssh_public_keys = ( ! ) r_ssh_public_keys;
    }
     : list_ssh_public_keys_response)
@@ -5903,7 +5918,7 @@ let list_saml_provider_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_saml_provider_tags_response)
@@ -5967,7 +5982,7 @@ let list_roles_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      roles = Smaws_Lib.Xml.Parse.required "Roles" (( ! ) r_roles) i;
    }
     : list_roles_response)
@@ -6025,7 +6040,7 @@ let list_role_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_role_tags_response)
@@ -6090,7 +6105,7 @@ let list_role_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_role_policies_response)
@@ -6152,7 +6167,11 @@ let list_policy_versions_response_of_xml i =
                      ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ marker = ( ! ) r_marker; is_truncated = ( ! ) r_is_truncated; versions = ( ! ) r_versions }
+  ({
+     marker = ( ! ) r_marker;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
+     versions = ( ! ) r_versions;
+   }
     : list_policy_versions_response)
 
 let list_policy_versions_request_of_xml i =
@@ -6209,7 +6228,7 @@ let list_policy_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_policy_tags_response)
@@ -6266,7 +6285,11 @@ let list_policies_response_of_xml i =
                    Smaws_Lib.Xml.Parse.Read.sequences i "member" (fun i _ -> policy_of_xml i) ())
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
-  ({ marker = ( ! ) r_marker; is_truncated = ( ! ) r_is_truncated; policies = ( ! ) r_policies }
+  ({
+     marker = ( ! ) r_marker;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
+     policies = ( ! ) r_policies;
+   }
     : list_policies_response)
 
 let list_policies_request_of_xml i =
@@ -6355,7 +6378,7 @@ let list_policies_granting_service_access_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policies_granting_service_access =
        Smaws_Lib.Xml.Parse.required "PoliciesGrantingServiceAccess"
          (( ! ) r_policies_granting_service_access)
@@ -6491,7 +6514,7 @@ let list_open_id_connect_provider_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_open_id_connect_provider_tags_response)
@@ -6558,7 +6581,7 @@ let list_mfa_devices_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      mfa_devices = Smaws_Lib.Xml.Parse.required "MFADevices" (( ! ) r_mfa_devices) i;
    }
     : list_mfa_devices_response)
@@ -6616,7 +6639,7 @@ let list_mfa_device_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_mfa_device_tags_response)
@@ -6682,7 +6705,7 @@ let list_instance_profiles_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      instance_profiles =
        Smaws_Lib.Xml.Parse.required "InstanceProfiles" (( ! ) r_instance_profiles) i;
    }
@@ -6744,7 +6767,7 @@ let list_instance_profiles_for_role_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      instance_profiles =
        Smaws_Lib.Xml.Parse.required "InstanceProfiles" (( ! ) r_instance_profiles) i;
    }
@@ -6807,7 +6830,7 @@ let list_instance_profile_tags_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      tags = Smaws_Lib.Xml.Parse.required "Tags" (( ! ) r_tags) i;
    }
     : list_instance_profile_tags_response)
@@ -6871,7 +6894,7 @@ let list_groups_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      groups = Smaws_Lib.Xml.Parse.required "Groups" (( ! ) r_groups) i;
    }
     : list_groups_response)
@@ -6929,7 +6952,7 @@ let list_groups_for_user_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      groups = Smaws_Lib.Xml.Parse.required "Groups" (( ! ) r_groups) i;
    }
     : list_groups_for_user_response)
@@ -6994,7 +7017,7 @@ let list_group_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policy_names = Smaws_Lib.Xml.Parse.required "PolicyNames" (( ! ) r_policy_names) i;
    }
     : list_group_policies_response)
@@ -7079,7 +7102,7 @@ let list_entities_for_policy_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policy_roles = ( ! ) r_policy_roles;
      policy_users = ( ! ) r_policy_users;
      policy_groups = ( ! ) r_policy_groups;
@@ -7163,7 +7186,7 @@ let list_delegation_requests_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      marker = ( ! ) r_marker;
      delegation_requests = ( ! ) r_delegation_requests;
    }
@@ -7223,7 +7246,7 @@ let list_attached_user_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      attached_policies = ( ! ) r_attached_policies;
    }
     : list_attached_user_policies_response)
@@ -7297,7 +7320,7 @@ let list_attached_role_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      attached_policies = ( ! ) r_attached_policies;
    }
     : list_attached_role_policies_response)
@@ -7371,7 +7394,7 @@ let list_attached_group_policies_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      attached_policies = ( ! ) r_attached_policies;
    }
     : list_attached_group_policies_response)
@@ -7445,7 +7468,7 @@ let list_account_aliases_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      account_aliases = Smaws_Lib.Xml.Parse.required "AccountAliases" (( ! ) r_account_aliases) i;
    }
     : list_account_aliases_response)
@@ -7498,7 +7521,7 @@ let list_access_keys_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      access_key_metadata =
        Smaws_Lib.Xml.Parse.required "AccessKeyMetadata" (( ! ) r_access_key_metadata) i;
    }
@@ -7774,7 +7797,7 @@ let get_service_last_accessed_details_with_entities_response_of_xml i =
   ({
      error = ( ! ) r_error;
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      entity_details_list =
        Smaws_Lib.Xml.Parse.required "EntityDetailsList" (( ! ) r_entity_details_list) i;
      job_completion_date =
@@ -7903,7 +7926,7 @@ let get_service_last_accessed_details_response_of_xml i =
   ({
      error = ( ! ) r_error;
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      job_completion_date =
        Smaws_Lib.Xml.Parse.required "JobCompletionDate" (( ! ) r_job_completion_date) i;
      services_last_accessed =
@@ -8265,7 +8288,7 @@ let get_outbound_web_identity_federation_info_response_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     jwt_vending_enabled = ( ! ) r_jwt_vending_enabled;
+     jwt_vending_enabled = Some (Stdlib.Option.value (( ! ) r_jwt_vending_enabled) ~default:false);
      issuer_identifier = ( ! ) r_issuer_identifier;
    }
     : get_outbound_web_identity_federation_info_response)
@@ -8431,7 +8454,7 @@ let get_organizations_access_report_response_of_xml i =
   ({
      error_details = ( ! ) r_error_details;
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      access_details = ( ! ) r_access_details;
      number_of_services_not_accessed = ( ! ) r_number_of_services_not_accessed;
      number_of_services_accessible = ( ! ) r_number_of_services_accessible;
@@ -8783,7 +8806,7 @@ let get_group_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      users = Smaws_Lib.Xml.Parse.required "Users" (( ! ) r_users) i;
      group = Smaws_Lib.Xml.Parse.required "Group" (( ! ) r_group) i;
    }
@@ -9174,7 +9197,7 @@ let get_account_authorization_details_response_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      marker = ( ! ) r_marker;
-     is_truncated = ( ! ) r_is_truncated;
+     is_truncated = Some (Stdlib.Option.value (( ! ) r_is_truncated) ~default:false);
      policies = ( ! ) r_policies;
      role_detail_list = ( ! ) r_role_detail_list;
      group_detail_list = ( ! ) r_group_detail_list;

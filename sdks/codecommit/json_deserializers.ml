@@ -166,7 +166,7 @@ let merge_metadata_of_yojson tree path =
      merge_commit_id =
        option_of_yojson (value_for_key commit_id_of_yojson "mergeCommitId") _list path;
      merged_by = option_of_yojson (value_for_key arn_of_yojson "mergedBy") _list path;
-     is_merged = option_of_yojson (value_for_key is_merged_of_yojson "isMerged") _list path;
+     is_merged = Some (value_for_key_or ~default:false is_merged_of_yojson "isMerged" _list path);
    }
     : merge_metadata)
 
@@ -514,7 +514,8 @@ let comment_of_yojson tree path =
        option_of_yojson
          (value_for_key client_request_token_of_yojson "clientRequestToken")
          _list path;
-     deleted = option_of_yojson (value_for_key is_comment_deleted_of_yojson "deleted") _list path;
+     deleted =
+       Some (value_for_key_or ~default:false is_comment_deleted_of_yojson "deleted" _list path);
      author_arn = option_of_yojson (value_for_key arn_of_yojson "authorArn") _list path;
      last_modified_date =
        option_of_yojson (value_for_key last_modified_date_of_yojson "lastModifiedDate") _list path;
@@ -987,7 +988,7 @@ let is_move_of_yojson = bool_of_yojson
 let source_file_specifier_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     is_move = option_of_yojson (value_for_key is_move_of_yojson "isMove") _list path;
+     is_move = Some (value_for_key_or ~default:false is_move_of_yojson "isMove" _list path);
      file_path = value_for_key path_of_yojson "filePath" _list path;
    }
     : source_file_specifier)
@@ -2047,7 +2048,7 @@ let merge_hunk_of_yojson tree path =
        option_of_yojson (value_for_key merge_hunk_detail_of_yojson "destination") _list path;
      source = option_of_yojson (value_for_key merge_hunk_detail_of_yojson "source") _list path;
      is_conflict =
-       option_of_yojson (value_for_key is_hunk_conflict_of_yojson "isConflict") _list path;
+       Some (value_for_key_or ~default:false is_hunk_conflict_of_yojson "isConflict" _list path);
    }
     : merge_hunk)
 
@@ -2495,7 +2496,8 @@ let get_pull_request_override_state_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      overrider = option_of_yojson (value_for_key arn_of_yojson "overrider") _list path;
-     overridden = option_of_yojson (value_for_key overridden_of_yojson "overridden") _list path;
+     overridden =
+       Some (value_for_key_or ~default:false overridden_of_yojson "overridden" _list path);
    }
     : get_pull_request_override_state_output)
 
@@ -2576,9 +2578,9 @@ let file_size_of_yojson = long_of_yojson
 let file_sizes_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     base = option_of_yojson (value_for_key file_size_of_yojson "base") _list path;
-     destination = option_of_yojson (value_for_key file_size_of_yojson "destination") _list path;
-     source = option_of_yojson (value_for_key file_size_of_yojson "source") _list path;
+     base = Some (value_for_key_or ~default:0L file_size_of_yojson "base" _list path);
+     destination = Some (value_for_key_or ~default:0L file_size_of_yojson "destination" _list path);
+     source = Some (value_for_key_or ~default:0L file_size_of_yojson "source" _list path);
    }
     : file_sizes)
 
@@ -2598,19 +2600,21 @@ let conflict_metadata_of_yojson tree path =
      merge_operations =
        option_of_yojson (value_for_key merge_operations_of_yojson "mergeOperations") _list path;
      object_type_conflict =
-       option_of_yojson
-         (value_for_key is_object_type_conflict_of_yojson "objectTypeConflict")
-         _list path;
+       Some
+         (value_for_key_or ~default:false is_object_type_conflict_of_yojson "objectTypeConflict"
+            _list path);
      file_mode_conflict =
-       option_of_yojson
-         (value_for_key is_file_mode_conflict_of_yojson "fileModeConflict")
-         _list path;
+       Some
+         (value_for_key_or ~default:false is_file_mode_conflict_of_yojson "fileModeConflict" _list
+            path);
      content_conflict =
-       option_of_yojson (value_for_key is_content_conflict_of_yojson "contentConflict") _list path;
+       Some
+         (value_for_key_or ~default:false is_content_conflict_of_yojson "contentConflict" _list path);
      is_binary_file =
        option_of_yojson (value_for_key is_binary_file_of_yojson "isBinaryFile") _list path;
      number_of_conflicts =
-       option_of_yojson (value_for_key number_of_conflicts_of_yojson "numberOfConflicts") _list path;
+       Some
+         (value_for_key_or ~default:0 number_of_conflicts_of_yojson "numberOfConflicts" _list path);
      object_types = option_of_yojson (value_for_key object_types_of_yojson "objectTypes") _list path;
      file_modes = option_of_yojson (value_for_key file_modes_of_yojson "fileModes") _list path;
      file_sizes = option_of_yojson (value_for_key file_sizes_of_yojson "fileSizes") _list path;
@@ -2630,7 +2634,7 @@ let get_merge_conflicts_output_of_yojson tree path =
      base_commit_id = option_of_yojson (value_for_key object_id_of_yojson "baseCommitId") _list path;
      source_commit_id = value_for_key object_id_of_yojson "sourceCommitId" _list path;
      destination_commit_id = value_for_key object_id_of_yojson "destinationCommitId" _list path;
-     mergeable = value_for_key is_mergeable_of_yojson "mergeable" _list path;
+     mergeable = value_for_key_or ~default:false is_mergeable_of_yojson "mergeable" _list path;
    }
     : get_merge_conflicts_output)
 
@@ -2749,7 +2753,7 @@ let get_file_output_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      file_content = value_for_key file_content_of_yojson "fileContent" _list path;
-     file_size = value_for_key object_size_of_yojson "fileSize" _list path;
+     file_size = value_for_key_or ~default:0L object_size_of_yojson "fileSize" _list path;
      file_mode = value_for_key file_mode_type_enum_of_yojson "fileMode" _list path;
      file_path = value_for_key path_of_yojson "filePath" _list path;
      blob_id = value_for_key object_id_of_yojson "blobId" _list path;
@@ -3060,8 +3064,9 @@ let evaluation_of_yojson tree path =
        option_of_yojson
          (value_for_key approval_rules_satisfied_list_of_yojson "approvalRulesSatisfied")
          _list path;
-     overridden = option_of_yojson (value_for_key overridden_of_yojson "overridden") _list path;
-     approved = option_of_yojson (value_for_key approved_of_yojson "approved") _list path;
+     overridden =
+       Some (value_for_key_or ~default:false overridden_of_yojson "overridden" _list path);
+     approved = Some (value_for_key_or ~default:false approved_of_yojson "approved" _list path);
    }
     : evaluation)
 

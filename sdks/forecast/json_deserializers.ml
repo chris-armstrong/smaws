@@ -1769,9 +1769,9 @@ let describe_dataset_import_job_response_of_yojson tree path =
      geolocation_format =
        option_of_yojson (value_for_key geolocation_format_of_yojson "GeolocationFormat") _list path;
      use_geolocation_for_time_zone =
-       option_of_yojson
-         (value_for_key use_geolocation_for_time_zone_of_yojson "UseGeolocationForTimeZone")
-         _list path;
+       Some
+         (value_for_key_or ~default:false use_geolocation_for_time_zone_of_yojson
+            "UseGeolocationForTimeZone" _list path);
      time_zone = option_of_yojson (value_for_key time_zone_of_yojson "TimeZone") _list path;
      timestamp_format =
        option_of_yojson (value_for_key timestamp_format_of_yojson "TimestampFormat") _list path;

@@ -288,7 +288,8 @@ let requested_service_quota_change_of_yojson tree path =
          (value_for_key applied_level_enum_of_yojson "QuotaRequestedAtLevel")
          _list path;
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      quota_arn = option_of_yojson (value_for_key quota_arn_of_yojson "QuotaArn") _list path;
      requester = option_of_yojson (value_for_key requester_of_yojson "Requester") _list path;
      last_updated = option_of_yojson (value_for_key date_time_of_yojson "LastUpdated") _list path;
@@ -346,7 +347,8 @@ let aws_region_of_yojson = string_of_yojson
 let service_quota_increase_request_in_template_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
      aws_region = option_of_yojson (value_for_key aws_region_of_yojson "AwsRegion") _list path;
      desired_value =
@@ -514,9 +516,10 @@ let service_quota_of_yojson tree path =
      error_reason = option_of_yojson (value_for_key error_reason_of_yojson "ErrorReason") _list path;
      period = option_of_yojson (value_for_key quota_period_of_yojson "Period") _list path;
      usage_metric = option_of_yojson (value_for_key metric_info_of_yojson "UsageMetric") _list path;
-     global_quota = option_of_yojson (value_for_key global_quota_of_yojson "GlobalQuota") _list path;
+     global_quota =
+       Some (value_for_key_or ~default:false global_quota_of_yojson "GlobalQuota" _list path);
      adjustable =
-       option_of_yojson (value_for_key quota_adjustable_of_yojson "Adjustable") _list path;
+       Some (value_for_key_or ~default:false quota_adjustable_of_yojson "Adjustable" _list path);
      unit_ = option_of_yojson (value_for_key quota_unit_of_yojson "Unit") _list path;
      value = option_of_yojson (value_for_key quota_value_of_yojson "Value") _list path;
      quota_name = option_of_yojson (value_for_key quota_name_of_yojson "QuotaName") _list path;
@@ -708,7 +711,7 @@ let quota_utilization_info_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      adjustable =
-       option_of_yojson (value_for_key quota_adjustable_of_yojson "Adjustable") _list path;
+       Some (value_for_key_or ~default:false quota_adjustable_of_yojson "Adjustable" _list path);
      service_name = option_of_yojson (value_for_key service_name_of_yojson "ServiceName") _list path;
      applied_value =
        option_of_yojson (value_for_key applied_value_of_yojson "AppliedValue") _list path;

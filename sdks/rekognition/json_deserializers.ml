@@ -211,7 +211,7 @@ let boolean__of_yojson = bool_of_yojson
 
 let stream_processor_data_sharing_preference_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
-  ({ opt_in = value_for_key boolean__of_yojson "OptIn" _list path }
+  ({ opt_in = value_for_key_or ~default:false boolean__of_yojson "OptIn" _list path }
     : stream_processor_data_sharing_preference)
 
 let stream_processor_parameter_to_delete_of_yojson (tree : t) path =
@@ -460,7 +460,7 @@ let smile_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : smile)
 
@@ -468,7 +468,7 @@ let eyeglasses_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : eyeglasses)
 
@@ -476,7 +476,7 @@ let sunglasses_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : sunglasses)
 
@@ -501,7 +501,7 @@ let beard_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : beard)
 
@@ -509,7 +509,7 @@ let mustache_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : mustache)
 
@@ -517,7 +517,7 @@ let eye_open_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : eye_open)
 
@@ -525,7 +525,7 @@ let mouth_open_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : mouth_open)
 
@@ -625,7 +625,7 @@ let face_occluded_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
    }
     : face_occluded)
 
@@ -770,7 +770,7 @@ let text_detection_result_of_yojson tree path =
   ({
      text_detection =
        option_of_yojson (value_for_key text_detection_of_yojson "TextDetection") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : text_detection_result)
 
@@ -782,7 +782,7 @@ let text_detection_list_of_yojson tree path = list_of_yojson text_detection_of_y
 let testing_data_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     auto_create = option_of_yojson (value_for_key boolean__of_yojson "AutoCreate") _list path;
+     auto_create = Some (value_for_key_or ~default:false boolean__of_yojson "AutoCreate" _list path);
      assets = option_of_yojson (value_for_key assets_of_yojson "Assets") _list path;
    }
     : testing_data)
@@ -1587,9 +1587,9 @@ let segment_detection_of_yojson tree path =
        option_of_yojson (value_for_key timecode_of_yojson "StartTimecodeSMPTE") _list path;
      duration_millis = option_of_yojson (value_for_key u_long_of_yojson "DurationMillis") _list path;
      end_timestamp_millis =
-       option_of_yojson (value_for_key timestamp_of_yojson "EndTimestampMillis") _list path;
+       Some (value_for_key_or ~default:0L timestamp_of_yojson "EndTimestampMillis" _list path);
      start_timestamp_millis =
-       option_of_yojson (value_for_key timestamp_of_yojson "StartTimestampMillis") _list path;
+       Some (value_for_key_or ~default:0L timestamp_of_yojson "StartTimestampMillis" _list path);
      type_ = option_of_yojson (value_for_key segment_type_of_yojson "Type") _list path;
    }
     : segment_detection)
@@ -2430,7 +2430,7 @@ let person_detail_of_yojson tree path =
   ({
      face = option_of_yojson (value_for_key face_detail_of_yojson "Face") _list path;
      bounding_box = option_of_yojson (value_for_key bounding_box_of_yojson "BoundingBox") _list path;
-     index = option_of_yojson (value_for_key person_index_of_yojson "Index") _list path;
+     index = Some (value_for_key_or ~default:0L person_index_of_yojson "Index" _list path);
    }
     : person_detail)
 
@@ -2438,7 +2438,7 @@ let person_detection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      person = option_of_yojson (value_for_key person_detail_of_yojson "Person") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : person_detection)
 
@@ -2582,7 +2582,7 @@ let label_detection_of_yojson tree path =
      start_timestamp_millis =
        option_of_yojson (value_for_key u_long_of_yojson "StartTimestampMillis") _list path;
      label = option_of_yojson (value_for_key label_of_yojson "Label") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : label_detection)
 
@@ -2663,7 +2663,7 @@ let person_match_of_yojson tree path =
      face_matches =
        option_of_yojson (value_for_key face_match_list_of_yojson "FaceMatches") _list path;
      person = option_of_yojson (value_for_key person_detail_of_yojson "Person") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : person_match)
 
@@ -2771,7 +2771,7 @@ let face_detection_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      face = option_of_yojson (value_for_key face_detail_of_yojson "Face") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : face_detection)
 
@@ -2835,7 +2835,7 @@ let content_moderation_detection_of_yojson tree path =
        option_of_yojson (value_for_key u_long_of_yojson "StartTimestampMillis") _list path;
      moderation_label =
        option_of_yojson (value_for_key moderation_label_of_yojson "ModerationLabel") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : content_moderation_detection)
 
@@ -2931,7 +2931,7 @@ let celebrity_recognition_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      celebrity = option_of_yojson (value_for_key celebrity_detail_of_yojson "Celebrity") _list path;
-     timestamp = option_of_yojson (value_for_key timestamp_of_yojson "Timestamp") _list path;
+     timestamp = Some (value_for_key_or ~default:0L timestamp_of_yojson "Timestamp" _list path);
    }
     : celebrity_recognition)
 
@@ -3105,7 +3105,7 @@ let protective_equipment_type_of_yojson (tree : t) path =
 let covers_body_part_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     value = option_of_yojson (value_for_key boolean__of_yojson "Value") _list path;
+     value = Some (value_for_key_or ~default:false boolean__of_yojson "Value" _list path);
      confidence = option_of_yojson (value_for_key percent_of_yojson "Confidence") _list path;
    }
     : covers_body_part)
@@ -3401,9 +3401,9 @@ let detect_labels_image_properties_settings_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_dominant_colors =
-       option_of_yojson
-         (value_for_key detect_labels_max_dominant_colors_of_yojson "MaxDominantColors")
-         _list path;
+       Some
+         (value_for_key_or ~default:0 detect_labels_max_dominant_colors_of_yojson
+            "MaxDominantColors" _list path);
    }
     : detect_labels_image_properties_settings)
 

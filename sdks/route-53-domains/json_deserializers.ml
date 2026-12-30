@@ -40,7 +40,7 @@ let price_of_yojson = double_of_yojson
 let billing_record_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     price = option_of_yojson (value_for_key price_of_yojson "Price") _list path;
+     price = Some (value_for_key_or ~default:0. price_of_yojson "Price" _list path);
      bill_date = option_of_yojson (value_for_key timestamp_of_yojson "BillDate") _list path;
      invoice_id = option_of_yojson (value_for_key invoice_id_of_yojson "InvoiceId") _list path;
      operation = option_of_yojson (value_for_key operation_type_of_yojson "Operation") _list path;
@@ -535,7 +535,7 @@ let consent_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      currency = value_for_key currency_of_yojson "Currency" _list path;
-     max_price = value_for_key price_of_yojson "MaxPrice" _list path;
+     max_price = value_for_key_or ~default:0. price_of_yojson "MaxPrice" _list path;
    }
     : consent)
 
@@ -750,7 +750,7 @@ let renew_domain_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      current_expiry_year =
-       value_for_key current_expiry_year_of_yojson "CurrentExpiryYear" _list path;
+       value_for_key_or ~default:0 current_expiry_year_of_yojson "CurrentExpiryYear" _list path;
      duration_in_years =
        option_of_yojson (value_for_key duration_in_years_of_yojson "DurationInYears") _list path;
      domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
@@ -827,7 +827,7 @@ let price_with_currency_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      currency = value_for_key currency_of_yojson "Currency" _list path;
-     price = value_for_key price_of_yojson "Price" _list path;
+     price = value_for_key_or ~default:0. price_of_yojson "Price" _list path;
    }
     : price_with_currency)
 
@@ -1045,7 +1045,7 @@ let get_domain_suggestions_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      only_available = value_for_key boolean__of_yojson "OnlyAvailable" _list path;
-     suggestion_count = value_for_key integer_of_yojson "SuggestionCount" _list path;
+     suggestion_count = value_for_key_or ~default:0 integer_of_yojson "SuggestionCount" _list path;
      domain_name = value_for_key domain_name_of_yojson "DomainName" _list path;
    }
     : get_domain_suggestions_request)

@@ -79,7 +79,7 @@ let monetary_amount_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      unit_ = value_for_key currency_code_of_yojson "unit" _list path;
-     amount = value_for_key generic_double_of_yojson "amount" _list path;
+     amount = value_for_key_or ~default:0. generic_double_of_yojson "amount" _list path;
    }
     : monetary_amount)
 
@@ -101,12 +101,7 @@ let match_options_of_yojson tree path = list_of_yojson match_option_of_yojson tr
 let activity_id_of_yojson = string_of_yojson
 
 let activity_reward_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "credit" -> Credit (monetary_amount_of_yojson value_ path)
    | _ as unknown -> raise (deserialize_unknown_enum_value_error path "ActivityReward" unknown)
@@ -188,11 +183,12 @@ let free_tier_usage_of_yojson tree path =
      description =
        option_of_yojson (value_for_key generic_string_of_yojson "description") _list path;
      unit_ = option_of_yojson (value_for_key generic_string_of_yojson "unit") _list path;
-     limit = option_of_yojson (value_for_key generic_double_of_yojson "limit") _list path;
+     limit = Some (value_for_key_or ~default:0. generic_double_of_yojson "limit" _list path);
      forecasted_usage_amount =
-       option_of_yojson (value_for_key generic_double_of_yojson "forecastedUsageAmount") _list path;
+       Some
+         (value_for_key_or ~default:0. generic_double_of_yojson "forecastedUsageAmount" _list path);
      actual_usage_amount =
-       option_of_yojson (value_for_key generic_double_of_yojson "actualUsageAmount") _list path;
+       Some (value_for_key_or ~default:0. generic_double_of_yojson "actualUsageAmount" _list path);
      region = option_of_yojson (value_for_key generic_string_of_yojson "region") _list path;
      usage_type = option_of_yojson (value_for_key generic_string_of_yojson "usageType") _list path;
      operation = option_of_yojson (value_for_key generic_string_of_yojson "operation") _list path;

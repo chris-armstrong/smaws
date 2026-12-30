@@ -90,7 +90,7 @@ let integer_of_yojson = int_of_yojson
 let too_many_requests_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -99,7 +99,7 @@ let too_many_requests_exception_of_yojson tree path =
 let not_found_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -108,7 +108,7 @@ let not_found_exception_of_yojson tree path =
 let limit_exceeded_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -117,7 +117,7 @@ let limit_exceeded_exception_of_yojson tree path =
 let internal_server_error_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -126,7 +126,7 @@ let internal_server_error_exception_of_yojson tree path =
 let forbidden_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -135,7 +135,7 @@ let forbidden_exception_of_yojson tree path =
 let conflict_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -144,7 +144,7 @@ let conflict_exception_of_yojson tree path =
 let bad_request_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }
@@ -169,7 +169,7 @@ let untag_resource_request_of_yojson tree path =
 let concurrent_access_exception_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     code = option_of_yojson (value_for_key integer_of_yojson "code") _list path;
+     code = Some (value_for_key_or ~default:0 integer_of_yojson "code" _list path);
      class_name = option_of_yojson (value_for_key string__of_yojson "className") _list path;
      message = option_of_yojson (value_for_key string__of_yojson "message") _list path;
    }

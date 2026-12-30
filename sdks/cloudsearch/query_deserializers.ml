@@ -81,7 +81,7 @@ let option_status_of_xml i =
   ({
      pending_deletion = ( ! ) r_pending_deletion;
      state = Smaws_Lib.Xml.Parse.required "State" (( ! ) r_state) i;
-     update_version = ( ! ) r_update_version;
+     update_version = Some (Stdlib.Option.value (( ! ) r_update_version) ~default:0);
      update_date = Smaws_Lib.Xml.Parse.required "UpdateDate" (( ! ) r_update_date) i;
      creation_date = Smaws_Lib.Xml.Parse.required "CreationDate" (( ! ) r_creation_date) i;
    }
@@ -274,8 +274,10 @@ let scaling_parameters_of_xml i =
                  ())
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
-     desired_partition_count = ( ! ) r_desired_partition_count;
-     desired_replication_count = ( ! ) r_desired_replication_count;
+     desired_partition_count =
+       Some (Stdlib.Option.value (( ! ) r_desired_partition_count) ~default:0);
+     desired_replication_count =
+       Some (Stdlib.Option.value (( ! ) r_desired_replication_count) ~default:0);
      desired_instance_type = ( ! ) r_desired_instance_type;
    }
     : scaling_parameters)
@@ -466,7 +468,7 @@ let availability_options_status_of_xml i =
       | _ -> Smaws_Lib.Xml.Parse.Read.skip_element i);
   ({
      status = Smaws_Lib.Xml.Parse.required "Status" (( ! ) r_status) i;
-     options = Smaws_Lib.Xml.Parse.required "Options" (( ! ) r_options) i;
+     options = Stdlib.Option.value (( ! ) r_options) ~default:false;
    }
     : availability_options_status)
 

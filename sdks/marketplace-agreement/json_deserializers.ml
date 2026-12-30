@@ -342,7 +342,10 @@ let tax_configuration_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      tax_estimation =
-       option_of_yojson (value_for_key tax_estimation_of_yojson "taxEstimation") _list path;
+       Some
+         (value_for_key_or
+            ~default:(DISABLED : tax_estimation)
+            tax_estimation_of_yojson "taxEstimation" _list path);
    }
     : tax_configuration)
 
@@ -683,7 +686,8 @@ let schedule_list_of_yojson tree path = list_of_yojson schedule_item_of_yojson t
 let dimension_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     dimension_value = value_for_key zero_value_integer_of_yojson "dimensionValue" _list path;
+     dimension_value =
+       value_for_key_or ~default:0 zero_value_integer_of_yojson "dimensionValue" _list path;
      dimension_key = value_for_key bounded_string_of_yojson "dimensionKey" _list path;
    }
     : dimension)
@@ -706,12 +710,7 @@ let renewal_term_configuration_of_yojson tree path =
     : renewal_term_configuration)
 
 let requested_term_configuration_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "variablePaymentTermConfiguration" ->
        VariablePaymentTermConfiguration (variable_payment_term_configuration_of_yojson value_ path)
@@ -1245,9 +1244,9 @@ let grant_item_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      max_quantity =
-       option_of_yojson
-         (value_for_key positive_integer_with_default_value_one_of_yojson "maxQuantity")
-         _list path;
+       Some
+         (value_for_key_or ~default:1 positive_integer_with_default_value_one_of_yojson
+            "maxQuantity" _list path);
      dimension_key =
        option_of_yojson (value_for_key bounded_string_of_yojson "dimensionKey") _list path;
    }
@@ -1381,12 +1380,7 @@ let fixed_upfront_pricing_term_of_yojson tree path =
     : fixed_upfront_pricing_term)
 
 let accepted_term_of_yojson (tree : t) path =
-  let _list = assoc_of_yojson tree path in
-  let key, value_ =
-    match _list with
-    | (key, value_) :: _ -> (key, value_)
-    | _ -> raise (deserialize_wrong_type_error path "union")
-  in
+  let key, value_ = union_member_of_yojson tree path in
   (match key with
    | "variablePaymentTerm" -> VariablePaymentTerm (variable_payment_term_of_yojson value_ path)
    | "fixedUpfrontPricingTerm" ->

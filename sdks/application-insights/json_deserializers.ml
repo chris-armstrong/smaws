@@ -167,7 +167,7 @@ let log_pattern_rank_of_yojson = int_of_yojson
 let log_pattern_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rank = option_of_yojson (value_for_key log_pattern_rank_of_yojson "Rank") _list path;
+     rank = Some (value_for_key_or ~default:0 log_pattern_rank_of_yojson "Rank" _list path);
      pattern = option_of_yojson (value_for_key log_pattern_regex_of_yojson "Pattern") _list path;
      pattern_name =
        option_of_yojson (value_for_key log_pattern_name_of_yojson "PatternName") _list path;
@@ -1216,7 +1216,7 @@ let create_log_pattern_response_of_yojson tree path =
 let create_log_pattern_request_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     rank = value_for_key log_pattern_rank_of_yojson "Rank" _list path;
+     rank = value_for_key_or ~default:0 log_pattern_rank_of_yojson "Rank" _list path;
      pattern = value_for_key log_pattern_regex_of_yojson "Pattern" _list path;
      pattern_name = value_for_key log_pattern_name_of_yojson "PatternName" _list path;
      pattern_set_name = value_for_key log_pattern_set_name_of_yojson "PatternSetName" _list path;

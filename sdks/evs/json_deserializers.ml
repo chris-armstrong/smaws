@@ -746,9 +746,9 @@ let initial_vlans_of_yojson tree path =
      hcx_network_acl_id =
        option_of_yojson (value_for_key network_acl_id_of_yojson "hcxNetworkAclId") _list path;
      is_hcx_public =
-       option_of_yojson
-         (value_for_key Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson "isHcxPublic")
-         _list path;
+       Some
+         (value_for_key_or ~default:false Smaws_Lib.Smithy_api.Json_deserializers.boolean__of_yojson
+            "isHcxPublic" _list path);
      expansion_vlan2 = value_for_key initial_vlan_info_of_yojson "expansionVlan2" _list path;
      expansion_vlan1 = value_for_key initial_vlan_info_of_yojson "expansionVlan1" _list path;
      hcx = value_for_key initial_vlan_info_of_yojson "hcx" _list path;

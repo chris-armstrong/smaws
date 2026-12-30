@@ -525,19 +525,23 @@ let asn1_subject_of_yojson tree path =
 let key_usage_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     decipher_only = option_of_yojson (value_for_key boolean__of_yojson "DecipherOnly") _list path;
-     encipher_only = option_of_yojson (value_for_key boolean__of_yojson "EncipherOnly") _list path;
-     crl_sign = option_of_yojson (value_for_key boolean__of_yojson "CRLSign") _list path;
-     key_cert_sign = option_of_yojson (value_for_key boolean__of_yojson "KeyCertSign") _list path;
-     key_agreement = option_of_yojson (value_for_key boolean__of_yojson "KeyAgreement") _list path;
+     decipher_only =
+       Some (value_for_key_or ~default:false boolean__of_yojson "DecipherOnly" _list path);
+     encipher_only =
+       Some (value_for_key_or ~default:false boolean__of_yojson "EncipherOnly" _list path);
+     crl_sign = Some (value_for_key_or ~default:false boolean__of_yojson "CRLSign" _list path);
+     key_cert_sign =
+       Some (value_for_key_or ~default:false boolean__of_yojson "KeyCertSign" _list path);
+     key_agreement =
+       Some (value_for_key_or ~default:false boolean__of_yojson "KeyAgreement" _list path);
      data_encipherment =
-       option_of_yojson (value_for_key boolean__of_yojson "DataEncipherment") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DataEncipherment" _list path);
      key_encipherment =
-       option_of_yojson (value_for_key boolean__of_yojson "KeyEncipherment") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "KeyEncipherment" _list path);
      non_repudiation =
-       option_of_yojson (value_for_key boolean__of_yojson "NonRepudiation") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "NonRepudiation" _list path);
      digital_signature =
-       option_of_yojson (value_for_key boolean__of_yojson "DigitalSignature") _list path;
+       Some (value_for_key_or ~default:false boolean__of_yojson "DigitalSignature" _list path);
    }
     : key_usage)
 

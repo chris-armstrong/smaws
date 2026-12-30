@@ -246,7 +246,7 @@ let batch_result_error_entry_of_yojson tree path =
   ({
      message = option_of_yojson (value_for_key string__of_yojson "Message") _list path;
      code = value_for_key string__of_yojson "Code" _list path;
-     sender_fault = value_for_key boolean__of_yojson "SenderFault" _list path;
+     sender_fault = value_for_key_or ~default:false boolean__of_yojson "SenderFault" _list path;
      id = value_for_key string__of_yojson "Id" _list path;
    }
     : batch_result_error_entry)
@@ -515,14 +515,15 @@ let list_message_move_tasks_result_entry_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      started_timestamp =
-       option_of_yojson (value_for_key long_of_yojson "StartedTimestamp") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "StartedTimestamp" _list path);
      failure_reason = option_of_yojson (value_for_key string__of_yojson "FailureReason") _list path;
      approximate_number_of_messages_to_move =
        option_of_yojson
          (value_for_key nullable_long_of_yojson "ApproximateNumberOfMessagesToMove")
          _list path;
      approximate_number_of_messages_moved =
-       option_of_yojson (value_for_key long_of_yojson "ApproximateNumberOfMessagesMoved") _list path;
+       Some
+         (value_for_key_or ~default:0L long_of_yojson "ApproximateNumberOfMessagesMoved" _list path);
      max_number_of_messages_per_second =
        option_of_yojson
          (value_for_key nullable_integer_of_yojson "MaxNumberOfMessagesPerSecond")
@@ -725,7 +726,8 @@ let cancel_message_move_task_result_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      approximate_number_of_messages_moved =
-       option_of_yojson (value_for_key long_of_yojson "ApproximateNumberOfMessagesMoved") _list path;
+       Some
+         (value_for_key_or ~default:0L long_of_yojson "ApproximateNumberOfMessagesMoved" _list path);
    }
     : cancel_message_move_task_result)
 

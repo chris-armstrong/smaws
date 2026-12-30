@@ -1179,19 +1179,19 @@ let task_execution_folders_listed_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      at_destination_for_delete =
-       option_of_yojson (value_for_key long_of_yojson "AtDestinationForDelete") _list path;
-     at_source = option_of_yojson (value_for_key long_of_yojson "AtSource") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "AtDestinationForDelete" _list path);
+     at_source = Some (value_for_key_or ~default:0L long_of_yojson "AtSource" _list path);
    }
     : task_execution_folders_listed_detail)
 
 let task_execution_folders_failed_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     delete = option_of_yojson (value_for_key long_of_yojson "Delete") _list path;
-     verify = option_of_yojson (value_for_key long_of_yojson "Verify") _list path;
-     transfer = option_of_yojson (value_for_key long_of_yojson "Transfer") _list path;
-     prepare = option_of_yojson (value_for_key long_of_yojson "Prepare") _list path;
-     list_ = option_of_yojson (value_for_key long_of_yojson "List") _list path;
+     delete = Some (value_for_key_or ~default:0L long_of_yojson "Delete" _list path);
+     verify = Some (value_for_key_or ~default:0L long_of_yojson "Verify" _list path);
+     transfer = Some (value_for_key_or ~default:0L long_of_yojson "Transfer" _list path);
+     prepare = Some (value_for_key_or ~default:0L long_of_yojson "Prepare" _list path);
+     list_ = Some (value_for_key_or ~default:0L long_of_yojson "List" _list path);
    }
     : task_execution_folders_failed_detail)
 
@@ -1199,18 +1199,18 @@ let task_execution_files_listed_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
      at_destination_for_delete =
-       option_of_yojson (value_for_key long_of_yojson "AtDestinationForDelete") _list path;
-     at_source = option_of_yojson (value_for_key long_of_yojson "AtSource") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "AtDestinationForDelete" _list path);
+     at_source = Some (value_for_key_or ~default:0L long_of_yojson "AtSource" _list path);
    }
     : task_execution_files_listed_detail)
 
 let task_execution_files_failed_detail_of_yojson tree path =
   let _list = assoc_of_yojson tree path in
   ({
-     delete = option_of_yojson (value_for_key long_of_yojson "Delete") _list path;
-     verify = option_of_yojson (value_for_key long_of_yojson "Verify") _list path;
-     transfer = option_of_yojson (value_for_key long_of_yojson "Transfer") _list path;
-     prepare = option_of_yojson (value_for_key long_of_yojson "Prepare") _list path;
+     delete = Some (value_for_key_or ~default:0L long_of_yojson "Delete" _list path);
+     verify = Some (value_for_key_or ~default:0L long_of_yojson "Verify" _list path);
+     transfer = Some (value_for_key_or ~default:0L long_of_yojson "Transfer" _list path);
+     prepare = Some (value_for_key_or ~default:0L long_of_yojson "Prepare" _list path);
    }
     : task_execution_files_failed_detail)
 
@@ -1490,29 +1490,30 @@ let describe_task_execution_response_of_yojson tree path =
        option_of_yojson
          (value_for_key task_execution_files_listed_detail_of_yojson "FilesListed")
          _list path;
-     files_prepared = option_of_yojson (value_for_key long_of_yojson "FilesPrepared") _list path;
+     files_prepared = Some (value_for_key_or ~default:0L long_of_yojson "FilesPrepared" _list path);
      task_mode = option_of_yojson (value_for_key task_mode_of_yojson "TaskMode") _list path;
      estimated_files_to_delete =
-       option_of_yojson (value_for_key long_of_yojson "EstimatedFilesToDelete") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "EstimatedFilesToDelete" _list path);
      report_result =
        option_of_yojson (value_for_key report_result_of_yojson "ReportResult") _list path;
-     files_verified = option_of_yojson (value_for_key long_of_yojson "FilesVerified") _list path;
-     files_skipped = option_of_yojson (value_for_key long_of_yojson "FilesSkipped") _list path;
-     files_deleted = option_of_yojson (value_for_key long_of_yojson "FilesDeleted") _list path;
+     files_verified = Some (value_for_key_or ~default:0L long_of_yojson "FilesVerified" _list path);
+     files_skipped = Some (value_for_key_or ~default:0L long_of_yojson "FilesSkipped" _list path);
+     files_deleted = Some (value_for_key_or ~default:0L long_of_yojson "FilesDeleted" _list path);
      task_report_config =
        option_of_yojson (value_for_key task_report_config_of_yojson "TaskReportConfig") _list path;
      result_ =
        option_of_yojson (value_for_key task_execution_result_detail_of_yojson "Result") _list path;
-     bytes_compressed = option_of_yojson (value_for_key long_of_yojson "BytesCompressed") _list path;
+     bytes_compressed =
+       Some (value_for_key_or ~default:0L long_of_yojson "BytesCompressed" _list path);
      bytes_transferred =
-       option_of_yojson (value_for_key long_of_yojson "BytesTransferred") _list path;
-     bytes_written = option_of_yojson (value_for_key long_of_yojson "BytesWritten") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "BytesTransferred" _list path);
+     bytes_written = Some (value_for_key_or ~default:0L long_of_yojson "BytesWritten" _list path);
      files_transferred =
-       option_of_yojson (value_for_key long_of_yojson "FilesTransferred") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "FilesTransferred" _list path);
      estimated_bytes_to_transfer =
-       option_of_yojson (value_for_key long_of_yojson "EstimatedBytesToTransfer") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "EstimatedBytesToTransfer" _list path);
      estimated_files_to_transfer =
-       option_of_yojson (value_for_key long_of_yojson "EstimatedFilesToTransfer") _list path;
+       Some (value_for_key_or ~default:0L long_of_yojson "EstimatedFilesToTransfer" _list path);
      start_time = option_of_yojson (value_for_key time_of_yojson "StartTime") _list path;
      manifest_config =
        option_of_yojson (value_for_key manifest_config_of_yojson "ManifestConfig") _list path;
